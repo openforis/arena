@@ -1,6 +1,7 @@
 import { type ArenaRecord, type ArenaSurvey, type ArenaUser, SystemError } from '@openforis/arena-core'
 
 import * as ActivityLog from '@common/activityLog/activityLog'
+import { RecordNodesHierarchy } from '@core/record/_record/recordNodesHierarchy'
 import * as Node from '@core/record/node'
 import * as Record from '@core/record/record'
 import * as CategoryItem from '@core/survey/categoryItem'
@@ -120,8 +121,7 @@ export const createRecordFromSamplingPointDataItem = (
     })(record)
 
     // insert nodes following hierarchy
-    const nodesArray = Record.getNodesArray(recordUpdated)
-    nodesArray.sort((nodeA, nodeB) => Node.getHierarchy(nodeA).length - Node.getHierarchy(nodeB).length)
+    const nodesArray = RecordNodesHierarchy.sortByDepth(Record.getNodesArray(recordUpdated), recordUpdated)
     await NodeCreationManager.insertNodesInBulk({ user, surveyId, nodesArray }, tx)
 
     const recordUuid = Record.getUuid(recordUpdated)

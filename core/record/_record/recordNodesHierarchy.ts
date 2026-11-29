@@ -1,4 +1,4 @@
-import type { ArenaRecordNode } from '@openforis/arena-core'
+import { type ArenaRecord, type ArenaRecordNode, Records } from '@openforis/arena-core'
 
 import { NodeMeta } from '../_node/nodeMeta'
 
@@ -43,6 +43,21 @@ const assocHierarchies = <T extends ArenaRecordNode[] | Record<string, ArenaReco
   return nodes
 }
 
+/**
+ * Returns the given nodes sorted by depth (ancestors first), found going up the parent uuids in the record.
+ * @param nodes - The nodes to sort.
+ * @param record - The record containing the ancestors of the nodes.
+ * @returns A new array with the sorted nodes.
+ */
+const sortByDepth = (nodes: ArenaRecordNode[], record: ArenaRecord): ArenaRecordNode[] => {
+  const depthByUuid = new Map<string, number>()
+  for (const node of nodes) {
+    depthByUuid.set(node.uuid, Records.getAncestorUuids(node)(record).length)
+  }
+  return [...nodes].sort((nodeA, nodeB) => depthByUuid.get(nodeA.uuid)! - depthByUuid.get(nodeB.uuid)!)
+}
+
 export const RecordNodesHierarchy = {
   assocHierarchies,
+  sortByDepth,
 }

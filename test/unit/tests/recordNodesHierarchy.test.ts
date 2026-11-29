@@ -1,9 +1,12 @@
-import type { ArenaRecordNode } from '@openforis/arena-core'
+import type { ArenaRecord, ArenaRecordNode } from '@openforis/arena-core'
 
 import { RecordNodesHierarchy } from '@core/record/_record/recordNodesHierarchy'
 
 const newNode = ({ uuid, parentUuid = undefined, meta = {} }: { uuid: string; parentUuid?: string; meta?: object }) =>
   ({ uuid, parentUuid, recordUuid: 'record-1', nodeDefUuid: `def-${uuid}`, meta }) as unknown as ArenaRecordNode
+
+// the meta hierarchy is no longer in the arena-core node meta type: it's only kept for the clients still reading it
+const getMetaHierarchy = (node: ArenaRecordNode): string[] | undefined => (node.meta as { h?: string[] } | undefined)?.h
 
 describe('RecordNodesHierarchy.assocHierarchies', () => {
   it('rebuilds the hierarchy of every node from the parent uuids (root first)', () => {
@@ -16,7 +19,7 @@ describe('RecordNodesHierarchy.assocHierarchies', () => {
       newNode({ uuid: 'plot-attr', parentUuid: 'plot' }),
     ]
     RecordNodesHierarchy.assocHierarchies(nodes)
-    const hierarchyByUuid = Object.fromEntries(nodes.map((node) => [node.uuid, node.meta?.h]))
+    const hierarchyByUuid = Object.fromEntries(nodes.map((node) => [node.uuid, getMetaHierarchy(node)]))
     expect(hierarchyByUuid).toEqual({
       root: [],
       plot: ['root'],
@@ -42,7 +45,7 @@ describe('RecordNodesHierarchy.assocHierarchies', () => {
       newNode({ uuid: 'attr-2', parentUuid: 'root' }),
     ]
     RecordNodesHierarchy.assocHierarchies(nodes)
-    expect(nodes[1].meta?.h).toBe(nodes[2].meta?.h)
+    expect(getMetaHierarchy(nodes[1])).toBe(getMetaHierarchy(nodes[2]))
   })
 
   it('keeps the current hierarchy of a node whose ancestors are not all included', () => {
@@ -51,7 +54,26 @@ describe('RecordNodesHierarchy.assocHierarchies', () => {
       newNode({ uuid: 'tree-attr', parentUuid: 'tree' }),
     ]
     RecordNodesHierarchy.assocHierarchies(nodes)
-    expect(nodes[0].meta?.h).toEqual(['root', 'plot'])
-    expect(nodes[1].meta?.h).toBeUndefined()
+    expect(getMetaHierarchy(nodes[0])).toEqual(['root', 'plot'])
+    expect(getMetaHierarchy(nodes[1])).toBeUndefined()
+  })
+})
+
+describe('RecordNodesHierarchy.sortByDepth', () => {
+  it('sorts the nodes by depth, ancestors first, finding the ancestors going up the parent uuids', () => {
+    const nodes = [
+      newNode({ uuid: 'tree-attr', parentUuid: 'tree' }),
+      newNode({ uuid: 'tree', parentUuid: 'plot' }),
+      newNode({ uuid: 'root' }),
+      newNode({ uuid: 'plot', parentUuid: 'root' }),
+    ]
+    const record = {
+      uuid: 'record-1',
+      nodes: Object.fromEntries(nodes.map((node) => [node.uuid, node])),
+    } as ArenaRecord
+    const sorted = RecordNodesHierarchy.sortByDepth(nodes, record)
+    expect(sorted.map((node) => node.uuid)).toEqual(['root', 'plot', 'tree', 'tree-attr'])
+    // the given array is not modified
+    expect(nodes[0].uuid).toBe('tree-attr')
   })
 })

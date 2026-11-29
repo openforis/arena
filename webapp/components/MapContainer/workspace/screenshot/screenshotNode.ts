@@ -75,24 +75,31 @@ const findSelfOrAncestorOfDef = ({
 /**
  * Finds the entity node that holds the image attribute: the plot itself or one of its descendant single entities.
  * @param {object} params - The parameters.
+ * @param {Map<string, object>} params.nodesByUuid - Record nodes by uuid.
  * @param {object} params.plotNode - The plot entity node.
  * @param {string} params.attributeParentDefUuid - Definition of the entity holding the attribute.
  * @returns {object|null} The parent node, or null when not found.
  */
 const findAttributeParentNode = ({
   nodes,
+  nodesByUuid,
   plotNode,
   attributeParentDefUuid,
 }: {
   nodes: any[]
+  nodesByUuid: Map<string, any>
   plotNode: any
   attributeParentDefUuid: string
 }): any => {
   if (Node.getNodeDefUuid(plotNode) === attributeParentDefUuid) return plotNode
-  return (
-    nodes.find((node) => Node.getNodeDefUuid(node) === attributeParentDefUuid && Node.isDescendantOf(plotNode)(node)) ??
-    null
-  )
+  // descendant of the plot: its ancestor with the plot node def (found going up the parent uuids) is the plot
+  const isPlotDescendant = (node: any): boolean =>
+    findSelfOrAncestorOfDef({
+      nodesByUuid,
+      startUuid: Node.getParentUuid(node),
+      nodeDefUuid: Node.getNodeDefUuid(plotNode),
+    }) === plotNode
+  return nodes.find((node) => Node.getNodeDefUuid(node) === attributeParentDefUuid && isPlotDescendant(node)) ?? null
 }
 
 /**
@@ -116,12 +123,17 @@ export const buildScreenshotNodeChange = (input: ScreenshotNodeChangeInput): Scr
   const nodesByUuid = new Map(nodes.map((node) => [Node.getUuid(node), node]))
   const plotNode = findSelfOrAncestorOfDef({ nodesByUuid, startUuid: parentUuid, nodeDefUuid: entityDefUuid })
   if (plotNode && rowParentDefUuid) {
-    const rowParentNode = findAttributeParentNode({ nodes, plotNode, attributeParentDefUuid: rowParentDefUuid })
+    const rowParentNode = findAttributeParentNode({
+      nodes,
+      nodesByUuid,
+      plotNode,
+      attributeParentDefUuid: rowParentDefUuid,
+    })
     if (!rowParentNode) return { ok: false, errorKey: 'plotNotFound' }
     const row = Node.newNode(attributeParentDefUuid, recordUuid, rowParentNode)
     return { ok: true, kind: 'createRow', node: row, replacedFileName: null }
   }
-  const parentNode = plotNode ? findAttributeParentNode({ nodes, plotNode, attributeParentDefUuid }) : null
+  const parentNode = plotNode ? findAttributeParentNode({ nodes, nodesByUuid, plotNode, attributeParentDefUuid }) : null
   if (!parentNode) return { ok: false, errorKey: 'plotNotFound' }
   // the server does not refuse a value in a non-applicable attribute; for a new row it decides on the new row itself
   if (!Node.isChildApplicable(attributeDefUuid)(parentNode)) return { ok: false, errorKey: 'notApplicable' }

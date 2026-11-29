@@ -1,4 +1,4 @@
-import { type ArenaRecord, type ArenaSurvey, Objects, Queue, SystemError } from '@openforis/arena-core'
+import { type ArenaRecord, type ArenaSurvey, Objects, Queue, Records, SystemError } from '@openforis/arena-core'
 import { WebSocketEvent } from '@openforis/arena-server'
 
 import { WebSocketEvents } from '@common/webSocket/webSocketEvents'
@@ -41,7 +41,9 @@ const isClearNonApplicableValuesConfirmationNeeded = ({
 const getNodeAndDescendants = ({ record, nodeUuid }: { record: ArenaRecord; nodeUuid: string }) => {
   const node = Record.getNodeByUuid(nodeUuid)(record)
   if (!node) return []
-  return Record.getNodesArray(record).filter((n) => Node.getUuid(n) === nodeUuid || Node.isDescendantOf(node)(n))
+  return Record.getNodesArray(record).filter(
+    (n) => Node.getUuid(n) === nodeUuid || Records.isNodeDescendantOf(n, node)(record)
+  )
 }
 
 // Maximum time to wait for another dyno to release a record's advisory lock.

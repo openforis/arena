@@ -9,6 +9,7 @@ import type {
 import { Schemata, TableDataNodeDef } from '@common/model/db'
 import { TableDataNodeDefColUtils } from '@common/model/db/tables/dataNodeDef/colUtils'
 import * as NodeDefTable from '@common/surveyRdb/nodeDefTable'
+import { RecordNodesHierarchy } from '@core/record/_record/recordNodesHierarchy'
 import * as Node from '@core/record/node'
 import * as Record from '@core/record/record'
 import * as NodeDef from '@core/survey/nodeDef'
@@ -132,9 +133,7 @@ export const generateRdbUpdates = ({
   nodes: Record<string, ArenaRecordNode>
 }): RdbUpdates => {
   // visit nodes with BFS algorithm to avoid FK constraints violations (sort nodes by hierarchy depth)
-  const nodesArray: ArenaRecordNode[] = Object.values(nodes).sort(
-    (nodeA, nodeB) => Node.getHierarchy(nodeA).length - Node.getHierarchy(nodeB).length
-  )
+  const nodesArray: ArenaRecordNode[] = RecordNodesHierarchy.sortByDepth(Object.values(nodes), record)
   return nodesArray.reduce((updatesAcc: RdbUpdates, node) => {
     const nodeDef = Survey.getNodeDefByUuid(Node.getNodeDefUuid(node))(survey)
     // skip single entities
