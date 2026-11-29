@@ -300,7 +300,10 @@ Try again?`,
     fileSize: 'File size',
   },
   sidebar: {
+    collapse: 'Collapse menu',
+    expand: 'Expand menu',
     logout: 'Logout',
+    navigation: 'Main navigation',
   },
   header: {
     theme: {

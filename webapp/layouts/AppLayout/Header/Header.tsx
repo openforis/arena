@@ -16,13 +16,13 @@ import ProfilePicture from '@webapp/components/ProfilePicture'
 import CycleSelector from '@webapp/components/survey/CycleSelector'
 import { SurveyPreferredLanguageSelector } from '@webapp/components/survey/SurveyPreferredLanguageSelector'
 import { ThemeButtonMenu } from '@webapp/components/ThemeButtonMenu'
-import { useIsSidebarOpened } from '@webapp/service/storage/sidebar'
 import { useAppDispatch } from '@webapp/store'
 import { useIsAppSaving } from '@webapp/store/app'
 import { useIsSurveyDirty, useSurveyCycleKey, useSurveyInfo, useSurveyPreferredLang } from '@webapp/store/survey'
 import { useHasMessageNotifications } from '@webapp/store/ui'
 import { useAuthCanEditSurvey, UserActions, useUser } from '@webapp/store/user'
 import { TestId } from '@webapp/utils/testId'
+import { useSidebarLayout } from '../SideBar'
 
 import { Breadcrumbs } from './Breadcrumbs'
 import { MessageNotificationPanel } from './MessageNotificationsPanel'
@@ -35,7 +35,7 @@ const Header = () => {
   const user = useUser()
   const lang = useSurveyPreferredLang()
   const appSaving = useIsAppSaving()
-  const isSideBarOpen = useIsSidebarOpened()
+  const { expanded: isSideBarOpen } = useSidebarLayout()
   const surveyInfo = useSurveyInfo()
   const surveyIsDirty = useIsSurveyDirty()
   const surveyCycleKey = useSurveyCycleKey()

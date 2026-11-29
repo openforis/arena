@@ -1,68 +1,49 @@
-import classNames from 'classnames'
-import { Link } from 'react-router'
+import { ListItemButton, ListItemIcon, ListItemText } from '@mui/material'
 
 import { AppIcon } from '@webapp/components/AppIcon'
 import { useI18n } from '@webapp/store/system'
 import { TestId } from '@webapp/utils/testId'
 import * as SideBarModule from '../utils'
 
+import { getModuleLinkProps } from './moduleLinkProps'
+
 type ModuleLinkProps = {
-  module?: Record<string, any>
-  pathname?: string
+  module: Record<string, any>
+  pathname: string
   showLabel?: boolean
   disabled?: boolean
 }
 
+/**
+ * Sidebar link to a module (root modules with an icon, child modules indented).
+ */
 const ModuleLink = (props: ModuleLinkProps) => {
   const { disabled = false, module, pathname, showLabel = false } = props
 
-  const key = SideBarModule.getKey(module)
-  const active = SideBarModule.isActive(pathname)(module)
-  const root = SideBarModule.isRoot(module)
-  const external = SideBarModule.isExternal(module)
-
-  const icon = SideBarModule.getIcon(module)
-  const uri = SideBarModule.getUri(module)
-
-  const className = classNames('sidebar__module-btn', 'text-uppercase', {
-    'sidebar__module-child-btn': !root,
-    active,
-  })
-
   const i18n = useI18n()
 
-  const testId = TestId.sidebar.moduleBtn(key)
+  const key = SideBarModule.getKey(module)
+  const icon = SideBarModule.getIcon(module)
+  const root = SideBarModule.isRoot(module)
+  const active = SideBarModule.isActive(pathname)(module)
+  const label = i18n.t(`appModules.${key}`)
 
-  const linkContent = (
-    <>
-      {icon && <AppIcon className={showLabel ? 'icon-left-2x' : undefined} name={icon} />}
-      {showLabel && <span>{i18n.t(`appModules.${key}`)}</span>}
-    </>
-  )
-
-  if (external) {
-    return (
-      <a
-        className={className}
-        aria-disabled={disabled}
-        data-testid={testId}
-        href={uri}
-        target={`openforis_arena_${key}`}
-      >
-        {linkContent}
-      </a>
-    )
-  }
   return (
-    <Link
-      to={{ pathname: uri }}
-      className={className}
-      aria-disabled={disabled || active}
-      data-testid={testId}
-      id={`sidebar_btn_${key}`}
+    <ListItemButton
+      {...getModuleLinkProps({ module, active })}
+      aria-label={showLabel ? undefined : label}
+      className={root ? 'sidebar__module-btn' : 'sidebar__module-child-btn'}
+      data-testid={TestId.sidebar.moduleBtn(key)}
+      disabled={disabled}
+      selected={active}
     >
-      {linkContent}
-    </Link>
+      {icon && (
+        <ListItemIcon>
+          <AppIcon name={icon} size={20} />
+        </ListItemIcon>
+      )}
+      {showLabel && <ListItemText primary={label} />}
+    </ListItemButton>
   )
 }
 
