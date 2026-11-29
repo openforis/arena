@@ -1,4 +1,4 @@
-import type { ArenaRecord, ArenaRecordNode } from '@openforis/arena-core'
+import type { ArenaRecordNode } from '@openforis/arena-core'
 
 import { RecordNodesHierarchy } from '@core/record/_record/recordNodesHierarchy'
 
@@ -56,24 +56,5 @@ describe('RecordNodesHierarchy.assocHierarchies', () => {
     RecordNodesHierarchy.assocHierarchies(nodes)
     expect(getMetaHierarchy(nodes[0])).toEqual(['root', 'plot'])
     expect(getMetaHierarchy(nodes[1])).toBeUndefined()
-  })
-})
-
-describe('RecordNodesHierarchy.sortByDepth', () => {
-  it('sorts the nodes by depth, ancestors first, finding the ancestors going up the parent uuids', () => {
-    const nodes = [
-      newNode({ uuid: 'tree-attr', parentUuid: 'tree' }),
-      newNode({ uuid: 'tree', parentUuid: 'plot' }),
-      newNode({ uuid: 'root' }),
-      newNode({ uuid: 'plot', parentUuid: 'root' }),
-    ]
-    const record = {
-      uuid: 'record-1',
-      nodes: Object.fromEntries(nodes.map((node) => [node.uuid, node])),
-    } as ArenaRecord
-    const sorted = RecordNodesHierarchy.sortByDepth(nodes, record)
-    expect(sorted.map((node) => node.uuid)).toEqual(['root', 'plot', 'tree', 'tree-attr'])
-    // the given array is not modified
-    expect(nodes[0].uuid).toBe('tree-attr')
   })
 })

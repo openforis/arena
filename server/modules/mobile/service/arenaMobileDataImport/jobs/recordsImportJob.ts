@@ -1,7 +1,6 @@
-import { Authorizer, Dates } from '@openforis/arena-core'
+import { Authorizer, Dates, Records } from '@openforis/arena-core'
 
 import { RecordImportAction } from '@common/dataImport'
-import { RecordNodesHierarchy } from '@core/record/_record/recordNodesHierarchy'
 import * as Node from '@core/record/node'
 import * as Record from '@core/record/record'
 import * as NodeDef from '@core/survey/nodeDef'
@@ -279,27 +278,24 @@ export default class RecordsImportJob extends DataImportBaseJob {
     await RecordManager.insertRecord(user, surveyId, record, true, tx)
 
     // insert nodes (add them to batch persister)
-    const nodesIndexedByUuid = RecordNodesHierarchy.sortByDepth(Record.getNodesArray(record), record).reduce(
-      (acc, node) => {
-        const nodeUuid = Node.getUuid(node)
-        const nodeDefUuid = Node.getNodeDefUuid(node)
-        // check that the node definition associated to the node has not been deleted from the survey
-        const nodeDef = Survey.getNodeDefByUuid(nodeDefUuid)(survey)
-        if (nodeDef) {
-          node[Node.keys.created] = true // do side effect to avoid creating new objects
-          acc[nodeUuid] = node
-          if (NodeDef.isFile(nodeDef)) {
-            this.trackFileUuid({ node })
-          }
-        } else {
-          this.logDebug(
-            `Record ${recordUuid}: missing node def with uuid ${nodeDefUuid} in node ${nodeUuid}; skipping it`
-          )
+    const nodesIndexedByUuid = Records.sortNodesByDepth(Record.getNodesArray(record))(record).reduce((acc, node) => {
+      const nodeUuid = Node.getUuid(node)
+      const nodeDefUuid = Node.getNodeDefUuid(node)
+      // check that the node definition associated to the node has not been deleted from the survey
+      const nodeDef = Survey.getNodeDefByUuid(nodeDefUuid)(survey)
+      if (nodeDef) {
+        node[Node.keys.created] = true // do side effect to avoid creating new objects
+        acc[nodeUuid] = node
+        if (NodeDef.isFile(nodeDef)) {
+          this.trackFileUuid({ node })
         }
-        return acc
-      },
-      {}
-    )
+      } else {
+        this.logDebug(
+          `Record ${recordUuid}: missing node def with uuid ${nodeDefUuid} in node ${nodeUuid}; skipping it`
+        )
+      }
+      return acc
+    }, {})
 
     if (!Record.getDateModified(record)) {
       this.logDebug(`Empty date modified for record ${Record.getUuid(record)}`)
