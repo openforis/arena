@@ -64,6 +64,7 @@ export default class VaidationReportGenerationJob extends Job {
       const errors = ValidationUtils.getJointMessage({
         i18n: i18nInstance,
         survey,
+        lang,
         showKeys: false,
         severity: ValidationResult.severity.error,
       })(validation)
@@ -71,6 +72,7 @@ export default class VaidationReportGenerationJob extends Job {
       const warnings = ValidationUtils.getJointMessage({
         i18n: i18nInstance,
         survey,
+        lang,
         showKeys: false,
         severity: ValidationResult.severity.warning,
       })(validation)

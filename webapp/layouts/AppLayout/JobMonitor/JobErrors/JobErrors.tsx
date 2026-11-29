@@ -4,7 +4,7 @@ import { ExpansionPanel } from '@webapp/components'
 import { DataGrid } from '@webapp/components/DataGrid'
 import { LabelWithTooltip } from '@webapp/components/form/LabelWithTooltip'
 import ValidationFieldMessages from '@webapp/components/ValidationFieldMessages'
-import { useSurvey } from '@webapp/store/survey'
+import { useSurvey, useSurveyPreferredLang } from '@webapp/store/survey'
 import { useI18n } from '@webapp/store/system'
 import { htmlToString } from '@webapp/utils/domUtils'
 
@@ -31,6 +31,7 @@ const JobErrors = ({
 
   const i18n = useI18n()
   const survey = useSurvey()
+  const lang = useSurveyPreferredLang()
 
   if (errorsCount === 0) return null
 
@@ -55,7 +56,9 @@ const JobErrors = ({
             renderCell: ({ value }) => <ValidationFieldMessages validation={toValidation(value)} showKeys={false} />,
             valueFormatter: (value) => {
               const validation = toValidation(value)
-              const jointMessages = ValidationUtils.getJointMessages({ i18n, survey, showKeys: false })(validation)
+              const jointMessages = ValidationUtils.getJointMessages({ i18n, survey, lang, showKeys: false })(
+                validation
+              )
               return jointMessages.map(({ text }) => htmlToString(text)).join(', ')
             },
           },

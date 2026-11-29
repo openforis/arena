@@ -43,7 +43,7 @@ const Row = (props: RowProps) => {
     })
 
   const validation = RecordValidationReportItem.getValidation(row)
-  const jointValidationText = ValidationUtils.getJointMessage({ i18n, survey, showKeys: false })(validation)
+  const jointValidationText = ValidationUtils.getJointMessage({ i18n, survey, lang, showKeys: false })(validation)
 
   return (
     <>

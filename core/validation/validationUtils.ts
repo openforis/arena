@@ -3,7 +3,6 @@ import {
   type ArenaSurvey,
   type ArenaValidation,
   type ArenaValidationResult,
-  LanguageCode,
   ValidationSeverity,
 } from '@openforis/arena-core'
 
@@ -16,13 +15,34 @@ import * as ValidationResult from '@core/validation/validationResult'
 
 type I18n = ArenaI18n & { language: string }
 
+// lang: survey language used for the custom validation messages (defaults to the UI language)
+type MessageParams = { survey: ArenaSurvey; i18n: I18n; lang?: string | null }
+
+/**
+ * Returns the custom message in the specified language, falling back to the survey default language
+ * and then to the first non-empty message.
+ */
+const getCustomMessage =
+  ({ survey, i18n, lang }: MessageParams) =>
+  (validationResult: ArenaValidationResult): string | undefined => {
+    if (!ValidationResult.hasMessages(validationResult)) return undefined
+    const messages: Record<string, string | undefined> = ValidationResult.getMessages(validationResult) ?? {}
+    const defaultLang = survey ? Survey.getDefaultLanguage(Survey.getSurveyInfo(survey)) : null
+    const candidates = [
+      messages[lang ?? i18n.language],
+      defaultLang && messages[defaultLang],
+      ...Object.values(messages),
+    ]
+    return candidates.find((message) => StringUtils.isNotBlank(message))
+  }
+
 const getValidationCountErrorText =
-  ({ survey, i18n }: { survey: ArenaSurvey; i18n: I18n }) =>
+  ({ survey, i18n, lang }: MessageParams) =>
   (validationResult: ArenaValidationResult): string => {
     const nodeDef = Survey.getNodeDefByUuid(
       (ValidationResult.getParams(validationResult) as { nodeDefUuid?: string }).nodeDefUuid
     )(survey)
-    const nodeDefName = NodeDef.getLabel(nodeDef, i18n.language)
+    const nodeDefName = NodeDef.getLabel(nodeDef, lang ?? i18n.language)
     return i18n.t(ValidationResult.getKey(validationResult), {
       ...ValidationResult.getParams(validationResult),
       nodeDefName,
@@ -30,13 +50,14 @@ const getValidationCountErrorText =
   }
 
 const getValidationText =
-  ({ survey, i18n }: { survey: ArenaSurvey; i18n: I18n }) =>
+  ({ survey, i18n, lang }: MessageParams) =>
   (validationResult: ArenaValidationResult): string => {
-    if (ValidationResult.hasMessages(validationResult)) {
-      return ValidationResult.getMessage(i18n.language as LanguageCode)(validationResult)
+    const customMessage = getCustomMessage({ survey, i18n, lang })(validationResult)
+    if (customMessage) {
+      return customMessage
     }
     if (RecordValidation.isValidationResultErrorCount(validationResult)) {
-      return getValidationCountErrorText({ survey, i18n })(validationResult)
+      return getValidationCountErrorText({ survey, i18n, lang })(validationResult)
     }
     let key = ValidationResult.getKey(validationResult)
     if (!i18n.exists(key)) {
@@ -47,27 +68,24 @@ const getValidationText =
 
 const getJointText =
   ({
-    i18n,
-    survey,
     getterFn,
-  }: {
-    i18n: I18n
-    survey: ArenaSurvey
+    ...messageParams
+  }: MessageParams & {
     getterFn: (v: ArenaValidation) => ArenaValidationResult[]
   }) =>
   (validation: ArenaValidation): string =>
-    getterFn(validation).map(getValidationText({ survey, i18n })).join(', ')
+    getterFn(validation).map(getValidationText(messageParams)).join(', ')
 
 const getValidationMessage =
-  ({ survey, i18n }: { survey: ArenaSurvey; i18n: I18n }) =>
+  (messageParams: MessageParams) =>
   (validation: ArenaValidation): { severity: ValidationResult.Severity; text: string } | null => {
-    const errorText = getJointText({ i18n, survey, getterFn: Validation.getErrors })(validation)
+    const errorText = getJointText({ ...messageParams, getterFn: Validation.getErrors })(validation)
 
     if (errorText) {
       return { severity: ValidationSeverity.error, text: errorText }
     }
 
-    const warningText = getJointText({ i18n, survey, getterFn: Validation.getWarnings })(validation)
+    const warningText = getJointText({ ...messageParams, getterFn: Validation.getWarnings })(validation)
 
     if (warningText) {
       return { severity: ValidationSeverity.warning, text: warningText }
@@ -76,15 +94,15 @@ const getValidationMessage =
   }
 
 const getFieldValidationMessage =
-  ({ survey, field, i18n }: { survey: ArenaSurvey; field: string; i18n: I18n }) =>
+  ({ field, ...messageParams }: MessageParams & { field: string }) =>
   (validation: ArenaValidation): { severity: ValidationResult.Severity; text: string } => {
-    const message = getValidationMessage({ survey, i18n })(validation)
+    const message = getValidationMessage(messageParams)(validation)
     if (message) {
       return message
     }
     return {
       severity: ValidationSeverity.error,
-      text: getValidationText({ survey, i18n })(
+      text: getValidationText(messageParams)(
         ValidationResult.newInstance(
           Validation.messageKeys.invalidField, // Default error message
           { field }
@@ -115,19 +133,19 @@ const getNormalizedFieldValidations = (
 }
 
 const getJointMessages =
-  ({ i18n, survey, showKeys = true }: { i18n: I18n; survey: ArenaSurvey; showKeys?: boolean }) =>
+  ({ showKeys = true, ...messageParams }: MessageParams & { showKeys?: boolean }) =>
   (validation: ArenaValidation): { severity: ValidationResult.Severity; text: string }[] => {
     const messages: { severity: ValidationResult.Severity; text: string }[] = []
 
     // Add messages from fields
     Object.entries(getNormalizedFieldValidations(validation)).forEach(([field, childValidation]) => {
-      const { severity, text } = getFieldValidationMessage({ survey, field, i18n })(childValidation)
-      const textPrefix = showKeys ? `${i18n.t(field)}: ` : ''
+      const { severity, text } = getFieldValidationMessage({ ...messageParams, field })(childValidation)
+      const textPrefix = showKeys ? `${messageParams.i18n.t(field)}: ` : ''
       messages.push({ severity, text: `${textPrefix}${text}` })
     })
 
     // Add messages from validation errors and warnings
-    const mainErrorMessage = getValidationMessage({ survey, i18n })(validation)
+    const mainErrorMessage = getValidationMessage(messageParams)(validation)
     if (mainErrorMessage) {
       messages.push(mainErrorMessage)
     }
@@ -137,18 +155,14 @@ const getJointMessages =
 
 const getJointMessage =
   ({
-    i18n,
-    survey,
-    showKeys = true,
     severity = null,
-  }: {
-    i18n: I18n
-    survey: ArenaSurvey
+    ...params
+  }: MessageParams & {
     showKeys?: boolean
     severity?: ValidationResult.Severity | null
   }) =>
   (validation: ArenaValidation): string => {
-    const messages = getJointMessages({ i18n, survey, showKeys })(validation)
+    const messages = getJointMessages(params)(validation)
     const messagesFiltered = severity ? messages.filter((message) => message.severity === severity) : messages
     return messagesFiltered.map(({ text }) => text.trim()).join(', ')
   }
