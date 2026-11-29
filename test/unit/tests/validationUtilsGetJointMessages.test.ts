@@ -33,4 +33,29 @@ describe('ValidationUtils.getJointMessages', () => {
     expect(messages).toEqual([{ severity: expect.anything(), text: 'boom' }])
     expect(messages.some(({ text }) => text.includes('key') || text.includes('params'))).toBe(false)
   })
+
+  describe('custom validation messages', () => {
+    const survey = { info: { props: { languages: ['en', 'fr', 'es'] } } } as unknown as ArenaSurvey
+    const validation = Validation.newInstance(false, {}, [
+      {
+        key: 'record.attribute.customValidation',
+        messages: { en: 'Too many trees', fr: 'Trop d’arbres', es: '' },
+      } as unknown as ArenaValidationResult,
+    ])
+    const getText = (lang?: string) =>
+      ValidationUtils.getJointMessage({ i18n, survey, lang, showKeys: false })(validation)
+
+    test('uses the message in the survey language', () => {
+      expect(getText('fr')).toBe('Trop d’arbres')
+    })
+
+    test('falls back to the message in the survey default language when missing in the survey language', () => {
+      expect(getText('es')).toBe('Too many trees')
+      expect(getText('it')).toBe('Too many trees')
+    })
+
+    test('uses the UI language when the survey language is not specified', () => {
+      expect(getText()).toBe('Too many trees')
+    })
+  })
 })
