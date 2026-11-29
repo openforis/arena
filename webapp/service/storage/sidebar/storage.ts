@@ -7,7 +7,7 @@ export const eventTypes = {
 }
 
 // ====== READ
-export const isSidebarOpened = () => window.localStorage.getItem(keys.open) === 'true'
+export const isSidebarOpened = (): boolean => window.localStorage.getItem(keys.open) === 'true'
 
 // ====== UPDATE
-export const setSidebarOpened = (value) => window.localStorage.setItem(keys.open, String(value))
+export const setSidebarOpened = (value: boolean): void => window.localStorage.setItem(keys.open, String(value))

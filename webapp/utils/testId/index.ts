@@ -397,6 +397,7 @@ export const TestId = {
   sidebar: {
     module: (module) => `sidebar-module-${module}`,
     moduleBtn: (module) => `sidebar-modulebtn-${module}`,
+    toggleBtn: 'sidebar-toggle-btn',
   },
   surveyCompare: {
     applyBtn: 'survey-compare-apply-btn',

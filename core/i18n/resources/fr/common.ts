@@ -304,7 +304,10 @@ Réessayer ?`,
     fileSize: 'Taille du fichier',
   },
   sidebar: {
+    collapse: 'Replier le menu',
+    expand: 'Déplier le menu',
     logout: 'Déconnexion',
+    navigation: 'Navigation principale',
   },
   header: {
     theme: {

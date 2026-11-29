@@ -301,7 +301,10 @@ Coba lagi?`,
     fileSize: 'Ukuran file',
   },
   sidebar: {
+    collapse: 'Ciutkan menu',
+    expand: 'Perluas menu',
     logout: 'Keluar',
+    navigation: 'Navigasi utama',
   },
   header: {
     theme: {

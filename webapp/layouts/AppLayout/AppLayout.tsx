@@ -8,7 +8,6 @@ import { AssistantAreasProvider, AssistantPanelHost } from '@webapp/components/a
 import { LocalServerConsentHost } from '@webapp/components/ai/LocalServerConsentHost'
 import ModuleSwitch from '@webapp/components/ModuleSwitch'
 import { WhatsNewDialog } from '@webapp/components/WhatsNew'
-import { useIsSidebarOpened } from '@webapp/service/storage/sidebar'
 import { injectReducers } from '@webapp/store'
 import { AppReducer, AppState } from '@webapp/store/app'
 import { useAuthCanCleanseRecords, useAuthCanUseAnalysis, useUserIsSystemAdmin } from '@webapp/store/user'
@@ -17,7 +16,7 @@ import { FileUploadDialog } from './FileUploadDialog'
 import Header from './Header'
 import JobMonitor from './JobMonitor'
 import ServiceErrors from './ServiceErrors'
-import SideBar from './SideBar'
+import SideBar, { useSidebarLayout } from './SideBar'
 
 const Analysis = React.lazy(() => import('@webapp/views/Analysis'))
 const Data = React.lazy(() => import('@webapp/views/Data'))
@@ -33,7 +32,7 @@ const AppLayout = () => {
     injectReducers(AppState.stateKey, AppReducer)
   }, [])
 
-  const isSideBarOpen = useIsSidebarOpened()
+  const { expanded: isSideBarOpen } = useSidebarLayout()
   const canViewDashboard = useAuthCanCleanseRecords()
   const canAnalyzeRecords = useAuthCanUseAnalysis()
   const isSystemAdmin = useUserIsSystemAdmin()
