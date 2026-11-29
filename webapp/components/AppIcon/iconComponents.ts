@@ -59,6 +59,7 @@ import Logout from '@mui/icons-material/Logout'
 import MailOutlined from '@mui/icons-material/MailOutlined'
 import MapOutlined from '@mui/icons-material/MapOutlined'
 import Menu from '@mui/icons-material/Menu'
+import MenuOpen from '@mui/icons-material/MenuOpen'
 import MyLocation from '@mui/icons-material/MyLocation'
 import North from '@mui/icons-material/North'
 import NorthEast from '@mui/icons-material/NorthEast'
@@ -173,6 +174,7 @@ export const iconComponents = {
   mail: MailOutlined,
   map: MapOutlined,
   menu: Menu,
+  menuOpen: MenuOpen,
   mobile: SmartphoneOutlined,
   mobileOld: PhoneAndroidOutlined,
   move: NorthEast,

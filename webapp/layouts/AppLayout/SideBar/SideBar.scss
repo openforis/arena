@@ -1,120 +1,118 @@
 @use '~@webapp/style/vars' as *;
 
-//== buttons
-$sidebarBtnMargin: 1px;
-$sidebarBtnTransparent: $sidebarBtnMargin solid transparent;
+// icons stay in a column as wide as the collapsed sidebar: they don't move when the sidebar is expanded
+$sidebarIconColumnWidth: $sidebarWidthClosed;
 
 .sidebar {
-  display: flex;
-  flex-direction: column;
-  position: relative;
-  width: $sidebarWidthClosed;
-  min-width: $sidebarWidthClosed;
+  .MuiDrawer-paper {
+    width: $sidebarWidthOpened;
+    overflow-x: hidden;
+    background-color: $colorBackground;
+    border-right: 1px solid $colorOutline;
+  }
+
+  &.MuiDrawer-docked {
+    flex-shrink: 0;
+    width: $sidebarWidthClosed;
+    transition: width 200ms ease-in-out;
+
+    &.opened {
+      width: $sidebarWidthOpened;
+    }
+
+    .MuiDrawer-paper {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      // in the page flow: panels opened over the app (e.g. category editor) must cover it
+      z-index: auto;
+    }
+  }
 
   .sidebar__header {
-    height: 2rem;
-
-    .sidebar__btn-open,
-    .sidebar__btn-close {
-      padding: 10px;
-      position: absolute;
-      top: 0;
-    }
-
-    .sidebar__btn-open {
-      left: 15px;
-    }
-
-    .sidebar__btn-close {
-      right: 15px;
-    }
+    display: flex;
+    justify-content: center;
+    width: $sidebarIconColumnWidth;
+    padding: 4px 0;
   }
 
   .sidebar__modules {
-    height: 100%;
+    flex: 1;
     overflow-y: auto;
     overflow-x: hidden;
-
-    &.popup-menu-opened {
-      .sidebar__module.over {
-        // soft brand tint on the theme surface (readable in the dark theme too)
-        background: tint($colorPrimary, 82%);
-      }
-    }
   }
 
-  .sidebar__module,
-  .sidebar__module-placeholder {
-    display: grid;
-    grid-row-gap: 15px;
-    border-right: 1px solid $colorOutline;
-    padding: 25px 15px;
-    cursor: pointer;
+  .MuiListItemIcon-root {
+    justify-content: center;
+    min-width: $sidebarIconColumnWidth;
+    color: $colorOnSurfaceVariant;
+  }
 
-    &[aria-disabled='true'] {
-      opacity: 0.4;
-    }
+  .MuiListItemText-root {
+    margin: 0;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
 
-    &.active {
-      opacity: 1;
-      border-right-color: $colorPrimary;
-      background: linear-gradient(
-        to left,
-        color-mix(in srgb, $colorPrimary 10%, transparent) 0%,
-        color-mix(in srgb, $colorPrimary 4%, transparent) 50%,
-        transparent 80%
-      );
+  .sidebar__module-btn,
+  .sidebar__section-header {
+    padding: 12px 0;
 
-      .app-icon {
-        color: $colorPrimary;
-      }
+    .MuiListItemText-primary {
+      font-size: 0.8rem;
+      font-weight: 600;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
     }
   }
 
   .sidebar__module-btn {
+    &.Mui-selected,
+    &.popup-menu-opened {
+      // active module marker on the right edge, as the active tab of a vertical tab bar
+      box-shadow: inset -3px 0 0 $colorPrimary;
+    }
+
+    &.popup-menu-opened {
+      background-color: $colorPrimaryContainerLow;
+    }
+  }
+
+  .Mui-selected .MuiListItemIcon-root,
+  .sidebar__section.active > .sidebar__section-header .MuiListItemIcon-root {
+    color: $colorPrimary;
+  }
+
+  .sidebar__section {
+    flex-direction: column;
+    align-items: stretch;
+    padding-bottom: 4px;
+
+    &.disabled > .sidebar__section-header {
+      opacity: 0.4;
+    }
+  }
+
+  .sidebar__section-header {
     display: flex;
     align-items: center;
-    padding: 0 10px;
-    font-size: 0.85rem;
-
-    &[aria-disabled='true'] {
-      opacity: 1;
-    }
-
-    &:only-child.active {
-      font-weight: bold;
-      color: $colorPrimary;
-    }
   }
 
   .sidebar__module-child-btn {
-    margin-left: 30px;
-    font-size: 0.8rem;
+    padding: 6px 12px 6px $sidebarIconColumnWidth;
 
-    &.active {
-      font-weight: bold;
-      color: $colorPrimary;
+    .MuiListItemText-primary {
+      font-size: 0.85rem;
     }
   }
 
-  //=== sidebar opened
-  &.opened {
-    width: $sidebarWidthOpened;
-    min-width: $sidebarWidthOpened;
-
-    .sidebar__module {
-      cursor: auto;
-      padding: 12px 15px;
-    }
-
-    .sidebar__module-placeholder {
-      height: 30px;
-      padding: 0;
-    }
+  .Mui-selected .MuiListItemText-primary {
+    color: $colorPrimary;
+    font-weight: 600;
   }
 
   .version {
-    width: $sidebarWidthOpened;
     padding: 10px 20px;
     font-size: 0.75rem;
     color: $colorOnSurfaceVariant;
@@ -123,20 +121,29 @@ $sidebarBtnTransparent: $sidebarBtnMargin solid transparent;
   }
 }
 
-//=== popup menu opened
+.sidebar__popup-menu-popper {
+  // above the app content, below dialogs
+  z-index: 1200;
+}
+
 .sidebar__popup-menu {
-  position: fixed;
-  z-index: $zIndex10TopOfApp;
-  left: $sidebarWidthClosed - 1px;
-  background-color: tint($colorPrimary, 82%);
-  border-top: 1px solid $colorOutline;
-  border-right: 1px solid $colorOutline;
-  border-bottom: 1px solid $colorOutline;
-  display: grid;
-  grid-row-gap: 1.5rem;
-  padding: 30px 10px;
+  min-width: 200px;
+
+  .sidebar__popup-menu-header {
+    padding: 12px 16px 4px;
+    font-size: 0.75rem;
+    font-weight: 600;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    color: $colorOnSurfaceVariant;
+  }
 
   .sidebar__module-child-btn {
-    margin: 0;
+    font-size: 0.85rem;
+
+    &.Mui-selected {
+      color: $colorPrimary;
+      font-weight: 600;
+    }
   }
 }

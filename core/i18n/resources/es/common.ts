@@ -286,7 +286,10 @@ Para publicar sin actualizar los datos existentes, marque "Omitir actualización
     fileSize: 'Tamaño del archivo',
   },
   sidebar: {
+    collapse: 'Contraer el menú',
+    expand: 'Expandir el menú',
     logout: 'Cerrar sesión',
+    navigation: 'Navegación principal',
   },
   header: {
     theme: {

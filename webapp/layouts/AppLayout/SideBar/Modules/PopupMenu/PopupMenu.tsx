@@ -1,80 +1,86 @@
-import { useEffect, useRef } from 'react'
-import ReactDOM from 'react-dom'
+import { type KeyboardEvent, useId } from 'react'
+import { ClickAwayListener, MenuItem, MenuList, Paper, Popper } from '@mui/material'
 
-import { elementOffset } from '@webapp/utils/domUtils'
-import SubModules from '../SubModules'
+import { useI18n } from '@webapp/store/system'
+import { TestId } from '@webapp/utils/testId'
+import { getModuleLinkProps } from '../ModuleLink/moduleLinkProps'
 import * as SideBarModule from '../utils'
 
-const PopupMenu = (props) => {
-  const { module, moduleElement, pathname, onClose, overSidebar = true } = props
+type PopupMenuProps = {
+  anchorEl: HTMLElement
+  autoFocus: boolean
+  id: string
+  module: Record<string, any>
+  pathname: string
+  onClose: (params?: { immediate?: boolean }) => void
+  onMouseEnter: () => void
+}
 
-  const key = SideBarModule.getKey(module)
+/**
+ * Menu with the child modules of a root module, next to its icon in the collapsed sidebar.
+ */
+const PopupMenu = (props: PopupMenuProps) => {
+  const { anchorEl, autoFocus, id, module, onClose, onMouseEnter, pathname } = props
 
-  // Used to check if mouse is over popup-menu
-  const overPopupRef = useRef(false)
-  // Used to avoid multiple calls to onClose
-  const closeTimeoutRef = useRef(null)
+  const i18n = useI18n()
+  const labelId = useId()
 
-  const clearCloseTimeout = () => {
-    if (closeTimeoutRef.current) {
-      clearTimeout(closeTimeoutRef.current)
-      closeTimeoutRef.current = null
+  const closeAndFocusAnchor = () => {
+    onClose({ immediate: true })
+    anchorEl.querySelector<HTMLElement>('[role="button"], button')?.focus()
+  }
+
+  const onKeyDown = (event: KeyboardEvent) => {
+    if (event.key === 'Escape' || event.key === 'Tab') {
+      event.preventDefault()
+      closeAndFocusAnchor()
     }
   }
 
-  // If after 200 ms mouse is neither within popup-menu or module link closes popup menu
-  const closePopup = () => {
-    if (closeTimeoutRef.current) {
-      // popup will be closed soon
-      return
-    }
-    closeTimeoutRef.current = setTimeout(() => {
-      closeTimeoutRef.current = null
-      if (!overSidebar) {
-        onClose()
-      }
-    }, 200)
-  }
-
-  // OnMount or module change, reset internal state variables
-  useEffect(() => {
-    // prevent popup close
-    clearCloseTimeout()
-    // reset internal variables
-    overPopupRef.current = false
-  }, [key])
-
-  // close popup when module link is clicked (and path changes)
-  useEffect(() => {
-    if (overPopupRef.current) {
-      onClose()
-    }
-  }, [pathname])
-
-  // if mouse is outside of the sidebar or the popup menu, close the popup, otherwise
-  // clear the close timeout (if any)
-  useEffect(() => {
-    if (overSidebar) {
-      clearCloseTimeout()
-    } else {
-      closePopup()
-    }
-  }, [overSidebar])
-
-  return ReactDOM.createPortal(
-    <div
-      className="sidebar__popup-menu"
-      style={{ top: elementOffset(moduleElement).top - 1 }}
-      onMouseEnter={() => {
-        overPopupRef.current = true
-      }}
-      onMouseLeave={() => {
-        overPopupRef.current = false
-      }}
+  return (
+    <Popper
+      anchorEl={anchorEl}
+      className="sidebar__popup-menu-popper"
+      open
+      placement="right-start"
+      onMouseEnter={onMouseEnter}
+      onMouseLeave={() => onClose()}
     >
-      <SubModules module={module} pathname={pathname} sideBarOpened disabled={false} />
-    </div>,
-    document.body
+      <ClickAwayListener
+        onClickAway={(event) => {
+          // a click on the module icon (re)opens the menu
+          if (!anchorEl.contains(event.target as Node)) onClose({ immediate: true })
+        }}
+      >
+        <Paper className="sidebar__popup-menu" elevation={4}>
+          <div className="sidebar__popup-menu-header" id={labelId}>
+            {i18n.t(`appModules.${SideBarModule.getKey(module)}`)}
+          </div>
+          <MenuList aria-labelledby={labelId} autoFocusItem={autoFocus} id={id} onKeyDown={onKeyDown}>
+            {SideBarModule.getChildren(module).map((childModule) => {
+              const key = SideBarModule.getKey(childModule)
+              const active = SideBarModule.isActive(pathname)(childModule)
+              const linkProps = getModuleLinkProps({ module: childModule, active })
+              return (
+                <MenuItem
+                  key={key}
+                  {...linkProps}
+                  className="sidebar__module-child-btn"
+                  data-testid={TestId.sidebar.moduleBtn(key)}
+                  selected={active}
+                  onClick={(event) => {
+                    linkProps.onClick?.(event)
+                    onClose({ immediate: true })
+                  }}
+                >
+                  {i18n.t(`appModules.${key}`)}
+                </MenuItem>
+              )
+            })}
+          </MenuList>
+        </Paper>
+      </ClickAwayListener>
+    </Popper>
   )
 }
 

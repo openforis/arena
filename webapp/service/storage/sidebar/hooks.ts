@@ -1,18 +1,13 @@
-import { useEffect, useState } from 'react'
+import { useSyncExternalStore } from 'react'
 
 import * as SidebarStorage from './storage'
 
-// ====== sidebar
-export const useIsSidebarOpened = () => {
-  const [open, setOpen] = useState(SidebarStorage.isSidebarOpened)
-
-  useEffect(() => {
-    const listener = () => setOpen(SidebarStorage.isSidebarOpened())
-
-    window.addEventListener(SidebarStorage.eventTypes.toggle, listener)
-
-    return () => window.removeEventListener(SidebarStorage.eventTypes.toggle, listener)
-  }, [])
-
-  return open
+const subscribe = (onChange: () => void) => {
+  window.addEventListener(SidebarStorage.eventTypes.toggle, onChange)
+  return () => window.removeEventListener(SidebarStorage.eventTypes.toggle, onChange)
 }
+
+/**
+ * Returns the sidebar expanded preference, stored in the local storage.
+ */
+export const useIsSidebarOpened = (): boolean => useSyncExternalStore(subscribe, SidebarStorage.isSidebarOpened)

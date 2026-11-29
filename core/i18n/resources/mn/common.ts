@@ -303,7 +303,10 @@ export default {
     fileSize: 'Файлын хэмжээ',
   },
   sidebar: {
+    collapse: 'Цэсийг хураах',
+    expand: 'Цэсийг дэлгэх',
     logout: 'Гарах',
+    navigation: 'Үндсэн навигаци',
   },
   header: {
     theme: {

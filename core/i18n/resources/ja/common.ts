@@ -298,7 +298,10 @@ export default {
     fileSize: 'ファイルサイズ',
   },
   sidebar: {
+    collapse: 'メニューを折りたたむ',
+    expand: 'メニューを展開',
     logout: 'ログアウト',
+    navigation: 'メインナビゲーション',
   },
   header: {
     theme: {
