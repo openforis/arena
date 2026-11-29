@@ -1,85 +1,75 @@
-import { useCallback, useState } from 'react'
+import { useId } from 'react'
+import { List } from '@mui/material'
 
 import type { ArenaUser } from '@openforis/arena-core'
 
-import { useLang } from '@webapp/store/system'
+import { useI18n, useLang } from '@webapp/store/system'
 
-import Module from './Module'
+import ModuleItem from './ModuleItem'
 import PopupMenu from './PopupMenu'
+import { usePopupMenu } from './usePopupMenu'
 import * as SideBarModule from './utils'
 
 type ModulesProps = {
-  user?: ArenaUser
+  expanded: boolean
+  pathname: string
   surveyInfo?: Record<string, any>
   surveyIsDirty?: boolean
-  pathname?: string
-  sideBarOpened?: boolean
+  user?: ArenaUser
 }
 
+/**
+ * Main navigation: the app modules the user can access.
+ */
 const Modules = (props: ModulesProps) => {
-  const { pathname = '', sideBarOpened = false, surveyInfo = null, surveyIsDirty = false, user = null } = props
+  const { expanded, pathname, surveyInfo = null, surveyIsDirty = false, user = null } = props
 
-  const [overSidebar, setOverSidebar] = useState(false)
-
-  // Popup menu module and the element it is anchored to
-  const [popupMenu, setPopupMenu] = useState(null)
-  const modulePopupMenu = popupMenu?.module ?? null
-
+  const i18n = useI18n()
   const lang = useLang()
-  const modulesHierarchy = SideBarModule.getModulesHierarchy(user, surveyInfo, lang).filter(
+  const popupMenuId = useId()
+  const { popupMenu, open: openPopupMenu, close: closePopupMenu, cancelClose } = usePopupMenu({ expanded })
+
+  const modules = SideBarModule.getModulesHierarchy(user, surveyInfo, lang).filter(
     (module) => !SideBarModule.isHidden(module)
   )
-
-  const onMouseEnter = useCallback(() => {
-    if (!sideBarOpened) {
-      setOverSidebar(true)
-    }
-  }, [sideBarOpened])
-
-  const onMouseLeave = useCallback(() => {
-    if (!sideBarOpened) {
-      setOverSidebar(false)
-    }
-  }, [sideBarOpened])
+  const popupMenuModuleKey = popupMenu ? SideBarModule.getKey(popupMenu.module) : null
+  // the module in the popup menu could have been hidden in the meantime (e.g. survey changed)
+  const popupMenuModule = modules.find((module) => SideBarModule.getKey(module) === popupMenuModuleKey)
 
   return (
-    <div
-      className={`sidebar__modules${modulePopupMenu ? ' popup-menu-opened' : ''}`}
-      onMouseEnter={onMouseEnter}
-      onMouseLeave={onMouseLeave}
-    >
-      {modulesHierarchy.map((module) => {
-        const key = SideBarModule.getKey(module)
-        return (
-          <Module
-            key={key}
-            disabled={surveyIsDirty}
-            surveyInfo={surveyInfo}
-            module={module}
-            pathname={pathname}
-            sideBarOpened={sideBarOpened}
-            isOver={modulePopupMenu && key === SideBarModule.getKey(modulePopupMenu)}
-            onMouseEnter={(event) => {
-              // modules without submenu (e.g. Home, Dashboard) close the popup menu of other modules
-              const hasPopupMenu = !SideBarModule.isHome(module) && SideBarModule.getChildren(module).length > 0
-              setPopupMenu(hasPopupMenu ? { module, element: event.currentTarget } : null)
-            }}
-          />
-        )
-      })}
+    <nav aria-label={i18n.t('sidebar.navigation')} className="sidebar__modules">
+      <List disablePadding>
+        {modules.map((module) => {
+          const key = SideBarModule.getKey(module)
+          return (
+            <ModuleItem
+              key={key}
+              disabled={surveyIsDirty}
+              expanded={expanded}
+              module={module}
+              pathname={pathname}
+              popupMenuId={popupMenuId}
+              popupMenuOpen={key === popupMenuModuleKey}
+              surveyInfo={surveyInfo}
+              onPopupMenuClose={closePopupMenu}
+              onPopupMenuOpen={openPopupMenu}
+            />
+          )
+        })}
+      </List>
 
-      {modulePopupMenu && (
+      {popupMenu && popupMenuModule && (
         <PopupMenu
-          module={modulePopupMenu}
-          moduleElement={popupMenu.element}
+          anchorEl={popupMenu.anchorEl}
+          autoFocus={popupMenu.autoFocus}
+          id={popupMenuId}
+          module={popupMenuModule}
           pathname={pathname}
-          overSidebar={overSidebar}
-          onClose={() => {
-            setPopupMenu(null)
-          }}
+          onClose={closePopupMenu}
+          onMouseEnter={cancelClose}
         />
       )}
-    </div>
+    </nav>
   )
 }
 

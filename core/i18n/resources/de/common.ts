@@ -303,7 +303,10 @@ Erneut versuchen?`,
     fileSize: 'Dateigröße',
   },
   sidebar: {
+    collapse: 'Menü einklappen',
+    expand: 'Menü ausklappen',
     logout: 'Abmelden',
+    navigation: 'Hauptnavigation',
   },
   header: {
     theme: {

@@ -325,7 +325,10 @@ Pokušati ponovo?`,
     fileSize: 'Veličina fajla',
   },
   sidebar: {
+    collapse: 'Skupi meni',
+    expand: 'Proširi meni',
     logout: 'Odjava',
+    navigation: 'Glavna navigacija',
   },
   header: {
     theme: {

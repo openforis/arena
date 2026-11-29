@@ -303,7 +303,10 @@ Para publicar sem atualizar os dados existentes, marque "Pular atualização de 
     fileSize: 'Tamanho do arquivo',
   },
   sidebar: {
+    collapse: 'Recolher o menu',
+    expand: 'Expandir o menu',
     logout: 'Sair',
+    navigation: 'Navegação principal',
   },
   header: {
     theme: {

@@ -351,7 +351,10 @@ export default {
     fileSize: 'Размер файла',
   },
   sidebar: {
+    collapse: 'Свернуть меню',
+    expand: 'Развернуть меню',
     logout: 'Выйти',
+    navigation: 'Основная навигация',
   },
   header: {
     theme: {
