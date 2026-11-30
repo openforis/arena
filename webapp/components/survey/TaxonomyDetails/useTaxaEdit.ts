@@ -31,8 +31,17 @@ export const useTaxaEdit = ({
   const [taxaCount, setTaxaCount] = useState(0)
 
   useEffect(() => {
-    if (!taxonomyUuid) return
-    API.countTaxa({ surveyId, taxonomyUuid }).then(setTaxaCount)
+    if (!taxonomyUuid) return undefined
+    let active = true
+    // the count only disables the last "move down" button: on error the button stays enabled
+    API.countTaxa({ surveyId, taxonomyUuid })
+      .then((count) => {
+        if (active) setTaxaCount(count)
+      })
+      .catch(() => undefined)
+    return () => {
+      active = false
+    }
   }, [surveyId, taxonomyUuid, taxaVersion])
 
   const onTaxaChanged = useCallback(async () => {

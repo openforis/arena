@@ -103,7 +103,10 @@ export const validateTaxon = async (
 
 // ====== UTILS
 
-const trimOrEmpty = (value: unknown): string => (A.isNil(value) ? '' : String(value).trim())
+const trimOrEmpty = (value: unknown): string => {
+  if (A.isNil(value)) return ''
+  return typeof value === 'string' ? value.trim() : JSON.stringify(value)
+}
 
 // keeps only the extra props defined in the taxonomy, without blank values
 const cleanExtraProps = ({

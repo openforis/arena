@@ -16,7 +16,7 @@ export type TaxonEditorForm = {
 
 const extraValueToString = (value: unknown): string => {
   if (value === null || value === undefined) return ''
-  return typeof value === 'object' ? JSON.stringify(value) : String(value)
+  return typeof value === 'string' ? value : JSON.stringify(value)
 }
 
 /**
