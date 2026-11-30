@@ -158,6 +158,12 @@ export default {
     qrTokenMismatch: 'No se pudo finalizar la exportación con código QR; inténtelo de nuevo',
   },
   sessionExpiredRefreshPage: 'La sesión podría haber caducado.\nIntente actualizar la página.',
+  taxonomyEdit: {
+    invalidSortBy: 'Campo de ordenación no válido: {{sortBy}}',
+    predefinedTaxonNotEditable: 'Los taxones predefinidos (Desconocido, No listado) no se pueden modificar ni eliminar',
+    publishedTaxonNotDeletable: 'Un taxón publicado no se puede eliminar',
+    taxonNotFound: 'Taxón no encontrado',
+  },
   survey: {
     nodeDefNameNotFound: 'Definición de nodo no encontrada: {{name}}',
     dataMigrationInProgress: 'Esta encuesta se está actualizando; vuelva a intentarlo en breve.',

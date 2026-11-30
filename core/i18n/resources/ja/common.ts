@@ -1200,6 +1200,25 @@ $t(common.appNameFull)
       importMissingPublishedTaxa:
         'インポートファイルに見つからなかった公開済み分類群：{{count}}件（変更せず、インポートされた分類群の後に配置）。コード：{{codes}}',
       importMissingPublishedTaxaTruncated: '$t(taxonomy.edit.importMissingPublishedTaxa)（他{{extra}}件）',
+      addTaxon: '分類群を追加',
+      deleteTaxonConfirm: '分類群 {{code}} - {{scientificName}} を削除しますか？\n$t(common.cantUndoWarning)',
+      sortTaxa: '並べ替え',
+      sortTaxaBy: {
+        code: 'コード順',
+        scientificName: '学名順',
+      },
+      sortTaxaConfirm: {
+        code: 'すべての分類群をコード順に並べ替えますか？既定の分類群（不明、リスト外）は最後に残ります。',
+        scientificName: 'すべての分類群を学名順に並べ替えますか？既定の分類群（不明、リスト外）は最後に残ります。',
+      },
+      taxonEditor: {
+        codePublished: '公開済みの分類群のコードは変更できません',
+        position: '位置',
+        title: '分類群',
+        titleNew: '新しい分類群',
+        vernacularNames: '一般名',
+        vernacularNamesPlaceholder: '名前は / で区切ります',
+      },
     },
     taxaCount: '分類群の数',
     vernacularNameLabel: '通称名ラベル',

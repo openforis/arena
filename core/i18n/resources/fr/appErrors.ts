@@ -160,6 +160,12 @@ export default {
   },
   sessionExpiredRefreshPage: `La session a peut-être expiré.
 Essayez de rafraîchir la page.`,
+  taxonomyEdit: {
+    invalidSortBy: 'Champ de tri non valide : {{sortBy}}',
+    predefinedTaxonNotEditable: 'Les taxons prédéfinis (Inconnu, Non listé) ne peuvent être ni modifiés ni supprimés',
+    publishedTaxonNotDeletable: 'Un taxon publié ne peut pas être supprimé',
+    taxonNotFound: 'Taxon introuvable',
+  },
   survey: {
     nodeDefNameNotFound: 'Définition de nœud introuvable : {{name}}',
     dataMigrationInProgress: 'Ce formulaire est en cours de mise à niveau ; veuillez réessayer sous peu.',

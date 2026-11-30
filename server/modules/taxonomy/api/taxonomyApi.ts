@@ -3,6 +3,7 @@ import type { Response as ExpressResponse, Router } from 'express'
 import { ExportFileNameGenerator } from '@common/dataExport/exportFileNameGenerator'
 import { DataImportTemplateTypes } from '@core/dataImport'
 import { FileFormats } from '@core/fileFormats'
+import SystemError, { StatusCodes } from '@core/systemError'
 import * as ObjectUtils from '../../../../core/objectUtils'
 import * as Taxon from '../../../../core/survey/taxon'
 import * as Taxonomy from '../../../../core/survey/taxonomy'
@@ -50,6 +51,20 @@ export const init = (app: Router) => {
         targetSurveyId: surveyId,
       })
       res.json({ taxonomy })
+    }
+  )
+
+  app.post(
+    '/survey/:surveyId/taxonomies/:taxonomyUuid/taxa',
+    AuthMiddleware.requireSurveyEditPermission,
+    async (req, res) => {
+      const { surveyId, taxonomyUuid } = Request.getParams(req)
+      const user = Request.getUser(req)
+      const taxon = { ...Request.getJsonParam(req, 'taxon', {}), [Taxon.keys.taxonomyUuid]: taxonomyUuid }
+
+      const result = await TaxonomyService.insertTaxon({ user, surveyId, taxon })
+
+      res.json(result)
     }
   )
 
@@ -208,6 +223,56 @@ export const init = (app: Router) => {
     }
   )
 
+  // declared before the routes with a taxon uuid
+  app.put(
+    '/survey/:surveyId/taxonomies/:taxonomyUuid/taxa/sort',
+    AuthMiddleware.requireSurveyEditPermission,
+    async (req, res) => {
+      const { surveyId, taxonomyUuid, sortBy } = Request.getParams(req)
+      const user = Request.getUser(req)
+
+      await TaxonomyService.sortTaxa({ user, surveyId, taxonomyUuid, sortBy })
+
+      Response.sendOk(res)
+    }
+  )
+
+  app.put(
+    '/survey/:surveyId/taxonomies/:taxonomyUuid/taxa/:taxonUuid',
+    AuthMiddleware.requireSurveyEditPermission,
+    async (req, res) => {
+      const { surveyId, taxonomyUuid, taxonUuid } = Request.getParams(req)
+      const user = Request.getUser(req)
+      const taxon = {
+        ...Request.getJsonParam(req, 'taxon', {}),
+        [Taxon.keys.uuid]: taxonUuid,
+        [Taxon.keys.taxonomyUuid]: taxonomyUuid,
+      }
+
+      const result = await TaxonomyService.updateTaxon({ user, surveyId, taxon })
+
+      res.json(result)
+    }
+  )
+
+  app.put(
+    '/survey/:surveyId/taxonomies/:taxonomyUuid/taxa/:taxonUuid/move',
+    AuthMiddleware.requireSurveyEditPermission,
+    async (req, res) => {
+      const { surveyId, taxonomyUuid, taxonUuid } = Request.getParams(req)
+      // index 0 is valid: getRequiredIntegerParam would reject it
+      const index = Request.getIntegerParam(req, 'index')
+      if (index === null || index < 0) {
+        throw new SystemError('appErrors:paramMustBeInteger', { param: 'index' }, StatusCodes.BAD_REQUEST)
+      }
+      const user = Request.getUser(req)
+
+      await TaxonomyService.moveTaxon({ user, surveyId, taxonomyUuid, taxonUuid, index })
+
+      Response.sendOk(res)
+    }
+  )
+
   app.post(
     '/survey/:surveyId/taxonomies/:taxonomyUuid/upload',
     AuthMiddleware.requireSurveyEditPermission,
@@ -250,6 +315,19 @@ export const init = (app: Router) => {
   )
 
   // ====== DELETE
+
+  app.delete(
+    '/survey/:surveyId/taxonomies/:taxonomyUuid/taxa/:taxonUuid',
+    AuthMiddleware.requireSurveyEditPermission,
+    async (req, res) => {
+      const { surveyId, taxonomyUuid, taxonUuid } = Request.getParams(req)
+      const user = Request.getUser(req)
+
+      await TaxonomyService.deleteTaxon({ user, surveyId, taxonomyUuid, taxonUuid })
+
+      Response.sendOk(res)
+    }
+  )
 
   app.delete(
     '/survey/:surveyId/taxonomies/:taxonomyUuid',

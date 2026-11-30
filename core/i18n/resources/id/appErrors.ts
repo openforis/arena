@@ -123,6 +123,12 @@ export default {
   },
   sessionExpiredRefreshPage: `Sesi mungkin telah berakhir.
 Coba muat ulang halaman.`,
+  taxonomyEdit: {
+    invalidSortBy: 'Kolom pengurutan tidak valid: {{sortBy}}',
+    predefinedTaxonNotEditable: 'Takson bawaan (Tidak diketahui, Tidak terdaftar) tidak dapat diubah atau dihapus',
+    publishedTaxonNotDeletable: 'Takson yang sudah dipublikasikan tidak dapat dihapus',
+    taxonNotFound: 'Takson tidak ditemukan',
+  },
   survey: {
     nodeDefNameNotFound: 'Definisi node tidak ditemukan: {{name}}',
     dataMigrationInProgress: 'Survei ini sedang ditingkatkan, silakan coba lagi sebentar lagi.',

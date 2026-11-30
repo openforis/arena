@@ -66,6 +66,37 @@ export const updateTaxonomyExtraPropDef = async ({
   return taxonomy
 }
 
+// ==== TAXA
+const getTaxaUrl = ({ surveyId, taxonomyUuid }) => `/api/survey/${surveyId}/taxonomies/${taxonomyUuid}/taxa`
+
+export const countTaxa = async ({ surveyId, taxonomyUuid, draft = true }) => {
+  const {
+    data: { count },
+  } = await axios.get(`${getTaxaUrl({ surveyId, taxonomyUuid })}/count`, { params: { draft } })
+  return count
+}
+
+// returns the validation (and the taxon when saved)
+export const insertTaxon = async ({ surveyId, taxonomyUuid, taxon }) => {
+  const { data } = await axios.post(getTaxaUrl({ surveyId, taxonomyUuid }), { taxon })
+  return data
+}
+
+// returns the validation (and the taxon when saved)
+export const updateTaxon = async ({ surveyId, taxonomyUuid, taxonUuid, taxon }) => {
+  const { data } = await axios.put(`${getTaxaUrl({ surveyId, taxonomyUuid })}/${taxonUuid}`, { taxon })
+  return data
+}
+
+export const moveTaxon = ({ surveyId, taxonomyUuid, taxonUuid, index }) =>
+  axios.put(`${getTaxaUrl({ surveyId, taxonomyUuid })}/${taxonUuid}/move`, { index })
+
+export const sortTaxa = ({ surveyId, taxonomyUuid, sortBy }) =>
+  axios.put(`${getTaxaUrl({ surveyId, taxonomyUuid })}/sort`, { sortBy })
+
+export const deleteTaxon = ({ surveyId, taxonomyUuid, taxonUuid }) =>
+  axios.delete(`${getTaxaUrl({ surveyId, taxonomyUuid })}/${taxonUuid}`)
+
 export const deleteTaxonomyIfEmpty = async ({ surveyId, taxonomyUuid }) => {
   const {
     data: { taxonomies: updatedTaxonomies },

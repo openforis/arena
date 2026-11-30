@@ -1,0 +1,30 @@
+@use '~@webapp/style/vars' as *;
+
+.taxon-editor {
+  .modal-content {
+    margin: 5vh auto auto;
+    width: 45rem;
+    max-height: 90vh;
+  }
+
+  .modal-body {
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+    overflow-y: auto;
+  }
+
+  .form-item {
+    display: grid;
+    grid-template-columns: 12rem 1fr;
+    align-items: center;
+  }
+
+  fieldset {
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+    border: 1px solid $colorOutline;
+    padding: 0.5rem 1rem;
+  }
+}

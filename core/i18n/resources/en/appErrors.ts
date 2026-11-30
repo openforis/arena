@@ -119,6 +119,12 @@ export default {
   },
   sessionExpiredRefreshPage: `Session could have expired.
 Try to refresh the page.`,
+  taxonomyEdit: {
+    invalidSortBy: 'Invalid sort field: {{sortBy}}',
+    predefinedTaxonNotEditable: 'The predefined taxa (Unknown, Unlisted) cannot be changed or deleted',
+    publishedTaxonNotDeletable: 'A published taxon cannot be deleted',
+    taxonNotFound: 'Taxon not found',
+  },
   survey: {
     nodeDefNameNotFound: 'Node definition not found: {{name}}',
     dataMigrationInProgress: 'This survey is being upgraded, please retry shortly.',

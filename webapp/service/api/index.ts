@@ -48,6 +48,12 @@ export {
   updateTaxonomy,
   updateTaxonomyExtraPropDef,
   deleteTaxonomyIfEmpty,
+  countTaxa,
+  insertTaxon,
+  updateTaxon,
+  moveTaxon,
+  sortTaxa,
+  deleteTaxon,
 } from './taxonomies'
 export {
   fetchUserGroups,

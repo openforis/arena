@@ -1206,6 +1206,25 @@ $t(common.appNameFull)
       importMissingPublishedTaxa:
         '{{count}} published taxon/taxa not found in the imported file: left unchanged, after the imported ones. Codes: {{codes}}',
       importMissingPublishedTaxaTruncated: '$t(taxonomy.edit.importMissingPublishedTaxa) (+{{extra}} more)',
+      addTaxon: 'Add taxon',
+      deleteTaxonConfirm: 'Delete the taxon {{code}} - {{scientificName}}?\n$t(common.cantUndoWarning)',
+      sortTaxa: 'Sort',
+      sortTaxaBy: {
+        code: 'By code',
+        scientificName: 'By scientific name',
+      },
+      sortTaxaConfirm: {
+        code: 'Sort all taxa by code? The predefined taxa (Unknown, Unlisted) stay at the end.',
+        scientificName: 'Sort all taxa by scientific name? The predefined taxa (Unknown, Unlisted) stay at the end.',
+      },
+      taxonEditor: {
+        codePublished: 'The code of a published taxon cannot be changed',
+        position: 'Position',
+        title: 'Taxon',
+        titleNew: 'New taxon',
+        vernacularNames: 'Vernacular names',
+        vernacularNamesPlaceholder: 'Names separated by /',
+      },
     },
     taxaCount: 'Taxa count',
     vernacularNameLabel: 'Vernacular name label',

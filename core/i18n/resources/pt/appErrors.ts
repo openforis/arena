@@ -153,6 +153,13 @@ export default {
   },
   sessionExpiredRefreshPage: `A sessão pode ter expirado.
 Tente atualizar a página.`,
+  taxonomyEdit: {
+    invalidSortBy: 'Campo de ordenação inválido: {{sortBy}}',
+    predefinedTaxonNotEditable:
+      'Os táxons predefinidos (Desconhecido, Não listado) não podem ser alterados nem excluídos',
+    publishedTaxonNotDeletable: 'Um táxon publicado não pode ser excluído',
+    taxonNotFound: 'Táxon não encontrado',
+  },
   survey: {
     nodeDefNameNotFound: 'Definição de nó não encontrada: {{name}}',
     dataMigrationInProgress: 'Esta pesquisa está sendo atualizada; tente novamente em breve.',

@@ -127,6 +127,13 @@ export default {
   },
   sessionExpiredRefreshPage: `Die Sitzung ist möglicherweise abgelaufen.
 Versuchen Sie, die Seite zu aktualisieren.`,
+  taxonomyEdit: {
+    invalidSortBy: 'Ungültiges Sortierfeld: {{sortBy}}',
+    predefinedTaxonNotEditable:
+      'Die vordefinierten Taxa (Unbekannt, Nicht gelistet) können weder geändert noch gelöscht werden',
+    publishedTaxonNotDeletable: 'Ein veröffentlichtes Taxon kann nicht gelöscht werden',
+    taxonNotFound: 'Taxon nicht gefunden',
+  },
   survey: {
     nodeDefNameNotFound: 'Knotendefinition nicht gefunden: {{name}}',
     dataMigrationInProgress: 'Diese Erhebung wird gerade aktualisiert. Versuchen Sie es in Kürze erneut.',

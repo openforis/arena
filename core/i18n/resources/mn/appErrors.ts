@@ -148,6 +148,13 @@ export default {
     qrTokenMismatch: 'QR кодтой экспортыг дуусгаж чадсангүй; дахин оролдоно уу',
   },
   sessionExpiredRefreshPage: 'Сесс дууссан байж магадгүй.\nХуудсыг сэргээж үзнэ үү.',
+  taxonomyEdit: {
+    invalidSortBy: 'Эрэмбэлэх талбар буруу байна: {{sortBy}}',
+    predefinedTaxonNotEditable:
+      'Урьдчилан тодорхойлсон таксонуудыг (Тодорхойгүй, Жагсаалтад ороогүй) өөрчлөх, устгах боломжгүй',
+    publishedTaxonNotDeletable: 'Нийтлэгдсэн таксоныг устгах боломжгүй',
+    taxonNotFound: 'Таксон олдсонгүй',
+  },
   survey: {
     nodeDefNameNotFound: 'Зангилааны тодорхойлолт олдсонгүй: {{name}}',
     dataMigrationInProgress: 'Энэ судалгааг шинэчилж байна; түр хүлээгээд дахин оролдоно уу.',

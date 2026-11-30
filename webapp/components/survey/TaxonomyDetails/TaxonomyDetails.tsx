@@ -3,6 +3,7 @@ import './TaxonomyDetails.scss'
 import classNames from 'classnames'
 
 import * as A from '@core/arena'
+import * as Taxon from '@core/survey/taxon'
 import * as Taxonomy from '@core/survey/taxonomy'
 import { ButtonBack } from '@webapp/components/buttons'
 import Table from '@webapp/components/Table/Table'
@@ -12,8 +13,11 @@ import { TestId } from '@webapp/utils/testId'
 
 import Header from './Header'
 import { State, useLocalState } from './store'
+import { TaxaTableHeaderLeft } from './TaxaTableHeaderLeft'
 import TaxaTableRow from './TaxaTableRow'
 import TaxaTableRowHeader from './TaxaTableRowHeader'
+import { TaxonEditor } from './TaxonEditor'
+import { useTaxaEdit } from './useTaxaEdit'
 
 type TaxonomyDetailsProps = {
   showClose?: boolean
@@ -30,10 +34,17 @@ const TaxonomyDetails = (props: TaxonomyDetailsProps) => {
   const canEdit = useAuthCanEditSurvey()
 
   const taxonomy = State.getTaxonomy(state)
+  const taxonomyUuid = A.isEmpty(taxonomy) ? null : Taxonomy.getUuid(taxonomy)
+
+  const taxaEdit = useTaxaEdit({
+    taxonomyUuid,
+    taxaVersion: State.getTaxaVersion(state),
+    refreshTaxonomy: Actions.refreshTaxonomy,
+  })
+  const { taxaCount, taxonEditing, onAdd, onEdit, onEditorClose, onEditorSaved, onMove, onSort, onDelete } = taxaEdit
 
   if (A.isEmpty(taxonomy)) return null
 
-  const taxonomyUuid = Taxonomy.getUuid(taxonomy)
   const vernacularLanguageCodes = Taxonomy.getVernacularLanguageCodes(taxonomy)
   const extraPropsDefsArray = Taxonomy.getExtraPropsDefsArray(taxonomy)
 
@@ -41,9 +52,10 @@ const TaxonomyDetails = (props: TaxonomyDetailsProps) => {
 
   const vernacularColumns = A.isEmpty(vernacularLanguageCodes) ? '' : `repeat(${vernacularLanguageCodes.length}, 20rem)`
   const extraPropsColumns = A.isEmpty(extraPropsDefsArray) ? '' : `repeat(${extraPropsDefsArray.length}, 15rem)`
+  const actionsColumn = canEdit ? '8rem' : '3rem'
   const gridTemplateColumns = onlyRequiredColumns
-    ? `.1fr .1fr .2fr .2fr .4fr`
-    : `4rem 15rem 15rem 20rem 30rem ${vernacularColumns} ${extraPropsColumns}`
+    ? `.1fr .1fr .2fr .2fr .4fr ${actionsColumn}`
+    : `4rem 15rem 15rem 20rem 30rem ${vernacularColumns} ${extraPropsColumns} ${actionsColumn}`
 
   return (
     <div className={classNames('taxonomy', { onlyRequiredColumns })}>
@@ -56,13 +68,37 @@ const TaxonomyDetails = (props: TaxonomyDetailsProps) => {
             moduleApiUri={`/api/survey/${surveyId}/taxonomies/${taxonomyUuid}/taxa`}
             restParams={{ draft: canEdit, taxaVersion: State.getTaxaVersion(state) }}
             gridTemplateColumns={gridTemplateColumns}
+            headerLeftComponent={TaxaTableHeaderLeft}
+            headerProps={{ onTaxaSort: onSort, onTaxonAdd: onAdd, readOnly: !canEdit }}
             rowHeaderComponent={TaxaTableRowHeader}
             rowComponent={TaxaTableRow}
             noItemsLabelKey="taxonomy.edit.taxaNotImported"
-            rowProps={{ surveyId, taxonomyUuid, vernacularLanguageCodes, extraPropsDefsArray, readOnly: !canEdit }}
+            onRowOpen={(taxon) => onEdit({ taxon, index: Taxon.getIndex(taxon) - 1 })}
+            rowProps={{
+              surveyId,
+              taxonomyUuid,
+              vernacularLanguageCodes,
+              extraPropsDefsArray,
+              readOnly: !canEdit,
+              taxaCount,
+              onEdit,
+              onMove,
+              onDelete,
+            }}
           />
         )}
       </div>
+
+      {taxonEditing && (
+        <TaxonEditor
+          index={taxonEditing.index}
+          onClose={onEditorClose}
+          onSaved={onEditorSaved}
+          readOnly={!canEdit}
+          taxon={taxonEditing.taxon}
+          taxonomy={taxonomy}
+        />
+      )}
 
       {showClose && (
         <div className="button-bar">

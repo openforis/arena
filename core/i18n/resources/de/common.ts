@@ -1230,6 +1230,26 @@ $t(common.appNameFull)
       importMissingPublishedTaxa:
         '{{count}} veröffentlichte Taxa wurden in der Importdatei nicht gefunden und unverändert hinter den importierten Taxa belassen. Codes: {{codes}}',
       importMissingPublishedTaxaTruncated: '$t(taxonomy.edit.importMissingPublishedTaxa) (+{{extra}} weitere)',
+      addTaxon: 'Taxon hinzufügen',
+      deleteTaxonConfirm: 'Taxon {{code}} - {{scientificName}} löschen?\n$t(common.cantUndoWarning)',
+      sortTaxa: 'Sortieren',
+      sortTaxaBy: {
+        code: 'Nach Code',
+        scientificName: 'Nach wissenschaftlichem Namen',
+      },
+      sortTaxaConfirm: {
+        code: 'Alle Taxa nach Code sortieren? Die vordefinierten Taxa (Unbekannt, Nicht gelistet) bleiben am Ende.',
+        scientificName:
+          'Alle Taxa nach wissenschaftlichem Namen sortieren? Die vordefinierten Taxa (Unbekannt, Nicht gelistet) bleiben am Ende.',
+      },
+      taxonEditor: {
+        codePublished: 'Der Code eines veröffentlichten Taxons kann nicht geändert werden',
+        position: 'Position',
+        title: 'Taxon',
+        titleNew: 'Neues Taxon',
+        vernacularNames: 'Trivialnamen',
+        vernacularNamesPlaceholder: 'Namen durch / getrennt',
+      },
     },
     taxaCount: 'Anzahl der Taxa',
     vernacularNameLabel: 'Bezeichnung des Trivialnamens',

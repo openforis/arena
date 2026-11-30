@@ -1293,6 +1293,26 @@ $t(common.appNameFull)
       importMissingPublishedTaxa:
         '{{count}} опубликованный таксон/таксона не найден(ы) в импортируемом файле: оставлен(ы) без изменений, после импортированных. Коды: {{codes}}',
       importMissingPublishedTaxaTruncated: '$t(taxonomy.edit.importMissingPublishedTaxa) (ещё {{extra}})',
+      addTaxon: 'Добавить таксон',
+      deleteTaxonConfirm: 'Удалить таксон {{code}} - {{scientificName}}?\n$t(common.cantUndoWarning)',
+      sortTaxa: 'Сортировать',
+      sortTaxaBy: {
+        code: 'По коду',
+        scientificName: 'По научному названию',
+      },
+      sortTaxaConfirm: {
+        code: 'Отсортировать все таксоны по коду? Предопределённые таксоны (Неизвестный, Не в списке) останутся в конце.',
+        scientificName:
+          'Отсортировать все таксоны по научному названию? Предопределённые таксоны (Неизвестный, Не в списке) останутся в конце.',
+      },
+      taxonEditor: {
+        codePublished: 'Код опубликованного таксона нельзя изменить',
+        position: 'Позиция',
+        title: 'Таксон',
+        titleNew: 'Новый таксон',
+        vernacularNames: 'Местные названия',
+        vernacularNamesPlaceholder: 'Названия через /',
+      },
     },
     taxaCount: 'Количество таксонов',
     vernacularNameLabel: 'Метка местного названия',

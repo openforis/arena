@@ -4,23 +4,42 @@ import * as A from '@core/arena'
 import { ExtraPropDef } from '@core/survey/extraPropDef'
 import * as Taxon from '@core/survey/taxon'
 import * as TaxonVernacularName from '@core/survey/taxonVernacularName'
+import { Button, ButtonIconDelete, ButtonIconEditOrView } from '@webapp/components/buttons'
 
 type TaxaTableRowProps = {
   extraPropsDefsArray: any[]
   idx: number
-  item: ArenaTaxon
+  item: ArenaTaxon & { published?: boolean }
   offset: number
+  onDelete: (params: { taxon: ArenaTaxon }) => void
+  onEdit: (params: { taxon: ArenaTaxon; index: number }) => void
+  onMove: (params: { taxon: ArenaTaxon; index: number }) => void
+  readOnly: boolean
+  taxaCount: number
   vernacularLanguageCodes: any[]
 }
 
 const TaxaTableRow = (props: TaxaTableRowProps) => {
-  const { extraPropsDefsArray, idx, offset, item: taxon, vernacularLanguageCodes } = props
+  const {
+    extraPropsDefsArray,
+    idx,
+    offset,
+    item: taxon,
+    onDelete,
+    onEdit,
+    onMove,
+    readOnly,
+    taxaCount,
+    vernacularLanguageCodes,
+  } = props
 
   const extraPropKeys = extraPropsDefsArray.map(ExtraPropDef.getName)
+  const index = idx + offset
+  const predefined = Taxon.isUnkOrUnlTaxon(taxon)
 
   return (
     <>
-      <div>{idx + offset + 1}</div>
+      <div>{index + 1}</div>
       <div>{Taxon.getCode(taxon)}</div>
       <div>{Taxon.getFamily(taxon)}</div>
       <div>{Taxon.getGenus(taxon)}</div>
@@ -36,6 +55,34 @@ const TaxaTableRow = (props: TaxaTableRowProps) => {
       {extraPropKeys.map((extraPropKey) => (
         <div key={`extra_prop_${extraPropKey}`}>{Taxon.getExtraProp(extraPropKey)(taxon)}</div>
       ))}
+      <div className="taxonomy__taxon-actions">
+        <ButtonIconEditOrView canEdit={!readOnly && !predefined} onClick={() => onEdit({ taxon, index })} />
+        {!readOnly && (
+          <>
+            <Button
+              disabled={index === 0}
+              iconName="arrowUp"
+              iconSize={14}
+              onClick={() => onMove({ taxon, index: index - 1 })}
+              showLabel={false}
+              size="small"
+              title="common.moveUp"
+              variant="text"
+            />
+            <Button
+              disabled={index >= taxaCount - 1}
+              iconName="arrowDown"
+              iconSize={14}
+              onClick={() => onMove({ taxon, index: index + 1 })}
+              showLabel={false}
+              size="small"
+              title="common.moveDown"
+              variant="text"
+            />
+            {!predefined && !taxon.published && <ButtonIconDelete onClick={() => onDelete({ taxon })} />}
+          </>
+        )}
+      </div>
     </>
   )
 }

@@ -121,6 +121,12 @@ export default {
   },
   sessionExpiredRefreshPage: `セッションの有効期限が切れた可能性があります。
 ページを更新してください。`,
+  taxonomyEdit: {
+    invalidSortBy: '無効な並べ替え項目：{{sortBy}}',
+    predefinedTaxonNotEditable: '既定の分類群（不明、リスト外）は変更も削除もできません',
+    publishedTaxonNotDeletable: '公開済みの分類群は削除できません',
+    taxonNotFound: '分類群が見つかりません',
+  },
   survey: {
     nodeDefNameNotFound: 'ノード定義が見つかりません：{{name}}',
     dataMigrationInProgress: 'この調査はアップグレード中です。しばらくしてから再度お試しください。',

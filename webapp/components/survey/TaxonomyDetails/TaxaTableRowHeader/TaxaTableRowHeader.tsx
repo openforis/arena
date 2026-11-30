@@ -36,6 +36,7 @@ const TaxaTableRowHeader = (props: TaxaTableRowHeaderProps) => {
       {extraPropKeys.map((extraPropKey) => (
         <LabelWithTooltip key={`extra_prop_header_${extraPropKey}`} label={extraPropKey} />
       ))}
+      <div />
     </>
   )
 }

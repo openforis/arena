@@ -1,0 +1,1 @@
+export { TaxaTableHeaderLeft } from './TaxaTableHeaderLeft'

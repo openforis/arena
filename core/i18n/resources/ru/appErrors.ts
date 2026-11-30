@@ -150,6 +150,12 @@ export default {
     qrTokenMismatch: 'Не удалось завершить экспорт с QR-кодом; повторите попытку',
   },
   sessionExpiredRefreshPage: 'Срок действия сеанса мог истечь.\nПопробуйте обновить страницу.',
+  taxonomyEdit: {
+    invalidSortBy: 'Недопустимое поле сортировки: {{sortBy}}',
+    predefinedTaxonNotEditable: 'Предопределённые таксоны (Неизвестный, Не в списке) нельзя изменить или удалить',
+    publishedTaxonNotDeletable: 'Опубликованный таксон нельзя удалить',
+    taxonNotFound: 'Таксон не найден',
+  },
   survey: {
     nodeDefNameNotFound: 'Определение узла не найдено: {{name}}',
     dataMigrationInProgress: 'Это анкетирование обновляется; повторите попытку через некоторое время.',

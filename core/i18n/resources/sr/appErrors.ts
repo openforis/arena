@@ -121,6 +121,12 @@ export default {
   },
   sessionExpiredRefreshPage: `Sesija je možda istekla.
 Pokušajte da osvježite stranicu.`,
+  taxonomyEdit: {
+    invalidSortBy: 'Nevažeće polje za sortiranje: {{sortBy}}',
+    predefinedTaxonNotEditable: 'Unapred definisani taksoni (Nepoznat, Nije na listi) ne mogu da se menjaju ni brišu',
+    publishedTaxonNotDeletable: 'Objavljeni takson ne može da se obriše',
+    taxonNotFound: 'Takson nije pronađen',
+  },
   survey: {
     nodeDefNameNotFound: 'Definicija čvora nije pronađena: {{name}}',
     dataMigrationInProgress: 'Ovo istraživanje se nadograđuje, molimo pokušajte ponovo uskoro.',

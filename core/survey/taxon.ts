@@ -69,6 +69,8 @@ export const getFamily: (taxon: ArenaTaxon) => string = ObjectUtils.getProp(prop
 export const getGenus: (taxon: ArenaTaxon) => string = ObjectUtils.getProp(propKeys.genus, '')
 export const getScientificName: (taxon: ArenaTaxon) => string = ObjectUtils.getProp(propKeys.scientificName, '')
 export const getPosition: (taxon: ArenaTaxon) => number | null = ObjectUtils.getProp(propKeys.position)
+// 1 based rank among the taxa of the taxonomy (set when fetching them)
+export const getIndex: (taxon: ArenaTaxon) => number = ObjectUtils.getProp(propKeys.index, 0)
 
 export const getVernacularNames = (taxon: ArenaTaxon): VernacularNamesByLang =>
   A.propOr({}, keys.vernacularNames)(taxon)
