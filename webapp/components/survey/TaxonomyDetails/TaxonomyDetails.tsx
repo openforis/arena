@@ -66,7 +66,8 @@ const TaxonomyDetails = (props: TaxonomyDetailsProps) => {
           <Table
             module="taxa"
             moduleApiUri={`/api/survey/${surveyId}/taxonomies/${taxonomyUuid}/taxa`}
-            restParams={{ draft: canEdit, taxaVersion: State.getTaxaVersion(state) }}
+            restParams={{ draft: canEdit }}
+            dataVersion={State.getTaxaVersion(state)}
             gridTemplateColumns={gridTemplateColumns}
             headerLeftComponent={TaxaTableHeaderLeft}
             headerProps={{ onTaxaSort: onSort, onTaxonAdd: onAdd, readOnly: !canEdit }}
@@ -93,6 +94,7 @@ const TaxonomyDetails = (props: TaxonomyDetailsProps) => {
         <TaxonEditor
           index={taxonEditing.index}
           onClose={onEditorClose}
+          onDelete={onDelete}
           onSaved={onEditorSaved}
           readOnly={!canEdit}
           taxon={taxonEditing.taxon}

@@ -1,6 +1,6 @@
 import './TaxonEditor.scss'
 
-import { useCallback, useState } from 'react'
+import { useCallback, useEffect, useRef, useState } from 'react'
 
 import type { ArenaTaxon, ArenaTaxonomy, ArenaValidation } from '@openforis/arena-core'
 
@@ -10,7 +10,7 @@ import * as Taxon from '@core/survey/taxon'
 import * as Taxonomy from '@core/survey/taxonomy'
 import * as Validation from '@core/validation/validation'
 import { Modal, ModalBody, ModalFooter } from '@webapp/components'
-import { ButtonCancel, ButtonSave } from '@webapp/components/buttons'
+import { ButtonCancel, ButtonDelete, ButtonSave } from '@webapp/components/buttons'
 import { FormItem, Input, NumberFormats } from '@webapp/components/form/Input'
 import ValidationFieldMessages from '@webapp/components/ValidationFieldMessages'
 import * as API from '@webapp/service/api'
@@ -21,11 +21,16 @@ import { extractGenus, formFromTaxon, TaxonEditorForm, taxonFromForm } from './t
 
 const VERNACULAR_LANGUAGE_CODE_SYNONYM = 'lat'
 
+// delay before validating the form again while editing it
+const VALIDATION_DEBOUNCE_MS = 400
+
 type TaxonEditorProps = {
   // index of the taxon in the taxonomy (0 based), null for a new taxon
   index?: number | null
   onClose: () => void
-  onSaved: () => void
+  onDelete: (params: { taxon: ArenaTaxon }) => void
+  // index: the new index of the taxon, when moved
+  onSaved: (params?: { index?: number }) => void
   readOnly?: boolean
   taxon?: ArenaTaxon | null
   taxonomy: ArenaTaxonomy
@@ -35,7 +40,7 @@ const positionFromIndex = (index: number | null | undefined) =>
   index === null || index === undefined ? null : index + 1
 
 export const TaxonEditor = (props: TaxonEditorProps) => {
-  const { index = null, onClose, onSaved, readOnly: readOnlyProp = false, taxon = null, taxonomy } = props
+  const { index = null, onClose, onDelete, onSaved, readOnly: readOnlyProp = false, taxon = null, taxonomy } = props
 
   const i18n = useI18n()
   const surveyId = useSurveyId()
@@ -47,7 +52,10 @@ export const TaxonEditor = (props: TaxonEditorProps) => {
 
   const isNew = !taxon
   const readOnly = readOnlyProp || (taxon && Taxon.isUnkOrUnlTaxon(taxon))
-  const codeReadOnly = readOnly || Boolean((taxon as { published?: boolean })?.published)
+  const published = Boolean((taxon as { published?: boolean })?.published)
+  const codeReadOnly = readOnly || published
+  // only the taxa not published yet can be deleted
+  const deletable = !readOnly && !isNew && !published
   const positionInitial = positionFromIndex(index)
 
   const [form, setForm] = useState<TaxonEditorForm>(() =>
@@ -81,25 +89,55 @@ export const TaxonEditor = (props: TaxonEditorProps) => {
   const onPositionChange = (value: string) =>
     updateForm((formPrev) => ({ ...formPrev, position: value === '' ? null : Number(value) }))
 
+  // sends the form to the server: with dryRun the taxon is only validated
+  const sendTaxon = useCallback(
+    ({ dryRun = false } = {}) => {
+      const taxonToSend = taxonFromForm({ form, taxon })
+      return isNew
+        ? API.insertTaxon({ surveyId, taxonomyUuid, taxon: taxonToSend, dryRun })
+        : API.updateTaxon({ surveyId, taxonomyUuid, taxonUuid: Taxon.getUuid(taxon), taxon: taxonToSend, dryRun })
+    },
+    [form, isNew, surveyId, taxon, taxonomyUuid]
+  )
+
+  // once errors are shown (after a save), validate the form again while it is edited
+  const validationRequestIdRef = useRef(0)
+  const validationShown = validation !== null
+  useEffect(() => {
+    if (!validationShown) return undefined
+    validationRequestIdRef.current += 1
+    const requestId = validationRequestIdRef.current
+    const timeout = setTimeout(() => {
+      sendTaxon({ dryRun: true })
+        .then((result) => {
+          // ignore the responses of outdated requests
+          if (requestId === validationRequestIdRef.current) setValidation(result.validation)
+        })
+        .catch(() => undefined)
+    }, VALIDATION_DEBOUNCE_MS)
+    return () => clearTimeout(timeout)
+  }, [sendTaxon, validationShown])
+
   const save = useCallback(async () => {
     setSaving(true)
     try {
-      const taxonToSave = taxonFromForm({ form, taxon })
-      const result = isNew
-        ? await API.insertTaxon({ surveyId, taxonomyUuid, taxon: taxonToSave })
-        : await API.updateTaxon({ surveyId, taxonomyUuid, taxonUuid: Taxon.getUuid(taxon), taxon: taxonToSave })
+      validationRequestIdRef.current += 1
+      const result = await sendTaxon()
       if (Validation.isNotValid(result.validation)) {
         setValidation(result.validation)
         return
       }
       if (!isNew && form.position && form.position !== positionInitial) {
-        await API.moveTaxon({ surveyId, taxonomyUuid, taxonUuid: Taxon.getUuid(taxon), index: form.position - 1 })
+        const indexNew = form.position - 1
+        await API.moveTaxon({ surveyId, taxonomyUuid, taxonUuid: Taxon.getUuid(taxon), index: indexNew })
+        onSaved({ index: indexNew })
+      } else {
+        onSaved()
       }
-      onSaved()
     } finally {
       setSaving(false)
     }
-  }, [form, isNew, onSaved, positionInitial, surveyId, taxon, taxonomyUuid])
+  }, [form.position, isNew, onSaved, positionInitial, sendTaxon, surveyId, taxon, taxonomyUuid])
 
   const getFieldValidation = (field: string) => (validation ? Validation.getFieldValidation(field)(validation) : null)
 
@@ -204,6 +242,7 @@ export const TaxonEditor = (props: TaxonEditorProps) => {
       </ModalBody>
       <ModalFooter>
         {!readOnlyProp && <ButtonSave disabled={!dirty || saving} onClick={save} />}
+        {deletable && <ButtonDelete disabled={saving} onClick={() => onDelete({ taxon })} />}
         <ButtonCancel onClick={onClose} />
       </ModalFooter>
     </Modal>

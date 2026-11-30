@@ -77,6 +77,35 @@ describe('Taxon edit test', () => {
     expect(Taxon.getVernacularNamesByLang('eng')(taxon).map(TaxonVernacularName.getName)).toEqual(['New one'])
   })
 
+  test('Validate taxon without saving it (dry run)', async () => {
+    const user = getContextUser()
+    const { validation: validationValid } = await TaxonEditManager.insertTaxon({
+      user,
+      surveyId,
+      taxon: newTaxonInput({ code: 'DRY/RUN', scientificName: 'Dry run' }) as ArenaTaxon,
+      dryRun: true,
+    })
+    expect(Validation.isValid(validationValid)).toBe(true)
+    const { validation: validationDuplicate } = await TaxonEditManager.insertTaxon({
+      user,
+      surveyId,
+      taxon: newTaxonInput({ code: 'NEW/ONE', scientificName: 'Dry run' }) as ArenaTaxon,
+      dryRun: true,
+    })
+    expect(getFieldErrorKeys(validationDuplicate, Taxon.propKeys.code)).toEqual([
+      Validation.messageKeys.taxonomyEdit.codeInUse,
+    ])
+    const taxon = await fetchTaxonByCode('NEW/ONE')
+    await TaxonEditManager.updateTaxon({
+      user,
+      surveyId,
+      taxon: { ...taxon, props: { ...Taxon.getProps(taxon), scientificName: 'Changed in dry run' } } as ArenaTaxon,
+      dryRun: true,
+    })
+    expect(await fetchCodes()).toEqual(['OLE/CAP', 'AFZ/QUA', 'ALB/GLA', 'NEW/ONE'])
+    expect(Taxon.getScientificName(await fetchTaxonByCode('NEW/ONE'))).toBe('Zeta nova')
+  })
+
   test('Insert taxon with duplicate or reserved code', async () => {
     const user = getContextUser()
     const { validation: validationDuplicate } = await TaxonEditManager.insertTaxon({

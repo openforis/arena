@@ -76,15 +76,15 @@ export const countTaxa = async ({ surveyId, taxonomyUuid, draft = true }) => {
   return count
 }
 
-// returns the validation (and the taxon when saved)
-export const insertTaxon = async ({ surveyId, taxonomyUuid, taxon }) => {
-  const { data } = await axios.post(getTaxaUrl({ surveyId, taxonomyUuid }), { taxon })
+// returns the validation (and the taxon when saved); with dryRun the taxon is only validated
+export const insertTaxon = async ({ surveyId, taxonomyUuid, taxon, dryRun = false }) => {
+  const { data } = await axios.post(getTaxaUrl({ surveyId, taxonomyUuid }), { taxon, dryRun })
   return data
 }
 
-// returns the validation (and the taxon when saved)
-export const updateTaxon = async ({ surveyId, taxonomyUuid, taxonUuid, taxon }) => {
-  const { data } = await axios.put(`${getTaxaUrl({ surveyId, taxonomyUuid })}/${taxonUuid}`, { taxon })
+// returns the validation (and the taxon when saved); with dryRun the taxon is only validated
+export const updateTaxon = async ({ surveyId, taxonomyUuid, taxonUuid, taxon, dryRun = false }) => {
+  const { data } = await axios.put(`${getTaxaUrl({ surveyId, taxonomyUuid })}/${taxonUuid}`, { taxon, dryRun })
   return data
 }
 

@@ -226,10 +226,15 @@ const logActivity = (
 
 /**
  * Inserts a new taxon (with its vernacular names) before the predefined (unknown / unlisted) taxa at the end of the list.
- * Nothing is inserted if the taxon is not valid: the validation is returned.
+ * Nothing is inserted if the taxon is not valid or if dryRun is true (only validation): the validation is returned.
  */
 export const insertTaxon = (
-  { user, surveyId, taxon: taxonInput }: { user: ArenaUser; surveyId: number; taxon: ArenaTaxon },
+  {
+    user,
+    surveyId,
+    taxon: taxonInput,
+    dryRun = false,
+  }: { user: ArenaUser; surveyId: number; taxon: ArenaTaxon; dryRun?: boolean },
   client: DbClient = db
 ): Promise<TaxonEditResult> =>
   client.tx(async (t) => {
@@ -246,7 +251,7 @@ export const insertTaxon = (
       }),
     } as ArenaTaxon
     const validation = await validateTaxon({ surveyId, taxon }, t)
-    if (Validation.isNotValid(validation)) {
+    if (dryRun || Validation.isNotValid(validation)) {
       return { taxon: null, validation }
     }
     await TaxonomyRepository.insertTaxa({ surveyId, taxa: [taxon], client: t })
@@ -281,10 +286,15 @@ const checkPublishedVernacularNamesNotDeleted = async (
 /**
  * Updates the props and the vernacular names of a taxon.
  * The code of a published taxon and the predefined taxa (unknown / unlisted) cannot be changed.
- * Nothing is updated if the taxon is not valid: the validation is returned.
+ * Nothing is updated if the taxon is not valid or if dryRun is true (only validation): the validation is returned.
  */
 export const updateTaxon = (
-  { user, surveyId, taxon: taxonInput }: { user: ArenaUser; surveyId: number; taxon: ArenaTaxon },
+  {
+    user,
+    surveyId,
+    taxon: taxonInput,
+    dryRun = false,
+  }: { user: ArenaUser; surveyId: number; taxon: ArenaTaxon; dryRun?: boolean },
   client: DbClient = db
 ): Promise<TaxonEditResult> =>
   client.tx(async (t) => {
@@ -333,7 +343,7 @@ export const updateTaxon = (
         key: Validation.messageKeys.taxonomyEdit.vernacularNamePublishedDeleted,
       })
     }
-    if (Validation.isNotValid(validation)) {
+    if (dryRun || Validation.isNotValid(validation)) {
       return { taxon: null, validation }
     }
     if (deletedVernacularNameUuids.length > 0) {

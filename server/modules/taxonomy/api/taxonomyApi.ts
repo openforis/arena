@@ -58,11 +58,11 @@ export const init = (app: Router) => {
     '/survey/:surveyId/taxonomies/:taxonomyUuid/taxa',
     AuthMiddleware.requireSurveyEditPermission,
     async (req, res) => {
-      const { surveyId, taxonomyUuid } = Request.getParams(req)
+      const { surveyId, taxonomyUuid, dryRun = false } = Request.getParams(req)
       const user = Request.getUser(req)
       const taxon = { ...Request.getJsonParam(req, 'taxon', {}), [Taxon.keys.taxonomyUuid]: taxonomyUuid }
 
-      const result = await TaxonomyService.insertTaxon({ user, surveyId, taxon })
+      const result = await TaxonomyService.insertTaxon({ user, surveyId, taxon, dryRun })
 
       res.json(result)
     }
@@ -241,7 +241,7 @@ export const init = (app: Router) => {
     '/survey/:surveyId/taxonomies/:taxonomyUuid/taxa/:taxonUuid',
     AuthMiddleware.requireSurveyEditPermission,
     async (req, res) => {
-      const { surveyId, taxonomyUuid, taxonUuid } = Request.getParams(req)
+      const { surveyId, taxonomyUuid, taxonUuid, dryRun = false } = Request.getParams(req)
       const user = Request.getUser(req)
       const taxon = {
         ...Request.getJsonParam(req, 'taxon', {}),
@@ -249,7 +249,7 @@ export const init = (app: Router) => {
         [Taxon.keys.taxonomyUuid]: taxonomyUuid,
       }
 
-      const result = await TaxonomyService.updateTaxon({ user, surveyId, taxon })
+      const result = await TaxonomyService.updateTaxon({ user, surveyId, taxon, dryRun })
 
       res.json(result)
     }
