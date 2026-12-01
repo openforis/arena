@@ -52,7 +52,7 @@ const TaxonomyDetails = (props: TaxonomyDetailsProps) => {
 
   const vernacularColumns = A.isEmpty(vernacularLanguageCodes) ? '' : `repeat(${vernacularLanguageCodes.length}, 20rem)`
   const extraPropsColumns = A.isEmpty(extraPropsDefsArray) ? '' : `repeat(${extraPropsDefsArray.length}, 15rem)`
-  const actionsColumn = canEdit ? '8rem' : '3rem'
+  const actionsColumn = canEdit ? '9rem' : '3rem'
   const gridTemplateColumns = onlyRequiredColumns
     ? `.1fr .1fr .2fr .2fr .4fr ${actionsColumn}`
     : `4rem 15rem 15rem 20rem 30rem ${vernacularColumns} ${extraPropsColumns} ${actionsColumn}`

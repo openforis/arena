@@ -41,6 +41,8 @@
   .taxonomy__table-container {
     align-self: stretch;
     width: calc(100vw - 260px);
+    // the grid row can shrink: the table content scrolls instead of growing with the rows
+    min-height: 0;
 
     .table {
       align-self: start;
@@ -76,6 +78,61 @@
   align-items: center;
   justify-content: flex-start;
   width: 100%;
+}
+
+// wide tables (vernacular names / extra props columns): the content scrolls in both directions,
+// the header stays at the top and the actions column stays visible on the right
+.taxonomy:not(.onlyRequiredColumns) .taxonomy__table-container .table .table__content {
+  overflow: auto;
+
+  .table__row-header {
+    position: sticky;
+    top: 0;
+    z-index: 2;
+    padding-right: 0;
+    // overflow hidden would keep its last cell from sticking to the right
+    overflow: visible;
+  }
+
+  .table__rows {
+    position: static;
+    overflow: visible;
+    height: auto;
+  }
+
+  .table__row-header,
+  .table__row {
+    width: max-content;
+    min-width: 100%;
+  }
+
+  .table__row-header > :last-child,
+  .table__row > .taxonomy__taxon-actions {
+    position: sticky;
+    right: 0;
+    z-index: 1;
+    align-self: stretch;
+    justify-self: stretch;
+    border-left: $tableRowBorder;
+    max-width: none;
+  }
+
+  // continues the header accent line (its right end color)
+  .table__row-header > :last-child {
+    background:
+      linear-gradient($colorSuccess, $colorSuccess) bottom / 100% 2px no-repeat,
+      $colorPrimaryContainerLow;
+  }
+
+  // opaque background: the scrolled cells pass under it
+  .table__row > .taxonomy__taxon-actions {
+    padding-left: 0.5rem;
+    background: $colorSurface;
+  }
+
+  .table__row.hoverable:hover > .taxonomy__taxon-actions {
+    background: linear-gradient($tableRowHoverBackground, $tableRowHoverBackground), $colorSurface;
+  }
 }
 
 .taxonomy__taxa-header-left {
