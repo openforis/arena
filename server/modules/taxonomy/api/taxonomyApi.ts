@@ -128,6 +128,7 @@ export const init = (app: Router) => {
         offset = 0,
         includeUnlUnk = false,
         includeVerancularNameIfSingle = false,
+        vernacularNamesPublished = false,
       } = Request.getParams(req)
 
       const commonParams = {
@@ -148,7 +149,12 @@ export const init = (app: Router) => {
           list = await TaxonomyService.findTaxaByScientificName(commonParams)
         }
       } else {
-        list = await TaxonomyService.fetchTaxaWithVernacularNames({ ...commonParams, limit, offset })
+        list = await TaxonomyService.fetchTaxaWithVernacularNames({
+          ...commonParams,
+          limit,
+          offset,
+          vernacularNamesPublished,
+        })
       }
 
       res.json({ list })

@@ -17,7 +17,8 @@ import * as API from '@webapp/service/api'
 import { useSurveyId } from '@webapp/store/survey'
 import { useI18n } from '@webapp/store/system'
 
-import { extractGenus, formFromTaxon, TaxonEditorForm, taxonFromForm } from './taxonEditorForm'
+import { extractGenus, formFromTaxon, TaxonEditorForm, taxonFromForm, VernacularNameFormItem } from './taxonEditorForm'
+import { VernacularNamesEditor } from './VernacularNamesEditor'
 
 const VERNACULAR_LANGUAGE_CODE_SYNONYM = 'lat'
 
@@ -80,8 +81,8 @@ export const TaxonEditor = (props: TaxonEditorProps) => {
       return { ...formPrev, scientificName, genus: genusSynced ? extractGenus(scientificName) : formPrev.genus }
     })
 
-  const onVernacularNamesChange = (lang: string) => (value: string) =>
-    updateForm((formPrev) => ({ ...formPrev, vernacularNames: { ...formPrev.vernacularNames, [lang]: value } }))
+  const onVernacularNamesChange = (lang: string) => (items: VernacularNameFormItem[]) =>
+    updateForm((formPrev) => ({ ...formPrev, vernacularNames: { ...formPrev.vernacularNames, [lang]: items } }))
 
   const onExtraChange = (key: string) => (value: string) =>
     updateForm((formPrev) => ({ ...formPrev, extra: { ...formPrev.extra, [key]: value } }))
@@ -92,7 +93,7 @@ export const TaxonEditor = (props: TaxonEditorProps) => {
   // sends the form to the server: with dryRun the taxon is only validated
   const sendTaxon = useCallback(
     ({ dryRun = false } = {}) => {
-      const taxonToSend = taxonFromForm({ form, taxon })
+      const taxonToSend = taxonFromForm({ form })
       return isNew
         ? API.insertTaxon({ surveyId, taxonomyUuid, taxon: taxonToSend, dryRun })
         : API.updateTaxon({ surveyId, taxonomyUuid, taxonUuid: Taxon.getUuid(taxon), taxon: taxonToSend, dryRun })
@@ -207,11 +208,10 @@ export const TaxonEditor = (props: TaxonEditorProps) => {
                     : getLanguageISO639part2Label(lang)
                 } (${lang})`}
               >
-                <Input
+                <VernacularNamesEditor
+                  items={form.vernacularNames[lang]}
                   onChange={onVernacularNamesChange(lang)}
-                  placeholder="taxonomy.edit.taxonEditor.vernacularNamesPlaceholder"
                   readOnly={readOnly}
-                  value={form.vernacularNames[lang]}
                 />
               </FormItem>
             ))}

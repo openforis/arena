@@ -439,6 +439,7 @@ export const fetchTaxaWithVernacularNames = async (
     backup = false,
     limit = null,
     offset = 0,
+    vernacularNamesPublished = false,
   }: {
     surveyId: number
     taxonomyUuid?: string
@@ -448,6 +449,8 @@ export const fetchTaxaWithVernacularNames = async (
     backup?: boolean
     limit?: number | null
     offset?: number
+    // adds a published flag to each vernacular name (taxonomy editor)
+    vernacularNamesPublished?: boolean
   },
   client: DbClient = db
 ) => {
@@ -480,7 +483,9 @@ export const fetchTaxaWithVernacularNames = async (
           array_agg(
             json_build_object(
               '${TaxonVernacularName.keys.uuid}', vn.uuid,
-              '${TaxonVernacularName.keys.props}', vn.props${draft ? ' || vn.props_draft' : ''}
+              '${TaxonVernacularName.keys.props}', vn.props${draft ? ' || vn.props_draft' : ''}${
+                vernacularNamesPublished ? `, 'published', vn.props <> '{}'::jsonb` : ''
+              }
             )
           ) as names
         FROM ${Schemata.getSchemaSurvey(surveyId)}.taxon_vernacular_name vn

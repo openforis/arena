@@ -2,14 +2,23 @@ import type { ArenaTaxon, ArenaVernacularName } from '@openforis/arena-core'
 
 import * as Taxon from '@core/survey/taxon'
 import * as TaxonVernacularName from '@core/survey/taxonVernacularName'
+import { uuidv4 } from '@core/uuid'
+
+// a vernacular name in the form: uuid of the stored name (undefined for a new one)
+export type VernacularNameFormItem = {
+  key: string
+  uuid?: string
+  name: string
+  published?: boolean
+}
 
 export type TaxonEditorForm = {
   code: string
   family: string
   genus: string
   scientificName: string
-  // names of each language joined with the names separator
-  vernacularNames: Record<string, string>
+  // names of each language
+  vernacularNames: Record<string, VernacularNameFormItem[]>
   extra: Record<string, string>
   position: number | null
 }
@@ -33,13 +42,18 @@ export const formFromTaxon = ({
   vernacularLanguageCodes: string[]
   extraPropKeys: string[]
 }): TaxonEditorForm => {
-  const vernacularNames: Record<string, string> = {}
+  const vernacularNames: Record<string, VernacularNameFormItem[]> = {}
   for (const lang of vernacularLanguageCodes) {
-    vernacularNames[lang] = taxon
-      ? Taxon.getVernacularNamesByLang(lang)(taxon)
-          .map(TaxonVernacularName.getName)
-          .join(TaxonVernacularName.NAMES_SEPARATOR)
-      : ''
+    const names = taxon ? Taxon.getVernacularNamesByLang(lang)(taxon) : []
+    vernacularNames[lang] = names.map((vernacularName) => {
+      const uuid = TaxonVernacularName.getUuid(vernacularName)
+      return {
+        key: uuid,
+        uuid,
+        name: TaxonVernacularName.getName(vernacularName),
+        published: Boolean((vernacularName as { published?: boolean }).published),
+      }
+    })
   }
   const extra: Record<string, string> = {}
   for (const key of extraPropKeys) {
@@ -56,35 +70,26 @@ export const formFromTaxon = ({
   }
 }
 
-// keeps the uuids of the existing names, matched by position in the list
-const toVernacularNames = ({
-  lang,
-  text,
-  existingNames,
-}: {
-  lang: string
-  text: string
-  existingNames: ArenaVernacularName[]
-}): ArenaVernacularName[] =>
-  text
-    .split('/')
-    .map((name) => name.trim())
-    .filter((name) => name.length > 0)
-    .map((name, index) => {
-      const existingName = existingNames[index]
-      return existingName
-        ? { ...existingName, props: { ...existingName.props, name } }
-        : TaxonVernacularName.newTaxonVernacularName(lang, name)
+// a new, empty vernacular name
+export const newVernacularNameFormItem = (): VernacularNameFormItem => ({ key: uuidv4(), name: '' })
+
+// the stored names keep their uuid; blank names are ignored
+const toVernacularNames = ({ lang, items }: { lang: string; items: VernacularNameFormItem[] }): ArenaVernacularName[] =>
+  items
+    .map(({ uuid, name }) => ({ uuid, name: name.trim() }))
+    .filter(({ name }) => name.length > 0)
+    .map(({ uuid, name }) => {
+      const vernacularName = TaxonVernacularName.newTaxonVernacularName(lang, name)
+      return uuid ? { ...vernacularName, uuid } : vernacularName
     })
 
 /**
  * Creates the taxon to send to the server from the form values.
  */
-export const taxonFromForm = ({ form, taxon }: { form: TaxonEditorForm; taxon: ArenaTaxon | null }) => {
+export const taxonFromForm = ({ form }: { form: TaxonEditorForm }) => {
   const vernacularNames: Record<string, ArenaVernacularName[]> = {}
-  for (const [lang, text] of Object.entries(form.vernacularNames)) {
-    const existingNames = taxon ? Taxon.getVernacularNamesByLang(lang)(taxon) : []
-    vernacularNames[lang] = toVernacularNames({ lang, text, existingNames })
+  for (const [lang, items] of Object.entries(form.vernacularNames)) {
+    vernacularNames[lang] = toVernacularNames({ lang, items })
   }
   return {
     props: {

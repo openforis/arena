@@ -66,7 +66,7 @@ const TaxonomyDetails = (props: TaxonomyDetailsProps) => {
           <Table
             module="taxa"
             moduleApiUri={`/api/survey/${surveyId}/taxonomies/${taxonomyUuid}/taxa`}
-            restParams={{ draft: canEdit }}
+            restParams={{ draft: canEdit, vernacularNamesPublished: canEdit }}
             dataVersion={State.getTaxaVersion(state)}
             gridTemplateColumns={gridTemplateColumns}
             headerLeftComponent={TaxaTableHeaderLeft}
