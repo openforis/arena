@@ -13,19 +13,22 @@ export const useUpdateTaxonomyExtraPropDef = ({ setState }) => {
 
   return useCallback(
     async ({ taxonomyUuid, propName, extraPropDef = null, deleted = false }) => {
-      const taxonomy = await API.updateTaxonomyExtraPropDef({
-        surveyId,
-        taxonomyUuid,
-        propName,
-        extraPropDef,
-        deleted,
-      })
-
-      await refreshTaxonomy({ taxonomyUuid })
-
-      dispatch(SurveyActions.surveyTaxonomyUpdated(taxonomy))
-      dispatch(SurveyActions.metaUpdated())
+      try {
+        const taxonomy = await API.updateTaxonomyExtraPropDef({
+          surveyId,
+          taxonomyUuid,
+          propName,
+          extraPropDef,
+          deleted,
+        })
+        dispatch(SurveyActions.surveyTaxonomyUpdated(taxonomy))
+        dispatch(SurveyActions.metaUpdated())
+      } catch {
+        // e.g. a reserved extra prop name: the error is shown by the service errors notification
+      } finally {
+        await refreshTaxonomy({ taxonomyUuid })
+      }
     },
-    [refreshTaxonomy, surveyId]
+    [dispatch, refreshTaxonomy, surveyId]
   )
 }

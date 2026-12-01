@@ -117,6 +117,38 @@ const CategoryDetails = (props: CategoryDetailsProps) => {
   }
   const convertToSimpleCategoryMenuItem = getConvertToSimpleCategoryMenuItem()
 
+  // the advanced functions menu contains only the conversions of the category type
+  const advancedFunctionsMenuItems = [
+    ...(Category.isReportingData(category)
+      ? []
+      : [
+          {
+            key: 'convert-to-report-data-category',
+            label: 'categoryEdit.convertToReportingDataCategory.buttonLabel',
+            onClick: () => Actions.convertToReportingDataCategory({ categoryUuid, onCategoryUpdate }),
+          },
+        ]),
+    ...(isSamplingPointData || samplingPointDataCategory
+      ? []
+      : [
+          {
+            key: 'convert-to-sampling-point-data-category',
+            label: 'categoryEdit.convertToSamplingPointDataCategory.buttonLabel',
+            onClick: () => confirmConvertCategory('samplingPointData'),
+          },
+        ]),
+    ...(hasLocationExtraProp
+      ? []
+      : [
+          {
+            key: 'convert-to-geopackage-category',
+            label: 'categoryEdit.convertToGeoPackageCategory.buttonLabel',
+            onClick: () => confirmConvertCategory('geoPackage'),
+          },
+        ]),
+    ...(convertToSimpleCategoryMenuItem ? [convertToSimpleCategoryMenuItem] : []),
+  ]
+
   return (
     <>
       <div className="category">
@@ -155,6 +187,7 @@ const CategoryDetails = (props: CategoryDetailsProps) => {
           </div>
 
           <div className="category__header-column category__header-column-actions">
+            {/* actions on the whole list of items (files) */}
             <div className="row">
               {!readOnly && (
                 <>
@@ -194,50 +227,8 @@ const CategoryDetails = (props: CategoryDetailsProps) => {
                     )}
                     variant="outlined"
                   />
-                  <ButtonMenu
-                    iconName="settings"
-                    iconSize={16}
-                    items={[
-                      ...(!Category.isReportingData(category)
-                        ? [
-                            {
-                              key: 'convert-to-report-data-category',
-                              label: 'categoryEdit.convertToReportingDataCategory.buttonLabel',
-                              onClick: () => Actions.convertToReportingDataCategory({ categoryUuid, onCategoryUpdate }),
-                            },
-                          ]
-                        : []),
-                      ...(!isSamplingPointData && !samplingPointDataCategory
-                        ? [
-                            {
-                              key: 'convert-to-sampling-point-data-category',
-                              label: 'categoryEdit.convertToSamplingPointDataCategory.buttonLabel',
-                              onClick: () => confirmConvertCategory('samplingPointData'),
-                            },
-                          ]
-                        : []),
-                      ...(!hasLocationExtraProp
-                        ? [
-                            {
-                              key: 'convert-to-geopackage-category',
-                              label: 'categoryEdit.convertToGeoPackageCategory.buttonLabel',
-                              onClick: () => confirmConvertCategory('geoPackage'),
-                            },
-                          ]
-                        : []),
-                      ...(convertToSimpleCategoryMenuItem ? [convertToSimpleCategoryMenuItem] : []),
-                      {
-                        key: 'extra-props-editor',
-                        label: 'extraProp.editor.title',
-                        onClick: Actions.toggleEditExtraPropertiesPanel,
-                      },
-                    ]}
-                  />
                 </>
               )}
-            </div>
-
-            <div className="row">
               <ButtonMenuExport
                 className="export-btn"
                 excelExportDisabled={excelExportDisabled}
@@ -259,18 +250,39 @@ const CategoryDetails = (props: CategoryDetailsProps) => {
               )}
             </div>
 
-            {!readOnly && isSamplingPointData && hasLocationExtraProp && (
+            {/* tools editing the category */}
+            {!readOnly && (
               <div className="row">
                 <Button
-                  className="generate-whisp-btn"
-                  iconAlt="Whisp"
-                  iconHeight={20}
-                  iconSrc="/img/of_whisp_icon.png"
-                  iconWidth={20}
-                  label="categoryEdit.generateSamplingPointDataWhisp.buttonLabel"
-                  onClick={Actions.generateSamplingPointDataWhisp}
+                  className="extra-props-btn"
+                  iconName="list"
+                  iconSize={16}
+                  label="extraProp.label_other"
+                  onClick={Actions.toggleEditExtraPropertiesPanel}
                   variant="outlined"
                 />
+                {advancedFunctionsMenuItems.length > 0 && (
+                  <ButtonMenu
+                    className="advanced-functions-btn"
+                    iconName="settings"
+                    iconSize={16}
+                    items={advancedFunctionsMenuItems}
+                    label="common.advancedFunctions"
+                    variant="outlined"
+                  />
+                )}
+                {isSamplingPointData && hasLocationExtraProp && (
+                  <Button
+                    className="generate-whisp-btn"
+                    iconAlt="Whisp"
+                    iconHeight={20}
+                    iconSrc="/img/of_whisp_icon.png"
+                    iconWidth={20}
+                    label="categoryEdit.generateSamplingPointDataWhisp.buttonLabel"
+                    onClick={Actions.generateSamplingPointDataWhisp}
+                    variant="outlined"
+                  />
+                )}
               </div>
             )}
 

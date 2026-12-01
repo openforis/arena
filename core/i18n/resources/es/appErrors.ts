@@ -158,6 +158,17 @@ export default {
     qrTokenMismatch: 'No se pudo finalizar la exportación con código QR; inténtelo de nuevo',
   },
   sessionExpiredRefreshPage: 'La sesión podría haber caducado.\nIntente actualizar la página.',
+  taxonomyEdit: {
+    vernacularLanguagePublishedInUse:
+      'No se puede quitar el idioma {{lang}}: lo usan {{count}} nombre(s) vernáculo(s) publicado(s)',
+    extraPropNameReserved:
+      'El nombre de propiedad adicional "{{name}}" está reservado: es una columna del archivo de taxones (code, family, genus, scientific_name) o un código de idioma',
+    vernacularLanguageInUse: 'No se puede quitar el idioma {{lang}}: lo usan {{count}} nombre(s) vernáculo(s)',
+    invalidSortBy: 'Campo de ordenación no válido: {{sortBy}}',
+    predefinedTaxonNotEditable: 'Los taxones predefinidos (Desconocido, No listado) no se pueden modificar ni eliminar',
+    publishedTaxonNotDeletable: 'Un taxón publicado no se puede eliminar',
+    taxonNotFound: 'Taxón no encontrado',
+  },
   survey: {
     nodeDefNameNotFound: 'Definición de nodo no encontrada: {{name}}',
     dataMigrationInProgress: 'Esta encuesta se está actualizando; vuelva a intentarlo en breve.',

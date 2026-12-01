@@ -3,6 +3,8 @@
 .taxonomy {
   display: grid;
   grid-template-rows: auto 1fr 3rem;
+  // the grid column can shrink: wide tables scroll inside it instead of widening the page
+  grid-template-columns: minmax(0, 1fr);
   align-items: center;
   height: 100%;
 
@@ -10,9 +12,26 @@
     display: flex;
     flex-direction: column;
 
-    .row {
+    // fields of the taxonomy on the left, actions on the whole list of taxa (import / export) on the right
+    .taxonomy__header-content {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 1rem 2rem;
+      padding: 0.5rem 0;
+    }
+
+    .taxonomy__header-fields {
+      display: flex;
+      flex-direction: column;
+      gap: 0.5rem;
+    }
+
+    .taxonomy__header-actions {
       display: flex;
       align-items: center;
+      flex-wrap: wrap;
       gap: 1rem;
     }
 
@@ -20,27 +39,40 @@
     .labels-editor.with-label {
       display: flex;
       height: inherit;
-      width: 40rem;
 
       .form-label,
       .labels-editor-label {
         display: flex;
         justify-content: flex-end;
         white-space: nowrap;
-        width: 15rem;
+        width: 11rem;
       }
+    }
 
-      .form-input-container,
+    .form-item .form-input-container {
+      width: 20rem;
+    }
+
+    // the description is a text area, wider than the name
+    .labels-editor.with-label {
       .labels-editor__labels,
       .labels-editor__label {
-        width: 20rem;
+        width: 32rem;
+      }
+
+      .form-input-container {
+        width: 100%;
       }
     }
   }
 
   .taxonomy__table-container {
     align-self: stretch;
-    width: calc(100vw - 260px);
+    // the page width: wide tables scroll inside it
+    width: 100%;
+    min-width: 0;
+    // the grid row can shrink: the table content scrolls instead of growing with the rows
+    min-height: 0;
 
     .table {
       align-self: start;
@@ -69,4 +101,72 @@
       width: 100%;
     }
   }
+}
+
+.taxonomy__taxon-actions {
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+  width: 100%;
+}
+
+// wide tables (vernacular names / extra props columns): the content scrolls in both directions,
+// the header stays at the top and the actions column stays visible on the right
+.taxonomy:not(.onlyRequiredColumns) .taxonomy__table-container .table .table__content {
+  overflow: auto;
+
+  .table__row-header {
+    position: sticky;
+    top: 0;
+    z-index: 2;
+    padding-right: 0;
+    // overflow hidden would keep its last cell from sticking to the right
+    overflow: visible;
+  }
+
+  .table__rows {
+    position: static;
+    overflow: visible;
+    height: auto;
+  }
+
+  .table__row-header,
+  .table__row {
+    width: max-content;
+    min-width: 100%;
+  }
+
+  .table__row-header > :last-child,
+  .table__row > .taxonomy__taxon-actions {
+    position: sticky;
+    right: 0;
+    z-index: 1;
+    align-self: stretch;
+    justify-self: stretch;
+    border-left: $tableRowBorder;
+    max-width: none;
+  }
+
+  // continues the header accent line (its right end color)
+  .table__row-header > :last-child {
+    background:
+      linear-gradient($colorSuccess, $colorSuccess) bottom / 100% 2px no-repeat,
+      $colorPrimaryContainerLow;
+  }
+
+  // opaque background: the scrolled cells pass under it
+  .table__row > .taxonomy__taxon-actions {
+    padding-left: 0.5rem;
+    background: $colorSurface;
+  }
+
+  .table__row.hoverable:hover > .taxonomy__taxon-actions {
+    background: linear-gradient($tableRowHoverBackground, $tableRowHoverBackground), $colorSurface;
+  }
+}
+
+.taxonomy__taxa-header-left {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
 }

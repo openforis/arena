@@ -8,6 +8,7 @@ export const keys = {
   taxonomy: 'taxonomy',
   taxaVersion: 'taxaVersion',
   editingExtraPropDefs: 'editingExtraPropDefs',
+  editingVernacularLanguages: 'editingVernacularLanguages',
 }
 
 // ==== CREATE
@@ -22,6 +23,7 @@ export const getTaxonomy = A.prop(keys.taxonomy)
 export const getTaxaVersion = A.prop(keys.taxaVersion)
 export const isTaxonomyEmpty = (state) => Taxonomy.isEmpty(getTaxonomy(state))
 export const isEditingExtraPropDefs = A.propOr(false, keys.editingExtraPropDefs)
+export const isEditingVernacularLanguages = A.propOr(false, keys.editingVernacularLanguages)
 
 // ==== UPDATE
 export const assocDeleted = A.assoc(keys.deleted, true)
@@ -35,3 +37,4 @@ export const assocTaxonomyProp = ({ key, value }) =>
   )
 
 export const assocEditingExtraPropDefs = A.assoc(keys.editingExtraPropDefs)
+export const assocEditingVernacularLanguages = A.assoc(keys.editingVernacularLanguages)

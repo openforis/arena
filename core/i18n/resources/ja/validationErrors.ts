@@ -219,6 +219,10 @@ export default {
   },
 
   taxonomyEdit: {
+    codeInUse: 'コード{{value}}は別の分類群で使用されています',
+    codeReserved: 'コード{{value}}は既定の分類群用に予約されています',
+    scientificNameInUse: '学名{{value}}は別の分類群で使用されています',
+    vernacularNamePublishedDeleted: '公開済みの一般名は削除できません',
     codeChangedAfterPublishing: `公開済みのコードが変更されました：「{{oldCode}}」→「{{newCode}}」`,
     codeDuplicate: 'コード{{value}}が重複しています。$t(validationErrors:rowsDuplicate)',
     codeRequired: 'コードは必須です',

@@ -223,6 +223,10 @@ export default {
   },
 
   taxonomyEdit: {
+    codeInUse: 'Код {{value}} уже используется другим таксоном',
+    codeReserved: 'Код {{value}} зарезервирован для предопределённых таксонов',
+    scientificNameInUse: 'Научное название {{value}} уже используется другим таксоном',
+    vernacularNamePublishedDeleted: 'Опубликованные местные названия нельзя удалить',
     codeChangedAfterPublishing: `Опубликованный код изменился: '{{oldCode}}' => '{{newCode}}'`,
     codeDuplicate: 'Дублирующий код {{value}}; $t(validationErrors:rowsDuplicate)',
     codeRequired: 'Код обязателен',

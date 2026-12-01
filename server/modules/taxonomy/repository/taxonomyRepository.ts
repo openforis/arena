@@ -17,6 +17,8 @@ import {
   updateSurveySchemaTableProp,
 } from '../../survey/repository/surveySchemaRepositoryUtils'
 
+export type TaxonOrderInfo = { uuid: string; code: string; scientificName: string; position: number | null }
+
 const searchTypes = {
   equals: 'equals',
   includes: 'includes',
@@ -204,6 +206,46 @@ export const cloneTaxonomyFromSurvey = async (
 }
 
 // ============== READ
+
+/**
+ * Fetches uuid, code, scientific name and position (draft) of the taxa of a taxonomy, in their current order.
+ */
+export const fetchTaxaOrderInfo = (
+  { surveyId, taxonomyUuid }: { surveyId: number; taxonomyUuid: string },
+  client: DbClient = db
+): Promise<TaxonOrderInfo[]> =>
+  client.map(
+    `SELECT t.uuid,
+       ${DbUtils.getPropColCombined(Taxon.propKeys.code, true, 't.')} AS code,
+       ${DbUtils.getPropColCombined(Taxon.propKeys.scientificName, true, 't.')} AS scientific_name,
+       (${DbUtils.getPropColCombined(Taxon.propKeys.position, true, 't.')})::integer AS position
+     FROM ${Schemata.getSchemaSurvey(surveyId)}.taxon t
+     WHERE t.taxonomy_uuid = $1
+     ORDER BY ${getTaxaOrderBy(true)}`,
+    [taxonomyUuid],
+    (row) => ({ uuid: row.uuid, code: row.code, scientificName: row.scientific_name, position: row.position })
+  )
+
+/**
+ * Checks if another taxon of the same taxonomy has the specified code (case insensitive).
+ */
+export const existsOtherTaxonWithCode = (
+  {
+    surveyId,
+    taxonomyUuid,
+    taxonUuid,
+    code,
+  }: { surveyId: number; taxonomyUuid: string; taxonUuid: string; code: string },
+  client: DbClient = db
+) =>
+  client.one(
+    `SELECT EXISTS (
+      SELECT 1 FROM ${Schemata.getSchemaSurvey(surveyId)}.taxon
+      WHERE taxonomy_uuid = $1 AND uuid <> $2 AND upper((props || props_draft)->>'${Taxon.propKeys.code}') = upper($3)
+    )`,
+    [taxonomyUuid, taxonUuid, code],
+    (row) => row.exists
+  )
 
 export const fetchTaxonomyByUuid = (surveyId: number, uuid: string, draft: boolean = false, client: DbClient = db) =>
   client.one(
@@ -397,6 +439,7 @@ export const fetchTaxaWithVernacularNames = async (
     backup = false,
     limit = null,
     offset = 0,
+    vernacularNamesPublished = false,
   }: {
     surveyId: number
     taxonomyUuid?: string
@@ -406,6 +449,8 @@ export const fetchTaxaWithVernacularNames = async (
     backup?: boolean
     limit?: number | null
     offset?: number
+    // adds a published flag to each vernacular name (taxonomy editor)
+    vernacularNamesPublished?: boolean
   },
   client: DbClient = db
 ) => {
@@ -438,7 +483,9 @@ export const fetchTaxaWithVernacularNames = async (
           array_agg(
             json_build_object(
               '${TaxonVernacularName.keys.uuid}', vn.uuid,
-              '${TaxonVernacularName.keys.props}', vn.props${draft ? ' || vn.props_draft' : ''}
+              '${TaxonVernacularName.keys.props}', vn.props${draft ? ' || vn.props_draft' : ''}${
+                vernacularNamesPublished ? `, 'published', vn.props <> '{}'::jsonb` : ''
+              }
             )
           ) as names
         FROM ${Schemata.getSchemaSurvey(surveyId)}.taxon_vernacular_name vn
@@ -840,6 +887,50 @@ export const fetchPublishedVernacularNameUuids = (
     (row) => row.uuid
   )
 
+/**
+ * Returns the uuids of the published vernacular names among the specified ones.
+ */
+export const fetchPublishedVernacularNameUuidsAmong = (
+  { surveyId, vernacularNameUuids }: { surveyId: number; vernacularNameUuids: string[] },
+  client: DbClient = db
+): Promise<string[]> =>
+  client.map(
+    `SELECT vn.uuid
+     FROM ${Schemata.getSchemaSurvey(surveyId)}.taxon_vernacular_name vn
+     WHERE vn.uuid = ANY($1::uuid[])
+       AND vn.props <> '{}'::jsonb`,
+    [vernacularNameUuids],
+    (row) => row.uuid
+  )
+
+export type VernacularNamesCount = { total: number; published: number }
+
+/**
+ * Counts the vernacular names of the taxa of a taxonomy in each of the specified languages: all of them (draft
+ * included) and the published ones.
+ */
+export const countVernacularNamesByLang = (
+  { surveyId, taxonomyUuid, langs }: { surveyId: number; taxonomyUuid: string; langs: string[] },
+  client: DbClient = db
+): Promise<Record<string, VernacularNamesCount>> =>
+  client
+    .map(
+      `SELECT ${DbUtils.getPropColCombined(TaxonVernacularName.keysProps.lang, true, 'vn.')} AS lang,
+         COUNT(*) AS total,
+         COUNT(*) FILTER (WHERE vn.props <> '{}'::jsonb) AS published
+       FROM ${Schemata.getSchemaSurvey(surveyId)}.taxon_vernacular_name vn
+         JOIN ${Schemata.getSchemaSurvey(surveyId)}.taxon t ON t.uuid = vn.taxon_uuid
+       WHERE t.taxonomy_uuid = $1
+         AND ${DbUtils.getPropColCombined(TaxonVernacularName.keysProps.lang, true, 'vn.')} = ANY($2::text[])
+       GROUP BY 1`,
+      [taxonomyUuid, langs],
+      (row): [string, VernacularNamesCount] => [
+        row.lang,
+        { total: Number(row.total), published: Number(row.published) },
+      ]
+    )
+    .then((entries) => Object.fromEntries(entries))
+
 // ============== UPDATE
 
 export const updateTaxonomyProp = (
@@ -921,7 +1012,39 @@ export const fetchTaxaWithChangedExtraValues = ({ surveyId }: { surveyId: number
        AND (t.props_draft -> 'extra') IS DISTINCT FROM (t.props -> 'extra')`
   )
 
+/**
+ * Sets the (draft) position of the specified taxa.
+ */
+export const updateTaxaPositions = (
+  { surveyId, positions }: { surveyId: number; positions: { uuid: string; position: number }[] },
+  client: DbClient = db
+) =>
+  positions.length === 0
+    ? Promise.resolve(null)
+    : client.none(
+        `UPDATE ${Schemata.getSchemaSurvey(surveyId)}.taxon t
+         SET props_draft = t.props_draft || jsonb_build_object('${Taxon.propKeys.position}', v.position)
+         FROM (SELECT unnest($1::uuid[]) AS uuid, unnest($2::integer[]) AS position) v
+         WHERE t.uuid = v.uuid`,
+        [positions.map(({ uuid }) => uuid), positions.map(({ position }) => position)]
+      )
+
 // ============== DELETE
+
+// only unpublished vernacular names are deleted
+export const deleteDraftVernacularNamesByLangs = (
+  { surveyId, taxonomyUuid, langs }: { surveyId: number; taxonomyUuid: string; langs: string[] },
+  client: DbClient = db
+) =>
+  client.none(
+    `DELETE FROM ${Schemata.getSchemaSurvey(surveyId)}.taxon_vernacular_name vn
+     USING ${Schemata.getSchemaSurvey(surveyId)}.taxon t
+     WHERE t.uuid = vn.taxon_uuid
+       AND t.taxonomy_uuid = $1
+       AND ${DbUtils.getPropColCombined(TaxonVernacularName.keysProps.lang, true, 'vn.')} = ANY($2::text[])
+       AND vn.props = '{}'::jsonb`,
+    [taxonomyUuid, langs]
+  )
 
 export const deleteTaxonomy = (surveyId: number, taxonomyUuid: string, client: DbClient = db) =>
   deleteSurveySchemaTableRecord(surveyId, 'taxonomy', taxonomyUuid, client)

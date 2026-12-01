@@ -44,6 +44,8 @@ export const type = {
   taxonomyTaxaImport: 'taxonomyTaxaImport',
   taxonInsert: 'taxonInsert', // System
   taxonUpdate: 'taxonUpdate', // System
+  taxonDelete: 'taxonDelete', // System
+  taxaReorder: 'taxaReorder', // System
 
   // Record
   recordCreate: 'recordCreate',
