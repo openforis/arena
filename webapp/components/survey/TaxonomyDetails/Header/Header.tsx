@@ -15,6 +15,7 @@ import { useAuthCanEditSurvey } from '@webapp/store/user'
 import { TestId } from '@webapp/utils/testId'
 import { ExtraPropDefsEditorPanel } from '../../ExtraPropDefsEditor'
 import { metaItemTypes, newNameDuplicateValidation } from '../../MetaItemCreateDialog'
+import { MetaItemEditorHeader } from '../../MetaItemEditorHeader'
 import { State } from '../store'
 import { VernacularLanguagesEditorPanel } from '../VernacularLanguagesEditorPanel'
 
@@ -55,70 +56,75 @@ const Header = (props: HeaderProps) => {
         <ErrorBadge validation={validation} />
       </div>
 
-      <div className="taxonomy__header-content">
-        <div className="taxonomy__header-fields">
-          <FormItem label="taxonomy.edit.taxonomyListName">
-            <Input
-              autoFocus
-              id={TestId.taxonomyDetails.taxonomyName}
-              value={taxonomyName}
-              validation={
-                nameDuplicate
-                  ? newNameDuplicateValidation({ metaItemType: metaItemTypes.taxonomy, name: taxonomyName })
-                  : Validation.getFieldValidation(Taxonomy.keysProps.name)(validation)
+      <MetaItemEditorHeader
+        fields={
+          <>
+            <FormItem label="taxonomy.edit.taxonomyListName">
+              <Input
+                autoFocus
+                id={TestId.taxonomyDetails.taxonomyName}
+                value={taxonomyName}
+                validation={
+                  nameDuplicate
+                    ? newNameDuplicateValidation({ metaItemType: metaItemTypes.taxonomy, name: taxonomyName })
+                    : Validation.getFieldValidation(Taxonomy.keysProps.name)(validation)
+                }
+                onChange={onNameChange}
+                readOnly={!canEdit}
+              />
+            </FormItem>
+            <LabelsEditor
+              inputFieldIdPrefix={TestId.taxonomyDetails.taxonomyDescription('')}
+              formLabelKey="common.description"
+              inputType="textarea"
+              labels={Taxonomy.getDescriptions(taxonomy)}
+              onChange={(descriptions) =>
+                Actions.update({ key: Taxonomy.keysProps.descriptions, value: descriptions, state })
               }
-              onChange={onNameChange}
-              readOnly={!canEdit}
             />
-          </FormItem>
-          <LabelsEditor
-            inputFieldIdPrefix={TestId.taxonomyDetails.taxonomyDescription('')}
-            formLabelKey="common.description"
-            inputType="textarea"
-            labels={Taxonomy.getDescriptions(taxonomy)}
-            onChange={(descriptions) =>
-              Actions.update({ key: Taxonomy.keysProps.descriptions, value: descriptions, state })
-            }
-          />
-        </div>
-        <div className="taxonomy__header-actions">
-          {canEdit && (
-            <>
-              <UploadButton
-                accept=".csv,.xlsx"
-                inputFieldId="taxonomy-upload-input"
-                label="common.import"
-                onChange={([file]) => Actions.upload({ state, file })}
-                title="common.importFromExcelOrCSVFile"
-              />
-              <ButtonMenu
-                className="date-import-template-menu-btn"
-                label="dataImportView:templateForImport"
-                iconName="download"
-                iconSize={16}
-                items={Object.values(DataImportTemplateTypes).flatMap((templateType) =>
-                  templateFileFormats.map((fileFormat) => ({
-                    key: `taxonomy-import-template-${templateType}-${fileFormat}`,
-                    content: (
-                      <ButtonDownload
-                        href={`/api/survey/${surveyId}/taxonomies/${taxonomyUuid}/import-template/`}
-                        requestParams={{ draft: canEdit, fileFormat, templateType }}
-                        label={`dataImportView:templateFor_${templateType}DataImport_${fileFormat}`}
-                        variant="text"
-                      />
-                    ),
-                  }))
-                )}
-                variant="outlined"
-              />
-            </>
-          )}
-          <ButtonMenuExport
-            href={`/api/survey/${surveyId}/taxonomies/${Taxonomy.getUuid(taxonomy)}/export`}
-            requestParams={{ draft: canEdit }}
-          />
-        </div>
-      </div>
+          </>
+        }
+        fileActions={
+          // actions on the whole list of taxa (files)
+          <>
+            {canEdit && (
+              <>
+                <UploadButton
+                  accept=".csv,.xlsx"
+                  inputFieldId="taxonomy-upload-input"
+                  label="common.import"
+                  onChange={([file]) => Actions.upload({ state, file })}
+                  title="common.importFromExcelOrCSVFile"
+                />
+                <ButtonMenu
+                  className="date-import-template-menu-btn"
+                  label="dataImportView:templateForImport"
+                  iconName="download"
+                  iconSize={16}
+                  items={Object.values(DataImportTemplateTypes).flatMap((templateType) =>
+                    templateFileFormats.map((fileFormat) => ({
+                      key: `taxonomy-import-template-${templateType}-${fileFormat}`,
+                      content: (
+                        <ButtonDownload
+                          href={`/api/survey/${surveyId}/taxonomies/${taxonomyUuid}/import-template/`}
+                          requestParams={{ draft: canEdit, fileFormat, templateType }}
+                          label={`dataImportView:templateFor_${templateType}DataImport_${fileFormat}`}
+                          variant="text"
+                        />
+                      ),
+                    }))
+                  )}
+                  variant="outlined"
+                />
+              </>
+            )}
+            <ButtonMenuExport
+              href={`/api/survey/${surveyId}/taxonomies/${Taxonomy.getUuid(taxonomy)}/export`}
+              requestParams={{ draft: canEdit }}
+            />
+          </>
+        }
+      />
 
       {State.isEditingExtraPropDefs(state) && (
         <ExtraPropDefsEditorPanel

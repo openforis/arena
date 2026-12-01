@@ -16,59 +16,19 @@ $borderColor: $colorOutline;
 }
 
 .category__header {
-  // fields of the category on the left, actions on the right
-  display: flex;
-  flex-direction: row;
-  flex-wrap: wrap;
-  align-items: flex-start;
-  justify-content: space-between;
+  // layout and field widths shared with the taxonomy editor (MetaItemEditorHeader)
+  .date-import-template-menu-btn {
+    width: 14rem;
+  }
+
+  .import-btn,
+  .export-btn {
+    white-space: nowrap;
+  }
+}
+
+.category__toolbar {
   align-self: stretch;
-  gap: 1rem 2rem;
-  padding: 0 1rem;
-
-  .category__header-column {
-    display: flex;
-    flex-direction: column;
-    gap: 0.5rem;
-  }
-
-  .category__header-column-fields,
-  .category__header-column-actions {
-    flex: 0 0 auto;
-  }
-
-  .row {
-    display: flex;
-    align-items: center;
-    gap: 1rem;
-  }
-
-  // same widths as the name and description of the taxonomy editor
-  .form-item {
-    display: flex;
-
-    .form-label {
-      display: flex;
-      justify-content: flex-end;
-      white-space: nowrap;
-      width: 11rem;
-    }
-
-    .form-input-container {
-      width: 20rem;
-    }
-
-    // the designer notes are a text area, wider than the name
-    &.category__designer-notes .form-input-container {
-      width: 32rem;
-    }
-  }
-
-  .btn {
-    display: flex;
-    align-items: center;
-    height: 2rem;
-  }
 
   .generate-whisp-btn {
     gap: 0.5rem;
@@ -86,15 +46,6 @@ $borderColor: $colorOutline;
     gap: 0.3rem;
     color: $colorWarning;
     font-weight: 600;
-  }
-
-  .date-import-template-menu-btn {
-    width: 14rem;
-  }
-
-  .import-btn,
-  .export-btn {
-    white-space: nowrap;
   }
 }
 

@@ -1,0 +1,73 @@
+// shared by the category and taxonomy editors: keep them consistent
+.meta-item-editor-header {
+  display: flex;
+  flex-direction: column;
+  align-self: stretch;
+
+  &__content {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 1rem 2rem;
+    padding: 0.5rem 0;
+  }
+
+  &__fields {
+    flex: 0 0 auto;
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+  }
+
+  // takes the space on the right of the fields, wrapping its buttons (it goes below the fields only in narrow pages)
+  &__file-actions {
+    flex: 1 1 20rem;
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    flex-wrap: wrap;
+    gap: 1rem;
+  }
+
+  .form-item,
+  .labels-editor.with-label {
+    display: flex;
+    height: inherit;
+
+    .form-label,
+    .labels-editor-label {
+      display: flex;
+      justify-content: flex-end;
+      white-space: nowrap;
+      width: 11rem;
+    }
+  }
+
+  .form-item .form-input-container {
+    width: 20rem;
+  }
+
+  // the description is a text area, wider than the name
+  .form-item.meta-item-editor-header__description .form-input-container {
+    width: 32rem;
+  }
+
+  .labels-editor.with-label {
+    .labels-editor__labels,
+    .labels-editor__label {
+      width: 32rem;
+    }
+
+    .form-input-container {
+      width: 100%;
+    }
+  }
+}
+
+.meta-item-editor-toolbar {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 1rem;
+}

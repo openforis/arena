@@ -1,4 +1,5 @@
 import { Button, ButtonAdd, ButtonMenu } from '@webapp/components/buttons'
+import { MetaItemEditorToolbar } from '../../MetaItemEditorHeader'
 
 const taxaSortByKeys = ['code', 'scientificName']
 
@@ -16,7 +17,7 @@ export const TaxaTableHeaderLeft = (props: TaxaTableHeaderLeftProps) => {
   if (readOnly) return <div />
 
   return (
-    <div className="taxonomy__taxa-header-left">
+    <MetaItemEditorToolbar className="taxonomy__taxa-header-left">
       <ButtonAdd label="taxonomy.edit.addTaxon" onClick={onTaxonAdd} variant="contained" />
       <ButtonMenu
         iconName="sortAsc"
@@ -43,6 +44,6 @@ export const TaxaTableHeaderLeft = (props: TaxaTableHeaderLeftProps) => {
         onClick={onVernacularLanguagesClick}
         variant="outlined"
       />
-    </div>
+    </MetaItemEditorToolbar>
   )
 }
