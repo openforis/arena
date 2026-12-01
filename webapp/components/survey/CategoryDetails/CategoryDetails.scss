@@ -16,49 +16,14 @@ $borderColor: $colorOutline;
 }
 
 .category__header {
-  // fields of the category on the left, actions on the right
-  display: flex;
-  flex-direction: row;
-  flex-wrap: wrap;
-  align-items: flex-start;
-  justify-content: space-between;
-  align-self: stretch;
-  gap: 1rem 2rem;
-  padding: 0 1rem;
-
-  .category__header-column {
-    display: flex;
-    flex-direction: column;
-    gap: 0.5rem;
+  // layout and field widths shared with the taxonomy editor (MetaItemEditorHeader)
+  .date-import-template-menu-btn {
+    width: 14rem;
   }
 
-  .category__header-column-fields,
-  .category__header-column-actions {
-    flex: 0 0 auto;
-  }
-
-  .row {
-    display: flex;
-    align-items: center;
-    gap: 1rem;
-  }
-
-  .form-item {
-    width: 30rem;
-
-    .form-label {
-      white-space: nowrap;
-    }
-
-    .input-text {
-      width: 18rem;
-    }
-  }
-
-  .btn {
-    display: flex;
-    align-items: center;
-    height: 2rem;
+  .import-btn,
+  .export-btn {
+    white-space: nowrap;
   }
 
   .generate-whisp-btn {
@@ -77,15 +42,6 @@ $borderColor: $colorOutline;
     gap: 0.3rem;
     color: $colorWarning;
     font-weight: 600;
-  }
-
-  .date-import-template-menu-btn {
-    width: 14rem;
-  }
-
-  .import-btn,
-  .export-btn {
-    white-space: nowrap;
   }
 }
 
