@@ -1183,6 +1183,9 @@ $t(common.appNameFull)
   },
   taxonomy: {
     header: 'Таксоном',
+    createTaxonomy: {
+      dialogTitle: 'Шинэ таксоном',
+    },
     cantBeDeleted: `$t(common.cantBeDeletedUsedItem, {'item': 'таксономи'})`,
     confirmDelete: 'Таксоном {{taxonomyName}}-г устгах уу?\n$t(common.cantUndoWarning)',
     cloneFromAnotherSurvey: {
@@ -1318,6 +1321,7 @@ $t(common.cantUndoWarning)`,
     samplingPointDataCategoryTypeInfo: `Энэ бол дээж цэгийн өгөгдлийн урьдчилан тодорхойлсон ангилал юм. Үүнд GeoPackage файл болгон экспортлох боломжийг олгодог '${locationItemExtraDefName}' нэртэй нэмэлт талбар байдаг.`,
     samplingPointDataCategoryLocationMissing: `'${locationItemExtraDefName}' нэртэй нэмэлт талбар алга байна`,
     createCategory: {
+      dialogTitle: 'Шинэ ангилал',
       menuLabel: 'Ангилал нэмэх',
       simple: 'Энгийн ангилал',
       otherTypes: 'Ангиллын бусад төрлүүд',

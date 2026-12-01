@@ -105,10 +105,11 @@ export const startCategoriesBatchImportJob = async ({ surveyId, file }) => {
 }
 
 // CREATE
-export const createCategory = async ({ surveyId }) => {
+export const createCategory = async ({ surveyId, name }: { surveyId: number; name?: string }) => {
+  const props = name ? { [Category.keysProps.name]: name } : {}
   const {
     data: { category },
-  } = await axios.post(`/api/survey/${surveyId}/categories`, Category.newCategory())
+  } = await axios.post(`/api/survey/${surveyId}/categories`, Category.newCategory(props))
 
   return category
 }

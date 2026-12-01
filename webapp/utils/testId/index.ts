@@ -342,6 +342,11 @@ export const TestId = {
     screenshotDone: 'map-screenshot-done',
     screenshotClose: 'map-screenshot-close',
   },
+  metaItemCreateDialog: {
+    addBtn: 'meta-item-create-dialog-add-btn',
+    error: 'meta-item-create-dialog-error',
+    name: 'meta-item-create-dialog-name',
+  },
   nodeDefDetails: {
     deleteBtn: 'node-def-delete-btn',
     advanced: 'advanced',

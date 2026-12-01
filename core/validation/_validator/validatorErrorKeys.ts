@@ -186,6 +186,11 @@ export const ValidatorErrorKeys = {
     vernacularNamesDuplicate: 'validationErrors:taxonomyEdit.vernacularNamesDuplicate',
   },
 
+  taxonomyImport: {
+    nameDuplicate: 'validationErrors:taxonomyImport.nameDuplicate',
+    uuidDuplicate: 'validationErrors:taxonomyImport.uuidDuplicate',
+  },
+
   taxonomyImportJob: {
     duplicateExtraPropsColumns: 'validationErrors:taxonomyImportJob.duplicateExtraPropsColumns',
     invalidExtraPropColumn: 'validationErrors:taxonomyImportJob.invalidExtraPropColumn',

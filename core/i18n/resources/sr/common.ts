@@ -1228,6 +1228,9 @@ $t(common.appNameFull)
   },
   taxonomy: {
     header: 'Taksonomija',
+    createTaxonomy: {
+      dialogTitle: 'Nova taksonomija',
+    },
     cantBeDeleted: `$t(common.cantBeDeletedUsedItem, {'item': 'taksonomija'})`,
     confirmDelete: 'Obrisati taksonomiju {{taxonomyName}}?\n$t(common.cantUndoWarning)',
     cloneFromAnotherSurvey: {
@@ -1363,6 +1366,7 @@ Naziv kategorije biće obrisan (moraćete da joj date novi naziv), a dodatno svo
     samplingPointDataCategoryTypeInfo: `Ovo je unaprijed definisana kategorija za podatke o tačkama uzorka. Ima dodatno svojstvo '${locationItemExtraDefName}', koje omogućava njen izvoz kao GeoPackage fajla.`,
     samplingPointDataCategoryLocationMissing: `Nedostaje dodatno svojstvo '${locationItemExtraDefName}'`,
     createCategory: {
+      dialogTitle: 'Nova kategorija',
       menuLabel: 'Dodaj kategoriju',
       simple: 'Jednostavna kategorija',
       otherTypes: 'Ostali tipovi kategorija',

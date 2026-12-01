@@ -1177,6 +1177,9 @@ $t(common.appNameFull)
   },
   taxonomy: {
     header: 'Taksonomi',
+    createTaxonomy: {
+      dialogTitle: 'Taksonomi baru',
+    },
     cantBeDeleted: `$t(common.cantBeDeletedUsedItem, {'item': 'Taksonomi'})`,
     confirmDelete: 'Hapus taksonomi {{taxonomyName}}?\n$t(common.cantUndoWarning)',
     cloneFromAnotherSurvey: {
@@ -1312,6 +1315,7 @@ Nama kategori akan dikosongkan (Anda perlu memberinya nama baru), dan properti t
     samplingPointDataCategoryTypeInfo: `Ini adalah kategori bawaan untuk data titik sampel. Kategori ini memiliki properti tambahan bernama '${locationItemExtraDefName}', yang memungkinkannya diekspor sebagai file GeoPackage.`,
     samplingPointDataCategoryLocationMissing: `Properti tambahan '${locationItemExtraDefName}' tidak ada`,
     createCategory: {
+      dialogTitle: 'Kategori baru',
       menuLabel: 'Tambah kategori',
       simple: 'Kategori sederhana',
       otherTypes: 'Tipe kategori lainnya',

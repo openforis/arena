@@ -1270,6 +1270,9 @@ $t(common.appNameFull)
   },
   taxonomy: {
     header: 'Таксономия',
+    createTaxonomy: {
+      dialogTitle: 'Новая таксономия',
+    },
     cantBeDeleted: `$t(common.cantBeDeletedUsedItem, {'item': 'таксономия'})`,
     confirmDelete: 'Удалить таксономию {{taxonomyName}}?\n$t(common.cantUndoWarning)',
     cloneFromAnotherSurvey: {
@@ -1405,6 +1408,7 @@ $t(common.cantUndoWarning)`,
     samplingPointDataCategoryTypeInfo: `Это предопределенная категория для данных точек выборки. У неё есть дополнительное свойство '${locationItemExtraDefName}', которое позволяет экспортировать её в виде файла GeoPackage.`,
     samplingPointDataCategoryLocationMissing: `Дополнительное свойство '${locationItemExtraDefName}' отсутствует`,
     createCategory: {
+      dialogTitle: 'Новая категория',
       menuLabel: 'Добавить категорию',
       simple: 'Простая категория',
       otherTypes: 'Другие типы категорий',

@@ -27,12 +27,17 @@ const levelUpdatablePropKeys = [CategoryLevel.keysProps.name]
 export const init = (app: Router) => {
   // ==== CREATE
   app.post('/survey/:surveyId/categories', AuthMiddleware.requireSurveyEditPermission, async (req, res) => {
-    const { surveyId } = Request.getParams(req)
-    const user = Request.getUser(req)
-    const categoryReq = Request.getBody(req)
+    try {
+      const { surveyId } = Request.getParams(req)
+      const user = Request.getUser(req)
+      const categoryReq = Request.getBody(req)
 
-    const category = await CategoryService.insertCategory({ user, surveyId, category: categoryReq })
-    res.json({ category })
+      const category = await CategoryService.insertCategory({ user, surveyId, category: categoryReq })
+      res.json({ category })
+    } catch (error) {
+      // sendRouteError: keeps the error key (e.g. name duplicate), see convertToSamplingPointData
+      sendRouteError({ res, error, context: 'category insert' })
+    }
   })
 
   app.post(
@@ -407,13 +412,17 @@ export const init = (app: Router) => {
     '/survey/:surveyId/categories/:categoryUuid',
     AuthMiddleware.requireSurveyEditPermission,
     async (req, res) => {
-      const { surveyId, categoryUuid, value } = Request.getParams(req)
-      const key = Request.getUpdatablePropKey(req, categoryUpdatablePropKeys)
-      const user = Request.getUser(req)
+      try {
+        const { surveyId, categoryUuid, value } = Request.getParams(req)
+        const key = Request.getUpdatablePropKey(req, categoryUpdatablePropKeys)
+        const user = Request.getUser(req)
 
-      const category = await CategoryService.updateCategoryProp({ user, surveyId, categoryUuid, key, value })
+        const category = await CategoryService.updateCategoryProp({ user, surveyId, categoryUuid, key, value })
 
-      res.json({ category })
+        res.json({ category })
+      } catch (error) {
+        sendRouteError({ res, error, context: 'category prop update' })
+      }
     }
   )
 

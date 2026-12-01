@@ -35,14 +35,17 @@ export const useUpdateCategoryProp = ({ setState }) => {
   const dispatch = useAppDispatch()
   const surveyId = useSurveyId()
 
-  return useCallback(({ key, value }) => {
+  // persist false: the value is only kept in the editor (e.g. a duplicate name), the stored one is not changed
+  return useCallback(({ key, value, persist = true }: { key: string; value: unknown; persist?: boolean }) => {
     setState((statePrev) => {
       const category = State.getCategory(statePrev)
       const categoryUuid = Category.getUuid(category)
       const debounceKey = `category_prop_update_${categoryUuid}_${key}`
 
       cancelDebouncedAction(debounceKey)
-      dispatch(debounceAction(_putCategoryProp({ surveyId, categoryUuid, key, value, setState }), debounceKey))
+      if (persist) {
+        dispatch(debounceAction(_putCategoryProp({ surveyId, categoryUuid, key, value, setState }), debounceKey))
+      }
 
       return A.pipe(State.assocDirty, State.assocCategoryProp({ key, value }))(statePrev)
     })

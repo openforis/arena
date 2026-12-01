@@ -1177,6 +1177,9 @@ $t(common.appNameFull)
   },
   taxonomy: {
     header: '分類体系',
+    createTaxonomy: {
+      dialogTitle: '新しい分類体系',
+    },
     cantBeDeleted: `$t(common.cantBeDeletedUsedItem, {'item': '分類体系'})`,
     confirmDelete: '分類体系{{taxonomyName}}を削除しますか？\n$t(common.cantUndoWarning)',
     cloneFromAnotherSurvey: {
@@ -1311,6 +1314,7 @@ $t(common.cantUndoWarning)`,
     samplingPointDataCategoryTypeInfo: `これは抽出地点データ用の定義済みカテゴリです。「${locationItemExtraDefName}」という追加プロパティがあり、GeoPackageファイルとしてエクスポートできます。`,
     samplingPointDataCategoryLocationMissing: `追加プロパティ「${locationItemExtraDefName}」がありません`,
     createCategory: {
+      dialogTitle: '新しいカテゴリ',
       menuLabel: 'カテゴリを追加',
       simple: '単純カテゴリ',
       otherTypes: 'その他のカテゴリタイプ',
