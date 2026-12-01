@@ -75,10 +75,8 @@ const TaxonomyDetails = (props: TaxonomyDetailsProps) => {
             gridTemplateColumns={gridTemplateColumns}
             headerLeftComponent={TaxaTableHeaderLeft}
             headerProps={{
-              onExtraPropsClick: Actions.toggleEditExtraPropertiesPanel,
               onTaxaSort: onSort,
               onTaxonAdd: onAdd,
-              onVernacularLanguagesClick: Actions.toggleEditVernacularLanguagesPanel,
               readOnly: !canEdit,
             }}
             rowHeaderComponent={TaxaTableRowHeader}
