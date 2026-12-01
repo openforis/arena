@@ -7,6 +7,12 @@ export default {
   slideCounter: '{{current}} von {{total}}',
   noItems: 'Keine neuen Funktionen vorhanden.',
   items: {
+    aiFeaturesEnable: {
+      title: 'KI-Funktionen: in Ihrem Profil aktivieren',
+      description: `KI-Funktionen sind jetzt verfügbar, aber ausgeschaltet, bis Sie sie aktivieren: Öffnen Sie **Mein Profil** (klicken Sie oben rechts auf Ihr Bild), gehen Sie zu **KI-Funktionen**, wählen Sie **Was die KI sehen darf** (z. B. **Nur Hilfe** oder **+ Erhebungsdesign**) und klicken Sie auf **Speichern**.
+
+Der Anbieter **Arena-Standard** ist sofort einsatzbereit, ohne API-Schlüssel. Sie können Ihre Auswahl jederzeit ändern oder die KI ausschalten.`,
+    },
     appInfoAndNodeDateFunctions: {
       title: 'Neue Ausdrucksfunktionen: App-Informationen und Knotendaten',
       description: `Neue Funktionen für Standardwerte, Relevanz- und Validierungsregeln:

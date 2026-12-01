@@ -7,6 +7,12 @@ export default {
   slideCounter: '{{current}} / {{total}}',
   noItems: '表示する新機能はありません。',
   items: {
+    aiFeaturesEnable: {
+      title: 'AI機能：プロフィールで有効にしましょう',
+      description: `AI機能が利用可能になりましたが、有効にするまではオフです：**マイプロフィール**（右上の写真をクリック）を開き、**AI機能** で **AI が参照できるもの**（例：**ヘルプのみ** または **+ 調査の設計**）を選択して **保存** をクリックします。
+
+**Arena の既定** のプロバイダーはAPIキーを入力せずにすぐ使えます。選択はいつでも変更でき、AIをオフにすることもできます。`,
+    },
     appInfoAndNodeDateFunctions: {
       title: '新しい式関数：アプリ情報とノードの日時',
       description: `デフォルト値、関連性および検証ルールで使える新しい関数：

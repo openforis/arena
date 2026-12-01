@@ -29,6 +29,13 @@ export type WhatsNewItem = {
 // newest first
 export const whatsNewItems: WhatsNewItem[] = [
   {
+    id: 'aiFeaturesEnable',
+    version: '3.0.3',
+    audience: whatsNewAudiences.all,
+    aiFeatures: true,
+    images: ['/img/whats-new/aiFeaturesEnable.png'],
+  },
+  {
     id: 'appInfoAndNodeDateFunctions',
     version: '3.0.1',
     audience: whatsNewAudiences.surveyAdmin,
