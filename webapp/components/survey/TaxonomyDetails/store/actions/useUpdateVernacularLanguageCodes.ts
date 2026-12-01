@@ -12,9 +12,22 @@ export const useUpdateVernacularLanguageCodes = ({ setState }) => {
   const refreshTaxonomy = useRefreshTaxonomy({ setState })
 
   return useCallback(
-    async ({ taxonomyUuid, langCodes }: { taxonomyUuid: string; langCodes: string[] }) => {
+    async ({
+      taxonomyUuid,
+      langCodes,
+      deleteUnpublishedVernacularNames = false,
+    }: {
+      taxonomyUuid: string
+      langCodes: string[]
+      deleteUnpublishedVernacularNames?: boolean
+    }) => {
       try {
-        const taxonomy = await API.updateTaxonomyVernacularLanguageCodes({ surveyId, taxonomyUuid, langCodes })
+        const taxonomy = await API.updateTaxonomyVernacularLanguageCodes({
+          surveyId,
+          taxonomyUuid,
+          langCodes,
+          deleteUnpublishedVernacularNames,
+        })
         dispatch(SurveyActions.surveyTaxonomyUpdated(taxonomy))
         dispatch(SurveyActions.metaUpdated())
       } catch {

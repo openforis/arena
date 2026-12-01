@@ -1211,9 +1211,11 @@ $t(common.appNameFull)
         scientificName: 'すべての分類群を学名順に並べ替えますか？既定の分類群（不明、リスト外）は最後に残ります。',
       },
       vernacularLanguages: {
+        confirmDeleteWithNames:
+          '言語 {{language}} を削除しますか？この言語の一般名{{count}}件が削除されます。\n$t(common.cantUndoWarning)',
         confirmDelete: '言語 {{language}} を削除しますか？',
         empty: '言語がありません',
-        info: '分類群の一般名の言語（一般名で使用されている言語は削除できません）。',
+        info: '分類群の一般名の言語。公開済みの一般名で使用されている言語は削除できません。未公開の一般名は言語と一緒に削除されます。',
         title: '一般名の言語',
       },
       taxonEditor: {

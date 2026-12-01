@@ -1212,9 +1212,11 @@ $t(common.appNameFull)
           'Urutkan semua takson berdasarkan nama ilmiah? Takson bawaan (Tidak diketahui, Tidak terdaftar) tetap di akhir.',
       },
       vernacularLanguages: {
+        confirmDeleteWithNames:
+          'Hapus bahasa {{language}}? {{count}} nama lokal dalam bahasa ini akan dihapus.\n$t(common.cantUndoWarning)',
         confirmDelete: 'Hapus bahasa {{language}}?',
         empty: 'Tidak ada bahasa',
-        info: 'Bahasa nama lokal takson (bahasa yang digunakan oleh nama lokal tidak dapat dihapus).',
+        info: 'Bahasa nama lokal takson. Bahasa yang digunakan oleh nama lokal yang sudah dipublikasikan tidak dapat dihapus; nama yang belum dipublikasikan ikut dihapus.',
         title: 'Bahasa nama lokal',
       },
       taxonEditor: {

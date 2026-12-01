@@ -213,6 +213,18 @@ export const init = (app: Router) => {
     }
   )
 
+  app.get(
+    '/survey/:surveyId/taxonomies/:taxonomyUuid/vernacular-languages/:lang/names-count',
+    AuthMiddleware.requireSurveyViewPermission,
+    async (req, res) => {
+      const { surveyId, taxonomyUuid, lang } = Request.getParams(req)
+
+      const count = await TaxonomyService.countVernacularNamesByLang({ surveyId, taxonomyUuid, lang })
+
+      res.json(count)
+    }
+  )
+
   // ====== UPDATE
 
   app.put(
@@ -303,11 +315,17 @@ export const init = (app: Router) => {
     '/survey/:surveyId/taxonomies/:taxonomyUuid/vernacular-languages',
     AuthMiddleware.requireSurveyEditPermission,
     async (req, res) => {
-      const { surveyId, taxonomyUuid } = Request.getParams(req)
+      const { surveyId, taxonomyUuid, deleteUnpublishedVernacularNames = false } = Request.getParams(req)
       const langCodes = Request.getJsonParam(req, 'langCodes', [])
       const user = Request.getUser(req)
 
-      const taxonomy = await TaxonomyService.updateVernacularLanguageCodes({ user, surveyId, taxonomyUuid, langCodes })
+      const taxonomy = await TaxonomyService.updateVernacularLanguageCodes({
+        user,
+        surveyId,
+        taxonomyUuid,
+        langCodes,
+        deleteUnpublishedVernacularNames,
+      })
 
       res.json({ taxonomy })
     }

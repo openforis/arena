@@ -208,14 +208,54 @@ describe('Taxon edit test', () => {
       langCodes: ['eng'],
     })
     expect(Taxonomy.getVernacularLanguageCodes(taxonomyUpdated)).toEqual(['eng'])
-    // eng is used by the vernacular names of AFZ/QUA
+    // eng is used by the published vernacular names of AFZ/QUA: it cannot be removed, also deleting the unpublished names
     await expect(
-      TaxonEditManager.updateVernacularLanguageCodes({ user, surveyId, taxonomyUuid, langCodes: [] })
+      TaxonEditManager.updateVernacularLanguageCodes({
+        user,
+        surveyId,
+        taxonomyUuid,
+        langCodes: [],
+        deleteUnpublishedVernacularNames: true,
+      })
     ).rejects.toThrow()
     // invalid language code
     await expect(
       TaxonEditManager.updateVernacularLanguageCodes({ user, surveyId, taxonomyUuid, langCodes: ['eng', 'xxxx'] })
     ).rejects.toThrow()
+  })
+
+  test('Remove a vernacular name language used only by unpublished names', async () => {
+    const user = getContextUser()
+    await TaxonEditManager.updateVernacularLanguageCodes({ user, surveyId, taxonomyUuid, langCodes: ['eng', 'fra'] })
+    const taxon = await fetchTaxonByCode('ALB/GLA')
+    await TaxonEditManager.updateTaxon({
+      user,
+      surveyId,
+      taxon: {
+        ...taxon,
+        vernacularNames: { fra: [TaxonVernacularName.newTaxonVernacularName('fra', 'Albizia lisse')] },
+      } as ArenaTaxon,
+    })
+    expect(await TaxonEditManager.countVernacularNamesByLang({ surveyId, taxonomyUuid, lang: 'fra' })).toEqual({
+      total: 1,
+      published: 0,
+    })
+    // the unpublished names are deleted with the language only if requested
+    await expect(
+      TaxonEditManager.updateVernacularLanguageCodes({ user, surveyId, taxonomyUuid, langCodes: ['eng'] })
+    ).rejects.toThrow()
+    const taxonomy = await TaxonEditManager.updateVernacularLanguageCodes({
+      user,
+      surveyId,
+      taxonomyUuid,
+      langCodes: ['eng'],
+      deleteUnpublishedVernacularNames: true,
+    })
+    expect(Taxonomy.getVernacularLanguageCodes(taxonomy)).toEqual(['eng'])
+    expect(await TaxonEditManager.countVernacularNamesByLang({ surveyId, taxonomyUuid, lang: 'fra' })).toEqual({
+      total: 0,
+      published: 0,
+    })
   })
 
   test('Add extra prop def', async () => {

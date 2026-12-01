@@ -48,6 +48,7 @@ export {
   updateTaxonomy,
   updateTaxonomyExtraPropDef,
   updateTaxonomyVernacularLanguageCodes,
+  fetchVernacularNamesCount,
   deleteTaxonomyIfEmpty,
   countTaxa,
   insertTaxon,

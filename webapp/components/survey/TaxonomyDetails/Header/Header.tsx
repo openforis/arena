@@ -139,8 +139,11 @@ const Header = (props: HeaderProps) => {
       {State.isEditingVernacularLanguages(state) && (
         <VernacularLanguagesEditorPanel
           langCodes={Taxonomy.getVernacularLanguageCodes(taxonomy)}
-          onChange={(langCodes) => Actions.updateVernacularLanguageCodes({ taxonomyUuid, langCodes })}
+          onChange={(langCodes, { deleteUnpublishedVernacularNames = false } = {}) =>
+            Actions.updateVernacularLanguageCodes({ taxonomyUuid, langCodes, deleteUnpublishedVernacularNames })
+          }
           onClose={Actions.toggleEditVernacularLanguagesPanel}
+          taxonomyUuid={taxonomyUuid}
         />
       )}
     </div>

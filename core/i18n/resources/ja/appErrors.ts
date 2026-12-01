@@ -122,6 +122,7 @@ export default {
   sessionExpiredRefreshPage: `セッションの有効期限が切れた可能性があります。
 ページを更新してください。`,
   taxonomyEdit: {
+    vernacularLanguagePublishedInUse: '言語 {{lang}} は削除できません：公開済みの一般名{{count}}件で使用されています',
     extraPropNameReserved:
       '追加プロパティ名「{{name}}」は予約されています：分類群ファイルの列（code、family、genus、scientific_name）または言語コードです',
     vernacularLanguageInUse: '言語 {{lang}} は削除できません：{{count}}件の一般名で使用されています',

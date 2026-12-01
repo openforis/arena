@@ -1234,9 +1234,11 @@ $t(common.appNameFull)
           'Trier tous les taxons par nom scientifique ? Les taxons prédéfinis (Inconnu, Non listé) restent à la fin.',
       },
       vernacularLanguages: {
+        confirmDeleteWithNames:
+          'Retirer la langue {{language}} ? {{count}} nom(s) vernaculaire(s) dans cette langue seront supprimés.\n$t(common.cantUndoWarning)',
         confirmDelete: 'Retirer la langue {{language}} ?',
         empty: 'Aucune langue',
-        info: 'Langues des noms vernaculaires des taxons (une langue utilisée par des noms vernaculaires ne peut pas être retirée).',
+        info: 'Langues des noms vernaculaires des taxons. Une langue utilisée par des noms vernaculaires publiés ne peut pas être retirée ; les noms non publiés sont supprimés avec elle.',
         title: 'Langues des noms vernaculaires',
       },
       taxonEditor: {

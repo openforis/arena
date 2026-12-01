@@ -159,6 +159,8 @@ export default {
   },
   sessionExpiredRefreshPage: 'La sesión podría haber caducado.\nIntente actualizar la página.',
   taxonomyEdit: {
+    vernacularLanguagePublishedInUse:
+      'No se puede quitar el idioma {{lang}}: lo usan {{count}} nombre(s) vernáculo(s) publicado(s)',
     extraPropNameReserved:
       'El nombre de propiedad adicional "{{name}}" está reservado: es una columna del archivo de taxones (code, family, genus, scientific_name) o un código de idioma',
     vernacularLanguageInUse: 'No se puede quitar el idioma {{lang}}: lo usan {{count}} nombre(s) vernáculo(s)',

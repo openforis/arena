@@ -151,6 +151,8 @@ export default {
   },
   sessionExpiredRefreshPage: 'Срок действия сеанса мог истечь.\nПопробуйте обновить страницу.',
   taxonomyEdit: {
+    vernacularLanguagePublishedInUse:
+      'Язык {{lang}} нельзя удалить: его используют опубликованные местные названия ({{count}})',
     extraPropNameReserved:
       'Имя дополнительного свойства «{{name}}» зарезервировано: это столбец файла таксонов (code, family, genus, scientific_name) или код языка',
     vernacularLanguageInUse: 'Язык {{lang}} нельзя удалить: его используют местные названия ({{count}})',

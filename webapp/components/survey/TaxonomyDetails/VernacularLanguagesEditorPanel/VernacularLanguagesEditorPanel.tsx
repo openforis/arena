@@ -4,25 +4,30 @@ import { getLanguageISO639part2Label, standards } from '@core/app/languages'
 import { PanelRight } from '@webapp/components'
 import { ButtonIconDelete } from '@webapp/components/buttons'
 import LanguageDropdown from '@webapp/components/form/LanguageDropdown'
-import { useConfirmDelete } from '@webapp/components/hooks'
+import { useConfirmDelete, useNotifyWarning } from '@webapp/components/hooks'
+import * as API from '@webapp/service/api'
+import { useSurveyId } from '@webapp/store/survey'
 import { useI18n } from '@webapp/store/system'
 
 const VERNACULAR_LANGUAGE_CODE_SYNONYM = 'lat'
 
 type VernacularLanguagesEditorPanelProps = {
   langCodes: string[]
-  onChange: (langCodes: string[]) => void
+  onChange: (langCodes: string[], options?: { deleteUnpublishedVernacularNames?: boolean }) => void
   onClose: () => void
+  taxonomyUuid: string
 }
 
 /**
  * Edits the languages of the vernacular names of a taxonomy (ISO 639-2 codes).
  */
 export const VernacularLanguagesEditorPanel = (props: VernacularLanguagesEditorPanelProps) => {
-  const { langCodes, onChange, onClose } = props
+  const { langCodes, onChange, onClose, taxonomyUuid } = props
 
   const i18n = useI18n()
+  const surveyId = useSurveyId()
   const confirmDelete = useConfirmDelete()
+  const notifyWarning = useNotifyWarning()
 
   const getLabel = (lang: string) =>
     `${lang === VERNACULAR_LANGUAGE_CODE_SYNONYM ? i18n.t('taxonomy.edit.synonym') : getLanguageISO639part2Label(lang)} (${lang})`
@@ -33,13 +38,27 @@ export const VernacularLanguagesEditorPanel = (props: VernacularLanguagesEditorP
     }
   }
 
-  // the server refuses to remove a language used by vernacular names
-  const onDelete = (lang: string) =>
+  // a language used by published vernacular names cannot be removed; the unpublished ones are deleted with it
+  const onDelete = async (lang: string) => {
+    const language = getLabel(lang)
+    const { total, published } = await API.fetchVernacularNamesCount({ surveyId, taxonomyUuid, lang })
+    if (published > 0) {
+      notifyWarning({
+        key: 'appErrors:taxonomyEdit.vernacularLanguagePublishedInUse',
+        params: { lang: language, count: published },
+      })
+      return
+    }
+    const langCodesUpdated = langCodes.filter((langCode) => langCode !== lang)
     confirmDelete({
-      key: 'taxonomy.edit.vernacularLanguages.confirmDelete',
-      params: { language: getLabel(lang) },
-      onOk: () => onChange(langCodes.filter((langCode) => langCode !== lang)),
+      key:
+        total > 0
+          ? 'taxonomy.edit.vernacularLanguages.confirmDeleteWithNames'
+          : 'taxonomy.edit.vernacularLanguages.confirmDelete',
+      params: { language, count: total },
+      onOk: () => onChange(langCodesUpdated, { deleteUnpublishedVernacularNames: total > 0 }),
     })
+  }
 
   return (
     <PanelRight

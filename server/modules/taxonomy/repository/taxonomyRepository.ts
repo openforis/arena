@@ -903,23 +903,31 @@ export const fetchPublishedVernacularNameUuidsAmong = (
     (row) => row.uuid
   )
 
+export type VernacularNamesCount = { total: number; published: number }
+
 /**
- * Counts the vernacular names (draft included) of the taxa of a taxonomy in each of the specified languages.
+ * Counts the vernacular names of the taxa of a taxonomy in each of the specified languages: all of them (draft
+ * included) and the published ones.
  */
 export const countVernacularNamesByLang = (
   { surveyId, taxonomyUuid, langs }: { surveyId: number; taxonomyUuid: string; langs: string[] },
   client: DbClient = db
-): Promise<Record<string, number>> =>
+): Promise<Record<string, VernacularNamesCount>> =>
   client
     .map(
-      `SELECT ${DbUtils.getPropColCombined(TaxonVernacularName.keysProps.lang, true, 'vn.')} AS lang, COUNT(*) AS count
+      `SELECT ${DbUtils.getPropColCombined(TaxonVernacularName.keysProps.lang, true, 'vn.')} AS lang,
+         COUNT(*) AS total,
+         COUNT(*) FILTER (WHERE vn.props <> '{}'::jsonb) AS published
        FROM ${Schemata.getSchemaSurvey(surveyId)}.taxon_vernacular_name vn
          JOIN ${Schemata.getSchemaSurvey(surveyId)}.taxon t ON t.uuid = vn.taxon_uuid
        WHERE t.taxonomy_uuid = $1
          AND ${DbUtils.getPropColCombined(TaxonVernacularName.keysProps.lang, true, 'vn.')} = ANY($2::text[])
        GROUP BY 1`,
       [taxonomyUuid, langs],
-      (row) => [row.lang, Number(row.count)]
+      (row): [string, VernacularNamesCount] => [
+        row.lang,
+        { total: Number(row.total), published: Number(row.published) },
+      ]
     )
     .then((entries) => Object.fromEntries(entries))
 
@@ -1022,6 +1030,21 @@ export const updateTaxaPositions = (
       )
 
 // ============== DELETE
+
+// only unpublished vernacular names are deleted
+export const deleteDraftVernacularNamesByLangs = (
+  { surveyId, taxonomyUuid, langs }: { surveyId: number; taxonomyUuid: string; langs: string[] },
+  client: DbClient = db
+) =>
+  client.none(
+    `DELETE FROM ${Schemata.getSchemaSurvey(surveyId)}.taxon_vernacular_name vn
+     USING ${Schemata.getSchemaSurvey(surveyId)}.taxon t
+     WHERE t.uuid = vn.taxon_uuid
+       AND t.taxonomy_uuid = $1
+       AND ${DbUtils.getPropColCombined(TaxonVernacularName.keysProps.lang, true, 'vn.')} = ANY($2::text[])
+       AND vn.props = '{}'::jsonb`,
+    [taxonomyUuid, langs]
+  )
 
 export const deleteTaxonomy = (surveyId: number, taxonomyUuid: string, client: DbClient = db) =>
   deleteSurveySchemaTableRecord(surveyId, 'taxonomy', taxonomyUuid, client)

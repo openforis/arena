@@ -120,6 +120,8 @@ export default {
   sessionExpiredRefreshPage: `Session could have expired.
 Try to refresh the page.`,
   taxonomyEdit: {
+    vernacularLanguagePublishedInUse:
+      'The language {{lang}} cannot be removed: {{count}} published vernacular name(s) use it',
     extraPropNameReserved:
       'Extra property name "{{name}}" is reserved: it is a column of the taxa file (code, family, genus, scientific_name) or a language code',
     vernacularLanguageInUse: 'The language {{lang}} cannot be removed: {{count}} vernacular name(s) use it',

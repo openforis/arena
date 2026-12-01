@@ -1263,9 +1263,11 @@ $t(common.appNameFull)
           'Sortirati sve taksone po naučnom nazivu? Unapred definisani taksoni (Nepoznat, Nije na listi) ostaju na kraju.',
       },
       vernacularLanguages: {
+        confirmDeleteWithNames:
+          'Ukloniti jezik {{language}}? Biće obrisano {{count}} narodnih naziva na ovom jeziku.\n$t(common.cantUndoWarning)',
         confirmDelete: 'Ukloniti jezik {{language}}?',
         empty: 'Nema jezika',
-        info: 'Jezici narodnih naziva taksona (jezik koji koriste narodni nazivi ne može da se ukloni).',
+        info: 'Jezici narodnih naziva taksona. Jezik koji koriste objavljeni narodni nazivi ne može da se ukloni; neobjavljeni nazivi se brišu zajedno sa njim.',
         title: 'Jezici narodnih naziva',
       },
       taxonEditor: {

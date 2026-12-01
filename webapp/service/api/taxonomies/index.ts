@@ -97,11 +97,32 @@ export const sortTaxa = ({ surveyId, taxonomyUuid, sortBy }) =>
 export const deleteTaxon = ({ surveyId, taxonomyUuid, taxonUuid }) =>
   axios.delete(`${getTaxaUrl({ surveyId, taxonomyUuid })}/${taxonUuid}`)
 
-export const updateTaxonomyVernacularLanguageCodes = async ({ surveyId, taxonomyUuid, langCodes }) => {
+// the unpublished vernacular names of the removed languages are deleted only if deleteUnpublishedVernacularNames is true
+export const updateTaxonomyVernacularLanguageCodes = async ({
+  surveyId,
+  taxonomyUuid,
+  langCodes,
+  deleteUnpublishedVernacularNames = false,
+}) => {
   const {
     data: { taxonomy },
-  } = await axios.put(`/api/survey/${surveyId}/taxonomies/${taxonomyUuid}/vernacular-languages`, { langCodes })
+  } = await axios.put(`/api/survey/${surveyId}/taxonomies/${taxonomyUuid}/vernacular-languages`, {
+    langCodes,
+    deleteUnpublishedVernacularNames,
+  })
   return taxonomy
+}
+
+// number of vernacular names in a language: all of them and the published ones
+export const fetchVernacularNamesCount = async ({
+  surveyId,
+  taxonomyUuid,
+  lang,
+}): Promise<{ total: number; published: number }> => {
+  const { data } = await axios.get(
+    `/api/survey/${surveyId}/taxonomies/${taxonomyUuid}/vernacular-languages/${lang}/names-count`
+  )
+  return data
 }
 
 export const deleteTaxonomyIfEmpty = async ({ surveyId, taxonomyUuid }) => {

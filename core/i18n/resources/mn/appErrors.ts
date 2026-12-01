@@ -149,6 +149,8 @@ export default {
   },
   sessionExpiredRefreshPage: 'Сесс дууссан байж магадгүй.\nХуудсыг сэргээж үзнэ үү.',
   taxonomyEdit: {
+    vernacularLanguagePublishedInUse:
+      '{{lang}} хэлийг хасах боломжгүй: нийтлэгдсэн {{count}} нутгийн нэр үүнийг ашиглаж байна',
     extraPropNameReserved:
       '"{{name}}" нэмэлт шинж чанарын нэр нөөцлөгдсөн: энэ нь таксоны файлын багана (code, family, genus, scientific_name) эсвэл хэлний код юм',
     vernacularLanguageInUse: '{{lang}} хэлийг хасах боломжгүй: {{count}} нутгийн нэр үүнийг ашиглаж байна',

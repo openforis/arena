@@ -1242,9 +1242,11 @@ $t(common.appNameFull)
           'Alle Taxa nach wissenschaftlichem Namen sortieren? Die vordefinierten Taxa (Unbekannt, Nicht gelistet) bleiben am Ende.',
       },
       vernacularLanguages: {
+        confirmDeleteWithNames:
+          'Sprache {{language}} entfernen? {{count}} Trivialname(n) in dieser Sprache werden gelöscht.\n$t(common.cantUndoWarning)',
         confirmDelete: 'Sprache {{language}} entfernen?',
         empty: 'Keine Sprachen',
-        info: 'Sprachen der Trivialnamen der Taxa (eine von Trivialnamen verwendete Sprache kann nicht entfernt werden).',
+        info: 'Sprachen der Trivialnamen der Taxa. Eine von veröffentlichten Trivialnamen verwendete Sprache kann nicht entfernt werden; die nicht veröffentlichten werden mit ihr gelöscht.',
         title: 'Sprachen der Trivialnamen',
       },
       taxonEditor: {

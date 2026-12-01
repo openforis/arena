@@ -49,8 +49,15 @@ export const {
   deleteTaxonomy,
 } = TaxonomyManager
 
-export const { insertTaxon, updateTaxon, moveTaxon, sortTaxa, deleteTaxon, updateVernacularLanguageCodes } =
-  TaxonEditManager
+export const {
+  insertTaxon,
+  updateTaxon,
+  moveTaxon,
+  sortTaxa,
+  deleteTaxon,
+  updateVernacularLanguageCodes,
+  countVernacularNamesByLang,
+} = TaxonEditManager
 
 /**
  * Validates that the given value is a positive integer survey id.

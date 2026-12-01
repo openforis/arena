@@ -161,6 +161,8 @@ export default {
   sessionExpiredRefreshPage: `La session a peut-être expiré.
 Essayez de rafraîchir la page.`,
   taxonomyEdit: {
+    vernacularLanguagePublishedInUse:
+      "La langue {{lang}} ne peut pas être retirée : {{count}} nom(s) vernaculaire(s) publié(s) l'utilisent",
     extraPropNameReserved:
       'Le nom de propriété supplémentaire "{{name}}" est réservé : c\'est une colonne du fichier des taxons (code, family, genus, scientific_name) ou un code de langue',
     vernacularLanguageInUse:

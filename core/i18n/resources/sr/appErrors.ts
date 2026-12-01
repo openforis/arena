@@ -122,6 +122,8 @@ export default {
   sessionExpiredRefreshPage: `Sesija je možda istekla.
 Pokušajte da osvježite stranicu.`,
   taxonomyEdit: {
+    vernacularLanguagePublishedInUse:
+      'Jezik {{lang}} ne može da se ukloni: koristi ga {{count}} objavljenih narodnih naziva',
     extraPropNameReserved:
       'Naziv dodatnog svojstva "{{name}}" je rezervisan: to je kolona datoteke taksona (code, family, genus, scientific_name) ili kod jezika',
     vernacularLanguageInUse: 'Jezik {{lang}} ne može da se ukloni: koristi ga {{count}} narodnih naziva',

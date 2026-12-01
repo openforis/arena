@@ -1217,9 +1217,11 @@ $t(common.appNameFull)
         scientificName: 'Sort all taxa by scientific name? The predefined taxa (Unknown, Unlisted) stay at the end.',
       },
       vernacularLanguages: {
+        confirmDeleteWithNames:
+          'Remove the language {{language}}? {{count}} vernacular name(s) in this language will be deleted.\n$t(common.cantUndoWarning)',
         confirmDelete: 'Remove the language {{language}}?',
         empty: 'No languages',
-        info: 'Languages of the vernacular names of the taxa (a language used by vernacular names cannot be removed).',
+        info: 'Languages of the vernacular names of the taxa. A language used by published vernacular names cannot be removed; the unpublished ones are deleted with it.',
         title: 'Vernacular name languages',
       },
       taxonEditor: {

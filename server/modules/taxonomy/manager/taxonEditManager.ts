@@ -12,7 +12,7 @@ import * as ValidationResult from '@core/validation/validationResult'
 import { db, DbClient } from '@server/db/db'
 import * as ActivityLogRepository from '@server/modules/activityLog/repository/activityLogRepository'
 import { markSurveyDraft } from '@server/modules/survey/repository/surveyRepository'
-import type { TaxonOrderInfo } from '../repository/taxonomyRepository'
+import type { TaxonOrderInfo, VernacularNamesCount } from '../repository/taxonomyRepository'
 import * as TaxonomyRepository from '../repository/taxonomyRepository'
 import * as TaxonomyValidator from '../taxonomyValidator'
 
@@ -452,8 +452,44 @@ export const deleteTaxon = (
 // ====== VERNACULAR NAME LANGUAGES
 
 /**
+ * Counts the vernacular names in the specified language: all of them and the published ones.
+ */
+export const countVernacularNamesByLang = async (
+  { surveyId, taxonomyUuid, lang }: { surveyId: number; taxonomyUuid: string; lang: string },
+  client: DbClient = db
+): Promise<VernacularNamesCount> => {
+  const countsByLang = await TaxonomyRepository.countVernacularNamesByLang(
+    { surveyId, taxonomyUuid, langs: [lang] },
+    client
+  )
+  return countsByLang[lang] ?? { total: 0, published: 0 }
+}
+
+// a removed language cannot be used by published vernacular names; the unpublished ones are deleted only if requested
+const checkRemovedLanguages = async (
+  {
+    surveyId,
+    taxonomyUuid,
+    langs,
+    deleteUnpublishedVernacularNames,
+  }: { surveyId: number; taxonomyUuid: string; langs: string[]; deleteUnpublishedVernacularNames: boolean },
+  client: DbClient
+) => {
+  const countsByLang = await TaxonomyRepository.countVernacularNamesByLang({ surveyId, taxonomyUuid, langs }, client)
+  for (const [lang, { total, published }] of Object.entries(countsByLang)) {
+    if (published > 0) {
+      throwBadRequest('taxonomyEdit.vernacularLanguagePublishedInUse', { lang, count: published })
+    }
+    if (total > 0 && !deleteUnpublishedVernacularNames) {
+      throwBadRequest('taxonomyEdit.vernacularLanguageInUse', { lang, count: total })
+    }
+  }
+}
+
+/**
  * Updates the vernacular name languages of a taxonomy (ISO 639-2 codes).
- * A language cannot be removed while vernacular names use it.
+ * A language used by published vernacular names cannot be removed; the unpublished vernacular names of a removed
+ * language are deleted with it only if deleteUnpublishedVernacularNames is true.
  */
 export const updateVernacularLanguageCodes = (
   {
@@ -461,7 +497,14 @@ export const updateVernacularLanguageCodes = (
     surveyId,
     taxonomyUuid,
     langCodes,
-  }: { user: ArenaUser; surveyId: number; taxonomyUuid: string; langCodes: string[] },
+    deleteUnpublishedVernacularNames = false,
+  }: {
+    user: ArenaUser
+    surveyId: number
+    taxonomyUuid: string
+    langCodes: string[]
+    deleteUnpublishedVernacularNames?: boolean
+  },
   client: DbClient = db
 ): Promise<ArenaTaxonomy> =>
   client.tx(async (t) => {
@@ -472,14 +515,11 @@ export const updateVernacularLanguageCodes = (
       (lang) => !langCodesUnique.includes(lang)
     )
     if (langCodesRemoved.length > 0) {
-      const countsByLang = await TaxonomyRepository.countVernacularNamesByLang(
-        { surveyId, taxonomyUuid, langs: langCodesRemoved },
+      await checkRemovedLanguages(
+        { surveyId, taxonomyUuid, langs: langCodesRemoved, deleteUnpublishedVernacularNames },
         t
       )
-      const [langInUse, count] = Object.entries(countsByLang).find(([, langCount]) => langCount > 0) ?? []
-      if (langInUse) {
-        throwBadRequest('taxonomyEdit.vernacularLanguageInUse', { lang: langInUse, count })
-      }
+      await TaxonomyRepository.deleteDraftVernacularNamesByLangs({ surveyId, taxonomyUuid, langs: langCodesRemoved }, t)
     }
     await TaxonomyManager.updateTaxonomyProp(
       user,
