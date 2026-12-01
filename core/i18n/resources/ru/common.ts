@@ -1289,10 +1289,39 @@ $t(common.appNameFull)
       genus: 'Род',
       scientificName: '$t(surveyForm:nodeDefTaxon.scientificName)',
       synonym: 'Синоним / Латинское название',
-      extraPropsNotDefined: 'Дополнительные свойства не определены для этой таксономии',
       importMissingPublishedTaxa:
         '{{count}} опубликованный таксон/таксона не найден(ы) в импортируемом файле: оставлен(ы) без изменений, после импортированных. Коды: {{codes}}',
       importMissingPublishedTaxaTruncated: '$t(taxonomy.edit.importMissingPublishedTaxa) (ещё {{extra}})',
+      addTaxon: 'Добавить таксон',
+      deleteTaxonConfirm: 'Удалить таксон {{code}} - {{scientificName}}?\n$t(common.cantUndoWarning)',
+      sortTaxa: 'Сортировать',
+      sortTaxaBy: {
+        code: 'По коду',
+        scientificName: 'По научному названию',
+      },
+      sortTaxaConfirm: {
+        code: 'Отсортировать все таксоны по коду? Предопределённые таксоны (Неизвестный, Не в списке) останутся в конце.',
+        scientificName:
+          'Отсортировать все таксоны по научному названию? Предопределённые таксоны (Неизвестный, Не в списке) останутся в конце.',
+      },
+      vernacularLanguages: {
+        confirmDeleteWithNames:
+          'Удалить язык {{language}}? Местные названия на этом языке будут удалены ({{count}}).\n$t(common.cantUndoWarning)',
+        confirmDelete: 'Удалить язык {{language}}?',
+        empty: 'Нет языков',
+        info: 'Языки местных названий таксонов. Язык, используемый опубликованными местными названиями, нельзя удалить; неопубликованные названия удаляются вместе с ним.',
+        title: 'Языки местных названий',
+      },
+      taxonEditor: {
+        addVernacularName: 'Добавить название',
+        deleteVernacularName: 'Удалить название',
+        vernacularNamePublished: 'Опубликованное название: его можно переименовать, но нельзя удалить',
+        codePublished: 'Код опубликованного таксона нельзя изменить',
+        position: 'Позиция',
+        title: 'Таксон',
+        titleNew: 'Новый таксон',
+        vernacularNames: 'Местные названия',
+      },
     },
     taxaCount: 'Количество таксонов',
     vernacularNameLabel: 'Метка местного названия',

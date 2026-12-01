@@ -17,6 +17,7 @@ import * as SurveyManager from '@server/modules/survey/manager/surveyManager'
 import * as FlatDataWriter from '@server/utils/file/flatDataWriter'
 import * as Response from '@server/utils/response'
 import UnauthorizedError from '@server/utils/unauthorizedError'
+import * as TaxonEditManager from '../manager/taxonEditManager'
 import { TaxonomyImportTemplateGenerator } from '../manager/taxonomyImportTemplateGenerator'
 import * as TaxonomyManager from '../manager/taxonomyManager'
 
@@ -47,6 +48,16 @@ export const {
 
   deleteTaxonomy,
 } = TaxonomyManager
+
+export const {
+  insertTaxon,
+  updateTaxon,
+  moveTaxon,
+  sortTaxa,
+  deleteTaxon,
+  updateVernacularLanguageCodes,
+  countVernacularNamesByLang,
+} = TaxonEditManager
 
 /**
  * Validates that the given value is a positive integer survey id.

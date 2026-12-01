@@ -222,6 +222,10 @@ export default {
   },
 
   taxonomyEdit: {
+    codeInUse: 'Šifru {{value}} već koristi drugi takson',
+    codeReserved: 'Šifra {{value}} je rezervisana za unapred definisane taksone',
+    scientificNameInUse: 'Naučni naziv {{value}} već koristi drugi takson',
+    vernacularNamePublishedDeleted: 'Objavljeni narodni nazivi ne mogu da se obrišu',
     codeChangedAfterPublishing: `Objavljena šifra je promijenjena: '{{oldCode}}' => '{{newCode}}'`,
     codeDuplicate: 'Duplirana šifra {{value}}; $t(validationErrors:rowsDuplicate)',
     codeRequired: 'Šifra je obavezna',

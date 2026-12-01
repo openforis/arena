@@ -1202,10 +1202,39 @@ $t(common.appNameFull)
       genus: 'Төрөл',
       scientificName: '$t(surveyForm:nodeDefTaxon.scientificName)',
       synonym: 'Ижил нэр / Латин',
-      extraPropsNotDefined: 'Энэ таксономын нэмэлт шинж чанарууд тодорхойлогдоогүй',
       importMissingPublishedTaxa:
         '{{count}} нийтлэгдсэн таксон импортлосон файлд олдоогүй: өөрчлөгдөлгүй, импортлосон таксонуудын дараа үлдлээ. Кодууд: {{codes}}',
       importMissingPublishedTaxaTruncated: '$t(taxonomy.edit.importMissingPublishedTaxa) (+{{extra}} дахин)',
+      addTaxon: 'Таксон нэмэх',
+      deleteTaxonConfirm: '{{code}} - {{scientificName}} таксоныг устгах уу?\n$t(common.cantUndoWarning)',
+      sortTaxa: 'Эрэмбэлэх',
+      sortTaxaBy: {
+        code: 'Кодоор',
+        scientificName: 'Шинжлэх ухааны нэрээр',
+      },
+      sortTaxaConfirm: {
+        code: 'Бүх таксоныг кодоор эрэмбэлэх үү? Урьдчилан тодорхойлсон таксонууд (Тодорхойгүй, Жагсаалтад ороогүй) төгсгөлд үлдэнэ.',
+        scientificName:
+          'Бүх таксоныг шинжлэх ухааны нэрээр эрэмбэлэх үү? Урьдчилан тодорхойлсон таксонууд (Тодорхойгүй, Жагсаалтад ороогүй) төгсгөлд үлдэнэ.',
+      },
+      vernacularLanguages: {
+        confirmDeleteWithNames:
+          '{{language}} хэлийг хасах уу? Энэ хэл дээрх {{count}} нутгийн нэр устгагдана.\n$t(common.cantUndoWarning)',
+        confirmDelete: '{{language}} хэлийг хасах уу?',
+        empty: 'Хэл байхгүй',
+        info: 'Таксонуудын нутгийн нэрсийн хэлнүүд. Нийтлэгдсэн нутгийн нэрсэд ашиглагдаж буй хэлийг хасах боломжгүй; нийтлэгдээгүй нэрс хэлтэй хамт устгагдана.',
+        title: 'Нутгийн нэрсийн хэлнүүд',
+      },
+      taxonEditor: {
+        addVernacularName: 'Нэр нэмэх',
+        deleteVernacularName: 'Нэр устгах',
+        vernacularNamePublished: 'Нийтлэгдсэн нэр: нэрийг өөрчилж болох ч устгах боломжгүй',
+        codePublished: 'Нийтлэгдсэн таксоны кодыг өөрчлөх боломжгүй',
+        position: 'Байрлал',
+        title: 'Таксон',
+        titleNew: 'Шинэ таксон',
+        vernacularNames: 'Нутгийн нэрс',
+      },
     },
     taxaCount: 'Таксоны тоо',
     vernacularNameLabel: 'Нутгийн нэрийн шошго',

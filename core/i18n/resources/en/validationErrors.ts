@@ -221,6 +221,10 @@ export default {
   },
 
   taxonomyEdit: {
+    codeInUse: 'Code {{value}} is already used by another taxon',
+    codeReserved: 'Code {{value}} is reserved for the predefined taxa',
+    scientificNameInUse: 'Scientific name {{value}} is already used by another taxon',
+    vernacularNamePublishedDeleted: 'Published vernacular names cannot be deleted',
     codeChangedAfterPublishing: `Published code has changed: '{{oldCode}}' => '{{newCode}}'`,
     codeDuplicate: 'Duplicate code {{value}}; $t(validationErrors:rowsDuplicate)',
     codeRequired: 'Code is required',

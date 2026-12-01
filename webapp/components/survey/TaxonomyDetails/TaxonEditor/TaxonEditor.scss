@@ -1,0 +1,62 @@
+@use '~@webapp/style/vars' as *;
+
+.taxon-editor {
+  .modal-content {
+    margin: 5vh auto auto;
+    width: 45rem;
+    max-height: 90vh;
+  }
+
+  .modal-body {
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+    overflow-y: auto;
+  }
+
+  .form-item {
+    display: grid;
+    grid-template-columns: 12rem 1fr;
+    align-items: center;
+  }
+
+  fieldset {
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+    border: 1px solid $colorOutline;
+    padding: 0.5rem 1rem;
+  }
+
+  .taxon-editor__vernacular-names-list {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.3rem;
+  }
+
+  .taxon-editor__vernacular-name {
+    display: flex;
+    align-items: center;
+    gap: 0.3rem;
+    width: 100%;
+
+    .form-input-container {
+      flex: 1;
+    }
+
+    // published names cannot be deleted: the danger color would hide the disabled state
+    .btn:disabled {
+      opacity: 0.3;
+    }
+  }
+
+  // aligns the names with the labels
+  .taxon-editor__vernacular-names .form-item {
+    align-items: start;
+
+    .form-label {
+      padding-top: 0.5rem;
+    }
+  }
+}

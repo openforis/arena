@@ -17,8 +17,8 @@ import * as TaxonomyManager from '../manager/taxonomyManager'
 
 import TaxonCSVParser from './taxonCSVParser'
 
-const requiredColumns = ['code', 'scientific_name']
-const fixedColumns = new Set([...requiredColumns, 'family', 'genus'])
+const requiredColumns = Taxonomy.requiredColumnNames
+const fixedColumns = new Set(Taxonomy.fixedColumnNames)
 
 const filterExtraPropsColumns = (columns: string[]) =>
   columns.filter((column) => !fixedColumns.has(column) && !languageCodesISO639part2.includes(column))

@@ -17,6 +17,8 @@ const emptyProps = {}
 
 type TableProps = Omit<TableRowsProps, 'module'> & {
   className?: string
+  // incremented to reload the items keeping the current page (a restParams change goes back to the first page)
+  dataVersion?: number
   headerLeftComponent?: React.ElementType
   headerProps?: Record<string, any>
   keepSelectionOnSearch?: boolean // if true, selected items are kept when the search text changes
@@ -38,6 +40,7 @@ const Table = (props: TableProps) => {
     cellTestIdExtractor = null,
     className = '',
     columns = null,
+    dataVersion = 0,
     expandableRows = false,
     gridTemplateColumns = '1fr',
     headerLeftComponent = DummyComponent,
@@ -91,6 +94,7 @@ const Table = (props: TableProps) => {
     module,
     restParams,
     keepSelectionOnSearch,
+    dataVersion,
   })
 
   if (loadingCount && totalCount <= 0) {

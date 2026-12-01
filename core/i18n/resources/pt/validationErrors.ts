@@ -224,6 +224,10 @@ export default {
   },
 
   taxonomyEdit: {
+    codeInUse: 'O código {{value}} já é usado por outro táxon',
+    codeReserved: 'O código {{value}} é reservado para os táxons predefinidos',
+    scientificNameInUse: 'O nome científico {{value}} já é usado por outro táxon',
+    vernacularNamePublishedDeleted: 'Nomes vernáculos publicados não podem ser excluídos',
     codeChangedAfterPublishing: `O código publicado foi alterado: '{{oldCode}}' => '{{newCode}}'`,
     codeDuplicate: 'Código duplicado {{value}}; $t(validationErrors:rowsDuplicate)',
     codeRequired: 'Código obrigatório',

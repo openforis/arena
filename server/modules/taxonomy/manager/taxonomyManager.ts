@@ -615,6 +615,10 @@ export const updateTaxonomyExtraPropDef = (
   client.tx(async (t) => {
     const taxonomy = await TaxonomyRepository.fetchTaxonomyByUuid(surveyId, taxonomyUuid, true, t)
 
+    const extraPropName = deleted ? null : ExtraPropDef.getName(extraPropDef)
+    if (extraPropName && Taxonomy.isExtraPropNameReserved(extraPropName)) {
+      throw new SystemError('taxonomyEdit.extraPropNameReserved', { name: extraPropName }, StatusCodes.BAD_REQUEST)
+    }
     const extraPropDefs = Taxonomy.getExtraPropsDefs(taxonomy)
     const extraPropDefsToStore = await ExtraPropDefsUpdater.updateOrDeleteExtraDef({
       extraPropDefs,
@@ -622,8 +626,8 @@ export const updateTaxonomyExtraPropDef = (
       extraPropDef,
       deleted,
     })
-    // update category items
-    if (deleted || propName !== ExtraPropDef.getName(extraPropDef)) {
+    // update the taxa values (nothing to do for a new extra prop)
+    if (propName && (deleted || propName !== ExtraPropDef.getName(extraPropDef))) {
       await _updateTaxaExtraDefProp({ surveyId, taxonomyUuid, propName, extraPropDef, deleted }, t)
     }
 

@@ -153,6 +153,18 @@ export default {
   },
   sessionExpiredRefreshPage: `A sessão pode ter expirado.
 Tente atualizar a página.`,
+  taxonomyEdit: {
+    vernacularLanguagePublishedInUse:
+      'O idioma {{lang}} não pode ser removido: {{count}} nome(s) vernáculo(s) publicado(s) o usam',
+    extraPropNameReserved:
+      'O nome de propriedade adicional "{{name}}" é reservado: é uma coluna do arquivo de táxons (code, family, genus, scientific_name) ou um código de idioma',
+    vernacularLanguageInUse: 'O idioma {{lang}} não pode ser removido: {{count}} nome(s) vernáculo(s) o usam',
+    invalidSortBy: 'Campo de ordenação inválido: {{sortBy}}',
+    predefinedTaxonNotEditable:
+      'Os táxons predefinidos (Desconhecido, Não listado) não podem ser alterados nem excluídos',
+    publishedTaxonNotDeletable: 'Um táxon publicado não pode ser excluído',
+    taxonNotFound: 'Táxon não encontrado',
+  },
   survey: {
     nodeDefNameNotFound: 'Definição de nó não encontrada: {{name}}',
     dataMigrationInProgress: 'Esta pesquisa está sendo atualizada; tente novamente em breve.',
