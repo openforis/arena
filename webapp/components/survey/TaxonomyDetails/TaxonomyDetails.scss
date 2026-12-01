@@ -36,6 +36,20 @@
         width: 20rem;
       }
     }
+
+    // the description is a text area, wider than the name
+    .labels-editor.with-label {
+      width: 55rem;
+
+      .labels-editor__labels,
+      .labels-editor__label {
+        width: 35rem;
+      }
+
+      .form-input-container {
+        width: 100%;
+      }
+    }
   }
 
   .taxonomy__table-container {

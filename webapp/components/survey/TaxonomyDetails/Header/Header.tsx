@@ -85,6 +85,7 @@ const Header = (props: HeaderProps) => {
         <LabelsEditor
           inputFieldIdPrefix={TestId.taxonomyDetails.taxonomyDescription('')}
           formLabelKey="common.description"
+          inputType="textarea"
           labels={Taxonomy.getDescriptions(taxonomy)}
           onChange={(descriptions) =>
             Actions.update({ key: Taxonomy.keysProps.descriptions, value: descriptions, state })
