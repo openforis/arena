@@ -128,7 +128,7 @@ export const createAiBatchGuard = ({
   }
 }
 
-// the gateway allows AI_RATE_LIMIT_PER_MINUTE calls a minute: a limited call waits and tries again
+// the gateway allows RATE_LIMIT_AI_PER_MINUTE calls a minute: a limited call waits and tries again
 export const AI_BATCH_RATE_LIMIT_WAIT_MS = 20000
 const AI_BATCH_RATE_LIMIT_RETRIES = 3
 
