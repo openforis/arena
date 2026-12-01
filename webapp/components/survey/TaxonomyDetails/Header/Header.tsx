@@ -1,6 +1,8 @@
 import { DataImportTemplateTypes } from '@core/dataImport'
 import { FileFormats } from '@core/fileFormats'
 import * as StringUtils from '@core/stringUtils'
+import { isMetaItemNameDuplicate } from '@core/survey/metaItemNameValidator'
+import * as Survey from '@core/survey/survey'
 import * as Taxonomy from '@core/survey/taxonomy'
 import * as Validation from '@core/validation/validation'
 import { ButtonDownload, ButtonMenu, ButtonMenuExport } from '@webapp/components/buttons'
@@ -8,10 +10,11 @@ import ErrorBadge from '@webapp/components/ErrorBadge'
 import { FormItem, Input } from '@webapp/components/form/Input'
 import UploadButton from '@webapp/components/form/UploadButton'
 import LabelsEditor from '@webapp/components/survey/LabelsEditor'
-import { useSurveyId } from '@webapp/store/survey'
+import { useSurvey, useSurveyId } from '@webapp/store/survey'
 import { useAuthCanEditSurvey } from '@webapp/store/user'
 import { TestId } from '@webapp/utils/testId'
 import { ExtraPropDefsEditorPanel } from '../../ExtraPropDefsEditor'
+import { metaItemTypes, newNameDuplicateValidation } from '../../MetaItemCreateDialog'
 import { State } from '../store'
 import { VernacularLanguagesEditorPanel } from '../VernacularLanguagesEditorPanel'
 
@@ -20,15 +23,31 @@ const templateFileFormats = [FileFormats.csv, FileFormats.xlsx]
 type HeaderProps = {
   state: Record<string, any>
   Actions: Record<string, any>
+  // the name typed in the editor is used by another taxonomy (not saved)
+  nameDuplicate: boolean
 }
 
 const Header = (props: HeaderProps) => {
-  const { state, Actions } = props
+  const { state, Actions, nameDuplicate } = props
   const surveyId = useSurveyId()
   const canEdit = useAuthCanEditSurvey()
   const taxonomy = State.getTaxonomy(state)
   const validation = Validation.getValidation(taxonomy)
   const taxonomyUuid = Taxonomy.getUuid(taxonomy)
+  const taxonomyName = Taxonomy.getName(taxonomy)
+  const survey = useSurvey()
+
+  const onNameChange = (value: string) => {
+    const name = StringUtils.normalizeName(value)
+    // a duplicate name is kept only in the editor: it's saved once it's unique
+    const persist = !isMetaItemNameDuplicate({
+      items: Survey.getTaxonomiesArray(survey),
+      getName: Taxonomy.getName,
+      name,
+      uuid: taxonomyUuid,
+    })
+    Actions.update({ key: Taxonomy.keysProps.name, value: name, state, persist })
+  }
 
   return (
     <div className="taxonomy__header">
@@ -42,11 +61,13 @@ const Header = (props: HeaderProps) => {
             <Input
               autoFocus
               id={TestId.taxonomyDetails.taxonomyName}
-              value={Taxonomy.getName(taxonomy)}
-              validation={Validation.getFieldValidation(Taxonomy.keysProps.name)(validation)}
-              onChange={(value) =>
-                Actions.update({ key: Taxonomy.keysProps.name, value: StringUtils.normalizeName(value), state })
+              value={taxonomyName}
+              validation={
+                nameDuplicate
+                  ? newNameDuplicateValidation({ metaItemType: metaItemTypes.taxonomy, name: taxonomyName })
+                  : Validation.getFieldValidation(Taxonomy.keysProps.name)(validation)
               }
+              onChange={onNameChange}
               readOnly={!canEdit}
             />
           </FormItem>

@@ -14,6 +14,7 @@ describe('Taxonomy test', () => {
 
   test('Taxonomy insert test', TaxonomyTests.taxonomyTests)
   test('Taxonomy update test', TaxonomyTests.taxonomyUpdateTest)
+  test('Taxonomy name duplicate test', TaxonomyTests.taxonomyNameDuplicateTest)
   test('Taxa insert test', TaxonomyTests.taxaInsertTest)
   test('Taxon update test', TaxonomyTests.taxonUpdateTest)
   test('Taxonomy import test error (missing columns)', TaxonomyTests.taxonomyImportErrorMissingColumnsTest)

@@ -1207,6 +1207,9 @@ $t(common.appNameFull)
   },
   taxonomy: {
     header: 'Taxonomie',
+    createTaxonomy: {
+      dialogTitle: 'Neue Taxonomie',
+    },
     cantBeDeleted: `$t(common.cantBeDeletedUsedItem, {'item': 'taxonomy'})`,
     confirmDelete: 'Taxonomie {{taxonomyName}} löschen?\n$t(common.cantUndoWarning)',
     cloneFromAnotherSurvey: {
@@ -1220,6 +1223,8 @@ $t(common.appNameFull)
       noTaxonomiesAvailable: 'In der ausgewählten Erhebung sind keine Taxonomien verfügbar',
     },
     edit: {
+      nameDuplicateNotSaved:
+        'Der Name "{{name}}" wird bereits von einer anderen Taxonomie verwendet und wurde daher nicht gespeichert: Ändern Sie ihn, bevor Sie den Editor verlassen.',
       taxonomyListName: 'Name der Taxonomieliste',
       taxaNotImported: 'Nicht importierte Taxa',
       family: 'Familie',
@@ -1290,6 +1295,8 @@ $t(common.appNameFull)
   },
   categoryEdit: {
     header: 'Kategorie',
+    nameDuplicateNotSaved:
+      'Der Name "{{name}}" wird bereits von einer anderen Kategorie verwendet und wurde daher nicht gespeichert: Ändern Sie ihn, bevor Sie den Editor verlassen.',
     addLevel: 'Ebene hinzufügen',
     categoryName: 'Kategoriename',
     cantBeDeleted: `$t(common.cantBeDeletedUsedItem, {'item': 'category'})`,
@@ -1342,6 +1349,7 @@ Der Kategoriename wird geleert (Sie müssen einen neuen Namen vergeben), und die
     samplingPointDataCategoryTypeInfo: `Dies ist eine vordefinierte Kategorie für Stichprobenpunktdaten. Sie besitzt die Zusatzeigenschaft „${locationItemExtraDefName}“, wodurch sie als GeoPackage-Datei exportiert werden kann.`,
     samplingPointDataCategoryLocationMissing: `Die Zusatzeigenschaft „${locationItemExtraDefName}“ fehlt`,
     createCategory: {
+      dialogTitle: 'Neue Kategorie',
       menuLabel: 'Kategorie hinzufügen',
       simple: 'Einfache Kategorie',
       otherTypes: 'Weitere Kategorietypen',

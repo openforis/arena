@@ -1199,6 +1199,9 @@ $t(common.appNameFull)
   },
   taxonomy: {
     header: 'Taxonomie',
+    createTaxonomy: {
+      dialogTitle: 'Nouvelle taxonomie',
+    },
     cantBeDeleted: `$t(common.cantBeDeletedUsedItem, {'item': 'taxonomie'})`,
     confirmDelete: 'Supprimer la taxonomie {{taxonomyName}} ?\n$t(common.cantUndoWarning)',
     cloneFromAnotherSurvey: {
@@ -1212,6 +1215,8 @@ $t(common.appNameFull)
       noTaxonomiesAvailable: "Aucune taxonomie disponible dans l'enquête sélectionnée",
     },
     edit: {
+      nameDuplicateNotSaved:
+        "Le nom « {{name}} » est déjà utilisé par une autre taxonomie, il n'a donc pas été enregistré : modifiez-le avant de quitter l'éditeur.",
       taxonomyListName: 'Nom de la liste de taxonomie',
       taxaNotImported: 'Taxons non importés',
       family: 'Famille',
@@ -1282,6 +1287,8 @@ $t(common.appNameFull)
   },
   categoryEdit: {
     header: 'Catégorie',
+    nameDuplicateNotSaved:
+      "Le nom « {{name}} » est déjà utilisé par une autre catégorie, il n'a donc pas été enregistré : modifiez-le avant de quitter l'éditeur.",
     addLevel: 'Ajouter un niveau',
     categoryName: 'Nom de la catégorie',
     cantBeDeleted: `$t(common.cantBeDeletedUsedItem, {'item': 'catégorie'})`,
@@ -1334,6 +1341,7 @@ Le nom de la catégorie sera effacé (vous devrez lui donner un nouveau nom), et
     samplingPointDataCategoryTypeInfo: `Il s'agit d'une catégorie prédéfinie pour les données de points d'échantillonnage. Elle possède une propriété supplémentaire nommée '${locationItemExtraDefName}', qui lui permet d'être exportée au format GeoPackage.`,
     samplingPointDataCategoryLocationMissing: `La propriété supplémentaire '${locationItemExtraDefName}' est manquante`,
     createCategory: {
+      dialogTitle: 'Nouvelle catégorie',
       menuLabel: 'Ajouter une catégorie',
       simple: 'Catégorie simple',
       otherTypes: 'Autres types de catégorie',

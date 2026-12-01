@@ -10,6 +10,7 @@ import * as Taxonomy from '../../../../core/survey/taxonomy'
 import { jobToJSON } from '../../../job/jobUtils'
 import * as Request from '../../../utils/request'
 import * as Response from '../../../utils/response'
+import { sendRouteError } from '../../../utils/sendRouteError'
 import * as AuthMiddleware from '../../auth/authApiMiddleware'
 import * as SurveyService from '../../survey/service/surveyService'
 import * as TaxonomyService from '../service/taxonomyService'
@@ -26,13 +27,18 @@ const taxonomyUpdatablePropKeys = [Taxonomy.keysProps.name, Taxonomy.keysProps.d
 export const init = (app: Router) => {
   // ====== CREATE
   app.post('/survey/:surveyId/taxonomies', AuthMiddleware.requireSurveyEditPermission, async (req, res) => {
-    const { surveyId } = Request.getParams(req)
-    const user = Request.getUser(req)
-    const taxonomyReq = Request.getBody(req)
+    try {
+      const { surveyId } = Request.getParams(req)
+      const user = Request.getUser(req)
+      const taxonomyReq = Request.getBody(req)
 
-    const taxonomy = await TaxonomyService.insertTaxonomy({ user, surveyId, taxonomy: taxonomyReq })
+      const taxonomy = await TaxonomyService.insertTaxonomy({ user, surveyId, taxonomy: taxonomyReq })
 
-    res.json({ taxonomy })
+      res.json({ taxonomy })
+    } catch (error) {
+      // sendRouteError: keeps the error key (e.g. name duplicate), the error middleware is not reached by next(error)
+      sendRouteError({ res, error, context: 'taxonomy insert' })
+    }
   })
 
   app.post(
@@ -231,13 +237,17 @@ export const init = (app: Router) => {
     '/survey/:surveyId/taxonomies/:taxonomyUuid',
     AuthMiddleware.requireSurveyEditPermission,
     async (req, res) => {
-      const { surveyId, taxonomyUuid, value } = Request.getParams(req)
-      const key = Request.getUpdatablePropKey(req, taxonomyUpdatablePropKeys)
-      const user = Request.getUser(req)
+      try {
+        const { surveyId, taxonomyUuid, value } = Request.getParams(req)
+        const key = Request.getUpdatablePropKey(req, taxonomyUpdatablePropKeys)
+        const user = Request.getUser(req)
 
-      await TaxonomyService.updateTaxonomyProp(user, surveyId, taxonomyUuid, key, value)
+        await TaxonomyService.updateTaxonomyProp(user, surveyId, taxonomyUuid, key, value)
 
-      await sendTaxonomies(res, surveyId, true, true)
+        await sendTaxonomies(res, surveyId, true, true)
+      } catch (error) {
+        sendRouteError({ res, error, context: 'taxonomy prop update' })
+      }
     }
   )
 

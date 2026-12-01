@@ -1,14 +1,12 @@
-import { useCallback } from 'react'
+import { useCallback, useState } from 'react'
 
 import { ButtonAdd } from '@webapp/components'
+import { MetaItemCreateDialog, type MetaItemType, metaItemTypes } from '@webapp/components/survey/MetaItemCreateDialog'
 import * as API from '@webapp/service/api'
 import { useAppDispatch } from '@webapp/store'
 import { SurveyActions, useSurveyId } from '@webapp/store/survey'
 
-export const metaItemTypes = {
-  taxonomy: 'taxonomy',
-  category: 'category',
-}
+export { metaItemTypes }
 
 const creatorsByType = {
   [metaItemTypes.taxonomy]: API.createTaxonomy,
@@ -23,7 +21,7 @@ const actionsByType = {
 type ButtonMetaItemAddProps = {
   id?: string
   onAdd: (...args: any[]) => any
-  metaItemType: string
+  metaItemType: MetaItemType
   variant?: 'contained' | 'outlined' | 'text'
 }
 
@@ -33,17 +31,34 @@ const ButtonMetaItemAdd = (props: ButtonMetaItemAddProps) => {
   const dispatch = useAppDispatch()
   const surveyId = useSurveyId()
 
-  const add = useCallback(async () => {
-    if (creatorsByType[metaItemType]) {
-      const item = await creatorsByType[metaItemType]({ surveyId })
-      const action = actionsByType[metaItemType]
-      dispatch(action(item))
-      dispatch(SurveyActions.metaUpdated())
-      onAdd(item)
-    }
-  }, [dispatch, metaItemType, onAdd, surveyId])
+  const [dialogOpen, setDialogOpen] = useState(false)
 
-  return <ButtonAdd testId={id} onClick={add} className={`btn-add-${metaItemType}`} size="small" variant={variant} />
+  const openDialog = useCallback(() => setDialogOpen(true), [])
+  const closeDialog = useCallback(() => setDialogOpen(false), [])
+
+  const add = useCallback(
+    async ({ name }: { name: string }) => {
+      const item = await creatorsByType[metaItemType]({ surveyId, name })
+      dispatch(actionsByType[metaItemType](item))
+      dispatch(SurveyActions.metaUpdated())
+      setDialogOpen(false)
+      onAdd(item)
+    },
+    [dispatch, metaItemType, onAdd, surveyId]
+  )
+
+  return (
+    <>
+      <ButtonAdd
+        testId={id}
+        onClick={openDialog}
+        className={`btn-add-${metaItemType}`}
+        size="small"
+        variant={variant}
+      />
+      {dialogOpen && <MetaItemCreateDialog metaItemType={metaItemType} onClose={closeDialog} onConfirm={add} />}
+    </>
+  )
 }
 
 export default ButtonMetaItemAdd

@@ -1228,6 +1228,9 @@ $t(common.appNameFull)
   },
   taxonomy: {
     header: 'Taksonomija',
+    createTaxonomy: {
+      dialogTitle: 'Nova taksonomija',
+    },
     cantBeDeleted: `$t(common.cantBeDeletedUsedItem, {'item': 'taksonomija'})`,
     confirmDelete: 'Obrisati taksonomiju {{taxonomyName}}?\n$t(common.cantUndoWarning)',
     cloneFromAnotherSurvey: {
@@ -1241,6 +1244,8 @@ $t(common.appNameFull)
       noTaxonomiesAvailable: 'U izabranom istraživanju nema dostupnih taksonomija',
     },
     edit: {
+      nameDuplicateNotSaved:
+        'Naziv "{{name}}" već koristi druga taksonomija, pa nije sačuvan: promenite ga pre izlaska iz uređivača.',
       taxonomyListName: 'Naziv liste taksonomije',
       taxaNotImported: 'Taksoni nisu uvezeni',
       family: 'Porodica',
@@ -1311,6 +1316,8 @@ Ažuriranih: {{updatedCategories}}`,
   },
   categoryEdit: {
     header: 'Kategorija',
+    nameDuplicateNotSaved:
+      'Naziv "{{name}}" već koristi druga kategorija, pa nije sačuvan: promenite ga pre izlaska iz uređivača.',
     addLevel: 'Dodaj nivo',
     categoryName: 'Naziv kategorije',
     cantBeDeleted: `$t(common.cantBeDeletedUsedItem, {'item': 'kategorija'})`,
@@ -1363,6 +1370,7 @@ Naziv kategorije biće obrisan (moraćete da joj date novi naziv), a dodatno svo
     samplingPointDataCategoryTypeInfo: `Ovo je unaprijed definisana kategorija za podatke o tačkama uzorka. Ima dodatno svojstvo '${locationItemExtraDefName}', koje omogućava njen izvoz kao GeoPackage fajla.`,
     samplingPointDataCategoryLocationMissing: `Nedostaje dodatno svojstvo '${locationItemExtraDefName}'`,
     createCategory: {
+      dialogTitle: 'Nova kategorija',
       menuLabel: 'Dodaj kategoriju',
       simple: 'Jednostavna kategorija',
       otherTypes: 'Ostali tipovi kategorija',
