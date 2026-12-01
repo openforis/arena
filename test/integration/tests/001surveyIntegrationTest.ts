@@ -23,6 +23,7 @@ describe('Survey Test', () => {
   test('Create Category Item', () => CategoryTest.createCategoryItemTest())
 
   test('Update Category', () => CategoryTest.updateCategoryTest())
+  test('Category name duplicate', () => CategoryTest.categoryNameDuplicateTest())
 
   test('Update Category Item Extra Def', () => CategoryTest.updateCategoryItemExtraDefTest())
   test('Delete Category Item Extra Def', () => CategoryTest.deleteCategoryItemExtraDefTest())

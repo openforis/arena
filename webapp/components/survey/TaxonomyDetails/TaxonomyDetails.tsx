@@ -1,6 +1,7 @@
 import './TaxonomyDetails.scss'
 
 import classNames from 'classnames'
+import { useNavigate } from 'react-router'
 
 import * as A from '@core/arena'
 import * as Taxon from '@core/survey/taxon'
@@ -20,6 +21,8 @@ import { TaxonEditor } from './TaxonEditor'
 import { useTaxaEdit } from './useTaxaEdit'
 
 type TaxonomyDetailsProps = {
+  // read by useLocalState: called with the name typed in the editor when it's a duplicate (not saved), with null otherwise
+  onNameDuplicateChange?: (nameDuplicate: string | null) => void
   showClose?: boolean
   // read by useLocalState: the taxonomy to edit (otherwise taken from the URL)
   taxonomyUuid?: string
@@ -28,7 +31,8 @@ type TaxonomyDetailsProps = {
 const TaxonomyDetails = (props: TaxonomyDetailsProps) => {
   const { showClose = true } = props
 
-  const { state, Actions } = useLocalState(props)
+  const { state, Actions, nameDuplicate, checkCanLeave } = useLocalState(props)
+  const navigate = useNavigate()
 
   const surveyId = useSurveyId()
   const canEdit = useAuthCanEditSurvey()
@@ -59,7 +63,7 @@ const TaxonomyDetails = (props: TaxonomyDetailsProps) => {
 
   return (
     <div className={classNames('taxonomy', { onlyRequiredColumns })}>
-      <Header state={state} Actions={Actions} />
+      <Header state={state} Actions={Actions} nameDuplicate={nameDuplicate} />
 
       <div className="taxonomy__table-container">
         {!A.isEmpty(taxonomyUuid) && (
@@ -110,7 +114,12 @@ const TaxonomyDetails = (props: TaxonomyDetailsProps) => {
 
       {showClose && (
         <div className="button-bar">
-          <ButtonBack testId={TestId.taxonomyDetails.doneEditBtn} />
+          <ButtonBack
+            onClick={() => {
+              if (checkCanLeave()) navigate(-1)
+            }}
+            testId={TestId.taxonomyDetails.doneEditBtn}
+          />
         </div>
       )}
     </div>

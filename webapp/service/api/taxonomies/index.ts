@@ -23,10 +23,10 @@ export const fetchTaxonomy = async ({ surveyId, taxonomyUuid, draft = true, vali
 }
 
 // ==== CREATE
-export const createTaxonomy = async ({ surveyId }) => {
+export const createTaxonomy = async ({ surveyId, name }: { surveyId: number; name: string }) => {
   const {
     data: { taxonomy },
-  } = await axios.post(`/api/survey/${surveyId}/taxonomies`, Taxonomy.newTaxonomy())
+  } = await axios.post(`/api/survey/${surveyId}/taxonomies`, Taxonomy.newTaxonomy({ [Taxonomy.keysProps.name]: name }))
 
   return taxonomy
 }

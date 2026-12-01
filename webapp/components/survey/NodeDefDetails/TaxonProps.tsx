@@ -14,6 +14,7 @@ import { FormItem } from '@webapp/components/form/Input'
 import PanelRight from '@webapp/components/PanelRight'
 import ButtonMetaItemAdd, { metaItemTypes } from '@webapp/components/survey/ButtonMetaItemAdd'
 import LabelsEditor from '@webapp/components/survey/LabelsEditor'
+import { useNotifyNameDuplicateNotSaved } from '@webapp/components/survey/MetaItemCreateDialog'
 import TaxonomyDetails from '@webapp/components/survey/TaxonomyDetails'
 import TaxonomyList from '@webapp/components/survey/TaxonomyList'
 import * as API from '@webapp/service/api'
@@ -49,6 +50,9 @@ const TaxonProps = (props: TaxonPropsProps) => {
 
   const [showTaxonomiesPanel, setShowTaxonomiesPanel] = useState(false)
   const [taxonomyToEdit, setTaxonomyToEdit] = useState(null)
+  // name typed in the taxonomy editor used by another taxonomy (not saved): the panel can't be closed
+  const [editedNameDuplicate, setEditedNameDuplicate] = useState<string | null>(null)
+  const notifyNameDuplicateNotSaved = useNotifyNameDuplicateNotSaved({ metaItemType: metaItemTypes.taxonomy })
 
   const nodeDef = useMemo(() => State.getNodeDef(state), [state])
   const validation = useMemo(() => State.getValidation(state), [state])
@@ -65,6 +69,10 @@ const TaxonProps = (props: TaxonPropsProps) => {
   )
 
   const onTaxonomyEditPanelClose = useCallback(async () => {
+    if (editedNameDuplicate) {
+      notifyNameDuplicateNotSaved(editedNameDuplicate)
+      return
+    }
     const taxonomyEditedUuid = taxonomyToEdit.uuid
 
     // on edit panel close, delete the taxonomy if empty
@@ -78,7 +86,7 @@ const TaxonProps = (props: TaxonPropsProps) => {
       onTaxonomySelect(taxonomyToEdit)
     }
     setTaxonomyToEdit(null)
-  }, [onTaxonomySelect, surveyId, taxonomyToEdit, taxonomyUuid])
+  }, [editedNameDuplicate, notifyNameDuplicateNotSaved, onTaxonomySelect, surveyId, taxonomyToEdit, taxonomyUuid])
 
   const visibleFieldsLabelFunction = (fields) =>
     fields.map((field) => i18n.t(`surveyForm:nodeDefTaxon.${field}`)).join(', ')
@@ -179,7 +187,11 @@ const TaxonProps = (props: TaxonPropsProps) => {
 
         {taxonomyToEdit && (
           <PanelRight width="100vw" onClose={onTaxonomyEditPanelClose} header={i18n.t('taxonomy.header')}>
-            <TaxonomyDetails showClose={false} taxonomyUuid={Taxonomy.getUuid(taxonomyToEdit)} />
+            <TaxonomyDetails
+              onNameDuplicateChange={setEditedNameDuplicate}
+              showClose={false}
+              taxonomyUuid={Taxonomy.getUuid(taxonomyToEdit)}
+            />
           </PanelRight>
         )}
       </div>

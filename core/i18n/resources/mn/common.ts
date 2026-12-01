@@ -1183,6 +1183,9 @@ $t(common.appNameFull)
   },
   taxonomy: {
     header: 'Таксоном',
+    createTaxonomy: {
+      dialogTitle: 'Шинэ таксоном',
+    },
     cantBeDeleted: `$t(common.cantBeDeletedUsedItem, {'item': 'таксономи'})`,
     confirmDelete: 'Таксоном {{taxonomyName}}-г устгах уу?\n$t(common.cantUndoWarning)',
     cloneFromAnotherSurvey: {
@@ -1196,6 +1199,8 @@ $t(common.appNameFull)
       noTaxonomiesAvailable: 'Сонгосон судалгаанд таксоном алга байна',
     },
     edit: {
+      nameDuplicateNotSaved:
+        '"{{name}}" нэрийг өөр таксоном аль хэдийн ашиглаж байгаа тул хадгалагдаагүй: засварлагчаас гарахаасаа өмнө өөрчилнө үү.',
       taxonomyListName: 'Таксономын жагсаалтын нэр',
       taxaNotImported: 'Таксонуудыг импортлоогүй',
       family: 'Овог',
@@ -1266,6 +1271,8 @@ $t(common.appNameFull)
   },
   categoryEdit: {
     header: 'Ангилал',
+    nameDuplicateNotSaved:
+      '"{{name}}" нэрийг өөр ангилал аль хэдийн ашиглаж байгаа тул хадгалагдаагүй: засварлагчаас гарахаасаа өмнө өөрчилнө үү.',
     addLevel: 'Түвшин нэмэх',
     categoryName: 'Ангиллын нэр',
     cantBeDeleted: `$t(common.cantBeDeletedUsedItem, {'item': 'ангилал'})`,
@@ -1318,6 +1325,7 @@ $t(common.cantUndoWarning)`,
     samplingPointDataCategoryTypeInfo: `Энэ бол дээж цэгийн өгөгдлийн урьдчилан тодорхойлсон ангилал юм. Үүнд GeoPackage файл болгон экспортлох боломжийг олгодог '${locationItemExtraDefName}' нэртэй нэмэлт талбар байдаг.`,
     samplingPointDataCategoryLocationMissing: `'${locationItemExtraDefName}' нэртэй нэмэлт талбар алга байна`,
     createCategory: {
+      dialogTitle: 'Шинэ ангилал',
       menuLabel: 'Ангилал нэмэх',
       simple: 'Энгийн ангилал',
       otherTypes: 'Ангиллын бусад төрлүүд',

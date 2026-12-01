@@ -6,6 +6,7 @@ import { expect, test } from '../fixtures'
 import { category, categoryItems, SampleCategoryItem } from '../fixtures/seed/sampleSurveyModel'
 import { expectDropdownValue, getDropdown, selectDropdownItem } from '../helpers/dropdown'
 import { FormDesigner } from '../helpers/formDesigner'
+import { fillMetaItemCreateDialog } from '../helpers/metaItemCreateDialog'
 import { publishSurvey } from '../helpers/publish'
 import { exportSurvey, verifySampleCategories } from '../helpers/surveyExport'
 import { Urls } from '../helpers/urls'
@@ -113,7 +114,8 @@ test.describe('Category edit', () => {
 
     // create a new category from the code attribute details
     await page.getByTestId(TestId.categorySelector.addCategoryBtn).click()
-    await fillAndWait(page, TestId.categoryDetails.categoryName, category.name)
+    await fillMetaItemCreateDialog(page, category.name)
+    await expect(input(page, TestId.categoryDetails.categoryName)).toHaveValue(category.name)
 
     // the first level is created with the category
     await expect(page.getByTestId(TestId.categoryDetails.level(0))).toBeVisible()
