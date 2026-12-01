@@ -17,7 +17,7 @@ export const TaxaTableHeaderLeft = (props: TaxaTableHeaderLeftProps) => {
 
   return (
     <div className="taxonomy__taxa-header-left">
-      <ButtonAdd label="taxonomy.edit.addTaxon" onClick={onTaxonAdd} variant="outlined" />
+      <ButtonAdd label="taxonomy.edit.addTaxon" onClick={onTaxonAdd} variant="contained" />
       <ButtonMenu
         iconName="sortAsc"
         iconSize={16}
