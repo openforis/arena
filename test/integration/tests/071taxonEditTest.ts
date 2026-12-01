@@ -233,16 +233,15 @@ describe('Taxon edit test', () => {
     })
     expect(Taxonomy.getExtraPropKeys(taxonomy)).toEqual(['wood_density'])
     // names of the taxa file columns and language codes are reserved
-    for (const name of ['genus', 'eng']) {
-      await expect(
-        TaxonomyManager.updateTaxonomyExtraPropDef({
-          user,
-          surveyId,
-          taxonomyUuid,
-          propName: undefined,
-          extraPropDef: newExtraPropDef(name),
-        })
-      ).rejects.toThrow()
-    }
+    const addExtraPropDef = (name: string) =>
+      TaxonomyManager.updateTaxonomyExtraPropDef({
+        user,
+        surveyId,
+        taxonomyUuid,
+        propName: undefined,
+        extraPropDef: newExtraPropDef(name),
+      })
+    await expect(addExtraPropDef('genus')).rejects.toThrow()
+    await expect(addExtraPropDef('eng')).rejects.toThrow()
   })
 })
