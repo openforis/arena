@@ -1,4 +1,5 @@
 import * as StringUtils from '@core/stringUtils'
+import SystemError, { StatusCodes } from '@core/systemError'
 import * as Validation from '@core/validation/validation'
 import * as Validator from '@core/validation/validator'
 
@@ -20,6 +21,27 @@ export const isMetaItemNameDuplicate = <T extends MetaItem>({
   name: string
   uuid?: string | null
 }): boolean => !StringUtils.isBlank(name) && items.some((item) => item.uuid !== uuid && getName(item) === name)
+
+/**
+ * Throws a bad request error with the given key if another item (with a different uuid) has the given name.
+ */
+export const checkMetaItemNameNotDuplicate = <T extends MetaItem>({
+  items,
+  getName,
+  name,
+  uuid,
+  errorKey,
+}: {
+  items: T[]
+  getName: (item: T) => string
+  name: string
+  uuid: string
+  errorKey: string
+}): void => {
+  if (isMetaItemNameDuplicate({ items, getName, name, uuid })) {
+    throw new SystemError(errorKey, { name }, StatusCodes.BAD_REQUEST)
+  }
+}
 
 /**
  * Validates the name of a new category or taxonomy: required, valid, not a reserved word and not used by another one.

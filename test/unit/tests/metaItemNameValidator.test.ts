@@ -1,4 +1,9 @@
-import { isMetaItemNameDuplicate, validateMetaItemName } from '@core/survey/metaItemNameValidator'
+import {
+  checkMetaItemNameNotDuplicate,
+  isMetaItemNameDuplicate,
+  validateMetaItemName,
+} from '@core/survey/metaItemNameValidator'
+import { StatusCodes } from '@core/systemError'
 import * as Validation from '@core/validation/validation'
 
 type Item = { uuid: string; name: string }
@@ -23,6 +28,28 @@ describe('metaItemNameValidator', () => {
     it('is false for a new or blank name', () => {
       expect(isMetaItemNameDuplicate({ items, getName, name: 'soil' })).toBe(false)
       expect(isMetaItemNameDuplicate({ items: [...items, { uuid: '3', name: '' }], getName, name: '' })).toBe(false)
+    })
+  })
+
+  describe('checkMetaItemNameNotDuplicate', () => {
+    const check = (name: string, uuid: string) =>
+      checkMetaItemNameNotDuplicate({ items, getName, name, uuid, errorKey: duplicateErrorKey })
+
+    it('throws a bad request error with the given key and the name as param when the name is used', () => {
+      let error: any = null
+      try {
+        check('land_use', '1')
+      } catch (e) {
+        error = e
+      }
+      expect(error?.key).toBe(duplicateErrorKey)
+      expect(error?.params).toEqual({ name: 'land_use' })
+      expect(error?.statusCode).toBe(StatusCodes.BAD_REQUEST)
+    })
+
+    it('does not throw for the name of the item itself or a new name', () => {
+      expect(() => check('land_use', '2')).not.toThrow()
+      expect(() => check('soil', '1')).not.toThrow()
     })
   })
 
