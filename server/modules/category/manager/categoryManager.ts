@@ -17,6 +17,7 @@ import * as CategoryLevel from '@core/survey/categoryLevel'
 import { checkCloneFromSurveyDuplicate } from '@core/survey/cloneFromSurveyDuplicateCheck'
 import { ExtraPropDef, type ExtraPropDefItem } from '@core/survey/extraPropDef'
 import { ExtraPropDefsUpdater } from '@core/survey/extraPropDefsUpdater'
+import { checkMetaItemNameNotDuplicate } from '@core/survey/metaItemNameValidator'
 import * as Survey from '@core/survey/survey'
 import SystemError, { StatusCodes } from '@core/systemError'
 import * as Validation from '@core/validation/validation'
@@ -298,14 +299,16 @@ export const checkCategoryNameNotDuplicate = async (
   { surveyId, categoryUuid, name }: { surveyId: number; categoryUuid: string; name: unknown },
   client: DbClient = db
 ): Promise<void> => {
+  // blank names are not checked: no need to fetch the items
   if (typeof name !== 'string' || StringUtils.isBlank(name)) return
   const categories = await CategoryRepository.fetchCategoriesBySurveyId({ surveyId, draft: true }, client)
-  const duplicate = categories.some(
-    (category) => Category.getUuid(category) !== categoryUuid && Category.getName(category) === name
-  )
-  if (duplicate) {
-    throw new SystemError(Validation.messageKeys.categoryImport.nameDuplicate, { name }, StatusCodes.BAD_REQUEST)
-  }
+  checkMetaItemNameNotDuplicate({
+    items: categories,
+    getName: Category.getName,
+    name,
+    uuid: categoryUuid,
+    errorKey: Validation.messageKeys.categoryImport.nameDuplicate,
+  })
 }
 
 const _insertLevelInTransaction = async ({

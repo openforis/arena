@@ -9,6 +9,7 @@ import { checkCloneFromSurveyDuplicate } from '@core/survey/cloneFromSurveyDupli
 import type { ExtraPropDefItem } from '@core/survey/extraPropDef'
 import { ExtraPropDef } from '@core/survey/extraPropDef'
 import { ExtraPropDefsUpdater } from '@core/survey/extraPropDefsUpdater'
+import { checkMetaItemNameNotDuplicate } from '@core/survey/metaItemNameValidator'
 import * as Taxon from '@core/survey/taxon'
 import * as Taxonomy from '@core/survey/taxonomy'
 import SystemError, { StatusCodes } from '@core/systemError'
@@ -67,14 +68,16 @@ export const checkTaxonomyNameNotDuplicate = async (
   { surveyId, taxonomyUuid, name }: { surveyId: number; taxonomyUuid: string; name: unknown },
   client: DbClient = db
 ): Promise<void> => {
+  // blank names are not checked: no need to fetch the items
   if (typeof name !== 'string' || StringUtils.isBlank(name)) return
   const taxonomies = await TaxonomyRepository.fetchTaxonomiesBySurveyId({ surveyId, draft: true }, client)
-  const duplicate = taxonomies.some(
-    (taxonomy) => Taxonomy.getUuid(taxonomy) !== taxonomyUuid && Taxonomy.getName(taxonomy) === name
-  )
-  if (duplicate) {
-    throw new SystemError(Validation.messageKeys.taxonomyImport.nameDuplicate, { name }, StatusCodes.BAD_REQUEST)
-  }
+  checkMetaItemNameNotDuplicate({
+    items: taxonomies,
+    getName: Taxonomy.getName,
+    name,
+    uuid: taxonomyUuid,
+    errorKey: Validation.messageKeys.taxonomyImport.nameDuplicate,
+  })
 }
 
 /**.

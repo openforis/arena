@@ -1,3 +1,4 @@
+import { useCallback } from 'react'
 import classNames from 'classnames'
 import { useNavigate } from 'react-router'
 
@@ -13,12 +14,14 @@ export const ButtonBack = (props: ButtonBackProps) => {
 
   const navigate = useNavigate()
 
+  const goBack = useCallback(() => navigate(-1), [navigate])
+
   return (
     <Button
       {...otherProps}
       className={classNames('btn-secondary btn-back', className)}
       label={label}
-      onClick={onClick ?? (() => navigate(-1))}
+      onClick={onClick ?? goBack}
       variant="outlined"
     />
   )
