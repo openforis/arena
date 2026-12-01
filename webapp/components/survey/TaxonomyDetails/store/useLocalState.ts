@@ -66,7 +66,7 @@ export const useLocalState = (props) => {
     return true
   }, [notifyNameDuplicateNotSaved])
 
-  const onBrowserBack = useCallback(async () => {
+  const onBrowserBack = useCallback(() => {
     if (!checkCanLeave()) return false // stays in the editor
     return Actions.deleteTaxonomyIfEmpty({ taxonomyUuid })
   }, [Actions, checkCanLeave, taxonomyUuid])

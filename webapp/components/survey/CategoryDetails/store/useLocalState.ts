@@ -55,7 +55,7 @@ export const useLocalState = (props) => {
     return () => notifySuggestionEvent({ type: 'categoryEditorLeft' })
   }, [])
 
-  const cleanupCategory = useCallback(async () => {
+  const cleanupCategory = useCallback(() => {
     const { nameDuplicate: nameDuplicateCurrent, categoryName: categoryNameCurrent } = nameDuplicateRef.current
     if (nameDuplicateCurrent) {
       notifyNameDuplicateNotSaved(categoryNameCurrent)
