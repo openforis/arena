@@ -5,7 +5,7 @@ import { isMetaItemNameDuplicate } from '@core/survey/metaItemNameValidator'
 import * as Survey from '@core/survey/survey'
 import * as Taxonomy from '@core/survey/taxonomy'
 import * as Validation from '@core/validation/validation'
-import { ButtonDownload, ButtonMenu, ButtonMenuExport } from '@webapp/components/buttons'
+import { Button, ButtonDownload, ButtonMenu, ButtonMenuExport } from '@webapp/components/buttons'
 import ErrorBadge from '@webapp/components/ErrorBadge'
 import { FormItem, Input } from '@webapp/components/form/Input'
 import UploadButton from '@webapp/components/form/UploadButton'
@@ -123,6 +123,26 @@ const Header = (props: HeaderProps) => {
               requestParams={{ draft: canEdit }}
             />
           </>
+        }
+        editActions={
+          canEdit ? (
+            <>
+              <Button
+                iconName="list"
+                iconSize={16}
+                label="extraProp.label_other"
+                onClick={Actions.toggleEditExtraPropertiesPanel}
+                variant="outlined"
+              />
+              <Button
+                iconName="translate"
+                iconSize={16}
+                label="taxonomy.edit.vernacularLanguages.title"
+                onClick={Actions.toggleEditVernacularLanguagesPanel}
+                variant="outlined"
+              />
+            </>
+          ) : null
         }
       />
 

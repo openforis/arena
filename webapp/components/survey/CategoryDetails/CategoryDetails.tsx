@@ -24,7 +24,8 @@ import { ExtraPropDefsEditorPanel } from '../ExtraPropDefsEditor'
 import { metaItemTypes, newNameDuplicateValidation, useNotifyNameDuplicateNotSaved } from '../MetaItemCreateDialog'
 import { MetaItemEditorHeader } from '../MetaItemEditorHeader'
 
-import { CategoryToolbar } from './CategoryToolbar'
+import { CategoryEditActions } from './CategoryEditActions'
+import { CategoryTypeInfo, hasCategoryTypeInfo } from './CategoryTypeInfo'
 import ImportSummary from './ImportSummary'
 import LevelDetails from './LevelDetails'
 import { State, useActions, useLocalState } from './store'
@@ -277,14 +278,20 @@ const CategoryDetails = (props: CategoryDetailsProps) => {
               )}
             </>
           }
-        />
-
-        {/* actions editing the category (same place as in the taxonomy editor) */}
-        <CategoryToolbar
-          Actions={Actions}
-          advancedFunctionsMenuItems={advancedFunctionsMenuItems}
-          category={category}
-          readOnly={readOnly}
+          editActions={
+            readOnly ? null : (
+              <CategoryEditActions
+                Actions={Actions}
+                advancedFunctionsMenuItems={advancedFunctionsMenuItems}
+                category={category}
+              />
+            )
+          }
+          info={
+            hasCategoryTypeInfo(category) ? (
+              <CategoryTypeInfo Actions={Actions} category={category} readOnly={readOnly} />
+            ) : null
+          }
         />
 
         {editingItemExtraDefs && (

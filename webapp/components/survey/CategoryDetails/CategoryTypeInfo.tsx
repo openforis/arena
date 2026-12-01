@@ -3,11 +3,10 @@ import React from 'react'
 import type { ArenaCategory } from '@openforis/arena-core'
 
 import * as Category from '@core/survey/category'
-import { Button, ButtonIconInfo, ButtonMenu } from '@webapp/components'
+import { ButtonIconInfo } from '@webapp/components'
 import { AppIcon } from '@webapp/components/AppIcon'
 import { Checkbox } from '@webapp/components/form'
 import { useI18n } from '@webapp/store/system'
-import { MetaItemEditorToolbar } from '../MetaItemEditorHeader'
 
 // label (and info) of the type of the category, if not a simple one
 const getTypeLabel = ({
@@ -29,18 +28,25 @@ const getTypeLabel = ({
   return null
 }
 
-type CategoryToolbarProps = {
+/**
+ * Returns true if the category type info has something to show (the category is not a simple one).
+ */
+export const hasCategoryTypeInfo = (category: ArenaCategory): boolean =>
+  Category.isReportingData(category) ||
+  Category.hasLocationExtraProp(category) ||
+  Category.getName(category) === Category.samplingPointDataCategoryName
+
+type CategoryTypeInfoProps = {
   Actions: Record<string, any>
-  advancedFunctionsMenuItems: { key: string; label: string; onClick: () => void }[]
   category: ArenaCategory
   readOnly: boolean
 }
 
 /**
- * Actions editing the category and its type, below the header (as in the taxonomy editor).
+ * Type of the category (Reporting Data, Sampling Point Data, with geo capabilities), in the header below the actions.
  */
-export const CategoryToolbar = (props: CategoryToolbarProps): React.ReactElement => {
-  const { Actions, advancedFunctionsMenuItems, category, readOnly } = props
+export const CategoryTypeInfo = (props: CategoryTypeInfoProps): React.ReactElement => {
+  const { Actions, category, readOnly } = props
 
   const i18n = useI18n()
 
@@ -49,41 +55,7 @@ export const CategoryToolbar = (props: CategoryToolbarProps): React.ReactElement
   const typeLabel = getTypeLabel({ hasLocationExtraProp, isSamplingPointData })
 
   return (
-    <MetaItemEditorToolbar className="category__toolbar">
-      {!readOnly && (
-        <>
-          <Button
-            className="extra-props-btn"
-            iconName="list"
-            iconSize={16}
-            label="extraProp.label_other"
-            onClick={Actions.toggleEditExtraPropertiesPanel}
-            variant="outlined"
-          />
-          {advancedFunctionsMenuItems.length > 0 && (
-            <ButtonMenu
-              className="advanced-functions-btn"
-              iconName="settings"
-              iconSize={16}
-              items={advancedFunctionsMenuItems}
-              label="common.advancedFunctions"
-              variant="outlined"
-            />
-          )}
-          {isSamplingPointData && hasLocationExtraProp && (
-            <Button
-              className="generate-whisp-btn"
-              iconAlt="Whisp"
-              iconHeight={20}
-              iconSrc="/img/of_whisp_icon.png"
-              iconWidth={20}
-              label="categoryEdit.generateSamplingPointDataWhisp.buttonLabel"
-              onClick={Actions.generateSamplingPointDataWhisp}
-              variant="outlined"
-            />
-          )}
-        </>
-      )}
+    <>
       {Category.isReportingData(category) && (
         <Checkbox
           checked
@@ -105,6 +77,6 @@ export const CategoryToolbar = (props: CategoryToolbarProps): React.ReactElement
           {i18n.t('categoryEdit.samplingPointDataCategoryLocationMissing')}
         </span>
       )}
-    </MetaItemEditorToolbar>
+    </>
   )
 }

@@ -20,9 +20,17 @@
     gap: 0.5rem;
   }
 
-  // takes the space on the right of the fields, wrapping its buttons (it goes below the fields only in narrow pages)
-  &__file-actions {
+  // takes the space on the right of the fields (it goes below the fields only in narrow pages): file actions,
+  // edit actions and info in rows, wrapping their content
+  &__actions {
     flex: 1 1 20rem;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    gap: 0.75rem;
+  }
+
+  &__actions-row {
     display: flex;
     align-items: center;
     justify-content: flex-end;
