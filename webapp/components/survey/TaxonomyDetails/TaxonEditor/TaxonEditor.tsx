@@ -4,7 +4,6 @@ import { useCallback, useEffect, useRef, useState } from 'react'
 
 import type { ArenaTaxon, ArenaTaxonomy, ArenaValidation } from '@openforis/arena-core'
 
-import { getLanguageISO639part2Label } from '@core/app/languages'
 import { ExtraPropDef } from '@core/survey/extraPropDef'
 import * as Taxon from '@core/survey/taxon'
 import * as Taxonomy from '@core/survey/taxonomy'
@@ -16,11 +15,10 @@ import ValidationFieldMessages from '@webapp/components/ValidationFieldMessages'
 import * as API from '@webapp/service/api'
 import { useSurveyId } from '@webapp/store/survey'
 import { useI18n } from '@webapp/store/system'
+import { getVernacularLanguageLabel } from '../vernacularLanguageLabel'
 
 import { extractGenus, formFromTaxon, TaxonEditorForm, taxonFromForm, VernacularNameFormItem } from './taxonEditorForm'
 import { VernacularNamesEditor } from './VernacularNamesEditor'
-
-const VERNACULAR_LANGUAGE_CODE_SYNONYM = 'lat'
 
 // delay before validating the form again while editing it
 const VALIDATION_DEBOUNCE_MS = 400
@@ -200,14 +198,7 @@ export const TaxonEditor = (props: TaxonEditorProps) => {
           <fieldset className="taxon-editor__vernacular-names">
             <legend>{i18n.t('taxonomy.edit.taxonEditor.vernacularNames')}</legend>
             {vernacularLanguageCodes.map((lang) => (
-              <FormItem
-                key={lang}
-                label={`${
-                  lang === VERNACULAR_LANGUAGE_CODE_SYNONYM
-                    ? i18n.t('taxonomy.edit.synonym')
-                    : getLanguageISO639part2Label(lang)
-                } (${lang})`}
-              >
+              <FormItem key={lang} label={getVernacularLanguageLabel({ lang, i18n })}>
                 <VernacularNamesEditor
                   items={form.vernacularNames[lang]}
                   onChange={onVernacularNamesChange(lang)}

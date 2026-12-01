@@ -1,6 +1,6 @@
 import './VernacularLanguagesEditorPanel.scss'
 
-import { getLanguageISO639part2Label, standards } from '@core/app/languages'
+import { standards } from '@core/app/languages'
 import { PanelRight } from '@webapp/components'
 import { ButtonIconDelete } from '@webapp/components/buttons'
 import LanguageDropdown from '@webapp/components/form/LanguageDropdown'
@@ -8,8 +8,7 @@ import { useConfirmDelete, useNotifyWarning } from '@webapp/components/hooks'
 import * as API from '@webapp/service/api'
 import { useSurveyId } from '@webapp/store/survey'
 import { useI18n } from '@webapp/store/system'
-
-const VERNACULAR_LANGUAGE_CODE_SYNONYM = 'lat'
+import { getVernacularLanguageLabel } from '../vernacularLanguageLabel'
 
 type VernacularLanguagesEditorPanelProps = {
   langCodes: string[]
@@ -29,8 +28,7 @@ export const VernacularLanguagesEditorPanel = (props: VernacularLanguagesEditorP
   const confirmDelete = useConfirmDelete()
   const notifyWarning = useNotifyWarning()
 
-  const getLabel = (lang: string) =>
-    `${lang === VERNACULAR_LANGUAGE_CODE_SYNONYM ? i18n.t('taxonomy.edit.synonym') : getLanguageISO639part2Label(lang)} (${lang})`
+  const getLabel = (lang: string) => getVernacularLanguageLabel({ lang, i18n })
 
   const onAdd = (lang: string | null) => {
     if (lang && !langCodes.includes(lang)) {

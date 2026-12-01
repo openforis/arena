@@ -22,6 +22,11 @@ export const keysProps = {
 
 export const maxTaxaInIndex = 1000
 
+// vernacular name "language" of the synonyms (Latin)
+export const vernacularLanguageCodeSynonym = 'lat'
+
+export const isVernacularLanguageCodeSynonym = (lang: string): boolean => lang === vernacularLanguageCodeSynonym
+
 // columns of the taxa import / export files (the other ones are vernacular name languages or extra props)
 export const requiredColumnNames = ['code', 'scientific_name']
 export const fixedColumnNames = [...requiredColumnNames, 'family', 'genus']
