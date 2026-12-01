@@ -1286,6 +1286,8 @@ $t(common.appNameFull)
       noTaxonomiesAvailable: 'В выбранном опросе нет доступных таксономий',
     },
     edit: {
+      nameDuplicateNotSaved:
+        'Имя "{{name}}" уже используется другой таксономией, поэтому оно не сохранено: измените его, прежде чем выйти из редактора.',
       taxonomyListName: 'Название списка таксономии',
       taxaNotImported: 'Таксоны не импортированы',
       family: 'Семейство',
@@ -1356,6 +1358,8 @@ $t(common.appNameFull)
   },
   categoryEdit: {
     header: 'Категория',
+    nameDuplicateNotSaved:
+      'Имя "{{name}}" уже используется другой категорией, поэтому оно не сохранено: измените его, прежде чем выйти из редактора.',
     addLevel: 'Добавить уровень',
     categoryName: 'Название категории',
     cantBeDeleted: `$t(common.cantBeDeletedUsedItem, {'item': 'категория'})`,

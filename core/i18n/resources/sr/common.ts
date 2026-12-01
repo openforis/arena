@@ -1244,6 +1244,8 @@ $t(common.appNameFull)
       noTaxonomiesAvailable: 'U izabranom istraživanju nema dostupnih taksonomija',
     },
     edit: {
+      nameDuplicateNotSaved:
+        'Naziv "{{name}}" već koristi druga taksonomija, pa nije sačuvan: promenite ga pre izlaska iz uređivača.',
       taxonomyListName: 'Naziv liste taksonomije',
       taxaNotImported: 'Taksoni nisu uvezeni',
       family: 'Porodica',
@@ -1314,6 +1316,8 @@ Ažuriranih: {{updatedCategories}}`,
   },
   categoryEdit: {
     header: 'Kategorija',
+    nameDuplicateNotSaved:
+      'Naziv "{{name}}" već koristi druga kategorija, pa nije sačuvan: promenite ga pre izlaska iz uređivača.',
     addLevel: 'Dodaj nivo',
     categoryName: 'Naziv kategorije',
     cantBeDeleted: `$t(common.cantBeDeletedUsedItem, {'item': 'kategorija'})`,

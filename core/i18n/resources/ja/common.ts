@@ -1193,6 +1193,8 @@ $t(common.appNameFull)
       noTaxonomiesAvailable: '選択した調査に利用可能な分類体系がありません',
     },
     edit: {
+      nameDuplicateNotSaved:
+        '名前「{{name}}」は別の分類体系ですでに使用されているため、保存されていません。エディターを閉じる前に変更してください。',
       taxonomyListName: '分類体系リスト名',
       taxaNotImported: 'インポートされなかった分類群',
       family: '科',
@@ -1262,6 +1264,8 @@ $t(common.appNameFull)
   },
   categoryEdit: {
     header: 'カテゴリ',
+    nameDuplicateNotSaved:
+      '名前「{{name}}」は別のカテゴリですでに使用されているため、保存されていません。エディターを閉じる前に変更してください。',
     addLevel: 'レベルを追加',
     categoryName: 'カテゴリ名',
     cantBeDeleted: `$t(common.cantBeDeletedUsedItem, {'item': 'カテゴリ'})`,

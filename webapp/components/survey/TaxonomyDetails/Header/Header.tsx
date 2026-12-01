@@ -14,7 +14,7 @@ import { useSurvey, useSurveyId } from '@webapp/store/survey'
 import { useAuthCanEditSurvey } from '@webapp/store/user'
 import { TestId } from '@webapp/utils/testId'
 import { ExtraPropDefsEditorPanel } from '../../ExtraPropDefsEditor'
-import { metaItemTypes, newNameDuplicateValidation, useIsMetaItemNameDuplicate } from '../../MetaItemCreateDialog'
+import { metaItemTypes, newNameDuplicateValidation } from '../../MetaItemCreateDialog'
 import { State } from '../store'
 import { VernacularLanguagesEditorPanel } from '../VernacularLanguagesEditorPanel'
 
@@ -23,10 +23,12 @@ const templateFileFormats = [FileFormats.csv, FileFormats.xlsx]
 type HeaderProps = {
   state: Record<string, any>
   Actions: Record<string, any>
+  // the name typed in the editor is used by another taxonomy (not saved)
+  nameDuplicate: boolean
 }
 
 const Header = (props: HeaderProps) => {
-  const { state, Actions } = props
+  const { state, Actions, nameDuplicate } = props
   const surveyId = useSurveyId()
   const canEdit = useAuthCanEditSurvey()
   const taxonomy = State.getTaxonomy(state)
@@ -34,11 +36,6 @@ const Header = (props: HeaderProps) => {
   const taxonomyUuid = Taxonomy.getUuid(taxonomy)
   const taxonomyName = Taxonomy.getName(taxonomy)
   const survey = useSurvey()
-  const nameDuplicate = useIsMetaItemNameDuplicate({
-    metaItemType: metaItemTypes.taxonomy,
-    name: taxonomyName,
-    uuid: taxonomyUuid,
-  })
 
   const onNameChange = (value: string) => {
     const name = StringUtils.normalizeName(value)

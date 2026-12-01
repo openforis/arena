@@ -1215,6 +1215,8 @@ $t(common.appNameFull)
       noTaxonomiesAvailable: "Aucune taxonomie disponible dans l'enquête sélectionnée",
     },
     edit: {
+      nameDuplicateNotSaved:
+        "Le nom « {{name}} » est déjà utilisé par une autre taxonomie, il n'a donc pas été enregistré : modifiez-le avant de quitter l'éditeur.",
       taxonomyListName: 'Nom de la liste de taxonomie',
       taxaNotImported: 'Taxons non importés',
       family: 'Famille',
@@ -1285,6 +1287,8 @@ $t(common.appNameFull)
   },
   categoryEdit: {
     header: 'Catégorie',
+    nameDuplicateNotSaved:
+      "Le nom « {{name}} » est déjà utilisé par une autre catégorie, il n'a donc pas été enregistré : modifiez-le avant de quitter l'éditeur.",
     addLevel: 'Ajouter un niveau',
     categoryName: 'Nom de la catégorie',
     cantBeDeleted: `$t(common.cantBeDeletedUsedItem, {'item': 'catégorie'})`,

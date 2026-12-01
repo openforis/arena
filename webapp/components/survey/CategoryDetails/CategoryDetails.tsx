@@ -23,7 +23,7 @@ import { useAuthCanEditSurvey } from '@webapp/store/user'
 import { FileUtils } from '@webapp/utils/fileUtils'
 import { TestId } from '@webapp/utils/testId'
 import { ExtraPropDefsEditorPanel } from '../ExtraPropDefsEditor'
-import { metaItemTypes, newNameDuplicateValidation, useIsMetaItemNameDuplicate } from '../MetaItemCreateDialog'
+import { metaItemTypes, newNameDuplicateValidation, useNotifyNameDuplicateNotSaved } from '../MetaItemCreateDialog'
 
 import ImportSummary from './ImportSummary'
 import LevelDetails from './LevelDetails'
@@ -44,11 +44,13 @@ const templateTypes = {
 type CategoryDetailsProps = {
   categoryUuid?: string
   onCategoryUpdate?: (...args: any[]) => any
+  // called with the name typed in the editor when it's a duplicate (not saved), with null otherwise
+  onNameDuplicateChange?: (nameDuplicate: string | null) => void
   showClose?: boolean
 }
 
 const CategoryDetails = (props: CategoryDetailsProps) => {
-  const { categoryUuid: categoryUuidProp, onCategoryUpdate, showClose = true } = props
+  const { categoryUuid: categoryUuidProp, onCategoryUpdate, onNameDuplicateChange, showClose = true } = props
 
   const { categoryUuid: categoryUuidParam } = useParams()
   const surveyId = useSurveyId()
@@ -58,22 +60,18 @@ const CategoryDetails = (props: CategoryDetailsProps) => {
   const i18n = useI18n()
   const dispatch = useAppDispatch()
 
-  const { state, setState } = useLocalState({
+  const { state, setState, nameDuplicate } = useLocalState({
     categoryUuid: categoryUuidProp || categoryUuidParam,
     onCategoryUpdate,
+    onNameDuplicateChange,
   })
+  const notifyNameDuplicateNotSaved = useNotifyNameDuplicateNotSaved({ metaItemType: metaItemTypes.category })
   const Actions = useActions({ setState })
 
   const samplingPointDataCategory = useCategoryByName(Category.samplingPointDataCategoryName)
 
   const category = State.getCategory(state)
   const categoryName = category ? Category.getName(category) : ''
-
-  const nameDuplicate = useIsMetaItemNameDuplicate({
-    metaItemType: metaItemTypes.category,
-    name: categoryName,
-    uuid: category ? Category.getUuid(category) : null,
-  })
 
   if (!category) return null
 
@@ -90,6 +88,14 @@ const CategoryDetails = (props: CategoryDetailsProps) => {
   const hasLocationExtraProp = Category.hasLocationExtraProp(category)
   const isLocationExtraPropLocked = Category.isLocationExtraPropLocked(category)
   const isSamplingPointData = Category.getName(category) === Category.samplingPointDataCategoryName
+
+  const onDoneClick = () => {
+    if (nameDuplicate) {
+      notifyNameDuplicateNotSaved(categoryName)
+    } else {
+      Actions.onDoneClick()
+    }
+  }
 
   const onNameChange = (value: string) => {
     const name = StringUtils.normalizeName(value)
@@ -397,7 +403,7 @@ const CategoryDetails = (props: CategoryDetailsProps) => {
 
         {showClose && (
           <div className="button-bar">
-            <Button onClick={Actions.onDoneClick} label="common.done" primary />
+            <Button onClick={onDoneClick} label="common.done" primary />
           </div>
         )}
       </div>

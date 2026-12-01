@@ -47,6 +47,13 @@ test.describe('Category and taxonomy name uniqueness', () => {
     })
     // the duplicate name is kept only in the editor; the following unique name is saved
     await nameInput.fill(category.name)
+
+    // the editor can't be left while the name is a duplicate
+    const editorUrl = page.url()
+    await page.getByRole('button', { name: 'Done' }).click()
+    await expect(page.getByText(`The name "${category.name}" is already used by another category`)).toBeVisible()
+    expect(page.url()).toBe(editorUrl)
+
     await Promise.all([
       page.waitForResponse(
         (response) => /\/categories\/[^/]+$/.test(response.url()) && response.request().method() === 'PUT'

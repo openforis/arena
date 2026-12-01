@@ -1112,6 +1112,8 @@ $t(common.appNameFull)
       noTaxonomiesAvailable: 'No hay taxonomías disponibles en la encuesta seleccionada',
     },
     edit: {
+      nameDuplicateNotSaved:
+        'El nombre "{{name}}" ya lo usa otra taxonomía, por lo que no se ha guardado: cámbielo antes de salir del editor.',
       taxonomyListName: 'Nombre de la lista de taxonomía',
       taxaNotImported: 'Taxones no importados',
       family: 'Familia',
@@ -1181,6 +1183,8 @@ $t(common.appNameFull)
   },
   categoryEdit: {
     header: 'Categoría',
+    nameDuplicateNotSaved:
+      'El nombre "{{name}}" ya lo usa otra categoría, por lo que no se ha guardado: cámbielo antes de salir del editor.',
     addLevel: 'Añadir nivel',
     categoryName: 'Nombre de la categoría',
     cantBeDeleted: "$t(common.cantBeDeletedUsedItem, {'item': 'categoría'})",

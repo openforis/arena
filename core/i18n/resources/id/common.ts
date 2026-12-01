@@ -1193,6 +1193,8 @@ $t(common.appNameFull)
       noTaxonomiesAvailable: 'Tidak ada taksonomi yang tersedia di survei yang dipilih',
     },
     edit: {
+      nameDuplicateNotSaved:
+        'Nama "{{name}}" sudah digunakan oleh taksonomi lain, sehingga belum disimpan: ubah sebelum keluar dari editor.',
       taxonomyListName: 'Nama daftar taksonomi',
       taxaNotImported: 'Takson tidak diimpor',
       family: 'Famili',
@@ -1263,6 +1265,8 @@ $t(common.appNameFull)
   },
   categoryEdit: {
     header: 'Kategori',
+    nameDuplicateNotSaved:
+      'Nama "{{name}}" sudah digunakan oleh kategori lain, sehingga belum disimpan: ubah sebelum keluar dari editor.',
     addLevel: 'Tambah tingkat',
     categoryName: 'Nama kategori',
     cantBeDeleted: `$t(common.cantBeDeletedUsedItem, {'item': 'Kategori'})`,

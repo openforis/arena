@@ -1223,6 +1223,8 @@ $t(common.appNameFull)
       noTaxonomiesAvailable: 'In der ausgewählten Erhebung sind keine Taxonomien verfügbar',
     },
     edit: {
+      nameDuplicateNotSaved:
+        'Der Name "{{name}}" wird bereits von einer anderen Taxonomie verwendet und wurde daher nicht gespeichert: Ändern Sie ihn, bevor Sie den Editor verlassen.',
       taxonomyListName: 'Name der Taxonomieliste',
       taxaNotImported: 'Nicht importierte Taxa',
       family: 'Familie',
@@ -1293,6 +1295,8 @@ $t(common.appNameFull)
   },
   categoryEdit: {
     header: 'Kategorie',
+    nameDuplicateNotSaved:
+      'Der Name "{{name}}" wird bereits von einer anderen Kategorie verwendet und wurde daher nicht gespeichert: Ändern Sie ihn, bevor Sie den Editor verlassen.',
     addLevel: 'Ebene hinzufügen',
     categoryName: 'Kategoriename',
     cantBeDeleted: `$t(common.cantBeDeletedUsedItem, {'item': 'category'})`,

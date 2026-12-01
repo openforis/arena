@@ -1199,6 +1199,8 @@ $t(common.appNameFull)
       noTaxonomiesAvailable: 'Сонгосон судалгаанд таксоном алга байна',
     },
     edit: {
+      nameDuplicateNotSaved:
+        '"{{name}}" нэрийг өөр таксоном аль хэдийн ашиглаж байгаа тул хадгалагдаагүй: засварлагчаас гарахаасаа өмнө өөрчилнө үү.',
       taxonomyListName: 'Таксономын жагсаалтын нэр',
       taxaNotImported: 'Таксонуудыг импортлоогүй',
       family: 'Овог',
@@ -1269,6 +1271,8 @@ $t(common.appNameFull)
   },
   categoryEdit: {
     header: 'Ангилал',
+    nameDuplicateNotSaved:
+      '"{{name}}" нэрийг өөр ангилал аль хэдийн ашиглаж байгаа тул хадгалагдаагүй: засварлагчаас гарахаасаа өмнө өөрчилнө үү.',
     addLevel: 'Түвшин нэмэх',
     categoryName: 'Ангиллын нэр',
     cantBeDeleted: `$t(common.cantBeDeletedUsedItem, {'item': 'ангилал'})`,

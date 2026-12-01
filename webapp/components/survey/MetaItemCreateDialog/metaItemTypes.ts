@@ -19,6 +19,8 @@ type MetaItemConfig = {
   createDialogTitle: string
   nameLabel: string
   duplicateErrorKey: string
+  // shown when leaving the editor while the name is a duplicate (not saved)
+  nameDuplicateNotSavedKey: string
   getItems(survey: ArenaSurvey): MetaItem[]
   // method syntax: accepts the getName of the specific item type
   getName(item: MetaItem): string
@@ -31,6 +33,7 @@ export const metaItemConfigByType: Record<MetaItemType, MetaItemConfig> = {
     getItems: Survey.getCategoriesArray,
     getName: Category.getName,
     duplicateErrorKey: Validation.messageKeys.categoryImport.nameDuplicate,
+    nameDuplicateNotSavedKey: 'categoryEdit.nameDuplicateNotSaved',
   },
   [metaItemTypes.taxonomy]: {
     createDialogTitle: 'taxonomy.createTaxonomy.dialogTitle',
@@ -38,6 +41,7 @@ export const metaItemConfigByType: Record<MetaItemType, MetaItemConfig> = {
     getItems: Survey.getTaxonomiesArray,
     getName: Taxonomy.getName,
     duplicateErrorKey: Validation.messageKeys.taxonomyImport.nameDuplicate,
+    nameDuplicateNotSavedKey: 'taxonomy.edit.nameDuplicateNotSaved',
   },
 }
 
