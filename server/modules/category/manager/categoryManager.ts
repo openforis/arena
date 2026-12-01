@@ -17,6 +17,7 @@ import * as CategoryLevel from '@core/survey/categoryLevel'
 import { checkCloneFromSurveyDuplicate } from '@core/survey/cloneFromSurveyDuplicateCheck'
 import { ExtraPropDef, type ExtraPropDefItem } from '@core/survey/extraPropDef'
 import { ExtraPropDefsUpdater } from '@core/survey/extraPropDefsUpdater'
+import { checkMetaItemNameNotDuplicate } from '@core/survey/metaItemNameValidator'
 import * as Survey from '@core/survey/survey'
 import SystemError, { StatusCodes } from '@core/systemError'
 import * as Validation from '@core/validation/validation'
@@ -291,6 +292,25 @@ const _checkCategory = (category: ArenaCategory) => {
   }
 }
 
+/**
+ * Throws a bad request error if another category in the survey has the same (draft) name; blank names are not checked.
+ */
+export const checkCategoryNameNotDuplicate = async (
+  { surveyId, categoryUuid, name }: { surveyId: number; categoryUuid: string; name: unknown },
+  client: DbClient = db
+): Promise<void> => {
+  // blank names are not checked: no need to fetch the items
+  if (typeof name !== 'string' || StringUtils.isBlank(name)) return
+  const categories = await CategoryRepository.fetchCategoriesBySurveyId({ surveyId, draft: true }, client)
+  checkMetaItemNameNotDuplicate({
+    items: categories,
+    getName: Category.getName,
+    name,
+    uuid: categoryUuid,
+    errorKey: Validation.messageKeys.categoryImport.nameDuplicate,
+  })
+}
+
 const _insertLevelInTransaction = async ({
   user,
   surveyId,
@@ -373,6 +393,13 @@ export const insertCategory = async (
   // async: an invalid category must reject, not throw
   _checkCategory(category)
   return await client.tx(async (t) => {
+    if (!backup) {
+      // a backup restores a whole survey: its names were already checked in the source survey
+      await checkCategoryNameNotDuplicate(
+        { surveyId, categoryUuid: Category.getUuid(category), name: Category.getName(category) },
+        t
+      )
+    }
     const [categoryDb] = await DbUtils.runQueries(t, [
       () => CategoryRepository.insertCategory({ surveyId, category, backup, client: t }),
       ...Category.getLevelsArray(category).map(
@@ -571,6 +598,9 @@ export const updateCategoryProp = async (
   // async: an invalid prop must reject, not throw
   checkCategoryProp(key, value)
   return await client.tx(async (t) => {
+    if (key === Category.keysProps.name) {
+      await checkCategoryNameNotDuplicate({ surveyId, categoryUuid, name: value }, t)
+    }
     await DbUtils.runQueries(t, [
       () => CategoryRepository.updateCategoryProp(surveyId, categoryUuid, key, value, t),
       () => SurveyRepository.markSurveyDraft(surveyId, t),

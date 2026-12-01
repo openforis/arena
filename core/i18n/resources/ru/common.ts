@@ -1270,6 +1270,9 @@ $t(common.appNameFull)
   },
   taxonomy: {
     header: 'Таксономия',
+    createTaxonomy: {
+      dialogTitle: 'Новая таксономия',
+    },
     cantBeDeleted: `$t(common.cantBeDeletedUsedItem, {'item': 'таксономия'})`,
     confirmDelete: 'Удалить таксономию {{taxonomyName}}?\n$t(common.cantUndoWarning)',
     cloneFromAnotherSurvey: {
@@ -1283,6 +1286,8 @@ $t(common.appNameFull)
       noTaxonomiesAvailable: 'В выбранном опросе нет доступных таксономий',
     },
     edit: {
+      nameDuplicateNotSaved:
+        'Имя "{{name}}" уже используется другой таксономией, поэтому оно не сохранено: измените его, прежде чем выйти из редактора.',
       taxonomyListName: 'Название списка таксономии',
       taxaNotImported: 'Таксоны не импортированы',
       family: 'Семейство',
@@ -1353,6 +1358,8 @@ $t(common.appNameFull)
   },
   categoryEdit: {
     header: 'Категория',
+    nameDuplicateNotSaved:
+      'Имя "{{name}}" уже используется другой категорией, поэтому оно не сохранено: измените его, прежде чем выйти из редактора.',
     addLevel: 'Добавить уровень',
     categoryName: 'Название категории',
     cantBeDeleted: `$t(common.cantBeDeletedUsedItem, {'item': 'категория'})`,
@@ -1405,6 +1412,7 @@ $t(common.cantUndoWarning)`,
     samplingPointDataCategoryTypeInfo: `Это предопределенная категория для данных точек выборки. У неё есть дополнительное свойство '${locationItemExtraDefName}', которое позволяет экспортировать её в виде файла GeoPackage.`,
     samplingPointDataCategoryLocationMissing: `Дополнительное свойство '${locationItemExtraDefName}' отсутствует`,
     createCategory: {
+      dialogTitle: 'Новая категория',
       menuLabel: 'Добавить категорию',
       simple: 'Простая категория',
       otherTypes: 'Другие типы категорий',

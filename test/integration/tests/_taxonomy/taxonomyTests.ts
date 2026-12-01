@@ -76,6 +76,41 @@ export const taxonomyUpdateTest = async () => {
   await TaxonomyManager.updateTaxonomyProp(user, surveyId, taxonomyUuid, Taxonomy.keysProps.name, taxonomyNameDefault)
 }
 
+export const taxonomyNameDuplicateTest = async () => {
+  const { survey } = getContext()
+  const user = getContextUser()
+  const surveyId = Survey.getId(survey)
+  const nameDuplicateKey = Validation.messageKeys.taxonomyImport.nameDuplicate
+
+  // insert with the name of an existing taxonomy
+  await expect(
+    TaxonomyManager.insertTaxonomy({
+      user,
+      surveyId,
+      taxonomy: Taxonomy.newTaxonomy({ [Taxonomy.keysProps.name]: taxonomyNameDefault }),
+    })
+  ).rejects.toThrow(nameDuplicateKey)
+
+  // rename to the name of an existing taxonomy
+  const otherTaxonomy = Taxonomy.newTaxonomy({ [Taxonomy.keysProps.name]: 'species_list_other' })
+  await TaxonomyManager.insertTaxonomy({ user, surveyId, taxonomy: otherTaxonomy })
+  const otherTaxonomyUuid = Taxonomy.getUuid(otherTaxonomy)
+  await expect(
+    TaxonomyManager.updateTaxonomyProp(user, surveyId, otherTaxonomyUuid, Taxonomy.keysProps.name, taxonomyNameDefault)
+  ).rejects.toThrow(nameDuplicateKey)
+
+  // keeping its own name is not a duplicate
+  await TaxonomyManager.updateTaxonomyProp(
+    user,
+    surveyId,
+    otherTaxonomyUuid,
+    Taxonomy.keysProps.name,
+    'species_list_other'
+  )
+
+  await TaxonomyManager.deleteTaxonomy({ user, surveyId, taxonomyUuid: otherTaxonomyUuid })
+}
+
 /**
  * Insert new taxa and expect taxa count to become 5.
  */

@@ -1183,6 +1183,9 @@ $t(common.appNameFull)
   },
   taxonomy: {
     header: 'Taxonomy',
+    createTaxonomy: {
+      dialogTitle: 'New taxonomy',
+    },
     cantBeDeleted: `$t(common.cantBeDeletedUsedItem, {'item': 'taxonomy'})`,
     confirmDelete: 'Delete the taxonomy {{taxonomyName}}?\n$t(common.cantUndoWarning)',
     cloneFromAnotherSurvey: {
@@ -1196,6 +1199,8 @@ $t(common.appNameFull)
       noTaxonomiesAvailable: 'No taxonomies available in the selected survey',
     },
     edit: {
+      nameDuplicateNotSaved:
+        'The name "{{name}}" is already used by another taxonomy, so it has not been saved: change it before leaving the editor.',
       taxonomyListName: 'Taxonomy list name',
       taxaNotImported: 'Taxa not imported',
       family: 'Family',
@@ -1265,6 +1270,8 @@ $t(common.appNameFull)
   },
   categoryEdit: {
     header: 'Category',
+    nameDuplicateNotSaved:
+      'The name "{{name}}" is already used by another category, so it has not been saved: change it before leaving the editor.',
     addLevel: 'Add level',
     categoryName: 'Category name',
     cantBeDeleted: `$t(common.cantBeDeletedUsedItem, {'item': 'category'})`,
@@ -1317,6 +1324,7 @@ The category name will be cleared (you'll need to give it a new name), and the '
     samplingPointDataCategoryTypeInfo: `This is a predefined category for sampling point data. It has an extra property called '${locationItemExtraDefName}', which allows it to be exported as a GeoPackage file.`,
     samplingPointDataCategoryLocationMissing: `The '${locationItemExtraDefName}' extra property is missing`,
     createCategory: {
+      dialogTitle: 'New category',
       menuLabel: 'Add category',
       simple: 'Simple category',
       otherTypes: 'More category types',

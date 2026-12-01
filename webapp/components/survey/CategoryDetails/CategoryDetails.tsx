@@ -7,6 +7,8 @@ import { FileFormats } from '@core/fileFormats'
 import * as StringUtils from '@core/stringUtils'
 import * as Category from '@core/survey/category'
 import * as CategoryLevel from '@core/survey/categoryLevel'
+import { isMetaItemNameDuplicate } from '@core/survey/metaItemNameValidator'
+import * as Survey from '@core/survey/survey'
 import * as Validation from '@core/validation/validation'
 import { Button, ButtonDownload, ButtonIconInfo, ButtonMenu } from '@webapp/components'
 import { AppIcon } from '@webapp/components/AppIcon'
@@ -14,13 +16,14 @@ import { ButtonMenuExport } from '@webapp/components/buttons/ButtonMenuExport'
 import { Checkbox, OpenFileUploadDialogButton } from '@webapp/components/form'
 import { FormItem, Input } from '@webapp/components/form/Input'
 import { useAppDispatch } from '@webapp/store'
-import { useCategoryByName, useSurveyId } from '@webapp/store/survey'
+import { useCategoryByName, useSurvey, useSurveyId } from '@webapp/store/survey'
 import { useI18n } from '@webapp/store/system'
 import { DialogConfirmActions } from '@webapp/store/ui'
 import { useAuthCanEditSurvey } from '@webapp/store/user'
 import { FileUtils } from '@webapp/utils/fileUtils'
 import { TestId } from '@webapp/utils/testId'
 import { ExtraPropDefsEditorPanel } from '../ExtraPropDefsEditor'
+import { metaItemTypes, newNameDuplicateValidation, useNotifyNameDuplicateNotSaved } from '../MetaItemCreateDialog'
 
 import ImportSummary from './ImportSummary'
 import LevelDetails from './LevelDetails'
@@ -41,28 +44,34 @@ const templateTypes = {
 type CategoryDetailsProps = {
   categoryUuid?: string
   onCategoryUpdate?: (...args: any[]) => any
+  // called with the name typed in the editor when it's a duplicate (not saved), with null otherwise
+  onNameDuplicateChange?: (nameDuplicate: string | null) => void
   showClose?: boolean
 }
 
 const CategoryDetails = (props: CategoryDetailsProps) => {
-  const { categoryUuid: categoryUuidProp, onCategoryUpdate, showClose = true } = props
+  const { categoryUuid: categoryUuidProp, onCategoryUpdate, onNameDuplicateChange, showClose = true } = props
 
   const { categoryUuid: categoryUuidParam } = useParams()
   const surveyId = useSurveyId()
+  const survey = useSurvey()
 
   const readOnly = !useAuthCanEditSurvey()
   const i18n = useI18n()
   const dispatch = useAppDispatch()
 
-  const { state, setState } = useLocalState({
+  const { state, setState, nameDuplicate } = useLocalState({
     categoryUuid: categoryUuidProp || categoryUuidParam,
     onCategoryUpdate,
+    onNameDuplicateChange,
   })
+  const notifyNameDuplicateNotSaved = useNotifyNameDuplicateNotSaved({ metaItemType: metaItemTypes.category })
   const Actions = useActions({ setState })
 
   const samplingPointDataCategory = useCategoryByName(Category.samplingPointDataCategoryName)
 
   const category = State.getCategory(state)
+  const categoryName = category ? Category.getName(category) : ''
 
   if (!category) return null
 
@@ -79,6 +88,26 @@ const CategoryDetails = (props: CategoryDetailsProps) => {
   const hasLocationExtraProp = Category.hasLocationExtraProp(category)
   const isLocationExtraPropLocked = Category.isLocationExtraPropLocked(category)
   const isSamplingPointData = Category.getName(category) === Category.samplingPointDataCategoryName
+
+  const onDoneClick = () => {
+    if (nameDuplicate) {
+      notifyNameDuplicateNotSaved(categoryName)
+    } else {
+      Actions.onDoneClick()
+    }
+  }
+
+  const onNameChange = (value: string) => {
+    const name = StringUtils.normalizeName(value)
+    // a duplicate name is kept only in the editor: it's saved once it's unique
+    const persist = !isMetaItemNameDuplicate({
+      items: Survey.getCategoriesArray(survey),
+      getName: Category.getName,
+      name,
+      uuid: categoryUuid,
+    })
+    Actions.updateCategoryProp({ key: Category.keysProps.name, value: name, persist })
+  }
 
   // the extra prop(s) added by these conversions are always locked: there is no meaningful
   // reason to leave them unlocked right after converting the category to one of these types
@@ -159,14 +188,13 @@ const CategoryDetails = (props: CategoryDetailsProps) => {
                 <Input
                   autoFocus
                   id={TestId.categoryDetails.categoryName}
-                  value={Category.getName(category)}
-                  validation={Validation.getFieldValidation(Category.keysProps.name)(validation)}
-                  onChange={(value) =>
-                    Actions.updateCategoryProp({
-                      key: Category.keysProps.name,
-                      value: StringUtils.normalizeName(value),
-                    })
+                  value={categoryName}
+                  validation={
+                    nameDuplicate
+                      ? newNameDuplicateValidation({ metaItemType: metaItemTypes.category, name: categoryName })
+                      : Validation.getFieldValidation(Category.keysProps.name)(validation)
                   }
+                  onChange={onNameChange}
                   readOnly={readOnly}
                 />
               </FormItem>
@@ -375,7 +403,7 @@ const CategoryDetails = (props: CategoryDetailsProps) => {
 
         {showClose && (
           <div className="button-bar">
-            <Button onClick={Actions.onDoneClick} label="common.done" primary />
+            <Button onClick={onDoneClick} label="common.done" primary />
           </div>
         )}
       </div>
