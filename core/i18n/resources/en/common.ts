@@ -1222,7 +1222,7 @@ $t(common.appNameFull)
         confirmDelete: 'Remove the language {{language}}?',
         empty: 'No languages',
         info: 'Languages of the vernacular names of the taxa. A language used by published vernacular names cannot be removed; the unpublished ones are deleted with it.',
-        title: 'Vernacular name languages',
+        title: 'Vernacular languages',
       },
       taxonEditor: {
         addVernacularName: 'Add name',

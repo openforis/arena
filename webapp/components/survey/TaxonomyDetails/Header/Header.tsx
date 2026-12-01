@@ -78,23 +78,6 @@ const Header = (props: HeaderProps) => {
               )}
               variant="outlined"
             />
-
-            <ButtonMenu
-              iconName="settings"
-              iconSize={16}
-              items={[
-                {
-                  key: 'extra-props-edit',
-                  label: 'extraProp.editor.title',
-                  onClick: Actions.toggleEditExtraPropertiesPanel,
-                },
-                {
-                  key: 'vernacular-languages-edit',
-                  label: 'taxonomy.edit.vernacularLanguages.title',
-                  onClick: Actions.toggleEditVernacularLanguagesPanel,
-                },
-              ]}
-            />
           </>
         )}
       </div>

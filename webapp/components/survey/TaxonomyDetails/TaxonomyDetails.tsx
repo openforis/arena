@@ -70,7 +70,13 @@ const TaxonomyDetails = (props: TaxonomyDetailsProps) => {
             dataVersion={State.getTaxaVersion(state)}
             gridTemplateColumns={gridTemplateColumns}
             headerLeftComponent={TaxaTableHeaderLeft}
-            headerProps={{ onTaxaSort: onSort, onTaxonAdd: onAdd, readOnly: !canEdit }}
+            headerProps={{
+              onExtraPropsClick: Actions.toggleEditExtraPropertiesPanel,
+              onTaxaSort: onSort,
+              onTaxonAdd: onAdd,
+              onVernacularLanguagesClick: Actions.toggleEditVernacularLanguagesPanel,
+              readOnly: !canEdit,
+            }}
             rowHeaderComponent={TaxaTableRowHeader}
             rowComponent={TaxaTableRow}
             noItemsLabelKey="taxonomy.edit.taxaNotImported"

@@ -1136,7 +1136,7 @@ $t(common.appNameFull)
         confirmDelete: '¿Quitar el idioma {{language}}?',
         empty: 'Ningún idioma',
         info: 'Idiomas de los nombres vernáculos de los taxones. No se puede quitar un idioma usado por nombres vernáculos publicados; los no publicados se eliminan junto con él.',
-        title: 'Idiomas de los nombres vernáculos',
+        title: 'Idiomas vernáculos',
       },
       taxonEditor: {
         addVernacularName: 'Añadir nombre',
