@@ -1,5 +1,3 @@
-import { useCallback } from 'react'
-
 import { DataImportTemplateTypes } from '@core/dataImport'
 import { FileFormats } from '@core/fileFormats'
 import * as StringUtils from '@core/stringUtils'
@@ -9,13 +7,13 @@ import { ButtonDownload, ButtonMenu, ButtonMenuExport } from '@webapp/components
 import ErrorBadge from '@webapp/components/ErrorBadge'
 import { FormItem, Input } from '@webapp/components/form/Input'
 import UploadButton from '@webapp/components/form/UploadButton'
-import { useNotifyWarning } from '@webapp/components/hooks'
 import LabelsEditor from '@webapp/components/survey/LabelsEditor'
 import { useSurveyId } from '@webapp/store/survey'
 import { useAuthCanEditSurvey } from '@webapp/store/user'
 import { TestId } from '@webapp/utils/testId'
 import { ExtraPropDefsEditorPanel } from '../../ExtraPropDefsEditor'
 import { State } from '../store'
+import { VernacularLanguagesEditorPanel } from '../VernacularLanguagesEditorPanel'
 
 const templateFileFormats = [FileFormats.csv, FileFormats.xlsx]
 
@@ -26,20 +24,11 @@ type HeaderProps = {
 
 const Header = (props: HeaderProps) => {
   const { state, Actions } = props
-  const notifyWarn = useNotifyWarning()
   const surveyId = useSurveyId()
   const canEdit = useAuthCanEditSurvey()
   const taxonomy = State.getTaxonomy(state)
   const validation = Validation.getValidation(taxonomy)
   const taxonomyUuid = Taxonomy.getUuid(taxonomy)
-
-  const onExtraPropsClick = useCallback(() => {
-    if (Taxonomy.getExtraPropKeys(taxonomy).length === 0) {
-      notifyWarn({ key: 'taxonomy.edit.extraPropsNotDefined' })
-    } else {
-      Actions.toggleEditExtraPropertiesPanel()
-    }
-  }, [Actions, notifyWarn, taxonomy])
 
   return (
     <div className="taxonomy__header">
@@ -97,7 +86,12 @@ const Header = (props: HeaderProps) => {
                 {
                   key: 'extra-props-edit',
                   label: 'extraProp.editor.title',
-                  onClick: onExtraPropsClick,
+                  onClick: Actions.toggleEditExtraPropertiesPanel,
+                },
+                {
+                  key: 'vernacular-languages-edit',
+                  label: 'taxonomy.edit.vernacularLanguages.title',
+                  onClick: Actions.toggleEditVernacularLanguagesPanel,
                 },
               ]}
             />
@@ -121,7 +115,8 @@ const Header = (props: HeaderProps) => {
 
       {State.isEditingExtraPropDefs(state) && (
         <ExtraPropDefsEditorPanel
-          canAdd={false}
+          // remounted after every update: it shows the stored defs also when an update fails
+          key={State.getTaxaVersion(state)}
           extraPropDefs={Taxonomy.getExtraPropsDefsArray(taxonomy)}
           onExtraPropDefDelete={({ propName }) =>
             Actions.updateTaxonomyExtraPropDef({
@@ -138,6 +133,14 @@ const Header = (props: HeaderProps) => {
             })
           }
           toggleEditExtraPropsPanel={Actions.toggleEditExtraPropertiesPanel}
+        />
+      )}
+
+      {State.isEditingVernacularLanguages(state) && (
+        <VernacularLanguagesEditorPanel
+          langCodes={Taxonomy.getVernacularLanguageCodes(taxonomy)}
+          onChange={(langCodes) => Actions.updateVernacularLanguageCodes({ taxonomyUuid, langCodes })}
+          onClose={Actions.toggleEditVernacularLanguagesPanel}
         />
       )}
     </div>

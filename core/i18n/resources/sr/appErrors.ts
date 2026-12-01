@@ -122,6 +122,9 @@ export default {
   sessionExpiredRefreshPage: `Sesija je možda istekla.
 Pokušajte da osvježite stranicu.`,
   taxonomyEdit: {
+    extraPropNameReserved:
+      'Naziv dodatnog svojstva "{{name}}" je rezervisan: to je kolona datoteke taksona (code, family, genus, scientific_name) ili kod jezika',
+    vernacularLanguageInUse: 'Jezik {{lang}} ne može da se ukloni: koristi ga {{count}} narodnih naziva',
     invalidSortBy: 'Nevažeće polje za sortiranje: {{sortBy}}',
     predefinedTaxonNotEditable: 'Unapred definisani taksoni (Nepoznat, Nije na listi) ne mogu da se menjaju ni brišu',
     publishedTaxonNotDeletable: 'Objavljeni takson ne može da se obriše',

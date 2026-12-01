@@ -1115,7 +1115,6 @@ $t(common.appNameFull)
       genus: 'Género',
       scientificName: '$t(surveyForm:nodeDefTaxon.scientificName)',
       synonym: 'Sinónimo / Latín',
-      extraPropsNotDefined: 'Propiedades extra no definidas para esta taxonomía',
       importMissingPublishedTaxa:
         '{{count}} taxón/taxa publicado/s no encontrado/s en el archivo importado: dejado/s sin cambios, después de los importados. Códigos: {{codes}}',
       importMissingPublishedTaxaTruncated: '$t(taxonomy.edit.importMissingPublishedTaxa) (+{{extra}} más)',
@@ -1130,6 +1129,12 @@ $t(common.appNameFull)
         code: '¿Ordenar todos los taxones por código? Los taxones predefinidos (Desconocido, No listado) quedan al final.',
         scientificName:
           '¿Ordenar todos los taxones por nombre científico? Los taxones predefinidos (Desconocido, No listado) quedan al final.',
+      },
+      vernacularLanguages: {
+        confirmDelete: '¿Quitar el idioma {{language}}?',
+        empty: 'Ningún idioma',
+        info: 'Idiomas de los nombres vernáculos de los taxones (no se puede quitar un idioma usado por nombres vernáculos).',
+        title: 'Idiomas de los nombres vernáculos',
       },
       taxonEditor: {
         addVernacularName: 'Añadir nombre',

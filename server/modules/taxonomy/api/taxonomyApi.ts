@@ -300,6 +300,20 @@ export const init = (app: Router) => {
   )
 
   app.put(
+    '/survey/:surveyId/taxonomies/:taxonomyUuid/vernacular-languages',
+    AuthMiddleware.requireSurveyEditPermission,
+    async (req, res) => {
+      const { surveyId, taxonomyUuid } = Request.getParams(req)
+      const langCodes = Request.getJsonParam(req, 'langCodes', [])
+      const user = Request.getUser(req)
+
+      const taxonomy = await TaxonomyService.updateVernacularLanguageCodes({ user, surveyId, taxonomyUuid, langCodes })
+
+      res.json({ taxonomy })
+    }
+  )
+
+  app.put(
     '/survey/:surveyId/taxonomies/:taxonomyUuid/extradef',
     AuthMiddleware.requireSurveyEditPermission,
     async (req, res) => {

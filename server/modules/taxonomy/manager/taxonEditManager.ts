@@ -16,6 +16,8 @@ import type { TaxonOrderInfo } from '../repository/taxonomyRepository'
 import * as TaxonomyRepository from '../repository/taxonomyRepository'
 import * as TaxonomyValidator from '../taxonomyValidator'
 
+import * as TaxonomyManager from './taxonomyManager'
+
 export const taxaSortByKeys = {
   code: Taxon.propKeys.code,
   scientificName: Taxon.propKeys.scientificName,
@@ -445,4 +447,48 @@ export const deleteTaxon = (
       { user, surveyId, type: ActivityLog.type.taxonDelete, content: { uuid: taxonUuid, taxonomyUuid } },
       t
     )
+  })
+
+// ====== VERNACULAR NAME LANGUAGES
+
+/**
+ * Updates the vernacular name languages of a taxonomy (ISO 639-2 codes).
+ * A language cannot be removed while vernacular names use it.
+ */
+export const updateVernacularLanguageCodes = (
+  {
+    user,
+    surveyId,
+    taxonomyUuid,
+    langCodes,
+  }: { user: ArenaUser; surveyId: number; taxonomyUuid: string; langCodes: string[] },
+  client: DbClient = db
+): Promise<ArenaTaxonomy> =>
+  client.tx(async (t) => {
+    const langCodesUnique = [...new Set(langCodes ?? [])]
+    TaxonomyManager.checkTaxonomyProp(Taxonomy.keysProps.vernacularLanguageCodes, langCodesUnique)
+    const taxonomy = await TaxonomyRepository.fetchTaxonomyByUuid(surveyId, taxonomyUuid, true, t)
+    const langCodesRemoved = Taxonomy.getVernacularLanguageCodes(taxonomy).filter(
+      (lang) => !langCodesUnique.includes(lang)
+    )
+    if (langCodesRemoved.length > 0) {
+      const countsByLang = await TaxonomyRepository.countVernacularNamesByLang(
+        { surveyId, taxonomyUuid, langs: langCodesRemoved },
+        t
+      )
+      const [langInUse, count] = Object.entries(countsByLang).find(([, langCount]) => langCount > 0) ?? []
+      if (langInUse) {
+        throwBadRequest('taxonomyEdit.vernacularLanguageInUse', { lang: langInUse, count })
+      }
+    }
+    await TaxonomyManager.updateTaxonomyProp(
+      user,
+      surveyId,
+      taxonomyUuid,
+      Taxonomy.keysProps.vernacularLanguageCodes,
+      langCodesUnique,
+      false,
+      t
+    )
+    return TaxonomyRepository.fetchTaxonomyByUuid(surveyId, taxonomyUuid, true, t)
   })

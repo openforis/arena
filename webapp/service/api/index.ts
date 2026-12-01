@@ -47,6 +47,7 @@ export {
   uploadTaxa,
   updateTaxonomy,
   updateTaxonomyExtraPropDef,
+  updateTaxonomyVernacularLanguageCodes,
   deleteTaxonomyIfEmpty,
   countTaxa,
   insertTaxon,

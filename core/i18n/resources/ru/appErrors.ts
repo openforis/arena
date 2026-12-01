@@ -151,6 +151,9 @@ export default {
   },
   sessionExpiredRefreshPage: 'Срок действия сеанса мог истечь.\nПопробуйте обновить страницу.',
   taxonomyEdit: {
+    extraPropNameReserved:
+      'Имя дополнительного свойства «{{name}}» зарезервировано: это столбец файла таксонов (code, family, genus, scientific_name) или код языка',
+    vernacularLanguageInUse: 'Язык {{lang}} нельзя удалить: его используют местные названия ({{count}})',
     invalidSortBy: 'Недопустимое поле сортировки: {{sortBy}}',
     predefinedTaxonNotEditable: 'Предопределённые таксоны (Неизвестный, Не в списке) нельзя изменить или удалить',
     publishedTaxonNotDeletable: 'Опубликованный таксон нельзя удалить',

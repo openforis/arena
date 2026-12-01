@@ -1,5 +1,6 @@
 import type { ArenaTaxon } from '@openforis/arena-core'
 
+import { ExtraPropDef } from '@core/survey/extraPropDef'
 import * as NodeDef from '@core/survey/nodeDef'
 import * as Survey from '@core/survey/survey'
 import * as Taxon from '@core/survey/taxon'
@@ -188,5 +189,60 @@ describe('Taxon edit test', () => {
     const taxonNew = await fetchTaxonByCode('NEW/ONE')
     await TaxonEditManager.deleteTaxon({ user, surveyId, taxonomyUuid, taxonUuid: Taxon.getUuid(taxonNew) })
     expect(await fetchCodes()).toEqual(['AFZ/QUA', 'ALB/GLA', 'OLE/CAP'])
+  })
+
+  test('Add and remove vernacular name languages', async () => {
+    const user = getContextUser()
+    const taxonomy = await TaxonEditManager.updateVernacularLanguageCodes({
+      user,
+      surveyId,
+      taxonomyUuid,
+      langCodes: ['eng', 'swa'],
+    })
+    expect(Taxonomy.getVernacularLanguageCodes(taxonomy)).toEqual(['eng', 'swa'])
+    // swa is not used: it can be removed
+    const taxonomyUpdated = await TaxonEditManager.updateVernacularLanguageCodes({
+      user,
+      surveyId,
+      taxonomyUuid,
+      langCodes: ['eng'],
+    })
+    expect(Taxonomy.getVernacularLanguageCodes(taxonomyUpdated)).toEqual(['eng'])
+    // eng is used by the vernacular names of AFZ/QUA
+    await expect(
+      TaxonEditManager.updateVernacularLanguageCodes({ user, surveyId, taxonomyUuid, langCodes: [] })
+    ).rejects.toThrow()
+    // invalid language code
+    await expect(
+      TaxonEditManager.updateVernacularLanguageCodes({ user, surveyId, taxonomyUuid, langCodes: ['eng', 'xxxx'] })
+    ).rejects.toThrow()
+  })
+
+  test('Add extra prop def', async () => {
+    const user = getContextUser()
+    const newExtraPropDef = (name: string) => ({
+      ...ExtraPropDef.newItem({ dataType: ExtraPropDef.dataTypes.number }),
+      name,
+    })
+    const taxonomy = await TaxonomyManager.updateTaxonomyExtraPropDef({
+      user,
+      surveyId,
+      taxonomyUuid,
+      propName: undefined,
+      extraPropDef: newExtraPropDef('wood_density'),
+    })
+    expect(Taxonomy.getExtraPropKeys(taxonomy)).toEqual(['wood_density'])
+    // names of the taxa file columns and language codes are reserved
+    for (const name of ['genus', 'eng']) {
+      await expect(
+        TaxonomyManager.updateTaxonomyExtraPropDef({
+          user,
+          surveyId,
+          taxonomyUuid,
+          propName: undefined,
+          extraPropDef: newExtraPropDef(name),
+        })
+      ).rejects.toThrow()
+    }
   })
 })

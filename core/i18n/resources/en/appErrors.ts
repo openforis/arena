@@ -120,6 +120,9 @@ export default {
   sessionExpiredRefreshPage: `Session could have expired.
 Try to refresh the page.`,
   taxonomyEdit: {
+    extraPropNameReserved:
+      'Extra property name "{{name}}" is reserved: it is a column of the taxa file (code, family, genus, scientific_name) or a language code',
+    vernacularLanguageInUse: 'The language {{lang}} cannot be removed: {{count}} vernacular name(s) use it',
     invalidSortBy: 'Invalid sort field: {{sortBy}}',
     predefinedTaxonNotEditable: 'The predefined taxa (Unknown, Unlisted) cannot be changed or deleted',
     publishedTaxonNotDeletable: 'A published taxon cannot be deleted',

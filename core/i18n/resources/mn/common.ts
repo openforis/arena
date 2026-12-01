@@ -1202,7 +1202,6 @@ $t(common.appNameFull)
       genus: 'Төрөл',
       scientificName: '$t(surveyForm:nodeDefTaxon.scientificName)',
       synonym: 'Ижил нэр / Латин',
-      extraPropsNotDefined: 'Энэ таксономын нэмэлт шинж чанарууд тодорхойлогдоогүй',
       importMissingPublishedTaxa:
         '{{count}} нийтлэгдсэн таксон импортлосон файлд олдоогүй: өөрчлөгдөлгүй, импортлосон таксонуудын дараа үлдлээ. Кодууд: {{codes}}',
       importMissingPublishedTaxaTruncated: '$t(taxonomy.edit.importMissingPublishedTaxa) (+{{extra}} дахин)',
@@ -1217,6 +1216,12 @@ $t(common.appNameFull)
         code: 'Бүх таксоныг кодоор эрэмбэлэх үү? Урьдчилан тодорхойлсон таксонууд (Тодорхойгүй, Жагсаалтад ороогүй) төгсгөлд үлдэнэ.',
         scientificName:
           'Бүх таксоныг шинжлэх ухааны нэрээр эрэмбэлэх үү? Урьдчилан тодорхойлсон таксонууд (Тодорхойгүй, Жагсаалтад ороогүй) төгсгөлд үлдэнэ.',
+      },
+      vernacularLanguages: {
+        confirmDelete: '{{language}} хэлийг хасах уу?',
+        empty: 'Хэл байхгүй',
+        info: 'Таксонуудын нутгийн нэрсийн хэлнүүд (нутгийн нэрсэд ашиглагдаж буй хэлийг хасах боломжгүй).',
+        title: 'Нутгийн нэрсийн хэлнүүд',
       },
       taxonEditor: {
         addVernacularName: 'Нэр нэмэх',

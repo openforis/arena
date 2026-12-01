@@ -903,6 +903,26 @@ export const fetchPublishedVernacularNameUuidsAmong = (
     (row) => row.uuid
   )
 
+/**
+ * Counts the vernacular names (draft included) of the taxa of a taxonomy in each of the specified languages.
+ */
+export const countVernacularNamesByLang = (
+  { surveyId, taxonomyUuid, langs }: { surveyId: number; taxonomyUuid: string; langs: string[] },
+  client: DbClient = db
+): Promise<Record<string, number>> =>
+  client
+    .map(
+      `SELECT ${DbUtils.getPropColCombined(TaxonVernacularName.keysProps.lang, true, 'vn.')} AS lang, COUNT(*) AS count
+       FROM ${Schemata.getSchemaSurvey(surveyId)}.taxon_vernacular_name vn
+         JOIN ${Schemata.getSchemaSurvey(surveyId)}.taxon t ON t.uuid = vn.taxon_uuid
+       WHERE t.taxonomy_uuid = $1
+         AND ${DbUtils.getPropColCombined(TaxonVernacularName.keysProps.lang, true, 'vn.')} = ANY($2::text[])
+       GROUP BY 1`,
+      [taxonomyUuid, langs],
+      (row) => [row.lang, Number(row.count)]
+    )
+    .then((entries) => Object.fromEntries(entries))
+
 // ============== UPDATE
 
 export const updateTaxonomyProp = (

@@ -60,6 +60,16 @@ export const useTaxaEdit = ({
     [limitInState, navigate]
   )
 
+  // runs a request changing the taxa; a failure is shown by the service errors notification
+  const runTaxaChange = useCallback(async (request: () => Promise<unknown>): Promise<boolean> => {
+    try {
+      await request()
+      return true
+    } catch {
+      return false
+    }
+  }, [])
+
   const onTaxaChanged = useCallback(async () => {
     await refreshTaxonomy({ taxonomyUuid })
     dispatch(SurveyActions.metaUpdated())
@@ -85,22 +95,26 @@ export const useTaxaEdit = ({
 
   const onMove = useCallback(
     async ({ taxon, index }: { taxon: ArenaTaxon; index: number }) => {
-      await API.moveTaxon({ surveyId, taxonomyUuid, taxonUuid: Taxon.getUuid(taxon), index })
+      const moved = await runTaxaChange(() =>
+        API.moveTaxon({ surveyId, taxonomyUuid, taxonUuid: Taxon.getUuid(taxon), index })
+      )
+      if (!moved) return
       // follow the taxon when it moves to another page
       goToPageOfIndex(index)
       await onTaxaChanged()
     },
-    [goToPageOfIndex, onTaxaChanged, surveyId, taxonomyUuid]
+    [goToPageOfIndex, onTaxaChanged, runTaxaChange, surveyId, taxonomyUuid]
   )
 
   const onSort = useCallback(
     async ({ sortBy }: { sortBy: string }) => {
       const confirmed = await confirmAsync({ key: `taxonomy.edit.sortTaxaConfirm.${sortBy}` })
       if (!confirmed) return
-      await API.sortTaxa({ surveyId, taxonomyUuid, sortBy })
-      await onTaxaChanged()
+      if (await runTaxaChange(() => API.sortTaxa({ surveyId, taxonomyUuid, sortBy }))) {
+        await onTaxaChanged()
+      }
     },
-    [confirmAsync, onTaxaChanged, surveyId, taxonomyUuid]
+    [confirmAsync, onTaxaChanged, runTaxaChange, surveyId, taxonomyUuid]
   )
 
   const onDelete = useCallback(
@@ -109,13 +123,16 @@ export const useTaxaEdit = ({
         key: 'taxonomy.edit.deleteTaxonConfirm',
         params: { code: Taxon.getCode(taxon), scientificName: Taxon.getScientificName(taxon) },
         onOk: async () => {
-          await API.deleteTaxon({ surveyId, taxonomyUuid, taxonUuid: Taxon.getUuid(taxon) })
+          const deleted = await runTaxaChange(() =>
+            API.deleteTaxon({ surveyId, taxonomyUuid, taxonUuid: Taxon.getUuid(taxon) })
+          )
+          if (!deleted) return
           // the taxon can be deleted from its form too
           setTaxonEditing(null)
           await onTaxaChanged()
         },
       }),
-    [confirmDelete, onTaxaChanged, surveyId, taxonomyUuid]
+    [confirmDelete, onTaxaChanged, runTaxaChange, surveyId, taxonomyUuid]
   )
 
   return { taxaCount, taxonEditing, onAdd, onEdit, onEditorClose, onEditorSaved, onMove, onSort, onDelete }

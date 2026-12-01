@@ -1196,7 +1196,6 @@ $t(common.appNameFull)
       genus: 'Genus',
       scientificName: '$t(surveyForm:nodeDefTaxon.scientificName)',
       synonym: 'Sinonim / Latin',
-      extraPropsNotDefined: 'Properti tambahan tidak didefinisikan untuk taksonomi ini',
       importMissingPublishedTaxa:
         '{{count}} takson yang sudah diterbitkan tidak ditemukan di file yang diimpor: dibiarkan tidak berubah, setelah takson yang diimpor. Kode: {{codes}}',
       importMissingPublishedTaxaTruncated: '$t(taxonomy.edit.importMissingPublishedTaxa) (+{{extra}} lainnya)',
@@ -1211,6 +1210,12 @@ $t(common.appNameFull)
         code: 'Urutkan semua takson berdasarkan kode? Takson bawaan (Tidak diketahui, Tidak terdaftar) tetap di akhir.',
         scientificName:
           'Urutkan semua takson berdasarkan nama ilmiah? Takson bawaan (Tidak diketahui, Tidak terdaftar) tetap di akhir.',
+      },
+      vernacularLanguages: {
+        confirmDelete: 'Hapus bahasa {{language}}?',
+        empty: 'Tidak ada bahasa',
+        info: 'Bahasa nama lokal takson (bahasa yang digunakan oleh nama lokal tidak dapat dihapus).',
+        title: 'Bahasa nama lokal',
       },
       taxonEditor: {
         addVernacularName: 'Tambah nama',

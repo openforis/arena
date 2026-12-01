@@ -1289,7 +1289,6 @@ $t(common.appNameFull)
       genus: 'Род',
       scientificName: '$t(surveyForm:nodeDefTaxon.scientificName)',
       synonym: 'Синоним / Латинское название',
-      extraPropsNotDefined: 'Дополнительные свойства не определены для этой таксономии',
       importMissingPublishedTaxa:
         '{{count}} опубликованный таксон/таксона не найден(ы) в импортируемом файле: оставлен(ы) без изменений, после импортированных. Коды: {{codes}}',
       importMissingPublishedTaxaTruncated: '$t(taxonomy.edit.importMissingPublishedTaxa) (ещё {{extra}})',
@@ -1304,6 +1303,12 @@ $t(common.appNameFull)
         code: 'Отсортировать все таксоны по коду? Предопределённые таксоны (Неизвестный, Не в списке) останутся в конце.',
         scientificName:
           'Отсортировать все таксоны по научному названию? Предопределённые таксоны (Неизвестный, Не в списке) останутся в конце.',
+      },
+      vernacularLanguages: {
+        confirmDelete: 'Удалить язык {{language}}?',
+        empty: 'Нет языков',
+        info: 'Языки местных названий таксонов (язык, используемый местными названиями, нельзя удалить).',
+        title: 'Языки местных названий',
       },
       taxonEditor: {
         addVernacularName: 'Добавить название',

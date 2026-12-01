@@ -128,6 +128,9 @@ export default {
   sessionExpiredRefreshPage: `Die Sitzung ist möglicherweise abgelaufen.
 Versuchen Sie, die Seite zu aktualisieren.`,
   taxonomyEdit: {
+    extraPropNameReserved:
+      'Der Name der zusätzlichen Eigenschaft „{{name}}“ ist reserviert: Er ist eine Spalte der Taxa-Datei (code, family, genus, scientific_name) oder ein Sprachcode',
+    vernacularLanguageInUse: 'Die Sprache {{lang}} kann nicht entfernt werden: {{count}} Trivialname(n) verwenden sie',
     invalidSortBy: 'Ungültiges Sortierfeld: {{sortBy}}',
     predefinedTaxonNotEditable:
       'Die vordefinierten Taxa (Unbekannt, Nicht gelistet) können weder geändert noch gelöscht werden',

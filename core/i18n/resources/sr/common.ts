@@ -1247,7 +1247,6 @@ $t(common.appNameFull)
       genus: 'Rod',
       scientificName: '$t(surveyForm:nodeDefTaxon.scientificName)',
       synonym: 'Sinonim / latinski',
-      extraPropsNotDefined: 'Dodatna svojstva nisu definisana za ovu taksonomiju',
       importMissingPublishedTaxa:
         'Objavljenih taksona koji nisu pronađeni u uvezenom fajlu, ostavljenih nepromijenjenih poslije uvezenih: {{count}}. Šifre: {{codes}}',
       importMissingPublishedTaxaTruncated: '$t(taxonomy.edit.importMissingPublishedTaxa) (+{{extra}} još)',
@@ -1262,6 +1261,12 @@ $t(common.appNameFull)
         code: 'Sortirati sve taksone po šifri? Unapred definisani taksoni (Nepoznat, Nije na listi) ostaju na kraju.',
         scientificName:
           'Sortirati sve taksone po naučnom nazivu? Unapred definisani taksoni (Nepoznat, Nije na listi) ostaju na kraju.',
+      },
+      vernacularLanguages: {
+        confirmDelete: 'Ukloniti jezik {{language}}?',
+        empty: 'Nema jezika',
+        info: 'Jezici narodnih naziva taksona (jezik koji koriste narodni nazivi ne može da se ukloni).',
+        title: 'Jezici narodnih naziva',
       },
       taxonEditor: {
         addVernacularName: 'Dodaj naziv',

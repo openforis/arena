@@ -97,6 +97,13 @@ export const sortTaxa = ({ surveyId, taxonomyUuid, sortBy }) =>
 export const deleteTaxon = ({ surveyId, taxonomyUuid, taxonUuid }) =>
   axios.delete(`${getTaxaUrl({ surveyId, taxonomyUuid })}/${taxonUuid}`)
 
+export const updateTaxonomyVernacularLanguageCodes = async ({ surveyId, taxonomyUuid, langCodes }) => {
+  const {
+    data: { taxonomy },
+  } = await axios.put(`/api/survey/${surveyId}/taxonomies/${taxonomyUuid}/vernacular-languages`, { langCodes })
+  return taxonomy
+}
+
 export const deleteTaxonomyIfEmpty = async ({ surveyId, taxonomyUuid }) => {
   const {
     data: { taxonomies: updatedTaxonomies },

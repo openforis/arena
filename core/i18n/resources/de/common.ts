@@ -1226,7 +1226,6 @@ $t(common.appNameFull)
       genus: 'Gattung',
       scientificName: '$t(surveyForm:nodeDefTaxon.scientificName)',
       synonym: 'Synonym/lateinisch',
-      extraPropsNotDefined: 'Für diese Taxonomie sind keine Zusatzeigenschaften definiert',
       importMissingPublishedTaxa:
         '{{count}} veröffentlichte Taxa wurden in der Importdatei nicht gefunden und unverändert hinter den importierten Taxa belassen. Codes: {{codes}}',
       importMissingPublishedTaxaTruncated: '$t(taxonomy.edit.importMissingPublishedTaxa) (+{{extra}} weitere)',
@@ -1241,6 +1240,12 @@ $t(common.appNameFull)
         code: 'Alle Taxa nach Code sortieren? Die vordefinierten Taxa (Unbekannt, Nicht gelistet) bleiben am Ende.',
         scientificName:
           'Alle Taxa nach wissenschaftlichem Namen sortieren? Die vordefinierten Taxa (Unbekannt, Nicht gelistet) bleiben am Ende.',
+      },
+      vernacularLanguages: {
+        confirmDelete: 'Sprache {{language}} entfernen?',
+        empty: 'Keine Sprachen',
+        info: 'Sprachen der Trivialnamen der Taxa (eine von Trivialnamen verwendete Sprache kann nicht entfernt werden).',
+        title: 'Sprachen der Trivialnamen',
       },
       taxonEditor: {
         addVernacularName: 'Namen hinzufügen',

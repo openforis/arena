@@ -122,6 +122,9 @@ export default {
   sessionExpiredRefreshPage: `セッションの有効期限が切れた可能性があります。
 ページを更新してください。`,
   taxonomyEdit: {
+    extraPropNameReserved:
+      '追加プロパティ名「{{name}}」は予約されています：分類群ファイルの列（code、family、genus、scientific_name）または言語コードです',
+    vernacularLanguageInUse: '言語 {{lang}} は削除できません：{{count}}件の一般名で使用されています',
     invalidSortBy: '無効な並べ替え項目：{{sortBy}}',
     predefinedTaxonNotEditable: '既定の分類群（不明、リスト外）は変更も削除もできません',
     publishedTaxonNotDeletable: '公開済みの分類群は削除できません',

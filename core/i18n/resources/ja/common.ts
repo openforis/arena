@@ -1196,7 +1196,6 @@ $t(common.appNameFull)
       genus: '属',
       scientificName: '$t(surveyForm:nodeDefTaxon.scientificName)',
       synonym: '異名/ラテン語名',
-      extraPropsNotDefined: 'この分類体系には追加プロパティが定義されていません',
       importMissingPublishedTaxa:
         'インポートファイルに見つからなかった公開済み分類群：{{count}}件（変更せず、インポートされた分類群の後に配置）。コード：{{codes}}',
       importMissingPublishedTaxaTruncated: '$t(taxonomy.edit.importMissingPublishedTaxa)（他{{extra}}件）',
@@ -1210,6 +1209,12 @@ $t(common.appNameFull)
       sortTaxaConfirm: {
         code: 'すべての分類群をコード順に並べ替えますか？既定の分類群（不明、リスト外）は最後に残ります。',
         scientificName: 'すべての分類群を学名順に並べ替えますか？既定の分類群（不明、リスト外）は最後に残ります。',
+      },
+      vernacularLanguages: {
+        confirmDelete: '言語 {{language}} を削除しますか？',
+        empty: '言語がありません',
+        info: '分類群の一般名の言語（一般名で使用されている言語は削除できません）。',
+        title: '一般名の言語',
       },
       taxonEditor: {
         addVernacularName: '名前を追加',

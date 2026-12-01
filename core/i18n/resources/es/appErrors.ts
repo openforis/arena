@@ -159,6 +159,9 @@ export default {
   },
   sessionExpiredRefreshPage: 'La sesión podría haber caducado.\nIntente actualizar la página.',
   taxonomyEdit: {
+    extraPropNameReserved:
+      'El nombre de propiedad adicional "{{name}}" está reservado: es una columna del archivo de taxones (code, family, genus, scientific_name) o un código de idioma',
+    vernacularLanguageInUse: 'No se puede quitar el idioma {{lang}}: lo usan {{count}} nombre(s) vernáculo(s)',
     invalidSortBy: 'Campo de ordenación no válido: {{sortBy}}',
     predefinedTaxonNotEditable: 'Los taxones predefinidos (Desconocido, No listado) no se pueden modificar ni eliminar',
     publishedTaxonNotDeletable: 'Un taxón publicado no se puede eliminar',
