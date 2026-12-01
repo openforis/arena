@@ -1,0 +1,1 @@
+export { VernacularLanguagesEditorPanel } from './VernacularLanguagesEditorPanel'

@@ -1,5 +1,6 @@
 import type { ArenaTaxonomy } from '@openforis/arena-core'
 
+import { languageCodesISO639part2 } from '@core/app/languages'
 import * as A from '@core/arena'
 import * as ObjectUtils from '@core/objectUtils'
 import * as StringUtils from '@core/stringUtils'
@@ -20,6 +21,22 @@ export const keysProps = {
 }
 
 export const maxTaxaInIndex = 1000
+
+// vernacular name "language" of the synonyms (Latin)
+export const vernacularLanguageCodeSynonym = 'lat'
+
+export const isVernacularLanguageCodeSynonym = (lang: string): boolean => lang === vernacularLanguageCodeSynonym
+
+// columns of the taxa import / export files (the other ones are vernacular name languages or extra props)
+export const requiredColumnNames = ['code', 'scientific_name']
+export const fixedColumnNames = [...requiredColumnNames, 'family', 'genus']
+
+/**
+ * Returns true if the name cannot be used for an extra prop: it would be read as a fixed column or as a vernacular
+ * name language when importing the exported taxa.
+ */
+export const isExtraPropNameReserved = (name: string): boolean =>
+  fixedColumnNames.includes(name) || languageCodesISO639part2.includes(name)
 
 // ====== CREATE
 export const newTaxonomy = (props: Record<string, unknown> = {}): ArenaTaxonomy => ({

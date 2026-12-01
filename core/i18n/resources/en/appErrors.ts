@@ -119,6 +119,17 @@ export default {
   },
   sessionExpiredRefreshPage: `Session could have expired.
 Try to refresh the page.`,
+  taxonomyEdit: {
+    vernacularLanguagePublishedInUse:
+      'The language {{lang}} cannot be removed: {{count}} published vernacular name(s) use it',
+    extraPropNameReserved:
+      'Extra property name "{{name}}" is reserved: it is a column of the taxa file (code, family, genus, scientific_name) or a language code',
+    vernacularLanguageInUse: 'The language {{lang}} cannot be removed: {{count}} vernacular name(s) use it',
+    invalidSortBy: 'Invalid sort field: {{sortBy}}',
+    predefinedTaxonNotEditable: 'The predefined taxa (Unknown, Unlisted) cannot be changed or deleted',
+    publishedTaxonNotDeletable: 'A published taxon cannot be deleted',
+    taxonNotFound: 'Taxon not found',
+  },
   survey: {
     nodeDefNameNotFound: 'Node definition not found: {{name}}',
     dataMigrationInProgress: 'This survey is being upgraded, please retry shortly.',

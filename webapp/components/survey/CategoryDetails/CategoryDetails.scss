@@ -16,11 +16,15 @@ $borderColor: $colorOutline;
 }
 
 .category__header {
+  // fields of the category on the left, actions on the right
   display: flex;
   flex-direction: row;
+  flex-wrap: wrap;
   align-items: flex-start;
-  align-self: center;
-  gap: 2rem;
+  justify-content: space-between;
+  align-self: stretch;
+  gap: 1rem 2rem;
+  padding: 0 1rem;
 
   .category__header-column {
     display: flex;

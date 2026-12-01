@@ -1196,10 +1196,39 @@ $t(common.appNameFull)
       genus: 'Genus',
       scientificName: '$t(surveyForm:nodeDefTaxon.scientificName)',
       synonym: 'Sinonim / Latin',
-      extraPropsNotDefined: 'Properti tambahan tidak didefinisikan untuk taksonomi ini',
       importMissingPublishedTaxa:
         '{{count}} takson yang sudah diterbitkan tidak ditemukan di file yang diimpor: dibiarkan tidak berubah, setelah takson yang diimpor. Kode: {{codes}}',
       importMissingPublishedTaxaTruncated: '$t(taxonomy.edit.importMissingPublishedTaxa) (+{{extra}} lainnya)',
+      addTaxon: 'Tambah takson',
+      deleteTaxonConfirm: 'Hapus takson {{code}} - {{scientificName}}?\n$t(common.cantUndoWarning)',
+      sortTaxa: 'Urutkan',
+      sortTaxaBy: {
+        code: 'Berdasarkan kode',
+        scientificName: 'Berdasarkan nama ilmiah',
+      },
+      sortTaxaConfirm: {
+        code: 'Urutkan semua takson berdasarkan kode? Takson bawaan (Tidak diketahui, Tidak terdaftar) tetap di akhir.',
+        scientificName:
+          'Urutkan semua takson berdasarkan nama ilmiah? Takson bawaan (Tidak diketahui, Tidak terdaftar) tetap di akhir.',
+      },
+      vernacularLanguages: {
+        confirmDeleteWithNames:
+          'Hapus bahasa {{language}}? {{count}} nama lokal dalam bahasa ini akan dihapus.\n$t(common.cantUndoWarning)',
+        confirmDelete: 'Hapus bahasa {{language}}?',
+        empty: 'Tidak ada bahasa',
+        info: 'Bahasa nama lokal takson. Bahasa yang digunakan oleh nama lokal yang sudah dipublikasikan tidak dapat dihapus; nama yang belum dipublikasikan ikut dihapus.',
+        title: 'Bahasa nama lokal',
+      },
+      taxonEditor: {
+        addVernacularName: 'Tambah nama',
+        deleteVernacularName: 'Hapus nama',
+        vernacularNamePublished: 'Nama yang sudah dipublikasikan: dapat diganti tetapi tidak dapat dihapus',
+        codePublished: 'Kode takson yang sudah dipublikasikan tidak dapat diubah',
+        position: 'Posisi',
+        title: 'Takson',
+        titleNew: 'Takson baru',
+        vernacularNames: 'Nama lokal',
+      },
     },
     taxaCount: 'Jumlah takson',
     vernacularNameLabel: 'Label nama lokal',

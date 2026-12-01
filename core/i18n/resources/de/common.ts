@@ -1226,10 +1226,39 @@ $t(common.appNameFull)
       genus: 'Gattung',
       scientificName: '$t(surveyForm:nodeDefTaxon.scientificName)',
       synonym: 'Synonym/lateinisch',
-      extraPropsNotDefined: 'Für diese Taxonomie sind keine Zusatzeigenschaften definiert',
       importMissingPublishedTaxa:
         '{{count}} veröffentlichte Taxa wurden in der Importdatei nicht gefunden und unverändert hinter den importierten Taxa belassen. Codes: {{codes}}',
       importMissingPublishedTaxaTruncated: '$t(taxonomy.edit.importMissingPublishedTaxa) (+{{extra}} weitere)',
+      addTaxon: 'Taxon hinzufügen',
+      deleteTaxonConfirm: 'Taxon {{code}} - {{scientificName}} löschen?\n$t(common.cantUndoWarning)',
+      sortTaxa: 'Sortieren',
+      sortTaxaBy: {
+        code: 'Nach Code',
+        scientificName: 'Nach wissenschaftlichem Namen',
+      },
+      sortTaxaConfirm: {
+        code: 'Alle Taxa nach Code sortieren? Die vordefinierten Taxa (Unbekannt, Nicht gelistet) bleiben am Ende.',
+        scientificName:
+          'Alle Taxa nach wissenschaftlichem Namen sortieren? Die vordefinierten Taxa (Unbekannt, Nicht gelistet) bleiben am Ende.',
+      },
+      vernacularLanguages: {
+        confirmDeleteWithNames:
+          'Sprache {{language}} entfernen? {{count}} Trivialname(n) in dieser Sprache werden gelöscht.\n$t(common.cantUndoWarning)',
+        confirmDelete: 'Sprache {{language}} entfernen?',
+        empty: 'Keine Sprachen',
+        info: 'Sprachen der Trivialnamen der Taxa. Eine von veröffentlichten Trivialnamen verwendete Sprache kann nicht entfernt werden; die nicht veröffentlichten werden mit ihr gelöscht.',
+        title: 'Sprachen der Trivialnamen',
+      },
+      taxonEditor: {
+        addVernacularName: 'Namen hinzufügen',
+        deleteVernacularName: 'Namen löschen',
+        vernacularNamePublished: 'Veröffentlichter Name: Er kann umbenannt, aber nicht gelöscht werden',
+        codePublished: 'Der Code eines veröffentlichten Taxons kann nicht geändert werden',
+        position: 'Position',
+        title: 'Taxon',
+        titleNew: 'Neues Taxon',
+        vernacularNames: 'Trivialnamen',
+      },
     },
     taxaCount: 'Anzahl der Taxa',
     vernacularNameLabel: 'Bezeichnung des Trivialnamens',

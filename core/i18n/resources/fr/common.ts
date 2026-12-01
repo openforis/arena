@@ -1218,10 +1218,39 @@ $t(common.appNameFull)
       genus: 'Genre',
       scientificName: '$t(surveyForm:nodeDefTaxon.scientificName)',
       synonym: 'Synonyme / Latin',
-      extraPropsNotDefined: 'Propriétés supplémentaires non définies pour cette taxonomie',
       importMissingPublishedTaxa:
         '{{count}} taxon(s) publié(s) introuvable(s) dans le fichier importé : laissé(s) inchangé(s), après ceux importés. Codes : {{codes}}',
       importMissingPublishedTaxaTruncated: '$t(taxonomy.edit.importMissingPublishedTaxa) (+{{extra}} de plus)',
+      addTaxon: 'Ajouter un taxon',
+      deleteTaxonConfirm: 'Supprimer le taxon {{code}} - {{scientificName}} ?\n$t(common.cantUndoWarning)',
+      sortTaxa: 'Trier',
+      sortTaxaBy: {
+        code: 'Par code',
+        scientificName: 'Par nom scientifique',
+      },
+      sortTaxaConfirm: {
+        code: 'Trier tous les taxons par code ? Les taxons prédéfinis (Inconnu, Non listé) restent à la fin.',
+        scientificName:
+          'Trier tous les taxons par nom scientifique ? Les taxons prédéfinis (Inconnu, Non listé) restent à la fin.',
+      },
+      vernacularLanguages: {
+        confirmDeleteWithNames:
+          'Retirer la langue {{language}} ? {{count}} nom(s) vernaculaire(s) dans cette langue seront supprimés.\n$t(common.cantUndoWarning)',
+        confirmDelete: 'Retirer la langue {{language}} ?',
+        empty: 'Aucune langue',
+        info: 'Langues des noms vernaculaires des taxons. Une langue utilisée par des noms vernaculaires publiés ne peut pas être retirée ; les noms non publiés sont supprimés avec elle.',
+        title: 'Langues vernaculaires',
+      },
+      taxonEditor: {
+        addVernacularName: 'Ajouter un nom',
+        deleteVernacularName: 'Supprimer le nom',
+        vernacularNamePublished: 'Nom publié : il peut être renommé mais pas supprimé',
+        codePublished: "Le code d'un taxon publié ne peut pas être modifié",
+        position: 'Position',
+        title: 'Taxon',
+        titleNew: 'Nouveau taxon',
+        vernacularNames: 'Noms vernaculaires',
+      },
     },
     taxaCount: 'Nombre de taxons',
     vernacularNameLabel: 'Étiquette du nom vernaculaire',

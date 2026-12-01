@@ -223,6 +223,10 @@ export default {
   },
 
   taxonomyEdit: {
+    codeInUse: '{{value}} кодыг өөр таксон ашиглаж байна',
+    codeReserved: '{{value}} код урьдчилан тодорхойлсон таксонуудад зориулагдсан',
+    scientificNameInUse: '{{value}} шинжлэх ухааны нэрийг өөр таксон ашиглаж байна',
+    vernacularNamePublishedDeleted: 'Нийтлэгдсэн нутгийн нэрсийг устгах боломжгүй',
     codeChangedAfterPublishing: `Нийтлэгдсэн код өөрчлөгдсөн: '{{oldCode}}' => '{{newCode}}'`,
     codeDuplicate: 'Давхцсан код {{value}}; $t(validationErrors:rowsDuplicate)',
     codeRequired: 'Код шаардлагатай',
