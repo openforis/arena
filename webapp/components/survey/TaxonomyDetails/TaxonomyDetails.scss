@@ -12,58 +12,7 @@
     display: flex;
     flex-direction: column;
 
-    // fields of the taxonomy on the left, actions on the whole list of taxa (import / export) on the right
-    .taxonomy__header-content {
-      display: flex;
-      align-items: flex-start;
-      justify-content: space-between;
-      flex-wrap: wrap;
-      gap: 1rem 2rem;
-      padding: 0.5rem 0;
-    }
-
-    .taxonomy__header-fields {
-      display: flex;
-      flex-direction: column;
-      gap: 0.5rem;
-    }
-
-    .taxonomy__header-actions {
-      display: flex;
-      align-items: center;
-      flex-wrap: wrap;
-      gap: 1rem;
-    }
-
-    .form-item,
-    .labels-editor.with-label {
-      display: flex;
-      height: inherit;
-
-      .form-label,
-      .labels-editor-label {
-        display: flex;
-        justify-content: flex-end;
-        white-space: nowrap;
-        width: 11rem;
-      }
-    }
-
-    .form-item .form-input-container {
-      width: 20rem;
-    }
-
-    // the description is a text area, wider than the name
-    .labels-editor.with-label {
-      .labels-editor__labels,
-      .labels-editor__label {
-        width: 32rem;
-      }
-
-      .form-input-container {
-        width: 100%;
-      }
-    }
+    // fields and file actions: MetaItemEditorHeader (shared with the category editor)
   }
 
   .taxonomy__table-container {
@@ -163,10 +112,4 @@
   .table__row.hoverable:hover > .taxonomy__taxon-actions {
     background: linear-gradient($tableRowHoverBackground, $tableRowHoverBackground), $colorSurface;
   }
-}
-
-.taxonomy__taxa-header-left {
-  display: flex;
-  align-items: center;
-  gap: 1rem;
 }

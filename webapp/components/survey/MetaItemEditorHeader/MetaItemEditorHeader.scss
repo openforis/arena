@@ -1,0 +1,91 @@
+// shared by the category and taxonomy editors: keep them consistent
+.meta-item-editor-header {
+  display: flex;
+  flex-direction: column;
+  align-self: stretch;
+
+  // fields and actions centered as a group; the actions go below the fields (still centered) when they don't fit
+  &__content {
+    display: flex;
+    align-items: flex-start;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 1rem 3rem;
+    padding: 0.5rem 0;
+  }
+
+  &__fields {
+    flex: 0 0 auto;
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+  }
+
+  // file actions, edit actions and info in rows, right-aligned next to the fields
+  &__actions {
+    flex: 0 1 auto;
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    gap: 0.75rem;
+
+    // below the fields: rows centered as the fields
+    &.wrapped {
+      align-items: center;
+
+      .meta-item-editor-header__actions-row {
+        justify-content: center;
+      }
+    }
+  }
+
+  &__actions-row {
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    flex-wrap: wrap;
+    gap: 1rem;
+  }
+
+  .form-item,
+  .labels-editor.with-label {
+    display: flex;
+    height: inherit;
+
+    .form-label,
+    .labels-editor-label {
+      display: flex;
+      justify-content: flex-end;
+      white-space: nowrap;
+      width: 11rem;
+    }
+  }
+
+  .form-item .form-input-container {
+    width: 20rem;
+  }
+
+  // the description is a text area, wider than the name
+  .form-item.meta-item-editor-header__description .form-input-container {
+    width: 32rem;
+  }
+
+  .labels-editor.with-label {
+    .labels-editor__labels,
+    .labels-editor__label {
+      width: 32rem;
+    }
+
+    .form-input-container {
+      width: 100%;
+    }
+  }
+}
+
+.meta-item-editor-toolbar {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 1rem;
+}
