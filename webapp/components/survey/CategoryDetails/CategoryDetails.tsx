@@ -201,7 +201,11 @@ const CategoryDetails = (props: CategoryDetailsProps) => {
             </div>
 
             <div className="row">
-              <FormItem info="common.designerNotesInfo" label="common.designerNotes">
+              <FormItem
+                className="category__designer-notes"
+                info="common.designerNotesInfo"
+                label="common.designerNotes"
+              >
                 <Input
                   inputType="textarea"
                   onChange={(value) => Actions.updateCategoryProp({ key: Category.keysProps.designerNotes, value })}

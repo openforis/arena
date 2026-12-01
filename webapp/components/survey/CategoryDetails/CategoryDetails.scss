@@ -43,15 +43,24 @@ $borderColor: $colorOutline;
     gap: 1rem;
   }
 
+  // same widths as the name and description of the taxonomy editor
   .form-item {
-    width: 30rem;
+    display: flex;
 
     .form-label {
+      display: flex;
+      justify-content: flex-end;
       white-space: nowrap;
+      width: 11rem;
     }
 
-    .input-text {
-      width: 18rem;
+    .form-input-container {
+      width: 20rem;
+    }
+
+    // the designer notes are a text area, wider than the name
+    &.category__designer-notes .form-input-container {
+      width: 32rem;
     }
   }
 
