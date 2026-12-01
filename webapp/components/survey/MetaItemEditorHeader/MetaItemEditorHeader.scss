@@ -4,12 +4,13 @@
   flex-direction: column;
   align-self: stretch;
 
+  // fields and actions centered as a group; the actions go below the fields (still centered) when they don't fit
   &__content {
     display: flex;
     align-items: flex-start;
-    justify-content: space-between;
+    justify-content: center;
     flex-wrap: wrap;
-    gap: 1rem 2rem;
+    gap: 1rem 3rem;
     padding: 0.5rem 0;
   }
 
@@ -20,14 +21,23 @@
     gap: 0.5rem;
   }
 
-  // takes the space on the right of the fields (it goes below the fields only in narrow pages): file actions,
-  // edit actions and info in rows, wrapping their content
+  // file actions, edit actions and info in rows, right-aligned next to the fields
   &__actions {
-    flex: 1 1 20rem;
+    flex: 0 1 auto;
+    min-width: 0;
     display: flex;
     flex-direction: column;
     align-items: flex-end;
     gap: 0.75rem;
+
+    // below the fields: rows centered as the fields
+    &.wrapped {
+      align-items: center;
+
+      .meta-item-editor-header__actions-row {
+        justify-content: center;
+      }
+    }
   }
 
   &__actions-row {

@@ -1,6 +1,6 @@
 import './MetaItemEditorHeader.scss'
 
-import React, { ReactNode } from 'react'
+import React, { ReactNode, useLayoutEffect, useRef, useState } from 'react'
 import classNames from 'classnames'
 
 type MetaItemEditorHeaderProps = {
@@ -23,11 +23,29 @@ type MetaItemEditorHeaderProps = {
 export const MetaItemEditorHeader = (props: MetaItemEditorHeaderProps): React.ReactElement => {
   const { children, className, editActions, fields, fileActions, info } = props
 
+  const fieldsRef = useRef<HTMLDivElement>(null)
+  const actionsRef = useRef<HTMLDivElement>(null)
+  // true when the actions don't fit next to the fields and go below them: then their rows are centered
+  const [actionsWrapped, setActionsWrapped] = useState(false)
+
+  useLayoutEffect(() => {
+    const fieldsEl = fieldsRef.current
+    const actionsEl = actionsRef.current
+    if (!fieldsEl || !actionsEl) return undefined
+    const update = () => setActionsWrapped(actionsEl.offsetTop >= fieldsEl.offsetTop + fieldsEl.offsetHeight)
+    update()
+    const observer = new ResizeObserver(update)
+    observer.observe(fieldsEl.parentElement ?? fieldsEl)
+    return () => observer.disconnect()
+  }, [])
+
   return (
     <div className={classNames('meta-item-editor-header', className)}>
       <div className="meta-item-editor-header__content">
-        <div className="meta-item-editor-header__fields">{fields}</div>
-        <div className="meta-item-editor-header__actions">
+        <div className="meta-item-editor-header__fields" ref={fieldsRef}>
+          {fields}
+        </div>
+        <div className={classNames('meta-item-editor-header__actions', { wrapped: actionsWrapped })} ref={actionsRef}>
           {fileActions && <div className="meta-item-editor-header__actions-row">{fileActions}</div>}
           {editActions && <div className="meta-item-editor-header__actions-row">{editActions}</div>}
           {info && <div className="meta-item-editor-header__actions-row">{info}</div>}
