@@ -204,7 +204,7 @@ jobs:
           AI_DEFAULT_DAILY_CALL_LIMIT: 0
           AI_DEFAULT_DAILY_CHAR_LIMIT: 0
           # the specs make many calls with the same users: no per-minute limit, no cap of provider calls in flight
-          AI_RATE_LIMIT_PER_MINUTE: 0
+          RATE_LIMIT_AI_PER_MINUTE: 0
           AI_PROVIDER_MAX_IN_FLIGHT_PER_USER: 0
         run: |
           ln -s dist/server.js .
