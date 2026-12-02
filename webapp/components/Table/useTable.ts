@@ -16,6 +16,7 @@ export const useTable = ({
   module,
   restParams,
   keepSelectionOnSearch = false,
+  dataVersion = 0,
 }) => {
   const dispatch = useAppDispatch()
 
@@ -89,6 +90,17 @@ export const useTable = ({
   useOnUpdate(() => {
     fetchData()
   }, [limit, offset, sort.by, sort.order])
+
+  // reload the items keeping the current page
+  useOnUpdate(initData, [dataVersion])
+
+  // items removed: if the current page is beyond the last one, go to the last page
+  useEffect(() => {
+    const countNumber = Number(count)
+    if (!loadingCount && countNumber > 0 && offset >= countNumber) {
+      updateQuery(navigate)({ offset: Math.floor((countNumber - 1) / limit) * limit })
+    }
+  }, [count, limit, loadingCount, navigate, offset])
 
   const handleSortBy = useCallback(
     (orderByField) => {

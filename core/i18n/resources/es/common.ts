@@ -935,6 +935,12 @@ Para publicar sin actualizar los datos existentes, marque "Omitir actualización
       info: 'Seleccione el atributo (de la entidad de 2ª fase) para unir con la tabla de 1ª fase; su valor se compara con el atributo de unión de la 1ª fase anterior.',
     },
     formLabel: 'Etiqueta de cadena de procesamiento',
+    formName: 'Nombre de la cadena de procesamiento',
+    nameDuplicateNotSaved:
+      'El nombre "{{name}}" ya lo usa otra cadena de procesamiento, por lo que no se ha guardado: cámbielo antes de salir del editor.',
+    createChain: {
+      dialogTitle: 'Nueva cadena de procesamiento',
+    },
     basic: 'Básico',
     records: 'Registros',
     recordsInStepCount: '{{step}}: {{recordsCount}}',
@@ -1096,6 +1102,9 @@ $t(common.appNameFull)
   },
   taxonomy: {
     header: 'Taxonomía',
+    createTaxonomy: {
+      dialogTitle: 'Nueva taxonomía',
+    },
     cantBeDeleted: "$t(common.cantBeDeletedUsedItem, {'item': 'taxonomía'})",
     confirmDelete: '¿Eliminar la taxonomía {{taxonomyName}}?\n$t(common.cantUndoWarning)',
     cloneFromAnotherSurvey: {
@@ -1109,16 +1118,47 @@ $t(common.appNameFull)
       noTaxonomiesAvailable: 'No hay taxonomías disponibles en la encuesta seleccionada',
     },
     edit: {
+      nameDuplicateNotSaved:
+        'El nombre "{{name}}" ya lo usa otra taxonomía, por lo que no se ha guardado: cámbielo antes de salir del editor.',
       taxonomyListName: 'Nombre de la lista de taxonomía',
       taxaNotImported: 'Taxones no importados',
       family: 'Familia',
       genus: 'Género',
       scientificName: '$t(surveyForm:nodeDefTaxon.scientificName)',
       synonym: 'Sinónimo / Latín',
-      extraPropsNotDefined: 'Propiedades extra no definidas para esta taxonomía',
       importMissingPublishedTaxa:
         '{{count}} taxón/taxa publicado/s no encontrado/s en el archivo importado: dejado/s sin cambios, después de los importados. Códigos: {{codes}}',
       importMissingPublishedTaxaTruncated: '$t(taxonomy.edit.importMissingPublishedTaxa) (+{{extra}} más)',
+      addTaxon: 'Añadir taxón',
+      deleteTaxonConfirm: '¿Eliminar el taxón {{code}} - {{scientificName}}?\n$t(common.cantUndoWarning)',
+      sortTaxa: 'Ordenar',
+      sortTaxaBy: {
+        code: 'Por código',
+        scientificName: 'Por nombre científico',
+      },
+      sortTaxaConfirm: {
+        code: '¿Ordenar todos los taxones por código? Los taxones predefinidos (Desconocido, No listado) quedan al final.',
+        scientificName:
+          '¿Ordenar todos los taxones por nombre científico? Los taxones predefinidos (Desconocido, No listado) quedan al final.',
+      },
+      vernacularLanguages: {
+        confirmDeleteWithNames:
+          '¿Quitar el idioma {{language}}? Se eliminarán {{count}} nombre(s) vernáculo(s) en este idioma.\n$t(common.cantUndoWarning)',
+        confirmDelete: '¿Quitar el idioma {{language}}?',
+        empty: 'Ningún idioma',
+        info: 'Idiomas de los nombres vernáculos de los taxones. No se puede quitar un idioma usado por nombres vernáculos publicados; los no publicados se eliminan junto con él.',
+        title: 'Idiomas vernáculos',
+      },
+      taxonEditor: {
+        addVernacularName: 'Añadir nombre',
+        deleteVernacularName: 'Eliminar nombre',
+        vernacularNamePublished: 'Nombre publicado: se puede renombrar pero no eliminar',
+        codePublished: 'El código de un taxón publicado no se puede cambiar',
+        position: 'Posición',
+        title: 'Taxón',
+        titleNew: 'Nuevo taxón',
+        vernacularNames: 'Nombres vernáculos',
+      },
     },
     taxaCount: 'Recuento de taxones',
     vernacularNameLabel: 'Etiqueta de nombre vernáculo',
@@ -1149,6 +1189,8 @@ $t(common.appNameFull)
   },
   categoryEdit: {
     header: 'Categoría',
+    nameDuplicateNotSaved:
+      'El nombre "{{name}}" ya lo usa otra categoría, por lo que no se ha guardado: cámbielo antes de salir del editor.',
     addLevel: 'Añadir nivel',
     categoryName: 'Nombre de la categoría',
     cantBeDeleted: "$t(common.cantBeDeletedUsedItem, {'item': 'categoría'})",
@@ -1189,6 +1231,7 @@ $t(common.appNameFull)
     samplingPointDataCategoryTypeInfo: `Esta es una categoría predefinida para datos de puntos de muestreo. Tiene una propiedad extra llamada '${locationItemExtraDefName}', que permite exportarla como un archivo GeoPackage.`,
     samplingPointDataCategoryLocationMissing: `Falta la propiedad extra '${locationItemExtraDefName}'`,
     createCategory: {
+      dialogTitle: 'Nueva categoría',
       menuLabel: 'Añadir categoría',
       simple: 'Categoría simple',
       otherTypes: 'Más tipos de categoría',

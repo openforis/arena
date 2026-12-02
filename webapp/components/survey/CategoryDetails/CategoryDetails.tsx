@@ -7,21 +7,25 @@ import { FileFormats } from '@core/fileFormats'
 import * as StringUtils from '@core/stringUtils'
 import * as Category from '@core/survey/category'
 import * as CategoryLevel from '@core/survey/categoryLevel'
+import { isMetaItemNameDuplicate } from '@core/survey/metaItemNameValidator'
+import * as Survey from '@core/survey/survey'
 import * as Validation from '@core/validation/validation'
-import { Button, ButtonDownload, ButtonIconInfo, ButtonMenu } from '@webapp/components'
-import { AppIcon } from '@webapp/components/AppIcon'
+import { Button, ButtonDownload, ButtonMenu } from '@webapp/components'
 import { ButtonMenuExport } from '@webapp/components/buttons/ButtonMenuExport'
-import { Checkbox, OpenFileUploadDialogButton } from '@webapp/components/form'
+import { OpenFileUploadDialogButton } from '@webapp/components/form'
 import { FormItem, Input } from '@webapp/components/form/Input'
 import { useAppDispatch } from '@webapp/store'
-import { useCategoryByName, useSurveyId } from '@webapp/store/survey'
-import { useI18n } from '@webapp/store/system'
+import { useCategoryByName, useSurvey, useSurveyId } from '@webapp/store/survey'
 import { DialogConfirmActions } from '@webapp/store/ui'
 import { useAuthCanEditSurvey } from '@webapp/store/user'
 import { FileUtils } from '@webapp/utils/fileUtils'
 import { TestId } from '@webapp/utils/testId'
 import { ExtraPropDefsEditorPanel } from '../ExtraPropDefsEditor'
+import { metaItemTypes, newNameDuplicateValidation, useNotifyNameDuplicateNotSaved } from '../MetaItemCreateDialog'
+import { MetaItemEditorHeader } from '../MetaItemEditorHeader'
 
+import { CategoryEditActions } from './CategoryEditActions'
+import { CategoryTypeInfo, hasCategoryTypeInfo } from './CategoryTypeInfo'
 import ImportSummary from './ImportSummary'
 import LevelDetails from './LevelDetails'
 import { State, useActions, useLocalState } from './store'
@@ -41,28 +45,33 @@ const templateTypes = {
 type CategoryDetailsProps = {
   categoryUuid?: string
   onCategoryUpdate?: (...args: any[]) => any
+  // called with the name typed in the editor when it's a duplicate (not saved), with null otherwise
+  onNameDuplicateChange?: (nameDuplicate: string | null) => void
   showClose?: boolean
 }
 
 const CategoryDetails = (props: CategoryDetailsProps) => {
-  const { categoryUuid: categoryUuidProp, onCategoryUpdate, showClose = true } = props
+  const { categoryUuid: categoryUuidProp, onCategoryUpdate, onNameDuplicateChange, showClose = true } = props
 
   const { categoryUuid: categoryUuidParam } = useParams()
   const surveyId = useSurveyId()
+  const survey = useSurvey()
 
   const readOnly = !useAuthCanEditSurvey()
-  const i18n = useI18n()
   const dispatch = useAppDispatch()
 
-  const { state, setState } = useLocalState({
+  const { state, setState, nameDuplicate } = useLocalState({
     categoryUuid: categoryUuidProp || categoryUuidParam,
     onCategoryUpdate,
+    onNameDuplicateChange,
   })
+  const notifyNameDuplicateNotSaved = useNotifyNameDuplicateNotSaved({ metaItemType: metaItemTypes.category })
   const Actions = useActions({ setState })
 
   const samplingPointDataCategory = useCategoryByName(Category.samplingPointDataCategoryName)
 
   const category = State.getCategory(state)
+  const categoryName = category ? Category.getName(category) : ''
 
   if (!category) return null
 
@@ -79,6 +88,26 @@ const CategoryDetails = (props: CategoryDetailsProps) => {
   const hasLocationExtraProp = Category.hasLocationExtraProp(category)
   const isLocationExtraPropLocked = Category.isLocationExtraPropLocked(category)
   const isSamplingPointData = Category.getName(category) === Category.samplingPointDataCategoryName
+
+  const onDoneClick = () => {
+    if (nameDuplicate) {
+      notifyNameDuplicateNotSaved(categoryName)
+    } else {
+      Actions.onDoneClick()
+    }
+  }
+
+  const onNameChange = (value: string) => {
+    const name = StringUtils.normalizeName(value)
+    // a duplicate name is kept only in the editor: it's saved once it's unique
+    const persist = !isMetaItemNameDuplicate({
+      items: Survey.getCategoriesArray(survey),
+      getName: Category.getName,
+      name,
+      uuid: categoryUuid,
+    })
+    Actions.updateCategoryProp({ key: Category.keysProps.name, value: name, persist })
+  }
 
   // the extra prop(s) added by these conversions are always locked: there is no meaningful
   // reason to leave them unlocked right after converting the category to one of these types
@@ -117,45 +146,77 @@ const CategoryDetails = (props: CategoryDetailsProps) => {
   }
   const convertToSimpleCategoryMenuItem = getConvertToSimpleCategoryMenuItem()
 
+  // the advanced functions menu contains only the conversions of the category type
+  const advancedFunctionsMenuItems = [
+    ...(Category.isReportingData(category)
+      ? []
+      : [
+          {
+            key: 'convert-to-report-data-category',
+            label: 'categoryEdit.convertToReportingDataCategory.buttonLabel',
+            onClick: () => Actions.convertToReportingDataCategory({ categoryUuid, onCategoryUpdate }),
+          },
+        ]),
+    ...(isSamplingPointData || samplingPointDataCategory
+      ? []
+      : [
+          {
+            key: 'convert-to-sampling-point-data-category',
+            label: 'categoryEdit.convertToSamplingPointDataCategory.buttonLabel',
+            onClick: () => confirmConvertCategory('samplingPointData'),
+          },
+        ]),
+    ...(hasLocationExtraProp
+      ? []
+      : [
+          {
+            key: 'convert-to-geopackage-category',
+            label: 'categoryEdit.convertToGeoPackageCategory.buttonLabel',
+            onClick: () => confirmConvertCategory('geoPackage'),
+          },
+        ]),
+    ...(convertToSimpleCategoryMenuItem ? [convertToSimpleCategoryMenuItem] : []),
+  ]
+
   return (
     <>
       <div className="category">
-        <div className="category__header">
-          <div className="category__header-column category__header-column-fields">
-            <div className="row">
+        <MetaItemEditorHeader
+          className="category__header"
+          fields={
+            <>
               <FormItem label="categoryEdit.categoryName">
                 <Input
                   autoFocus
                   id={TestId.categoryDetails.categoryName}
-                  value={Category.getName(category)}
-                  validation={Validation.getFieldValidation(Category.keysProps.name)(validation)}
-                  onChange={(value) =>
-                    Actions.updateCategoryProp({
-                      key: Category.keysProps.name,
-                      value: StringUtils.normalizeName(value),
-                    })
+                  value={categoryName}
+                  validation={
+                    nameDuplicate
+                      ? newNameDuplicateValidation({ metaItemType: metaItemTypes.category, name: categoryName })
+                      : Validation.getFieldValidation(Category.keysProps.name)(validation)
                   }
+                  onChange={onNameChange}
                   readOnly={readOnly}
                 />
               </FormItem>
-            </div>
-
-            <div className="row">
-              <FormItem info="common.designerNotesInfo" label="common.designerNotes">
+              <FormItem
+                className="meta-item-editor-header__description"
+                info="common.designerNotesInfo"
+                label="common.designerNotes"
+              >
                 <Input
                   inputType="textarea"
                   onChange={(value) => Actions.updateCategoryProp({ key: Category.keysProps.designerNotes, value })}
                   readOnly={readOnly}
-                  textAreaRows={2}
                   validation={Validation.getFieldValidation(Category.keysProps.designerNotes)(validation)}
                   value={Category.getDesignerNotes(category)}
                 />
               </FormItem>
-            </div>
-          </div>
-
-          <div className="category__header-column category__header-column-actions">
-            <div className="row">
+            </>
+          }
+          fileActions={
+            // actions on the whole list of items (files)
+            <>
               {!readOnly && (
                 <>
                   <OpenFileUploadDialogButton
@@ -194,50 +255,8 @@ const CategoryDetails = (props: CategoryDetailsProps) => {
                     )}
                     variant="outlined"
                   />
-                  <ButtonMenu
-                    iconName="settings"
-                    iconSize={16}
-                    items={[
-                      ...(!Category.isReportingData(category)
-                        ? [
-                            {
-                              key: 'convert-to-report-data-category',
-                              label: 'categoryEdit.convertToReportingDataCategory.buttonLabel',
-                              onClick: () => Actions.convertToReportingDataCategory({ categoryUuid, onCategoryUpdate }),
-                            },
-                          ]
-                        : []),
-                      ...(!isSamplingPointData && !samplingPointDataCategory
-                        ? [
-                            {
-                              key: 'convert-to-sampling-point-data-category',
-                              label: 'categoryEdit.convertToSamplingPointDataCategory.buttonLabel',
-                              onClick: () => confirmConvertCategory('samplingPointData'),
-                            },
-                          ]
-                        : []),
-                      ...(!hasLocationExtraProp
-                        ? [
-                            {
-                              key: 'convert-to-geopackage-category',
-                              label: 'categoryEdit.convertToGeoPackageCategory.buttonLabel',
-                              onClick: () => confirmConvertCategory('geoPackage'),
-                            },
-                          ]
-                        : []),
-                      ...(convertToSimpleCategoryMenuItem ? [convertToSimpleCategoryMenuItem] : []),
-                      {
-                        key: 'extra-props-editor',
-                        label: 'extraProp.editor.title',
-                        onClick: Actions.toggleEditExtraPropertiesPanel,
-                      },
-                    ]}
-                  />
                 </>
               )}
-            </div>
-
-            <div className="row">
               <ButtonMenuExport
                 className="export-btn"
                 excelExportDisabled={excelExportDisabled}
@@ -257,60 +276,23 @@ const CategoryDetails = (props: CategoryDetailsProps) => {
                   variant="outlined"
                 />
               )}
-            </div>
-
-            {!readOnly && isSamplingPointData && hasLocationExtraProp && (
-              <div className="row">
-                <Button
-                  className="generate-whisp-btn"
-                  iconAlt="Whisp"
-                  iconHeight={20}
-                  iconSrc="/img/of_whisp_icon.png"
-                  iconWidth={20}
-                  label="categoryEdit.generateSamplingPointDataWhisp.buttonLabel"
-                  onClick={Actions.generateSamplingPointDataWhisp}
-                  variant="outlined"
-                />
-              </div>
-            )}
-
-            {Category.isReportingData(category) && (
-              <div className="row">
-                <Checkbox
-                  checked
-                  className="reporting-data-checkbox"
-                  disabled={readOnly}
-                  label="categoryEdit.reportingData"
-                  onChange={Actions.convertToSimpleCategory}
-                />
-              </div>
-            )}
-
-            <div className="row">
-              {isSamplingPointData ? (
-                <span className="category-type-label">
-                  {i18n.t('categoryEdit.samplingPointDataCategoryType')}
-                  {hasLocationExtraProp && <ButtonIconInfo title="categoryEdit.samplingPointDataCategoryTypeInfo" />}
-                </span>
-              ) : (
-                hasLocationExtraProp && (
-                  <span className="category-type-label">
-                    {i18n.t('categoryEdit.geoPackageCategory')}
-                    <ButtonIconInfo title="categoryEdit.geoPackageCategoryInfo" />
-                  </span>
-                )
-              )}
-            </div>
-            {isSamplingPointData && !hasLocationExtraProp && (
-              <div className="row">
-                <span className="category-type-warning">
-                  <AppIcon name="warning" size={14} />
-                  {i18n.t('categoryEdit.samplingPointDataCategoryLocationMissing')}
-                </span>
-              </div>
-            )}
-          </div>
-        </div>
+            </>
+          }
+          editActions={
+            readOnly ? null : (
+              <CategoryEditActions
+                Actions={Actions}
+                advancedFunctionsMenuItems={advancedFunctionsMenuItems}
+                category={category}
+              />
+            )
+          }
+          info={
+            hasCategoryTypeInfo(category) ? (
+              <CategoryTypeInfo Actions={Actions} category={category} readOnly={readOnly} />
+            ) : null
+          }
+        />
 
         {editingItemExtraDefs && (
           <ExtraPropDefsEditorPanel
@@ -363,7 +345,7 @@ const CategoryDetails = (props: CategoryDetailsProps) => {
 
         {showClose && (
           <div className="button-bar">
-            <Button onClick={Actions.onDoneClick} label="common.done" primary />
+            <Button onClick={onDoneClick} label="common.done" primary />
           </div>
         )}
       </div>

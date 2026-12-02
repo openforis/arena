@@ -1009,6 +1009,12 @@ It can be simple text or Markdown language (https://www.markdownguide.org).`,
       info: `Select the attribute (of 2nd phase entity) to join with 1st phase table; its value is matched against the previous 1st phase join attribute.`,
     },
     formLabel: 'Processing chain label',
+    formName: 'Processing chain name',
+    nameDuplicateNotSaved:
+      'The name "{{name}}" is already used by another processing chain, so it has not been saved: change it before leaving the editor.',
+    createChain: {
+      dialogTitle: 'New processing chain',
+    },
     basic: 'Basic',
     records: 'Records',
     recordsInStepCount: '{{step}}: {{recordsCount}}',
@@ -1183,6 +1189,9 @@ $t(common.appNameFull)
   },
   taxonomy: {
     header: 'Taxonomy',
+    createTaxonomy: {
+      dialogTitle: 'New taxonomy',
+    },
     cantBeDeleted: `$t(common.cantBeDeletedUsedItem, {'item': 'taxonomy'})`,
     confirmDelete: 'Delete the taxonomy {{taxonomyName}}?\n$t(common.cantUndoWarning)',
     cloneFromAnotherSurvey: {
@@ -1196,16 +1205,46 @@ $t(common.appNameFull)
       noTaxonomiesAvailable: 'No taxonomies available in the selected survey',
     },
     edit: {
+      nameDuplicateNotSaved:
+        'The name "{{name}}" is already used by another taxonomy, so it has not been saved: change it before leaving the editor.',
       taxonomyListName: 'Taxonomy list name',
       taxaNotImported: 'Taxa not imported',
       family: 'Family',
       genus: 'Genus',
       scientificName: '$t(surveyForm:nodeDefTaxon.scientificName)',
       synonym: 'Synonym / Latin',
-      extraPropsNotDefined: 'Extra properties not defined for this taxonomy',
       importMissingPublishedTaxa:
         '{{count}} published taxon/taxa not found in the imported file: left unchanged, after the imported ones. Codes: {{codes}}',
       importMissingPublishedTaxaTruncated: '$t(taxonomy.edit.importMissingPublishedTaxa) (+{{extra}} more)',
+      addTaxon: 'Add taxon',
+      deleteTaxonConfirm: 'Delete the taxon {{code}} - {{scientificName}}?\n$t(common.cantUndoWarning)',
+      sortTaxa: 'Sort',
+      sortTaxaBy: {
+        code: 'By code',
+        scientificName: 'By scientific name',
+      },
+      sortTaxaConfirm: {
+        code: 'Sort all taxa by code? The predefined taxa (Unknown, Unlisted) stay at the end.',
+        scientificName: 'Sort all taxa by scientific name? The predefined taxa (Unknown, Unlisted) stay at the end.',
+      },
+      vernacularLanguages: {
+        confirmDeleteWithNames:
+          'Remove the language {{language}}? {{count}} vernacular name(s) in this language will be deleted.\n$t(common.cantUndoWarning)',
+        confirmDelete: 'Remove the language {{language}}?',
+        empty: 'No languages',
+        info: 'Languages of the vernacular names of the taxa. A language used by published vernacular names cannot be removed; the unpublished ones are deleted with it.',
+        title: 'Vernacular languages',
+      },
+      taxonEditor: {
+        addVernacularName: 'Add name',
+        deleteVernacularName: 'Delete name',
+        vernacularNamePublished: 'Published name: it can be renamed but not deleted',
+        codePublished: 'The code of a published taxon cannot be changed',
+        position: 'Position',
+        title: 'Taxon',
+        titleNew: 'New taxon',
+        vernacularNames: 'Vernacular names',
+      },
     },
     taxaCount: 'Taxa count',
     vernacularNameLabel: 'Vernacular name label',
@@ -1237,6 +1276,8 @@ $t(common.appNameFull)
   },
   categoryEdit: {
     header: 'Category',
+    nameDuplicateNotSaved:
+      'The name "{{name}}" is already used by another category, so it has not been saved: change it before leaving the editor.',
     addLevel: 'Add level',
     categoryName: 'Category name',
     cantBeDeleted: `$t(common.cantBeDeletedUsedItem, {'item': 'category'})`,
@@ -1289,6 +1330,7 @@ The category name will be cleared (you'll need to give it a new name), and the '
     samplingPointDataCategoryTypeInfo: `This is a predefined category for sampling point data. It has an extra property called '${locationItemExtraDefName}', which allows it to be exported as a GeoPackage file.`,
     samplingPointDataCategoryLocationMissing: `The '${locationItemExtraDefName}' extra property is missing`,
     createCategory: {
+      dialogTitle: 'New category',
       menuLabel: 'Add category',
       simple: 'Simple category',
       otherTypes: 'More category types',

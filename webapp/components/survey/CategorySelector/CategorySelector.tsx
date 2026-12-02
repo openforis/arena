@@ -14,6 +14,7 @@ import PanelRight from '@webapp/components/PanelRight'
 import ButtonMetaItemAdd, { metaItemTypes } from '@webapp/components/survey/ButtonMetaItemAdd'
 import CategoryDetails from '@webapp/components/survey/CategoryDetails'
 import CategoryList from '@webapp/components/survey/CategoryList'
+import { useNotifyNameDuplicateNotSaved } from '@webapp/components/survey/MetaItemCreateDialog'
 import * as API from '@webapp/service/api'
 import { useSurveyId } from '@webapp/store/survey'
 import { useI18n } from '@webapp/store/system'
@@ -53,6 +54,9 @@ export const CategorySelector = (props: CategorySelectorProps) => {
   const [category, setCategory] = useState({})
   const [showCategoriesPanel, setShowCategoriesPanel] = useState(false)
   const [categoryToEdit, setCategoryToEdit] = useState(null)
+  // name typed in the category editor used by another category (not saved): the panel can't be closed
+  const [editedNameDuplicate, setEditedNameDuplicate] = useState<string | null>(null)
+  const notifyNameDuplicateNotSaved = useNotifyNameDuplicateNotSaved({ metaItemType: metaItemTypes.category })
 
   const emptyItem = useMemo(() => ({ uuid: null, label: i18n.t('common.notSpecified') }), [])
 
@@ -95,6 +99,10 @@ export const CategorySelector = (props: CategorySelectorProps) => {
   }, [categoryToEdit, notifyWarning])
 
   const onCategoryEditPanelClose = useCallback(async () => {
+    if (editedNameDuplicate) {
+      notifyNameDuplicateNotSaved(editedNameDuplicate)
+      return
+    }
     const categoryEditedUuid = Category.getUuid(categoryToEdit)
     const { deleted } = await API.cleanupCategory({ surveyId, categoryUuid: categoryEditedUuid })
     if (deleted) {
@@ -110,7 +118,16 @@ export const CategorySelector = (props: CategorySelectorProps) => {
       // close edit panel
       setCategoryToEdit(null)
     }
-  }, [categoryUuid, categoryToEdit, onChange, surveyId, setCategoryToEdit, checkEditCategoryNameSpecified])
+  }, [
+    categoryUuid,
+    categoryToEdit,
+    editedNameDuplicate,
+    notifyNameDuplicateNotSaved,
+    onChange,
+    surveyId,
+    setCategoryToEdit,
+    checkEditCategoryNameSpecified,
+  ])
 
   return (
     <div className="category-selector">
@@ -159,6 +176,7 @@ export const CategorySelector = (props: CategorySelectorProps) => {
           <CategoryDetails
             categoryUuid={Category.getUuid(categoryToEdit)}
             onCategoryUpdate={onCategoryUpdate}
+            onNameDuplicateChange={setEditedNameDuplicate}
             showClose={false}
           />
         </PanelRight>

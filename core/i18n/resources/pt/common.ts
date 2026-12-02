@@ -1015,6 +1015,12 @@ Para publicar sem atualizar os dados existentes, marque "Pular atualização de 
       info: 'Selecione o atributo (da entidade da 2ª fase) para unir com a tabela da 1ª fase; o seu valor é comparado com o atributo de junção da 1ª fase anterior.',
     },
     formLabel: 'Rótulo da cadeia de processamento',
+    formName: 'Nome da cadeia de processamento',
+    nameDuplicateNotSaved:
+      'O nome "{{name}}" já é usado por outra cadeia de processamento, por isso não foi salvo: altere-o antes de sair do editor.',
+    createChain: {
+      dialogTitle: 'Nova cadeia de processamento',
+    },
     basic: 'Básico',
     records: 'Registros',
     recordsInStepCount: '{{step}}: {{recordsCount}}',
@@ -1190,6 +1196,9 @@ $t(common.appNameFull)
   },
   taxonomy: {
     header: 'Taxonomia',
+    createTaxonomy: {
+      dialogTitle: 'Nova taxonomia',
+    },
     cantBeDeleted: `$t(common.cantBeDeletedUsedItem, {'item': 'taxonomia'})`,
     confirmDelete: 'Excluir a taxonomia {{taxonomyName}}?\n$t(common.cantUndoWarning)',
     cloneFromAnotherSurvey: {
@@ -1203,16 +1212,47 @@ $t(common.appNameFull)
       noTaxonomiesAvailable: 'Nenhuma taxonomia disponível no inquérito selecionado',
     },
     edit: {
+      nameDuplicateNotSaved:
+        'O nome "{{name}}" já é usado por outra taxonomia, por isso não foi guardado: altere-o antes de sair do editor.',
       taxonomyListName: 'Nome da lista de taxonomia',
       taxaNotImported: 'Táxons não importados',
       family: 'Família',
       genus: 'Gênero',
       scientificName: '$t(surveyForm:nodeDefTaxon.scientificName)',
       synonym: 'Sinônimo / Latim',
-      extraPropsNotDefined: 'Propriedades extras não definidas para esta taxonomia',
       importMissingPublishedTaxa:
         '{{count}} táxon/taxa publicado(s) não encontrado(s) no arquivo importado: mantido(s) sem alterações, depois dos importados. Códigos: {{codes}}',
       importMissingPublishedTaxaTruncated: '$t(taxonomy.edit.importMissingPublishedTaxa) (+{{extra}} mais)',
+      addTaxon: 'Adicionar táxon',
+      deleteTaxonConfirm: 'Excluir o táxon {{code}} - {{scientificName}}?\n$t(common.cantUndoWarning)',
+      sortTaxa: 'Ordenar',
+      sortTaxaBy: {
+        code: 'Por código',
+        scientificName: 'Por nome científico',
+      },
+      sortTaxaConfirm: {
+        code: 'Ordenar todos os táxons por código? Os táxons predefinidos (Desconhecido, Não listado) ficam no final.',
+        scientificName:
+          'Ordenar todos os táxons por nome científico? Os táxons predefinidos (Desconhecido, Não listado) ficam no final.',
+      },
+      vernacularLanguages: {
+        confirmDeleteWithNames:
+          'Remover o idioma {{language}}? {{count}} nome(s) vernáculo(s) neste idioma será(ão) excluído(s).\n$t(common.cantUndoWarning)',
+        confirmDelete: 'Remover o idioma {{language}}?',
+        empty: 'Nenhum idioma',
+        info: 'Idiomas dos nomes vernáculos dos táxons. Um idioma usado por nomes vernáculos publicados não pode ser removido; os não publicados são excluídos com ele.',
+        title: 'Idiomas vernáculos',
+      },
+      taxonEditor: {
+        addVernacularName: 'Adicionar nome',
+        deleteVernacularName: 'Excluir nome',
+        vernacularNamePublished: 'Nome publicado: pode ser renomeado, mas não excluído',
+        codePublished: 'O código de um táxon publicado não pode ser alterado',
+        position: 'Posição',
+        title: 'Táxon',
+        titleNew: 'Novo táxon',
+        vernacularNames: 'Nomes vernáculos',
+      },
     },
     taxaCount: 'Contagem de táxons',
     vernacularNameLabel: 'Rótulo do nome vernacular',
@@ -1244,6 +1284,8 @@ $t(common.appNameFull)
   },
   categoryEdit: {
     header: 'Categoria',
+    nameDuplicateNotSaved:
+      'O nome "{{name}}" já é usado por outra categoria, por isso não foi guardado: altere-o antes de sair do editor.',
     addLevel: 'Adicionar nível',
     categoryName: 'Nome da categoria',
     cantBeDeleted: `$t(common.cantBeDeletedUsedItem, {'item': 'categoria'})`,
@@ -1296,6 +1338,7 @@ O nome da categoria será apagado (você precisará dar um novo nome a ela), e a
     samplingPointDataCategoryTypeInfo: `Esta é uma categoria predefinida para dados de ponto amostral. Ela possui uma propriedade extra chamada '${locationItemExtraDefName}', que permite exportá-la como um arquivo GeoPackage.`,
     samplingPointDataCategoryLocationMissing: `A propriedade extra '${locationItemExtraDefName}' está ausente`,
     createCategory: {
+      dialogTitle: 'Nova categoria',
       menuLabel: 'Adicionar categoria',
       simple: 'Categoria simples',
       otherTypes: 'Mais tipos de categoria',

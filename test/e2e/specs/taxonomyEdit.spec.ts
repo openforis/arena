@@ -5,6 +5,7 @@ import { TestId } from '@webapp/utils/testId'
 import { expect, test } from '../fixtures'
 import { taxonomy } from '../fixtures/seed/sampleSurveyModel'
 import { FormDesigner } from '../helpers/formDesigner'
+import { fillMetaItemCreateDialog } from '../helpers/metaItemCreateDialog'
 import { publishSurvey, waitForJobEnd } from '../helpers/publish'
 import { exportSurvey, verifySampleTaxonomies } from '../helpers/surveyExport'
 
@@ -42,7 +43,8 @@ test.describe('Taxonomy edit', () => {
     await designer.fillDetails({ name: 'species', label: 'Species' })
 
     await page.getByTestId(TestId.nodeDefDetails.taxonomySelectorAddBtn).click()
-    await fillAndWait(page, `input[data-testid="${TestId.taxonomyDetails.taxonomyName}"]`, taxonomy.name)
+    await fillMetaItemCreateDialog(page, taxonomy.name)
+    await expect(page.locator(`input[data-testid="${TestId.taxonomyDetails.taxonomyName}"]`)).toHaveValue(taxonomy.name)
     await fillAndWait(
       page,
       `input[data-testid="${TestId.taxonomyDetails.taxonomyDescription()}"], textarea[data-testid="${TestId.taxonomyDetails.taxonomyDescription()}"]`,

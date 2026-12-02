@@ -150,6 +150,17 @@ export default {
     qrTokenMismatch: 'Не удалось завершить экспорт с QR-кодом; повторите попытку',
   },
   sessionExpiredRefreshPage: 'Срок действия сеанса мог истечь.\nПопробуйте обновить страницу.',
+  taxonomyEdit: {
+    vernacularLanguagePublishedInUse:
+      'Язык {{lang}} нельзя удалить: его используют опубликованные местные названия ({{count}})',
+    extraPropNameReserved:
+      'Имя дополнительного свойства «{{name}}» зарезервировано: это столбец файла таксонов (code, family, genus, scientific_name) или код языка',
+    vernacularLanguageInUse: 'Язык {{lang}} нельзя удалить: его используют местные названия ({{count}})',
+    invalidSortBy: 'Недопустимое поле сортировки: {{sortBy}}',
+    predefinedTaxonNotEditable: 'Предопределённые таксоны (Неизвестный, Не в списке) нельзя изменить или удалить',
+    publishedTaxonNotDeletable: 'Опубликованный таксон нельзя удалить',
+    taxonNotFound: 'Таксон не найден',
+  },
   survey: {
     nodeDefNameNotFound: 'Определение узла не найдено: {{name}}',
     dataMigrationInProgress: 'Это анкетирование обновляется; повторите попытку через некоторое время.',

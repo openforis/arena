@@ -32,7 +32,7 @@ describe('createRateLimiter', () => {
     for (let i = 0; i < 100; i += 1) expect(limiter.take('ann')).toBe(true)
   })
 })
-describe('getNumberOrDefault (AI_RATE_LIMIT_PER_MINUTE parsing)', () => {
+describe('getNumberOrDefault (RATE_LIMIT_AI_PER_MINUTE parsing)', () => {
   test.each([
     [undefined, 30],
     ['', 30],

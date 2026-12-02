@@ -1017,6 +1017,12 @@ export default {
       info: '1-р үе шатны хүснэгттэй холбохын тулд 2-р үе шатны объектын шинж чанарыг сонгоно уу; түүний утгыг өмнөх 1-р үе шатны холболтын шинж чанартай харьцуулна.',
     },
     formLabel: 'Боловсруулах гинжийн шошго',
+    formName: 'Боловсруулах гинжийн нэр',
+    nameDuplicateNotSaved:
+      '"{{name}}" нэрийг өөр боловсруулах гинж ашиглаж байгаа тул хадгалагдаагүй: засварлагчаас гарахаас өмнө өөрчилнө үү.',
+    createChain: {
+      dialogTitle: 'Шинэ боловсруулах гинж',
+    },
     basic: 'Үндсэн',
     records: 'Бичлэгүүд',
     recordsInStepCount: '{{step}}: {{recordsCount}}',
@@ -1183,6 +1189,9 @@ $t(common.appNameFull)
   },
   taxonomy: {
     header: 'Таксоном',
+    createTaxonomy: {
+      dialogTitle: 'Шинэ таксоном',
+    },
     cantBeDeleted: `$t(common.cantBeDeletedUsedItem, {'item': 'таксономи'})`,
     confirmDelete: 'Таксоном {{taxonomyName}}-г устгах уу?\n$t(common.cantUndoWarning)',
     cloneFromAnotherSurvey: {
@@ -1196,16 +1205,47 @@ $t(common.appNameFull)
       noTaxonomiesAvailable: 'Сонгосон судалгаанд таксоном алга байна',
     },
     edit: {
+      nameDuplicateNotSaved:
+        '"{{name}}" нэрийг өөр таксоном аль хэдийн ашиглаж байгаа тул хадгалагдаагүй: засварлагчаас гарахаасаа өмнө өөрчилнө үү.',
       taxonomyListName: 'Таксономын жагсаалтын нэр',
       taxaNotImported: 'Таксонуудыг импортлоогүй',
       family: 'Овог',
       genus: 'Төрөл',
       scientificName: '$t(surveyForm:nodeDefTaxon.scientificName)',
       synonym: 'Ижил нэр / Латин',
-      extraPropsNotDefined: 'Энэ таксономын нэмэлт шинж чанарууд тодорхойлогдоогүй',
       importMissingPublishedTaxa:
         '{{count}} нийтлэгдсэн таксон импортлосон файлд олдоогүй: өөрчлөгдөлгүй, импортлосон таксонуудын дараа үлдлээ. Кодууд: {{codes}}',
       importMissingPublishedTaxaTruncated: '$t(taxonomy.edit.importMissingPublishedTaxa) (+{{extra}} дахин)',
+      addTaxon: 'Таксон нэмэх',
+      deleteTaxonConfirm: '{{code}} - {{scientificName}} таксоныг устгах уу?\n$t(common.cantUndoWarning)',
+      sortTaxa: 'Эрэмбэлэх',
+      sortTaxaBy: {
+        code: 'Кодоор',
+        scientificName: 'Шинжлэх ухааны нэрээр',
+      },
+      sortTaxaConfirm: {
+        code: 'Бүх таксоныг кодоор эрэмбэлэх үү? Урьдчилан тодорхойлсон таксонууд (Тодорхойгүй, Жагсаалтад ороогүй) төгсгөлд үлдэнэ.',
+        scientificName:
+          'Бүх таксоныг шинжлэх ухааны нэрээр эрэмбэлэх үү? Урьдчилан тодорхойлсон таксонууд (Тодорхойгүй, Жагсаалтад ороогүй) төгсгөлд үлдэнэ.',
+      },
+      vernacularLanguages: {
+        confirmDeleteWithNames:
+          '{{language}} хэлийг хасах уу? Энэ хэл дээрх {{count}} нутгийн нэр устгагдана.\n$t(common.cantUndoWarning)',
+        confirmDelete: '{{language}} хэлийг хасах уу?',
+        empty: 'Хэл байхгүй',
+        info: 'Таксонуудын нутгийн нэрсийн хэлнүүд. Нийтлэгдсэн нутгийн нэрсэд ашиглагдаж буй хэлийг хасах боломжгүй; нийтлэгдээгүй нэрс хэлтэй хамт устгагдана.',
+        title: 'Нутгийн нэрсийн хэлнүүд',
+      },
+      taxonEditor: {
+        addVernacularName: 'Нэр нэмэх',
+        deleteVernacularName: 'Нэр устгах',
+        vernacularNamePublished: 'Нийтлэгдсэн нэр: нэрийг өөрчилж болох ч устгах боломжгүй',
+        codePublished: 'Нийтлэгдсэн таксоны кодыг өөрчлөх боломжгүй',
+        position: 'Байрлал',
+        title: 'Таксон',
+        titleNew: 'Шинэ таксон',
+        vernacularNames: 'Нутгийн нэрс',
+      },
     },
     taxaCount: 'Таксоны тоо',
     vernacularNameLabel: 'Нутгийн нэрийн шошго',
@@ -1237,6 +1277,8 @@ $t(common.appNameFull)
   },
   categoryEdit: {
     header: 'Ангилал',
+    nameDuplicateNotSaved:
+      '"{{name}}" нэрийг өөр ангилал аль хэдийн ашиглаж байгаа тул хадгалагдаагүй: засварлагчаас гарахаасаа өмнө өөрчилнө үү.',
     addLevel: 'Түвшин нэмэх',
     categoryName: 'Ангиллын нэр',
     cantBeDeleted: `$t(common.cantBeDeletedUsedItem, {'item': 'ангилал'})`,
@@ -1289,6 +1331,7 @@ $t(common.cantUndoWarning)`,
     samplingPointDataCategoryTypeInfo: `Энэ бол дээж цэгийн өгөгдлийн урьдчилан тодорхойлсон ангилал юм. Үүнд GeoPackage файл болгон экспортлох боломжийг олгодог '${locationItemExtraDefName}' нэртэй нэмэлт талбар байдаг.`,
     samplingPointDataCategoryLocationMissing: `'${locationItemExtraDefName}' нэртэй нэмэлт талбар алга байна`,
     createCategory: {
+      dialogTitle: 'Шинэ ангилал',
       menuLabel: 'Ангилал нэмэх',
       simple: 'Энгийн ангилал',
       otherTypes: 'Ангиллын бусад төрлүүд',

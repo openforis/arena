@@ -61,8 +61,14 @@ export const surveyDataMigrationSteps: SurveyDataMigrationStep[] = [
     },
   },
   {
+    version: '3.0.3',
+    migrate: async ({ surveyId, client }) => {
+      await ChainManager.migrateChainNames({ surveyId }, client)
+    },
+  },
+  {
     // node meta hierarchy no longer stored (rebuilt from the parent uuids): the RDB node hierarchy view reads it no more
-    version: '3.0.1',
+    version: '3.0.3',
     migrate: async ({ surveyId, client }) => {
       await replaceNodeHierarchyDisaggregatedViewIfExists({ surveyId }, client)
     },

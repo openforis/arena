@@ -25,6 +25,7 @@ export default {
   analysis: {
     labelDefaultLangRequired: 'Label dalam bahasa default survei wajib diisi',
     analysisNodeDefsRequired: 'Setidaknya satu atribut terhitung diperlukan',
+    nameDuplicate: 'Rantai pemrosesan dengan nama yang sama sudah ada: {{name}}',
   },
 
   categoryEdit: {
@@ -225,6 +226,10 @@ export default {
   },
 
   taxonomyEdit: {
+    codeInUse: 'Kode {{value}} sudah digunakan oleh takson lain',
+    codeReserved: 'Kode {{value}} dicadangkan untuk takson bawaan',
+    scientificNameInUse: 'Nama ilmiah {{value}} sudah digunakan oleh takson lain',
+    vernacularNamePublishedDeleted: 'Nama lokal yang sudah dipublikasikan tidak dapat dihapus',
     codeChangedAfterPublishing: `Kode yang sudah diterbitkan telah berubah: '{{oldCode}}' => '{{newCode}}'`,
     codeDuplicate: 'Kode duplikat {{value}}; $t(validationErrors:rowsDuplicate)',
     codeRequired: 'Kode wajib diisi',

@@ -4,13 +4,16 @@ import * as ActivityLog from '@common/activityLog/activityLog'
 import { languageCodesISO639part2 } from '@core/app/languages'
 import * as A from '@core/arena'
 import * as ObjectUtils from '@core/objectUtils'
+import * as StringUtils from '@core/stringUtils'
 import { checkCloneFromSurveyDuplicate } from '@core/survey/cloneFromSurveyDuplicateCheck'
 import type { ExtraPropDefItem } from '@core/survey/extraPropDef'
 import { ExtraPropDef } from '@core/survey/extraPropDef'
 import { ExtraPropDefsUpdater } from '@core/survey/extraPropDefsUpdater'
+import { checkMetaItemNameNotDuplicate } from '@core/survey/metaItemNameValidator'
 import * as Taxon from '@core/survey/taxon'
 import * as Taxonomy from '@core/survey/taxonomy'
 import SystemError, { StatusCodes } from '@core/systemError'
+import * as Validation from '@core/validation/validation'
 import * as Validator from '@core/validation/validator'
 import { db, DbClient } from '@server/db/db'
 import * as DbUtils from '@server/db/dbUtils'
@@ -58,6 +61,25 @@ export const checkTaxonomy = (taxonomy: ArenaTaxonomy) => {
   }
 }
 
+/**
+ * Throws a bad request error if another taxonomy in the survey has the same (draft) name; blank names are not checked.
+ */
+export const checkTaxonomyNameNotDuplicate = async (
+  { surveyId, taxonomyUuid, name }: { surveyId: number; taxonomyUuid: string; name: unknown },
+  client: DbClient = db
+): Promise<void> => {
+  // blank names are not checked: no need to fetch the items
+  if (typeof name !== 'string' || StringUtils.isBlank(name)) return
+  const taxonomies = await TaxonomyRepository.fetchTaxonomiesBySurveyId({ surveyId, draft: true }, client)
+  checkMetaItemNameNotDuplicate({
+    items: taxonomies,
+    getName: Taxonomy.getName,
+    name,
+    uuid: taxonomyUuid,
+    errorKey: Validation.messageKeys.taxonomyImport.nameDuplicate,
+  })
+}
+
 /**.
  * ====== CREATE
  *
@@ -91,6 +113,13 @@ export const insertTaxonomy = async (
   // async: an invalid taxonomy must reject, not throw
   checkTaxonomy(taxonomy)
   return await client.tx(async (t) => {
+    if (!backup) {
+      // a backup restores a whole survey: its names were already checked in the source survey
+      await checkTaxonomyNameNotDuplicate(
+        { surveyId, taxonomyUuid: Taxonomy.getUuid(taxonomy), name: Taxonomy.getName(taxonomy) },
+        t
+      )
+    }
     const [taxonomyInserted] = await DbUtils.runQueries(t, [
       () => TaxonomyRepository.insertTaxonomy({ surveyId, taxonomy, backup }, t),
       ...(addLogs
@@ -509,28 +538,30 @@ export const updateTaxonomyProp = async (
 ) => {
   // async: an invalid prop must reject, not throw
   checkTaxonomyProp(key, value)
-  return await client.tx(
-    async (t) =>
-      (
-        await DbUtils.runQueries(t, [
-          () => TaxonomyRepository.updateTaxonomyProp(surveyId, taxonomyUuid, key, value, t),
-          () => markSurveyDraft(surveyId, t),
-          () =>
-            ActivityLogRepository.insert(
-              user,
-              surveyId,
-              ActivityLog.type.taxonomyPropUpdate,
-              {
-                [ActivityLog.keysContent.uuid]: taxonomyUuid,
-                [ActivityLog.keysContent.key]: key,
-                [ActivityLog.keysContent.value]: value,
-              },
-              system,
-              t
-            ),
-        ])
-      )[0]
-  )
+  return await client.tx(async (t) => {
+    if (key === Taxonomy.keysProps.name) {
+      await checkTaxonomyNameNotDuplicate({ surveyId, taxonomyUuid, name: value }, t)
+    }
+    return (
+      await DbUtils.runQueries(t, [
+        () => TaxonomyRepository.updateTaxonomyProp(surveyId, taxonomyUuid, key, value, t),
+        () => markSurveyDraft(surveyId, t),
+        () =>
+          ActivityLogRepository.insert(
+            user,
+            surveyId,
+            ActivityLog.type.taxonomyPropUpdate,
+            {
+              [ActivityLog.keysContent.uuid]: taxonomyUuid,
+              [ActivityLog.keysContent.key]: key,
+              [ActivityLog.keysContent.value]: value,
+            },
+            system,
+            t
+          ),
+      ])
+    )[0]
+  })
 }
 
 export const updateTaxonAndVernacularNames = (
@@ -615,6 +646,10 @@ export const updateTaxonomyExtraPropDef = (
   client.tx(async (t) => {
     const taxonomy = await TaxonomyRepository.fetchTaxonomyByUuid(surveyId, taxonomyUuid, true, t)
 
+    const extraPropName = deleted ? null : ExtraPropDef.getName(extraPropDef)
+    if (extraPropName && Taxonomy.isExtraPropNameReserved(extraPropName)) {
+      throw new SystemError('taxonomyEdit.extraPropNameReserved', { name: extraPropName }, StatusCodes.BAD_REQUEST)
+    }
     const extraPropDefs = Taxonomy.getExtraPropsDefs(taxonomy)
     const extraPropDefsToStore = await ExtraPropDefsUpdater.updateOrDeleteExtraDef({
       extraPropDefs,
@@ -622,8 +657,8 @@ export const updateTaxonomyExtraPropDef = (
       extraPropDef,
       deleted,
     })
-    // update category items
-    if (deleted || propName !== ExtraPropDef.getName(extraPropDef)) {
+    // update the taxa values (nothing to do for a new extra prop)
+    if (propName && (deleted || propName !== ExtraPropDef.getName(extraPropDef))) {
       await _updateTaxaExtraDefProp({ surveyId, taxonomyUuid, propName, extraPropDef, deleted }, t)
     }
 

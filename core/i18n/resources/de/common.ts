@@ -1025,6 +1025,12 @@ Sie kann als einfacher Text oder in Markdown (https://www.markdownguide.org) ver
       info: 'Wählen Sie das Attribut der Entität der zweiten Phase zur Verknüpfung mit der Tabelle der ersten Phase; sein Wert wird mit dem vorherigen Verknüpfungsattribut abgeglichen.',
     },
     formLabel: 'Bezeichnung der Verarbeitungskette',
+    formName: 'Name der Verarbeitungskette',
+    nameDuplicateNotSaved:
+      'Der Name "{{name}}" wird bereits von einer anderen Verarbeitungskette verwendet und wurde daher nicht gespeichert: Ändern Sie ihn, bevor Sie den Editor verlassen.',
+    createChain: {
+      dialogTitle: 'Neue Verarbeitungskette',
+    },
     basic: 'Allgemein',
     records: 'Datensätze',
     recordsInStepCount: '{{step}}: {{recordsCount}}',
@@ -1207,6 +1213,9 @@ $t(common.appNameFull)
   },
   taxonomy: {
     header: 'Taxonomie',
+    createTaxonomy: {
+      dialogTitle: 'Neue Taxonomie',
+    },
     cantBeDeleted: `$t(common.cantBeDeletedUsedItem, {'item': 'taxonomy'})`,
     confirmDelete: 'Taxonomie {{taxonomyName}} löschen?\n$t(common.cantUndoWarning)',
     cloneFromAnotherSurvey: {
@@ -1220,16 +1229,47 @@ $t(common.appNameFull)
       noTaxonomiesAvailable: 'In der ausgewählten Erhebung sind keine Taxonomien verfügbar',
     },
     edit: {
+      nameDuplicateNotSaved:
+        'Der Name "{{name}}" wird bereits von einer anderen Taxonomie verwendet und wurde daher nicht gespeichert: Ändern Sie ihn, bevor Sie den Editor verlassen.',
       taxonomyListName: 'Name der Taxonomieliste',
       taxaNotImported: 'Nicht importierte Taxa',
       family: 'Familie',
       genus: 'Gattung',
       scientificName: '$t(surveyForm:nodeDefTaxon.scientificName)',
       synonym: 'Synonym/lateinisch',
-      extraPropsNotDefined: 'Für diese Taxonomie sind keine Zusatzeigenschaften definiert',
       importMissingPublishedTaxa:
         '{{count}} veröffentlichte Taxa wurden in der Importdatei nicht gefunden und unverändert hinter den importierten Taxa belassen. Codes: {{codes}}',
       importMissingPublishedTaxaTruncated: '$t(taxonomy.edit.importMissingPublishedTaxa) (+{{extra}} weitere)',
+      addTaxon: 'Taxon hinzufügen',
+      deleteTaxonConfirm: 'Taxon {{code}} - {{scientificName}} löschen?\n$t(common.cantUndoWarning)',
+      sortTaxa: 'Sortieren',
+      sortTaxaBy: {
+        code: 'Nach Code',
+        scientificName: 'Nach wissenschaftlichem Namen',
+      },
+      sortTaxaConfirm: {
+        code: 'Alle Taxa nach Code sortieren? Die vordefinierten Taxa (Unbekannt, Nicht gelistet) bleiben am Ende.',
+        scientificName:
+          'Alle Taxa nach wissenschaftlichem Namen sortieren? Die vordefinierten Taxa (Unbekannt, Nicht gelistet) bleiben am Ende.',
+      },
+      vernacularLanguages: {
+        confirmDeleteWithNames:
+          'Sprache {{language}} entfernen? {{count}} Trivialname(n) in dieser Sprache werden gelöscht.\n$t(common.cantUndoWarning)',
+        confirmDelete: 'Sprache {{language}} entfernen?',
+        empty: 'Keine Sprachen',
+        info: 'Sprachen der Trivialnamen der Taxa. Eine von veröffentlichten Trivialnamen verwendete Sprache kann nicht entfernt werden; die nicht veröffentlichten werden mit ihr gelöscht.',
+        title: 'Sprachen der Trivialnamen',
+      },
+      taxonEditor: {
+        addVernacularName: 'Namen hinzufügen',
+        deleteVernacularName: 'Namen löschen',
+        vernacularNamePublished: 'Veröffentlichter Name: Er kann umbenannt, aber nicht gelöscht werden',
+        codePublished: 'Der Code eines veröffentlichten Taxons kann nicht geändert werden',
+        position: 'Position',
+        title: 'Taxon',
+        titleNew: 'Neues Taxon',
+        vernacularNames: 'Trivialnamen',
+      },
     },
     taxaCount: 'Anzahl der Taxa',
     vernacularNameLabel: 'Bezeichnung des Trivialnamens',
@@ -1261,6 +1301,8 @@ $t(common.appNameFull)
   },
   categoryEdit: {
     header: 'Kategorie',
+    nameDuplicateNotSaved:
+      'Der Name "{{name}}" wird bereits von einer anderen Kategorie verwendet und wurde daher nicht gespeichert: Ändern Sie ihn, bevor Sie den Editor verlassen.',
     addLevel: 'Ebene hinzufügen',
     categoryName: 'Kategoriename',
     cantBeDeleted: `$t(common.cantBeDeletedUsedItem, {'item': 'category'})`,
@@ -1313,6 +1355,7 @@ Der Kategoriename wird geleert (Sie müssen einen neuen Namen vergeben), und die
     samplingPointDataCategoryTypeInfo: `Dies ist eine vordefinierte Kategorie für Stichprobenpunktdaten. Sie besitzt die Zusatzeigenschaft „${locationItemExtraDefName}“, wodurch sie als GeoPackage-Datei exportiert werden kann.`,
     samplingPointDataCategoryLocationMissing: `Die Zusatzeigenschaft „${locationItemExtraDefName}“ fehlt`,
     createCategory: {
+      dialogTitle: 'Neue Kategorie',
       menuLabel: 'Kategorie hinzufügen',
       simple: 'Einfache Kategorie',
       otherTypes: 'Weitere Kategorietypen',

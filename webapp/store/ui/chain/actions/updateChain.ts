@@ -7,14 +7,17 @@ import { ChainActionTypes } from '@webapp/store/ui/chain/actions/actionTypes'
 import { debounceAction } from '@webapp/utils/reduxUtils'
 import { ChainState } from '../state'
 
+// persist false: the chain is updated only in the store (e.g. with a name used by another chain)
 export const updateChain =
-  ({ chain }) =>
+  ({ chain, persist = true }: { chain: any; persist?: boolean }) =>
   (dispatch, getState) => {
     const state = getState()
     const chainPrev = ChainState.getChain(state)
     const surveyId = SurveyState.getSurveyId(state)
 
     dispatch({ type: ChainActionTypes.chainUpdate, chain })
+
+    if (!persist) return
 
     const action = async () => {
       dispatch(AppSavingActions.showAppSaving())

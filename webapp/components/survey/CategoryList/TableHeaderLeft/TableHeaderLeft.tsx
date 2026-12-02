@@ -7,6 +7,7 @@ import { Button, ButtonMenu } from '@webapp/components/buttons'
 import { ButtonMenuExport } from '@webapp/components/buttons/ButtonMenuExport'
 import { UploadButton } from '@webapp/components/form'
 import { useIsCategoriesRoute } from '@webapp/components/hooks'
+import { MetaItemCreateDialog, metaItemTypes } from '@webapp/components/survey/MetaItemCreateDialog'
 import * as API from '@webapp/service/api'
 import { useAppDispatch } from '@webapp/store'
 import { SurveyActions, useCategoryByName, useSurveyId } from '@webapp/store/survey'
@@ -15,6 +16,11 @@ import { DialogConfirmActions } from '@webapp/store/ui'
 import { useAuthCanEditSurvey } from '@webapp/store/user'
 import { CategoryCloneFromSurveyDialog } from '../CategoryCloneFromSurveyDialog'
 import { State, useActions } from '../store'
+
+const categoryCreateTypes = {
+  simple: 'simple',
+  geoPackage: 'geoPackage',
+}
 
 type TableHeaderLeftProps = {
   headerProps?: Record<string, any>
@@ -34,6 +40,9 @@ const TableHeaderLeft = (props: TableHeaderLeftProps) => {
   const canEditSurvey = useAuthCanEditSurvey()
 
   const [cloneFromSurveyDialogOpen, setCloneFromSurveyDialogOpen] = useState(false)
+  // type of the category being created with the name dialog (null: dialog closed)
+  const [createDialogType, setCreateDialogType] = useState<string | null>(null)
+  const closeCreateDialog = () => setCreateDialogType(null)
 
   const onAdd = (categoryCreated) => {
     if (inCategoriesPath) {
@@ -65,31 +74,33 @@ const TableHeaderLeft = (props: TableHeaderLeftProps) => {
     onAdd(category)
   }
 
-  const createSimpleCategory = async () => {
-    const category = await API.createCategory({ surveyId })
-    insertAndNotify(category)
+  const createCategory = async ({ name }: { name: string }) => {
+    const category = await API.createCategory({ surveyId, name })
+    const categoryUpdated =
+      createDialogType === categoryCreateTypes.geoPackage
+        ? await API.convertToGeoPackageCategory({ surveyId, categoryUuid: Category.getUuid(category) })
+        : category
+    closeCreateDialog()
+    insertAndNotify(categoryUpdated)
   }
 
   // the extra prop(s) added by these templates are always locked: there is no meaningful
   // reason to leave them unlocked right after creating the category from a template
-  const createTemplateCategory = async (templateType) => {
+  const createSamplingPointDataCategory = async () => {
+    // the name is predefined: it's set by the conversion
     const category = await API.createCategory({ surveyId })
-    const categoryUuid = Category.getUuid(category)
-    const categoryUpdated =
-      templateType === 'samplingPointData'
-        ? await API.convertToSamplingPointDataCategory({ surveyId, categoryUuid })
-        : await API.convertToGeoPackageCategory({ surveyId, categoryUuid })
+    const categoryUpdated = await API.convertToSamplingPointDataCategory({
+      surveyId,
+      categoryUuid: Category.getUuid(category),
+    })
     insertAndNotify(categoryUpdated)
   }
 
-  const confirmCreateTemplateCategory = (templateType) => {
+  const confirmCreateSamplingPointDataCategory = () => {
     dispatch(
       DialogConfirmActions.showDialogConfirm({
-        key:
-          templateType === 'samplingPointData'
-            ? 'categoryEdit.createSamplingPointDataCategory.message'
-            : 'categoryEdit.createGeoPackageCategory.message',
-        onOk: () => createTemplateCategory(templateType),
+        key: 'categoryEdit.createSamplingPointDataCategory.message',
+        onOk: createSamplingPointDataCategory,
       })
     )
   }
@@ -114,7 +125,7 @@ const TableHeaderLeft = (props: TableHeaderLeftProps) => {
           iconName="add"
           iconSize={16}
           label="categoryEdit.createCategory.menuLabel"
-          onClick={createSimpleCategory}
+          onClick={() => setCreateDialogType(categoryCreateTypes.simple)}
           size="small"
         />
         <ButtonMenu
@@ -130,7 +141,7 @@ const TableHeaderLeft = (props: TableHeaderLeftProps) => {
                       labelKey: 'categoryEdit.createSamplingPointDataCategory.buttonLabel',
                       descriptionKey: 'categoryEdit.createSamplingPointDataCategory.description',
                     }),
-                    onClick: () => confirmCreateTemplateCategory('samplingPointData'),
+                    onClick: confirmCreateSamplingPointDataCategory,
                   },
                 ]),
             {
@@ -139,7 +150,7 @@ const TableHeaderLeft = (props: TableHeaderLeftProps) => {
                 labelKey: 'categoryEdit.createGeoPackageCategory.buttonLabel',
                 descriptionKey: 'categoryEdit.createGeoPackageCategory.description',
               }),
-              onClick: () => confirmCreateTemplateCategory('geoPackage'),
+              onClick: () => setCreateDialogType(categoryCreateTypes.geoPackage),
             },
           ]}
           size="small"
@@ -162,6 +173,19 @@ const TableHeaderLeft = (props: TableHeaderLeftProps) => {
         accept=".zip"
         onChange={([file]) => Actions.startBatchImport({ file })}
       />
+
+      {createDialogType && (
+        <MetaItemCreateDialog
+          messageKey={
+            createDialogType === categoryCreateTypes.geoPackage
+              ? 'categoryEdit.createGeoPackageCategory.description'
+              : undefined
+          }
+          metaItemType={metaItemTypes.category}
+          onClose={closeCreateDialog}
+          onConfirm={createCategory}
+        />
+      )}
 
       {cloneFromSurveyDialogOpen && (
         <CategoryCloneFromSurveyDialog onClose={closeCloneFromSurveyDialog} onConfirm={onCloneFromSurveyConfirm} />

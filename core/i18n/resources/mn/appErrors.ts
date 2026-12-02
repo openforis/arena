@@ -148,6 +148,18 @@ export default {
     qrTokenMismatch: 'QR кодтой экспортыг дуусгаж чадсангүй; дахин оролдоно уу',
   },
   sessionExpiredRefreshPage: 'Сесс дууссан байж магадгүй.\nХуудсыг сэргээж үзнэ үү.',
+  taxonomyEdit: {
+    vernacularLanguagePublishedInUse:
+      '{{lang}} хэлийг хасах боломжгүй: нийтлэгдсэн {{count}} нутгийн нэр үүнийг ашиглаж байна',
+    extraPropNameReserved:
+      '"{{name}}" нэмэлт шинж чанарын нэр нөөцлөгдсөн: энэ нь таксоны файлын багана (code, family, genus, scientific_name) эсвэл хэлний код юм',
+    vernacularLanguageInUse: '{{lang}} хэлийг хасах боломжгүй: {{count}} нутгийн нэр үүнийг ашиглаж байна',
+    invalidSortBy: 'Эрэмбэлэх талбар буруу байна: {{sortBy}}',
+    predefinedTaxonNotEditable:
+      'Урьдчилан тодорхойлсон таксонуудыг (Тодорхойгүй, Жагсаалтад ороогүй) өөрчлөх, устгах боломжгүй',
+    publishedTaxonNotDeletable: 'Нийтлэгдсэн таксоныг устгах боломжгүй',
+    taxonNotFound: 'Таксон олдсонгүй',
+  },
   survey: {
     nodeDefNameNotFound: 'Зангилааны тодорхойлолт олдсонгүй: {{name}}',
     dataMigrationInProgress: 'Энэ судалгааг шинэчилж байна; түр хүлээгээд дахин оролдоно уу.',

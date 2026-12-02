@@ -1,0 +1,1 @@
+export { TaxonEditor } from './TaxonEditor'

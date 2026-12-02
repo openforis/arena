@@ -3,12 +3,14 @@ import type { Response as ExpressResponse, Router } from 'express'
 import { ExportFileNameGenerator } from '@common/dataExport/exportFileNameGenerator'
 import { DataImportTemplateTypes } from '@core/dataImport'
 import { FileFormats } from '@core/fileFormats'
+import SystemError, { StatusCodes } from '@core/systemError'
 import * as ObjectUtils from '../../../../core/objectUtils'
 import * as Taxon from '../../../../core/survey/taxon'
 import * as Taxonomy from '../../../../core/survey/taxonomy'
 import { jobToJSON } from '../../../job/jobUtils'
 import * as Request from '../../../utils/request'
 import * as Response from '../../../utils/response'
+import { sendRouteError } from '../../../utils/sendRouteError'
 import * as AuthMiddleware from '../../auth/authApiMiddleware'
 import * as SurveyService from '../../survey/service/surveyService'
 import * as TaxonomyService from '../service/taxonomyService'
@@ -25,13 +27,18 @@ const taxonomyUpdatablePropKeys = [Taxonomy.keysProps.name, Taxonomy.keysProps.d
 export const init = (app: Router) => {
   // ====== CREATE
   app.post('/survey/:surveyId/taxonomies', AuthMiddleware.requireSurveyEditPermission, async (req, res) => {
-    const { surveyId } = Request.getParams(req)
-    const user = Request.getUser(req)
-    const taxonomyReq = Request.getBody(req)
+    try {
+      const { surveyId } = Request.getParams(req)
+      const user = Request.getUser(req)
+      const taxonomyReq = Request.getBody(req)
 
-    const taxonomy = await TaxonomyService.insertTaxonomy({ user, surveyId, taxonomy: taxonomyReq })
+      const taxonomy = await TaxonomyService.insertTaxonomy({ user, surveyId, taxonomy: taxonomyReq })
 
-    res.json({ taxonomy })
+      res.json({ taxonomy })
+    } catch (error) {
+      // sendRouteError: keeps the error key (e.g. name duplicate), the error middleware is not reached by next(error)
+      sendRouteError({ res, error, context: 'taxonomy insert' })
+    }
   })
 
   app.post(
@@ -50,6 +57,20 @@ export const init = (app: Router) => {
         targetSurveyId: surveyId,
       })
       res.json({ taxonomy })
+    }
+  )
+
+  app.post(
+    '/survey/:surveyId/taxonomies/:taxonomyUuid/taxa',
+    AuthMiddleware.requireSurveyEditPermission,
+    async (req, res) => {
+      const { surveyId, taxonomyUuid, dryRun = false } = Request.getParams(req)
+      const user = Request.getUser(req)
+      const taxon = { ...Request.getJsonParam(req, 'taxon', {}), [Taxon.keys.taxonomyUuid]: taxonomyUuid }
+
+      const result = await TaxonomyService.insertTaxon({ user, surveyId, taxon, dryRun })
+
+      res.json(result)
     }
   )
 
@@ -113,6 +134,7 @@ export const init = (app: Router) => {
         offset = 0,
         includeUnlUnk = false,
         includeVerancularNameIfSingle = false,
+        vernacularNamesPublished = false,
       } = Request.getParams(req)
 
       const commonParams = {
@@ -133,7 +155,12 @@ export const init = (app: Router) => {
           list = await TaxonomyService.findTaxaByScientificName(commonParams)
         }
       } else {
-        list = await TaxonomyService.fetchTaxaWithVernacularNames({ ...commonParams, limit, offset })
+        list = await TaxonomyService.fetchTaxaWithVernacularNames({
+          ...commonParams,
+          limit,
+          offset,
+          vernacularNamesPublished,
+        })
       }
 
       res.json({ list })
@@ -192,19 +219,85 @@ export const init = (app: Router) => {
     }
   )
 
+  app.get(
+    '/survey/:surveyId/taxonomies/:taxonomyUuid/vernacular-languages/:lang/names-count',
+    AuthMiddleware.requireSurveyViewPermission,
+    async (req, res) => {
+      const { surveyId, taxonomyUuid, lang } = Request.getParams(req)
+
+      const count = await TaxonomyService.countVernacularNamesByLang({ surveyId, taxonomyUuid, lang })
+
+      res.json(count)
+    }
+  )
+
   // ====== UPDATE
 
   app.put(
     '/survey/:surveyId/taxonomies/:taxonomyUuid',
     AuthMiddleware.requireSurveyEditPermission,
     async (req, res) => {
-      const { surveyId, taxonomyUuid, value } = Request.getParams(req)
-      const key = Request.getUpdatablePropKey(req, taxonomyUpdatablePropKeys)
+      try {
+        const { surveyId, taxonomyUuid, value } = Request.getParams(req)
+        const key = Request.getUpdatablePropKey(req, taxonomyUpdatablePropKeys)
+        const user = Request.getUser(req)
+
+        await TaxonomyService.updateTaxonomyProp(user, surveyId, taxonomyUuid, key, value)
+
+        await sendTaxonomies(res, surveyId, true, true)
+      } catch (error) {
+        sendRouteError({ res, error, context: 'taxonomy prop update' })
+      }
+    }
+  )
+
+  // declared before the routes with a taxon uuid
+  app.put(
+    '/survey/:surveyId/taxonomies/:taxonomyUuid/taxa/sort',
+    AuthMiddleware.requireSurveyEditPermission,
+    async (req, res) => {
+      const { surveyId, taxonomyUuid, sortBy } = Request.getParams(req)
       const user = Request.getUser(req)
 
-      await TaxonomyService.updateTaxonomyProp(user, surveyId, taxonomyUuid, key, value)
+      await TaxonomyService.sortTaxa({ user, surveyId, taxonomyUuid, sortBy })
 
-      await sendTaxonomies(res, surveyId, true, true)
+      Response.sendOk(res)
+    }
+  )
+
+  app.put(
+    '/survey/:surveyId/taxonomies/:taxonomyUuid/taxa/:taxonUuid',
+    AuthMiddleware.requireSurveyEditPermission,
+    async (req, res) => {
+      const { surveyId, taxonomyUuid, taxonUuid, dryRun = false } = Request.getParams(req)
+      const user = Request.getUser(req)
+      const taxon = {
+        ...Request.getJsonParam(req, 'taxon', {}),
+        [Taxon.keys.uuid]: taxonUuid,
+        [Taxon.keys.taxonomyUuid]: taxonomyUuid,
+      }
+
+      const result = await TaxonomyService.updateTaxon({ user, surveyId, taxon, dryRun })
+
+      res.json(result)
+    }
+  )
+
+  app.put(
+    '/survey/:surveyId/taxonomies/:taxonomyUuid/taxa/:taxonUuid/move',
+    AuthMiddleware.requireSurveyEditPermission,
+    async (req, res) => {
+      const { surveyId, taxonomyUuid, taxonUuid } = Request.getParams(req)
+      // index 0 is valid: getRequiredIntegerParam would reject it
+      const index = Request.getIntegerParam(req, 'index')
+      if (index === null || index < 0) {
+        throw new SystemError('appErrors:paramMustBeInteger', { param: 'index' }, StatusCodes.BAD_REQUEST)
+      }
+      const user = Request.getUser(req)
+
+      await TaxonomyService.moveTaxon({ user, surveyId, taxonomyUuid, taxonUuid, index })
+
+      Response.sendOk(res)
     }
   )
 
@@ -225,6 +318,26 @@ export const init = (app: Router) => {
       })
 
       res.json({ job: jobToJSON(job) })
+    }
+  )
+
+  app.put(
+    '/survey/:surveyId/taxonomies/:taxonomyUuid/vernacular-languages',
+    AuthMiddleware.requireSurveyEditPermission,
+    async (req, res) => {
+      const { surveyId, taxonomyUuid, deleteUnpublishedVernacularNames = false } = Request.getParams(req)
+      const langCodes = Request.getJsonParam(req, 'langCodes', [])
+      const user = Request.getUser(req)
+
+      const taxonomy = await TaxonomyService.updateVernacularLanguageCodes({
+        user,
+        surveyId,
+        taxonomyUuid,
+        langCodes,
+        deleteUnpublishedVernacularNames,
+      })
+
+      res.json({ taxonomy })
     }
   )
 
@@ -250,6 +363,19 @@ export const init = (app: Router) => {
   )
 
   // ====== DELETE
+
+  app.delete(
+    '/survey/:surveyId/taxonomies/:taxonomyUuid/taxa/:taxonUuid',
+    AuthMiddleware.requireSurveyEditPermission,
+    async (req, res) => {
+      const { surveyId, taxonomyUuid, taxonUuid } = Request.getParams(req)
+      const user = Request.getUser(req)
+
+      await TaxonomyService.deleteTaxon({ user, surveyId, taxonomyUuid, taxonUuid })
+
+      Response.sendOk(res)
+    }
+  )
 
   app.delete(
     '/survey/:surveyId/taxonomies/:taxonomyUuid',

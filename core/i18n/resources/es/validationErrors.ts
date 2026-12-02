@@ -24,6 +24,7 @@ export default {
   analysis: {
     labelDefaultLangRequired: 'La etiqueta en el idioma predeterminado de la encuesta es obligatoria',
     analysisNodeDefsRequired: 'Se requiere al menos un atributo calculado',
+    nameDuplicate: 'Ya existe una cadena de procesamiento con el mismo nombre: {{name}}',
   },
 
   categoryEdit: {
@@ -223,6 +224,10 @@ export default {
   },
 
   taxonomyEdit: {
+    codeInUse: 'El código {{value}} ya lo usa otro taxón',
+    codeReserved: 'El código {{value}} está reservado para los taxones predefinidos',
+    scientificNameInUse: 'El nombre científico {{value}} ya lo usa otro taxón',
+    vernacularNamePublishedDeleted: 'Los nombres vernáculos publicados no se pueden eliminar',
     codeChangedAfterPublishing: "El código publicado ha cambiado: '{{oldCode}}' => '{{newCode}}'",
     codeDuplicate: 'Código duplicado {{value}}; $t(validationErrors:rowsDuplicate)',
     codeRequired: 'El código es obligatorio',

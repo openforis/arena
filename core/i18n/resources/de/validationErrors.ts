@@ -25,6 +25,7 @@ export default {
   analysis: {
     labelDefaultLangRequired: 'Bezeichnung in der Standardsprache der Erhebung ist erforderlich',
     analysisNodeDefsRequired: 'Mindestens ein berechnetes Attribut ist erforderlich',
+    nameDuplicate: 'Eine Verarbeitungskette mit demselben Namen existiert bereits: {{name}}',
   },
 
   categoryEdit: {
@@ -225,6 +226,10 @@ export default {
   },
 
   taxonomyEdit: {
+    codeInUse: 'Code {{value}} wird bereits von einem anderen Taxon verwendet',
+    codeReserved: 'Code {{value}} ist für die vordefinierten Taxa reserviert',
+    scientificNameInUse: 'Der wissenschaftliche Name {{value}} wird bereits von einem anderen Taxon verwendet',
+    vernacularNamePublishedDeleted: 'Veröffentlichte Trivialnamen können nicht gelöscht werden',
     codeChangedAfterPublishing: 'Veröffentlichter Code wurde geändert: „{{oldCode}}“ => „{{newCode}}“',
     codeDuplicate: 'Code {{value}} ist doppelt vorhanden; $t(validationErrors:rowsDuplicate)',
     codeRequired: 'Code ist erforderlich',

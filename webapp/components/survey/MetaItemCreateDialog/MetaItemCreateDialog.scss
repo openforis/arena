@@ -1,0 +1,19 @@
+@use '~@webapp/style/vars' as *;
+
+.meta-item-create-dialog {
+  .modal-body {
+    min-width: 400px;
+  }
+
+  &__message {
+    margin-top: 0;
+  }
+
+  &__error {
+    color: $colorError;
+    font-size: 0.85rem;
+    // keeps the dialog height stable when the error appears
+    min-height: 1.2rem;
+    padding: 0.25rem 0.1rem;
+  }
+}

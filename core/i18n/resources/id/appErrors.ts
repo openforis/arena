@@ -123,6 +123,17 @@ export default {
   },
   sessionExpiredRefreshPage: `Sesi mungkin telah berakhir.
 Coba muat ulang halaman.`,
+  taxonomyEdit: {
+    vernacularLanguagePublishedInUse:
+      'Bahasa {{lang}} tidak dapat dihapus: {{count}} nama lokal yang sudah dipublikasikan menggunakannya',
+    extraPropNameReserved:
+      'Nama properti tambahan "{{name}}" dicadangkan: nama tersebut adalah kolom file takson (code, family, genus, scientific_name) atau kode bahasa',
+    vernacularLanguageInUse: 'Bahasa {{lang}} tidak dapat dihapus: {{count}} nama lokal menggunakannya',
+    invalidSortBy: 'Kolom pengurutan tidak valid: {{sortBy}}',
+    predefinedTaxonNotEditable: 'Takson bawaan (Tidak diketahui, Tidak terdaftar) tidak dapat diubah atau dihapus',
+    publishedTaxonNotDeletable: 'Takson yang sudah dipublikasikan tidak dapat dihapus',
+    taxonNotFound: 'Takson tidak ditemukan',
+  },
   survey: {
     nodeDefNameNotFound: 'Definisi node tidak ditemukan: {{name}}',
     dataMigrationInProgress: 'Survei ini sedang ditingkatkan, silakan coba lagi sebentar lagi.',

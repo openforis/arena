@@ -25,6 +25,7 @@ export default {
   analysis: {
     labelDefaultLangRequired: 'Метка на языке по умолчанию для опроса обязательна',
     analysisNodeDefsRequired: 'Требуется хотя бы один вычисляемый атрибут',
+    nameDuplicate: 'Цепочка обработки с таким же названием уже существует: {{name}}',
   },
 
   categoryEdit: {
@@ -223,6 +224,10 @@ export default {
   },
 
   taxonomyEdit: {
+    codeInUse: 'Код {{value}} уже используется другим таксоном',
+    codeReserved: 'Код {{value}} зарезервирован для предопределённых таксонов',
+    scientificNameInUse: 'Научное название {{value}} уже используется другим таксоном',
+    vernacularNamePublishedDeleted: 'Опубликованные местные названия нельзя удалить',
     codeChangedAfterPublishing: `Опубликованный код изменился: '{{oldCode}}' => '{{newCode}}'`,
     codeDuplicate: 'Дублирующий код {{value}}; $t(validationErrors:rowsDuplicate)',
     codeRequired: 'Код обязателен',

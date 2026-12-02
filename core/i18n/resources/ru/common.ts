@@ -1095,6 +1095,12 @@ export default {
       info: 'Выберите атрибут (объекта 2-й фазы) для соединения с таблицей 1-й фазы; его значение сопоставляется с предыдущим атрибутом соединения 1-й фазы.',
     },
     formLabel: 'Метка цепочки обработки',
+    formName: 'Название цепочки обработки',
+    nameDuplicateNotSaved:
+      'Название "{{name}}" уже используется другой цепочкой обработки, поэтому оно не сохранено: измените его, прежде чем покинуть редактор.',
+    createChain: {
+      dialogTitle: 'Новая цепочка обработки',
+    },
     basic: 'Основное',
     records: 'Записи',
     recordsInStepCount: '{{step}}: {{recordsCount}}',
@@ -1270,6 +1276,9 @@ $t(common.appNameFull)
   },
   taxonomy: {
     header: 'Таксономия',
+    createTaxonomy: {
+      dialogTitle: 'Новая таксономия',
+    },
     cantBeDeleted: `$t(common.cantBeDeletedUsedItem, {'item': 'таксономия'})`,
     confirmDelete: 'Удалить таксономию {{taxonomyName}}?\n$t(common.cantUndoWarning)',
     cloneFromAnotherSurvey: {
@@ -1283,16 +1292,47 @@ $t(common.appNameFull)
       noTaxonomiesAvailable: 'В выбранном опросе нет доступных таксономий',
     },
     edit: {
+      nameDuplicateNotSaved:
+        'Имя "{{name}}" уже используется другой таксономией, поэтому оно не сохранено: измените его, прежде чем выйти из редактора.',
       taxonomyListName: 'Название списка таксономии',
       taxaNotImported: 'Таксоны не импортированы',
       family: 'Семейство',
       genus: 'Род',
       scientificName: '$t(surveyForm:nodeDefTaxon.scientificName)',
       synonym: 'Синоним / Латинское название',
-      extraPropsNotDefined: 'Дополнительные свойства не определены для этой таксономии',
       importMissingPublishedTaxa:
         '{{count}} опубликованный таксон/таксона не найден(ы) в импортируемом файле: оставлен(ы) без изменений, после импортированных. Коды: {{codes}}',
       importMissingPublishedTaxaTruncated: '$t(taxonomy.edit.importMissingPublishedTaxa) (ещё {{extra}})',
+      addTaxon: 'Добавить таксон',
+      deleteTaxonConfirm: 'Удалить таксон {{code}} - {{scientificName}}?\n$t(common.cantUndoWarning)',
+      sortTaxa: 'Сортировать',
+      sortTaxaBy: {
+        code: 'По коду',
+        scientificName: 'По научному названию',
+      },
+      sortTaxaConfirm: {
+        code: 'Отсортировать все таксоны по коду? Предопределённые таксоны (Неизвестный, Не в списке) останутся в конце.',
+        scientificName:
+          'Отсортировать все таксоны по научному названию? Предопределённые таксоны (Неизвестный, Не в списке) останутся в конце.',
+      },
+      vernacularLanguages: {
+        confirmDeleteWithNames:
+          'Удалить язык {{language}}? Местные названия на этом языке будут удалены ({{count}}).\n$t(common.cantUndoWarning)',
+        confirmDelete: 'Удалить язык {{language}}?',
+        empty: 'Нет языков',
+        info: 'Языки местных названий таксонов. Язык, используемый опубликованными местными названиями, нельзя удалить; неопубликованные названия удаляются вместе с ним.',
+        title: 'Языки местных названий',
+      },
+      taxonEditor: {
+        addVernacularName: 'Добавить название',
+        deleteVernacularName: 'Удалить название',
+        vernacularNamePublished: 'Опубликованное название: его можно переименовать, но нельзя удалить',
+        codePublished: 'Код опубликованного таксона нельзя изменить',
+        position: 'Позиция',
+        title: 'Таксон',
+        titleNew: 'Новый таксон',
+        vernacularNames: 'Местные названия',
+      },
     },
     taxaCount: 'Количество таксонов',
     vernacularNameLabel: 'Метка местного названия',
@@ -1324,6 +1364,8 @@ $t(common.appNameFull)
   },
   categoryEdit: {
     header: 'Категория',
+    nameDuplicateNotSaved:
+      'Имя "{{name}}" уже используется другой категорией, поэтому оно не сохранено: измените его, прежде чем выйти из редактора.',
     addLevel: 'Добавить уровень',
     categoryName: 'Название категории',
     cantBeDeleted: `$t(common.cantBeDeletedUsedItem, {'item': 'категория'})`,
@@ -1376,6 +1418,7 @@ $t(common.cantUndoWarning)`,
     samplingPointDataCategoryTypeInfo: `Это предопределенная категория для данных точек выборки. У неё есть дополнительное свойство '${locationItemExtraDefName}', которое позволяет экспортировать её в виде файла GeoPackage.`,
     samplingPointDataCategoryLocationMissing: `Дополнительное свойство '${locationItemExtraDefName}' отсутствует`,
     createCategory: {
+      dialogTitle: 'Новая категория',
       menuLabel: 'Добавить категорию',
       simple: 'Простая категория',
       otherTypes: 'Другие типы категорий',

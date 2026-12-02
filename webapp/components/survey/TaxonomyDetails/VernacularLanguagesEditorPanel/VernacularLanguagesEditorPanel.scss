@@ -1,0 +1,31 @@
+@use '~@webapp/style/vars' as *;
+
+.vernacular-languages-editor {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  padding: 1rem;
+
+  .vernacular-languages-editor__info,
+  .vernacular-languages-editor__empty {
+    margin: 0;
+    color: $colorOnSurfaceVariant;
+  }
+
+  .vernacular-languages-editor__empty {
+    font-style: italic;
+  }
+
+  .vernacular-languages-editor__item {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    border-bottom: 1px solid $colorOutline;
+    padding: 0.2rem 0;
+  }
+
+  .vernacular-languages-editor__add {
+    margin-top: 0.5rem;
+    width: 100%;
+  }
+}

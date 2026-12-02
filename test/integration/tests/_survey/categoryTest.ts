@@ -4,6 +4,7 @@ import * as CategoryItem from '@core/survey/categoryItem'
 import * as CategoryLevel from '@core/survey/categoryLevel'
 import { ExtraPropDef } from '@core/survey/extraPropDef'
 import { StatusCodes } from '@core/systemError'
+import * as Validation from '@core/validation/validation'
 import * as CategoryManager from '@server/modules/category/manager/categoryManager'
 import { getContextSurveyId, getContextUser } from '../../config/context'
 
@@ -101,6 +102,40 @@ export const updateCategoryTest = async () => {
   })
 
   expect(Category.getName(updatedCategory)).toBe(newName)
+}
+
+export const categoryNameDuplicateTest = async () => {
+  const surveyId = getContextSurveyId()
+  const user = getContextUser()
+  const nameDuplicateKey = Validation.messageKeys.categoryImport.nameDuplicate
+
+  const category = await _fetchFirstCategory(surveyId)
+  const existingName = Category.getName(category)
+
+  // insert with the name of an existing category
+  await expect(
+    CategoryManager.insertCategory({ user, surveyId, category: Category.newCategory({ name: existingName }) })
+  ).rejects.toThrow(nameDuplicateKey)
+
+  // rename to the name of an existing category
+  const otherCategory = await CategoryManager.insertCategory({
+    user,
+    surveyId,
+    category: Category.newCategory({ name: 'category_name_duplicate_test' }),
+  })
+  const otherCategoryUuid = Category.getUuid(otherCategory)
+  const promise = CategoryManager.updateCategoryProp({
+    user,
+    surveyId,
+    categoryUuid: otherCategoryUuid,
+    key: Category.keysProps.name,
+    value: existingName,
+  })
+  await expect(promise).rejects.toThrow(nameDuplicateKey)
+  const error = await promise.catch((err) => err)
+  expect(error.statusCode).toBe(StatusCodes.BAD_REQUEST)
+
+  await CategoryManager.deleteCategory(user, surveyId, otherCategoryUuid)
 }
 
 export const updateCategoryItemExtraDefTest = async () => {

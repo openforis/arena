@@ -1003,6 +1003,12 @@ Pesan dapat berupa teks biasa atau bahasa Markdown (https://www.markdownguide.or
       info: `Pilih atribut (dari entitas fase ke-2) untuk digabungkan dengan tabel fase ke-1; nilainya dicocokkan dengan atribut penggabung fase ke-1 sebelumnya.`,
     },
     formLabel: 'Label rantai pemrosesan',
+    formName: 'Nama rantai pemrosesan',
+    nameDuplicateNotSaved:
+      'Nama "{{name}}" sudah digunakan oleh rantai pemrosesan lain, sehingga belum disimpan: ubah sebelum meninggalkan editor.',
+    createChain: {
+      dialogTitle: 'Rantai pemrosesan baru',
+    },
     basic: 'Dasar',
     records: 'Catatan',
     recordsInStepCount: '{{step}}: {{recordsCount}}',
@@ -1177,6 +1183,9 @@ $t(common.appNameFull)
   },
   taxonomy: {
     header: 'Taksonomi',
+    createTaxonomy: {
+      dialogTitle: 'Taksonomi baru',
+    },
     cantBeDeleted: `$t(common.cantBeDeletedUsedItem, {'item': 'Taksonomi'})`,
     confirmDelete: 'Hapus taksonomi {{taxonomyName}}?\n$t(common.cantUndoWarning)',
     cloneFromAnotherSurvey: {
@@ -1190,16 +1199,47 @@ $t(common.appNameFull)
       noTaxonomiesAvailable: 'Tidak ada taksonomi yang tersedia di survei yang dipilih',
     },
     edit: {
+      nameDuplicateNotSaved:
+        'Nama "{{name}}" sudah digunakan oleh taksonomi lain, sehingga belum disimpan: ubah sebelum keluar dari editor.',
       taxonomyListName: 'Nama daftar taksonomi',
       taxaNotImported: 'Takson tidak diimpor',
       family: 'Famili',
       genus: 'Genus',
       scientificName: '$t(surveyForm:nodeDefTaxon.scientificName)',
       synonym: 'Sinonim / Latin',
-      extraPropsNotDefined: 'Properti tambahan tidak didefinisikan untuk taksonomi ini',
       importMissingPublishedTaxa:
         '{{count}} takson yang sudah diterbitkan tidak ditemukan di file yang diimpor: dibiarkan tidak berubah, setelah takson yang diimpor. Kode: {{codes}}',
       importMissingPublishedTaxaTruncated: '$t(taxonomy.edit.importMissingPublishedTaxa) (+{{extra}} lainnya)',
+      addTaxon: 'Tambah takson',
+      deleteTaxonConfirm: 'Hapus takson {{code}} - {{scientificName}}?\n$t(common.cantUndoWarning)',
+      sortTaxa: 'Urutkan',
+      sortTaxaBy: {
+        code: 'Berdasarkan kode',
+        scientificName: 'Berdasarkan nama ilmiah',
+      },
+      sortTaxaConfirm: {
+        code: 'Urutkan semua takson berdasarkan kode? Takson bawaan (Tidak diketahui, Tidak terdaftar) tetap di akhir.',
+        scientificName:
+          'Urutkan semua takson berdasarkan nama ilmiah? Takson bawaan (Tidak diketahui, Tidak terdaftar) tetap di akhir.',
+      },
+      vernacularLanguages: {
+        confirmDeleteWithNames:
+          'Hapus bahasa {{language}}? {{count}} nama lokal dalam bahasa ini akan dihapus.\n$t(common.cantUndoWarning)',
+        confirmDelete: 'Hapus bahasa {{language}}?',
+        empty: 'Tidak ada bahasa',
+        info: 'Bahasa nama lokal takson. Bahasa yang digunakan oleh nama lokal yang sudah dipublikasikan tidak dapat dihapus; nama yang belum dipublikasikan ikut dihapus.',
+        title: 'Bahasa nama lokal',
+      },
+      taxonEditor: {
+        addVernacularName: 'Tambah nama',
+        deleteVernacularName: 'Hapus nama',
+        vernacularNamePublished: 'Nama yang sudah dipublikasikan: dapat diganti tetapi tidak dapat dihapus',
+        codePublished: 'Kode takson yang sudah dipublikasikan tidak dapat diubah',
+        position: 'Posisi',
+        title: 'Takson',
+        titleNew: 'Takson baru',
+        vernacularNames: 'Nama lokal',
+      },
     },
     taxaCount: 'Jumlah takson',
     vernacularNameLabel: 'Label nama lokal',
@@ -1231,6 +1271,8 @@ $t(common.appNameFull)
   },
   categoryEdit: {
     header: 'Kategori',
+    nameDuplicateNotSaved:
+      'Nama "{{name}}" sudah digunakan oleh kategori lain, sehingga belum disimpan: ubah sebelum keluar dari editor.',
     addLevel: 'Tambah tingkat',
     categoryName: 'Nama kategori',
     cantBeDeleted: `$t(common.cantBeDeletedUsedItem, {'item': 'Kategori'})`,
@@ -1283,6 +1325,7 @@ Nama kategori akan dikosongkan (Anda perlu memberinya nama baru), dan properti t
     samplingPointDataCategoryTypeInfo: `Ini adalah kategori bawaan untuk data titik sampel. Kategori ini memiliki properti tambahan bernama '${locationItemExtraDefName}', yang memungkinkannya diekspor sebagai file GeoPackage.`,
     samplingPointDataCategoryLocationMissing: `Properti tambahan '${locationItemExtraDefName}' tidak ada`,
     createCategory: {
+      dialogTitle: 'Kategori baru',
       menuLabel: 'Tambah kategori',
       simple: 'Kategori sederhana',
       otherTypes: 'Tipe kategori lainnya',

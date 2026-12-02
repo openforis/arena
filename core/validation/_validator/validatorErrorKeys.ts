@@ -21,6 +21,7 @@ export const ValidatorErrorKeys = {
   analysis: {
     labelDefaultLangRequired: 'validationErrors:analysis.labelDefaultLangRequired',
     analysisNodeDefsRequired: 'validationErrors:analysis.analysisNodeDefsRequired',
+    nameDuplicate: 'validationErrors:analysis.nameDuplicate',
   },
 
   categoryEdit: {
@@ -173,13 +174,22 @@ export const ValidatorErrorKeys = {
   taxonomyEdit: {
     codeChangedAfterPublishing: 'validationErrors:taxonomyEdit.codeChangedAfterPublishing',
     codeDuplicate: 'validationErrors:taxonomyEdit.codeDuplicate',
+    codeInUse: 'validationErrors:taxonomyEdit.codeInUse',
     codeRequired: 'validationErrors:taxonomyEdit.codeRequired',
+    codeReserved: 'validationErrors:taxonomyEdit.codeReserved',
     familyRequired: 'validationErrors:taxonomyEdit.familyRequired',
     genusRequired: 'validationErrors:taxonomyEdit.genusRequired',
     scientificNameDuplicate: 'validationErrors:taxonomyEdit.scientificNameDuplicate',
+    scientificNameInUse: 'validationErrors:taxonomyEdit.scientificNameInUse',
     scientificNameRequired: 'validationErrors:taxonomyEdit.scientificNameRequired',
     taxaEmpty: 'validationErrors:taxonomyEdit.taxaEmpty',
+    vernacularNamePublishedDeleted: 'validationErrors:taxonomyEdit.vernacularNamePublishedDeleted',
     vernacularNamesDuplicate: 'validationErrors:taxonomyEdit.vernacularNamesDuplicate',
+  },
+
+  taxonomyImport: {
+    nameDuplicate: 'validationErrors:taxonomyImport.nameDuplicate',
+    uuidDuplicate: 'validationErrors:taxonomyImport.uuidDuplicate',
   },
 
   taxonomyImportJob: {
