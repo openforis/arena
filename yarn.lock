@@ -3977,9 +3977,9 @@ __metadata:
   languageName: node
   linkType: hard
 
-"@openforis/arena-server@npm:^3.0.5":
-  version: 3.0.5
-  resolution: "@openforis/arena-server@npm:3.0.5"
+"@openforis/arena-server@npm:^3.0.6":
+  version: 3.0.6
+  resolution: "@openforis/arena-server@npm:3.0.6"
   dependencies:
     "@aws-sdk/client-s3": "npm:^3.1179.0"
     "@godaddy/terminus": "npm:^4.12.1"
@@ -4005,7 +4005,7 @@ __metadata:
     pdfkit: "npm:^0.21.0"
     pg-promise: "npm:^12.9.0"
     socket.io: "npm:^4.8.4"
-  checksum: 10c0/9f998bac41d07429abc77e826aaa4af78d6a27ed69066355ca608ecd27e5dfb1da646d69d4d80c4da8ac9c0dae5080b310197c206c4256b8d625f7ea910b7d05
+  checksum: 10c0/cba65ca6bfcf42399078a832c5713430af9f693d624000c94467247f97b119d88c9373d3e785a6914a28821ab760b7cf95c10c0cccb6c85c64f4820dbec0beab
   languageName: node
   linkType: hard
 
@@ -15016,7 +15016,7 @@ __metadata:
     "@mui/x-tree-view": "npm:^9.18.0"
     "@ngageoint/geopackage": "npm:^4.2.10"
     "@openforis/arena-core": "npm:^3.2.6"
-    "@openforis/arena-server": "npm:^3.0.5"
+    "@openforis/arena-server": "npm:^3.0.6"
     "@playwright/test": "npm:1.65.1"
     "@pmmmwh/react-refresh-webpack-plugin": "npm:^0.6.3"
     "@react-leaflet/core": "npm:3.0.0"

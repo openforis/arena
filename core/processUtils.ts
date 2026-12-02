@@ -81,9 +81,9 @@ export const ENV = {
   reCaptchaSiteKey: process.env.RECAPTCHA_SITE_KEY,
   reCaptchaSecretKey: process.env.RECAPTCHA_SECRET_KEY,
   // Rate limit of the guest endpoints (password reset, access request), per client IP and server process
-  guestRateLimitEnabled: isTrue(process.env.GUEST_RATE_LIMIT_ENABLED ?? 'true'),
-  guestRateLimitWindowMs: Number(process.env.GUEST_RATE_LIMIT_WINDOW_MS) || 15 * 60 * 1000,
-  guestRateLimitRequestsPerWindow: Number(process.env.GUEST_RATE_LIMIT_REQUESTS_PER_WINDOW) || 20,
+  guestRateLimitEnabled: isTrue(process.env.RATE_LIMIT_GUEST_ENABLED ?? 'true'),
+  guestRateLimitWindowMs: Number(process.env.RATE_LIMIT_GUEST_WINDOW_MS) || 15 * 60 * 1000,
+  guestRateLimitRequestsPerWindow: Number(process.env.RATE_LIMIT_GUEST_REQUESTS_PER_WINDOW) || 20,
   // Map
   mapApiKeyPlanet: process.env.MAP_API_KEY_PLANET,
   // SYSTEM ADMIN USER
@@ -133,7 +133,7 @@ export const ENV = {
   aiMaxOutputTokens: Number(process.env.AI_MAX_OUTPUT_TOKENS) || 4096,
   aiRequestTimeoutMs: Number(process.env.AI_REQUEST_TIMEOUT_MS) || 60000,
   // Requests per user per minute on the gateway endpoint; 0 or negative = unlimited
-  aiRateLimitPerMinute: getNumberOrDefault(process.env.AI_RATE_LIMIT_PER_MINUTE, 30),
+  aiRateLimitPerMinute: getNumberOrDefault(process.env.RATE_LIMIT_AI_PER_MINUTE, 30),
   // Calls of one user to the endpoints of their providers (test, model list, save) that may run at the same time;
   // 0 or negative = unlimited
   aiProviderMaxInFlightPerUser: getNumberOrDefault(process.env.AI_PROVIDER_MAX_IN_FLIGHT_PER_USER, 3),
