@@ -8,6 +8,8 @@ import { FormDesigner } from '../helpers/formDesigner'
 import { fillMetaItemCreateDialog } from '../helpers/metaItemCreateDialog'
 import { publishSurvey, waitForJobEnd } from '../helpers/publish'
 import { exportSurvey, verifySampleTaxonomies } from '../helpers/surveyExport'
+import { Urls } from '../helpers/urls'
+import { saveAreaScreenshot, saveScreenshot, savingWhatsNewScreenshots } from '../helpers/whatsNewScreenshots'
 
 const resourcePath = (fileName: string) => path.resolve(__dirname, '..', 'resources', fileName)
 
@@ -72,5 +74,46 @@ test.describe('Taxonomy edit', () => {
     verifySampleTaxonomies(surveyExport)
     const taxonomyUuid = (Object.values(surveyExport.entry('taxonomies/taxonomies.json'))[0] as any).uuid
     expect(surveyExport.nodeDefByName('species').props.taxonomyUuid).toBe(taxonomyUuid)
+  })
+})
+
+const describeWhatsNewScreenshots = savingWhatsNewScreenshots ? test.describe : () => undefined
+
+describeWhatsNewScreenshots("What's new screenshots", () => {
+  // the whole taxon editor dialog, without scrolling
+  test.use({ viewport: { width: 1366, height: 900 } })
+
+  // menus and dialogs fade in
+  const waitForAnimations = (page: Page) =>
+    page.waitForFunction(() => document.getAnimations().every((animation) => animation.playState !== 'running'))
+
+  test('taxonomy editor: taxa added, edited and sorted one by one', async ({ page, sampleSurvey: _ }) => {
+    await page.goto(Urls.taxonomies)
+    await page.getByText(taxonomy.name, { exact: true }).click()
+
+    const editor = page.locator('.taxonomy')
+    await expect(editor.getByText('Afzelia quanzensis')).toBeVisible()
+    await saveScreenshot(editor, 'taxonomyEditor')
+
+    const header = page.locator('.taxonomy__taxa-header-left')
+    await header.getByRole('button', { name: 'Sort' }).click()
+    const sortMenu = page.getByRole('menu')
+    await expect(sortMenu.getByText('By scientific name')).toBeVisible()
+    await waitForAnimations(page)
+    await saveAreaScreenshot({ page, locators: [header, sortMenu], name: 'taxonomyEditorSort', marginRight: 200 })
+    await page.keyboard.press('Escape')
+
+    // vernacular names (English and Swahili) imported from file, to show them in the taxon editor
+    expect(await uploadTaxa(page, `${taxonomy.name}.csv`)).toBe('succeeded')
+    await page.getByTestId(TestId.modal.modal).getByRole('button', { name: 'Close' }).click()
+    await expect(editor.getByText('Mbambakofi')).toBeVisible()
+
+    await editor.getByText('Afzelia quanzensis').click()
+    const taxonEditor = page.locator('.taxon-editor dialog')
+    const vernacularNames = taxonEditor.locator('.taxon-editor__vernacular-names-list').first()
+    await vernacularNames.getByRole('button', { name: 'Add name' }).click()
+    await vernacularNames.locator('input').last().fill('African mahogany')
+    await waitForAnimations(page)
+    await saveScreenshot(taxonEditor, 'taxonEditor')
   })
 })

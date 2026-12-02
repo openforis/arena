@@ -13,6 +13,14 @@ export default {
 
 El proveedor **Predeterminado de Arena** está listo para usar, sin clave API que introducir. Puede cambiar su elección o desactivar la IA en cualquier momento.`,
     },
+    taxonEditor: {
+      title: 'Editor de taxonomías: añadir, editar y ordenar taxones',
+      description: `Ya no es necesario importar los taxones desde un archivo: en el editor de taxonomías haga clic en **Añadir taxón** para añadir uno, o haga clic en un taxón (o en su botón de edición) para modificarlo en el nuevo editor de **Taxón**, con un campo por cada nombre vernáculo (**Añadir nombre** para más nombres en el mismo idioma). Los taxones se pueden mover con las flechas arriba y abajo, o cambiando su **Posición**.
+
+Haga clic en **Ordenar** para ordenar todos los taxones **Por código** o **Por nombre científico**.
+
+Funciona también en las taxonomías publicadas: los códigos publicados no se pueden cambiar y los nombres vernáculos publicados no se pueden eliminar.`,
+    },
     appInfoAndNodeDateFunctions: {
       title: 'Nuevas funciones de expresión: aplicación y fechas de los nodos',
       description: `Nuevas funciones para valores predeterminados y reglas de relevancia y validación:

@@ -13,6 +13,14 @@ export default {
 
 Der Anbieter **Arena-Standard** ist sofort einsatzbereit, ohne API-Schlüssel. Sie können Ihre Auswahl jederzeit ändern oder die KI ausschalten.`,
     },
+    taxonEditor: {
+      title: 'Taxonomie-Editor: Taxa hinzufügen, bearbeiten und sortieren',
+      description: `Taxa müssen nicht mehr aus einer Datei importiert werden: Klicken Sie im Taxonomie-Editor auf **Taxon hinzufügen**, um eines hinzuzufügen, oder klicken Sie auf ein Taxon (oder seine Bearbeiten-Schaltfläche), um es im neuen **Taxon**-Editor zu ändern, mit einem Eingabefeld pro Trivialname (**Namen hinzufügen** für weitere Namen in derselben Sprache). Taxa können mit den Pfeilen nach oben und unten oder durch Ändern ihrer **Position** verschoben werden.
+
+Klicken Sie auf **Sortieren**, um alle Taxa **Nach Code** oder **Nach wissenschaftlichem Namen** zu sortieren.
+
+Das funktioniert auch in veröffentlichten Taxonomien: Die veröffentlichten Codes können nicht geändert und die veröffentlichten Trivialnamen nicht gelöscht werden.`,
+    },
     appInfoAndNodeDateFunctions: {
       title: 'Neue Ausdrucksfunktionen: App-Informationen und Knotendaten',
       description: `Neue Funktionen für Standardwerte, Relevanz- und Validierungsregeln:
