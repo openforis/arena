@@ -13,6 +13,14 @@ export default {
 
 Penyedia **Bawaan Arena** siap digunakan tanpa perlu memasukkan kunci API. Anda dapat mengubah pilihan atau menonaktifkan AI kapan saja.`,
     },
+    taxonEditor: {
+      title: 'Editor taksonomi: tambah, ubah, dan urutkan takson',
+      description: `Takson tidak perlu lagi diimpor dari file: di editor taksonomi klik **Tambah takson** untuk menambahkannya, atau klik sebuah takson (atau tombol ubahnya) untuk mengubahnya di editor **Takson** yang baru, dengan satu isian per nama lokal (**Tambah nama** untuk nama lain dalam bahasa yang sama). Takson dapat dipindahkan dengan panah atas dan bawah, atau dengan mengubah **Posisi**-nya.
+
+Klik **Urutkan** untuk mengurutkan semua takson **Berdasarkan kode** atau **Berdasarkan nama ilmiah**.
+
+Ini juga berlaku pada taksonomi yang sudah dipublikasikan: kode yang dipublikasikan tidak dapat diubah dan nama lokal yang dipublikasikan tidak dapat dihapus.`,
+    },
     appInfoAndNodeDateFunctions: {
       title: 'Fungsi ekspresi baru: info aplikasi dan tanggal node',
       description: `Fungsi baru untuk nilai bawaan, relevansi, dan aturan validasi:

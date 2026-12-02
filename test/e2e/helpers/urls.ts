@@ -8,6 +8,7 @@ export const Urls = {
   dashboard: '/app/dashboard/',
   userProfile: '/app/users/user/',
   formDesigner: '/app/designer/formDesigner/',
+  taxonomies: '/app/designer/taxonomies/',
   surveyHierarchy: '/app/designer/surveyHierarchy/',
   records: '/app/data/records/',
   dataExport: '/app/data/export/',
