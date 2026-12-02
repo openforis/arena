@@ -25,6 +25,7 @@ export default {
   analysis: {
     labelDefaultLangRequired: '調査のデフォルト言語でのラベルは必須です',
     analysisNodeDefsRequired: '少なくとも1つの計算属性が必要です',
+    nameDuplicate: '同じ名前の処理チェーンが既に存在します: {{name}}',
   },
 
   categoryEdit: {

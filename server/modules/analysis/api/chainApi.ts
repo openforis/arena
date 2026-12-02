@@ -1,4 +1,5 @@
 import type { Router } from 'express'
+import path from 'node:path'
 
 import * as SurveyFile from '@core/survey/surveyFile'
 import * as AuthMiddleware from '@server/modules/auth/authApiMiddleware'
@@ -11,9 +12,10 @@ export const init = (app: Router) => {
 
   app.post('/survey/:surveyId/chain/', AuthMiddleware.requireRecordAnalysisPermission, async (req, res) => {
     const { surveyId } = Request.getParams(req)
+    const name = Request.getRequiredParam(req, 'name')
     const user = Request.getUser(req)
 
-    const chain = await AnalysisService.create({ user, surveyId })
+    const chain = await AnalysisService.create({ user, surveyId, name })
 
     res.json(chain)
   })
@@ -188,7 +190,7 @@ export const init = (app: Router) => {
       chainUuid,
       serverUrl,
     })
-    const name = `${chainUuid}.zip`
+    const name = `${path.basename(rChain._dir)}.zip`
     Response.sendDirAsZip({ res, dir: rChain._dir, name })
   })
 

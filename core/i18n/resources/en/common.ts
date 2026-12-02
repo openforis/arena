@@ -1009,6 +1009,12 @@ It can be simple text or Markdown language (https://www.markdownguide.org).`,
       info: `Select the attribute (of 2nd phase entity) to join with 1st phase table; its value is matched against the previous 1st phase join attribute.`,
     },
     formLabel: 'Processing chain label',
+    formName: 'Processing chain name',
+    nameDuplicateNotSaved:
+      'The name "{{name}}" is already used by another processing chain, so it has not been saved: change it before leaving the editor.',
+    createChain: {
+      dialogTitle: 'New processing chain',
+    },
     basic: 'Basic',
     records: 'Records',
     recordsInStepCount: '{{step}}: {{recordsCount}}',

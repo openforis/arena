@@ -25,6 +25,7 @@ export default {
   analysis: {
     labelDefaultLangRequired: 'Label in survey default language is required',
     analysisNodeDefsRequired: 'At least one calculated attribute is required',
+    nameDuplicate: 'A processing chain with the same name already exists: {{name}}',
   },
 
   categoryEdit: {
