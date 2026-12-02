@@ -7,6 +7,12 @@ export default {
   slideCounter: '{{current}} sur {{total}}',
   noItems: 'Aucune nouveauté à afficher.',
   items: {
+    aiFeaturesEnable: {
+      title: 'Fonctionnalités IA : activez-les dans votre profil',
+      description: `Les fonctionnalités IA sont maintenant disponibles, mais désactivées tant que vous ne les activez pas : ouvrez **Mon profil** (cliquez sur votre photo en haut à droite), allez à **Fonctionnalités IA**, choisissez **Ce que l'IA peut voir** (par ex. **Aide seulement** ou **+ Conception du formulaire**) et cliquez sur **Sauvegarder**.
+
+Le **Fournisseur par défaut d'Arena** est prêt à l'emploi, sans clé API à saisir. Vous pouvez modifier votre choix ou désactiver l'IA à tout moment.`,
+    },
     appInfoAndNodeDateFunctions: {
       title: "Nouvelles fonctions d'expression : application et dates des nœuds",
       description: `Nouvelles fonctions pour les valeurs par défaut, les règles de pertinence et de validation :

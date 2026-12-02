@@ -7,6 +7,12 @@ export default {
   slideCounter: '{{current}} de {{total}}',
   noItems: 'Não há novidades para mostrar.',
   items: {
+    aiFeaturesEnable: {
+      title: 'Recursos de IA: ative-os no seu perfil',
+      description: `Os recursos de IA já estão disponíveis, mas ficam desativados até que você os ative: abra **Meu perfil** (clique na sua foto no canto superior direito), vá para **Recursos de IA**, escolha **O que a IA pode ver** (por ex. **Só ajuda** ou **+ Estrutura do inventário**) e clique em **Salvar**.
+
+O provedor **Padrão do Arena** está pronto para uso, sem chave de API a informar. Você pode mudar sua escolha ou desativar a IA a qualquer momento.`,
+    },
     appInfoAndNodeDateFunctions: {
       title: 'Novas funções de expressão: informações do aplicativo e datas dos nós',
       description: `Novas funções para valores padrão e regras de relevância e validação:

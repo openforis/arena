@@ -7,6 +7,12 @@ export default {
   slideCounter: '{{current}} of {{total}}',
   noItems: 'No new features to show.',
   items: {
+    aiFeaturesEnable: {
+      title: 'AI features: turn them on in your profile',
+      description: `AI features are now available, but they are off until you turn them on: open **My profile** (click your picture at the top right), go to **AI features**, choose **What AI can see** (e.g. **Help only** or **+ Survey design**) and click **Save**.
+
+The **Arena default** provider is ready to use, with no API key to enter. You can change your choice or turn AI **Off** at any time.`,
+    },
     appInfoAndNodeDateFunctions: {
       title: 'New expression functions: app info and node dates',
       description: `New functions for default values, relevance and validation rules:
