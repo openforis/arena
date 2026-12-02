@@ -20,8 +20,9 @@ export const validate = async (
 ) => {
   const chain = chainParam ?? (await ChainManager.fetchChain({ surveyId, chainUuid }, client))
   const survey = await SurveyManager.fetchSurveyAndNodeDefsBySurveyId({ surveyId, draft: true, advanced: true }, client)
+  const chains = await ChainManager.fetchChains({ surveyId }, client)
   const defaultLang = Survey.getDefaultLanguage(Survey.getSurveyInfo(survey))
-  const validation = await ChainValidator.validateChain({ chain, defaultLang, survey })
+  const validation = await ChainValidator.validateChain({ chain, chains, defaultLang, survey })
   await ChainManager.updateChainValidation({ surveyId, chainUuid: chain.uuid, validation }, client)
   return Chain.assocValidation(validation)(chain)
 }
@@ -32,6 +33,11 @@ export const update = ({ user, surveyId, chain }: { user: ArenaUser; surveyId: n
   return DB.tx(async (t) => {
     const chainDb = await ChainRepository.fetchChain({ surveyId, chainUuid }, t)
     const propsToUpdate = Chain.getPropsDiff(chain)(chainDb)
+
+    if (Chain.keysProps.name in propsToUpdate) {
+      const chains = await ChainRepository.fetchChains({ surveyId }, t)
+      ChainManager.checkChainNameNotDuplicate({ chain, chains })
+    }
 
     // activity log for each updated prop
     // (updates are collected as functions and run at the end, one at a time: they share the same transaction)

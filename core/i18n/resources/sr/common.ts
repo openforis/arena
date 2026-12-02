@@ -1051,6 +1051,12 @@ Može biti običan tekst ili Markdown jezik (https://www.markdownguide.org).`,
       info: `Izaberite atribut (entiteta 2. faze) za spajanje sa tabelom 1. faze; njegova vrijednost se upoređuje sa prethodnim atributom za spajanje 1. faze.`,
     },
     formLabel: 'Oznaka lanca obrade',
+    formName: 'Naziv lanca obrade',
+    nameDuplicateNotSaved:
+      'Naziv "{{name}}" već koristi drugi lanac obrade, pa nije sačuvan: promijenite ga prije napuštanja uređivača.',
+    createChain: {
+      dialogTitle: 'Novi lanac obrade',
+    },
     basic: 'Osnovno',
     records: 'Zapisi',
     recordsInStepCount: '{{step}}: {{recordsCount}}',

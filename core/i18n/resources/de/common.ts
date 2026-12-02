@@ -1025,6 +1025,12 @@ Sie kann als einfacher Text oder in Markdown (https://www.markdownguide.org) ver
       info: 'Wählen Sie das Attribut der Entität der zweiten Phase zur Verknüpfung mit der Tabelle der ersten Phase; sein Wert wird mit dem vorherigen Verknüpfungsattribut abgeglichen.',
     },
     formLabel: 'Bezeichnung der Verarbeitungskette',
+    formName: 'Name der Verarbeitungskette',
+    nameDuplicateNotSaved:
+      'Der Name "{{name}}" wird bereits von einer anderen Verarbeitungskette verwendet und wurde daher nicht gespeichert: Ändern Sie ihn, bevor Sie den Editor verlassen.',
+    createChain: {
+      dialogTitle: 'Neue Verarbeitungskette',
+    },
     basic: 'Allgemein',
     records: 'Datensätze',
     recordsInStepCount: '{{step}}: {{recordsCount}}',

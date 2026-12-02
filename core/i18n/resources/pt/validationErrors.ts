@@ -25,6 +25,7 @@ export default {
   analysis: {
     labelDefaultLangRequired: 'Rótulo no idioma padrão do inventário é obrigatório',
     analysisNodeDefsRequired: 'Pelo menos um atributo calculado é obrigatório',
+    nameDuplicate: 'Já existe uma cadeia de processamento com o mesmo nome: {{name}}',
   },
 
   categoryEdit: {

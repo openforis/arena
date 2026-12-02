@@ -10,6 +10,12 @@ API. This document explains the pieces of a chain, that round trip, and where ea
 
 - **The chain**: a row of the `survey_<id>.chain` table (`TableChain` in `common/model/db/tables/chain/`),
   modelled by `common/analysis/chain.ts`. Besides labels and descriptions it holds:
+  - a `name`, unique among the chains of the survey and with the same format as the other survey names,
+    asked when the chain is created (`MetaItemCreateDialog`) and used for the R project folder; the
+    server rejects a duplicate name, the chain editor keeps it only in the store until it is unique.
+    Chains created before it had a name get one from their label (`migrateChainNames`, a per-survey data
+    migration step, also run on Arena backup import); a chain cloned from another survey gets a numeric
+    suffix when its name is already used (`Chain.generateUniqueName`);
   - the RStudio options: send only records in the analysis step (`submitOnlyAnalysisStepDataIntoR`),
     only some records (`submitOnlySelectedRecordsIntoR` + `selectedRecordUuids`), include entities without
     data (`includeEntitiesWithoutData`), import the results back (`resultsBackFromRStudio`, default on);
@@ -56,8 +62,8 @@ the RDB is regenerated:
 
 - `ChainsCyclesCheckJob`: assigns all survey cycles to every analysis attribute;
 - `ChainsSamplingNodeDefsCheckJob`: creates or deletes the `weight` and plot area attributes;
-- `ChainsValidationJob`: fails the publish if a chain has no label in the default language or no
-  analysis attribute (`common/analysis/chainValidator.ts`).
+- `ChainsValidationJob`: fails the publish if a chain has a missing, invalid or duplicate name, no label in
+  the default language or no analysis attribute (`common/analysis/chainValidator.ts`).
 
 ## Running a chain in RStudio
 
@@ -106,7 +112,8 @@ for localhost), so R calls back the URL it downloaded from.
 
 `RChain.init` (`server/modules/analysis/service/rChain/rChain.ts`) deletes and rewrites the project in
 `ANALYSIS_OUTPUT_DIR/<survey name>/<chain folder>/`. The chain folder name (`rChain/rChainDir.ts`) is the
-chain label in the survey default language normalized like a node definition name (lowercase letters,
+chain name (also used for the downloaded zip file). If the name is missing or not valid, it falls back to
+the chain label in the survey default language normalized like a node definition name (lowercase letters,
 digits and underscores) plus the first 8 characters of the chain uuid, e.g. `volume_calc_3f2a9b1c` (only
 the uuid part if no character of the label is kept); generation fails if `ANALYSIS_OUTPUT_DIR` is not set
 or the folder does not resolve inside it. Each R file is an `RFile` subclass (`rChain/rFile/`) whose

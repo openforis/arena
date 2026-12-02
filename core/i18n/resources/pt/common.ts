@@ -1015,6 +1015,12 @@ Para publicar sem atualizar os dados existentes, marque "Pular atualização de 
       info: 'Selecione o atributo (da entidade da 2ª fase) para unir com a tabela da 1ª fase; o seu valor é comparado com o atributo de junção da 1ª fase anterior.',
     },
     formLabel: 'Rótulo da cadeia de processamento',
+    formName: 'Nome da cadeia de processamento',
+    nameDuplicateNotSaved:
+      'O nome "{{name}}" já é usado por outra cadeia de processamento, por isso não foi salvo: altere-o antes de sair do editor.',
+    createChain: {
+      dialogTitle: 'Nova cadeia de processamento',
+    },
     basic: 'Básico',
     records: 'Registros',
     recordsInStepCount: '{{step}}: {{recordsCount}}',

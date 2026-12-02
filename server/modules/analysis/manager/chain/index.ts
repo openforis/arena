@@ -16,12 +16,14 @@ import * as ChainValidator from '@common/analysis/chainValidator'
 import { SamplingNodeDefs } from '@common/analysis/samplingNodeDefs'
 import { TableChain } from '@common/model/db'
 import * as A from '@core/arena'
+import { checkMetaItemNameNotDuplicate } from '@core/survey/metaItemNameValidator'
 import * as NodeDef from '@core/survey/nodeDef'
 import * as Survey from '@core/survey/survey'
 import SystemError from '@core/systemError'
 import { UniqueNameGenerator } from '@core/uniqueNameGenerator'
 import * as User from '@core/user/user'
 import { uuidv4 } from '@core/uuid'
+import * as Validation from '@core/validation/validation'
 import * as DB from '@server/db'
 import type { DbClient } from '@server/db/db'
 import * as DbUtils from '@server/db/dbUtils'
@@ -47,15 +49,32 @@ export const insertChain = (
     return chainDb
   })
 
-export const create = async ({ user, surveyId }: { user: ArenaUser; surveyId: number }) => {
-  const survey = await SurveyManager.fetchSurveyAndNodeDefsBySurveyId({ surveyId, draft: true, advanced: true })
+/**
+ * Throws a bad request error if another chain in the survey has the name of the given chain.
+ */
+export const checkChainNameNotDuplicate = ({ chain, chains }: { chain: ArenaChain; chains: ArenaChain[] }): void =>
+  checkMetaItemNameNotDuplicate({
+    items: chains,
+    getName: Chain.getName,
+    name: Chain.getName(chain),
+    uuid: Chain.getUuid(chain),
+    errorKey: Validation.messageKeys.analysis.nameDuplicate,
+  })
+
+export const create = async ({ user, surveyId, name }: { user: ArenaUser; surveyId: number; name: string }) => {
+  const [survey, chains] = await Promise.all([
+    SurveyManager.fetchSurveyAndNodeDefsBySurveyId({ surveyId, draft: true, advanced: true }),
+    ChainRepository.fetchChains({ surveyId }),
+  ])
   const surveyInfo = Survey.getSurveyInfo(survey)
   const cycles = Survey.getCycleKeys(surveyInfo)
   const defaultLang = Survey.getDefaultLanguage(surveyInfo)
 
-  let chain = ChainFactory.createInstance({ cycles })
+  let chain = Chain.assocName(name)(ChainFactory.createInstance({ cycles }))
 
-  const validation = await ChainValidator.validateChain({ chain, defaultLang, survey })
+  checkChainNameNotDuplicate({ chain, chains })
+
+  const validation = await ChainValidator.validateChain({ chain, chains, defaultLang, survey })
 
   chain = Chain.assocValidation(validation)(chain as Record<string, any>)
 
@@ -107,6 +126,7 @@ export const updateChainStatusExec = ({
 
 // ====== MIGRATION
 
+export { migrateChainNames } from './chainNameMigration'
 export { migrateSamplingDesignPhaseProps } from './chainSamplingDesignMigration'
 
 const _updateChain = (
@@ -466,6 +486,7 @@ export const cloneChainFromSurvey = async (
       { surveyId: sourceSurveyId, chainUuid: sourceChainUuid, includeScript: true },
       tx
     )
+    const targetChains = await ChainRepository.fetchChains({ surveyId }, tx)
 
     if (!sourceChain) {
       throw new SystemError('chainNotFound', { chainUuid: sourceChainUuid })
@@ -508,10 +529,15 @@ export const cloneChainFromSurvey = async (
     })
 
     // Create new chain with a new UUID, copying props from source with UUID references sanitized.
-    const newChain = {
+    // the target survey can have a chain with the same name: add a suffix to it
+    const name = Chain.generateUniqueName({
+      startingName: Chain.getName(sourceChain),
+      existingNames: new Set(targetChains.map(Chain.getName)),
+    })
+    const newChain = Chain.assocName(name)({
       [Chain.keys.uuid]: uuidv4(),
       [Chain.keys.props]: _sanitizeChainPropsForClone({ sourceChain, sourceSurvey, targetSurvey }),
-    }
+    })
     const insertedChain = await ChainRepository.insertChainFull(
       {
         surveyId,
@@ -568,6 +594,7 @@ export const cloneChainFromSurvey = async (
     const defaultLang = Survey.getDefaultLanguage(targetSurveyInfo)
     const validation = await ChainValidator.validateChain({
       chain: insertedChain,
+      chains: [...targetChains, insertedChain],
       defaultLang,
       survey: updatedTargetSurvey,
     })

@@ -10,9 +10,14 @@ import * as Validation from '@core/validation/validation'
 import { analysisModules, appModuleUri } from '@webapp/app/appModules'
 import { ButtonEditLockToggle } from '@webapp/components'
 import { useLocationPathMatcher, useOnBrowserBack, useOnPageUnload, useQuery } from '@webapp/components/hooks'
+import {
+  metaItemTypes,
+  useIsMetaItemNameDuplicate,
+  useNotifyNameDuplicateNotSaved,
+} from '@webapp/components/survey/MetaItemCreateDialog'
 import TabBar from '@webapp/components/TabBar'
 import { useAppDispatch } from '@webapp/store'
-import { useSurvey } from '@webapp/store/survey'
+import { useChains, useSurvey } from '@webapp/store/survey'
 import { ChainActions, useChain, useChainEditLocked } from '@webapp/store/ui/chain'
 import { useAuthCanUseAnalysis } from '@webapp/store/user'
 
@@ -39,8 +44,20 @@ const ChainDetails = () => {
   const baseUnitNodeDef = Survey.getBaseUnitNodeDef({ chain })(survey)
   const validation = Chain.getValidation(chain)
 
+  // the name typed in the editor is used by another chain: it's not saved
+  const chains = useChains()
+  const chainName = chain ? Chain.getName(chain) : ''
+  const nameDuplicate = useIsMetaItemNameDuplicate({
+    metaItemType: metaItemTypes.chain,
+    name: chainName,
+    uuid: chainUuid,
+    items: chains,
+  })
+  const notifyNameDuplicateNotSaved = useNotifyNameDuplicateNotSaved({ metaItemType: metaItemTypes.chain })
+
   const updateChain = useCallback(
-    (chainUpdate) => dispatch(ChainActions.updateChain({ chain: chainUpdate })),
+    (chainUpdate, { persist = true }: { persist?: boolean } = {}) =>
+      dispatch(ChainActions.updateChain({ chain: chainUpdate, persist })),
     [dispatch]
   )
 
@@ -72,9 +89,9 @@ const ChainDetails = () => {
   const labelMissing =
     !Validation.isValid(Validation.getFieldValidation(Chain.keysProps.labels)(validation)) && !chain?.isDeleted
 
-  // prevent page unload if label is not specified and chain is not deleted
+  // prevent page unload if label is not specified or name is a duplicate (not saved) and chain is not deleted
   useOnPageUnload({
-    active: labelMissing,
+    active: labelMissing || (nameDuplicate && !chain?.isDeleted),
     confirmMessageKey: 'chainView.errorNoLabel',
   })
 
@@ -93,13 +110,20 @@ const ChainDetails = () => {
 
   // if chain has just been created and user navigates back before it has any content, delete it and go back.
   // active while the chain is still loading too (chainLoaded false), so a back press right after creation is still caught.
+  const deleteOnBack = isNewChain && (!chainLoaded || labelMissing) && chainEmpty
+  // otherwise, the user must change a duplicate name (not saved) before leaving the editor
+  const blockBackForNameDuplicate = !deleteOnBack && nameDuplicate && !chain?.isDeleted
   useOnBrowserBack({
-    active: isNewChain && (!chainLoaded || labelMissing) && chainEmpty,
+    active: deleteOnBack || blockBackForNameDuplicate,
     onBack: useCallback(async () => {
+      if (!deleteOnBack) {
+        notifyNameDuplicateNotSaved(chainName)
+        return false
+      }
       await dispatch(ChainActions.deleteChain({ chain: chain ?? { uuid: chainUuid }, silent: true }))
       navigate(-1)
       return true
-    }, [dispatch, chain, chainUuid, navigate]),
+    }, [deleteOnBack, notifyNameDuplicateNotSaved, chainName, dispatch, chain, chainUuid, navigate]),
   })
 
   if (!chain || A.isEmpty(chain)) return null
@@ -112,7 +136,7 @@ const ChainDetails = () => {
             {
               label: 'chainView.basic',
               component: ChainBasicProps,
-              props: { updateChain },
+              props: { updateChain, nameDuplicate },
             },
             {
               label: 'chainView.samplingDesign',
