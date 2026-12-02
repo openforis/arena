@@ -242,6 +242,7 @@ class RChain {
     this._dir = getChainDirPath({
       outputDir: ProcessUtils.ENV.analysisOutputDir,
       surveyName,
+      chainName: Chain.getName(this.chain),
       chainLabel,
       chainUuid: Chain.getUuid(this.chain),
     })

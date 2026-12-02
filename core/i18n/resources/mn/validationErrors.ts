@@ -25,6 +25,7 @@ export default {
   analysis: {
     labelDefaultLangRequired: 'Судалгааны үндсэн хэл дээрх шошго шаардлагатай',
     analysisNodeDefsRequired: 'Наад зах нь нэг тооцоолсон шинж чанар шаардлагатай',
+    nameDuplicate: 'Ижил нэртэй боловсруулах гинж аль хэдийн байна: {{name}}',
   },
 
   categoryEdit: {

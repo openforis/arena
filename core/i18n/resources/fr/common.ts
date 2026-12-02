@@ -1022,6 +1022,12 @@ Il peut être du texte simple ou du langage Markdown (https://www.markdownguide.
       info: "Sélectionnez l'attribut (de l'entité de 2e phase) à joindre avec la table de 1ère phase ; sa valeur est comparée à l'attribut de jointure de la 1ère phase précédent.",
     },
     formLabel: 'Étiquette de la chaîne de traitement',
+    formName: 'Nom de la chaîne de traitement',
+    nameDuplicateNotSaved:
+      "Le nom « {{name}} » est déjà utilisé par une autre chaîne de traitement, il n'a donc pas été enregistré : modifiez-le avant de quitter l'éditeur.",
+    createChain: {
+      dialogTitle: 'Nouvelle chaîne de traitement',
+    },
     basic: 'Basique',
     records: 'Enregistrements',
     recordsInStepCount: '{{step}} : {{recordsCount}}',

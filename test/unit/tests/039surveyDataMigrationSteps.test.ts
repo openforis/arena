@@ -9,12 +9,12 @@ import {
 } from '@server/modules/survey/service/dataMigration/surveyDataMigrationSteps'
 
 describe('surveyDataMigrationSteps', () => {
-  it('has exactly six entries', () => {
-    expect(surveyDataMigrationSteps).toHaveLength(6)
+  it('has exactly seven entries', () => {
+    expect(surveyDataMigrationSteps).toHaveLength(7)
   })
 
-  it('exposes the latest version as 2.10.9, computed via version comparison', () => {
-    expect(latestSurveyDataMigrationVersion).toBe('2.10.9')
+  it('exposes the latest version as 3.0.3, computed via version comparison', () => {
+    expect(latestSurveyDataMigrationVersion).toBe('3.0.3')
   })
 })
 
@@ -65,7 +65,7 @@ describe('getCurrentAppVersionStamp', () => {
       [undefined, latestSurveyDataMigrationVersion],
       ['not-a-version', latestSurveyDataMigrationVersion],
       ['2.3.0', latestSurveyDataMigrationVersion],
-      ['2.10.8-1-ge54d9dd88', latestSurveyDataMigrationVersion], // build between two releases
+      ['3.0.2-1-ge54d9dd88', latestSurveyDataMigrationVersion], // build between two releases
       ['99.0.0', '99.0.0'],
     ])('stamps %s as %s', (version, expected) => {
       ProcessUtils.ENV.applicationVersion = version

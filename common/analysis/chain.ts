@@ -2,7 +2,10 @@ import { type ArenaChain, type ArenaValidation, Dates } from '@openforis/arena-c
 
 import * as A from '@core/arena'
 import * as ObjectUtils from '@core/objectUtils'
+import * as StringUtils from '@core/stringUtils'
+import { UniqueNameGenerator } from '@core/uniqueNameGenerator'
 import * as Validation from '@core/validation/validation'
+import * as Validator from '@core/validation/validator'
 
 import { ChainSamplingDesign, SamplingDesign } from './chainSamplingDesign'
 import { ChainStatisticalAnalysis, StatisticalAnalysis } from './chainStatisticalAnalysis'
@@ -25,6 +28,7 @@ export const keys = {
 }
 
 export const keysProps = {
+  name: ObjectUtils.keys.name,
   labels: ObjectUtils.keysProps.labels,
   descriptions: ObjectUtils.keysProps.descriptions,
   hasSamplingDesign: 'hasSamplingDesign',
@@ -58,6 +62,7 @@ export const {
   getLabel,
   isTemporary,
 } = ObjectUtils
+export const getName: ChainGetter<string> = ObjectUtils.getProp(keysProps.name, '')
 export const getDateExecuted = ObjectUtils.getDate(keys.dateExecuted) as ChainGetter<Date | null>
 export const getStatusExec: ChainGetter<string | null> = A.propOr(null, keys.statusExec)
 export const getScriptCommon: ChainGetter<string | null> = A.propOr(null, keys.scriptCommon)
@@ -82,6 +87,11 @@ export const isIncludeEntitiesWithoutData: ChainPredicate = ObjectUtils.getProp(
 )
 
 // ====== UPDATE
+export const assocName =
+  (name: string) =>
+  <T extends object>(chain: T): T =>
+    ObjectUtils.setProp(keysProps.name, name)(chain) as T
+
 export const assocHasSamplingDesign = (value: boolean) => ObjectUtils.setProp(keysProps.hasSamplingDesign, value)
 
 export const assocSubmitOnlyAnalysisStepDataIntoR = (value: boolean) =>
@@ -141,6 +151,34 @@ export const updateStatisticalAnalysis =
     const getStatisticalAnalysisUpdated = updateFn(statisticalAnalysis)
     return assocStatisticalAnalysis(getStatisticalAnalysisUpdated)(chain)
   }
+
+// ====== NAME GENERATION
+const nameMaxLength = 40
+const namePrefix = 'chain'
+
+/**
+ * Generates a valid chain name, not in the given existing names, from a label (e.g. for chains created before
+ * chains had a name, or cloned into a survey with a chain with the same name).
+ */
+export const generateUniqueName = ({
+  startingName: startingNameParam,
+  existingNames,
+}: {
+  startingName?: string | null
+  existingNames: Set<string>
+}): string => {
+  const normalized = StringUtils.normalizeName(startingNameParam ?? '')
+    .split('_')
+    .filter(Boolean)
+    .join('_')
+  let startingName = normalized
+  if (!normalized) {
+    startingName = namePrefix
+  } else if (!/^[a-z]/.test(normalized) || Validator.isKeyword(normalized)) {
+    startingName = `${namePrefix}_${normalized}`
+  }
+  return UniqueNameGenerator.generateUniqueName({ startingName, existingNames, maxLength: nameMaxLength })
+}
 
 // ====== CHECK
 export const isDraft = (chain: ArenaChain): boolean => {
