@@ -13,6 +13,14 @@ export default {
 
 The **Arena default** provider is ready to use, with no API key to enter. You can change your choice or turn AI **Off** at any time.`,
     },
+    taxonEditor: {
+      title: 'Taxonomy editor: add, edit and sort taxa',
+      description: `Taxa no longer need to be imported from a file: in the taxonomy editor click **Add taxon** to add one, or click a taxon (or its edit button) to change it in the new **Taxon** editor, with one input per vernacular name (**Add name** for more names in the same language). Taxa can be moved with the up and down arrows, or by changing their **Position**.
+
+Click **Sort** to sort all the taxa **By code** or **By scientific name**.
+
+It works in published taxonomies too: the published codes cannot be changed and the published vernacular names cannot be deleted.`,
+    },
     appInfoAndNodeDateFunctions: {
       title: 'New expression functions: app info and node dates',
       description: `New functions for default values, relevance and validation rules:

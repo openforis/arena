@@ -13,6 +13,14 @@ export default {
 
 **Podrazumijevani provajder Arene** je spreman za upotrebu, bez unosa API ključa. Svoj izbor možete promeniti ili isključiti AI u bilo kom trenutku.`,
     },
+    taxonEditor: {
+      title: 'Uređivač taksonomija: dodavanje, izmena i sortiranje taksona',
+      description: `Taksoni više ne moraju da se uvoze iz datoteke: u uređivaču taksonomije kliknite **Dodaj takson** da biste ga dodali, ili kliknite na takson (ili njegovo dugme za izmenu) da biste ga izmenili u novom uređivaču **Takson**, sa po jednim poljem za svaki narodni naziv (**Dodaj naziv** za više naziva na istom jeziku). Taksoni se mogu pomerati strelicama gore i dole, ili promenom njihove **Pozicije**.
+
+Kliknite **Sortiraj** da biste sortirali sve taksone **Po šifri** ili **Po naučnom nazivu**.
+
+Ovo radi i u objavljenim taksonomijama: objavljene šifre se ne mogu menjati, a objavljeni narodni nazivi se ne mogu brisati.`,
+    },
     appInfoAndNodeDateFunctions: {
       title: 'Nove funkcije izraza: podaci o aplikaciji i datumi čvorova',
       description: `Nove funkcije za podrazumevane vrednosti, pravila relevantnosti i validacije:
