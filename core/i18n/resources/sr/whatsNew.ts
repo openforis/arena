@@ -7,6 +7,12 @@ export default {
   slideCounter: '{{current}} od {{total}}',
   noItems: 'Nema novih funkcija za prikaz.',
   items: {
+    aiFeaturesEnable: {
+      title: 'AI funkcije: uključite ih u svom profilu',
+      description: `AI funkcije su sada dostupne, ali isključene dok ih ne uključite: otvorite **Moj profil** (kliknite na svoju sliku u gornjem desnom uglu), idite na **AI funkcije**, izaberite **Šta AI može da vidi** (npr. **Samo pomoć** ili **+ Dizajn istraživanja**) i kliknite **Sačuvaj**.
+
+**Podrazumijevani provajder Arene** je spreman za upotrebu, bez unosa API ključa. Svoj izbor možete promeniti ili isključiti AI u bilo kom trenutku.`,
+    },
     appInfoAndNodeDateFunctions: {
       title: 'Nove funkcije izraza: podaci o aplikaciji i datumi čvorova',
       description: `Nove funkcije za podrazumevane vrednosti, pravila relevantnosti i validacije:

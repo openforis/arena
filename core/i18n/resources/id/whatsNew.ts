@@ -7,6 +7,12 @@ export default {
   slideCounter: '{{current}} dari {{total}}',
   noItems: 'Tidak ada fitur baru untuk ditampilkan.',
   items: {
+    aiFeaturesEnable: {
+      title: 'Fitur AI: aktifkan di profil Anda',
+      description: `Fitur AI kini tersedia, tetapi nonaktif sampai Anda mengaktifkannya: buka **Profil saya** (klik foto Anda di kanan atas), masuk ke **Fitur AI**, pilih **Apa yang dapat dilihat AI** (mis. **Hanya bantuan** atau **+ Desain survei**) lalu klik **Simpan**.
+
+Penyedia **Bawaan Arena** siap digunakan tanpa perlu memasukkan kunci API. Anda dapat mengubah pilihan atau menonaktifkan AI kapan saja.`,
+    },
     appInfoAndNodeDateFunctions: {
       title: 'Fungsi ekspresi baru: info aplikasi dan tanggal node',
       description: `Fungsi baru untuk nilai bawaan, relevansi, dan aturan validasi:
