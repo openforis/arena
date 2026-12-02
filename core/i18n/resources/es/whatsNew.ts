@@ -7,6 +7,12 @@ export default {
   slideCounter: '{{current}} de {{total}}',
   noItems: 'No hay novedades para mostrar.',
   items: {
+    aiFeaturesEnable: {
+      title: 'Funciones de IA: actívelas en su perfil',
+      description: `Las funciones de IA ya están disponibles, pero desactivadas hasta que usted las active: abra **Mi perfil** (haga clic en su foto arriba a la derecha), vaya a **Funciones de IA**, elija **Qué puede ver la IA** (p. ej. **Solo ayuda** o **+ Diseño de la encuesta**) y haga clic en **Guardar**.
+
+El proveedor **Predeterminado de Arena** está listo para usar, sin clave API que introducir. Puede cambiar su elección o desactivar la IA en cualquier momento.`,
+    },
     appInfoAndNodeDateFunctions: {
       title: 'Nuevas funciones de expresión: aplicación y fechas de los nodos',
       description: `Nuevas funciones para valores predeterminados y reglas de relevancia y validación:
