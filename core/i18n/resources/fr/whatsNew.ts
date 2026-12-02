@@ -13,6 +13,14 @@ export default {
 
 Le **Fournisseur par défaut d'Arena** est prêt à l'emploi, sans clé API à saisir. Vous pouvez modifier votre choix ou désactiver l'IA à tout moment.`,
     },
+    taxonEditor: {
+      title: 'Éditeur de taxonomies : ajouter, modifier et trier les taxons',
+      description: `Les taxons n'ont plus besoin d'être importés depuis un fichier : dans l'éditeur de taxonomies, cliquez sur **Ajouter un taxon** pour en ajouter un, ou cliquez sur un taxon (ou sur son bouton de modification) pour le modifier dans le nouvel éditeur de **Taxon**, avec un champ par nom vernaculaire (**Ajouter un nom** pour d'autres noms dans la même langue). Les taxons peuvent être déplacés avec les flèches haut et bas, ou en changeant leur **Position**.
+
+Cliquez sur **Trier** pour trier tous les taxons **Par code** ou **Par nom scientifique**.
+
+Cela fonctionne aussi dans les taxonomies publiées : les codes publiés ne peuvent pas être modifiés et les noms vernaculaires publiés ne peuvent pas être supprimés.`,
+    },
     appInfoAndNodeDateFunctions: {
       title: "Nouvelles fonctions d'expression : application et dates des nœuds",
       description: `Nouvelles fonctions pour les valeurs par défaut, les règles de pertinence et de validation :
