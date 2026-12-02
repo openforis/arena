@@ -935,6 +935,12 @@ Para publicar sin actualizar los datos existentes, marque "Omitir actualización
       info: 'Seleccione el atributo (de la entidad de 2ª fase) para unir con la tabla de 1ª fase; su valor se compara con el atributo de unión de la 1ª fase anterior.',
     },
     formLabel: 'Etiqueta de cadena de procesamiento',
+    formName: 'Nombre de la cadena de procesamiento',
+    nameDuplicateNotSaved:
+      'El nombre "{{name}}" ya lo usa otra cadena de procesamiento, por lo que no se ha guardado: cámbielo antes de salir del editor.',
+    createChain: {
+      dialogTitle: 'Nueva cadena de procesamiento',
+    },
     basic: 'Básico',
     records: 'Registros',
     recordsInStepCount: '{{step}}: {{recordsCount}}',

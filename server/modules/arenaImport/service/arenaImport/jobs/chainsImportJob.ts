@@ -24,6 +24,8 @@ export default class ChainsImportJob extends Job {
       // version (i.e. "already migrated"), so migrate the just inserted chains here.
       // Idempotent and a no-op for chains without old keys.
       await ChainManager.migrateSamplingDesignPhaseProps({ surveyId }, this.tx)
+      // chains exported before chains had a name
+      await ChainManager.migrateChainNames({ surveyId }, this.tx)
     }
 
     this.setContext({ chains })

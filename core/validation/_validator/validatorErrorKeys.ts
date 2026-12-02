@@ -21,6 +21,7 @@ export const ValidatorErrorKeys = {
   analysis: {
     labelDefaultLangRequired: 'validationErrors:analysis.labelDefaultLangRequired',
     analysisNodeDefsRequired: 'validationErrors:analysis.analysisNodeDefsRequired',
+    nameDuplicate: 'validationErrors:analysis.nameDuplicate',
   },
 
   categoryEdit: {

@@ -25,7 +25,7 @@ export default class ChainsValidationJob extends Job {
     const defaultLang = Survey.getDefaultLanguage(Survey.getSurveyInfo(survey))
 
     const validations = await Promise.all(
-      chains.map((chain) => ChainValidator.validateChain({ chain, defaultLang, survey }))
+      chains.map((chain) => ChainValidator.validateChain({ chain, chains, defaultLang, survey }))
     )
     for (const [index, validation] of validations.entries()) {
       if (!Validation.isValid(validation)) {

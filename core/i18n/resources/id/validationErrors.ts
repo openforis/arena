@@ -25,6 +25,7 @@ export default {
   analysis: {
     labelDefaultLangRequired: 'Label dalam bahasa default survei wajib diisi',
     analysisNodeDefsRequired: 'Setidaknya satu atribut terhitung diperlukan',
+    nameDuplicate: 'Rantai pemrosesan dengan nama yang sama sudah ada: {{name}}',
   },
 
   categoryEdit: {

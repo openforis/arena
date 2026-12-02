@@ -24,6 +24,7 @@ export default {
   analysis: {
     labelDefaultLangRequired: 'La etiqueta en el idioma predeterminado de la encuesta es obligatoria',
     analysisNodeDefsRequired: 'Se requiere al menos un atributo calculado',
+    nameDuplicate: 'Ya existe una cadena de procesamiento con el mismo nombre: {{name}}',
   },
 
   categoryEdit: {

@@ -59,6 +59,12 @@ export const surveyDataMigrationSteps: SurveyDataMigrationStep[] = [
       await migrateTaxaExcelCellValues({ surveyId }, client)
     },
   },
+  {
+    version: '3.0.3',
+    migrate: async ({ surveyId, client }) => {
+      await ChainManager.migrateChainNames({ surveyId }, client)
+    },
+  },
   // future per-survey migration steps are appended here, each with its own version threshold
 ]
 

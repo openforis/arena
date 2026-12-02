@@ -1003,6 +1003,12 @@ Pesan dapat berupa teks biasa atau bahasa Markdown (https://www.markdownguide.or
       info: `Pilih atribut (dari entitas fase ke-2) untuk digabungkan dengan tabel fase ke-1; nilainya dicocokkan dengan atribut penggabung fase ke-1 sebelumnya.`,
     },
     formLabel: 'Label rantai pemrosesan',
+    formName: 'Nama rantai pemrosesan',
+    nameDuplicateNotSaved:
+      'Nama "{{name}}" sudah digunakan oleh rantai pemrosesan lain, sehingga belum disimpan: ubah sebelum meninggalkan editor.',
+    createChain: {
+      dialogTitle: 'Rantai pemrosesan baru',
+    },
     basic: 'Dasar',
     records: 'Catatan',
     recordsInStepCount: '{{step}}: {{recordsCount}}',

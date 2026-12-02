@@ -25,6 +25,7 @@ export default {
   analysis: {
     labelDefaultLangRequired: "L'étiquette dans la langue par défaut du formulaire est requise",
     analysisNodeDefsRequired: 'Au moins un attribut calculé est requis',
+    nameDuplicate: 'Une chaîne de traitement avec le même nom existe déjà : {{name}}',
   },
 
   categoryEdit: {
