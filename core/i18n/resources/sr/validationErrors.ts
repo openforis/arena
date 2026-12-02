@@ -25,6 +25,7 @@ export default {
   analysis: {
     labelDefaultLangRequired: 'Oznaka na podrazumijevanom jeziku istraživanja je obavezna',
     analysisNodeDefsRequired: 'Obavezan je najmanje jedan izračunati atribut',
+    nameDuplicate: 'Lanac obrade sa istim nazivom već postoji: {{name}}',
   },
 
   categoryEdit: {

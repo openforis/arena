@@ -15,6 +15,8 @@ import { useIsMetaItemNameDuplicate } from './useIsMetaItemNameDuplicate'
 
 type MetaItemCreateDialogProps = {
   metaItemType: MetaItemType
+  // existing items, when not in the survey (e.g. chains)
+  items?: { uuid?: string }[] | null
   // optional i18n key of a message shown above the name field
   messageKey?: string
   onClose: () => void
@@ -22,10 +24,10 @@ type MetaItemCreateDialogProps = {
 }
 
 /**
- * Asks for the name of a new category or taxonomy, checking it is valid and not used yet, before creating it.
+ * Asks for the name of a new category, taxonomy or chain, checking it is valid and not used yet, before creating it.
  */
 export const MetaItemCreateDialog = (props: MetaItemCreateDialogProps): React.ReactElement => {
-  const { metaItemType, messageKey, onClose, onConfirm } = props
+  const { metaItemType, items, messageKey, onClose, onConfirm } = props
 
   const { createDialogTitle, nameLabel, duplicateErrorKey } = metaItemConfigByType[metaItemType]
 
@@ -34,7 +36,7 @@ export const MetaItemCreateDialog = (props: MetaItemCreateDialogProps): React.Re
   const [touched, setTouched] = useState(false)
   const [creating, setCreating] = useState(false)
 
-  const nameDuplicate = useIsMetaItemNameDuplicate({ metaItemType, name })
+  const nameDuplicate = useIsMetaItemNameDuplicate({ metaItemType, name, items })
 
   const nameError = useMemo(
     () => validateMetaItemName({ name, nameDuplicate, duplicateErrorKey }),

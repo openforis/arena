@@ -25,6 +25,7 @@ export default {
   analysis: {
     labelDefaultLangRequired: 'Bezeichnung in der Standardsprache der Erhebung ist erforderlich',
     analysisNodeDefsRequired: 'Mindestens ein berechnetes Attribut ist erforderlich',
+    nameDuplicate: 'Eine Verarbeitungskette mit demselben Namen existiert bereits: {{name}}',
   },
 
   categoryEdit: {

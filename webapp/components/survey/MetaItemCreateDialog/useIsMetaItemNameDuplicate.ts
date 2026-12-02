@@ -4,18 +4,22 @@ import { useSurvey } from '@webapp/store/survey'
 import { metaItemConfigByType, MetaItemType } from './metaItemTypes'
 
 /**
- * Returns true if another category or taxonomy (not the one with the given uuid) in the survey has the given name.
+ * Returns true if another item (not the one with the given uuid) has the given name.
+ * Categories and taxonomies are read from the survey; other items (e.g. chains) are passed as items.
  */
 export const useIsMetaItemNameDuplicate = ({
   metaItemType,
   name,
   uuid = null,
+  items: itemsParam = null,
 }: {
   metaItemType: MetaItemType
   name: string
   uuid?: string | null
+  items?: { uuid?: string }[] | null
 }): boolean => {
   const survey = useSurvey()
   const { getItems, getName } = metaItemConfigByType[metaItemType]
-  return isMetaItemNameDuplicate({ items: getItems(survey), getName, name, uuid })
+  const items = itemsParam ?? getItems?.(survey) ?? []
+  return isMetaItemNameDuplicate({ items, getName, name, uuid })
 }

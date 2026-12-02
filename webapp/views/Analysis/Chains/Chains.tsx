@@ -39,6 +39,12 @@ const ChainsView = () => {
           ),
         },
         {
+          key: 'name',
+          header: 'common.name',
+          width: '1fr',
+          renderItem: ({ item }) => Chain.getName(item),
+        },
+        {
           key: 'label',
           header: 'common.label',
           width: '1fr',

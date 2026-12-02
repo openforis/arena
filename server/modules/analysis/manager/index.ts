@@ -10,6 +10,8 @@ export {
   cloneChainFromSurvey,
   fetchChainsForCloneFromSurvey,
   fetchChainSourceEntityNames,
+  checkChainNameNotDuplicate,
+  migrateChainNames,
   migrateSamplingDesignPhaseProps,
 } from './chain'
 

@@ -1,24 +1,30 @@
 import path from 'node:path'
 
 import * as StringUtils from '@core/stringUtils'
+import * as Validation from '@core/validation/validation'
+import * as Validator from '@core/validation/validator'
 
 // labels differing only in characters dropped from the name would otherwise share the same folder
 const chainUuidPartLength = 8
 
+const isNameValid = (name?: string | null): name is string =>
+  StringUtils.isNotBlank(name) && !Validator.validateName(Validation.messageKeys.nameInvalid)('name', { name })
+
 /**
- * Builds the R project folder name of a chain: its label reduced to lowercase letters, digits and underscores,
- * followed by the first characters of its uuid.
- * @param params - The parameters.
+ * Builds the R project folder name of a chain: its name (unique in the survey) or, when not valid, its label
+ * reduced to lowercase letters, digits and underscores, followed by the first characters of its uuid.
  * @param params.chainLabel - The chain label in the survey default language.
- * @returns The folder name.
  */
 export const getChainDirName = ({
+  chainName,
   chainLabel,
   chainUuid,
 }: {
+  chainName?: string | null
   chainLabel?: string | null
   chainUuid: string
 }): string => {
+  if (isNameValid(chainName)) return chainName
   const labelPart = StringUtils.normalizeName(typeof chainLabel === 'string' ? chainLabel : '')
     .split('_')
     .filter(Boolean)
@@ -55,18 +61,20 @@ export const isPathInsideDir = ({ dir, filePath }: { dir: string; filePath: stri
 export const getChainDirPath = ({
   outputDir,
   surveyName,
+  chainName,
   chainLabel,
   chainUuid,
 }: {
   outputDir?: string
   surveyName: string
+  chainName?: string | null
   chainLabel?: string | null
   chainUuid: string
 }): string => {
   if (!StringUtils.isNotBlank(outputDir)) {
     throw new Error('ANALYSIS_OUTPUT_DIR environment variable not set')
   }
-  const dirPath = path.resolve(outputDir, surveyName, getChainDirName({ chainLabel, chainUuid }))
+  const dirPath = path.resolve(outputDir, surveyName, getChainDirName({ chainName, chainLabel, chainUuid }))
   if (!isPathInsideDir({ dir: outputDir, filePath: dirPath })) {
     throw new Error('R project folder must be inside the analysis output folder')
   }

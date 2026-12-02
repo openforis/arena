@@ -6,6 +6,16 @@ const chainUuid = '3f2a9b1c-1234-4abc-8def-0123456789ab'
 const outputDir = path.resolve('/srv/arena/analysis')
 
 describe('R chain folder name', () => {
+  test('is the chain name when valid', () => {
+    expect(getChainDirName({ chainName: 'volume_calc', chainLabel: 'Volume', chainUuid })).toBe('volume_calc')
+  })
+
+  test('falls back to the label and a part of the uuid when the name is missing or not valid', () => {
+    for (const chainName of [null, undefined, '', '1abc', '../x', 'Volume']) {
+      expect(getChainDirName({ chainName, chainLabel: 'Volume', chainUuid })).toBe('volume_3f2a9b1c')
+    }
+  })
+
   test('keeps lowercase letters, digits and underscores of the label, plus a part of the uuid', () => {
     expect(getChainDirName({ chainLabel: 'Volume Calculation 2024', chainUuid })).toBe(
       'volume_calculation_2024_3f2a9b1c'

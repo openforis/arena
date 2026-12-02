@@ -342,6 +342,12 @@ export const TestId = {
     screenshotDone: 'map-screenshot-done',
     screenshotClose: 'map-screenshot-close',
   },
+  chainList: {
+    addBtn: 'chain-list-add-btn',
+  },
+  chainDetails: {
+    chainName: 'chain-name',
+  },
   metaItemCreateDialog: {
     addBtn: 'meta-item-create-dialog-add-btn',
     error: 'meta-item-create-dialog-error',

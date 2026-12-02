@@ -1002,6 +1002,12 @@ export default {
       info: '第2段階項目の属性の中から、第1段階テーブルと結合する属性を選択してください。その値は、前述の第1段階の結合属性と照合されます。',
     },
     formLabel: '処理チェーンのラベル',
+    formName: '処理チェーンの名前',
+    nameDuplicateNotSaved:
+      '名前「{{name}}」は別の処理チェーンで既に使用されているため、保存されていません。エディターを離れる前に変更してください。',
+    createChain: {
+      dialogTitle: '新しい処理チェーン',
+    },
     basic: '基本',
     records: '記録',
     recordsInStepCount: '{{step}}：{{recordsCount}}',
