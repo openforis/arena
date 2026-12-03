@@ -1,3 +1,5 @@
+import { AppInfos } from '@openforis/arena-core'
+
 import type { SystemDashboardCountryUsers } from '@common/systemDashboard/systemDashboardTypes'
 import * as User from '@core/user/user'
 import * as UserAccessRequest from '@core/user/userAccessRequest'
@@ -5,19 +7,40 @@ import { db, type DbClient } from '@server/db/db'
 
 const countryProp = UserAccessRequest.keysProps.country
 
+type CountUsersByCountryParams = {
+  activeWebUsersWindowMinutes: number
+  activeMobileUsersWindowMinutes: number
+}
+
+type CountUsersByCountryRow = {
+  country: string | null
+  users_count: string
+  active_users_count: string
+  active_web_users_count: string
+  active_mobile_users_count: string
+}
+
 /**
- * Counts the registered users and the active ones (with an open WebSocket connection) grouped by country.
+ * Counts the registered users and the active ones grouped by country.
  * The country comes from the user props or, when missing, from the user access request.
+ * Web users are active with an open WebSocket connection, mobile users when Arena Mobile refreshed its session recently.
  */
 export const countUsersByCountry = (
-  { activeUsersWindowMinutes }: { activeUsersWindowMinutes: number },
+  { activeWebUsersWindowMinutes, activeMobileUsersWindowMinutes }: CountUsersByCountryParams,
   client: DbClient = db
 ): Promise<SystemDashboardCountryUsers[]> =>
   client.map(
-    `WITH active_users AS (
+    `WITH active_web_users AS (
       SELECT DISTINCT user_uuid
       FROM connected_socket
-      WHERE (last_seen_at + $2 * INTERVAL '1 minute') > NOW() at time zone 'utc'
+      WHERE (last_seen_at + $/activeWebUsersWindowMinutes/ * INTERVAL '1 minute') > NOW() AT TIME ZONE 'UTC'
+    ),
+    -- refresh tokens of the web app have no app id
+    active_mobile_users AS (
+      SELECT DISTINCT user_uuid
+      FROM user_refresh_token
+      WHERE props #>> '{appInfo,appId}' <> $/webAppId/
+        AND (date_created + $/activeMobileUsersWindowMinutes/ * INTERVAL '1 minute') > NOW() AT TIME ZONE 'UTC'
     ),
     access_request_country AS (
       SELECT DISTINCT ON (email) email, NULLIF(props ->> '${countryProp}', '') AS country
@@ -27,21 +50,35 @@ export const countUsersByCountry = (
     users_country AS (
       SELECT
         COALESCE(NULLIF(u.props ->> '${countryProp}', ''), arc.country) AS country,
-        au.user_uuid IS NOT NULL AS active
+        awu.user_uuid IS NOT NULL AS active_web,
+        amu.user_uuid IS NOT NULL AS active_mobile
       FROM "user" u
       LEFT JOIN access_request_country arc ON arc.email = u.email
-      LEFT JOIN active_users au ON au.user_uuid = u.uuid
+      LEFT JOIN active_web_users awu ON awu.user_uuid = u.uuid
+      LEFT JOIN active_mobile_users amu ON amu.user_uuid = u.uuid
       -- invited users have not registered yet
-      WHERE u.status <> $1
+      WHERE u.status <> $/invitedStatus/
     )
-    SELECT country, COUNT(*) AS users_count, COUNT(*) FILTER (WHERE active) AS active_users_count
+    SELECT
+      country,
+      COUNT(*) AS users_count,
+      COUNT(*) FILTER (WHERE active_web OR active_mobile) AS active_users_count,
+      COUNT(*) FILTER (WHERE active_web) AS active_web_users_count,
+      COUNT(*) FILTER (WHERE active_mobile) AS active_mobile_users_count
     FROM users_country
     GROUP BY country
     ORDER BY users_count DESC`,
-    [User.userStatus.INVITED, activeUsersWindowMinutes],
-    (row: { country: string | null; users_count: string; active_users_count: string }) => ({
+    {
+      activeWebUsersWindowMinutes,
+      activeMobileUsersWindowMinutes,
+      webAppId: AppInfos.appIds.arena,
+      invitedStatus: User.userStatus.INVITED,
+    },
+    (row: CountUsersByCountryRow) => ({
       countryCode: row.country,
       usersCount: Number(row.users_count),
       activeUsersCount: Number(row.active_users_count),
+      activeWebUsersCount: Number(row.active_web_users_count),
+      activeMobileUsersCount: Number(row.active_mobile_users_count),
     })
   )

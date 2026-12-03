@@ -3,6 +3,8 @@ import type { SystemDashboardCountryUsers } from '@common/systemDashboard/system
 export type SystemDashboardSummary = {
   totalUsers: number
   activeUsers: number
+  activeWebUsers: number
+  activeMobileUsers: number
   totalCountries: number
   activeCountries: number
   usersWithoutCountry: number
@@ -15,13 +17,18 @@ export const summarizeUsersByCountry = (countries: SystemDashboardCountryUsers[]
   const summary: SystemDashboardSummary = {
     totalUsers: 0,
     activeUsers: 0,
+    activeWebUsers: 0,
+    activeMobileUsers: 0,
     totalCountries: 0,
     activeCountries: 0,
     usersWithoutCountry: 0,
   }
-  for (const { countryCode, usersCount, activeUsersCount } of countries) {
+  for (const country of countries) {
+    const { countryCode, usersCount, activeUsersCount } = country
     summary.totalUsers += usersCount
     summary.activeUsers += activeUsersCount
+    summary.activeWebUsers += country.activeWebUsersCount
+    summary.activeMobileUsers += country.activeMobileUsersCount
     if (countryCode) {
       summary.totalCountries += 1
       if (activeUsersCount > 0) summary.activeCountries += 1

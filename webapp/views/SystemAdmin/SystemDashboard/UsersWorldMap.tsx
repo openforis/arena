@@ -7,11 +7,8 @@ import { Countries } from '@core/countries'
 import { useI18n } from '@webapp/store/system'
 import { themeColors, withAlpha } from '@webapp/theme/tokens'
 
-// Natural Earth countries (true lon/lat), already served for the Equal Earth base layer
-const COUNTRIES_GEOJSON_URL = '/geo/natural-earth-equal-earth-eq2merc.geojson'
-// Natural Earth codes that differ from the ISO 3166-1 alpha-3 ones stored in the user props
-const naturalEarthCodeAliases: Record<string, string> = { SDS: 'SSD' }
-const excludedCodes = new Set(['ATA'])
+// light world map (scripts/generate-countries-small-geojson.ts): ISO 3166-1 alpha-3 code and marker position per country
+const COUNTRIES_GEOJSON_URL = '/geo/countries-small.geojson'
 
 const WIDTH = 960
 const HEIGHT = 440
@@ -19,63 +16,19 @@ const MIN_FILL_PERCENT = 20
 const MIN_MARKER_RADIUS = 3
 const MAX_MARKER_RADIUS = 16
 
-type CountryFeature = d3.ExtendedFeature<d3.GeoGeometryObjects, { admin: string }>
+type CountryFeature = d3.ExtendedFeature<d3.GeoGeometryObjects, { code: string; marker: [number, number] }>
 
 let countriesPromise: Promise<CountryFeature[]> | null = null
-
-// the simplified Natural Earth data has degenerate rings (less than 4 positions) that d3-geo can't draw
-const MIN_RING_POSITIONS = 4
-
-// d3-geo expects clockwise exterior rings: reverse the ones covering more than half of the sphere
-const rewindPolygon = (rings: number[][][]): number[][][] => {
-  const validRings = rings.filter((ring) => ring.length >= MIN_RING_POSITIONS)
-  if (validRings.length === 0) return validRings
-  const polygon = { type: 'Polygon', coordinates: validRings } as d3.GeoPermissibleObjects
-  return d3.geoArea(polygon) > 2 * Math.PI ? validRings.map((ring) => [...ring].reverse()) : validRings
-}
-
-const rewindFeature = (feature: CountryFeature): CountryFeature => {
-  const geometry = feature.geometry as { type: string; coordinates: unknown }
-  if (geometry.type === 'Polygon') {
-    return {
-      ...feature,
-      geometry: { type: 'Polygon', coordinates: rewindPolygon(geometry.coordinates as number[][][]) },
-    }
-  }
-  if (geometry.type === 'MultiPolygon') {
-    const coordinates = (geometry.coordinates as number[][][][]).map(rewindPolygon).filter((rings) => rings.length > 0)
-    return { ...feature, geometry: { type: 'MultiPolygon', coordinates } }
-  }
-  return feature
-}
 
 const fetchCountries = (): Promise<CountryFeature[]> => {
   countriesPromise ??= fetch(COUNTRIES_GEOJSON_URL)
     .then((response) => response.json())
-    .then((data: { features: CountryFeature[] }) =>
-      data.features.filter((feature) => !excludedCodes.has(feature.properties.admin)).map(rewindFeature)
-    )
+    .then((data: { features: CountryFeature[] }) => data.features)
     .catch((error) => {
       countriesPromise = null
       throw error
     })
   return countriesPromise
-}
-
-const getCountryCode = (feature: CountryFeature): string => {
-  const code = feature.properties.admin
-  return naturalEarthCodeAliases[code] ?? code
-}
-
-// centroid of the largest polygon, so that overseas territories don't move the marker away from the mainland
-const getMarkerCentroid = (feature: CountryFeature): [number, number] => {
-  const geometry = feature.geometry as { type: string; coordinates: unknown }
-  if (geometry.type !== 'MultiPolygon') return d3.geoCentroid(feature)
-  const polygons = (geometry.coordinates as number[][][][]).map(
-    (coordinates) => ({ type: 'Polygon', coordinates }) as d3.GeoPermissibleObjects
-  )
-  const largest = d3.greatest(polygons, (polygon) => d3.geoArea(polygon))
-  return d3.geoCentroid(largest)
 }
 
 const useCountryFeatures = () => {
@@ -120,9 +73,9 @@ export const UsersWorldMap = (props: UsersWorldMapProps) => {
   const countryPaths = useMemo(
     () =>
       (features ?? []).map((feature) => ({
-        code: getCountryCode(feature),
+        code: feature.properties.code,
         d: pathGenerator(feature) ?? '',
-        centroid: projection(getMarkerCentroid(feature)),
+        centroid: projection(feature.properties.marker),
       })),
     [features, pathGenerator, projection]
   )
@@ -151,6 +104,8 @@ export const UsersWorldMap = (props: UsersWorldMapProps) => {
       country: Countries.getCountryName({ code }),
       usersCount: stats?.usersCount ?? 0,
       activeUsersCount: stats?.activeUsersCount ?? 0,
+      webUsersCount: stats?.activeWebUsersCount ?? 0,
+      mobileUsersCount: stats?.activeMobileUsersCount ?? 0,
     })
   }
 

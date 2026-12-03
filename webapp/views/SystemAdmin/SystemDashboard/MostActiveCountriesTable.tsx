@@ -29,19 +29,23 @@ export const MostActiveCountriesTable = (props: MostActiveCountriesTableProps) =
     )
   }
   return (
-    <Table size="small" data-testid="system-dashboard-active-countries">
+    <Table size="small" data-testid="system-dashboard-active-countries" sx={{ '& th, & td': { px: 1 } }}>
       <TableHead>
         <TableRow>
           <TableCell>{i18n.t('systemDashboardView:countriesTable.country')}</TableCell>
           <TableCell align="right">{i18n.t('systemDashboardView:countriesTable.activeUsers')}</TableCell>
+          <TableCell align="right">{i18n.t('systemDashboardView:countriesTable.activeWebUsers')}</TableCell>
+          <TableCell align="right">{i18n.t('systemDashboardView:countriesTable.activeMobileUsers')}</TableCell>
           <TableCell align="right">{i18n.t('systemDashboardView:countriesTable.users')}</TableCell>
         </TableRow>
       </TableHead>
       <TableBody>
-        {countries.map(({ countryCode, usersCount, activeUsersCount }) => (
+        {countries.map(({ countryCode, usersCount, activeUsersCount, activeWebUsersCount, activeMobileUsersCount }) => (
           <TableRow key={countryCode}>
             <TableCell>{Countries.getCountryName({ code: countryCode as string })}</TableCell>
             <TableCell align="right">{activeUsersCount}</TableCell>
+            <TableCell align="right">{activeWebUsersCount}</TableCell>
+            <TableCell align="right">{activeMobileUsersCount}</TableCell>
             <TableCell align="right">{usersCount}</TableCell>
           </TableRow>
         ))}

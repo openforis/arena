@@ -38,7 +38,10 @@ const SystemDashboard = () => {
         <Box sx={infoTextSx}>
           {i18n.t('systemDashboardView:lastUpdate', { time: new Date(stats.dateGenerated).toLocaleTimeString() })}
           {' · '}
-          {i18n.t('systemDashboardView:activeUsersInfo', { minutes: stats.activeUsersWindowMinutes })}
+          {i18n.t('systemDashboardView:activeUsersInfo', {
+            webMinutes: stats.activeWebUsersWindowMinutes,
+            mobileMinutes: stats.activeMobileUsersWindowMinutes,
+          })}
         </Box>
         <Button
           iconName="refresh"
@@ -56,7 +59,14 @@ const SystemDashboard = () => {
           titleKey="systemDashboardView:kpi.activeUsers"
           value={summary.activeUsers}
           accent="activeUsers"
-        />
+        >
+          <Box sx={infoTextSx} data-testid="system-dashboard-active-users-detail">
+            {i18n.t('systemDashboardView:kpi.activeUsersDetail', {
+              webUsersCount: summary.activeWebUsers,
+              mobileUsersCount: summary.activeMobileUsers,
+            })}
+          </Box>
+        </DashboardKpiCard>
         <DashboardKpiCard
           titleKey="systemDashboardView:kpi.totalCountries"
           value={summary.totalCountries}
@@ -70,7 +80,7 @@ const SystemDashboard = () => {
       </Box>
 
       <Box sx={{ display: 'flex', flexWrap: 'wrap', gap: 2, alignItems: 'flex-start' }}>
-        <Box sx={{ flex: '3 1 600px', minWidth: 0 }}>
+        <Box sx={{ flex: '2 1 600px', minWidth: 0 }}>
           <DashboardSection titleKey="systemDashboardView:usersMap.title">
             <UsersWorldMap countries={countries} />
             {summary.usersWithoutCountry > 0 && (
@@ -80,7 +90,7 @@ const SystemDashboard = () => {
             )}
           </DashboardSection>
         </Box>
-        <Box sx={{ flex: '1 1 280px', minWidth: 0 }}>
+        <Box sx={{ flex: '1 1 400px', minWidth: 0 }}>
           <DashboardSection titleKey="systemDashboardView:countriesTable.title">
             <MostActiveCountriesTable countries={mostActiveCountries} />
           </DashboardSection>
