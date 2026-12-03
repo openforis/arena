@@ -2,6 +2,7 @@
 
 // icons stay in a column as wide as the collapsed sidebar: they don't move when the sidebar is expanded
 $sidebarIconColumnWidth: $sidebarWidthClosed;
+$sidebarLabelPaddingRight: 12px;
 
 .sidebar {
   .MuiDrawer-paper {
@@ -50,14 +51,23 @@ $sidebarIconColumnWidth: $sidebarWidthClosed;
 
   .MuiListItemText-root {
     margin: 0;
-    white-space: nowrap;
+    // as wide as in the expanded sidebar: labels don't reflow while the sidebar width is animated
+    min-width: $sidebarWidthOpened - $sidebarIconColumnWidth - $sidebarLabelPaddingRight;
+  }
+
+  // long labels wrap into 2 lines at most
+  .MuiListItemText-primary {
+    display: -webkit-box;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 2;
+    line-clamp: 2;
     overflow: hidden;
-    text-overflow: ellipsis;
+    overflow-wrap: break-word;
   }
 
   .sidebar__module-btn,
   .sidebar__section-header {
-    padding: 12px 0;
+    padding: 12px $sidebarLabelPaddingRight 12px 0;
 
     .MuiListItemText-primary {
       font-size: 0.8rem;
@@ -100,7 +110,7 @@ $sidebarIconColumnWidth: $sidebarWidthClosed;
   }
 
   .sidebar__module-child-btn {
-    padding: 6px 12px 6px $sidebarIconColumnWidth;
+    padding: 6px $sidebarLabelPaddingRight 6px $sidebarIconColumnWidth;
 
     .MuiListItemText-primary {
       font-size: 0.85rem;
