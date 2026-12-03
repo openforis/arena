@@ -16,6 +16,7 @@ import nodeDefEdit from './nodeDefEdit'
 import surveyCompareView from './surveyCompareView'
 import surveyCreate from './surveyCreate'
 import surveyForm from './surveyForm'
+import systemDashboardView from './systemDashboardView'
 import systemLogsView from './systemLogsView'
 import user2FADevice from './user2FADevice'
 import userAiSettings from './userAiSettings'
@@ -42,6 +43,7 @@ export default {
   surveyCreate,
   surveyCompareView,
   surveyForm,
+  systemDashboardView,
   systemLogsView,
   userAiSettings,
   user2FADevice,
