@@ -59,7 +59,6 @@ const uiLibraryWrapperFiles = [
   'webapp/components/form/Chip.tsx',
   'webapp/components/form/DateTimeInput/**',
   'webapp/components/form/Input/Input.tsx',
-  'webapp/components/form/NativeSelect.tsx',
   'webapp/components/form/SimpleTextInput.tsx',
 ]
 

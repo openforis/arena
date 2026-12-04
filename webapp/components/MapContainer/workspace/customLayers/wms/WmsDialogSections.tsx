@@ -8,7 +8,7 @@ import {
   type MapImageFormat,
 } from '@core/map/customLayers/mapCustomLayer'
 import Checkbox from '@webapp/components/form/Checkbox'
-import { NativeSelect } from '@webapp/components/form/NativeSelect'
+import Dropdown from '@webapp/components/form/Dropdown'
 import { SimpleTextInput } from '@webapp/components/form/SimpleTextInput'
 import {
   getSummary,
@@ -128,6 +128,7 @@ export const WmsDisplayFields = ({
 }: SectionProps & { formats: MapImageFormat[] }): React.ReactElement => {
   const t = useI18nT()
   const single = isSingleLayer(state)
+  const formatItems = formats.map((format) => ({ value: format, label: t(formatLabelKeys[format]) }))
   return (
     <div className="map-wms-dialog__fields">
       <SimpleTextInput
@@ -140,11 +141,13 @@ export const WmsDisplayFields = ({
         testId={TestId.mapWorkspace.wmsNameInput}
       />
       {formats.length > 0 && (
-        <NativeSelect
-          label={t('mapWorkspace.wms.imageFormat')}
-          value={state.format}
-          onChange={(format) => dispatch({ type: 'setFormat', format: format as MapImageFormat })}
-          options={formats.map((format) => ({ value: format, label: t(formatLabelKeys[format]) }))}
+        <Dropdown
+          clearable={false}
+          items={formatItems}
+          label="mapWorkspace.wms.imageFormat"
+          onChange={(item) => dispatch({ type: 'setFormat', format: item.value as MapImageFormat })}
+          searchable={false}
+          selection={formatItems.find((item) => item.value === state.format)}
         />
       )}
       <div className="map-wms-dialog__opacity">
