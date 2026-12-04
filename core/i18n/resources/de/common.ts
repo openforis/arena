@@ -405,6 +405,7 @@ Erneut versuchen?`,
     message_other: '$t(common.messages)',
 
     systemAdmin: 'Systemverwaltung',
+    systemDashboard: 'Dashboard',
     jobMonitor: 'Auftragsüberwachung',
     systemLogs: 'Systemprotokolle',
     authProviders: 'Anmeldeanbieter',

@@ -1,11 +1,14 @@
 import DescriptionOutlined from '@mui/icons-material/DescriptionOutlined'
 import GroupOutlined from '@mui/icons-material/GroupOutlined'
+import PersonPinCircleOutlined from '@mui/icons-material/PersonPinCircleOutlined'
+import PublicOutlined from '@mui/icons-material/PublicOutlined'
 import StorageOutlined from '@mui/icons-material/StorageOutlined'
 import type { ElementType } from 'react'
 
 import { themeColors } from '@webapp/theme/tokens'
 
-export type DashboardAccentKind = 'records' | 'contributors' | 'storage'
+export type DashboardAccentKind =
+  'records' | 'contributors' | 'storage' | 'users' | 'activeUsers' | 'countries' | 'activeCountries'
 
 export type DashboardAccent = {
   color: string
@@ -16,6 +19,10 @@ const ACCENTS: Record<DashboardAccentKind, DashboardAccent> = {
   records: { color: themeColors.primary, Icon: DescriptionOutlined },
   contributors: { color: themeColors.success, Icon: GroupOutlined },
   storage: { color: themeColors.warning, Icon: StorageOutlined },
+  users: { color: themeColors.primary, Icon: GroupOutlined },
+  activeUsers: { color: themeColors.success, Icon: PersonPinCircleOutlined },
+  countries: { color: themeColors.primary, Icon: PublicOutlined },
+  activeCountries: { color: themeColors.success, Icon: PublicOutlined },
 }
 
 /**

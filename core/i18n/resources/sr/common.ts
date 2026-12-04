@@ -432,6 +432,7 @@ Pokušati ponovo?`,
     message_other: '$t(common.messages)',
 
     systemAdmin: 'Administracija sistema',
+    systemDashboard: 'Kontrolna tabla',
     jobMonitor: 'Nadzor zadataka',
     systemLogs: 'Sistemski dnevnici',
     authProviders: 'Provajderi za prijavu',
