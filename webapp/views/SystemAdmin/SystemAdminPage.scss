@@ -1,0 +1,33 @@
+@use '~@webapp/style/vars' as *;
+
+// layout of the system admin pages made of dashboard sections (dashboard, statistics)
+.system-admin-page {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  padding: 1rem;
+  overflow: auto;
+}
+
+.system-admin-page__header {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+}
+
+.system-admin-page__info {
+  font-size: 0.8rem;
+  color: $colorOnSurfaceVariant;
+}
+
+.system-admin-page__row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1rem;
+  align-items: flex-start;
+}
+
+.system-admin-page__empty {
+  font-size: 0.9rem;
+  color: $colorOnSurfaceVariant;
+}
