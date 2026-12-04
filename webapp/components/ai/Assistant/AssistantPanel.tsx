@@ -1,13 +1,13 @@
 import './Assistant.scss'
 
 import React, { useCallback, useEffect, useRef } from 'react'
-import MoreHorizIcon from '@mui/icons-material/MoreHoriz'
 import { useNavigate } from 'react-router'
 
 import type { AssistantSuggestion } from '@webapp/ai/suggestions/types'
 import { appModuleUri, userModules } from '@webapp/app/appModules'
 import { AiNotAvailable } from '@webapp/components/ai/AiNotAvailable'
 import { useRovingFocus } from '@webapp/components/ai/hooks/useRovingFocus'
+import { AppIcon } from '@webapp/components/AppIcon'
 import { ButtonIconAdd, ButtonIconClose, ButtonMenu } from '@webapp/components/buttons'
 import { useConfirm, useNotifyError } from '@webapp/components/hooks'
 import { useI18nT } from '@webapp/store/system'
@@ -102,7 +102,7 @@ const AssistantMenu = ({ api }: { api: AssistantConversationApi }) => {
     <ButtonMenu
       className="btn-s"
       disabled={api.busy}
-      icon={<MoreHorizIcon style={{ fontSize: 22 }} />}
+      icon={<AppIcon name="moreHoriz" size={19} />}
       items={[
         {
           key: 'aiSettings',

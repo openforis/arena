@@ -1,5 +1,4 @@
 import { useId, useState } from 'react'
-import { Tooltip } from '@mui/material'
 
 import {
   AI_ACCESS_LEVELS,
@@ -8,6 +7,7 @@ import {
 } from '@common/ai/accessLevel'
 import { useRovingFocus } from '@webapp/components/ai/hooks/useRovingFocus'
 import { Fieldset } from '@webapp/components/Fieldset'
+import { TooltipBase } from '@webapp/components/ui'
 import { useI18n } from '@webapp/store/system'
 import { TestId } from '@webapp/utils/testId'
 
@@ -146,7 +146,7 @@ const FeatureChip = ({
       >
         {label}
       </button>
-      <Tooltip title={description} describeChild>
+      <TooltipBase title={description} describeChild>
         {/* a button (toggletip): focusable, so the tooltip opens from the keyboard too */}
         <button
           type="button"
@@ -156,7 +156,7 @@ const FeatureChip = ({
         >
           i
         </button>
-      </Tooltip>
+      </TooltipBase>
     </span>
   )
 }

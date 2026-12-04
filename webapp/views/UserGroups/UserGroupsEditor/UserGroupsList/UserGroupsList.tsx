@@ -1,7 +1,6 @@
 import './UserGroupsList.scss'
 
 import React, { useCallback, useMemo } from 'react'
-import { GridColDef } from '@mui/x-data-grid'
 import { useNavigate } from 'react-router'
 
 import { ArenaUserGroup } from '@openforis/arena-core'
@@ -9,7 +8,7 @@ import { ArenaUserGroup } from '@openforis/arena-core'
 import * as UserGroup from '@core/user/userGroup/userGroup'
 import { appModuleUri, userModules } from '@webapp/app/appModules'
 import { ButtonIconEdit } from '@webapp/components/buttons'
-import { DataGrid } from '@webapp/components/DataGrid'
+import { DataGrid, type DataGridColumn } from '@webapp/components/DataGrid'
 import LoadingBar from '@webapp/components/LoadingBar'
 import { useSurveyPreferredLang } from '@webapp/store/survey'
 import { useI18n } from '@webapp/store/system'
@@ -38,7 +37,7 @@ const UserGroupsList = (): React.ReactElement => {
     [navigate]
   )
 
-  const columns: GridColDef[] = useMemo(
+  const columns: DataGridColumn[] = useMemo(
     () => [
       {
         field: 'name',

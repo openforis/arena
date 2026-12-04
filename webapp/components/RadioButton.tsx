@@ -10,10 +10,14 @@ type Props = {
   value: string
   disabled?: boolean
   onClick?: () => void
+  size?: 'small' | 'medium'
+  testId?: string
 }
 
 export const RadioButton = (props: Props) => {
-  const { autoFocus, checked, label, labelParams, value, disabled, onClick } = props
+  const { autoFocus, checked, label, labelParams, value, disabled, onClick, size, testId } = props
+  // a variable, not a literal: the input slot type has no data-* attributes
+  const input = testId ? { 'data-testid': testId } : undefined
 
   const i18n = useI18n()
 
@@ -21,7 +25,16 @@ export const RadioButton = (props: Props) => {
     <FormControlLabel
       className="radio-button-group-item"
       value={value}
-      control={<Radio autoFocus={autoFocus} checked={checked} disabled={disabled} onClick={onClick} />}
+      control={
+        <Radio
+          autoFocus={autoFocus}
+          checked={checked}
+          disabled={disabled}
+          onClick={onClick}
+          size={size}
+          slotProps={{ input }}
+        />
+      }
       label={i18n.t(label, labelParams)}
     />
   )

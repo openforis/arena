@@ -1,5 +1,4 @@
 import { useMemo, useState } from 'react'
-import { Box } from '@mui/material'
 
 import type { ArenaAnyNodeDef, ArenaRecord } from '@openforis/arena-core'
 
@@ -20,6 +19,7 @@ import { FormItem } from '@webapp/components/form/Input'
 import { useOnValueChange } from '@webapp/components/hooks'
 import { Modal, ModalBody, ModalFooter } from '@webapp/components/Modal'
 import { RadioButtonGroup } from '@webapp/components/RadioButtonGroup'
+import { Box } from '@webapp/components/ui'
 import { getRecordPrintableExportUrl } from '@webapp/service/api/data/recordPrintableExportUrl'
 import { useSurvey, useSurveyId, useSurveyPreferredLang } from '@webapp/store/survey'
 import { useI18n } from '@webapp/store/system'

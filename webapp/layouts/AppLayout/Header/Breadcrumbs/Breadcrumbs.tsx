@@ -1,13 +1,11 @@
 import './Breadcrumbs.scss'
 
 import { useCallback, useEffect, useRef, useState } from 'react'
-import MuiBreadcrumbs from '@mui/material/Breadcrumbs'
-import MuiLink from '@mui/material/Link'
-import Typography from '@mui/material/Typography'
 import { Link, useLocation } from 'react-router'
 
 import * as AppModules from '@webapp/app/appModules'
 import { homeModules } from '@webapp/app/appModules'
+import { Breadcrumbs as BreadcrumbsBase, TextLink, Typography } from '@webapp/components/ui'
 import { useIsSurveyDirty } from '@webapp/store/survey'
 import { useI18n } from '@webapp/store/system'
 import { computeBreadcrumbsMaxItems } from '@webapp/utils/breadcrumbsUtils'
@@ -23,7 +21,7 @@ const CRUMB_MIN_WIDTH_PX = 60
 
 /**
  * App-level breadcrumb navigation bar.
- * Uses MUI Breadcrumbs with a ResizeObserver-driven maxItems so crumbs
+ * Uses the generic Breadcrumbs with a ResizeObserver-driven maxItems so crumbs
  * never overflow their container regardless of label length or screen size.
  *
  * @returns {React.ReactElement} The rendered breadcrumb bar.
@@ -94,17 +92,17 @@ export const Breadcrumbs = () => {
       )
     }
     return (
-      <MuiLink key={key} component={Link} to={uri} underline="hover" color="inherit" variant="body2" noWrap>
+      <TextLink key={key} component={Link} to={uri} underline="hover" color="inherit" variant="body2" noWrap>
         {label}
-      </MuiLink>
+      </TextLink>
     )
   }
 
   return (
     <div ref={containerRef} className="breadcrumbs">
-      <MuiBreadcrumbs maxItems={maxItems} itemsBeforeCollapse={1} itemsAfterCollapse={1} aria-label="breadcrumb">
+      <BreadcrumbsBase maxItems={maxItems} itemsBeforeCollapse={1} itemsAfterCollapse={1} aria-label="breadcrumb">
         {crumbs.map(renderCrumb)}
-      </MuiBreadcrumbs>
+      </BreadcrumbsBase>
     </div>
   )
 }

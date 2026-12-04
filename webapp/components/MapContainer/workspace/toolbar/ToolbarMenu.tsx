@@ -1,9 +1,10 @@
 import { useCallback, useId, useState } from 'react'
-import { Button, Menu } from '@mui/material'
 import classNames from 'classnames'
 import type { ReactElement, ReactNode } from 'react'
 
 import { AppIcon, IconName } from '@webapp/components/AppIcon'
+import { Button } from '@webapp/components/buttons'
+import { Menu } from '@webapp/components/ui'
 import { useI18nT } from '@webapp/store/system'
 import { TestId } from '@webapp/utils/testId'
 import { useMapWorkspace } from '../MapWorkspaceContext'
@@ -53,6 +54,7 @@ export const ToolbarMenu = ({ menuKey, labelKey, iconName, children }: ToolbarMe
   return (
     <>
       <Button
+        variant="text"
         className={classNames('map-toolbar__menu-button', { 'map-toolbar__menu-button--open': open })}
         aria-haspopup="menu"
         aria-expanded={open}

@@ -224,6 +224,14 @@ Most domain types are (or should be) defined in `@openforis/arena-core` (e.g. `A
 **Cognitive complexity:**
 Keep the cognitive complexity of every function at 15 or below (SonarCloud rule). Split complex logic into small helper functions, use early returns, and avoid deeply nested conditions/loops.
 
+**UI library only through wrapper components:**
+Never import `@mui/*` (MUI, MUI X, Material icons) outside the wrapper components, so that the UI library can be
+replaced by changing only them: use the house components in `webapp/components` (`Button`, `Modal`, `Checkbox`,
+`DataGrid`, `AppIcon`...), the generic primitives in `@webapp/components/ui` (`Box`, `Typography`, `IconButton`,
+`TooltipBase`, `Menu`, `Dialog`...), and wrap any missing component there. ESLint (`no-restricted-imports`) enforces
+it: the files allowed to use MUI are listed in `uiLibraryWrapperFiles` of `eslint.config.mts`. See
+`docs/webapp-conventions.md` ("House components").
+
 **Colors and themes:**
 Never hard-code colors. Use the semantic theme tokens (Material Design 3 naming: `primary`, `onPrimary`, `primaryContainer`, `secondary`, `background`, `surface`, `onSurface`, `outline`, `error`, ...):
 

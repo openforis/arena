@@ -1,7 +1,8 @@
 import './ButtonIconExpandToggle.scss'
 
-import ExpandMore from '@mui/icons-material/ExpandMore'
 import classNames from 'classnames'
+
+import { AppIcon } from '../AppIcon'
 
 import { Button, ButtonProps } from './Button'
 
@@ -22,7 +23,7 @@ export const ButtonIconExpandToggle = (props: Props) => {
       {...otherProps}
       aria-expanded={expanded}
       className={classNames('btn-expand-toggle', { 'btn-expand-toggle--expanded': expanded }, className)}
-      icon={<ExpandMore className="btn-expand-toggle__icon" />}
+      icon={<AppIcon className="btn-expand-toggle__icon" name="expandMore" />}
       size={size}
       title={expanded ? 'common.collapse' : 'common.expand'}
       variant="text"

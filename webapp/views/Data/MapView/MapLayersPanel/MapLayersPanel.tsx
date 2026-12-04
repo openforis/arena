@@ -1,20 +1,20 @@
 import React, { FC, useCallback, useEffect, useMemo, useRef, useState } from 'react'
+
+import { SortOrder } from '@core/sortOrder'
+import { AppIcon } from '@webapp/components/AppIcon'
+import { useMapWorkspace } from '@webapp/components/MapContainer/workspace/MapWorkspaceContext'
 import {
-  Accordion,
-  AccordionDetails,
-  AccordionSummary,
+  AccordionBase,
+  AccordionBaseDetails,
+  AccordionBaseSummary,
   Box,
   IconButton,
   List,
   ListItemButton,
   ListItemText,
-  Tooltip,
+  TooltipBase,
   Typography,
-} from '@mui/material'
-
-import { SortOrder } from '@core/sortOrder'
-import { AppIcon } from '@webapp/components/AppIcon'
-import { useMapWorkspace } from '@webapp/components/MapContainer/workspace/MapWorkspaceContext'
+} from '@webapp/components/ui'
 import { useI18n } from '@webapp/store/system'
 import { themeColors, withAlpha } from '@webapp/theme/tokens'
 
@@ -92,7 +92,7 @@ const SortButton: FC<SortButtonProps> = ({ sortOrder, onClick }) => {
   const tooltipKey = tooltipKeyBySortOrder[sortOrder]
   const iconName = sortOrder === SortOrder.desc ? 'sortDesc' : 'sortAsc'
   return (
-    <Tooltip title={i18n.t(tooltipKey)} placement="right" slotProps={{ popper: { container: portalContainer } }}>
+    <TooltipBase title={i18n.t(tooltipKey)} placement="right" slotProps={{ popper: { container: portalContainer } }}>
       <IconButton
         size="small"
         onClick={onClick}
@@ -111,7 +111,7 @@ const SortButton: FC<SortButtonProps> = ({ sortOrder, onClick }) => {
           {i18n.t('common.sort')}
         </Typography>
       </IconButton>
-    </Tooltip>
+    </TooltipBase>
   )
 }
 
@@ -204,7 +204,7 @@ const LayerAccordion: FC<LayerAccordionProps> = ({
   )
 
   return (
-    <Accordion
+    <AccordionBase
       component="li"
       expanded={isExpanded}
       onChange={isSingleLayer ? undefined : onToggleExpand}
@@ -227,7 +227,7 @@ const LayerAccordion: FC<LayerAccordionProps> = ({
         '&:before': { display: 'none' },
       }}
     >
-      <AccordionSummary
+      <AccordionBaseSummary
         expandIcon={isSingleLayer ? null : <AppIcon name="arrowDown" size={14} />}
         sx={{
           bgcolor: themeColors.secondaryContainer,
@@ -249,8 +249,8 @@ const LayerAccordion: FC<LayerAccordionProps> = ({
           </Typography>
           <SortButton sortOrder={sortOrder} onClick={handleSortToggle} />
         </Box>
-      </AccordionSummary>
-      <AccordionDetails sx={{ display: 'flex', flexDirection: 'column', flex: 1, minHeight: 0, p: 0 }}>
+      </AccordionBaseSummary>
+      <AccordionBaseDetails sx={{ display: 'flex', flexDirection: 'column', flex: 1, minHeight: 0, p: 0 }}>
         <Box ref={containerRef} sx={{ flex: 1, minHeight: 0, overflowY: 'auto' }} onScroll={onScroll}>
           <Box sx={{ height: totalHeight, position: 'relative' }}>
             <List dense disablePadding sx={{ position: 'absolute', top: startIndex * ITEM_HEIGHT, width: '100%' }}>
@@ -265,8 +265,8 @@ const LayerAccordion: FC<LayerAccordionProps> = ({
             </List>
           </Box>
         </Box>
-      </AccordionDetails>
-    </Accordion>
+      </AccordionBaseDetails>
+    </AccordionBase>
   )
 }
 
