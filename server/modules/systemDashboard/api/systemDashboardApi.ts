@@ -14,30 +14,18 @@ export const init = (app: Router) => {
     res.json(await SystemDashboardService.fetchUsersStats())
   })
 
-  app.get('/admin/dashboard/statistics', AuthMiddleware.requireAdminPermission, async (_req, res, next) => {
-    try {
-      res.json(await SystemStatisticsService.fetchStatistics())
-    } catch (error) {
-      next(error)
-    }
+  app.get('/admin/dashboard/statistics', AuthMiddleware.requireAdminPermission, async (_req, res) => {
+    res.json(await SystemStatisticsService.fetchStatistics())
   })
 
-  app.get('/admin/user-activity', AuthMiddleware.requireAdminPermission, async (req, res, next) => {
-    try {
-      const { offset, limit, search, sortBy, sortOrder } = Request.getParams(req)
-      const list = await SystemStatisticsService.fetchUserActivity({ offset, limit, search, sortBy, sortOrder })
-      res.json({ list })
-    } catch (error) {
-      next(error)
-    }
+  app.get('/admin/user-activity', AuthMiddleware.requireAdminPermission, async (req, res) => {
+    const { offset, limit, search, sortBy, sortOrder } = Request.getParams(req)
+    const list = await SystemStatisticsService.fetchUserActivity({ offset, limit, search, sortBy, sortOrder })
+    res.json({ list })
   })
 
-  app.get('/admin/user-activity/count', AuthMiddleware.requireAdminPermission, async (req, res, next) => {
-    try {
-      const { search } = Request.getParams(req)
-      res.json({ count: await SystemStatisticsService.countUserActivity({ search }) })
-    } catch (error) {
-      next(error)
-    }
+  app.get('/admin/user-activity/count', AuthMiddleware.requireAdminPermission, async (req, res) => {
+    const { search } = Request.getParams(req)
+    res.json({ count: await SystemStatisticsService.countUserActivity({ search }) })
   })
 }
