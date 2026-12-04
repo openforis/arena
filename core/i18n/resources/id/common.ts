@@ -403,6 +403,7 @@ Coba lagi?`,
     message_other: '$t(common.messages)',
 
     systemAdmin: 'Administrasi Sistem',
+    systemDashboard: 'Dasbor',
     jobMonitor: 'Pemantau Tugas',
     systemLogs: 'Log Sistem',
     authProviders: 'Penyedia Login',

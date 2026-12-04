@@ -7,12 +7,17 @@ import SystemLogs from '../SystemLogs'
 
 import AuthProviderEdit from './AuthProviders/AuthProviderEdit'
 import AuthProvidersList from './AuthProviders/AuthProvidersList'
+import SystemDashboard from './SystemDashboard'
 
 const SystemAdmin = () => (
   <ModuleSwitch
     moduleRoot={appModules.systemAdmin}
-    moduleDefault={systemAdminModules.jobMonitor}
+    moduleDefault={systemAdminModules.dashboard}
     modules={[
+      {
+        component: SystemDashboard,
+        path: systemAdminModules.dashboard.path,
+      },
       {
         component: JobsMonitor,
         path: systemAdminModules.jobMonitor.path,
