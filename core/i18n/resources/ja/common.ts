@@ -400,6 +400,7 @@ export default {
     message_other: '$t(common.messages)',
 
     systemAdmin: 'システム管理',
+    systemDashboard: 'ダッシュボード',
     jobMonitor: 'ジョブモニター',
     systemLogs: 'システムログ',
     authProviders: 'ログインプロバイダー',

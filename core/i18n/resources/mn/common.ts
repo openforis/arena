@@ -404,6 +404,7 @@ export default {
     message_other: '$t(common.messages)',
 
     systemAdmin: 'Системийн удирдлага',
+    systemDashboard: 'Хяналтын самбар',
     jobMonitor: 'Ажлын хяналт',
     systemLogs: 'Системийн бүртгэл',
     authProviders: 'Нэвтрэх үйлчилгээ үзүүлэгчид',

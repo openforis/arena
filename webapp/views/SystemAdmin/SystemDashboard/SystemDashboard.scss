@@ -1,0 +1,52 @@
+@use '~@webapp/style/vars' as *;
+
+.system-dashboard__map-column {
+  flex: 2 1 600px;
+  min-width: 0;
+}
+
+.system-dashboard__table-column {
+  flex: 1 1 400px;
+  min-width: 0;
+}
+
+// world map
+.users-world-map {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+
+  svg {
+    display: block;
+    width: 100%;
+    height: auto;
+  }
+}
+
+.users-world-map__legend {
+  display: flex;
+  gap: 1.5rem;
+  align-items: center;
+  font-size: 0.8rem;
+  color: $colorOnSurfaceVariant;
+}
+
+.users-world-map__legend-item {
+  display: flex;
+  gap: 0.5rem;
+  align-items: center;
+}
+
+.users-world-map__legend-users {
+  display: inline-block;
+  width: 48px;
+  height: 10px;
+  border-radius: 2px;
+}
+
+.users-world-map__legend-active-users {
+  display: inline-block;
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+}

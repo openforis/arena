@@ -406,6 +406,7 @@ Réessayer ?`,
     message_other: '$t(common.messages)',
 
     systemAdmin: 'Administration du système',
+    systemDashboard: 'Tableau de bord',
     jobMonitor: 'Moniteur des tâches',
     systemLogs: 'Journaux système',
     authProviders: 'Fournisseurs de connexion',
