@@ -31,6 +31,7 @@ type Props<R extends object> = {
   exportFileName?: string
   getRowClassName?: (params: GridRowClassNameParams) => string
   getRowId?: GridRowIdGetter
+  hideFooter?: boolean // short lists: no footer (row count, pagination)
   hideFooterPagination?: boolean
   initialState?: GridInitialState
   isRowOpenable?: (row: R) => boolean
@@ -63,6 +64,7 @@ const DataGrid = <R extends object>(props: Props<R>) => {
     exportFileName,
     getRowClassName: getRowClassNameProp,
     getRowId,
+    hideFooter = false,
     hideFooterPagination = false,
     initialState,
     isRowOpenable,
@@ -117,6 +119,7 @@ const DataGrid = <R extends object>(props: Props<R>) => {
       getRowClassName={getRowClassName}
       getRowHeight={getRowHeight}
       getRowId={getRowId}
+      hideFooter={hideFooter}
       hideFooterPagination={hideFooterPagination}
       initialState={initialState}
       isRowSelectable={isRowSelectable}

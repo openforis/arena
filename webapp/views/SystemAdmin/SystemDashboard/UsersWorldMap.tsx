@@ -1,5 +1,4 @@
 import { useEffect, useMemo, useState } from 'react'
-import Box from '@mui/material/Box'
 import * as d3 from 'd3'
 
 import type { SystemDashboardCountryUsers } from '@common/systemDashboard/systemDashboardTypes'
@@ -15,6 +14,7 @@ const HEIGHT = 440
 const MIN_FILL_PERCENT = 20
 const MIN_MARKER_RADIUS = 3
 const MAX_MARKER_RADIUS = 16
+const markerFill = withAlpha(themeColors.success, 0.7)
 
 type CountryFeature = d3.ExtendedFeature<d3.GeoGeometryObjects, { code: string; marker: [number, number] }>
 
@@ -110,14 +110,12 @@ export const UsersWorldMap = (props: UsersWorldMapProps) => {
   }
 
   return (
-    <Box sx={{ display: 'flex', flexDirection: 'column', gap: 1 }}>
-      <Box
-        component="svg"
+    <div className="users-world-map">
+      <svg
         viewBox={`0 0 ${WIDTH} ${HEIGHT}`}
         role="img"
         aria-label={i18n.t('systemDashboardView:usersMap.title')}
         data-testid="system-dashboard-users-map"
-        sx={{ width: '100%', height: 'auto', display: 'block' }}
       >
         <path d={pathGenerator({ type: 'Sphere' }) ?? ''} style={{ fill: themeColors.background }} />
         {countryPaths.map(({ code, d }, index) => (
@@ -144,7 +142,7 @@ export const UsersWorldMap = (props: UsersWorldMapProps) => {
               cy={centroid[1]}
               r={radiusScale(activeUsersCount)}
               style={{
-                fill: withAlpha(themeColors.success, 0.7),
+                fill: markerFill,
                 stroke: themeColors.onSuccessContainer,
                 strokeWidth: 1,
               }}
@@ -153,44 +151,32 @@ export const UsersWorldMap = (props: UsersWorldMapProps) => {
             </circle>
           )
         })}
-      </Box>
+      </svg>
       <UsersWorldMapLegend />
-    </Box>
+    </div>
   )
 }
-
-const legendSwatchSx = { display: 'inline-block', width: 48, height: 10, borderRadius: '2px' }
 
 const UsersWorldMapLegend = () => {
   const i18n = useI18n()
   return (
-    <Box
-      sx={{ display: 'flex', gap: 3, alignItems: 'center', fontSize: '0.8rem', color: themeColors.onSurfaceVariant }}
-    >
-      <Box sx={{ display: 'flex', gap: 1, alignItems: 'center' }}>
-        <Box
-          component="span"
-          sx={{
-            ...legendSwatchSx,
+    <div className="users-world-map__legend">
+      <div className="users-world-map__legend-item">
+        <span
+          className="users-world-map__legend-users"
+          style={{
             background: `linear-gradient(to right, color-mix(in srgb, ${themeColors.primary} ${MIN_FILL_PERCENT}%, ${themeColors.primaryContainerLow}), ${themeColors.primary})`,
           }}
         />
         {i18n.t('systemDashboardView:usersMap.legendUsers')}
-      </Box>
-      <Box sx={{ display: 'flex', gap: 1, alignItems: 'center' }}>
-        <Box
-          component="span"
-          sx={{
-            display: 'inline-block',
-            width: 12,
-            height: 12,
-            borderRadius: '50%',
-            bgcolor: withAlpha(themeColors.success, 0.7),
-            border: `1px solid ${themeColors.onSuccessContainer}`,
-          }}
+      </div>
+      <div className="users-world-map__legend-item">
+        <span
+          className="users-world-map__legend-active-users"
+          style={{ background: markerFill, border: `1px solid ${themeColors.onSuccessContainer}` }}
         />
         {i18n.t('systemDashboardView:usersMap.legendActiveUsers')}
-      </Box>
-    </Box>
+      </div>
+    </div>
   )
 }

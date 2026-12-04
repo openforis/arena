@@ -1,18 +1,22 @@
-import Box from '@mui/material/Box'
-import Table from '@mui/material/Table'
-import TableBody from '@mui/material/TableBody'
-import TableCell from '@mui/material/TableCell'
-import TableHead from '@mui/material/TableHead'
-import TableRow from '@mui/material/TableRow'
+import { useMemo } from 'react'
+import type { GridColDef } from '@mui/x-data-grid'
 
 import type { SystemDashboardCountryUsers } from '@common/systemDashboard/systemDashboardTypes'
 import { Countries } from '@core/countries'
+import { DataGrid } from '@webapp/components/DataGrid'
 import { useI18n } from '@webapp/store/system'
-import { themeColors } from '@webapp/theme/tokens'
 
 type MostActiveCountriesTableProps = {
   countries: SystemDashboardCountryUsers[]
 }
+
+const numberColumn = (field: string, headerName: string): GridColDef => ({
+  field,
+  headerName,
+  type: 'number',
+  flex: 0.5,
+  minWidth: 70,
+})
 
 /**
  * Table of the countries with the most active users.
@@ -21,35 +25,38 @@ export const MostActiveCountriesTable = (props: MostActiveCountriesTableProps) =
   const { countries } = props
   const i18n = useI18n()
 
+  const columns = useMemo<GridColDef[]>(
+    () => [
+      {
+        field: 'countryCode',
+        headerName: i18n.t('systemDashboardView:countriesTable.country'),
+        flex: 1,
+        minWidth: 120,
+        valueGetter: (code: string) => Countries.getCountryName({ code }),
+      },
+      numberColumn('activeUsersCount', i18n.t('systemDashboardView:countriesTable.activeUsers')),
+      numberColumn('activeWebUsersCount', i18n.t('systemDashboardView:countriesTable.activeWebUsers')),
+      numberColumn('activeMobileUsersCount', i18n.t('systemDashboardView:countriesTable.activeMobileUsers')),
+      numberColumn('usersCount', i18n.t('systemDashboardView:countriesTable.users')),
+    ],
+    [i18n]
+  )
+
   if (countries.length === 0) {
     return (
-      <Box sx={{ color: themeColors.onSurfaceVariant, fontSize: '0.9rem' }}>
-        {i18n.t('systemDashboardView:countriesTable.noActiveCountries')}
-      </Box>
+      <div className="system-dashboard__empty">{i18n.t('systemDashboardView:countriesTable.noActiveCountries')}</div>
     )
   }
   return (
-    <Table size="small" data-testid="system-dashboard-active-countries" sx={{ '& th, & td': { px: 1 } }}>
-      <TableHead>
-        <TableRow>
-          <TableCell>{i18n.t('systemDashboardView:countriesTable.country')}</TableCell>
-          <TableCell align="right">{i18n.t('systemDashboardView:countriesTable.activeUsers')}</TableCell>
-          <TableCell align="right">{i18n.t('systemDashboardView:countriesTable.activeWebUsers')}</TableCell>
-          <TableCell align="right">{i18n.t('systemDashboardView:countriesTable.activeMobileUsers')}</TableCell>
-          <TableCell align="right">{i18n.t('systemDashboardView:countriesTable.users')}</TableCell>
-        </TableRow>
-      </TableHead>
-      <TableBody>
-        {countries.map(({ countryCode, usersCount, activeUsersCount, activeWebUsersCount, activeMobileUsersCount }) => (
-          <TableRow key={countryCode}>
-            <TableCell>{Countries.getCountryName({ code: countryCode as string })}</TableCell>
-            <TableCell align="right">{activeUsersCount}</TableCell>
-            <TableCell align="right">{activeWebUsersCount}</TableCell>
-            <TableCell align="right">{activeMobileUsersCount}</TableCell>
-            <TableCell align="right">{usersCount}</TableCell>
-          </TableRow>
-        ))}
-      </TableBody>
-    </Table>
+    <div data-testid="system-dashboard-active-countries">
+      <DataGrid
+        autoHeight
+        columns={columns}
+        density="compact"
+        getRowId={(row: SystemDashboardCountryUsers) => row.countryCode as string}
+        hideFooter
+        rows={countries}
+      />
+    </div>
   )
 }
