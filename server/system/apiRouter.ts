@@ -25,6 +25,7 @@ import * as rstudioApi from '@server/modules/rstudio/api/rstudioApi'
 import * as surveyApi from '@server/modules/survey/api/surveyApi'
 import * as surveyCompareApi from '@server/modules/surveyCompare/api/surveyCompareApi'
 import * as surveyRdbApi from '@server/modules/surveyRdb/api/surveyRdbApi'
+import * as systemDashboardApi from '@server/modules/systemDashboard/api/systemDashboardApi'
 import * as systemLogApi from '@server/modules/systemLog/api/systemLogApi'
 import * as taxonomyApi from '@server/modules/taxonomy/api/taxonomyApi'
 import * as userApi from '@server/modules/user/api/userApi'
@@ -60,6 +61,7 @@ analysisApi.init(router)
 jobApi.init(router)
 systemLogApi.init(router)
 authProviderApi.init(router)
+systemDashboardApi.init(router)
 
 expressionApi.init(router)
 

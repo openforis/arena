@@ -462,6 +462,7 @@ export default {
     message_other: '$t(common.messages)',
 
     systemAdmin: 'Администрирование системы',
+    systemDashboard: 'Панель мониторинга',
     jobMonitor: 'Монитор заданий',
     systemLogs: 'Системные журналы',
     authProviders: 'Провайдеры входа',

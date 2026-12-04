@@ -402,6 +402,7 @@ Try again?`,
     message_other: '$t(common.messages)',
 
     systemAdmin: 'System Administration',
+    systemDashboard: 'Dashboard',
     jobMonitor: 'Job Monitor',
     systemLogs: 'System Logs',
     authProviders: 'Login Providers',
