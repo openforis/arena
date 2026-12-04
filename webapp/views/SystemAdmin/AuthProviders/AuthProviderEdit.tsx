@@ -12,9 +12,9 @@ import { Button } from '@webapp/components/buttons'
 import Checkbox from '@webapp/components/form/Checkbox'
 import { FormItem, Input } from '@webapp/components/form/Input'
 import InputChipsText from '@webapp/components/form/InputChips/InputChipsText'
+import { RadioButtonGroup } from '@webapp/components/form/RadioButtonGroup'
 import { useNotifyError, useNotifyInfo } from '@webapp/components/hooks'
 import LoadingBar from '@webapp/components/LoadingBar'
-import { RadioButtonGroup } from '@webapp/components/RadioButtonGroup'
 import {
   createProvider,
   fetchAdminProvider,

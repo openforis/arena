@@ -1,7 +1,7 @@
 import * as NodeDef from '@core/survey/nodeDef'
 import { ButtonIconInfo } from '@webapp/components/buttons'
-import { ColorInput } from '@webapp/components/ColorInput'
 import { Checkbox } from '@webapp/components/form'
+import { ColorInput } from '@webapp/components/form/ColorInput'
 import { FormItem } from '@webapp/components/form/Input'
 
 import { State, useNodeDefEditReadOnly } from './store'

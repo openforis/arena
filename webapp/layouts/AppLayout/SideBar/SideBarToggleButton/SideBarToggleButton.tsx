@@ -1,6 +1,5 @@
-import { IconButton, Tooltip } from '@mui/material'
-
 import { AppIcon } from '@webapp/components/AppIcon'
+import { IconButton, TooltipBase } from '@webapp/components/ui'
 import { useI18n } from '@webapp/store/system'
 import { TestId } from '@webapp/utils/testId'
 
@@ -18,7 +17,7 @@ export const SideBarToggleButton = (props: Props) => {
   const label = i18n.t(expanded ? 'sidebar.collapse' : 'sidebar.expand')
 
   return (
-    <Tooltip title={label} placement="right">
+    <TooltipBase title={label} placement="right">
       <IconButton
         aria-expanded={expanded}
         aria-label={label}
@@ -28,6 +27,6 @@ export const SideBarToggleButton = (props: Props) => {
       >
         <AppIcon name={expanded ? 'menuOpen' : 'menu'} size={20} />
       </IconButton>
-    </Tooltip>
+    </TooltipBase>
   )
 }

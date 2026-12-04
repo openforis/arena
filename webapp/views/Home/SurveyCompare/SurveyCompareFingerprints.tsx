@@ -1,10 +1,9 @@
 import { useCallback, useEffect, useState } from 'react'
-import IconButton from '@mui/material/IconButton'
-import Tooltip from '@mui/material/Tooltip'
 
 import { AppIcon } from '@webapp/components/AppIcon'
 import { ButtonIconInfo } from '@webapp/components/buttons'
 import { useNotifyInfo } from '@webapp/components/hooks'
+import { IconButton, TooltipBase } from '@webapp/components/ui'
 import * as API from '@webapp/service/api'
 import { useI18n } from '@webapp/store/system'
 import { copyToClipboard } from '@webapp/utils/domUtils'
@@ -51,11 +50,11 @@ const FingerprintCopyButton = ({ value }: { value: string }) => {
   }, [notifyInfo, value])
 
   return (
-    <Tooltip title={title}>
+    <TooltipBase title={title}>
       <IconButton aria-label={title} color="inherit" onClick={onCopy} size="small">
         <AppIcon name="copy" size={14} />
       </IconButton>
-    </Tooltip>
+    </TooltipBase>
   )
 }
 

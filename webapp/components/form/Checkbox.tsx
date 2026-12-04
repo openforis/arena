@@ -3,7 +3,6 @@ import './Checkbox.scss'
 import { type ReactElement, useCallback } from 'react'
 import MuiCheckbox from '@mui/material/Checkbox'
 import MuiFormControlLabel from '@mui/material/FormControlLabel'
-import MuiRadio from '@mui/material/Radio'
 import classNames from 'classnames'
 
 import type { ArenaValidation } from '@openforis/arena-core'
@@ -26,7 +25,6 @@ type CheckboxProps = {
   infoParams?: Record<string, any>
   label?: string | ReactElement
   onChange?: (...args: any[]) => any
-  radio?: boolean
   size?: 'small' | 'medium'
   testId?: string
   validation?: ArenaValidation
@@ -46,7 +44,6 @@ const Checkbox = (props: CheckboxProps) => {
     indeterminate = false,
     label = null,
     onChange: onChangeProp = null,
-    radio = false,
     size = 'medium',
     testId = null,
     validation,
@@ -64,17 +61,7 @@ const Checkbox = (props: CheckboxProps) => {
     [onChangeProp, checked]
   )
 
-  const control = radio ? (
-    <MuiRadio
-      checked={checked}
-      data-testid={testId ?? id}
-      data-value={value}
-      disabled={disabled}
-      onClick={onChange}
-      size={size}
-      style={controlStyle}
-    />
-  ) : (
+  const control = (
     <MuiCheckbox
       checked={checked}
       data-testid={testId ?? id}

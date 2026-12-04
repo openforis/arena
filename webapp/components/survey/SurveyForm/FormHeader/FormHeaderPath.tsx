@@ -1,17 +1,11 @@
 import React, { useCallback, useLayoutEffect, useRef, useState } from 'react'
-import MuiBreadcrumbs from '@mui/material/Breadcrumbs'
-import IconButton from '@mui/material/IconButton'
-import Menu from '@mui/material/Menu'
-import MenuItem from '@mui/material/MenuItem'
-import SvgIcon from '@mui/material/SvgIcon'
-import Tooltip from '@mui/material/Tooltip'
-import Typography from '@mui/material/Typography'
 import type { ThunkDispatch, UnknownAction } from '@reduxjs/toolkit'
 import { useDispatch } from 'react-redux'
 
 import * as Survey from '@core/survey/survey'
 import { AppIcon } from '@webapp/components/AppIcon'
 import { useNotifyInfo } from '@webapp/components/hooks'
+import { Breadcrumbs, IconButton, Menu, MenuItem, TooltipBase, Typography } from '@webapp/components/ui'
 import { useSurvey } from '@webapp/store/survey'
 import { useI18n } from '@webapp/store/system'
 import { SurveyFormActions } from '@webapp/store/ui/surveyForm'
@@ -65,12 +59,6 @@ const menuItemSx = {
   textOverflow: 'ellipsis',
   whiteSpace: 'nowrap',
 }
-
-const MoreHorizIcon = () => (
-  <SvgIcon fontSize="small">
-    <path d="M6 10c-1.1 0-2 .9-2 2s.9 2 2 2 2-.9 2-2-.9-2-2-2zm12 0c-1.1 0-2 .9-2 2s.9 2 2 2 2-.9 2-2-.9-2-2-2zm-6 0c-1.1 0-2 .9-2 2s.9 2 2 2 2-.9 2-2-.9-2-2-2z" />
-  </SvgIcon>
-)
 
 type Props = {
   entry: boolean
@@ -179,23 +167,23 @@ export const FormHeaderPath = ({ entry, nodeDefPageName }: Props) => {
       )}
 
       <div className="survey-form-header__path-trail">
-        <MuiBreadcrumbs aria-label="form page path" sx={breadcrumbsSx}>
+        <Breadcrumbs aria-label="form page path" sx={breadcrumbsSx}>
           {beforeCrumbs.map((crumb, index) => (
             <CrumbLabel key={crumb.key} crumb={crumb} isLast={!needsCollapse && index === crumbs.length - 1} />
           ))}
 
           {needsCollapse && (
             <IconButton color="inherit" size="small" aria-label="Show path" onClick={handleMenuOpen}>
-              <MoreHorizIcon />
+              <AppIcon name="moreHoriz" size={17} />
             </IconButton>
           )}
 
           {afterCrumbs.map((crumb, index) => (
             <CrumbLabel key={crumb.key} crumb={crumb} isLast={index === afterCrumbs.length - 1} />
           ))}
-        </MuiBreadcrumbs>
+        </Breadcrumbs>
 
-        <Tooltip title={i18n.t('surveyForm:copyPath')}>
+        <TooltipBase title={i18n.t('surveyForm:copyPath')}>
           <span>
             <IconButton
               color="inherit"
@@ -207,7 +195,7 @@ export const FormHeaderPath = ({ entry, nodeDefPageName }: Props) => {
               <AppIcon name="copy" size={14} />
             </IconButton>
           </span>
-        </Tooltip>
+        </TooltipBase>
       </div>
     </div>
   )

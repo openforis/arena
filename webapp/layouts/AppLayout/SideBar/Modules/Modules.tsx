@@ -1,8 +1,8 @@
 import { useId } from 'react'
-import { List } from '@mui/material'
 
 import type { ArenaUser } from '@openforis/arena-core'
 
+import { List } from '@webapp/components/ui'
 import { useI18n, useLang } from '@webapp/store/system'
 
 import ModuleItem from './ModuleItem'

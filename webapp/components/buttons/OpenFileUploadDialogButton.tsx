@@ -5,7 +5,8 @@ import { useCallback } from 'react'
 import { useAppDispatch } from '@webapp/store'
 import { useI18n } from '@webapp/store/system'
 import { FileUploadDialogActions } from '@webapp/store/ui'
-import { Button } from '../buttons'
+
+import { Button } from './Button'
 
 type OpenFileUploadDialogButtonProps = {
   accept?: string | Record<string, any>

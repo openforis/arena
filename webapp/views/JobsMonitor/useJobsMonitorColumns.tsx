@@ -1,9 +1,9 @@
 import { useMemo } from 'react'
-import { GridColDef } from '@mui/x-data-grid'
 
 import * as JobSerialized from '@common/job/jobSerialized'
 import * as DateUtils from '@core/dateUtils'
 import { ButtonIconCancel } from '@webapp/components/buttons'
+import type { DataGridColumn } from '@webapp/components/DataGrid'
 import formatDuration from '@webapp/layouts/AppLayout/JobMonitor/JobTiming/formatDuration'
 import { useI18n } from '@webapp/store/system'
 
@@ -13,7 +13,7 @@ type Props = {
   onCancelJob: (row: JobMonitorSummary) => void
 }
 
-export const useJobsMonitorColumns = ({ onCancelJob }: Props): GridColDef<JobMonitorSummary>[] => {
+export const useJobsMonitorColumns = ({ onCancelJob }: Props): DataGridColumn<JobMonitorSummary>[] => {
   const i18n = useI18n()
 
   return useMemo(

@@ -1,9 +1,9 @@
 import { useId, useRef } from 'react'
-import { IconButton } from '@mui/material'
 import classNames from 'classnames'
 import type { KeyboardEvent, ReactElement } from 'react'
 
 import { AppIcon } from '@webapp/components/AppIcon'
+import { IconButton } from '@webapp/components/ui'
 import { useI18nT } from '@webapp/store/system'
 import { TestId } from '@webapp/utils/testId'
 import { useMapWorkspace, WorkspaceLeafletProvider } from '../MapWorkspaceContext'

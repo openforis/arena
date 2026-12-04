@@ -1,10 +1,10 @@
 import React from 'react'
-import DialogActions from '@mui/material/DialogActions'
 import classNames from 'classnames'
 
 import { Button } from '@webapp/components/buttons'
 import { PLAIN_TEXT, type ScreenshotNotice } from '@webapp/components/MapContainer/workspace/screenshot/screenshotTypes'
 import type { ScreenshotDoneNotice } from '@webapp/components/MapContainer/workspace/screenshot/useScreenshotActions'
+import { DialogActions } from '@webapp/components/ui'
 import { useI18n } from '@webapp/store/system'
 import { TestId } from '@webapp/utils/testId'
 

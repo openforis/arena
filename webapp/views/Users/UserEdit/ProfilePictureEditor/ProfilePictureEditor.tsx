@@ -4,7 +4,7 @@ import { useCallback, useRef, useState } from 'react'
 import AvatarEditor from 'react-avatar-editor'
 
 import { ButtonIconDelete } from '@webapp/components'
-import UploadButton from '@webapp/components/form/UploadButton'
+import UploadButton from '@webapp/components/buttons/UploadButton'
 import { useConfirm, useFileDrop, useOnValueChange } from '@webapp/components/hooks'
 import { useI18n } from '@webapp/store/system'
 import { useProfilePicture } from '@webapp/store/user'

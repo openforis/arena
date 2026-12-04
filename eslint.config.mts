@@ -15,6 +15,54 @@ import globals from 'globals'
 const pluginTypeScriptCompat = pluginTypeScript as unknown as ESLint.Plugin
 const pluginReactHooksCompat = pluginReactHooks as unknown as ESLint.Plugin
 
+// the UI languages other than English are loaded when used (core/i18n/languageLoaders.ts): a static import would
+// load them in every server thread and put them back in the main bundle of the webapp
+const i18nResourcesRestriction = {
+  group: ['@core/i18n/resources/*', '!@core/i18n/resources/en', '!@core/i18n/resources/en/*'],
+  message: 'Only English is always loaded: the other languages are loaded by core/i18n/languageLoaders.',
+}
+
+const webappI18nFactoryRestriction = {
+  name: '@core/i18n/i18nFactory',
+  message: 'Use @webapp/store/system/i18n/i18nInstance.',
+}
+
+// the UI library is used only through the wrapper components, so that replacing it means changing only them
+const uiLibraryRestriction = {
+  group: ['@mui/*', 'mui-*', '@emotion/*'],
+  message:
+    'Use the wrapper components in webapp/components (generic primitives in @webapp/components/ui, icons with AppIcon); wrap the missing ones there.',
+}
+
+const uiLibraryWrapperFiles = [
+  'webapp/theme/**',
+  'webapp/components/ui/**',
+  'webapp/components/AppIcon/**',
+  'webapp/components/Accordion/**',
+  'webapp/components/Alert.tsx',
+  'webapp/components/Carousel/**',
+  'webapp/components/DataGrid/**',
+  'webapp/components/Link/**',
+  'webapp/components/Modal.tsx',
+  'webapp/components/ProgressBar.tsx',
+  'webapp/components/Spinner.tsx',
+  'webapp/components/Stepper/**',
+  'webapp/components/Tabs/**',
+  'webapp/components/TooltipNew/**',
+  'webapp/components/TreeView/**',
+  'webapp/components/buttons/**',
+  'webapp/components/form/ButtonGroup.tsx',
+  'webapp/components/form/Checkbox.tsx',
+  'webapp/components/form/Chip.tsx',
+  'webapp/components/form/ColorInput.tsx',
+  'webapp/components/form/DateTimeInput/**',
+  'webapp/components/form/Input/Input.tsx',
+  'webapp/components/form/RadioButton.tsx',
+  'webapp/components/form/RadioButtonGroup.tsx',
+  'webapp/components/form/SimpleTextInput.tsx',
+  'webapp/components/form/Switch/**',
+]
+
 export default defineConfig([
   // 1. TypeScript Configuration
   {
@@ -101,20 +149,13 @@ export default defineConfig([
     },
   },
 
-  // the UI languages other than English are loaded when used (core/i18n/languageLoaders.ts): a static import would
-  // load them in every server thread and put them back in the main bundle of the webapp
   {
     files: ['webapp/**/*.ts', 'webapp/**/*.tsx', 'common/**/*.ts', 'core/**/*.ts', 'server/**/*.ts'],
     rules: {
       'no-restricted-imports': [
         'error',
         {
-          patterns: [
-            {
-              group: ['@core/i18n/resources/*', '!@core/i18n/resources/en', '!@core/i18n/resources/en/*'],
-              message: 'Only English is always loaded: the other languages are loaded by core/i18n/languageLoaders.',
-            },
-          ],
+          patterns: [i18nResourcesRestriction],
         },
       ],
     },
@@ -125,14 +166,19 @@ export default defineConfig([
       'no-restricted-imports': [
         'error',
         {
-          paths: [{ name: '@core/i18n/i18nFactory', message: 'Use @webapp/store/system/i18n/i18nInstance.' }],
-          patterns: [
-            {
-              group: ['@core/i18n/resources/*', '!@core/i18n/resources/en', '!@core/i18n/resources/en/*'],
-              message: 'Only English is always loaded: the other languages are loaded by core/i18n/languageLoaders.',
-            },
-          ],
+          paths: [webappI18nFactoryRestriction],
+          patterns: [i18nResourcesRestriction, uiLibraryRestriction],
         },
+      ],
+    },
+  },
+  // the only modules using the UI library (MUI) directly: the wrapper components and the theme
+  {
+    files: uiLibraryWrapperFiles,
+    rules: {
+      'no-restricted-imports': [
+        'error',
+        { paths: [webappI18nFactoryRestriction], patterns: [i18nResourcesRestriction] },
       ],
     },
   },

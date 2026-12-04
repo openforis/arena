@@ -29,7 +29,9 @@ import DescriptionOutlined from '@mui/icons-material/DescriptionOutlined'
 import DesignServicesOutlined from '@mui/icons-material/DesignServicesOutlined'
 import DesktopWindowsOutlined from '@mui/icons-material/DesktopWindowsOutlined'
 import EditOutlined from '@mui/icons-material/EditOutlined'
+import ErrorRounded from '@mui/icons-material/ErrorRounded'
 import ExpandLess from '@mui/icons-material/ExpandLess'
+import ExpandMore from '@mui/icons-material/ExpandMore'
 import FileCopyOutlined from '@mui/icons-material/FileCopyOutlined'
 import FileDownloadOutlined from '@mui/icons-material/FileDownloadOutlined'
 import FileUploadOutlined from '@mui/icons-material/FileUploadOutlined'
@@ -60,6 +62,7 @@ import MailOutlined from '@mui/icons-material/MailOutlined'
 import MapOutlined from '@mui/icons-material/MapOutlined'
 import Menu from '@mui/icons-material/Menu'
 import MenuOpen from '@mui/icons-material/MenuOpen'
+import MoreHoriz from '@mui/icons-material/MoreHoriz'
 import MyLocation from '@mui/icons-material/MyLocation'
 import North from '@mui/icons-material/North'
 import NorthEast from '@mui/icons-material/NorthEast'
@@ -70,6 +73,7 @@ import OpenInNew from '@mui/icons-material/OpenInNew'
 import Pause from '@mui/icons-material/Pause'
 import PersonAddOutlined from '@mui/icons-material/PersonAddOutlined'
 import PersonOutlined from '@mui/icons-material/PersonOutlined'
+import PersonPinCircleOutlined from '@mui/icons-material/PersonPinCircleOutlined'
 import PhoneAndroidOutlined from '@mui/icons-material/PhoneAndroidOutlined'
 import PhotoCameraOutlined from '@mui/icons-material/PhotoCameraOutlined'
 import PictureAsPdfOutlined from '@mui/icons-material/PictureAsPdfOutlined'
@@ -78,6 +82,7 @@ import PlaceOutlined from '@mui/icons-material/PlaceOutlined'
 import PlayArrow from '@mui/icons-material/PlayArrow'
 import PolylineOutlined from '@mui/icons-material/PolylineOutlined'
 import Public from '@mui/icons-material/Public'
+import PublicOutlined from '@mui/icons-material/PublicOutlined'
 import QrCode2 from '@mui/icons-material/QrCode2'
 import RadioButtonChecked from '@mui/icons-material/RadioButtonChecked'
 import RadioButtonUnchecked from '@mui/icons-material/RadioButtonUnchecked'
@@ -142,8 +147,10 @@ export const iconComponents = {
   // chevron: MUI / Material convention for buttons opening a menu
   dropDown: KeyboardArrowDown,
   edit: EditOutlined,
+  error: ErrorRounded,
   expand: OpenInFull,
   expandLess: ExpandLess,
+  expandMore: ExpandMore,
   file: InsertDriveFileOutlined,
   fileDoc: DescriptionOutlined,
   fileImage: ImageOutlined,
@@ -156,6 +163,7 @@ export const iconComponents = {
   fullscreenExit: FullscreenExit,
   geo: PolylineOutlined,
   globe: Public,
+  globeOutlined: PublicOutlined,
   help: HelpOutlineOutlined,
   home: HomeOutlined,
   images: CollectionsOutlined,
@@ -177,6 +185,7 @@ export const iconComponents = {
   menuOpen: MenuOpen,
   mobile: SmartphoneOutlined,
   mobileOld: PhoneAndroidOutlined,
+  moreHoriz: MoreHoriz,
   move: NorthEast,
   myLocation: MyLocation,
   next: SkipNext,
@@ -221,6 +230,7 @@ export const iconComponents = {
   user: PersonOutlined,
   userAdd: PersonAddOutlined,
   userCheck: HowToRegOutlined,
+  userLocation: PersonPinCircleOutlined,
   users: GroupOutlined,
   view: VisibilityOutlined,
   viewOff: VisibilityOffOutlined,

@@ -5,13 +5,12 @@ import './style/main.scss'
 import '@webapp/store'
 
 import { createRoot } from 'react-dom/client'
-import { AdapterDayjs } from '@mui/x-date-pickers/AdapterDayjs'
-import { LocalizationProvider } from '@mui/x-date-pickers/LocalizationProvider'
 import { I18nextProvider } from 'react-i18next'
 import { Provider } from 'react-redux'
 import { BrowserRouter } from 'react-router'
 
 import Arena from '@webapp/app/Arena'
+import { DateTimeInputProvider } from '@webapp/components/form/DateTimeInput/DateTimeInputProvider'
 import { store } from '@webapp/store/store'
 import { i18nReady } from '@webapp/store/system/i18n'
 import i18nInstance from '@webapp/store/system/i18n/i18nInstance'
@@ -31,9 +30,9 @@ const renderApp = (): void => {
       <SurveyThemeBridge>
         <I18nextProvider i18n={i18nInstance}>
           <BrowserRouter>
-            <LocalizationProvider dateAdapter={AdapterDayjs}>
+            <DateTimeInputProvider>
               <Arena />
-            </LocalizationProvider>
+            </DateTimeInputProvider>
           </BrowserRouter>
         </I18nextProvider>
       </SurveyThemeBridge>
