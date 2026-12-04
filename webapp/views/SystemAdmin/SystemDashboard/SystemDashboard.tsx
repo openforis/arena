@@ -1,3 +1,4 @@
+import '../SystemAdminPage.scss'
 import './SystemDashboard.scss'
 
 import { useMemo } from 'react'
@@ -28,9 +29,9 @@ const SystemDashboard = () => {
   if (!stats) return loadFailed ? null : <LoadingBar />
 
   return (
-    <div className="system-dashboard" data-testid="system-dashboard">
-      <div className="system-dashboard__header">
-        <div className="system-dashboard__info">
+    <div className="system-admin-page" data-testid="system-dashboard">
+      <div className="system-admin-page__header">
+        <div className="system-admin-page__info">
           {i18n.t('systemDashboardView:lastUpdate', { time: new Date(stats.dateGenerated).toLocaleTimeString() })}
           {' · '}
           {i18n.t('systemDashboardView:activeUsersInfo', {
@@ -48,14 +49,14 @@ const SystemDashboard = () => {
         />
       </div>
 
-      <div className="system-dashboard__row">
+      <div className="system-admin-page__row">
         <DashboardKpiCard titleKey="systemDashboardView:kpi.totalUsers" value={summary.totalUsers} accent="users" />
         <DashboardKpiCard
           titleKey="systemDashboardView:kpi.activeUsers"
           value={summary.activeUsers}
           accent="activeUsers"
         >
-          <div className="system-dashboard__info" data-testid="system-dashboard-active-users-detail">
+          <div className="system-admin-page__info" data-testid="system-dashboard-active-users-detail">
             {i18n.t('systemDashboardView:kpi.activeUsersDetail', {
               webUsersCount: summary.activeWebUsers,
               mobileUsersCount: summary.activeMobileUsers,
@@ -74,12 +75,12 @@ const SystemDashboard = () => {
         />
       </div>
 
-      <div className="system-dashboard__row">
+      <div className="system-admin-page__row">
         <div className="system-dashboard__map-column">
           <DashboardSection titleKey="systemDashboardView:usersMap.title">
             <UsersWorldMap countries={countries} />
             {summary.usersWithoutCountry > 0 && (
-              <div className="system-dashboard__info">
+              <div className="system-admin-page__info">
                 {i18n.t('systemDashboardView:usersWithoutCountry', { usersCount: summary.usersWithoutCountry })}
               </div>
             )}

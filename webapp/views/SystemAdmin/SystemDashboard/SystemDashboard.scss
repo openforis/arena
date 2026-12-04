@@ -1,31 +1,5 @@
 @use '~@webapp/style/vars' as *;
 
-.system-dashboard {
-  display: flex;
-  flex-direction: column;
-  gap: 1rem;
-  padding: 1rem;
-  overflow: auto;
-}
-
-.system-dashboard__header {
-  display: flex;
-  align-items: center;
-  gap: 1rem;
-}
-
-.system-dashboard__info {
-  font-size: 0.8rem;
-  color: $colorOnSurfaceVariant;
-}
-
-.system-dashboard__row {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 1rem;
-  align-items: flex-start;
-}
-
 .system-dashboard__map-column {
   flex: 2 1 600px;
   min-width: 0;
@@ -34,11 +8,6 @@
 .system-dashboard__table-column {
   flex: 1 1 400px;
   min-width: 0;
-}
-
-.system-dashboard__empty {
-  font-size: 0.9rem;
-  color: $colorOnSurfaceVariant;
 }
 
 // world map

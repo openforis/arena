@@ -44,7 +44,7 @@ export const MostActiveCountriesTable = (props: MostActiveCountriesTableProps) =
 
   if (countries.length === 0) {
     return (
-      <div className="system-dashboard__empty">{i18n.t('systemDashboardView:countriesTable.noActiveCountries')}</div>
+      <div className="system-admin-page__empty">{i18n.t('systemDashboardView:countriesTable.noActiveCountries')}</div>
     )
   }
   return (
