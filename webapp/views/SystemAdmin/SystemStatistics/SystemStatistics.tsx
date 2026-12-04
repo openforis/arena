@@ -1,20 +1,19 @@
+import '../SystemAdminPage.scss'
+import './SystemStatistics.scss'
+
 import { useMemo } from 'react'
-import Box from '@mui/material/Box'
 import type React from 'react'
 
 import { Button } from '@webapp/components/buttons'
 import LoadingBar from '@webapp/components/LoadingBar'
 import { fetchSystemStatistics } from '@webapp/service/api/systemDashboard'
 import { useI18n } from '@webapp/store/system'
-import { themeColors } from '@webapp/theme/tokens'
 import { DashboardKpiCard } from '@webapp/views/Dashboard/components/DashboardKpiCard'
 import { DashboardSection } from '@webapp/views/Dashboard/components/DashboardSection'
 import { useReloadableData } from '../useReloadableData'
 
 import { AppVersionsTable } from './AppVersionsTable'
 import { StatisticsTrendChart } from './StatisticsTrendChart'
-
-const infoTextSx = { fontSize: '0.8rem', color: themeColors.onSurfaceVariant }
 
 type StatisticsSectionProps = {
   titleKey: string
@@ -25,16 +24,14 @@ type StatisticsSectionProps = {
 const StatisticsSection = (props: StatisticsSectionProps) => {
   const { titleKey, caption, children } = props
   return (
-    <Box sx={{ flex: '1 1 480px', minWidth: 0 }}>
+    <div className="system-statistics__section">
       <DashboardSection titleKey={titleKey}>
-        <Box sx={infoTextSx}>{caption}</Box>
+        <div className="system-admin-page__info">{caption}</div>
         {children}
       </DashboardSection>
-    </Box>
+    </div>
   )
 }
-
-const rowSx = { display: 'flex', flexWrap: 'wrap', gap: 2, alignItems: 'flex-start' }
 
 /**
  * System admin statistics: trends of the active and registered users, app versions in use.
@@ -73,16 +70,13 @@ const SystemStatistics = () => {
     .join(' ')
 
   return (
-    <Box
-      data-testid="system-statistics"
-      sx={{ display: 'flex', flexDirection: 'column', gap: 2, p: 2, overflow: 'auto' }}
-    >
-      <Box sx={{ display: 'flex', alignItems: 'center', gap: 2 }}>
-        <Box sx={infoTextSx}>
+    <div className="system-admin-page" data-testid="system-statistics">
+      <div className="system-admin-page__header">
+        <div className="system-admin-page__info">
           {i18n.t('systemStatisticsView:lastUpdate', { time: new Date(stats.dateGenerated).toLocaleTimeString() })}
           {' · '}
           {i18n.t('systemStatisticsView:activeUsersInfo')}
-        </Box>
+        </div>
         <Button
           iconName="refresh"
           label="systemDashboardView:refresh"
@@ -91,21 +85,21 @@ const SystemStatistics = () => {
           size="small"
           testId="system-statistics-refresh"
         />
-      </Box>
+      </div>
 
-      <Box sx={{ display: 'flex', flexWrap: 'wrap', gap: 2 }}>
+      <div className="system-admin-page__row">
         <DashboardKpiCard
           titleKey="systemStatisticsView:kpi.activeUsers"
           value={stats.activeUsersCount}
           accent="activeUsers"
         >
-          <Box sx={infoTextSx}>
+          <div className="system-admin-page__info">
             {i18n.t('systemStatisticsView:kpi.activeUsersDetail', {
               days,
               webUsersCount: stats.activeWebUsersCount,
               mobileUsersCount: stats.activeMobileUsersCount,
             })}
-          </Box>
+          </div>
         </DashboardKpiCard>
         <DashboardKpiCard
           titleKey="systemStatisticsView:kpi.registeredUsers"
@@ -117,18 +111,18 @@ const SystemStatistics = () => {
           value={currentMonth?.newUsersCount ?? 0}
           accent="newUsers"
         />
-      </Box>
+      </div>
 
-      <Box sx={rowSx}>
+      <div className="system-admin-page__row">
         <StatisticsSection titleKey="systemStatisticsView:dailyActiveUsers" caption={lastDaysCaption}>
           <StatisticsTrendChart data={trends.daily} seriesName={usersSeriesName} testId="system-statistics-daily" />
         </StatisticsSection>
         <StatisticsSection titleKey="systemStatisticsView:monthlyActiveUsers" caption={lastMonthsCaption}>
           <StatisticsTrendChart data={trends.monthly} seriesName={usersSeriesName} testId="system-statistics-monthly" />
         </StatisticsSection>
-      </Box>
+      </div>
 
-      <Box sx={rowSx}>
+      <div className="system-admin-page__row">
         <StatisticsSection titleKey="systemStatisticsView:registeredUsers" caption={registeredUsersCaption}>
           <StatisticsTrendChart
             data={trends.registered}
@@ -140,13 +134,13 @@ const SystemStatistics = () => {
         <StatisticsSection titleKey="systemStatisticsView:newUsers" caption={lastMonthsCaption}>
           <StatisticsTrendChart data={trends.newUsers} seriesName={usersSeriesName} testId="system-statistics-new" />
         </StatisticsSection>
-      </Box>
+      </div>
 
       <DashboardSection titleKey="systemStatisticsView:appVersions.title">
-        <Box sx={infoTextSx}>{lastDaysCaption}</Box>
+        <div className="system-admin-page__info">{lastDaysCaption}</div>
         <AppVersionsTable appVersions={stats.appVersions} />
       </DashboardSection>
-    </Box>
+    </div>
   )
 }
 

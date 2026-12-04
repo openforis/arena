@@ -1,21 +1,19 @@
-import Box from '@mui/material/Box'
-import Table from '@mui/material/Table'
-import TableBody from '@mui/material/TableBody'
-import TableCell from '@mui/material/TableCell'
-import TableHead from '@mui/material/TableHead'
-import TableRow from '@mui/material/TableRow'
+import { useMemo } from 'react'
+import type { GridColDef } from '@mui/x-data-grid'
 
 import type { SystemStatisticsAppVersion } from '@common/systemDashboard/systemStatisticsTypes'
 import { AppInfo } from '@core/app/appInfo'
 import * as DateUtils from '@core/dateUtils'
+import { DataGrid } from '@webapp/components/DataGrid'
 import { useI18n } from '@webapp/store/system'
-import { themeColors } from '@webapp/theme/tokens'
 
 type AppVersionsTableProps = {
   appVersions: SystemStatisticsAppVersion[]
 }
 
-const numberColumns = ['users', 'logins', 'connections'] as const
+const textOrDash = (value: string): string => value || '-'
+
+const getRowId = (row: SystemStatisticsAppVersion): string => `${row.appId}-${row.appVersion}-${row.platform}`
 
 /**
  * Users, sign-ins and connections of every app version and platform.
@@ -24,44 +22,45 @@ export const AppVersionsTable = (props: AppVersionsTableProps) => {
   const { appVersions } = props
   const i18n = useI18n()
 
+  const columns = useMemo<GridColDef[]>(() => {
+    const textColumn = (field: string, headerKey: string, valueGetter: (value: string) => string): GridColDef => ({
+      field,
+      headerName: i18n.t(`systemStatisticsView:appVersions.${headerKey}`),
+      flex: 1,
+      minWidth: 100,
+      valueGetter,
+    })
+    const numberColumn = (field: string, headerKey: string): GridColDef => ({
+      field,
+      headerName: i18n.t(`systemStatisticsView:appVersions.${headerKey}`),
+      type: 'number',
+      flex: 0.6,
+      minWidth: 90,
+    })
+    return [
+      textColumn('appId', 'app', (appId) => (appId ? AppInfo.getAppNameById(appId) : '-')),
+      textColumn('appVersion', 'version', textOrDash),
+      textColumn('platform', 'platform', textOrDash),
+      numberColumn('usersCount', 'users'),
+      numberColumn('loginsCount', 'logins'),
+      numberColumn('connectionsCount', 'connections'),
+      {
+        ...textColumn(
+          'lastSeenAt',
+          'lastSeen',
+          (lastSeenAt) => DateUtils.convertDateTimeFromISOToDisplay(lastSeenAt) ?? ''
+        ),
+        minWidth: 150,
+      },
+    ]
+  }, [i18n])
+
   if (appVersions.length === 0) {
-    return (
-      <Box sx={{ color: themeColors.onSurfaceVariant, fontSize: '0.9rem' }}>
-        {i18n.t('systemStatisticsView:appVersions.noActivity')}
-      </Box>
-    )
+    return <div className="system-admin-page__empty">{i18n.t('systemStatisticsView:appVersions.noActivity')}</div>
   }
   return (
-    <Table size="small" data-testid="system-statistics-app-versions" sx={{ '& th, & td': { px: 1 } }}>
-      <TableHead>
-        <TableRow>
-          <TableCell>{i18n.t('systemStatisticsView:appVersions.app')}</TableCell>
-          <TableCell>{i18n.t('systemStatisticsView:appVersions.version')}</TableCell>
-          <TableCell>{i18n.t('systemStatisticsView:appVersions.platform')}</TableCell>
-          {numberColumns.map((column) => (
-            <TableCell key={column} align="right">
-              {i18n.t(`systemStatisticsView:appVersions.${column}`)}
-            </TableCell>
-          ))}
-          <TableCell>{i18n.t('systemStatisticsView:appVersions.lastSeen')}</TableCell>
-        </TableRow>
-      </TableHead>
-      <TableBody>
-        {appVersions.map((appVersion) => {
-          const { appId, appVersion: version, platform } = appVersion
-          return (
-            <TableRow key={`${appId}-${version}-${platform}`}>
-              <TableCell>{appId ? AppInfo.getAppNameById(appId) : '-'}</TableCell>
-              <TableCell>{version || '-'}</TableCell>
-              <TableCell>{platform || '-'}</TableCell>
-              <TableCell align="right">{appVersion.usersCount}</TableCell>
-              <TableCell align="right">{appVersion.loginsCount}</TableCell>
-              <TableCell align="right">{appVersion.connectionsCount}</TableCell>
-              <TableCell>{DateUtils.convertDateTimeFromISOToDisplay(appVersion.lastSeenAt)}</TableCell>
-            </TableRow>
-          )
-        })}
-      </TableBody>
-    </Table>
+    <div data-testid="system-statistics-app-versions">
+      <DataGrid autoHeight columns={columns} density="compact" getRowId={getRowId} hideFooter rows={appVersions} />
+    </div>
   )
 }

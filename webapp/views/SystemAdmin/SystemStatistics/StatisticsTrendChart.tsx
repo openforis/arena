@@ -1,5 +1,4 @@
 import { useMemo } from 'react'
-import Box from '@mui/material/Box'
 import { Area, AreaChart, Bar, BarChart, CartesianGrid, Tooltip, XAxis, YAxis } from 'recharts'
 
 import { ChartWrapper } from '@webapp/charts/common'
@@ -55,7 +54,7 @@ export const StatisticsTrendChart = (props: StatisticsTrendChartProps) => {
   const tooltip = <Tooltip {...tooltipProps} />
 
   return (
-    <Box data-testid={testId} sx={{ width: '100%', height: HEIGHT }}>
+    <div className="system-statistics__chart" data-testid={testId} style={{ height: HEIGHT }}>
       <ChartWrapper>
         {type === 'bar' ? (
           <BarChart data={chartData} margin={margin}>
@@ -92,6 +91,6 @@ export const StatisticsTrendChart = (props: StatisticsTrendChartProps) => {
           </AreaChart>
         )}
       </ChartWrapper>
-    </Box>
+    </div>
   )
 }
