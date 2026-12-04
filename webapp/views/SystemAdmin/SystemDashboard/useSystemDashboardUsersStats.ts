@@ -9,12 +9,18 @@ import { fetchSystemDashboardUsersStats } from '@webapp/service/api/systemDashbo
 export const useSystemDashboardUsersStats = () => {
   const [stats, setStats] = useState<SystemDashboardUsersStats | null>(null)
   const [loading, setLoading] = useState(false)
+  const [loadFailed, setLoadFailed] = useState(false)
 
   useEffect(() => {
     let canceled = false
-    fetchSystemDashboardUsersStats().then((result) => {
-      if (!canceled) setStats(result)
-    })
+    fetchSystemDashboardUsersStats()
+      .then((result) => {
+        if (!canceled) setStats(result)
+      })
+      // the error is shown by the service errors handler (appErrorsMiddleware)
+      .catch(() => {
+        if (!canceled) setLoadFailed(true)
+      })
     return () => {
       canceled = true
     }
@@ -24,10 +30,12 @@ export const useSystemDashboardUsersStats = () => {
     setLoading(true)
     try {
       setStats(await fetchSystemDashboardUsersStats())
+    } catch {
+      // shown by the service errors handler; the last stats stay visible
     } finally {
       setLoading(false)
     }
   }, [])
 
-  return { stats, loading, reload }
+  return { stats, loading, loadFailed, reload }
 }

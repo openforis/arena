@@ -21,13 +21,13 @@ const infoTextSx = { fontSize: '0.8rem', color: themeColors.onSurfaceVariant }
  */
 const SystemDashboard = () => {
   const i18n = useI18n()
-  const { stats, loading, reload } = useSystemDashboardUsersStats()
+  const { stats, loading, loadFailed, reload } = useSystemDashboardUsersStats()
 
   const countries = useMemo(() => stats?.countries ?? [], [stats])
   const summary = useMemo(() => summarizeUsersByCountry(countries), [countries])
   const mostActiveCountries = useMemo(() => getMostActiveCountries(countries), [countries])
 
-  if (!stats) return <LoadingBar />
+  if (!stats) return loadFailed ? null : <LoadingBar />
 
   return (
     <Box
