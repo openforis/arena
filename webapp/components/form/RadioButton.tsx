@@ -32,6 +32,7 @@ export const RadioButton = (props: Props) => {
         <Radio
           autoFocus={autoFocus}
           checked={checked}
+          data-value={value}
           disabled={disabled}
           onClick={onClick}
           size={size}
