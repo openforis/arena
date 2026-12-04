@@ -158,7 +158,7 @@ __metadata:
   languageName: node
   linkType: hard
 
-"@aws-sdk/client-s3@npm:^3.1179.0, @aws-sdk/client-s3@npm:^3.1185.0":
+"@aws-sdk/client-s3@npm:^3.1185.0":
   version: 3.1185.0
   resolution: "@aws-sdk/client-s3@npm:3.1185.0"
   dependencies:
@@ -3946,49 +3946,49 @@ __metadata:
   languageName: node
   linkType: hard
 
-"@openforis/arena-core@npm:^3.2.4, @openforis/arena-core@npm:^3.2.8":
-  version: 3.2.8
-  resolution: "@openforis/arena-core@npm:3.2.8"
+"@openforis/arena-core@npm:^3.2.9":
+  version: 3.2.9
+  resolution: "@openforis/arena-core@npm:3.2.9"
   dependencies:
     "@jsep-plugin/regex": "npm:^1.1.0"
-    "@turf/bearing": "npm:^7.4.0"
-    "@turf/destination": "npm:^7.4.0"
-    "@turf/distance": "npm:^7.4.0"
-    "@turf/point-to-polygon-distance": "npm:^7.4.0"
+    "@turf/bearing": "npm:^7.5.1"
+    "@turf/destination": "npm:^7.5.1"
+    "@turf/distance": "npm:^7.5.1"
+    "@turf/point-to-polygon-distance": "npm:^7.5.1"
     "@types/geojson": "npm:^7946.0.16"
     bignumber.js: "npm:^11.1.5"
     change-case: "npm:^5.4.4"
     dayjs: "npm:^1.11.23"
     es-toolkit: "npm:^1.53.2"
     jsep: "npm:^1.6.0"
-    n2words: "npm:^6.3.1"
+    n2words: "npm:^6.4.0"
     proj4: "npm:^2.23.0"
     uuid: "npm:^14.0.3"
-  checksum: 10c0/2d4e14337833d50a67e31f7d06ed07ef5205fec1c740864195ef430d6a815f35da7a0dd8266f25ce07cb1771bf40f1e0129ed3c84a80de90d2429a4f9603380e
+  checksum: 10c0/2dab44e9ba2aa85bc7ae42765c48df0f900794a59625dc18ca0762b6978034b6d45983995d2a288a6506d7dc11b4bc7f5204d2807d403fb4b7599ed3cc6e52e5
   languageName: node
   linkType: hard
 
-"@openforis/arena-server@npm:^3.0.6":
-  version: 3.0.6
-  resolution: "@openforis/arena-server@npm:3.0.6"
+"@openforis/arena-server@npm:^3.0.7":
+  version: 3.0.7
+  resolution: "@openforis/arena-server@npm:3.0.7"
   dependencies:
-    "@aws-sdk/client-s3": "npm:^3.1179.0"
+    "@aws-sdk/client-s3": "npm:^3.1185.0"
     "@godaddy/terminus": "npm:^4.12.1"
-    "@openforis/arena-core": "npm:^3.2.4"
+    "@openforis/arena-core": "npm:^3.2.9"
     bcryptjs: "npm:^3.0.3"
     compression: "npm:^1.8.2"
     cookie-parser: "npm:^1.4.7"
     db-migrate: "npm:^1.9.0"
     db-migrate-pg: "npm:^1.7.1"
-    docx: "npm:^9.16.1"
+    docx: "npm:^9.16.2"
     express: "npm:^5.3.0"
     express-fileupload: "npm:^1.6.0"
     express-rate-limit: "npm:^8.7.5"
-    image-size: "npm:^2.2.0"
+    image-size: "npm:^2.3.0"
     jsonwebtoken: "npm:^9.0.3"
     jszip: "npm:^3.10.2"
     log4js: "npm:^6.9.1"
-    openid-client: "npm:^6"
+    openid-client: "npm:^6.9.1"
     otplib: "npm:^13.6.0"
     passport: "npm:^0.7.0"
     passport-jwt: "npm:^4.0.1"
@@ -3996,7 +3996,7 @@ __metadata:
     pdfkit: "npm:^0.21.0"
     pg-promise: "npm:^12.9.0"
     socket.io: "npm:^4.8.4"
-  checksum: 10c0/cba65ca6bfcf42399078a832c5713430af9f693d624000c94467247f97b119d88c9373d3e785a6914a28821ab760b7cf95c10c0cccb6c85c64f4820dbec0beab
+  checksum: 10c0/a87e41efdcdb77b7cf8455c2ac192e3bf325a79b5651d9b559ef850464dec6b577ee92aaf0dfc26c8367cd1354e365d8df5353b5b05db66bf5a3a1d1af634d84
   languageName: node
   linkType: hard
 
@@ -4684,7 +4684,7 @@ __metadata:
   languageName: node
   linkType: hard
 
-"@turf/bearing@npm:7.5.1, @turf/bearing@npm:^7.4.0":
+"@turf/bearing@npm:7.5.1, @turf/bearing@npm:^7.5.1":
   version: 7.5.1
   resolution: "@turf/bearing@npm:7.5.1"
   dependencies:
@@ -4834,7 +4834,7 @@ __metadata:
   languageName: node
   linkType: hard
 
-"@turf/destination@npm:7.5.1, @turf/destination@npm:^7.4.0":
+"@turf/destination@npm:7.5.1, @turf/destination@npm:^7.5.1":
   version: 7.5.1
   resolution: "@turf/destination@npm:7.5.1"
   dependencies:
@@ -4856,7 +4856,7 @@ __metadata:
   languageName: node
   linkType: hard
 
-"@turf/distance@npm:7.5.1, @turf/distance@npm:^7.4.0":
+"@turf/distance@npm:7.5.1, @turf/distance@npm:^7.5.1":
   version: 7.5.1
   resolution: "@turf/distance@npm:7.5.1"
   dependencies:
@@ -5092,7 +5092,7 @@ __metadata:
   languageName: node
   linkType: hard
 
-"@turf/point-to-polygon-distance@npm:^7.4.0":
+"@turf/point-to-polygon-distance@npm:^7.5.1":
   version: 7.5.1
   resolution: "@turf/point-to-polygon-distance@npm:7.5.1"
   dependencies:
@@ -9294,7 +9294,7 @@ __metadata:
   languageName: node
   linkType: hard
 
-"docx@npm:^9.16.1":
+"docx@npm:^9.16.2":
   version: 9.16.2
   resolution: "docx@npm:9.16.2"
   dependencies:
@@ -11949,7 +11949,7 @@ __metadata:
   languageName: node
   linkType: hard
 
-"image-size@npm:^2.2.0":
+"image-size@npm:^2.3.0":
   version: 2.3.0
   resolution: "image-size@npm:2.3.0"
   bin:
@@ -14449,7 +14449,7 @@ __metadata:
   languageName: node
   linkType: hard
 
-"n2words@npm:^6.3.1":
+"n2words@npm:^6.4.0":
   version: 6.4.0
   resolution: "n2words@npm:6.4.0"
   bin:
@@ -14996,8 +14996,8 @@ __metadata:
     "@mui/x-date-pickers": "npm:^9.19.0"
     "@mui/x-tree-view": "npm:^9.19.0"
     "@ngageoint/geopackage": "npm:^4.2.10"
-    "@openforis/arena-core": "npm:^3.2.8"
-    "@openforis/arena-server": "npm:^3.0.6"
+    "@openforis/arena-core": "npm:^3.2.9"
+    "@openforis/arena-server": "npm:^3.0.7"
     "@playwright/test": "npm:1.65.2"
     "@pmmmwh/react-refresh-webpack-plugin": "npm:^0.6.3"
     "@react-leaflet/core": "npm:3.0.0"
@@ -15180,7 +15180,7 @@ __metadata:
   languageName: node
   linkType: hard
 
-"openid-client@npm:^6":
+"openid-client@npm:^6.9.1":
   version: 6.9.1
   resolution: "openid-client@npm:6.9.1"
   dependencies:
