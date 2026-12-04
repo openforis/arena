@@ -1,10 +1,10 @@
 import { useMemo } from 'react'
-import { Box } from '@mui/material'
 
 import { PrintOrientations } from '@common/record/printableExport'
 import * as NodeDef from '@core/survey/nodeDef'
 import { Dropdown } from '@webapp/components/form'
 import { FormItem } from '@webapp/components/form/Input'
+import { Box } from '@webapp/components/ui'
 import { useI18n } from '@webapp/store/system'
 import { useAuthCanEditSurvey } from '@webapp/store/user'
 

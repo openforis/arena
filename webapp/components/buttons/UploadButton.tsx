@@ -2,7 +2,7 @@ import './UploadButton.scss'
 
 import { useRef } from 'react'
 
-import { Button } from '../buttons/Button'
+import { Button } from './Button'
 
 const checkFilesSize = (files: FileList, maxSizeMB: number) =>
   Array.from(files).some((file) => file.size > maxSizeMB * 1024 * 1024)

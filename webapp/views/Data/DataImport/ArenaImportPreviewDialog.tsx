@@ -1,13 +1,12 @@
 import './ArenaImportPreviewDialog.scss'
 
 import { useMemo, useState } from 'react'
-import { GridColDef, GridRowSelectionModel } from '@mui/x-data-grid'
 
 import { RecordImportAction } from '@common/dataImport'
 import * as DateUtils from '@core/dateUtils'
 import * as NodeDef from '@core/survey/nodeDef'
 import { Button } from '@webapp/components'
-import { DataGrid } from '@webapp/components/DataGrid'
+import { DataGrid, type DataGridColumn, type DataGridRowSelectionModel } from '@webapp/components/DataGrid'
 import { Modal, ModalBody, ModalFooter } from '@webapp/components/Modal'
 import { useNodeDefRootKeys, useSurveyCycleKeys, useSurveyPreferredLang } from '@webapp/store/survey'
 import { useI18n } from '@webapp/store/system'
@@ -38,12 +37,12 @@ export const ArenaImportPreviewDialog = (props: Props) => {
   const lang = useSurveyPreferredLang()
   const surveyCycleKeys = useSurveyCycleKeys()
 
-  const [selectionModel, setSelectionModel] = useState<GridRowSelectionModel>(() => ({
+  const [selectionModel, setSelectionModel] = useState<DataGridRowSelectionModel>(() => ({
     type: 'include',
     ids: new Set(items.filter((item) => item.action !== RecordImportAction.skip).map((item) => item.recordUuid)),
   }))
 
-  const columns: GridColDef[] = useMemo(
+  const columns: DataGridColumn[] = useMemo(
     () => [
       ...nodeDefKeys.map((nodeDef: any) => ({
         field: NodeDef.getUuid(nodeDef),

@@ -1,6 +1,6 @@
 import { type KeyboardEvent, useId } from 'react'
-import { ClickAwayListener, MenuItem, MenuList, Paper, Popper } from '@mui/material'
 
+import { ClickAwayListener, MenuItem, MenuList, Paper, Popper } from '@webapp/components/ui'
 import { useI18n } from '@webapp/store/system'
 import { TestId } from '@webapp/utils/testId'
 import { getModuleLinkProps } from '../ModuleLink/moduleLinkProps'

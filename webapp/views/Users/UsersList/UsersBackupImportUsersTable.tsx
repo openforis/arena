@@ -1,16 +1,18 @@
 import { Fragment, useMemo, useState } from 'react'
-import Collapse from '@mui/material/Collapse'
-import Table from '@mui/material/Table'
-import TableBody from '@mui/material/TableBody'
-import TableCell from '@mui/material/TableCell'
-import TableContainer from '@mui/material/TableContainer'
-import TableHead from '@mui/material/TableHead'
-import TableRow from '@mui/material/TableRow'
 import classNames from 'classnames'
 
 import { ButtonIconExpandToggle } from '@webapp/components'
 import { AppIcon } from '@webapp/components/AppIcon'
 import { ButtonGroup, Checkbox, TextInput } from '@webapp/components/form'
+import {
+  Collapse,
+  TableBase,
+  TableBaseBody,
+  TableBaseCell,
+  TableBaseContainer,
+  TableBaseHead,
+  TableBaseRow,
+} from '@webapp/components/ui'
 import { useI18n } from '@webapp/store/system'
 
 export const UserAction = {
@@ -95,57 +97,59 @@ const UserRolesDetails = ({ user }: { user: ImportPreviewUser }) => {
 
   return (
     <div className="users-backup-roles-details">
-      <Table size="small">
-        <TableHead>
-          <TableRow>
-            <TableCell>{i18n.t('usersView:usersBackup.details.survey')}</TableCell>
-            <TableCell>{i18n.t('usersView:usersBackup.details.roleInBackup')}</TableCell>
-            {existing && <TableCell>{i18n.t('usersView:usersBackup.details.currentRole')}</TableCell>}
-          </TableRow>
-        </TableHead>
-        <TableBody>
+      <TableBase size="small">
+        <TableBaseHead>
+          <TableBaseRow>
+            <TableBaseCell>{i18n.t('usersView:usersBackup.details.survey')}</TableBaseCell>
+            <TableBaseCell>{i18n.t('usersView:usersBackup.details.roleInBackup')}</TableBaseCell>
+            {existing && <TableBaseCell>{i18n.t('usersView:usersBackup.details.currentRole')}</TableBaseCell>}
+          </TableBaseRow>
+        </TableBaseHead>
+        <TableBaseBody>
           {surveyNames.map((surveyName) => {
             const backupRole = backup.surveyRoles.find((item) => item.surveyName === surveyName)
             const currentRole = current?.surveyRoles.find((item) => item.surveyName === surveyName)
             return (
-              <TableRow key={surveyName}>
-                <TableCell>{surveyName}</TableCell>
-                <TableCell>
+              <TableBaseRow key={surveyName}>
+                <TableBaseCell>{surveyName}</TableBaseCell>
+                <TableBaseCell>
                   {roleLabel(backupRole?.role)} {backupRole?.surveyExists === false && notFoundLabel}
-                </TableCell>
-                {existing && <TableCell>{roleLabel(currentRole?.role)}</TableCell>}
-              </TableRow>
+                </TableBaseCell>
+                {existing && <TableBaseCell>{roleLabel(currentRole?.role)}</TableBaseCell>}
+              </TableBaseRow>
             )
           })}
-        </TableBody>
-      </Table>
+        </TableBaseBody>
+      </TableBase>
       {userGroupKeys.length > 0 && (
-        <Table size="small">
-          <TableHead>
-            <TableRow>
-              <TableCell>{i18n.t('usersView:usersBackup.details.userGroup')}</TableCell>
-              <TableCell>{i18n.t('usersView:usersBackup.details.inBackup')}</TableCell>
-              {existing && <TableCell>{i18n.t('usersView:usersBackup.details.currentMember')}</TableCell>}
-            </TableRow>
-          </TableHead>
-          <TableBody>
+        <TableBase size="small">
+          <TableBaseHead>
+            <TableBaseRow>
+              <TableBaseCell>{i18n.t('usersView:usersBackup.details.userGroup')}</TableBaseCell>
+              <TableBaseCell>{i18n.t('usersView:usersBackup.details.inBackup')}</TableBaseCell>
+              {existing && <TableBaseCell>{i18n.t('usersView:usersBackup.details.currentMember')}</TableBaseCell>}
+            </TableBaseRow>
+          </TableBaseHead>
+          <TableBaseBody>
             {userGroupKeys.map((key) => {
               const backupGroup = hasUserGroup(key, backup.userGroups)
               return (
-                <TableRow key={key}>
-                  <TableCell>{key}</TableCell>
-                  <TableCell>
+                <TableBaseRow key={key}>
+                  <TableBaseCell>{key}</TableBaseCell>
+                  <TableBaseCell>
                     {i18n.t(backupGroup ? 'common.yes' : 'common.no')}{' '}
                     {backupGroup?.groupExists === false && notFoundLabel}
-                  </TableCell>
+                  </TableBaseCell>
                   {existing && (
-                    <TableCell>{i18n.t(hasUserGroup(key, current?.userGroups) ? 'common.yes' : 'common.no')}</TableCell>
+                    <TableBaseCell>
+                      {i18n.t(hasUserGroup(key, current?.userGroups) ? 'common.yes' : 'common.no')}
+                    </TableBaseCell>
                   )}
-                </TableRow>
+                </TableBaseRow>
               )
             })}
-          </TableBody>
-        </Table>
+          </TableBaseBody>
+        </TableBase>
       )}
     </div>
   )
@@ -175,16 +179,16 @@ const UserRow = ({
 
   return (
     <>
-      <TableRow className={classNames({ expanded })} hover>
-        <TableCell padding="checkbox">
+      <TableBaseRow className={classNames({ expanded })} hover>
+        <TableBaseCell padding="checkbox">
           {expandable && <ButtonIconExpandToggle expanded={expanded} onClick={() => setExpanded(!expanded)} />}
-        </TableCell>
-        <TableCell className="users-backup-import-users-table__email-cell" title={email}>
+        </TableBaseCell>
+        <TableBaseCell className="users-backup-import-users-table__email-cell" title={email}>
           {email}
-        </TableCell>
-        <TableCell>{name}</TableCell>
-        <TableCell align="center">{isSystemAdmin && <AppIcon name="check" size={16} />}</TableCell>
-        <TableCell>
+        </TableBaseCell>
+        <TableBaseCell>{name}</TableBaseCell>
+        <TableBaseCell align="center">{isSystemAdmin && <AppIcon name="check" size={16} />}</TableBaseCell>
+        <TableBaseCell>
           <span
             className={classNames('users-backup-user-status', {
               'users-backup-user-status--new': !existing,
@@ -192,26 +196,26 @@ const UserRow = ({
           >
             {i18n.t(existing ? 'usersView:usersBackup.userExisting' : 'usersView:usersBackup.userNew')}
           </span>
-        </TableCell>
-        <TableCell className="users-backup-import-users-table__action-cell">
+        </TableBaseCell>
+        <TableBaseCell className="users-backup-import-users-table__action-cell">
           <UserActionButtonGroup
             actions={existing ? existingUserActions : newUserActions}
             onChange={onActionChange}
             selectedAction={action}
             short
           />
-        </TableCell>
-        <TableCell align="center">
+        </TableBaseCell>
+        <TableBaseCell align="center">
           {passwordRestorable && <Checkbox checked={restorePassword} onChange={onRestorePasswordChange} />}
-        </TableCell>
-      </TableRow>
-      <TableRow className="users-backup-import-users-table__details-row">
-        <TableCell colSpan={7}>
+        </TableBaseCell>
+      </TableBaseRow>
+      <TableBaseRow className="users-backup-import-users-table__details-row">
+        <TableBaseCell colSpan={7}>
           <Collapse in={expanded} timeout="auto" unmountOnExit>
             <UserRolesDetails user={user} />
           </Collapse>
-        </TableCell>
-      </TableRow>
+        </TableBaseCell>
+      </TableBaseRow>
     </>
   )
 }
@@ -254,17 +258,17 @@ export const UsersBackupImportUsersTable = ({
         value={search}
         onChange={setSearch}
       />
-      <TableContainer className="users-backup-import-users-table__container">
-        <Table size="small" stickyHeader>
-          <TableHead>
-            <TableRow>
-              <TableCell padding="checkbox" />
-              <TableCell>{i18n.t('common.email')}</TableCell>
-              <TableCell>{i18n.t('common.name')}</TableCell>
-              <TableCell align="center">{i18n.t('usersView:usersBackup.sysAdmin')}</TableCell>
-              <TableCell>{i18n.t('usersView:usersBackup.userStatus')}</TableCell>
-              <TableCell>{i18n.t('usersView:usersBackup.userActionHeader')}</TableCell>
-              <TableCell align="center" title={i18n.t('usersView:usersBackup.restorePasswordInfo')}>
+      <TableBaseContainer className="users-backup-import-users-table__container">
+        <TableBase size="small" stickyHeader>
+          <TableBaseHead>
+            <TableBaseRow>
+              <TableBaseCell padding="checkbox" />
+              <TableBaseCell>{i18n.t('common.email')}</TableBaseCell>
+              <TableBaseCell>{i18n.t('common.name')}</TableBaseCell>
+              <TableBaseCell align="center">{i18n.t('usersView:usersBackup.sysAdmin')}</TableBaseCell>
+              <TableBaseCell>{i18n.t('usersView:usersBackup.userStatus')}</TableBaseCell>
+              <TableBaseCell>{i18n.t('usersView:usersBackup.userActionHeader')}</TableBaseCell>
+              <TableBaseCell align="center" title={i18n.t('usersView:usersBackup.restorePasswordInfo')}>
                 <div className="users-backup-import-users-table__password-header">
                   {i18n.t('usersView:usersBackup.restorePassword')}
                   {passwordRestorableUsers.length > 0 && (
@@ -275,10 +279,10 @@ export const UsersBackupImportUsersTable = ({
                     />
                   )}
                 </div>
-              </TableCell>
-            </TableRow>
-          </TableHead>
-          <TableBody>
+              </TableBaseCell>
+            </TableBaseRow>
+          </TableBaseHead>
+          <TableBaseBody>
             {usersFiltered.map((user) => (
               <Fragment key={user.email}>
                 <UserRow
@@ -290,9 +294,9 @@ export const UsersBackupImportUsersTable = ({
                 />
               </Fragment>
             ))}
-          </TableBody>
-        </Table>
-      </TableContainer>
+          </TableBaseBody>
+        </TableBase>
+      </TableBaseContainer>
     </div>
   )
 }

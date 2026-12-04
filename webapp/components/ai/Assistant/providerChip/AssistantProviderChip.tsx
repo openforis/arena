@@ -1,7 +1,6 @@
 import './AssistantProviderChip.scss'
 
 import { useCallback, useMemo, useState } from 'react'
-import Popover from '@mui/material/Popover'
 import classNames from 'classnames'
 
 import { assistantAreaFeatures } from '@webapp/ai/agent/runAssistantTurn'
@@ -18,6 +17,7 @@ import { getApiErrorMessage, type TFunction } from '@webapp/components/ai/UserAi
 import { getProviderDisplayName, getProviderMonogramType } from '@webapp/components/ai/UserAiSettingsPanel/providerList'
 import { AppIcon } from '@webapp/components/AppIcon'
 import { useNotifyError } from '@webapp/components/hooks'
+import { Popover } from '@webapp/components/ui'
 import { setDefaultProvider } from '@webapp/service/api/ai/providers'
 import { useI18nT } from '@webapp/store/system'
 import { TestId } from '@webapp/utils/testId'

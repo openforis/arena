@@ -4,8 +4,8 @@ import * as A from '@core/arena'
 import * as Expression from '@core/expressionParser/expression'
 import * as NodeDef from '@core/survey/nodeDef'
 import * as Validation from '@core/validation/validation'
-import { Fieldset } from '@webapp/components/Fieldset'
-import Radiobox from '@webapp/components/form/Radiobox'
+import { Fieldset } from '@webapp/components/form/Fieldset'
+import { RadioButton } from '@webapp/components/form/RadioButton'
 import { TestId } from '@webapp/utils/testId'
 import { State } from '../store'
 
@@ -116,18 +116,18 @@ const NodeDefExpressionsProp = (props: NodeDefExpressionsPropProps) => {
                 : readOnly || (rm === defaultRadioModes.none && valuesDefined)
 
               return (
-                <Radiobox
+                <RadioButton
                   key={rm}
                   checked={selectedRadioMode === rm}
                   disabled={modeDisabled}
                   label={radioLabels[rm]}
-                  name={`radio-${qualifier}`}
-                  onChange={() => {
+                  onClick={() => {
                     if (modeDisabled) return
                     onRadioModeChange?.(rm)
                     setManualRadioMode(rm)
                   }}
                   testId={TestId.expressionEditor.modeRadio(qualifier, rm)}
+                  value={rm}
                 />
               )
             })}

@@ -1,7 +1,7 @@
-import { ListItemIcon, ListItemText, ListSubheader, MenuItem } from '@mui/material'
 import type { ReactElement } from 'react'
 
 import { AppIcon } from '@webapp/components/AppIcon'
+import { ListItemIcon, ListItemText, ListSubheader, MenuItem } from '@webapp/components/ui'
 import { useI18nT } from '@webapp/store/system'
 import { TestId } from '@webapp/utils/testId'
 

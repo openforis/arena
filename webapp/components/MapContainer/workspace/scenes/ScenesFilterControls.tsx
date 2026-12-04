@@ -1,9 +1,7 @@
 import React from 'react'
-import Button from '@mui/material/Button'
-import Slider from '@mui/material/Slider'
-import ToggleButton from '@mui/material/ToggleButton'
-import ToggleButtonGroup from '@mui/material/ToggleButtonGroup'
 
+import { Button } from '@webapp/components/buttons'
+import { SliderBase, ToggleButton, ToggleButtonGroup } from '@webapp/components/ui'
 import { useI18nT, useLang } from '@webapp/store/system'
 import { TestId } from '@webapp/utils/testId'
 
@@ -67,6 +65,7 @@ export const ScenesAreaControl = ({
       </ToggleButtonGroup>
       {showDrawAgain && (
         <Button
+          variant="text"
           className="scenes-panel__draw-again"
           size="small"
           onClick={onDrawAgain}
@@ -155,7 +154,7 @@ export const ScenesPercentSlider = ({ sliderKey, value, onChange }: ScenesPercen
         <span className="scenes-panel__label">{label}</span>
         <span className="scenes-panel__value">{t('mapWorkspace.scenes.percent', { value })}</span>
       </div>
-      <Slider
+      <SliderBase
         aria-label={label}
         getAriaValueText={(sliderValue: number) => t('mapWorkspace.scenes.percent', { value: sliderValue })}
         max={100}

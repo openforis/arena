@@ -105,7 +105,7 @@ export const JobsHeader = ({ onRefresh, highlighted = false }: Props) => {
   - modifier: `.survey-compare__summary--identical`
   - build conditional classes with `classnames`:
     ``classNames('button-split', `button-split--${variant}`, className)``
-- MUI `sx` is fine in components built from MUI primitives (`Box`, `Card`...), e.g.
+- `sx` is fine in components built from the generic primitives (`Box`, `Card`... of `@webapp/components/ui`), e.g.
   `webapp/views/Dashboard/components/DashboardKpiCard.tsx`.
 - Never hard-code colors: use the theme tokens described in CLAUDE.md "Colors and themes".
 
@@ -210,18 +210,31 @@ the action to its `store/actions/` and register it in `useActions`, as was done 
 
 ## House components
 
-Reuse these before using MUI directly. Recent code uses MUI components (`Box`, `Card`, `Collapse`,
-`Tooltip`...) for layout and for what the house components don't cover.
+Never import the UI library (`@mui/*`: MUI, MUI X, Material icons) outside the wrapper components, so that
+replacing it one day means changing only them; the ESLint `no-restricted-imports` rule enforces it (the wrapper
+files are listed in `uiLibraryWrapperFiles` of `eslint.config.mts`, together with `webapp/theme`).
+
+- Use the house components below first.
+- For layout and for what they don't cover, use the generic primitives of `@webapp/components/ui` (`Box`,
+  `Typography`, `Card`, `Collapse`, `IconButton`, `TooltipBase`, `Menu`, `List*`, `Dialog*`, `Popper`, `Drawer`,
+  `TableBase*`, `useIsScreenSmallerThan`...): thin wrappers of the MUI components, with library-neutral names (a
+  `Base` suffix where a house component already has the name, e.g. `TooltipBase` and `TooltipNew`).
+- If a component is missing, wrap it: in `webapp/components/ui` when it's a plain primitive, otherwise as a house
+  component with its own props; then add the file to `uiLibraryWrapperFiles` if it isn't in `webapp/components/ui`.
+- Library types are re-exported by their wrappers too (e.g. `DataGridColumn` from `webapp/components/DataGrid`).
 
 - Buttons (`webapp/components/buttons`): `Button` is MUI-based and its `label` and `title` are i18n keys. The
-  folder also has presets (`ButtonSave`, `ButtonDelete`, `ButtonIcon*`...) and menus (`ButtonMenu`,
-  `ButtonSplit`).
+  folder also has presets (`ButtonSave`, `ButtonDelete`, `ButtonIcon*`...), menus (`ButtonMenu`,
+  `ButtonSplit`) and file upload buttons (`UploadButton`, `OpenFileUploadDialogButton`).
 - Icons: `AppIcon` (`webapp/components/AppIcon`, `name` and `size` in px, default 16), currently backed by
   Material icons; buttons and menu items take `iconName` / `iconEndName` / `iconSize`. Add missing icons to
-  `iconComponents.ts`, by semantic name. Style them with `.app-icon` / `.app-icon--<name>`; `appIconMarkup`
+  `iconComponents.ts`, by semantic name (never import `@mui/icons-material` elsewhere); `SvgIcon` draws custom
+  paths. Style them with `.app-icon` / `.app-icon--<name>`; `appIconMarkup`
   gives the HTML for code outside React (d3 charts, Leaflet markers).
-- Form inputs (`webapp/components/form`): `Dropdown`, `Checkbox`, `ButtonGroup`, `TextInput`... `FormItem`
-  (a label with an optional info tooltip) is in `webapp/components/form/Input`.
+- Form inputs and their building blocks (`webapp/components/form`, exported by its `index.ts`): `Dropdown`,
+  `Checkbox`, `RadioButton` (alone, or the items of `RadioButtonGroup`), `Switch`, `Slider`, `ButtonGroup`,
+  `TextInput`, `ColorInput`, `DateInput` / `TimeInput`, `Fieldset`... `FormItem` (a label with an optional info
+  tooltip) is in `webapp/components/form/Input`. New form inputs go there too.
 - Dialogs: `Modal` with `ModalBody`/`ModalFooter` (`webapp/components/Modal.tsx`), `ResizableModal`,
   `PanelRight`. For confirmations and notifications use the hooks listed under "Global state".
 - Resizable side panels: `Split` (`webapp/components/Split.js`). Style any other resize handle with the

@@ -1,13 +1,13 @@
 import './AiPolicyBlockedTooltip.scss'
 
 import React, { useCallback, useId, useMemo, useReducer, useState } from 'react'
-import { Paper, Popper } from '@mui/material'
 
 import type { AiEngineFeatureAvailability } from '@webapp/ai/engines/featureAvailability'
 import type { AiFeatureAvailability } from '@webapp/ai/policy/aiFeatureAvailability'
 import { AiNotAvailable } from '@webapp/components/ai/AiNotAvailable'
 import { useAiEngineActions } from '@webapp/components/ai/AiNotAvailable/useAiEngineActions'
 import { TooltipNew } from '@webapp/components/TooltipNew'
+import { Paper, Popper } from '@webapp/components/ui'
 import { useI18n } from '@webapp/store/system'
 import { useAuthCanEditSurveyAiPolicy } from '@webapp/store/user'
 import { TestId } from '@webapp/utils/testId'
