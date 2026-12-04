@@ -1,4 +1,4 @@
-import { Authorizer, Dates } from '@openforis/arena-core'
+import { Authorizer, Dates, Records } from '@openforis/arena-core'
 
 import { RecordImportAction } from '@common/dataImport'
 import * as Node from '@core/record/node'
@@ -137,7 +137,7 @@ export default class RecordsImportJob extends DataImportBaseJob {
     for (const [nodeUuid, node] of Object.entries(nodes)) {
       const nodeDefUuid = Node.getNodeDefUuid(node)
       const nodeDef = Survey.getNodeDefByUuid(nodeDefUuid)(survey)
-      const { valid, error, warn } = await checkNodeIsValid({ survey, nodes, node, nodeDef }) // NOSONAR
+      const { valid, error, warn } = await checkNodeIsValid({ survey, record, nodes, node, nodeDef }) // NOSONAR
       if (valid) {
         // ensure recordUuid is set in node
         node[Node.keys.recordUuid] = recordUuid
@@ -278,26 +278,24 @@ export default class RecordsImportJob extends DataImportBaseJob {
     await RecordManager.insertRecord(user, surveyId, record, true, tx)
 
     // insert nodes (add them to batch persister)
-    const nodesIndexedByUuid = Record.getNodesArray(record)
-      .sort((nodeA, nodeB) => Node.getHierarchy(nodeA).length - Node.getHierarchy(nodeB).length)
-      .reduce((acc, node) => {
-        const nodeUuid = Node.getUuid(node)
-        const nodeDefUuid = Node.getNodeDefUuid(node)
-        // check that the node definition associated to the node has not been deleted from the survey
-        const nodeDef = Survey.getNodeDefByUuid(nodeDefUuid)(survey)
-        if (nodeDef) {
-          node[Node.keys.created] = true // do side effect to avoid creating new objects
-          acc[nodeUuid] = node
-          if (NodeDef.isFile(nodeDef)) {
-            this.trackFileUuid({ node })
-          }
-        } else {
-          this.logDebug(
-            `Record ${recordUuid}: missing node def with uuid ${nodeDefUuid} in node ${nodeUuid}; skipping it`
-          )
+    const nodesIndexedByUuid = Records.sortNodesByDepth(Record.getNodesArray(record))(record).reduce((acc, node) => {
+      const nodeUuid = Node.getUuid(node)
+      const nodeDefUuid = Node.getNodeDefUuid(node)
+      // check that the node definition associated to the node has not been deleted from the survey
+      const nodeDef = Survey.getNodeDefByUuid(nodeDefUuid)(survey)
+      if (nodeDef) {
+        node[Node.keys.created] = true // do side effect to avoid creating new objects
+        acc[nodeUuid] = node
+        if (NodeDef.isFile(nodeDef)) {
+          this.trackFileUuid({ node })
         }
-        return acc
-      }, {})
+      } else {
+        this.logDebug(
+          `Record ${recordUuid}: missing node def with uuid ${nodeDefUuid} in node ${nodeUuid}; skipping it`
+        )
+      }
+      return acc
+    }, {})
 
     if (!Record.getDateModified(record)) {
       this.logDebug(`Empty date modified for record ${Record.getUuid(record)}`)

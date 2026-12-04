@@ -1,3 +1,5 @@
+import { Records } from '@openforis/arena-core'
+
 import * as Node from '@core/record/node'
 import * as Record from '@core/record/record'
 import * as NodeDef from '@core/survey/nodeDef'
@@ -41,7 +43,7 @@ export const getRecordValues = ({
   const parentNode = parentNodeUuid ? Record.getNodeByUuid(parentNodeUuid)(record) : null
   const allNodes = nodeDefs
     .flatMap((nodeDef) => Record.getNodesByDefUuid(NodeDef.getUuid(nodeDef))(record))
-    .filter((node: any) => !parentNode || Node.isDescendantOf(parentNode)(node))
+    .filter((node: any) => !parentNode || Records.isNodeDescendantOf(node, parentNode)(record))
   const nodes = allNodes.slice(0, max).map((node: any) => ({
     nodeUuid: Node.getUuid(node),
     attribute: NodeDef.getName(nodeDefs.find((nodeDef) => NodeDef.getUuid(nodeDef) === Node.getNodeDefUuid(node))),

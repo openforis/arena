@@ -5,6 +5,7 @@ import {
   type ArenaSurvey,
   type ArenaUser,
   RecordNodesUpdater,
+  Records,
 } from '@openforis/arena-core'
 
 import * as ActivityLog from '@common/activityLog/activityLog'
@@ -396,7 +397,7 @@ export const deleteNode = async (
     // node rows silently
     const rootNode = Record.getNodeByUuid(nodeUuid)(record)
     const files = Record.getNodesArray(record)
-      .filter((n) => rootNode && (Node.getUuid(n) === nodeUuid || Node.isDescendantOf(rootNode)(n)))
+      .filter((n) => rootNode && (Node.getUuid(n) === nodeUuid || Records.isNodeDescendantOf(n, rootNode)(record)))
       .filter((n) => _isFileValueNode(survey, n))
       .map(_toFileDeleteParams)
     if (files.length > 0) {
@@ -412,7 +413,7 @@ export const deleteNode = async (
       [ActivityLog.keysContent.recordUuid]: Node.getRecordUuid(node),
       [ActivityLog.keysContent.nodeDefUuid]: Node.getNodeDefUuid(node),
       [Node.keys.meta]: {
-        [Node.metaKeys.hierarchy]: Node.getHierarchy(node),
+        [Node.metaKeys.hierarchy]: Records.getAncestorUuids(node)(record),
       },
     }
     await ActivityLogRepository.insert(user, surveyId, ActivityLog.type.nodeDelete, logContent, false, t)
