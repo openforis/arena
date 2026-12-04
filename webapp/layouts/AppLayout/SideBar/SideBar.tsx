@@ -1,10 +1,10 @@
 import './SideBar.scss'
 
 import { useState } from 'react'
-import { Drawer } from '@mui/material'
 import classNames from 'classnames'
 import { useLocation } from 'react-router'
 
+import { Drawer } from '@webapp/components/ui'
 import { SidebarActions } from '@webapp/service/storage/sidebar'
 import { useIsSurveyDirty, useSurveyInfo } from '@webapp/store/survey'
 import { useUser } from '@webapp/store/user'

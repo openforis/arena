@@ -2,7 +2,7 @@ import './ColorInput.scss'
 
 import { MuiColorInput } from 'mui-color-input'
 
-import { ButtonIconClose } from './buttons'
+import { ButtonIconClose } from '../buttons'
 
 type ColorInputProps = {
   disabled?: boolean

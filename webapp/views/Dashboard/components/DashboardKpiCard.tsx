@@ -1,11 +1,7 @@
 import React from 'react'
-import Box from '@mui/material/Box'
-import MuiCard from '@mui/material/Card'
-import MuiCardActionArea from '@mui/material/CardActionArea'
-import MuiCardContent from '@mui/material/CardContent'
-import MuiCollapse from '@mui/material/Collapse'
 
 import { AppIcon } from '@webapp/components/AppIcon'
+import { Box, Card, CardActionArea, CardContent, Collapse } from '@webapp/components/ui'
 import { useI18n } from '@webapp/store/system'
 import { themeColors, withAlpha } from '@webapp/theme/tokens'
 import { type DashboardAccentKind, getDashboardAccent } from '../theme/dashboardAccents'
@@ -35,10 +31,9 @@ const ICON_CHIP_ALPHA = 0.12
 const KpiHeader = (props: KpiHeaderProps) => {
   const { title, value, expanded, expandable, accentKind } = props
   const accent = accentKind ? getDashboardAccent(accentKind) : null
-  const Icon = accent?.Icon
 
   return (
-    <MuiCardContent
+    <CardContent
       sx={{
         display: 'flex',
         flexDirection: 'column',
@@ -62,7 +57,7 @@ const KpiHeader = (props: KpiHeaderProps) => {
         />
       )}
       <Box sx={{ display: 'flex', alignItems: 'center', gap: 1, width: '100%', pr: expandable ? 3 : 0 }}>
-        {Icon && (
+        {accent && (
           <Box
             aria-hidden
             sx={{
@@ -77,7 +72,7 @@ const KpiHeader = (props: KpiHeaderProps) => {
               flexShrink: 0,
             }}
           >
-            <Icon fontSize="small" />
+            <AppIcon name={accent.iconName} size={17} />
           </Box>
         )}
         <Box
@@ -109,7 +104,7 @@ const KpiHeader = (props: KpiHeaderProps) => {
           }}
         />
       )}
-    </MuiCardContent>
+    </CardContent>
   )
 }
 
@@ -129,24 +124,24 @@ export const DashboardKpiCard = (props: DashboardKpiCardProps) => {
   )
 
   return (
-    <MuiCard data-testid={testId} variant="outlined" sx={dashboardSurfaces.card}>
+    <Card data-testid={testId} variant="outlined" sx={dashboardSurfaces.card}>
       {expandable ? (
-        <MuiCardActionArea
+        <CardActionArea
           aria-expanded={expanded}
           aria-label={`${title}: ${toggleLabel}`}
           onClick={onToggleExpand}
           sx={dashboardSurfaces.kpiActionHover}
         >
           <KpiHeader title={title} value={value} expanded={expanded} expandable accentKind={accent} />
-        </MuiCardActionArea>
+        </CardActionArea>
       ) : (
         <KpiHeader title={title} value={value} expanded={expanded} expandable={false} accentKind={accent} />
       )}
       {children && (
-        <MuiCollapse in={expandable ? expanded : true} unmountOnExit>
-          <MuiCardContent sx={dashboardSurfaces.detailDivider}>{children}</MuiCardContent>
-        </MuiCollapse>
+        <Collapse in={expandable ? expanded : true} unmountOnExit>
+          <CardContent sx={dashboardSurfaces.detailDivider}>{children}</CardContent>
+        </Collapse>
       )}
-    </MuiCard>
+    </Card>
   )
 }

@@ -1,9 +1,9 @@
 import './ScenesPanel.scss'
 
 import React, { useMemo, useState } from 'react'
-import Button from '@mui/material/Button'
 import { useMap } from 'react-leaflet'
 
+import { Button } from '@webapp/components/buttons'
 import { useMapWorkspace } from '@webapp/components/MapContainer/workspace/MapWorkspaceContext'
 import { useI18nT } from '@webapp/store/system'
 import { TestId } from '@webapp/utils/testId'
@@ -89,7 +89,7 @@ const ScenesMessage = ({ message, showRetry, onRetry }: ScenesMessageProps): Rea
     <output className="scenes-panel__message">
       <span data-testid={TestId.mapWorkspace.scenesMessage}>{t(message.key, message.params)}</span>
       {showRetry && (
-        <Button size="small" onClick={onRetry} data-testid={TestId.mapWorkspace.scenesRetry}>
+        <Button variant="text" size="small" onClick={onRetry} data-testid={TestId.mapWorkspace.scenesRetry}>
           {t('mapWorkspace.scenes.messages.retry')}
         </Button>
       )}

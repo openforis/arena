@@ -1,8 +1,6 @@
 import './itemDetails.scss'
 
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
-import ErrorRounded from '@mui/icons-material/ErrorRounded'
-import ExpandMore from '@mui/icons-material/ExpandMore'
 import classNames from 'classnames'
 
 import type { ArenaCategoryItem, ArenaCategoryLevel } from '@openforis/arena-core'
@@ -12,6 +10,7 @@ import * as CategoryItem from '@core/survey/categoryItem'
 import * as CategoryLevel from '@core/survey/categoryLevel'
 import * as Validation from '@core/validation/validation'
 import { Button, ButtonDelete } from '@webapp/components'
+import { AppIcon } from '@webapp/components/AppIcon'
 import ErrorBadge from '@webapp/components/ErrorBadge'
 import { FormItem, Input } from '@webapp/components/form/Input'
 import LabelsEditor from '@webapp/components/survey/LabelsEditor'
@@ -155,7 +154,9 @@ const ItemDetails = (props: ItemDetailsProps) => {
             validation={validation}
             showLabel={false}
           >
-            <ErrorRounded
+            <AppIcon
+              name="error"
+              size={17}
               className={classNames('category__item-error-icon', {
                 warning: !Validation.isError(validation) && Validation.isWarning(validation),
               })}
@@ -166,7 +167,7 @@ const ItemDetails = (props: ItemDetailsProps) => {
         <div className={classNames('ellipsis', 'category__item-code', { empty: !code })}>{code || '---'}</div>
         <div className={classNames('ellipsis', 'category__item-label', { empty: !label })}>{label || '---'}</div>
         <span className="category__item-toggle-btn">
-          <ExpandMore className="category__item-toggle-icon" />
+          <AppIcon className="category__item-toggle-icon" name="expandMore" size={14} />
         </span>
       </button>
 

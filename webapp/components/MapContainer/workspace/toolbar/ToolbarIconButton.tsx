@@ -1,8 +1,8 @@
-import { IconButton, Tooltip } from '@mui/material'
 import classNames from 'classnames'
 import type { ReactElement } from 'react'
 
 import { AppIcon, IconName } from '@webapp/components/AppIcon'
+import { IconButton, TooltipBase } from '@webapp/components/ui'
 import { useI18nT } from '@webapp/store/system'
 import { TestId } from '@webapp/utils/testId'
 import { useMapWorkspace } from '../MapWorkspaceContext'
@@ -41,7 +41,7 @@ export const ToolbarIconButton = ({
   const { portalContainer } = useMapWorkspace()
   const label = t(titleKey)
   return (
-    <Tooltip title={label} slotProps={{ popper: { container: portalContainer } }}>
+    <TooltipBase title={label} slotProps={{ popper: { container: portalContainer } }}>
       {/* the span keeps the tooltip working on a disabled button */}
       <span>
         <IconButton
@@ -56,6 +56,6 @@ export const ToolbarIconButton = ({
           {iconSrc ? <img src={iconSrc} alt="" width={18} height={18} /> : <AppIcon name={iconName} size={18} />}
         </IconButton>
       </span>
-    </Tooltip>
+    </TooltipBase>
   )
 }

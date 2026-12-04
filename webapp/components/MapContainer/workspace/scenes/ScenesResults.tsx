@@ -1,7 +1,7 @@
 import React from 'react'
-import Button from '@mui/material/Button'
 import classNames from 'classnames'
 
+import { Button } from '@webapp/components/buttons'
 import Dropdown from '@webapp/components/form/Dropdown'
 import { useMapCustomOverlays } from '@webapp/components/MapContainer/workspace/layers/MapCustomOverlaysContext'
 import { useI18nT, useLang } from '@webapp/store/system'

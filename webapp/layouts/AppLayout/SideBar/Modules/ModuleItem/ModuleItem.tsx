@@ -1,8 +1,8 @@
-import { List, ListItem, ListItemButton, ListItemIcon, ListItemText, Tooltip } from '@mui/material'
 import classNames from 'classnames'
 
 import * as A from '@core/arena'
 import { AppIcon } from '@webapp/components/AppIcon'
+import { List, ListItem, ListItemButton, ListItemIcon, ListItemText, TooltipBase } from '@webapp/components/ui'
 import { useI18n } from '@webapp/store/system'
 import { TestId } from '@webapp/utils/testId'
 import ModuleLink from '../ModuleLink'
@@ -29,7 +29,7 @@ const isSurveyMissing = (surveyInfo: Record<string, any> | undefined) => A.isEmp
 const LeafItem = (props: ItemProps) => {
   const { disabled, expanded, label, module, onPopupMenuClose, pathname } = props
   return (
-    <Tooltip title={expanded ? '' : label} placement="right">
+    <TooltipBase title={expanded ? '' : label} placement="right">
       <ListItem
         className="sidebar__module"
         data-testid={TestId.sidebar.module(SideBarModule.getKey(module))}
@@ -38,7 +38,7 @@ const LeafItem = (props: ItemProps) => {
       >
         <ModuleLink disabled={disabled} module={module} pathname={pathname} showLabel={expanded} />
       </ListItem>
-    </Tooltip>
+    </TooltipBase>
   )
 }
 

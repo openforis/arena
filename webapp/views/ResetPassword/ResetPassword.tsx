@@ -6,7 +6,7 @@ import * as User from '@core/user/user'
 import { Button } from '@webapp/components'
 import { PasswordInput, PasswordStrengthChecker, TextInput } from '@webapp/components/form'
 import DropdownUserTitle from '@webapp/components/form/DropdownUserTitle'
-import Radiobox from '@webapp/components/form/Radiobox'
+import { RadioButton } from '@webapp/components/form/RadioButton'
 import { ExternalLoginButton, useLoginProviders } from '@webapp/components/guest/ExternalLoginButtons'
 import GuestError from '@webapp/components/guest/GuestError'
 import { GuestViewHeader } from '@webapp/components/guest/GuestViewHeader'
@@ -128,17 +128,17 @@ const ResetPassword = () => {
           {providers.length > 0 && (
             // the choice is shown only when there are external login providers
             <div className="guest__completion-methods" role="radiogroup">
-              <Radiobox
+              <RadioButton
                 checked={completionMethod === passwordCompletionMethod}
                 label="guest:resetPasswordView.definePassword"
-                onChange={() => setCompletionMethod(passwordCompletionMethod)}
+                onClick={() => setCompletionMethod(passwordCompletionMethod)}
               />
               {providers.map((provider) => (
-                <Radiobox
+                <RadioButton
                   key={provider.id}
                   checked={completionMethod === provider.id}
                   label={i18n.t('guest:externalLogin.continueWith', { provider: provider.label })}
-                  onChange={() => setCompletionMethod(provider.id)}
+                  onClick={() => setCompletionMethod(provider.id)}
                 />
               ))}
             </div>
