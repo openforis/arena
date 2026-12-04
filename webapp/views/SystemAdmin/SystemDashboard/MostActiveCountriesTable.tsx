@@ -1,16 +1,15 @@
 import { useMemo } from 'react'
-import type { GridColDef } from '@mui/x-data-grid'
 
 import type { SystemDashboardCountryUsers } from '@common/systemDashboard/systemDashboardTypes'
 import { Countries } from '@core/countries'
-import { DataGrid } from '@webapp/components/DataGrid'
+import { DataGrid, type DataGridColumn } from '@webapp/components/DataGrid'
 import { useI18n } from '@webapp/store/system'
 
 type MostActiveCountriesTableProps = {
   countries: SystemDashboardCountryUsers[]
 }
 
-const numberColumn = (field: string, headerName: string): GridColDef => ({
+const numberColumn = (field: string, headerName: string): DataGridColumn => ({
   field,
   headerName,
   type: 'number',
@@ -25,7 +24,7 @@ export const MostActiveCountriesTable = (props: MostActiveCountriesTableProps) =
   const { countries } = props
   const i18n = useI18n()
 
-  const columns = useMemo<GridColDef[]>(
+  const columns = useMemo<DataGridColumn[]>(
     () => [
       {
         field: 'countryCode',

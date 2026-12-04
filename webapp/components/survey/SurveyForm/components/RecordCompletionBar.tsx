@@ -1,7 +1,5 @@
-import Box from '@mui/material/Box'
-import LinearProgress from '@mui/material/LinearProgress'
-import Typography from '@mui/material/Typography'
-
+import ProgressBar from '@webapp/components/ProgressBar'
+import { Box, Typography } from '@webapp/components/ui'
 import { useI18n } from '@webapp/store/system'
 import { useRecordPagesValidationProgress } from '@webapp/store/ui/record'
 
@@ -21,7 +19,7 @@ export const RecordCompletionBar = () => {
 
   return (
     <Box sx={{ px: 1, pt: 1, pb: 0.5 }}>
-      <LinearProgress variant="determinate" value={percent} />
+      <ProgressBar indeterminate={false} progress={percent} showText={false} />
       <Typography variant="caption" color="text.secondary" sx={{ mt: 0.5, display: 'block' }}>
         {i18n.t('surveyForm:pagesValidationProgress', { valid: validCount, total: totalCount, percent })}
       </Typography>

@@ -1,7 +1,7 @@
 import React, { useId } from 'react'
-import Box from '@mui/material/Box'
 
 import { AppIcon } from '@webapp/components/AppIcon'
+import { Box } from '@webapp/components/ui'
 import { useI18n } from '@webapp/store/system'
 import { dashboardSurfaces } from '../theme/dashboardSurfaces'
 

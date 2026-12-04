@@ -2,7 +2,7 @@ import './NodeDefBoolean.scss'
 
 import * as Node from '@core/record/node'
 import * as NodeDef from '@core/survey/nodeDef'
-import { Radiobox } from '@webapp/components/form'
+import { RadioButton } from '@webapp/components/form'
 import type { NodeDefComponentProps } from '../nodeDefComponentProps'
 
 const NodeDefBoolean = (props: NodeDefComponentProps) => {
@@ -25,12 +25,12 @@ const NodeDefBoolean = (props: NodeDefComponentProps) => {
       {['true', 'false'].map((value) => {
         const checked = nodeValue == value
         return (
-          <Radiobox
+          <RadioButton
             key={value}
             checked={checked}
             disabled={edit || !canEditRecord || readOnly}
             label={`surveyForm:nodeDefBoolean.labelValue.${NodeDef.getLabelValue(nodeDef)}.${value}`}
-            onChange={() => updateNode(nodeDef, node, checked ? null : value)}
+            onClick={() => updateNode(nodeDef, node, checked ? null : value)}
             size="small"
             value={value}
           />

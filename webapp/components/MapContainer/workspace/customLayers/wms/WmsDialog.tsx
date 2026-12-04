@@ -1,7 +1,6 @@
 import './WmsDialog.scss'
 
 import React, { useCallback, useEffect, useReducer, useRef } from 'react'
-import { Dialog, DialogActions, DialogContent, DialogTitle } from '@mui/material'
 
 import { MAP_CUSTOM_LAYER_URL_MAX_LENGTH } from '@core/map/customLayers/mapCustomLayer'
 import { uuidv4 } from '@core/uuid'
@@ -30,6 +29,7 @@ import {
   WmsSummary,
 } from '@webapp/components/MapContainer/workspace/customLayers/wms/WmsDialogSections'
 import { useMapWorkspace } from '@webapp/components/MapContainer/workspace/MapWorkspaceContext'
+import { Dialog, DialogActions, DialogContent, DialogTitle } from '@webapp/components/ui'
 import * as API from '@webapp/service/api'
 import { useSurveyId } from '@webapp/store/survey'
 import { useI18nT } from '@webapp/store/system'

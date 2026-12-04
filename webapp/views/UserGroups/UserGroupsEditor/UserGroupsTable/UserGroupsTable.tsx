@@ -1,7 +1,6 @@
 import React, { useMemo } from 'react'
-import { GridColDef } from '@mui/x-data-grid'
 
-import { DataGrid } from '@webapp/components/DataGrid'
+import { DataGrid, type DataGridColumn } from '@webapp/components/DataGrid'
 import LoadingBar from '@webapp/components/LoadingBar'
 import { useI18n } from '@webapp/store/system'
 
@@ -16,7 +15,7 @@ const UserGroupsTable = (): React.ReactElement => {
   const i18n = useI18n()
   const { rows, loading } = useUserGroupsTable()
 
-  const columns: GridColDef[] = useMemo(
+  const columns: DataGridColumn[] = useMemo(
     () => [
       { field: 'groupName', headerName: i18n.t('usersView:userGroup.name'), flex: 1 },
       { field: 'groupLabel', headerName: i18n.t('usersView:userGroup.label'), flex: 1 },
