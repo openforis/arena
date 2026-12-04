@@ -6,7 +6,7 @@ import {
   isCategoryWithinAccessLevel,
 } from '@common/ai/accessLevel'
 import { useRovingFocus } from '@webapp/components/ai/hooks/useRovingFocus'
-import { Fieldset } from '@webapp/components/Fieldset'
+import { Fieldset } from '@webapp/components/form/Fieldset'
 import { TooltipBase } from '@webapp/components/ui'
 import { useI18n } from '@webapp/store/system'
 import { TestId } from '@webapp/utils/testId'

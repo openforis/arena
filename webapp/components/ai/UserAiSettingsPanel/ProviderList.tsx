@@ -2,7 +2,7 @@ import classNames from 'classnames'
 
 import { ProviderMonogram } from '@webapp/components/ai/ProviderMonogram/ProviderMonogram'
 import { Button, ButtonMenu } from '@webapp/components/buttons'
-import { Fieldset } from '@webapp/components/Fieldset'
+import { Fieldset } from '@webapp/components/form/Fieldset'
 import { TestId } from '@webapp/utils/testId'
 
 import type { AiSettings, TFunction } from './aiSettingsForm'

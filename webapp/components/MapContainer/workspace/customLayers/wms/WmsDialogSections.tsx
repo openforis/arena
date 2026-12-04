@@ -9,6 +9,7 @@ import {
 } from '@core/map/customLayers/mapCustomLayer'
 import Checkbox from '@webapp/components/form/Checkbox'
 import Dropdown from '@webapp/components/form/Dropdown'
+import { RadioButtonGroup } from '@webapp/components/form/RadioButtonGroup'
 import { SimpleTextInput } from '@webapp/components/form/SimpleTextInput'
 import {
   getSummary,
@@ -18,7 +19,6 @@ import {
   type WmsDialogFormAction,
   type WmsDialogFormState,
 } from '@webapp/components/MapContainer/workspace/customLayers/wms/wmsDialogForm'
-import { RadioButtonGroup } from '@webapp/components/RadioButtonGroup'
 import { SliderBase } from '@webapp/components/ui'
 import { useI18nT } from '@webapp/store/system'
 import { TestId } from '@webapp/utils/testId'

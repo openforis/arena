@@ -224,15 +224,17 @@ files are listed in `uiLibraryWrapperFiles` of `eslint.config.mts`, together wit
 - Library types are re-exported by their wrappers too (e.g. `DataGridColumn` from `webapp/components/DataGrid`).
 
 - Buttons (`webapp/components/buttons`): `Button` is MUI-based and its `label` and `title` are i18n keys. The
-  folder also has presets (`ButtonSave`, `ButtonDelete`, `ButtonIcon*`...) and menus (`ButtonMenu`,
-  `ButtonSplit`).
+  folder also has presets (`ButtonSave`, `ButtonDelete`, `ButtonIcon*`...), menus (`ButtonMenu`,
+  `ButtonSplit`) and file upload buttons (`UploadButton`, `OpenFileUploadDialogButton`).
 - Icons: `AppIcon` (`webapp/components/AppIcon`, `name` and `size` in px, default 16), currently backed by
   Material icons; buttons and menu items take `iconName` / `iconEndName` / `iconSize`. Add missing icons to
   `iconComponents.ts`, by semantic name (never import `@mui/icons-material` elsewhere); `SvgIcon` draws custom
   paths. Style them with `.app-icon` / `.app-icon--<name>`; `appIconMarkup`
   gives the HTML for code outside React (d3 charts, Leaflet markers).
-- Form inputs (`webapp/components/form`): `Dropdown`, `Checkbox`, `ButtonGroup`, `TextInput`... `FormItem`
-  (a label with an optional info tooltip) is in `webapp/components/form/Input`.
+- Form inputs and their building blocks (`webapp/components/form`, exported by its `index.ts`): `Dropdown`,
+  `Checkbox`, `RadioButton` (alone, or the items of `RadioButtonGroup`), `Switch`, `Slider`, `ButtonGroup`,
+  `TextInput`, `ColorInput`, `DateInput` / `TimeInput`, `Fieldset`... `FormItem` (a label with an optional info
+  tooltip) is in `webapp/components/form/Input`. New form inputs go there too.
 - Dialogs: `Modal` with `ModalBody`/`ModalFooter` (`webapp/components/Modal.tsx`), `ResizableModal`,
   `PanelRight`. For confirmations and notifications use the hooks listed under "Global state".
 - Resizable side panels: `Split` (`webapp/components/Split.js`). Style any other resize handle with the

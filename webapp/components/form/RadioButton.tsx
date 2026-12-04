@@ -7,13 +7,16 @@ type Props = {
   checked?: boolean
   label: string
   labelParams?: Record<string, unknown>
-  value: string
+  value?: string
   disabled?: boolean
   onClick?: () => void
   size?: 'small' | 'medium'
   testId?: string
 }
 
+/**
+ * Radio button with a label (an i18n key); used alone (controlled with `checked`) or as an item of `RadioButtonGroup`.
+ */
 export const RadioButton = (props: Props) => {
   const { autoFocus, checked, label, labelParams, value, disabled, onClick, size, testId } = props
   // a variable, not a literal: the input slot type has no data-* attributes

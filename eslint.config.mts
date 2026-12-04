@@ -29,7 +29,7 @@ const webappI18nFactoryRestriction = {
 
 // the UI library is used only through the wrapper components, so that replacing it means changing only them
 const uiLibraryRestriction = {
-  group: ['@mui/*'],
+  group: ['@mui/*', 'mui-*', '@emotion/*'],
   message:
     'Use the wrapper components in webapp/components (generic primitives in @webapp/components/ui, icons with AppIcon); wrap the missing ones there.',
 }
@@ -45,11 +45,8 @@ const uiLibraryWrapperFiles = [
   'webapp/components/Link/**',
   'webapp/components/Modal.tsx',
   'webapp/components/ProgressBar.tsx',
-  'webapp/components/RadioButton.tsx',
-  'webapp/components/RadioButtonGroup.tsx',
   'webapp/components/Spinner.tsx',
   'webapp/components/Stepper/**',
-  'webapp/components/Switch/**',
   'webapp/components/Tabs/**',
   'webapp/components/TooltipNew/**',
   'webapp/components/TreeView/**',
@@ -57,9 +54,13 @@ const uiLibraryWrapperFiles = [
   'webapp/components/form/ButtonGroup.tsx',
   'webapp/components/form/Checkbox.tsx',
   'webapp/components/form/Chip.tsx',
+  'webapp/components/form/ColorInput.tsx',
   'webapp/components/form/DateTimeInput/**',
   'webapp/components/form/Input/Input.tsx',
+  'webapp/components/form/RadioButton.tsx',
+  'webapp/components/form/RadioButtonGroup.tsx',
   'webapp/components/form/SimpleTextInput.tsx',
+  'webapp/components/form/Switch/**',
 ]
 
 export default defineConfig([
