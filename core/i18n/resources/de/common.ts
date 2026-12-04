@@ -406,6 +406,8 @@ Erneut versuchen?`,
 
     systemAdmin: 'Systemverwaltung',
     systemDashboard: 'Dashboard',
+    systemStatistics: 'Statistiken',
+    userActivity: 'Benutzeraktivität',
     jobMonitor: 'Auftragsüberwachung',
     systemLogs: 'Systemprotokolle',
     authProviders: 'Anmeldeanbieter',

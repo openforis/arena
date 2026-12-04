@@ -405,6 +405,8 @@ export default {
 
     systemAdmin: 'Системийн удирдлага',
     systemDashboard: 'Хяналтын самбар',
+    systemStatistics: 'Статистик',
+    userActivity: 'Хэрэглэгчийн идэвх',
     jobMonitor: 'Ажлын хяналт',
     systemLogs: 'Системийн бүртгэл',
     authProviders: 'Нэвтрэх үйлчилгээ үзүүлэгчид',

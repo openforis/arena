@@ -8,6 +8,8 @@ import SystemLogs from '../SystemLogs'
 import AuthProviderEdit from './AuthProviders/AuthProviderEdit'
 import AuthProvidersList from './AuthProviders/AuthProvidersList'
 import SystemDashboard from './SystemDashboard'
+import SystemStatistics from './SystemStatistics'
+import UserActivity from './UserActivity'
 
 const SystemAdmin = () => (
   <ModuleSwitch
@@ -17,6 +19,14 @@ const SystemAdmin = () => (
       {
         component: SystemDashboard,
         path: systemAdminModules.dashboard.path,
+      },
+      {
+        component: SystemStatistics,
+        path: systemAdminModules.statistics.path,
+      },
+      {
+        component: UserActivity,
+        path: systemAdminModules.userActivity.path,
       },
       {
         component: JobsMonitor,

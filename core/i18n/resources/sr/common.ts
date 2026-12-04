@@ -433,6 +433,8 @@ Pokušati ponovo?`,
 
     systemAdmin: 'Administracija sistema',
     systemDashboard: 'Kontrolna tabla',
+    systemStatistics: 'Statistika',
+    userActivity: 'Aktivnost korisnika',
     jobMonitor: 'Nadzor zadataka',
     systemLogs: 'Sistemski dnevnici',
     authProviders: 'Provajderi za prijavu',

@@ -463,6 +463,8 @@ export default {
 
     systemAdmin: 'Администрирование системы',
     systemDashboard: 'Панель мониторинга',
+    systemStatistics: 'Статистика',
+    userActivity: 'Активность пользователей',
     jobMonitor: 'Монитор заданий',
     systemLogs: 'Системные журналы',
     authProviders: 'Провайдеры входа',

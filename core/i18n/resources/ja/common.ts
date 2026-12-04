@@ -401,6 +401,8 @@ export default {
 
     systemAdmin: 'システム管理',
     systemDashboard: 'ダッシュボード',
+    systemStatistics: '統計',
+    userActivity: 'ユーザーアクティビティ',
     jobMonitor: 'ジョブモニター',
     systemLogs: 'システムログ',
     authProviders: 'ログインプロバイダー',
