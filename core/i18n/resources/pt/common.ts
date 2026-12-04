@@ -406,6 +406,8 @@ Para publicar sem atualizar os dados existentes, marque "Pular atualização de 
 
     systemAdmin: 'Administração do sistema',
     systemDashboard: 'Painel',
+    systemStatistics: 'Estatísticas',
+    userActivity: 'Atividade dos usuários',
     jobMonitor: 'Monitor de tarefas',
     systemLogs: 'Registos do sistema',
     authProviders: 'Fornecedores de início de sessão',
