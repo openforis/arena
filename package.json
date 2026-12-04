@@ -260,7 +260,8 @@
     "@jest/reporters/glob": "^14.0.6",
     "jest-config/glob": "^14.0.6",
     "jest-runtime/glob": "^14.0.6",
-    "node-gyp/tar": "^8.1.2"
+    "node-gyp/tar": "^8.1.2",
+    "engine.io-client/ws": "^8.23.1"
   },
   "arenaClientPackages": {
     "META": "This exists to minimize the final Docker server image",
