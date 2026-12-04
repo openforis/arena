@@ -5,6 +5,7 @@ import { Objects } from '@openforis/arena-core'
 
 import { MapUtils } from '@core/map/mapUtils'
 import * as JobUtils from '@server/job/jobUtils'
+import * as Log from '@server/log/log'
 import * as AuthMiddleware from '@server/modules/auth/authApiMiddleware'
 import * as SrsManager from '@server/modules/geo/manager/srsManager'
 import * as FileUtils from '@server/utils/file/fileUtils'
@@ -14,6 +15,8 @@ import { GeoService } from '../service/geoService'
 import { WhishDataProcessor } from '../service/whishDataProcessor'
 
 import { PlanetApi } from './planetApi'
+
+const logger = Log.getLogger('GeoApi')
 
 const uriPrefix = '/survey/:surveyId/geo/'
 
@@ -61,20 +64,18 @@ export const init = (app: Router) => {
   app.get(
     `${uriPrefix}map/:provider/available_montly_periods`,
     AuthMiddleware.requireMapUsePermission,
-    async (req, res, next) => {
+    async (req, res) => {
       const { provider } = Request.getParams(req)
-      try {
-        if (provider === MapUtils.mapProviders.planet) {
-          const periods = await PlanetApi.fetchAvailableMonthlyMosaicsPeriods()
-          res.json(periods)
-          return
+      let periods = []
+      if (provider === MapUtils.mapProviders.planet) {
+        try {
+          periods = await PlanetApi.fetchAvailableMonthlyMosaicsPeriods()
+        } catch (error) {
+          // no periods available: the map shows none
+          logger.error(`error fetching the Planet monthly mosaics periods: ${error.message}`)
         }
-      } catch (error) {
-        next(error)
-      } finally {
-        // error or provider not supported
-        res.json([])
       }
+      res.json(periods)
     }
   )
 
