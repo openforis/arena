@@ -9,12 +9,9 @@ import * as SystemStatisticsService from '../service/systemStatisticsService'
  * Registers the system admin dashboard, statistics and user activity API.
  */
 export const init = (app: Router) => {
-  app.get('/admin/dashboard/users-stats', AuthMiddleware.requireAdminPermission, async (_req, res, next) => {
-    try {
-      res.json(await SystemDashboardService.fetchUsersStats())
-    } catch (error) {
-      next(error)
-    }
+  // a rejected promise is passed to the error handlers by Express 5: no try/catch needed
+  app.get('/admin/dashboard/users-stats', AuthMiddleware.requireAdminPermission, async (_req, res) => {
+    res.json(await SystemDashboardService.fetchUsersStats())
   })
 
   app.get('/admin/dashboard/statistics', AuthMiddleware.requireAdminPermission, async (_req, res, next) => {
