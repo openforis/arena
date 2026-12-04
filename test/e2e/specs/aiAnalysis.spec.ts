@@ -39,9 +39,12 @@ if (!aiMock && process.env.CI) throw new Error('E2E_AI_MOCK must be true in CI: 
  */
 const openLayersPanelCheckbox = async (page: Page) => {
   const mapIds = TestId.mapWorkspace
-  // the Layers panel may already be open: a click on the open tab would collapse it
+  // the Layers panel may already be open (a click would collapse it): read the tab once the lazy map view renders
+  const layersTab = page.getByTestId(mapIds.railTab('layers'))
+  await expect(layersTab).toBeVisible()
+  if ((await layersTab.getAttribute('aria-selected')) !== 'true') await layersTab.click()
   const layersPanel = page.getByTestId(mapIds.railPanel('layers'))
-  if (!(await layersPanel.isVisible())) await page.getByTestId(mapIds.railTab('layers')).click()
+  await expect(layersPanel).toBeVisible()
   return layersPanel
     .locator('label', { hasText: 'Cluster coordinate' })
     .locator('input.leaflet-control-layers-selector')
