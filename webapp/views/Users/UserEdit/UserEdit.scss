@@ -407,6 +407,9 @@
 
 .user-edit-activity__info {
   display: inline-flex;
+  padding: 0;
+  border: none;
+  background: none;
   color: $colorOnSurfaceVariant;
   cursor: help;
 }

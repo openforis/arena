@@ -94,10 +94,10 @@ const UserAgentTooltipContent = ({ userAgent }: { userAgent: string }) => {
 // device and browser details (user agent) in a tooltip
 const UserAgentInfoIcon = ({ userAgent }: { userAgent: string }) => (
   <TooltipNew renderTitle={() => <UserAgentTooltipContent userAgent={userAgent} />}>
-    {/* focusable, so the tooltip opens from the keyboard too */}
-    <span aria-label={userAgent} className="user-edit-activity__info" role="img" tabIndex={0}>
+    {/* a button, so the tooltip opens from the keyboard too */}
+    <button aria-label={userAgent} className="user-edit-activity__info" type="button">
       <AppIcon name="info" size={18} />
-    </span>
+    </button>
   </TooltipNew>
 )
 
