@@ -1,16 +1,16 @@
 @use '~@webapp/style/vars' as *;
 
-.app-usage__header-left {
+.app-access__header-left {
   display: flex;
   align-items: center;
   gap: 1rem;
 }
 
-.app-usage__search {
+.app-access__search {
   width: 22rem;
 }
 
-.app-usage__info {
+.app-access__info {
   font-size: 0.8rem;
   color: $colorOnSurfaceVariant;
 }

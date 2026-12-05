@@ -6,7 +6,7 @@ import * as SystemDashboardService from '../service/systemDashboardService'
 import * as SystemStatisticsService from '../service/systemStatisticsService'
 
 /**
- * Registers the system admin dashboard, statistics and app usage API.
+ * Registers the system admin dashboard, statistics and app access API.
  */
 export const init = (app: Router) => {
   // a rejected promise is passed to the error handlers by Express 5: no try/catch needed
@@ -18,14 +18,14 @@ export const init = (app: Router) => {
     res.json(await SystemStatisticsService.fetchStatistics())
   })
 
-  app.get('/admin/app-usage', AuthMiddleware.requireAdminPermission, async (req, res) => {
+  app.get('/admin/app-access', AuthMiddleware.requireAdminPermission, async (req, res) => {
     const { offset, limit, search, sortBy, sortOrder } = Request.getParams(req)
-    const list = await SystemStatisticsService.fetchUserAppUsage({ offset, limit, search, sortBy, sortOrder })
+    const list = await SystemStatisticsService.fetchUserAppAccess({ offset, limit, search, sortBy, sortOrder })
     res.json({ list })
   })
 
-  app.get('/admin/app-usage/count', AuthMiddleware.requireAdminPermission, async (req, res) => {
+  app.get('/admin/app-access/count', AuthMiddleware.requireAdminPermission, async (req, res) => {
     const { search } = Request.getParams(req)
-    res.json({ count: await SystemStatisticsService.countUserAppUsage({ search }) })
+    res.json({ count: await SystemStatisticsService.countUserAppAccess({ search }) })
   })
 }

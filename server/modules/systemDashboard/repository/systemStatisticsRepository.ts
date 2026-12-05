@@ -5,7 +5,7 @@ import type {
   SystemStatisticsActiveUsers,
   SystemStatisticsAppVersion,
   SystemStatisticsRegisteredUsers,
-  SystemUserAppUsage,
+  SystemUserAppAccess,
 } from '@common/systemDashboard/systemStatisticsTypes'
 import * as User from '@core/user/user'
 import { DbOrder } from '@server/db'
@@ -180,9 +180,9 @@ export const countUsersByAppVersion = (
     })
   )
 
-// APP USAGE
+// APP ACCESS (user_app_usage)
 
-const appUsageSortBy = {
+const appAccessSortBy = {
   date: 'date',
   user: 'user',
   app: 'app',
@@ -191,22 +191,22 @@ const appUsageSortBy = {
 } as const
 
 const orderByFieldBySortBy: Record<string, string> = {
-  [appUsageSortBy.date]: 'ua.date',
-  [appUsageSortBy.user]: 'u.email',
-  [appUsageSortBy.app]: 'ua.app_id, ua.app_version',
-  [appUsageSortBy.platform]: 'ua.platform',
-  [appUsageSortBy.lastSeenAt]: 'ua.last_seen_at',
+  [appAccessSortBy.date]: 'ua.date',
+  [appAccessSortBy.user]: 'u.email',
+  [appAccessSortBy.app]: 'ua.app_id, ua.app_version',
+  [appAccessSortBy.platform]: 'ua.platform',
+  [appAccessSortBy.lastSeenAt]: 'ua.last_seen_at',
 }
 
-const appUsageSearchCondition = `(u.email ILIKE $/search/ OR u.name ILIKE $/search/
+const appAccessSearchCondition = `(u.email ILIKE $/search/ OR u.name ILIKE $/search/
   OR ua.app_id ILIKE $/search/ OR ua.app_version ILIKE $/search/ OR ua.platform ILIKE $/search/)`
 
-const appUsageFromClause = ({ search }: { search: string | null }) =>
+const appAccessFromClause = ({ search }: { search: string | null }) =>
   `FROM user_app_usage ua
   JOIN "user" u ON u.uuid = ua.user_uuid
-  ${DbUtils.getWhereClause(Objects.isNotEmpty(search) && appUsageSearchCondition)}`
+  ${DbUtils.getWhereClause(Objects.isNotEmpty(search) && appAccessSearchCondition)}`
 
-type FetchUserAppUsageParams = {
+type FetchUserAppAccessParams = {
   offset?: number
   limit?: number | null
   search?: string | null
@@ -215,12 +215,12 @@ type FetchUserAppUsageParams = {
 }
 
 /**
- * Fetches the use of the apps by the users per day, app version and platform, the latest first by default.
+ * Fetches the access of the users to the apps per day, app version and platform, the latest first by default.
  */
-export const fetchUserAppUsage = (
-  { offset = 0, limit = null, search = null, sortBy = null, sortOrder = null }: FetchUserAppUsageParams,
+export const fetchUserAppAccess = (
+  { offset = 0, limit = null, search = null, sortBy = null, sortOrder = null }: FetchUserAppAccessParams,
   client: DbClient = db
-): Promise<SystemUserAppUsage[]> => {
+): Promise<SystemUserAppAccess[]> => {
   const orderByField = sortBy ? orderByFieldBySortBy[sortBy] : null
   const orderBy = orderByField
     ? `${orderByField} ${DbOrder.normalize(sortOrder)}, ua.last_seen_at DESC`
@@ -240,7 +240,7 @@ export const fetchUserAppUsage = (
       ${DbUtils.selectDate('ua.first_seen_at', 'first_seen_at')},
       ${DbUtils.selectDate('ua.last_seen_at', 'last_seen_at')},
       ua.user_agent
-    ${appUsageFromClause({ search })}
+    ${appAccessFromClause({ search })}
     ORDER BY ${orderBy}
     LIMIT $/limit/
     OFFSET $/offset/`,
@@ -268,14 +268,14 @@ export const fetchUserAppUsage = (
 }
 
 /**
- * Counts the rows of the app usage matching the search.
+ * Counts the rows of the app access matching the search.
  */
-export const countUserAppUsage = (
+export const countUserAppAccess = (
   { search = null }: { search?: string | null },
   client: DbClient = db
 ): Promise<number> =>
   client.one(
-    `SELECT COUNT(*) ${appUsageFromClause({ search })}`,
+    `SELECT COUNT(*) ${appAccessFromClause({ search })}`,
     { search: DbUtils.prepareParameterForFilter(search) },
     (row: { count: string }) => Number(row.count)
   )
