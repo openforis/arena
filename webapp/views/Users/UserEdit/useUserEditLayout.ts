@@ -90,6 +90,8 @@ export const useUserEditLayout = (params: Params) => {
     visible: {
       access: Object.values(access).some(Boolean),
       security: Object.values(security).some(Boolean),
+      // the API returns the sign-ins and sessions of the logged-in user only
+      signInActivity: ownSettingsVisible,
       integrations: ownSettingsVisible && canUseMap,
       // also hidden when the server reports AI features as disabled (see AiFeaturesSection)
       aiFeatures: ownSettingsVisible && aiFeaturesEnabled,

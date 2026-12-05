@@ -158,6 +158,7 @@
     "ai": "^7.1.0",
     "archiver": "^8.0.0",
     "axios": "^1.22.0",
+    "bowser": "^2.15.1",
     "buffer": "^6.0.3",
     "camelize": "^1.0.1",
     "classnames": "^2.5.1",

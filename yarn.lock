@@ -7428,7 +7428,7 @@ __metadata:
   languageName: node
   linkType: hard
 
-"bowser@npm:^2.11.0":
+"bowser@npm:^2.11.0, bowser@npm:^2.15.1":
   version: 2.15.1
   resolution: "bowser@npm:2.15.1"
   checksum: 10c0/76dbe29481ef1fcc26af0389c325649153de468a73418cfc1d674fb3f24981aa0232768ccd2508419b72666ffba3928ea85557b1000ddfb7af64fcac3312aac1
@@ -15048,6 +15048,7 @@ __metadata:
     axios: "npm:^1.22.0"
     babel-jest: "npm:^30.5.2"
     babel-loader: "npm:^10.1.1"
+    bowser: "npm:^2.15.1"
     buffer: "npm:^6.0.3"
     cache-loader: "npm:^4.1.0"
     camelize: "npm:^1.0.1"
