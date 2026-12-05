@@ -294,6 +294,14 @@ export const systemAdminModules = {
     key: 'systemDashboard',
     path: 'dashboard',
   },
+  statistics: {
+    key: 'systemStatistics',
+    path: 'statistics',
+  },
+  appUsage: {
+    key: 'appUsage',
+    path: 'appUsage',
+  },
   jobMonitor: {
     key: 'jobMonitor',
     path: 'jobMonitor',

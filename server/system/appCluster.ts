@@ -27,6 +27,7 @@ import * as StaleJobsCleanup from './schedulers/staleJobsCleanup'
 import * as TempFilesCleanup from './schedulers/tempFilesCleanup'
 import * as TemporarySurveysCleanup from './schedulers/temporarySurveysCleanup'
 import * as UserResetPasswordCleanup from './schedulers/userResetPasswordCleanup'
+import * as UserSignInsCleanup from './schedulers/userSignInsCleanup'
 import * as UserTempAuthTokensCleanup from './schedulers/userTempAuthTokensCleanup'
 import { SwaggerInitializer } from './swaggerInitializer'
 import { systemErrorMiddleware } from './systemErrorMiddleware'
@@ -156,6 +157,7 @@ export const run = async () => {
   await RecordPreviewCleanup.init()
   // await SurveysFilesPropsCleanup.init()
   await UserTempAuthTokensCleanup.init()
+  await UserSignInsCleanup.init()
   await StaleJobsCleanup.init()
 
   logger.info('server initialization complete; server started.')

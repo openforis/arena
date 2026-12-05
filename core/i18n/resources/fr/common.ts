@@ -407,6 +407,8 @@ Réessayer ?`,
 
     systemAdmin: 'Administration du système',
     systemDashboard: 'Tableau de bord',
+    systemStatistics: 'Statistiques',
+    appUsage: 'Utilisation des applications',
     jobMonitor: 'Moniteur des tâches',
     systemLogs: 'Journaux système',
     authProviders: 'Fournisseurs de connexion',

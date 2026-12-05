@@ -1,782 +1,977 @@
 {
   "ALB": {
     "name": "Albania",
-    "officialName": "the Republic of Albania"
+    "officialName": "the Republic of Albania",
+    "alpha2": "AL"
   },
   "DZA": {
     "name": "Algeria",
-    "officialName": "the People's Democratic Republic of Algeria"
+    "officialName": "the People's Democratic Republic of Algeria",
+    "alpha2": "DZ"
   },
   "AND": {
     "name": "Andorra",
-    "officialName": "the Principality of Andorra"
+    "officialName": "the Principality of Andorra",
+    "alpha2": "AD"
   },
   "AGO": {
     "name": "Angola",
-    "officialName": "the Republic of Angola"
+    "officialName": "the Republic of Angola",
+    "alpha2": "AO"
   },
   "ATG": {
     "name": "Antigua and Barbuda",
-    "officialName": "Antigua and Barbuda"
+    "officialName": "Antigua and Barbuda",
+    "alpha2": "AG"
   },
   "ARG": {
     "name": "Argentina",
-    "officialName": "the Argentine Republic"
+    "officialName": "the Argentine Republic",
+    "alpha2": "AR"
   },
   "ARM": {
     "name": "Armenia",
-    "officialName": "the Republic of Armenia"
+    "officialName": "the Republic of Armenia",
+    "alpha2": "AM"
   },
   "AUS": {
     "name": "Australia",
-    "officialName": "Australia"
+    "officialName": "Australia",
+    "alpha2": "AU"
   },
   "AUT": {
     "name": "Austria",
-    "officialName": "the Republic of Austria"
+    "officialName": "the Republic of Austria",
+    "alpha2": "AT"
   },
   "AZE": {
     "name": "Azerbaijan",
-    "officialName": "the Republic of Azerbaijan"
+    "officialName": "the Republic of Azerbaijan",
+    "alpha2": "AZ"
   },
   "BHS": {
     "name": "Bahamas",
-    "officialName": "the Commonwealth of the Bahamas"
+    "officialName": "the Commonwealth of the Bahamas",
+    "alpha2": "BS"
   },
   "BHR": {
     "name": "Bahrain",
-    "officialName": "the Kingdom of Bahrain"
+    "officialName": "the Kingdom of Bahrain",
+    "alpha2": "BH"
   },
   "BGD": {
     "name": "Bangladesh",
-    "officialName": "the People's Republic of Bangladesh"
+    "officialName": "the People's Republic of Bangladesh",
+    "alpha2": "BD"
   },
   "BRB": {
     "name": "Barbados",
-    "officialName": "Barbados"
+    "officialName": "Barbados",
+    "alpha2": "BB"
   },
   "BLR": {
     "name": "Belarus",
-    "officialName": "the Republic of Belarus"
+    "officialName": "the Republic of Belarus",
+    "alpha2": "BY"
   },
   "BEL": {
     "name": "Belgium",
-    "officialName": "the Kingdom of Belgium"
+    "officialName": "the Kingdom of Belgium",
+    "alpha2": "BE"
   },
   "BLZ": {
     "name": "Belize",
-    "officialName": "Belize"
+    "officialName": "Belize",
+    "alpha2": "BZ"
   },
   "BEN": {
     "name": "Benin",
-    "officialName": "the Republic of Benin"
+    "officialName": "the Republic of Benin",
+    "alpha2": "BJ"
   },
   "BTN": {
     "name": "Bhutan",
-    "officialName": "the Kingdom of Bhutan"
+    "officialName": "the Kingdom of Bhutan",
+    "alpha2": "BT"
   },
   "BOL": {
     "name": "Bolivia (Plurinational State of)",
-    "officialName": "the Plurinational State of Bolivia"
+    "officialName": "the Plurinational State of Bolivia",
+    "alpha2": "BO"
   },
   "BIH": {
     "name": "Bosnia and Herzegovina",
-    "officialName": "Bosnia and Herzegovina"
+    "officialName": "Bosnia and Herzegovina",
+    "alpha2": "BA"
   },
   "BWA": {
     "name": "Botswana",
-    "officialName": "the Republic of Botswana"
+    "officialName": "the Republic of Botswana",
+    "alpha2": "BW"
   },
   "BRA": {
     "name": "Brazil",
-    "officialName": "the Federative Republic of Brazil"
+    "officialName": "the Federative Republic of Brazil",
+    "alpha2": "BR"
   },
   "BRN": {
     "name": "Brunei Darussalam",
-    "officialName": "Brunei Darussalam"
+    "officialName": "Brunei Darussalam",
+    "alpha2": "BN"
   },
   "BGR": {
     "name": "Bulgaria",
-    "officialName": "the Republic of Bulgaria"
+    "officialName": "the Republic of Bulgaria",
+    "alpha2": "BG"
   },
   "BFA": {
     "name": "Burkina Faso",
-    "officialName": "Burkina Faso"
+    "officialName": "Burkina Faso",
+    "alpha2": "BF"
   },
   "BDI": {
     "name": "Burundi",
-    "officialName": "the Republic of Burundi"
+    "officialName": "the Republic of Burundi",
+    "alpha2": "BI"
   },
   "CPV": {
     "name": "Cabo Verde",
-    "officialName": "the Republic of Cabo Verde"
+    "officialName": "the Republic of Cabo Verde",
+    "alpha2": "CV"
   },
   "KHM": {
     "name": "Cambodia",
-    "officialName": "the Kingdom of Cambodia"
+    "officialName": "the Kingdom of Cambodia",
+    "alpha2": "KH"
   },
   "CMR": {
     "name": "Cameroon",
-    "officialName": "the Republic of Cameroon"
+    "officialName": "the Republic of Cameroon",
+    "alpha2": "CM"
   },
   "CAN": {
     "name": "Canada",
-    "officialName": "Canada"
+    "officialName": "Canada",
+    "alpha2": "CA"
   },
   "CAF": {
     "name": "Central African Republic",
-    "officialName": "the Central African Republic"
+    "officialName": "the Central African Republic",
+    "alpha2": "CF"
   },
   "TCD": {
     "name": "Chad",
-    "officialName": "the Republic of Chad"
+    "officialName": "the Republic of Chad",
+    "alpha2": "TD"
   },
   "CHL": {
     "name": "Chile",
-    "officialName": "the Republic of Chile"
+    "officialName": "the Republic of Chile",
+    "alpha2": "CL"
   },
   "CHN": {
     "name": "China",
-    "officialName": "the People's Republic of China"
+    "officialName": "the People's Republic of China",
+    "alpha2": "CN"
   },
   "COL": {
     "name": "Colombia",
-    "officialName": "the Republic of Colombia"
+    "officialName": "the Republic of Colombia",
+    "alpha2": "CO"
   },
   "COM": {
     "name": "Comoros",
-    "officialName": "the Union of the Comoros"
+    "officialName": "the Union of the Comoros",
+    "alpha2": "KM"
   },
   "COG": {
     "name": "Congo",
-    "officialName": "the Republic of the Congo"
+    "officialName": "the Republic of the Congo",
+    "alpha2": "CG"
   },
   "COK": {
     "name": "Cook Islands",
-    "officialName": "the Cook Islands"
+    "officialName": "the Cook Islands",
+    "alpha2": "CK"
   },
   "CRI": {
     "name": "Costa Rica",
-    "officialName": "the Republic of Costa Rica"
+    "officialName": "the Republic of Costa Rica",
+    "alpha2": "CR"
   },
   "HRV": {
     "name": "Croatia",
-    "officialName": "the Republic of Croatia"
+    "officialName": "the Republic of Croatia",
+    "alpha2": "HR"
   },
   "CUB": {
     "name": "Cuba",
-    "officialName": "the Republic of Cuba"
+    "officialName": "the Republic of Cuba",
+    "alpha2": "CU"
   },
   "CYP": {
     "name": "Cyprus",
-    "officialName": "the Republic of Cyprus"
+    "officialName": "the Republic of Cyprus",
+    "alpha2": "CY"
   },
   "CZE": {
     "name": "Czechia",
-    "officialName": "the Czech Republic"
+    "officialName": "the Czech Republic",
+    "alpha2": "CZ"
   },
   "CIV": {
     "name": "Côte d'Ivoire",
-    "officialName": "the Republic of Côte d'Ivoire"
+    "officialName": "the Republic of Côte d'Ivoire",
+    "alpha2": "CI"
   },
   "PRK": {
     "name": "Democratic People's Republic of Korea",
-    "officialName": "the Democratic People's Republic of Korea"
+    "officialName": "the Democratic People's Republic of Korea",
+    "alpha2": "KP"
   },
   "COD": {
     "name": "Democratic Republic of the Congo",
-    "officialName": "the Democratic Republic of the Congo"
+    "officialName": "the Democratic Republic of the Congo",
+    "alpha2": "CD"
   },
   "DNK": {
     "name": "Denmark",
-    "officialName": "the Kingdom of Denmark"
+    "officialName": "the Kingdom of Denmark",
+    "alpha2": "DK"
   },
   "DJI": {
     "name": "Djibouti",
-    "officialName": "the Republic of Djibouti"
+    "officialName": "the Republic of Djibouti",
+    "alpha2": "DJ"
   },
   "DMA": {
     "name": "Dominica",
-    "officialName": "the Commonwealth of Dominica"
+    "officialName": "the Commonwealth of Dominica",
+    "alpha2": "DM"
   },
   "DOM": {
     "name": "Dominican Republic",
-    "officialName": "the Dominican Republic"
+    "officialName": "the Dominican Republic",
+    "alpha2": "DO"
   },
   "ECU": {
     "name": "Ecuador",
-    "officialName": "the Republic of Ecuador"
+    "officialName": "the Republic of Ecuador",
+    "alpha2": "EC"
   },
   "EGY": {
     "name": "Egypt",
-    "officialName": "the Arab Republic of Egypt"
+    "officialName": "the Arab Republic of Egypt",
+    "alpha2": "EG"
   },
   "SLV": {
     "name": "El Salvador",
-    "officialName": "the Republic of El Salvador"
+    "officialName": "the Republic of El Salvador",
+    "alpha2": "SV"
   },
   "GNQ": {
     "name": "Equatorial Guinea",
-    "officialName": "the Republic of Equatorial Guinea"
+    "officialName": "the Republic of Equatorial Guinea",
+    "alpha2": "GQ"
   },
   "ERI": {
     "name": "Eritrea",
-    "officialName": "the State of Eritrea"
+    "officialName": "the State of Eritrea",
+    "alpha2": "ER"
   },
   "EST": {
     "name": "Estonia",
-    "officialName": "the Republic of Estonia"
+    "officialName": "the Republic of Estonia",
+    "alpha2": "EE"
   },
   "SWZ": {
     "name": "Eswatini",
-    "officialName": "the Kingdom of Eswatini"
+    "officialName": "the Kingdom of Eswatini",
+    "alpha2": "SZ"
   },
   "ETH": {
     "name": "Ethiopia",
-    "officialName": "the Federal Democratic Republic of Ethiopia"
+    "officialName": "the Federal Democratic Republic of Ethiopia",
+    "alpha2": "ET"
   },
   "FRO": {
     "name": "Faroe Islands",
-    "officialName": "the Faroe Islands"
+    "officialName": "the Faroe Islands",
+    "alpha2": "FO"
   },
   "FJI": {
     "name": "Fiji",
-    "officialName": "the Republic of Fiji"
+    "officialName": "the Republic of Fiji",
+    "alpha2": "FJ"
   },
   "FIN": {
     "name": "Finland",
-    "officialName": "the Republic of Finland"
+    "officialName": "the Republic of Finland",
+    "alpha2": "FI"
   },
   "FRA": {
     "name": "France",
-    "officialName": "the French Republic"
+    "officialName": "the French Republic",
+    "alpha2": "FR"
   },
   "GAB": {
     "name": "Gabon",
-    "officialName": "the Gabonese Republic"
+    "officialName": "the Gabonese Republic",
+    "alpha2": "GA"
   },
   "GMB": {
     "name": "Gambia",
-    "officialName": "the Republic of the Gambia"
+    "officialName": "the Republic of the Gambia",
+    "alpha2": "GM"
   },
   "GEO": {
     "name": "Georgia",
-    "officialName": "Georgia"
+    "officialName": "Georgia",
+    "alpha2": "GE"
   },
   "DEU": {
     "name": "Germany",
-    "officialName": "the Federal Republic of Germany"
+    "officialName": "the Federal Republic of Germany",
+    "alpha2": "DE"
   },
   "GHA": {
     "name": "Ghana",
-    "officialName": "the Republic of Ghana"
+    "officialName": "the Republic of Ghana",
+    "alpha2": "GH"
   },
   "GRC": {
     "name": "Greece",
-    "officialName": "the Hellenic Republic"
+    "officialName": "the Hellenic Republic",
+    "alpha2": "GR"
   },
   "GRD": {
     "name": "Grenada",
-    "officialName": "Grenada"
+    "officialName": "Grenada",
+    "alpha2": "GD"
   },
   "GTM": {
     "name": "Guatemala",
-    "officialName": "the Republic of Guatemala"
+    "officialName": "the Republic of Guatemala",
+    "alpha2": "GT"
   },
   "GIN": {
     "name": "Guinea",
-    "officialName": "the Republic of Guinea"
+    "officialName": "the Republic of Guinea",
+    "alpha2": "GN"
   },
   "GNB": {
     "name": "Guinea-Bissau",
-    "officialName": "the Republic of Guinea-Bissau"
+    "officialName": "the Republic of Guinea-Bissau",
+    "alpha2": "GW"
   },
   "GUY": {
     "name": "Guyana",
-    "officialName": "the Co-operative Republic of Guyana"
+    "officialName": "the Co-operative Republic of Guyana",
+    "alpha2": "GY"
   },
   "HTI": {
     "name": "Haiti",
-    "officialName": "the Republic of Haiti"
+    "officialName": "the Republic of Haiti",
+    "alpha2": "HT"
   },
   "HND": {
     "name": "Honduras",
-    "officialName": "the Republic of Honduras"
+    "officialName": "the Republic of Honduras",
+    "alpha2": "HN"
   },
   "HUN": {
     "name": "Hungary",
-    "officialName": "Hungary"
+    "officialName": "Hungary",
+    "alpha2": "HU"
   },
   "ISL": {
     "name": "Iceland",
-    "officialName": "the Republic of Iceland"
+    "officialName": "the Republic of Iceland",
+    "alpha2": "IS"
   },
   "IND": {
     "name": "India",
-    "officialName": "the Republic of India"
+    "officialName": "the Republic of India",
+    "alpha2": "IN"
   },
   "IDN": {
     "name": "Indonesia",
-    "officialName": "the Republic of Indonesia"
+    "officialName": "the Republic of Indonesia",
+    "alpha2": "ID"
   },
   "IRN": {
     "name": "Iran (Islamic Republic of)",
-    "officialName": "the Islamic Republic of Iran"
+    "officialName": "the Islamic Republic of Iran",
+    "alpha2": "IR"
   },
   "IRQ": {
     "name": "Iraq",
-    "officialName": "the Republic of Iraq"
+    "officialName": "the Republic of Iraq",
+    "alpha2": "IQ"
   },
   "IRL": {
     "name": "Ireland",
-    "officialName": "Ireland"
+    "officialName": "Ireland",
+    "alpha2": "IE"
   },
   "ISR": {
     "name": "Israel",
-    "officialName": "the State of Israel"
+    "officialName": "the State of Israel",
+    "alpha2": "IL"
   },
   "ITA": {
     "name": "Italy",
-    "officialName": "the Republic of Italy"
+    "officialName": "the Republic of Italy",
+    "alpha2": "IT"
   },
   "JAM": {
     "name": "Jamaica",
-    "officialName": "Jamaica"
+    "officialName": "Jamaica",
+    "alpha2": "JM"
   },
   "JPN": {
     "name": "Japan",
-    "officialName": "Japan"
+    "officialName": "Japan",
+    "alpha2": "JP"
   },
   "JOR": {
     "name": "Jordan",
-    "officialName": "the Hashemite Kingdom of Jordan"
+    "officialName": "the Hashemite Kingdom of Jordan",
+    "alpha2": "JO"
   },
   "KAZ": {
     "name": "Kazakhstan",
-    "officialName": "the Republic of Kazakhstan"
+    "officialName": "the Republic of Kazakhstan",
+    "alpha2": "KZ"
   },
   "KEN": {
     "name": "Kenya",
-    "officialName": "the Republic of Kenya"
+    "officialName": "the Republic of Kenya",
+    "alpha2": "KE"
   },
   "KIR": {
     "name": "Kiribati",
-    "officialName": "the Republic of Kiribati"
+    "officialName": "the Republic of Kiribati",
+    "alpha2": "KI"
   },
   "KWT": {
     "name": "Kuwait",
-    "officialName": "the State of Kuwait"
+    "officialName": "the State of Kuwait",
+    "alpha2": "KW"
   },
   "KGZ": {
     "name": "Kyrgyzstan",
-    "officialName": "the Kyrgyz Republic"
+    "officialName": "the Kyrgyz Republic",
+    "alpha2": "KG"
   },
   "LAO": {
     "name": "Lao People's Democratic Republic",
-    "officialName": "the Lao People's Democratic Republic"
+    "officialName": "the Lao People's Democratic Republic",
+    "alpha2": "LA"
   },
   "LVA": {
     "name": "Latvia",
-    "officialName": "the Republic of Latvia"
+    "officialName": "the Republic of Latvia",
+    "alpha2": "LV"
   },
   "LBN": {
     "name": "Lebanon",
-    "officialName": "the Lebanese Republic"
+    "officialName": "the Lebanese Republic",
+    "alpha2": "LB"
   },
   "LSO": {
     "name": "Lesotho",
-    "officialName": "the Kingdom of Lesotho"
+    "officialName": "the Kingdom of Lesotho",
+    "alpha2": "LS"
   },
   "LBR": {
     "name": "Liberia",
-    "officialName": "the Republic of Liberia"
+    "officialName": "the Republic of Liberia",
+    "alpha2": "LR"
   },
   "LBY": {
     "name": "Libya",
-    "officialName": "the State of Libya"
+    "officialName": "the State of Libya",
+    "alpha2": "LY"
   },
   "LTU": {
     "name": "Lithuania",
-    "officialName": "the Republic of Lithuania"
+    "officialName": "the Republic of Lithuania",
+    "alpha2": "LT"
   },
   "LUX": {
     "name": "Luxembourg",
-    "officialName": "the Grand Duchy of Luxembourg"
+    "officialName": "the Grand Duchy of Luxembourg",
+    "alpha2": "LU"
   },
   "MDG": {
     "name": "Madagascar",
-    "officialName": "the Republic of Madagascar"
+    "officialName": "the Republic of Madagascar",
+    "alpha2": "MG"
   },
   "MWI": {
     "name": "Malawi",
-    "officialName": "the Republic of Malawi"
+    "officialName": "the Republic of Malawi",
+    "alpha2": "MW"
   },
   "MYS": {
     "name": "Malaysia",
-    "officialName": "Malaysia"
+    "officialName": "Malaysia",
+    "alpha2": "MY"
   },
   "MDV": {
     "name": "Maldives",
-    "officialName": "the Republic of Maldives"
+    "officialName": "the Republic of Maldives",
+    "alpha2": "MV"
   },
   "MLI": {
     "name": "Mali",
-    "officialName": "the Republic of Mali"
+    "officialName": "the Republic of Mali",
+    "alpha2": "ML"
   },
   "MLT": {
     "name": "Malta",
-    "officialName": "the Republic of Malta"
+    "officialName": "the Republic of Malta",
+    "alpha2": "MT"
   },
   "MHL": {
     "name": "Marshall Islands",
-    "officialName": "the Republic of the Marshall Islands"
+    "officialName": "the Republic of the Marshall Islands",
+    "alpha2": "MH"
   },
   "MRT": {
     "name": "Mauritania",
-    "officialName": "the Islamic Republic of Mauritania"
+    "officialName": "the Islamic Republic of Mauritania",
+    "alpha2": "MR"
   },
   "MUS": {
     "name": "Mauritius",
-    "officialName": "the Republic of Mauritius"
+    "officialName": "the Republic of Mauritius",
+    "alpha2": "MU"
   },
   "MEX": {
     "name": "Mexico",
-    "officialName": "the United Mexican States"
+    "officialName": "the United Mexican States",
+    "alpha2": "MX"
   },
   "FSM": {
     "name": "Micronesia (Federated States of)",
-    "officialName": "the Federated States of Micronesia"
+    "officialName": "the Federated States of Micronesia",
+    "alpha2": "FM"
   },
   "MCO": {
     "name": "Monaco",
-    "officialName": "the Principality of Monaco"
+    "officialName": "the Principality of Monaco",
+    "alpha2": "MC"
   },
   "MNG": {
     "name": "Mongolia",
-    "officialName": "Mongolia"
+    "officialName": "Mongolia",
+    "alpha2": "MN"
   },
   "MNE": {
     "name": "Montenegro",
-    "officialName": "Montenegro"
+    "officialName": "Montenegro",
+    "alpha2": "ME"
   },
   "MAR": {
     "name": "Morocco",
-    "officialName": "the Kingdom of Morocco"
+    "officialName": "the Kingdom of Morocco",
+    "alpha2": "MA"
   },
   "MOZ": {
     "name": "Mozambique",
-    "officialName": "the Republic of Mozambique"
+    "officialName": "the Republic of Mozambique",
+    "alpha2": "MZ"
   },
   "MMR": {
     "name": "Myanmar",
-    "officialName": "the Republic of the Union of Myanmar"
+    "officialName": "the Republic of the Union of Myanmar",
+    "alpha2": "MM"
   },
   "NAM": {
     "name": "Namibia",
-    "officialName": "the Republic of Namibia"
+    "officialName": "the Republic of Namibia",
+    "alpha2": "NA"
   },
   "NRU": {
     "name": "Nauru",
-    "officialName": "the Republic of Nauru"
+    "officialName": "the Republic of Nauru",
+    "alpha2": "NR"
   },
   "NPL": {
     "name": "Nepal",
-    "officialName": "the Federal Democratic Republic of Nepal"
+    "officialName": "the Federal Democratic Republic of Nepal",
+    "alpha2": "NP"
   },
   "NLD": {
     "name": "Netherlands",
-    "officialName": "the Kingdom of the Netherlands"
+    "officialName": "the Kingdom of the Netherlands",
+    "alpha2": "NL"
   },
   "NZL": {
     "name": "New Zealand",
-    "officialName": "New Zealand"
+    "officialName": "New Zealand",
+    "alpha2": "NZ"
   },
   "NIC": {
     "name": "Nicaragua",
-    "officialName": "the Republic of Nicaragua"
+    "officialName": "the Republic of Nicaragua",
+    "alpha2": "NI"
   },
   "NER": {
     "name": "Niger",
-    "officialName": "the Republic of the Niger"
+    "officialName": "the Republic of the Niger",
+    "alpha2": "NE"
   },
   "NGA": {
     "name": "Nigeria",
-    "officialName": "the Federal Republic of Nigeria"
+    "officialName": "the Federal Republic of Nigeria",
+    "alpha2": "NG"
   },
   "NIU": {
     "name": "Niue",
-    "officialName": "Niue"
+    "officialName": "Niue",
+    "alpha2": "NU"
   },
   "MKD": {
     "name": "North Macedonia",
-    "officialName": "the Republic of North Macedonia"
+    "officialName": "the Republic of North Macedonia",
+    "alpha2": "MK"
   },
   "NOR": {
     "name": "Norway",
-    "officialName": "the Kingdom of Norway"
+    "officialName": "the Kingdom of Norway",
+    "alpha2": "NO"
   },
   "OMN": {
     "name": "Oman",
-    "officialName": "the Sultanate of Oman"
+    "officialName": "the Sultanate of Oman",
+    "alpha2": "OM"
   },
   "PAK": {
     "name": "Pakistan",
-    "officialName": "the Islamic Republic of Pakistan"
+    "officialName": "the Islamic Republic of Pakistan",
+    "alpha2": "PK"
   },
   "PLW": {
     "name": "Palau",
-    "officialName": "the Republic of Palau"
+    "officialName": "the Republic of Palau",
+    "alpha2": "PW"
   },
   "PAN": {
     "name": "Panama",
-    "officialName": "the Republic of Panama"
+    "officialName": "the Republic of Panama",
+    "alpha2": "PA"
   },
   "PNG": {
     "name": "Papua New Guinea",
-    "officialName": "Independent State of Papua New Guinea"
+    "officialName": "Independent State of Papua New Guinea",
+    "alpha2": "PG"
   },
   "PRY": {
     "name": "Paraguay",
-    "officialName": "the Republic of Paraguay"
+    "officialName": "the Republic of Paraguay",
+    "alpha2": "PY"
   },
   "PER": {
     "name": "Peru",
-    "officialName": "the Republic of Peru"
+    "officialName": "the Republic of Peru",
+    "alpha2": "PE"
   },
   "PHL": {
     "name": "Philippines",
-    "officialName": "the Republic of the Philippines"
+    "officialName": "the Republic of the Philippines",
+    "alpha2": "PH"
   },
   "POL": {
     "name": "Poland",
-    "officialName": "the Republic of Poland"
+    "officialName": "the Republic of Poland",
+    "alpha2": "PL"
   },
   "PRT": {
     "name": "Portugal",
-    "officialName": "the Portuguese Republic"
+    "officialName": "the Portuguese Republic",
+    "alpha2": "PT"
   },
   "QAT": {
     "name": "Qatar",
-    "officialName": "the State of Qatar"
+    "officialName": "the State of Qatar",
+    "alpha2": "QA"
   },
   "KOR": {
     "name": "Republic of Korea",
-    "officialName": "the Republic of Korea"
+    "officialName": "the Republic of Korea",
+    "alpha2": "KR"
   },
   "MDA": {
     "name": "Republic of Moldova",
-    "officialName": "the Republic of Moldova"
+    "officialName": "the Republic of Moldova",
+    "alpha2": "MD"
   },
   "ROU": {
     "name": "Romania",
-    "officialName": "Romania"
+    "officialName": "Romania",
+    "alpha2": "RO"
   },
   "RUS": {
     "name": "Russian Federation",
-    "officialName": "the Russian Federation"
+    "officialName": "the Russian Federation",
+    "alpha2": "RU"
   },
   "RWA": {
     "name": "Rwanda",
-    "officialName": "the Republic of Rwanda"
+    "officialName": "the Republic of Rwanda",
+    "alpha2": "RW"
   },
   "KNA": {
     "name": "Saint Kitts and Nevis",
-    "officialName": "Saint Kitts and Nevis"
+    "officialName": "Saint Kitts and Nevis",
+    "alpha2": "KN"
   },
   "LCA": {
     "name": "Saint Lucia",
-    "officialName": "Saint Lucia"
+    "officialName": "Saint Lucia",
+    "alpha2": "LC"
   },
   "VCT": {
     "name": "Saint Vincent and the Grenadines",
-    "officialName": "Saint Vincent and the Grenadines"
+    "officialName": "Saint Vincent and the Grenadines",
+    "alpha2": "VC"
   },
   "WSM": {
     "name": "Samoa",
-    "officialName": "the Independent State of Samoa"
+    "officialName": "the Independent State of Samoa",
+    "alpha2": "WS"
   },
   "SMR": {
     "name": "San Marino",
-    "officialName": "the Republic of San Marino"
+    "officialName": "the Republic of San Marino",
+    "alpha2": "SM"
   },
   "STP": {
     "name": "Sao Tome and Principe",
-    "officialName": "the Democratic Republic of Sao Tome and Principe"
+    "officialName": "the Democratic Republic of Sao Tome and Principe",
+    "alpha2": "ST"
   },
   "SAU": {
     "name": "Saudi Arabia",
-    "officialName": "the Kingdom of Saudi Arabia"
+    "officialName": "the Kingdom of Saudi Arabia",
+    "alpha2": "SA"
   },
   "SEN": {
     "name": "Senegal",
-    "officialName": "the Republic of Senegal"
+    "officialName": "the Republic of Senegal",
+    "alpha2": "SN"
   },
   "SRB": {
     "name": "Serbia",
-    "officialName": "the Republic of Serbia"
+    "officialName": "the Republic of Serbia",
+    "alpha2": "RS"
   },
   "SYC": {
     "name": "Seychelles",
-    "officialName": "the Republic of Seychelles"
+    "officialName": "the Republic of Seychelles",
+    "alpha2": "SC"
   },
   "SLE": {
     "name": "Sierra Leone",
-    "officialName": "the Republic of Sierra Leone"
+    "officialName": "the Republic of Sierra Leone",
+    "alpha2": "SL"
   },
   "SGP": {
     "name": "Singapore",
-    "officialName": "the Republic of Singapore"
+    "officialName": "the Republic of Singapore",
+    "alpha2": "SG"
   },
   "SVK": {
     "name": "Slovakia",
-    "officialName": "the Slovak Republic"
+    "officialName": "the Slovak Republic",
+    "alpha2": "SK"
   },
   "SVN": {
     "name": "Slovenia",
-    "officialName": "the Republic of Slovenia"
+    "officialName": "the Republic of Slovenia",
+    "alpha2": "SI"
   },
   "SLB": {
     "name": "Solomon Islands",
-    "officialName": "Solomon Islands"
+    "officialName": "Solomon Islands",
+    "alpha2": "SB"
   },
   "SOM": {
     "name": "Somalia",
-    "officialName": "the Federal Republic of Somalia"
+    "officialName": "the Federal Republic of Somalia",
+    "alpha2": "SO"
   },
   "ZAF": {
     "name": "South Africa",
-    "officialName": "the Republic of South Africa"
+    "officialName": "the Republic of South Africa",
+    "alpha2": "ZA"
   },
   "SSD": {
     "name": "South Sudan",
-    "officialName": "the Republic of South Sudan"
+    "officialName": "the Republic of South Sudan",
+    "alpha2": "SS"
   },
   "ESP": {
     "name": "Spain",
-    "officialName": "the Kingdom of Spain"
+    "officialName": "the Kingdom of Spain",
+    "alpha2": "ES"
   },
   "LKA": {
     "name": "Sri Lanka",
-    "officialName": "the Democratic Socialist Republic of Sri Lanka"
+    "officialName": "the Democratic Socialist Republic of Sri Lanka",
+    "alpha2": "LK"
   },
   "SDN": {
     "name": "Sudan",
-    "officialName": "the Republic of the Sudan"
+    "officialName": "the Republic of the Sudan",
+    "alpha2": "SD"
   },
   "SUR": {
     "name": "Suriname",
-    "officialName": "the Republic of Suriname"
+    "officialName": "the Republic of Suriname",
+    "alpha2": "SR"
   },
   "SWE": {
     "name": "Sweden",
-    "officialName": "the Kingdom of Sweden"
+    "officialName": "the Kingdom of Sweden",
+    "alpha2": "SE"
   },
   "CHE": {
     "name": "Switzerland",
-    "officialName": "the Swiss Confederation"
+    "officialName": "the Swiss Confederation",
+    "alpha2": "CH"
   },
   "SYR": {
     "name": "Syrian Arab Republic",
-    "officialName": "the Syrian Arab Republic"
+    "officialName": "the Syrian Arab Republic",
+    "alpha2": "SY"
   },
   "TJK": {
     "name": "Tajikistan",
-    "officialName": "the Republic of Tajikistan"
+    "officialName": "the Republic of Tajikistan",
+    "alpha2": "TJ"
   },
   "THA": {
     "name": "Thailand",
-    "officialName": "the Kingdom of Thailand"
+    "officialName": "the Kingdom of Thailand",
+    "alpha2": "TH"
   },
   "TLS": {
     "name": "Timor-Leste",
-    "officialName": "the Democratic Republic of Timor-Leste"
+    "officialName": "the Democratic Republic of Timor-Leste",
+    "alpha2": "TL"
   },
   "TGO": {
     "name": "Togo",
-    "officialName": "the Togolese Republic"
+    "officialName": "the Togolese Republic",
+    "alpha2": "TG"
   },
   "TKL": {
     "name": "Tokelau",
-    "officialName": "Tokelau"
+    "officialName": "Tokelau",
+    "alpha2": "TK"
   },
   "TON": {
     "name": "Tonga",
-    "officialName": "the Kingdom of Tonga"
+    "officialName": "the Kingdom of Tonga",
+    "alpha2": "TO"
   },
   "TTO": {
     "name": "Trinidad and Tobago",
-    "officialName": "the Republic of Trinidad and Tobago"
+    "officialName": "the Republic of Trinidad and Tobago",
+    "alpha2": "TT"
   },
   "TUN": {
     "name": "Tunisia",
-    "officialName": "the Republic of Tunisia"
+    "officialName": "the Republic of Tunisia",
+    "alpha2": "TN"
   },
   "TUR": {
     "name": "Turkey",
-    "officialName": "the Republic of Turkey"
+    "officialName": "the Republic of Turkey",
+    "alpha2": "TR"
   },
   "TKM": {
     "name": "Turkmenistan",
-    "officialName": "Turkmenistan"
+    "officialName": "Turkmenistan",
+    "alpha2": "TM"
   },
   "TUV": {
     "name": "Tuvalu",
-    "officialName": "Tuvalu"
+    "officialName": "Tuvalu",
+    "alpha2": "TV"
   },
   "UGA": {
     "name": "Uganda",
-    "officialName": "the Republic of Uganda"
+    "officialName": "the Republic of Uganda",
+    "alpha2": "UG"
   },
   "UKR": {
     "name": "Ukraine",
-    "officialName": "Ukraine"
+    "officialName": "Ukraine",
+    "alpha2": "UA"
   },
   "ARE": {
     "name": "United Arab Emirates",
-    "officialName": "the United Arab Emirates"
+    "officialName": "the United Arab Emirates",
+    "alpha2": "AE"
   },
   "GBR": {
     "name": "United Kingdom of Great Britain and Northern Ireland",
-    "officialName": "the United Kingdom of Great Britain and Northern Ireland"
+    "officialName": "the United Kingdom of Great Britain and Northern Ireland",
+    "alpha2": "GB"
   },
   "TZA": {
     "name": "United Republic of Tanzania",
-    "officialName": "the United Republic of Tanzania"
+    "officialName": "the United Republic of Tanzania",
+    "alpha2": "TZ"
   },
   "USA": {
     "name": "United States of America",
-    "officialName": "the United States of America"
+    "officialName": "the United States of America",
+    "alpha2": "US"
   },
   "URY": {
     "name": "Uruguay",
-    "officialName": "the Eastern Republic of Uruguay"
+    "officialName": "the Eastern Republic of Uruguay",
+    "alpha2": "UY"
   },
   "UZB": {
     "name": "Uzbekistan",
-    "officialName": "the Republic of Uzbekistan"
+    "officialName": "the Republic of Uzbekistan",
+    "alpha2": "UZ"
   },
   "VUT": {
     "name": "Vanuatu",
-    "officialName": "the Republic of Vanuatu"
+    "officialName": "the Republic of Vanuatu",
+    "alpha2": "VU"
   },
   "VEN": {
     "name": "Venezuela (Bolivarian Republic of)",
-    "officialName": "the Bolivarian Republic of Venezuela"
+    "officialName": "the Bolivarian Republic of Venezuela",
+    "alpha2": "VE"
   },
   "VNM": {
     "name": "Viet Nam",
-    "officialName": "the Socialist Republic of Viet Nam"
+    "officialName": "the Socialist Republic of Viet Nam",
+    "alpha2": "VN"
   },
   "YEM": {
     "name": "Yemen",
-    "officialName": "the Republic of Yemen"
+    "officialName": "the Republic of Yemen",
+    "alpha2": "YE"
   },
   "ZMB": {
     "name": "Zambia",
-    "officialName": "the Republic of Zambia"
+    "officialName": "the Republic of Zambia",
+    "alpha2": "ZM"
   },
   "ZWE": {
     "name": "Zimbabwe",
-    "officialName": "the Republic of Zimbabwe"
+    "officialName": "the Republic of Zimbabwe",
+    "alpha2": "ZW"
   }
 }

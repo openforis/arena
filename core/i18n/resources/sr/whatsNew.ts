@@ -7,6 +7,16 @@ export default {
   slideCounter: '{{current}} od {{total}}',
   noItems: 'Nema novih funkcija za prikaz.',
   items: {
+    systemDashboardStatistics: {
+      title: 'Administracija sistema: kontrolna tabla, statistika i korišćenje aplikacija',
+      description: `Nove stranice u **Administraciji sistema**, za administratore sistema:
+
+- **Kontrolna tabla**: registrovani i trenutno aktivni korisnici (veb i Arena Mobile), na mapi sveta po zemljama i na listi najaktivnijih zemalja.
+- **Statistika**: dnevno i mesečno aktivni korisnici, registrovani korisnici i novi korisnici po mesecu.
+- **Korišćenje aplikacija**: korišćenje aplikacija Arena i Arena Mobile od strane korisnika po danu, verziji aplikacije i platformi (prijave, osvežavanja sesije i otvorene stranice), sa filterom i menijem **Vidljive kolone**.
+
+Zemlja korisnika je zemlja IP adrese njegove poslednje prijave (IP geolokacija: DB-IP), inače zemlja iz njegovog profila.`,
+    },
     aiFeaturesEnable: {
       title: 'AI funkcije: uključite ih u svom profilu',
       description: `AI funkcije su sada dostupne, ali isključene dok ih ne uključite: otvorite **Moj profil** (kliknite na svoju sliku u gornjem desnom uglu), idite na **AI funkcije**, izaberite **Šta AI može da vidi** (npr. **Samo pomoć** ili **+ Dizajn istraživanja**) i kliknite **Sačuvaj**.
