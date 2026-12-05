@@ -61,7 +61,7 @@
 }
 
 // hand cursor on items that can be moved, so users know they can grab them
-.react-grid-item.react-draggable {
+.react-grid-item.react-draggable:not(.react-draggable-dragging) {
   cursor: grab;
 
   // areas excluded from dragging (draggableCancel)
