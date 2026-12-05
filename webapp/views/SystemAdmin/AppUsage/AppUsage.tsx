@@ -19,6 +19,7 @@ const AppUsage = () => {
       headerLeftComponent={AppUsageHeaderLeft}
       keyExtractor={({ item }) => `${item.userUuid}-${item.date}-${item.appId}-${item.appVersion}-${item.platform}`}
       noItemsLabelKey="systemStatisticsView:appUsage.noActivity"
+      visibleColumnsSelectionEnabled
     />
   )
 }
