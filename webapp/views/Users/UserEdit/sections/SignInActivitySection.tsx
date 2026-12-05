@@ -7,7 +7,6 @@ import { AppInfo } from '@core/app/appInfo'
 import { Countries } from '@core/countries'
 import * as DateUtils from '@core/dateUtils'
 import { AppIcon, IconName } from '@webapp/components/AppIcon'
-import { TooltipNew } from '@webapp/components/TooltipNew'
 import { fetchAccountSessions, fetchAccountSignIns } from '@webapp/service/api/account'
 import { fetchLoginProviders } from '@webapp/service/api/authProviders'
 import { useI18n } from '@webapp/store/system'
@@ -69,37 +68,16 @@ const userAgentDetailLabelKeys: Record<keyof UserAgentDetails, string> = {
   device: 'usersView:signInActivity.device',
 }
 
-// parsed browser, operating system and device, then the full user agent
-const UserAgentTooltipContent = ({ userAgent }: { userAgent: string }) => {
+// device and browser details parsed from the user agent, then the full user agent, in the icon tooltip
+const UserAgentInfoIcon = ({ userAgent }: { userAgent: string }) => {
   const i18n = useI18n()
   const details = parseUserAgent(userAgent)
-  const keys = (Object.keys(userAgentDetailLabelKeys) as (keyof UserAgentDetails)[]).filter((key) => details[key])
-  return (
-    <div className="user-edit-activity__user-agent">
-      {keys.length > 0 && (
-        <dl>
-          {keys.map((key) => (
-            <div key={key}>
-              <dt>{i18n.t(userAgentDetailLabelKeys[key])}</dt>
-              <dd>{details[key]}</dd>
-            </div>
-          ))}
-        </dl>
-      )}
-      <span className="user-edit-activity__user-agent-raw">{userAgent}</span>
-    </div>
-  )
+  const detailLines = (Object.keys(userAgentDetailLabelKeys) as (keyof UserAgentDetails)[])
+    .filter((key) => details[key])
+    .map((key) => `${i18n.t(userAgentDetailLabelKeys[key])}: ${details[key]}`)
+  const title = [...detailLines, ...(detailLines.length > 0 ? [''] : []), userAgent].join('\n')
+  return <AppIcon className="user-edit-activity__info" name="info" size={18} title={title} />
 }
-
-// device and browser details (user agent) in a tooltip
-const UserAgentInfoIcon = ({ userAgent }: { userAgent: string }) => (
-  <TooltipNew renderTitle={() => <UserAgentTooltipContent userAgent={userAgent} />}>
-    {/* a button, so the tooltip opens from the keyboard too */}
-    <button aria-label={userAgent} className="user-edit-activity__info" type="button">
-      <AppIcon name="info" size={18} />
-    </button>
-  </TooltipNew>
-)
 
 type ActivityRowProps = {
   appInfo: ArenaAppInfo | null

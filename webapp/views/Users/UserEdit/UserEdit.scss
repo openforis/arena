@@ -406,42 +406,6 @@
 }
 
 .user-edit-activity__info {
-  display: inline-flex;
-  padding: 0;
-  border: none;
-  background: none;
   color: $colorOnSurfaceVariant;
   cursor: help;
-}
-
-.user-edit-activity__user-agent {
-  display: flex;
-  flex-direction: column;
-  gap: 0.5rem;
-
-  dl {
-    display: grid;
-    grid-template-columns: auto 1fr;
-    gap: 0.25rem 0.75rem;
-    margin: 0;
-  }
-
-  // label and value as cells of the grid
-  dl > div {
-    display: contents;
-  }
-
-  dt {
-    font-weight: 600;
-  }
-
-  dd {
-    margin: 0;
-  }
-}
-
-.user-edit-activity__user-agent-raw {
-  font-size: 0.75rem;
-  opacity: 0.75;
-  overflow-wrap: anywhere;
 }
