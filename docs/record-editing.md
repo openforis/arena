@@ -184,7 +184,9 @@ HTTP response only means "queued": results and errors come back over the WebSock
      `node` table with an activity log entry. Then a first `nodesUpdate`. The node `meta` is stored
      without default value items and without the ancestors hierarchy (`meta.h`), which is rebuilt from the
      parent uuids when reading the nodes (`RecordNodesHierarchy` for a whole record, a recursive subquery
-     in `NodeRepository` for single nodes).
+     in `NodeRepository` for single nodes) only for the clients still reading it (older Arena Mobile
+     versions, exported records): Arena itself finds the ancestors going up the parent uuids
+     (arena-core `Records.getAncestorUuids` / `Records.isNodeDescendantOf`).
    - **dependent nodes** (`NodeUpdateManager.updateNodesDependents` → `Record.updateNodesDependents` =
      arena-core `RecordNodesUpdater.updateNodesDependents`): walks the dependency graph from the changed
      nodes and runs on each affected node the `dependentsUpdaters`: min/max count, applicability,
