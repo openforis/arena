@@ -14,7 +14,7 @@ export default {
   newUsers: 'Pengguna baru per bulan',
   users: 'Pengguna',
   activeUsersInfo:
-    'Pengguna aktif: pengguna yang masuk, membuka Arena, atau bekerja pada survei. Pengguna web dan seluler dibedakan hanya sejak aktivitas pengguna dicatat.',
+    'Pengguna aktif: pengguna yang masuk, membuka Arena, atau bekerja pada survei. Pengguna web dan seluler dibedakan hanya sejak penggunaan aplikasi dicatat.',
   registeredUsersInfo:
     'Tanggal pendaftaran diperkirakan dari permintaan akses, undangan, survei, atau aktivitas pertama pengguna.',
   usersWithoutRegistrationDate: 'Pengguna tanpa data tersebut ({{usersCount}}) dihitung sejak bulan pertama.',
@@ -29,8 +29,8 @@ export default {
     lastSeen: 'Terakhir aktif',
     noActivity: 'Belum ada aktivitas yang tercatat',
   },
-  userActivity: {
-    info: 'Aktivitas pengguna per hari (UTC), versi aplikasi, dan platform: masuk, pembaruan sesi (Arena Mobile memperbarui sesinya paling banyak sekali per jam saat digunakan), dan koneksi (halaman Arena yang dibuka).',
+  appUsage: {
+    info: 'Penggunaan aplikasi oleh pengguna per hari (UTC), versi aplikasi, dan platform: masuk, pembaruan sesi (Arena Mobile memperbarui sesinya paling banyak sekali per jam saat digunakan), dan koneksi (halaman Arena yang dibuka).',
     searchPlaceholder: 'Filter menurut pengguna, aplikasi, versi, atau platform',
     date: 'Tanggal',
     user: 'Pengguna',

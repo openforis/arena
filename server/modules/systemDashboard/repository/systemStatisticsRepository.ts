@@ -5,7 +5,7 @@ import type {
   SystemStatisticsActiveUsers,
   SystemStatisticsAppVersion,
   SystemStatisticsRegisteredUsers,
-  SystemUserActivity,
+  SystemUserAppUsage,
 } from '@common/systemDashboard/systemStatisticsTypes'
 import * as User from '@core/user/user'
 import { DbOrder } from '@server/db'
@@ -22,12 +22,12 @@ const todayUtc = `(NOW() AT TIME ZONE 'UTC')::date`
 const sinceDate = (granularity: Granularity): string =>
   `(date_trunc('${granularity}', ${todayUtc}) - ($/periodsCount/ - 1) * INTERVAL '1 ${granularity}')::date`
 
-// (period, user) pairs of the users active since the date of the "since" CTE: sign-ins and connections (user_activity) and,
-// for the time before user_activity existed, the actions on the surveys (activity_log of every survey)
+// (period, user) pairs of the users active since the date of the "since" CTE: sign-ins and connections (user_app_usage) and,
+// for the time before user_app_usage existed, the actions on the surveys (activity_log of every survey)
 const activeUserPeriodsQuery = ({ granularity, surveyIds }: { granularity: Granularity; surveyIds: number[] }) =>
   [
     `SELECT DISTINCT date_trunc('${granularity}', date)::date AS period, user_uuid
-    FROM user_activity
+    FROM user_app_usage
     WHERE date >= (SELECT since FROM since)`,
     ...surveyIds.map(
       (surveyId) =>
@@ -68,7 +68,7 @@ export const countActiveUsersByPeriod = (
 type ActiveUsersCounts = { usersCount: number; webUsersCount: number; mobileUsersCount: number }
 
 /**
- * Counts the users active in the last daysCount days, and among them the web and mobile ones (from user_activity only).
+ * Counts the users active in the last daysCount days, and among them the web and mobile ones (from user_app_usage only).
  */
 export const countActiveUsers = (
   { daysCount, surveyIds }: { daysCount: number; surveyIds: number[] },
@@ -84,7 +84,7 @@ export const countActiveUsers = (
         BOOL_OR(app_id = $/webAppId/) AS web,
         -- a missing app id: activity of an older web app
         BOOL_OR(app_id NOT IN ($/webAppId/, '')) AS mobile
-      FROM user_activity
+      FROM user_app_usage
       WHERE date >= (SELECT since FROM since)
       GROUP BY user_uuid
     )
@@ -107,7 +107,7 @@ const usersRegistrationQuery = `SELECT
       (SELECT MIN(uar.date_created) FROM user_access_request uar WHERE uar.email = u.email),
       (SELECT MIN(ui.invited_date) FROM user_invitation ui WHERE ui.user_uuid = u.uuid),
       (SELECT MIN(s.date_created) FROM survey s WHERE s.owner_uuid = u.uuid),
-      (SELECT MIN(ua.date) FROM user_activity ua WHERE ua.user_uuid = u.uuid)
+      (SELECT MIN(ua.date) FROM user_app_usage ua WHERE ua.user_uuid = u.uuid)
     ))::date AS registration_month
   FROM "user" u
   -- invited users have not registered yet
@@ -164,7 +164,7 @@ export const countUsersByAppVersion = (
       SUM(logins_count) AS logins_count,
       SUM(connections_count) AS connections_count,
       ${DbUtils.selectDate('MAX(last_seen_at)', 'last_seen_at')}
-    FROM user_activity
+    FROM user_app_usage
     WHERE date >= ${sinceDate('day')}
     GROUP BY app_id, app_version, platform
     ORDER BY users_count DESC, app_id, app_version DESC, platform`,
@@ -180,9 +180,9 @@ export const countUsersByAppVersion = (
     })
   )
 
-// USER ACTIVITY
+// APP USAGE
 
-const userActivitySortBy = {
+const appUsageSortBy = {
   date: 'date',
   user: 'user',
   app: 'app',
@@ -191,22 +191,22 @@ const userActivitySortBy = {
 } as const
 
 const orderByFieldBySortBy: Record<string, string> = {
-  [userActivitySortBy.date]: 'ua.date',
-  [userActivitySortBy.user]: 'u.email',
-  [userActivitySortBy.app]: 'ua.app_id, ua.app_version',
-  [userActivitySortBy.platform]: 'ua.platform',
-  [userActivitySortBy.lastSeenAt]: 'ua.last_seen_at',
+  [appUsageSortBy.date]: 'ua.date',
+  [appUsageSortBy.user]: 'u.email',
+  [appUsageSortBy.app]: 'ua.app_id, ua.app_version',
+  [appUsageSortBy.platform]: 'ua.platform',
+  [appUsageSortBy.lastSeenAt]: 'ua.last_seen_at',
 }
 
-const userActivitySearchCondition = `(u.email ILIKE $/search/ OR u.name ILIKE $/search/
+const appUsageSearchCondition = `(u.email ILIKE $/search/ OR u.name ILIKE $/search/
   OR ua.app_id ILIKE $/search/ OR ua.app_version ILIKE $/search/ OR ua.platform ILIKE $/search/)`
 
-const userActivityFromClause = ({ search }: { search: string | null }) =>
-  `FROM user_activity ua
+const appUsageFromClause = ({ search }: { search: string | null }) =>
+  `FROM user_app_usage ua
   JOIN "user" u ON u.uuid = ua.user_uuid
-  ${DbUtils.getWhereClause(Objects.isNotEmpty(search) && userActivitySearchCondition)}`
+  ${DbUtils.getWhereClause(Objects.isNotEmpty(search) && appUsageSearchCondition)}`
 
-type FetchUserActivityParams = {
+type FetchUserAppUsageParams = {
   offset?: number
   limit?: number | null
   search?: string | null
@@ -215,12 +215,12 @@ type FetchUserActivityParams = {
 }
 
 /**
- * Fetches the activity of the users per day, app version and platform, the latest first by default.
+ * Fetches the use of the apps by the users per day, app version and platform, the latest first by default.
  */
-export const fetchUserActivity = (
-  { offset = 0, limit = null, search = null, sortBy = null, sortOrder = null }: FetchUserActivityParams,
+export const fetchUserAppUsage = (
+  { offset = 0, limit = null, search = null, sortBy = null, sortOrder = null }: FetchUserAppUsageParams,
   client: DbClient = db
-): Promise<SystemUserActivity[]> => {
+): Promise<SystemUserAppUsage[]> => {
   const orderByField = sortBy ? orderByFieldBySortBy[sortBy] : null
   const orderBy = orderByField
     ? `${orderByField} ${DbOrder.normalize(sortOrder)}, ua.last_seen_at DESC`
@@ -240,7 +240,7 @@ export const fetchUserActivity = (
       ${DbUtils.selectDate('ua.first_seen_at', 'first_seen_at')},
       ${DbUtils.selectDate('ua.last_seen_at', 'last_seen_at')},
       ua.user_agent
-    ${userActivityFromClause({ search })}
+    ${appUsageFromClause({ search })}
     ORDER BY ${orderBy}
     LIMIT $/limit/
     OFFSET $/offset/`,
@@ -268,14 +268,14 @@ export const fetchUserActivity = (
 }
 
 /**
- * Counts the rows of the user activity matching the search.
+ * Counts the rows of the app usage matching the search.
  */
-export const countUserActivity = (
+export const countUserAppUsage = (
   { search = null }: { search?: string | null },
   client: DbClient = db
 ): Promise<number> =>
   client.one(
-    `SELECT COUNT(*) ${userActivityFromClause({ search })}`,
+    `SELECT COUNT(*) ${appUsageFromClause({ search })}`,
     { search: DbUtils.prepareParameterForFilter(search) },
     (row: { count: string }) => Number(row.count)
   )

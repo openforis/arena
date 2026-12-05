@@ -14,7 +14,7 @@ export default {
   newUsers: 'Novi korisnici po mesecu',
   users: 'Korisnici',
   activeUsersInfo:
-    'Aktivni korisnici: korisnici koji su se prijavili, otvorili Arenu ili radili na istraživanju. Veb i mobilni korisnici se razlikuju tek od kada se beleži aktivnost korisnika.',
+    'Aktivni korisnici: korisnici koji su se prijavili, otvorili Arenu ili radili na istraživanju. Veb i mobilni korisnici se razlikuju tek od kada se beleži korišćenje aplikacija.',
   registeredUsersInfo:
     'Datum registracije je procenjen na osnovu prvog zahteva za pristup, poziva, istraživanja ili aktivnosti korisnika.',
   usersWithoutRegistrationDate: 'Korisnici bez ovih podataka ({{usersCount}}) računaju se od prvog meseca.',
@@ -29,8 +29,8 @@ export default {
     lastSeen: 'Poslednja aktivnost',
     noActivity: 'Još nije zabeležena nijedna aktivnost',
   },
-  userActivity: {
-    info: 'Aktivnost korisnika po danu (UTC), verziji aplikacije i platformi: prijave, obnavljanja sesije (Arena Mobile obnavlja sesiju najviše jednom na sat dok se koristi) i povezivanja (otvorene stranice Arene).',
+  appUsage: {
+    info: 'Korišćenje aplikacija od strane korisnika po danu (UTC), verziji aplikacije i platformi: prijave, obnavljanja sesije (Arena Mobile obnavlja sesiju najviše jednom na sat dok se koristi) i povezivanja (otvorene stranice Arene).',
     searchPlaceholder: 'Filtriraj po korisniku, aplikaciji, verziji ili platformi',
     date: 'Datum',
     user: 'Korisnik',

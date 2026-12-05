@@ -1,7 +1,7 @@
 import {
   type SystemStatistics,
   SystemStatisticsConstants,
-  type SystemUserActivity,
+  type SystemUserAppUsage,
 } from '@common/systemDashboard/systemStatisticsTypes'
 import * as SystemStatisticsRepository from '../repository/systemStatisticsRepository'
 
@@ -39,18 +39,18 @@ export const fetchStatistics = async (): Promise<SystemStatistics> => {
 }
 
 /**
- * Fetches the activity of the users per day, app version and platform.
+ * Fetches the use of the apps by the users per day, app version and platform.
  */
-export const fetchUserActivity = (params: {
+export const fetchUserAppUsage = (params: {
   offset?: number
   limit?: number | null
   search?: string | null
   sortBy?: string | null
   sortOrder?: string | null
-}): Promise<SystemUserActivity[]> => SystemStatisticsRepository.fetchUserActivity(params)
+}): Promise<SystemUserAppUsage[]> => SystemStatisticsRepository.fetchUserAppUsage(params)
 
 /**
- * Counts the rows of the user activity matching the search.
+ * Counts the rows of the app usage matching the search.
  */
-export const countUserActivity = (params: { search?: string | null }): Promise<number> =>
-  SystemStatisticsRepository.countUserActivity(params)
+export const countUserAppUsage = (params: { search?: string | null }): Promise<number> =>
+  SystemStatisticsRepository.countUserAppUsage(params)

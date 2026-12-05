@@ -45,8 +45,8 @@ export type SystemStatistics = {
   dateGenerated: string
 }
 
-// one row of the user activity table: activity of a user in a day with an app version and platform
-export type SystemUserActivity = {
+// one row of the app usage table: use of an app version and platform by a user in a day
+export type SystemUserAppUsage = {
   userUuid: string
   userName: string | null
   userEmail: string

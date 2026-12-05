@@ -5,11 +5,11 @@ import MessageDetails from '../Message/MessageDetails'
 import { MessageList } from '../Message/MessageList'
 import SystemLogs from '../SystemLogs'
 
+import AppUsage from './AppUsage'
 import AuthProviderEdit from './AuthProviders/AuthProviderEdit'
 import AuthProvidersList from './AuthProviders/AuthProvidersList'
 import SystemDashboard from './SystemDashboard'
 import SystemStatistics from './SystemStatistics'
-import UserActivity from './UserActivity'
 
 const SystemAdmin = () => (
   <ModuleSwitch
@@ -25,8 +25,8 @@ const SystemAdmin = () => (
         path: systemAdminModules.statistics.path,
       },
       {
-        component: UserActivity,
-        path: systemAdminModules.userActivity.path,
+        component: AppUsage,
+        path: systemAdminModules.appUsage.path,
       },
       {
         component: JobsMonitor,

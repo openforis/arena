@@ -14,7 +14,7 @@ export default {
   newUsers: 'Nouveaux utilisateurs par mois',
   users: 'Utilisateurs',
   activeUsersInfo:
-    "Utilisateurs actifs : utilisateurs qui se sont connectés, ont ouvert Arena ou ont travaillé sur une enquête. Les utilisateurs web et mobiles ne sont distingués que depuis que l'activité des utilisateurs est enregistrée.",
+    "Utilisateurs actifs : utilisateurs qui se sont connectés, ont ouvert Arena ou ont travaillé sur une enquête. Les utilisateurs web et mobiles ne sont distingués que depuis que l'utilisation des applications est enregistrée.",
   registeredUsersInfo:
     "Date d'inscription estimée à partir de la première demande d'accès, invitation, enquête ou activité de l'utilisateur.",
   usersWithoutRegistrationDate:
@@ -30,8 +30,8 @@ export default {
     lastSeen: 'Dernière activité',
     noActivity: 'Aucune activité enregistrée pour le moment',
   },
-  userActivity: {
-    info: "Activité des utilisateurs par jour (UTC), version de l'application et plateforme : connexions, renouvellements de session (Arena Mobile renouvelle sa session au plus une fois par heure pendant son utilisation) et ouvertures de pages Arena.",
+  appUsage: {
+    info: "Utilisation des applications par les utilisateurs par jour (UTC), version de l'application et plateforme : connexions, renouvellements de session (Arena Mobile renouvelle sa session au plus une fois par heure pendant son utilisation) et ouvertures de pages Arena.",
     searchPlaceholder: 'Filtrer par utilisateur, application, version ou plateforme',
     date: 'Date',
     user: 'Utilisateur',
