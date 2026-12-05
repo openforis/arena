@@ -42,7 +42,8 @@
     align-items: center;
 
     .app-icon {
-      padding: 5px;
+      // margin, not padding: with border-box sizing padding shrinks the icon
+      margin: 0 5px;
     }
   }
 }

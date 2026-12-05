@@ -100,7 +100,8 @@
   }
 
   .app-icon--info {
-    padding-left: 6px;
+    // margin, not padding: with border-box sizing padding shrinks the icon
+    margin-left: 6px;
     // shows the description on hover, not clickable
     cursor: help;
   }
