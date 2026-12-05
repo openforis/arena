@@ -404,3 +404,9 @@
   font-size: 0.8rem;
   color: $colorOnSurfaceVariant;
 }
+
+.user-edit-activity__info {
+  display: inline-flex;
+  color: $colorOnSurfaceVariant;
+  cursor: help;
+}

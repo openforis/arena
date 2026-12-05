@@ -7,6 +7,7 @@ import { AppInfo } from '@core/app/appInfo'
 import { Countries } from '@core/countries'
 import * as DateUtils from '@core/dateUtils'
 import { AppIcon, IconName } from '@webapp/components/AppIcon'
+import { TooltipNew } from '@webapp/components/TooltipNew'
 import { fetchAccountSessions, fetchAccountSignIns } from '@webapp/service/api/account'
 import { fetchLoginProviders } from '@webapp/service/api/authProviders'
 import { useI18n } from '@webapp/store/system'
@@ -60,6 +61,16 @@ const getCountryName = (alpha2: string | null): string | null => {
 
 const joinDetails = (details: (string | null | undefined)[]): string => details.filter(Boolean).join(' · ')
 
+// device and browser details (user agent) in a tooltip
+const UserAgentInfoIcon = ({ userAgent }: { userAgent: string }) => (
+  <TooltipNew renderTitle={() => userAgent}>
+    {/* focusable, so the tooltip opens from the keyboard too */}
+    <span aria-label={userAgent} className="user-edit-activity__info" role="img" tabIndex={0}>
+      <AppIcon name="info" size={18} />
+    </span>
+  </TooltipNew>
+)
+
 type ActivityRowProps = {
   appInfo: ArenaAppInfo | null
   details: string
@@ -71,7 +82,7 @@ const ActivityRow = (props: ActivityRowProps) => {
   const i18n = useI18n()
   const iconName = platformIcons[appInfo?.platform ?? ''] ?? 'laptop'
   return (
-    <div className="user-edit-section__row" title={userAgent ?? undefined}>
+    <div className="user-edit-section__row">
       <AppIcon className="user-edit-section__row-icon" name={iconName} />
       <div className="user-edit-section__row-text">
         <span className="user-edit-section__row-title">
@@ -79,6 +90,7 @@ const ActivityRow = (props: ActivityRowProps) => {
         </span>
         <span className="user-edit-section__row-description">{details}</span>
       </div>
+      {userAgent && <UserAgentInfoIcon userAgent={userAgent} />}
     </div>
   )
 }
