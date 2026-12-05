@@ -1,0 +1,48 @@
+export default {
+  lastUpdate: 'Mis à jour à {{time}}',
+  lastDays: '{{days}} derniers jours',
+  lastMonths: '{{months}} derniers mois',
+  kpi: {
+    activeUsers: 'Utilisateurs actifs',
+    activeUsersDetail: '{{days}} derniers jours · Web : {{webUsersCount}} · Mobile : {{mobileUsersCount}}',
+    registeredUsers: 'Utilisateurs inscrits',
+    newUsers: 'Nouveaux utilisateurs ce mois-ci',
+  },
+  dailyActiveUsers: 'Utilisateurs actifs par jour',
+  monthlyActiveUsers: 'Utilisateurs actifs par mois',
+  registeredUsers: 'Utilisateurs inscrits',
+  newUsers: 'Nouveaux utilisateurs par mois',
+  users: 'Utilisateurs',
+  activeUsersInfo:
+    "Utilisateurs actifs : utilisateurs qui se sont connectés, ont ouvert Arena ou ont travaillé sur une enquête. Les utilisateurs web et mobiles ne sont distingués que depuis que l'utilisation des applications est enregistrée.",
+  registeredUsersInfo:
+    "Date d'inscription estimée à partir de la première demande d'accès, invitation, enquête ou activité de l'utilisateur.",
+  usersWithoutRegistrationDate:
+    'Les utilisateurs sans aucune de ces informations ({{usersCount}}) sont comptés dès le premier mois.',
+  appVersions: {
+    title: 'Applications utilisées',
+    app: 'Application',
+    version: 'Version',
+    platform: 'Plateforme',
+    users: 'Utilisateurs',
+    logins: 'Connexions',
+    connections: 'Pages ouvertes',
+    lastSeen: 'Dernière activité',
+    noActivity: 'Aucune activité enregistrée pour le moment',
+  },
+  appUsage: {
+    info: "Utilisation des applications par les utilisateurs par jour (UTC), version de l'application et plateforme : connexions, renouvellements de session (Arena Mobile renouvelle sa session au plus une fois par heure pendant son utilisation) et ouvertures de pages Arena.",
+    searchPlaceholder: 'Filtrer par utilisateur, application, version ou plateforme',
+    date: 'Date',
+    user: 'Utilisateur',
+    app: 'Application',
+    version: 'Version',
+    platform: 'Plateforme',
+    logins: 'Connexions',
+    refreshes: 'Renouvellements',
+    connections: 'Pages ouvertes',
+    firstSeen: 'Première activité',
+    lastSeen: 'Dernière activité',
+    noActivity: 'Aucune activité enregistrée pour le moment',
+  },
+}

@@ -403,6 +403,8 @@ Try again?`,
 
     systemAdmin: 'System Administration',
     systemDashboard: 'Dashboard',
+    systemStatistics: 'Statistics',
+    appUsage: 'App Usage',
     jobMonitor: 'Job Monitor',
     systemLogs: 'System Logs',
     authProviders: 'Login Providers',

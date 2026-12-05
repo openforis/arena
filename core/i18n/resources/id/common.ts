@@ -404,6 +404,8 @@ Coba lagi?`,
 
     systemAdmin: 'Administrasi Sistem',
     systemDashboard: 'Dasbor',
+    systemStatistics: 'Statistik',
+    appUsage: 'Penggunaan aplikasi',
     jobMonitor: 'Pemantau Tugas',
     systemLogs: 'Log Sistem',
     authProviders: 'Penyedia Login',

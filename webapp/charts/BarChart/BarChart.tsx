@@ -1,8 +1,26 @@
 import { useCallback } from 'react'
-import { Bar, BarChart as ReChartsBarChart, Legend, Rectangle, Tooltip, XAxis, YAxis } from 'recharts'
+import {
+  Bar,
+  BarChart as ReChartsBarChart,
+  CartesianGrid as ReChartsCartesianGrid,
+  Legend,
+  Rectangle,
+  Tooltip,
+  XAxis,
+  YAxis,
+} from 'recharts'
 
 import { Colors } from '@webapp/utils/colors'
-import { CartesianGrid, ChartWrapper, RotatedCustomAxisTick } from '../common'
+import {
+  CartesianGrid,
+  ChartWrapper,
+  compactGridProps,
+  compactMargin,
+  compactTooltipProps,
+  compactXAxisProps,
+  compactYAxisProps,
+  RotatedCustomAxisTick,
+} from '../common'
 
 const layouts = {
   horizontal: 'horizontal',
@@ -12,6 +30,8 @@ const layouts = {
 const defaultBarFill = '#3885ca'
 const activeBarStroke = '#3885ca'
 const maxBarSize = 30
+const compactMaxBarSize = 32
+const compactBarRadius: [number, number, number, number] = [4, 4, 0, 0]
 const tickMaxChars = 20
 const verticalLayoutYAxisWidth = 150
 
@@ -23,22 +43,64 @@ const margin = {
 }
 
 type BarChartProps = {
+  allowDecimals?: boolean
+  // small horizontal chart: horizontal ticks, theme colors, rounded bars (see compactChartProps)
+  compact?: boolean
   data: any[]
   dataColors?: any[]
   dataKeys: any[]
+  // series names shown in the tooltip and legend (default: the data keys)
+  dataNames?: string[]
   labelDataKey?: string
   layout?: 'horizontal' | 'vertical'
   showLegend?: boolean
 }
 
+const CompactBarChart = (props: BarChartProps) => {
+  const { allowDecimals = true, data, dataColors = [], dataKeys, dataNames, labelDataKey = 'name' } = props
+  return (
+    <ChartWrapper>
+      <ReChartsBarChart data={data} margin={compactMargin}>
+        <ReChartsCartesianGrid {...compactGridProps} />
+        <XAxis dataKey={labelDataKey} {...compactXAxisProps} />
+        <YAxis allowDecimals={allowDecimals} {...compactYAxisProps} />
+        <Tooltip {...compactTooltipProps} />
+        {dataKeys.map((dataKey, index) => (
+          <Bar
+            key={dataKey}
+            dataKey={dataKey}
+            name={dataNames?.[index]}
+            fill={dataColors[index] ?? defaultBarFill}
+            maxBarSize={compactMaxBarSize}
+            radius={compactBarRadius}
+            isAnimationActive={false}
+          />
+        ))}
+      </ReChartsBarChart>
+    </ChartWrapper>
+  )
+}
+
 export const BarChart = (props: BarChartProps) => {
-  const { data, dataColors = [], dataKeys, labelDataKey = 'name', layout = 'horizontal', showLegend = true } = props
+  const {
+    allowDecimals = true,
+    compact = false,
+    data,
+    dataColors = [],
+    dataKeys,
+    dataNames,
+    labelDataKey = 'name',
+    layout = 'horizontal',
+    showLegend = true,
+  } = props
 
   const tickFormatter = useCallback((value) => {
     if (value.length < tickMaxChars) return value
     const truncatedValue = value.substring(0, tickMaxChars)
     return `${truncatedValue}...`
   }, [])
+
+  if (compact) return <CompactBarChart {...props} />
 
   return (
     <ChartWrapper>
@@ -47,12 +109,12 @@ export const BarChart = (props: BarChartProps) => {
         {layout === layouts.horizontal && (
           <>
             <XAxis dataKey={labelDataKey} tick={RotatedCustomAxisTick} />
-            <YAxis />
+            <YAxis allowDecimals={allowDecimals} />
           </>
         )}
         {layout === layouts.vertical && (
           <>
-            <XAxis type="number" />
+            <XAxis type="number" allowDecimals={allowDecimals} />
             <YAxis
               dataKey={labelDataKey}
               tickFormatter={tickFormatter}
@@ -72,6 +134,7 @@ export const BarChart = (props: BarChartProps) => {
             <Bar
               key={dataKey}
               dataKey={dataKey}
+              name={dataNames?.[index]}
               fill={barFill}
               maxBarSize={maxBarSize}
               activeBar={<Rectangle fill={activeBarFill} stroke={activeBarStroke} />}
