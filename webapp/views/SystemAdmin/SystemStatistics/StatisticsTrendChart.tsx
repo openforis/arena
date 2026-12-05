@@ -1,9 +1,9 @@
 import { useMemo } from 'react'
-import { Area, AreaChart, Bar, BarChart, CartesianGrid, Tooltip, XAxis, YAxis } from 'recharts'
 
-import { ChartWrapper } from '@webapp/charts/common'
+import { AreaChart } from '@webapp/charts/AreaChart'
+import { BarChart } from '@webapp/charts/BarChart'
 import { useI18n } from '@webapp/store/system'
-import { themeColors, withAlpha } from '@webapp/theme/tokens'
+import { themeColors } from '@webapp/theme/tokens'
 
 export type StatisticsTrendPoint = {
   // YYYY-MM-DD or YYYY-MM
@@ -19,12 +19,6 @@ type StatisticsTrendChartProps = {
 }
 
 const HEIGHT = 220
-const margin = { top: 8, right: 16, bottom: 0, left: 0 }
-const axisProps = { stroke: themeColors.onSurfaceVariant, tickLine: false, fontSize: 12 } as const
-const tooltipProps = {
-  contentStyle: { background: themeColors.surface, borderColor: themeColors.outline, color: themeColors.onSurface },
-  cursor: { fill: withAlpha(themeColors.primary, 0.08), stroke: themeColors.outline },
-} as const
 
 const isMonth = (period: string): boolean => period.length === 7
 
@@ -34,6 +28,9 @@ const formatPeriod = (period: string, language: string): string =>
     timeZone: 'UTC',
     ...(isMonth(period) ? { month: 'short', year: 'numeric' } : { day: 'numeric', month: 'short' }),
   })
+
+const dataKeys = ['value']
+const dataColors = [themeColors.primary]
 
 /**
  * Single series trend over days or months: bars (counts per period) or line (cumulative values).
@@ -48,49 +45,19 @@ export const StatisticsTrendChart = (props: StatisticsTrendChartProps) => {
     [data, language]
   )
 
-  const grid = <CartesianGrid stroke={themeColors.outline} strokeDasharray="4 4" vertical={false} />
-  const xAxis = <XAxis dataKey="label" {...axisProps} minTickGap={8} />
-  const yAxis = <YAxis allowDecimals={false} {...axisProps} axisLine={false} width={40} />
-  const tooltip = <Tooltip {...tooltipProps} />
+  const ChartComponent = type === 'bar' ? BarChart : AreaChart
 
   return (
     <div className="system-statistics__chart" data-testid={testId} style={{ height: HEIGHT }}>
-      <ChartWrapper>
-        {type === 'bar' ? (
-          <BarChart data={chartData} margin={margin}>
-            {grid}
-            {xAxis}
-            {yAxis}
-            {tooltip}
-            <Bar
-              dataKey="value"
-              name={seriesName}
-              fill={themeColors.primary}
-              radius={[4, 4, 0, 0]}
-              maxBarSize={32}
-              isAnimationActive={false}
-            />
-          </BarChart>
-        ) : (
-          <AreaChart data={chartData} margin={margin}>
-            {grid}
-            {xAxis}
-            {yAxis}
-            {tooltip}
-            <Area
-              type="monotone"
-              dataKey="value"
-              name={seriesName}
-              stroke={themeColors.primary}
-              strokeWidth={2}
-              fill={withAlpha(themeColors.primary, 0.15)}
-              dot={{ r: 3, fill: themeColors.primary, strokeWidth: 0 }}
-              activeDot={{ r: 5 }}
-              isAnimationActive={false}
-            />
-          </AreaChart>
-        )}
-      </ChartWrapper>
+      <ChartComponent
+        allowDecimals={false}
+        compact
+        data={chartData}
+        dataColors={dataColors}
+        dataKeys={dataKeys}
+        dataNames={[seriesName]}
+        labelDataKey="label"
+      />
     </div>
   )
 }
