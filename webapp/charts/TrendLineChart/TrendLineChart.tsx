@@ -1,4 +1,4 @@
-import { Area, CartesianGrid, Line, LineChart as ReChartsLineChart, Tooltip, XAxis, YAxis } from 'recharts'
+import { Area, CartesianGrid, ComposedChart, Line, Tooltip, XAxis, YAxis } from 'recharts'
 
 import { themeColors, withAlpha } from '@webapp/theme/tokens'
 import { ChartWrapper, RotatedCustomAxisTick } from '../common'
@@ -32,7 +32,8 @@ export const TrendLineChart = (props: TrendLineChartProps) => {
 
   return (
     <ChartWrapper>
-      <ReChartsLineChart data={data} margin={margin}>
+      {/* ComposedChart: LineChart does not render Area */}
+      <ComposedChart data={data} margin={margin}>
         <CartesianGrid stroke={GRID_STROKE} strokeDasharray="4 4" vertical={false} />
         <XAxis dataKey={labelDataKey} tick={RotatedCustomAxisTick} stroke={AXIS_STROKE} tickLine={false} />
         <YAxis allowDecimals={allowDecimals} stroke={AXIS_STROKE} tickLine={false} axisLine={false} />
@@ -58,7 +59,7 @@ export const TrendLineChart = (props: TrendLineChartProps) => {
           dot={{ r: 3, fill: color, strokeWidth: 0 }}
           activeDot={{ r: 5 }}
         />
-      </ReChartsLineChart>
+      </ComposedChart>
     </ChartWrapper>
   )
 }
