@@ -7,6 +7,12 @@ export default {
   slideCounter: '{{current}} sur {{total}}',
   noItems: 'Aucune nouveauté à afficher.',
   items: {
+    signInActivity: {
+      title: 'Activité de connexion',
+      description: `Dans **Mon profil > Activité de connexion**, vous voyez où et quand votre compte est utilisé : les **sessions ouvertes** (Arena dans un navigateur, Arena Mobile sur un appareil) et les **connexions** des 90 derniers jours, avec l'application, l'heure, le pays et l'adresse IP.
+
+Placez le pointeur sur l'icône d'information d'une ligne pour voir le navigateur, le système d'exploitation et l'appareil. Si vous voyez une session ou une connexion que vous ne reconnaissez pas, changez votre mot de passe et activez l'authentification à deux facteurs.`,
+    },
     systemDashboardStatistics: {
       title: 'Administration du système : tableau de bord, statistiques et utilisation des applications',
       description: `Nouvelles pages dans **Administration du système**, pour les administrateurs du système :

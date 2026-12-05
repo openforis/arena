@@ -7,6 +7,12 @@ export default {
   slideCounter: '{{current}} of {{total}}',
   noItems: 'No new features to show.',
   items: {
+    signInActivity: {
+      title: 'Sign-in activity',
+      description: `In **My profile > Sign-in activity** you can see where and when your account is used: the **open sessions** (Arena in a browser, Arena Mobile on a device) and the **sign-ins** of the last 90 days, with app, time, country and IP address.
+
+Point at the info icon of a row to see the browser, operating system and device. If you see a session or a sign-in that you don't recognize, change your password and turn on two-factor authentication.`,
+    },
     systemDashboardStatistics: {
       title: 'System administration: dashboard, statistics and app usage',
       description: `New pages in **System Administration**, for system admins:

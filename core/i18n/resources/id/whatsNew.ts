@@ -7,6 +7,12 @@ export default {
   slideCounter: '{{current}} dari {{total}}',
   noItems: 'Tidak ada fitur baru untuk ditampilkan.',
   items: {
+    signInActivity: {
+      title: 'Aktivitas masuk',
+      description: `Di **Profil saya > Aktivitas masuk** Anda dapat melihat di mana dan kapan akun Anda digunakan: **sesi terbuka** (Arena di peramban, Arena Mobile di perangkat) dan **aktivitas masuk** 90 hari terakhir, dengan aplikasi, waktu, negara, dan alamat IP.
+
+Arahkan penunjuk ke ikon info pada sebuah baris untuk melihat peramban, sistem operasi, dan perangkat. Jika Anda melihat sesi atau aktivitas masuk yang tidak Anda kenali, ubah kata sandi Anda dan aktifkan autentikasi dua faktor.`,
+    },
     systemDashboardStatistics: {
       title: 'Administrasi sistem: dasbor, statistik, dan penggunaan aplikasi',
       description: `Halaman baru di **Administrasi Sistem**, untuk admin sistem:

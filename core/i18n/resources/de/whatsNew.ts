@@ -7,6 +7,12 @@ export default {
   slideCounter: '{{current}} von {{total}}',
   noItems: 'Keine neuen Funktionen vorhanden.',
   items: {
+    signInActivity: {
+      title: 'Anmeldeaktivität',
+      description: `Unter **Mein Profil > Anmeldeaktivität** sehen Sie, wo und wann Ihr Konto verwendet wird: die **offenen Sitzungen** (Arena im Browser, Arena Mobile auf einem Gerät) und die **Anmeldungen** der letzten 90 Tage, mit App, Uhrzeit, Land und IP-Adresse.
+
+Zeigen Sie auf das Infosymbol einer Zeile, um Browser, Betriebssystem und Gerät zu sehen. Wenn Sie eine Sitzung oder Anmeldung nicht erkennen, ändern Sie Ihr Passwort und aktivieren Sie die Zwei-Faktor-Authentifizierung.`,
+    },
     systemDashboardStatistics: {
       title: 'Systemverwaltung: Dashboard, Statistiken und App-Nutzung',
       description: `Neue Seiten in der **Systemverwaltung** für Systemadministratoren:
