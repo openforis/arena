@@ -25,6 +25,7 @@
   transition: none;
   z-index: 3;
   will-change: transform;
+  cursor: grabbing;
 }
 
 .react-grid-item.react-grid-placeholder {
@@ -57,4 +58,14 @@
   height: 5px;
   border-right: 2px solid with-alpha($colorPrimaryContainer, 0.7);
   border-bottom: 2px solid with-alpha($colorPrimaryContainer, 0.7);
+}
+
+// hand cursor on items that can be moved, so users know they can grab them
+.react-grid-item.react-draggable:not(.react-draggable-dragging) {
+  cursor: grab;
+
+  // areas excluded from dragging (draggableCancel)
+  .survey-form__node-def-edit-buttons {
+    cursor: auto;
+  }
 }
