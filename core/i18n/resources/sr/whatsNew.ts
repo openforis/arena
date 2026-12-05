@@ -7,6 +7,12 @@ export default {
   slideCounter: '{{current}} od {{total}}',
   noItems: 'Nema novih funkcija za prikaz.',
   items: {
+    signInActivity: {
+      title: 'Aktivnost prijavljivanja',
+      description: `U **Moj profil > Aktivnost prijavljivanja** vidite gde i kada se vaš nalog koristi: **otvorene sesije** (Arena u pregledaču, Arena Mobile na uređaju) i **prijave** u poslednjih 90 dana, sa aplikacijom, vremenom, zemljom i IP adresom.
+
+Postavite pokazivač na ikonu informacija u redu da vidite pregledač, operativni sistem i uređaj. Ako vidite sesiju ili prijavu koju ne prepoznajete, promenite lozinku i uključite dvofaktorsku autentifikaciju.`,
+    },
     systemDashboardStatistics: {
       title: 'Administracija sistema: kontrolna tabla, statistika i korišćenje aplikacija',
       description: `Nove stranice u **Administraciji sistema**, za administratore sistema:
