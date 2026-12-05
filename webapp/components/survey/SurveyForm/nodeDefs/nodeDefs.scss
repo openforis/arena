@@ -101,7 +101,8 @@
 
   .app-icon--info {
     padding-left: 6px;
-    cursor: pointer;
+    // shows the description on hover, not clickable
+    cursor: help;
   }
 
   .survey-form__node-def-attribute-lock-btn {

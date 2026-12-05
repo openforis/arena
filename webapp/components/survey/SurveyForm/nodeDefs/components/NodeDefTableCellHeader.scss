@@ -29,6 +29,8 @@
 
     .app-icon--info {
       padding-right: 5px;
+      // shows the description on hover, not clickable
+      cursor: help;
     }
 
     .label {
