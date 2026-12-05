@@ -464,7 +464,7 @@ export default {
     systemAdmin: 'Администрирование системы',
     systemDashboard: 'Панель мониторинга',
     systemStatistics: 'Статистика',
-    appAccess: 'Доступ к приложениям',
+    appUsage: 'Использование приложений',
     jobMonitor: 'Монитор заданий',
     systemLogs: 'Системные журналы',
     authProviders: 'Провайдеры входа',

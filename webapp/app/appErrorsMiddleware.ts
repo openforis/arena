@@ -35,7 +35,7 @@ const setAuthorizationHeader = ({ config, authToken }) => {
 
 const requestTokenRefresh = async () => {
   try {
-    // the app info is recorded in the app access (user_app_usage) (e.g. the new version after an update)
+    // the app info is recorded in the app usage (e.g. the new version after an update)
     const response = await axios.post(
       tokenRefreshEndpoint,
       { appInfo: AppInfo.currentAppInfo },

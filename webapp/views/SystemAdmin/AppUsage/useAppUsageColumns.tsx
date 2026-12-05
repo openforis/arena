@@ -1,30 +1,30 @@
 import { useMemo } from 'react'
 
-import type { SystemUserAppAccess } from '@common/systemDashboard/systemStatisticsTypes'
+import type { SystemUserAppUsage } from '@common/systemDashboard/systemStatisticsTypes'
 import { AppInfo } from '@core/app/appInfo'
 import * as DateUtils from '@core/dateUtils'
 import { LabelWithTooltip } from '@webapp/components/form/LabelWithTooltip'
 
-type RowProps = { item: SystemUserAppAccess }
+type RowProps = { item: SystemUserAppUsage }
 
 const textOrDash = (value: string | null): string => value || '-'
 
 /**
- * Columns of the app access table.
+ * Columns of the app usage table.
  */
-export const useAppAccessColumns = () =>
+export const useAppUsageColumns = () =>
   useMemo(
     () => [
       {
         key: 'date',
-        header: 'systemStatisticsView:appAccess.date',
+        header: 'systemStatisticsView:appUsage.date',
         width: '7rem',
         renderItem: ({ item }: RowProps) => DateUtils.convertDateFromISOToDisplay(item.date),
         sortable: true,
       },
       {
         key: 'user',
-        header: 'systemStatisticsView:appAccess.user',
+        header: 'systemStatisticsView:appUsage.user',
         renderItem: ({ item }: RowProps) => (
           <LabelWithTooltip label={item.userName ? `${item.userName} (${item.userEmail})` : item.userEmail} />
         ),
@@ -32,20 +32,20 @@ export const useAppAccessColumns = () =>
       },
       {
         key: 'app',
-        header: 'systemStatisticsView:appAccess.app',
+        header: 'systemStatisticsView:appUsage.app',
         width: '10rem',
         renderItem: ({ item }: RowProps) => (item.appId ? AppInfo.getAppNameById(item.appId) : '-'),
         sortable: true,
       },
       {
         key: 'version',
-        header: 'systemStatisticsView:appAccess.version',
+        header: 'systemStatisticsView:appUsage.version',
         width: '7rem',
         renderItem: ({ item }: RowProps) => textOrDash(item.appVersion),
       },
       {
         key: 'platform',
-        header: 'systemStatisticsView:appAccess.platform',
+        header: 'systemStatisticsView:appUsage.platform',
         width: '8rem',
         // the user agent tells the browser or device
         renderItem: ({ item }: RowProps) => (
@@ -55,31 +55,31 @@ export const useAppAccessColumns = () =>
       },
       {
         key: 'logins',
-        header: 'systemStatisticsView:appAccess.logins',
+        header: 'systemStatisticsView:appUsage.logins',
         width: '6rem',
         renderItem: ({ item }: RowProps) => item.loginsCount,
       },
       {
         key: 'refreshes',
-        header: 'systemStatisticsView:appAccess.refreshes',
+        header: 'systemStatisticsView:appUsage.refreshes',
         width: '6rem',
         renderItem: ({ item }: RowProps) => item.refreshesCount,
       },
       {
         key: 'connections',
-        header: 'systemStatisticsView:appAccess.connections',
+        header: 'systemStatisticsView:appUsage.connections',
         width: '7rem',
         renderItem: ({ item }: RowProps) => item.connectionsCount,
       },
       {
         key: 'firstSeenAt',
-        header: 'systemStatisticsView:appAccess.firstSeen',
+        header: 'systemStatisticsView:appUsage.firstSeen',
         width: '10rem',
         renderItem: ({ item }: RowProps) => DateUtils.convertDateTimeFromISOToDisplay(item.firstSeenAt),
       },
       {
         key: 'lastSeenAt',
-        header: 'systemStatisticsView:appAccess.lastSeen',
+        header: 'systemStatisticsView:appUsage.lastSeen',
         width: '10rem',
         renderItem: ({ item }: RowProps) => DateUtils.convertDateTimeFromISOToDisplay(item.lastSeenAt),
         sortable: true,

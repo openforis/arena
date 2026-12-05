@@ -298,9 +298,9 @@ export const systemAdminModules = {
     key: 'systemStatistics',
     path: 'statistics',
   },
-  appAccess: {
-    key: 'appAccess',
-    path: 'appAccess',
+  appUsage: {
+    key: 'appUsage',
+    path: 'appUsage',
   },
   jobMonitor: {
     key: 'jobMonitor',

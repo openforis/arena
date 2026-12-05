@@ -14,7 +14,7 @@ export default {
   newUsers: 'New users per month',
   users: 'Users',
   activeUsersInfo:
-    'Active users: users who signed in, opened Arena or worked on a survey. Web and mobile users are told apart only since the app access is recorded.',
+    'Active users: users who signed in, opened Arena or worked on a survey. Web and mobile users are told apart only since the app usage is recorded.',
   registeredUsersInfo:
     'Registration date estimated from the first access request, invitation, survey or activity of the user.',
   usersWithoutRegistrationDate: 'Users without any ({{usersCount}}) are counted from the first month.',
@@ -29,8 +29,8 @@ export default {
     lastSeen: 'Last seen',
     noActivity: 'No activity recorded yet',
   },
-  appAccess: {
-    info: 'Access of the users to the apps per day (UTC), app version and platform: sign-ins, session refreshes (Arena Mobile refreshes its session at most once an hour while in use) and connections (Arena pages opened).',
+  appUsage: {
+    info: 'Use of the apps by the users per day (UTC), app version and platform: sign-ins, session refreshes (Arena Mobile refreshes its session at most once an hour while in use) and connections (Arena pages opened).',
     searchPlaceholder: 'Filter by user, app, version or platform',
     date: 'Date',
     user: 'User',

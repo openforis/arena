@@ -46,7 +46,7 @@ export const openSocket = (throwErrorFn) => {
   const authToken = ApiConstants.getAuthToken()
 
   socket = io(globalThis.window.location.origin, {
-    // the app info is recorded in the app access (user_app_usage)
+    // the app info is recorded in the app usage
     auth: { token: authToken, appInfo: AppInfo.currentAppInfo },
     reconnection: true,
     reconnectionAttempts: Infinity,
