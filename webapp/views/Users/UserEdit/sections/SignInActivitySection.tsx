@@ -13,6 +13,8 @@ import { fetchLoginProviders } from '@webapp/service/api/authProviders'
 import { useI18n } from '@webapp/store/system'
 import { UserEditSection } from '../UserEditSection'
 
+import { parseUserAgent, type UserAgentDetails } from './userAgentDetails'
+
 type ActivityData = {
   signIns: AccountSignIn[]
   sessions: AccountSession[]
@@ -61,9 +63,37 @@ const getCountryName = (alpha2: string | null): string | null => {
 
 const joinDetails = (details: (string | null | undefined)[]): string => details.filter(Boolean).join(' · ')
 
+const userAgentDetailLabelKeys: Record<keyof UserAgentDetails, string> = {
+  browser: 'usersView:signInActivity.browser',
+  operatingSystem: 'usersView:signInActivity.operatingSystem',
+  device: 'usersView:signInActivity.device',
+}
+
+// parsed browser, operating system and device, then the full user agent
+const UserAgentTooltipContent = ({ userAgent }: { userAgent: string }) => {
+  const i18n = useI18n()
+  const details = parseUserAgent(userAgent)
+  const keys = (Object.keys(userAgentDetailLabelKeys) as (keyof UserAgentDetails)[]).filter((key) => details[key])
+  return (
+    <div className="user-edit-activity__user-agent">
+      {keys.length > 0 && (
+        <dl>
+          {keys.map((key) => (
+            <div key={key}>
+              <dt>{i18n.t(userAgentDetailLabelKeys[key])}</dt>
+              <dd>{details[key]}</dd>
+            </div>
+          ))}
+        </dl>
+      )}
+      <span className="user-edit-activity__user-agent-raw">{userAgent}</span>
+    </div>
+  )
+}
+
 // device and browser details (user agent) in a tooltip
 const UserAgentInfoIcon = ({ userAgent }: { userAgent: string }) => (
-  <TooltipNew renderTitle={() => userAgent}>
+  <TooltipNew renderTitle={() => <UserAgentTooltipContent userAgent={userAgent} />}>
     {/* focusable, so the tooltip opens from the keyboard too */}
     <span aria-label={userAgent} className="user-edit-activity__info" role="img" tabIndex={0}>
       <AppIcon name="info" size={18} />
