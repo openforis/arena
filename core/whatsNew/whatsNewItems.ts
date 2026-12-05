@@ -29,6 +29,16 @@ export type WhatsNewItem = {
 // newest first
 export const whatsNewItems: WhatsNewItem[] = [
   {
+    id: 'systemDashboardStatistics',
+    version: '3.0.5',
+    audience: whatsNewAudiences.systemAdmin,
+    images: [
+      '/img/whats-new/systemDashboard.png',
+      '/img/whats-new/systemStatistics.png',
+      '/img/whats-new/appUsage.png',
+    ],
+  },
+  {
     id: 'aiFeaturesEnable',
     version: '3.0.3',
     audience: whatsNewAudiences.all,

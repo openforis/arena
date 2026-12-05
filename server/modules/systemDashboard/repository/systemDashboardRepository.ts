@@ -1,6 +1,7 @@
 import { AppInfos } from '@openforis/arena-core'
 
 import type { SystemDashboardCountryUsers } from '@common/systemDashboard/systemDashboardTypes'
+import { Countries } from '@core/countries'
 import * as User from '@core/user/user'
 import * as UserAccessRequest from '@core/user/userAccessRequest'
 import { db, type DbClient } from '@server/db/db'
@@ -21,8 +22,9 @@ type CountUsersByCountryRow = {
 }
 
 /**
- * Counts the registered users and the active ones grouped by country.
- * The country comes from the user props or, when missing, from the user access request.
+ * Counts the registered users and the active ones grouped by country (ISO 3166-1 alpha-3 code).
+ * The country is the one of the IP address of the latest sign-in or, when not known, the one in the user props or in the
+ * user access request.
  * Web users are active with an open WebSocket connection, mobile users when Arena Mobile refreshed its session recently.
  */
 export const countUsersByCountry = (
@@ -42,6 +44,13 @@ export const countUsersByCountry = (
       WHERE props #>> '{appInfo,appId}' <> $/webAppId/
         AND (date_created + $/activeMobileUsersWindowMinutes/ * INTERVAL '1 minute') > NOW() AT TIME ZONE 'UTC'
     ),
+    -- alpha-2 code of the latest sign-in (known only for the sign-ins of the last 90 days, then deleted)
+    sign_in_country AS (
+      SELECT DISTINCT ON (user_uuid) user_uuid, country
+      FROM user_sign_in
+      WHERE country IS NOT NULL
+      ORDER BY user_uuid, date_created DESC
+    ),
     access_request_country AS (
       SELECT DISTINCT ON (email) email, NULLIF(props ->> '${countryProp}', '') AS country
       FROM user_access_request
@@ -49,10 +58,15 @@ export const countUsersByCountry = (
     ),
     users_country AS (
       SELECT
-        COALESCE(NULLIF(u.props ->> '${countryProp}', ''), arc.country) AS country,
+        COALESCE(
+          $/codeByAlpha2/::jsonb ->> sic.country,
+          NULLIF(u.props ->> '${countryProp}', ''),
+          arc.country
+        ) AS country,
         awu.user_uuid IS NOT NULL AS active_web,
         amu.user_uuid IS NOT NULL AS active_mobile
       FROM "user" u
+      LEFT JOIN sign_in_country sic ON sic.user_uuid = u.uuid
       LEFT JOIN access_request_country arc ON arc.email = u.email
       LEFT JOIN active_web_users awu ON awu.user_uuid = u.uuid
       LEFT JOIN active_mobile_users amu ON amu.user_uuid = u.uuid
@@ -73,6 +87,7 @@ export const countUsersByCountry = (
       activeMobileUsersWindowMinutes,
       webAppId: AppInfos.appIds.arena,
       invitedStatus: User.userStatus.INVITED,
+      codeByAlpha2: JSON.stringify(Countries.codeByAlpha2),
     },
     (row: CountUsersByCountryRow) => ({
       countryCode: row.country,

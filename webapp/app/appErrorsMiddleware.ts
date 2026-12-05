@@ -1,5 +1,6 @@
 import axios from 'axios'
 
+import { AppInfo } from '@core/app/appInfo'
 import * as AppWebSocket from '@webapp/app/appWebSocket'
 import { singleFlight } from '@webapp/app/singleFlight'
 import { ApiConstants } from '@webapp/service/api/utils/apiConstants'
@@ -34,9 +35,14 @@ const setAuthorizationHeader = ({ config, authToken }) => {
 
 const requestTokenRefresh = async () => {
   try {
-    const response = await axios.post(tokenRefreshEndpoint, null, {
-      withCredentials: true, // Important if using HttpOnly cookies
-    })
+    // the app info is recorded in the app usage (e.g. the new version after an update)
+    const response = await axios.post(
+      tokenRefreshEndpoint,
+      { appInfo: AppInfo.currentAppInfo },
+      {
+        withCredentials: true, // Important if using HttpOnly cookies
+      }
+    )
     const { authToken } = response.data
     ApiConstants.setAuthToken(authToken)
     AppWebSocket.updateSocketToken(authToken)

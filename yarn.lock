@@ -3968,9 +3968,9 @@ __metadata:
   languageName: node
   linkType: hard
 
-"@openforis/arena-server@npm:^3.0.7":
-  version: 3.0.7
-  resolution: "@openforis/arena-server@npm:3.0.7"
+"@openforis/arena-server@npm:^3.0.8":
+  version: 3.0.8
+  resolution: "@openforis/arena-server@npm:3.0.8"
   dependencies:
     "@aws-sdk/client-s3": "npm:^3.1185.0"
     "@godaddy/terminus": "npm:^4.12.1"
@@ -3988,6 +3988,7 @@ __metadata:
     jsonwebtoken: "npm:^9.0.3"
     jszip: "npm:^3.10.2"
     log4js: "npm:^6.9.1"
+    maxmind: "npm:^5.1.1"
     openid-client: "npm:^6.9.1"
     otplib: "npm:^13.6.0"
     passport: "npm:^0.7.0"
@@ -3996,7 +3997,7 @@ __metadata:
     pdfkit: "npm:^0.21.0"
     pg-promise: "npm:^12.9.0"
     socket.io: "npm:^4.8.4"
-  checksum: 10c0/a87e41efdcdb77b7cf8455c2ac192e3bf325a79b5651d9b559ef850464dec6b577ee92aaf0dfc26c8367cd1354e365d8df5353b5b05db66bf5a3a1d1af634d84
+  checksum: 10c0/6d3197ee40c54440d36652e228edc56e5056cb21bd7facde8d0f536e823399fb233fade2183df22a5dcc10b06dfe30843f590b4e3f2509bb60587eddf14a8ed9
   languageName: node
   linkType: hard
 
@@ -14043,6 +14044,16 @@ __metadata:
   languageName: node
   linkType: hard
 
+"maxmind@npm:^5.1.1":
+  version: 5.1.1
+  resolution: "maxmind@npm:5.1.1"
+  dependencies:
+    mmdb-lib: "npm:3.0.5"
+    tiny-lru: "npm:13.1.1"
+  checksum: 10c0/b07c5a059b5a3186cc9477c7936d0ebf5f7cde52241af0ef2e9e20b212d0ede055ae8577fdaf09726e20f8d999174a083b6a86c8e339d675275d5d4dfb6461b6
+  languageName: node
+  linkType: hard
+
 "mdn-data@npm:2.0.14":
   version: 2.0.14
   resolution: "mdn-data@npm:2.0.14"
@@ -14344,6 +14355,13 @@ __metadata:
   bin:
     mkdirp: bin/cmd.js
   checksum: 10c0/e2e2be789218807b58abced04e7b49851d9e46e88a2f9539242cc8a92c9b5c3a0b9bab360bd3014e02a140fc4fbc58e31176c408b493f8a2a6f4986bd7527b01
+  languageName: node
+  linkType: hard
+
+"mmdb-lib@npm:3.0.5":
+  version: 3.0.5
+  resolution: "mmdb-lib@npm:3.0.5"
+  checksum: 10c0/591a7edfe82c3945fd9e01d264dfeebbee3036df83a5303302b2bcd1111b424705745aa12fe60ba332b2425d6eb9d5b08b7e37959eeda2c8e76e911fb08c336a
   languageName: node
   linkType: hard
 
@@ -14997,7 +15015,7 @@ __metadata:
     "@mui/x-tree-view": "npm:^9.19.0"
     "@ngageoint/geopackage": "npm:^4.2.10"
     "@openforis/arena-core": "npm:^3.2.9"
-    "@openforis/arena-server": "npm:^3.0.7"
+    "@openforis/arena-server": "npm:^3.0.8"
     "@playwright/test": "npm:1.65.2"
     "@pmmmwh/react-refresh-webpack-plugin": "npm:^0.6.3"
     "@react-leaflet/core": "npm:3.0.0"
@@ -18973,6 +18991,13 @@ __metadata:
   version: 1.3.3
   resolution: "tiny-invariant@npm:1.3.3"
   checksum: 10c0/65af4a07324b591a059b35269cd696aba21bef2107f29b9f5894d83cc143159a204b299553435b03874ebb5b94d019afa8b8eff241c8a4cfee95872c2e1c1c4a
+  languageName: node
+  linkType: hard
+
+"tiny-lru@npm:13.1.1":
+  version: 13.1.1
+  resolution: "tiny-lru@npm:13.1.1"
+  checksum: 10c0/c5912f02dc4931141e242cb3010f98d9b5f685c33b82042bdcb688c5e7500ca3c5537a249dac30815e9cb0b7e360a8f2361a94001a10340cb20c08ccc84a6d63
   languageName: node
   linkType: hard
 

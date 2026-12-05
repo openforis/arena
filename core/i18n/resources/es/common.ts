@@ -382,6 +382,8 @@ Para publicar sin actualizar los datos existentes, marque "Omitir actualización
 
     systemAdmin: 'Administración del sistema',
     systemDashboard: 'Panel',
+    systemStatistics: 'Estadísticas',
+    appUsage: 'Uso de las aplicaciones',
     jobMonitor: 'Monitor de trabajos',
     systemLogs: 'Registros del sistema',
     authProviders: 'Proveedores de inicio de sesión',
