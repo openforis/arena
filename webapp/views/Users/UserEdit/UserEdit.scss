@@ -379,3 +379,28 @@
 .user-edit-picture-modal .modal-content {
   max-width: 30rem;
 }
+
+// sign-in activity: open sessions and latest sign-ins
+.user-edit-activity__list {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.user-edit-activity__list .user-edit-section__rows {
+  // many sessions or sign-ins must not make the page too long
+  max-height: 20rem;
+  overflow-y: auto;
+}
+
+.user-edit-activity__list-title {
+  margin: 0;
+  font-size: 0.95rem;
+  font-weight: 600;
+}
+
+.user-edit-activity__note {
+  margin: 0;
+  font-size: 0.8rem;
+  color: $colorOnSurfaceVariant;
+}

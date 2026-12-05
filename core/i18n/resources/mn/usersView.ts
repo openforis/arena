@@ -66,7 +66,22 @@ export default {
       integrationsDescription: 'Газрын зургийн үйлчилгээнүүдэд зориулсан таны хувийн түлхүүрүүд.',
       aiFeaturesDescription: 'Arena дахь AI туслалцаа болон таны хүсэлтэд ашигладаг AI үйлчилгээ үзүүлэгч.',
       notificationsDescription: 'Arena-аас танд илгээдэг имэйлүүд.',
+      activity: 'Нэвтрэлтийн идэвхжил',
+      activityDescription:
+        'Таны бүртгэл хаана, хэзээ ашиглагдсан: нээлттэй сешнүүд болон сүүлийн 90 хоногийн нэвтрэлтүүд.',
     },
+  },
+  signInActivity: {
+    sessions: 'Нээлттэй сешнүүд ({{count}})',
+    signIns: 'Сүүлийн нэвтрэлтүүд ({{count}})',
+    noSessions: 'Нээлттэй сешн байхгүй.',
+    noSignIns: 'Бүртгэгдсэн нэвтрэлт одоогоор алга.',
+    lastActivity: 'Сүүлийн идэвхжил: {{date}}',
+    emailAndPassword: 'Имэйл ба нууц үг',
+    unknownApp: 'Тодорхойгүй апп',
+    loadError: 'Нэвтрэлтийн идэвхжлийг ачаалж чадсангүй.',
+    retentionInfo: 'Нэвтрэлтүүдийг 90 хоног хадгална. Улсыг IP хаягаар тооцоолсон.',
+    ipGeolocationCredit: 'IP байршлыг DB-IP тодорхойлсон',
   },
   prefs: {
     title: 'Мэдэгдлийн тохиргоо',

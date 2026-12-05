@@ -64,7 +64,22 @@ export default {
       integrationsDescription: 'Sus claves personales para los servicios de mapas.',
       aiFeaturesDescription: 'La asistencia de IA en Arena y el proveedor de IA que utiliza para sus solicitudes.',
       notificationsDescription: 'Correos que Arena le envía.',
+      activity: 'Actividad de inicio de sesión',
+      activityDescription:
+        'Dónde y cuándo se usa su cuenta: sesiones abiertas e inicios de sesión de los últimos 90 días.',
     },
+  },
+  signInActivity: {
+    sessions: 'Sesiones abiertas ({{count}})',
+    signIns: 'Últimos inicios de sesión ({{count}})',
+    noSessions: 'No hay sesiones abiertas.',
+    noSignIns: 'Aún no se ha registrado ningún inicio de sesión.',
+    lastActivity: 'Última actividad: {{date}}',
+    emailAndPassword: 'Correo electrónico y contraseña',
+    unknownApp: 'Aplicación desconocida',
+    loadError: 'No se pudo cargar la actividad de inicio de sesión.',
+    retentionInfo: 'Los inicios de sesión se conservan durante 90 días. País estimado a partir de la dirección IP.',
+    ipGeolocationCredit: 'Geolocalización IP por DB-IP',
   },
   prefs: {
     title: 'Preferencias de notificación',

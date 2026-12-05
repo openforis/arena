@@ -68,7 +68,22 @@ export default {
       integrationsDescription: 'Ваши личные ключи для картографических сервисов.',
       aiFeaturesDescription: 'Помощь ИИ в Arena и провайдер ИИ, используемый для ваших запросов.',
       notificationsDescription: 'Письма, которые Arena отправляет вам.',
+      activity: 'Активность входа',
+      activityDescription:
+        'Где и когда используется ваша учетная запись: открытые сеансы и входы за последние 90 дней.',
     },
+  },
+  signInActivity: {
+    sessions: 'Открытые сеансы ({{count}})',
+    signIns: 'Последние входы ({{count}})',
+    noSessions: 'Нет открытых сеансов.',
+    noSignIns: 'Входы пока не зарегистрированы.',
+    lastActivity: 'Последняя активность: {{date}}',
+    emailAndPassword: 'Эл. почта и пароль',
+    unknownApp: 'Неизвестное приложение',
+    loadError: 'Не удалось загрузить активность входа.',
+    retentionInfo: 'Входы хранятся 90 дней. Страна определяется по IP-адресу.',
+    ipGeolocationCredit: 'IP-геолокация: DB-IP',
   },
   prefs: {
     title: 'Настройки уведомлений',
