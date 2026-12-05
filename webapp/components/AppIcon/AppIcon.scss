@@ -10,3 +10,8 @@
 .icon-right {
   margin-left: 5px;
 }
+
+// keep the line breaks of the title
+.app-icon__tooltip {
+  white-space: pre-line;
+}
