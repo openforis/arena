@@ -20,6 +20,7 @@ import { IntegrationsSection } from './sections/IntegrationsSection'
 import { NotificationsSection } from './sections/NotificationsSection'
 import { PersonalInfoSection } from './sections/PersonalInfoSection'
 import { RemoveFromSurveySection } from './sections/RemoveFromSurveySection'
+import { SignInActivitySection } from './sections/SignInActivitySection'
 import { SignInSecuritySection } from './sections/SignInSecuritySection'
 import { useEditUser } from './store'
 import { UserEditHeader } from './UserEditHeader'
@@ -131,6 +132,11 @@ const UserEdit = (props: Props) => {
     { id: 'user-edit-personal', label: 'usersView:profile.sections.personal', visible: true },
     { id: 'user-edit-access', label: 'usersView:profile.sections.access', visible: visible.access },
     { id: 'user-edit-security', label: 'usersView:profile.sections.security', visible: visible.security },
+    {
+      id: 'user-edit-activity',
+      label: 'usersView:profile.sections.activity',
+      visible: visible.signInActivity,
+    },
     { id: 'user-edit-integrations', label: 'usersView:profile.sections.integrations', visible: visible.integrations },
     {
       id: 'user-edit-ai-features',
@@ -202,6 +208,7 @@ const UserEdit = (props: Props) => {
             visibility={layout.security}
           />
         )}
+        {visible.signInActivity && <SignInActivitySection />}
         {visible.integrations && (
           <IntegrationsSection
             canEditMapApiKeys={editUser.canEditEmail}

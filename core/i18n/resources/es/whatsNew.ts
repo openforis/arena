@@ -7,6 +7,12 @@ export default {
   slideCounter: '{{current}} de {{total}}',
   noItems: 'No hay novedades para mostrar.',
   items: {
+    signInActivity: {
+      title: 'Actividad de inicio de sesión',
+      description: `En **Mi perfil > Actividad de inicio de sesión** puede ver dónde y cuándo se usa su cuenta: las **sesiones abiertas** (Arena en un navegador, Arena Mobile en un dispositivo) y los **inicios de sesión** de los últimos 90 días, con aplicación, hora, país y dirección IP.
+
+Coloque el puntero sobre el icono de información de una fila para ver el navegador, el sistema operativo y el dispositivo. Si ve una sesión o un inicio de sesión que no reconoce, cambie su contraseña y active la autenticación de dos factores.`,
+    },
     systemDashboardStatistics: {
       title: 'Administración del sistema: panel, estadísticas y uso de las aplicaciones',
       description: `Nuevas páginas en **Administración del sistema**, para los administradores del sistema:

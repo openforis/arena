@@ -7,6 +7,12 @@ export default {
   slideCounter: '{{current}} de {{total}}',
   noItems: 'Não há novidades para mostrar.',
   items: {
+    signInActivity: {
+      title: 'Atividade de início de sessão',
+      description: `Em **Meu perfil > Atividade de início de sessão** você vê onde e quando sua conta é usada: as **sessões abertas** (Arena em um navegador, Arena Mobile em um dispositivo) e os **inícios de sessão** dos últimos 90 dias, com aplicativo, hora, país e endereço IP.
+
+Passe o ponteiro sobre o ícone de informação de uma linha para ver o navegador, o sistema operacional e o dispositivo. Se você vir uma sessão ou um início de sessão que não reconhece, altere sua senha e ative a autenticação de dois fatores.`,
+    },
     systemDashboardStatistics: {
       title: 'Administração do sistema: painel, estatísticas e uso dos aplicativos',
       description: `Novas páginas em **Administração do sistema**, para os administradores do sistema:

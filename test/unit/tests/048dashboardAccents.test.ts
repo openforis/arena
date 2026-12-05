@@ -1,4 +1,4 @@
-import { iconComponents } from '@webapp/components/AppIcon'
+import { iconComponents } from '@webapp/components/AppIcon/iconComponents'
 import { themeColors, withAlpha } from '@webapp/theme/tokens'
 import { getDashboardAccent } from '@webapp/views/Dashboard/theme/dashboardAccents'
 
