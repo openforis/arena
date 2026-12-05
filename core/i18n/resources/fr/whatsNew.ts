@@ -7,6 +7,16 @@ export default {
   slideCounter: '{{current}} sur {{total}}',
   noItems: 'Aucune nouveauté à afficher.',
   items: {
+    systemDashboardStatistics: {
+      title: 'Administration du système : tableau de bord, statistiques et utilisation des applications',
+      description: `Nouvelles pages dans **Administration du système**, pour les administrateurs du système :
+
+- **Tableau de bord** : utilisateurs inscrits et actifs en ce moment (web et Arena Mobile), sur une carte du monde par pays et dans la liste des pays les plus actifs.
+- **Statistiques** : utilisateurs actifs par jour et par mois, utilisateurs inscrits et nouveaux utilisateurs par mois.
+- **Utilisation des applications** : utilisation d'Arena et d'Arena Mobile par les utilisateurs par jour, version de l'application et plateforme (connexions, renouvellements de session et pages ouvertes), avec un filtre et un menu **Colonnes visibles**.
+
+Le pays d'un utilisateur est celui de l'adresse IP de sa dernière connexion (géolocalisation IP par DB-IP), sinon celui de son profil.`,
+    },
     aiFeaturesEnable: {
       title: 'Fonctionnalités IA : activez-les dans votre profil',
       description: `Les fonctionnalités IA sont maintenant disponibles, mais désactivées tant que vous ne les activez pas : ouvrez **Mon profil** (cliquez sur votre photo en haut à droite), allez à **Fonctionnalités IA**, choisissez **Ce que l'IA peut voir** (par ex. **Aide seulement** ou **+ Conception du formulaire**) et cliquez sur **Sauvegarder**.

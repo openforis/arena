@@ -97,6 +97,8 @@ const getSystemAdminModules = (user) => {
       module: appModules.systemAdmin,
       children: [
         systemAdminModules.dashboard,
+        systemAdminModules.statistics,
+        systemAdminModules.appUsage,
         ...(canViewUsersAccessRequests ? [userModules.usersAccessRequest] : []),
         ...(Authorizer.canViewAllUsers(user) ? [userModules.users] : []),
         systemAdminModules.jobMonitor,

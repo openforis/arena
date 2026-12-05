@@ -7,6 +7,16 @@ export default {
   slideCounter: '{{current}} of {{total}}',
   noItems: 'No new features to show.',
   items: {
+    systemDashboardStatistics: {
+      title: 'System administration: dashboard, statistics and app usage',
+      description: `New pages in **System Administration**, for system admins:
+
+- **Dashboard**: registered and active users right now (web and Arena Mobile), on a world map by country and in the list of the most active countries.
+- **Statistics**: daily and monthly active users, registered users and new users per month.
+- **App Usage**: use of Arena and Arena Mobile by the users per day, app version and platform (sign-ins, session refreshes and pages opened), with a filter and a **Visible columns** menu.
+
+The country of a user is the one of the IP address of their latest sign-in (IP geolocation by DB-IP), otherwise the one in their profile.`,
+    },
     aiFeaturesEnable: {
       title: 'AI features: turn them on in your profile',
       description: `AI features are now available, but they are off until you turn them on: open **My profile** (click your picture at the top right), go to **AI features**, choose **What AI can see** (e.g. **Help only** or **+ Survey design**) and click **Save**.

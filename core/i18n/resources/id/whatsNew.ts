@@ -7,6 +7,16 @@ export default {
   slideCounter: '{{current}} dari {{total}}',
   noItems: 'Tidak ada fitur baru untuk ditampilkan.',
   items: {
+    systemDashboardStatistics: {
+      title: 'Administrasi sistem: dasbor, statistik, dan penggunaan aplikasi',
+      description: `Halaman baru di **Administrasi Sistem**, untuk admin sistem:
+
+- **Dasbor**: pengguna terdaftar dan pengguna yang aktif saat ini (web dan Arena Mobile), pada peta dunia per negara dan dalam daftar negara paling aktif.
+- **Statistik**: pengguna aktif harian dan bulanan, pengguna terdaftar, dan pengguna baru per bulan.
+- **Penggunaan aplikasi**: penggunaan Arena dan Arena Mobile oleh pengguna per hari, versi aplikasi, dan platform (proses masuk, pembaruan sesi, dan halaman yang dibuka), dengan filter dan menu **Kolom yang terlihat**.
+
+Negara pengguna adalah negara dari alamat IP proses masuk terakhirnya (geolokasi IP oleh DB-IP), jika tidak ada, negara di profilnya.`,
+    },
     aiFeaturesEnable: {
       title: 'Fitur AI: aktifkan di profil Anda',
       description: `Fitur AI kini tersedia, tetapi nonaktif sampai Anda mengaktifkannya: buka **Profil saya** (klik foto Anda di kanan atas), masuk ke **Fitur AI**, pilih **Apa yang dapat dilihat AI** (mis. **Hanya bantuan** atau **+ Desain survei**) lalu klik **Simpan**.

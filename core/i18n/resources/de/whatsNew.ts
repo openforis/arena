@@ -7,6 +7,16 @@ export default {
   slideCounter: '{{current}} von {{total}}',
   noItems: 'Keine neuen Funktionen vorhanden.',
   items: {
+    systemDashboardStatistics: {
+      title: 'Systemverwaltung: Dashboard, Statistiken und App-Nutzung',
+      description: `Neue Seiten in der **Systemverwaltung** für Systemadministratoren:
+
+- **Dashboard**: registrierte und aktuell aktive Benutzer (Web und Arena Mobile) auf einer Weltkarte nach Ländern und in der Liste der aktivsten Länder.
+- **Statistiken**: täglich und monatlich aktive Benutzer, registrierte Benutzer und neue Benutzer pro Monat.
+- **App-Nutzung**: Nutzung von Arena und Arena Mobile durch die Benutzer pro Tag, App-Version und Plattform (Anmeldungen, Sitzungsaktualisierungen und geöffnete Seiten), mit einem Filter und einem Menü **Sichtbare Spalten**.
+
+Das Land eines Benutzers ist das der IP-Adresse seiner letzten Anmeldung (IP-Geolokalisierung von DB-IP), andernfalls das in seinem Profil.`,
+    },
     aiFeaturesEnable: {
       title: 'KI-Funktionen: in Ihrem Profil aktivieren',
       description: `KI-Funktionen sind jetzt verfügbar, aber ausgeschaltet, bis Sie sie aktivieren: Öffnen Sie **Mein Profil** (klicken Sie oben rechts auf Ihr Bild), gehen Sie zu **KI-Funktionen**, wählen Sie **Was die KI sehen darf** (z. B. **Nur Hilfe** oder **+ Erhebungsdesign**) und klicken Sie auf **Speichern**.
