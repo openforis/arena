@@ -42,7 +42,8 @@
     align-items: center;
 
     .app-icon {
-      padding: 5px;
+      // margin, not padding: with border-box sizing padding shrinks the icon
+      margin: 0 5px;
     }
   }
 }
@@ -95,6 +96,11 @@
   }
 
   .draggable-item {
+    // table columns can be reordered by dragging them
+    &[draggable='true'] {
+      cursor: grab;
+    }
+
     .react-resizable {
       position: relative;
     }

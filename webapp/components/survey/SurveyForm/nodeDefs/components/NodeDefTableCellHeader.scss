@@ -28,7 +28,10 @@
     }
 
     .app-icon--info {
-      padding-right: 5px;
+      // margin, not padding: with border-box sizing padding shrinks the icon
+      margin-right: 5px;
+      // shows the description on hover, not clickable
+      cursor: help;
     }
 
     .label {
