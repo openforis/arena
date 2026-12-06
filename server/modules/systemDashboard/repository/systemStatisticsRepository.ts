@@ -41,6 +41,13 @@ const activeUserPeriodsQuery = ({ granularity, surveyIds }: { granularity: Granu
     ),
   ].join(' UNION ')
 
+// the active users queries have a UNION branch per survey: compiling them with JIT takes seconds, running them much less
+const withoutJit = <T>(client: DbClient, query: (t: DbClient) => Promise<T>): Promise<T> =>
+  client.tx(async (t) => {
+    await DbUtils.disableJitForTransaction(t)
+    return query(t)
+  })
+
 /**
  * Returns the ids of all the surveys (the activity log is in every survey schema).
  */
@@ -54,8 +61,9 @@ export const countActiveUsersByPeriod = (
   { granularity, periodsCount, surveyIds }: { granularity: Granularity; periodsCount: number; surveyIds: number[] },
   client: DbClient = db
 ): Promise<SystemStatisticsActiveUsers[]> =>
-  client.map(
-    `WITH since AS (SELECT ${sinceDate(granularity)} AS since),
+  withoutJit(client, (t) =>
+    t.map(
+      `WITH since AS (SELECT ${sinceDate(granularity)} AS since),
     active_user_periods AS (
       ${activeUserPeriodsQuery({ granularity, surveyIds })}
     )
@@ -64,8 +72,9 @@ export const countActiveUsersByPeriod = (
     LEFT JOIN active_user_periods aup ON aup.period = p.period::date
     GROUP BY p.period
     ORDER BY p.period`,
-    { periodsCount, periodFormat: periodFormatByGranularity[granularity] },
-    (row: { period: string; users_count: string }) => ({ period: row.period, usersCount: Number(row.users_count) })
+      { periodsCount, periodFormat: periodFormatByGranularity[granularity] },
+      (row: { period: string; users_count: string }) => ({ period: row.period, usersCount: Number(row.users_count) })
+    )
   )
 
 type ActiveUsersCounts = { usersCount: number; webUsersCount: number; mobileUsersCount: number }
@@ -77,8 +86,9 @@ export const countActiveUsers = (
   { daysCount, surveyIds }: { daysCount: number; surveyIds: number[] },
   client: DbClient = db
 ): Promise<ActiveUsersCounts> =>
-  client.one(
-    `WITH since AS (SELECT ${sinceDate('day')} AS since),
+  withoutJit(client, (t) =>
+    t.one(
+      `WITH since AS (SELECT ${sinceDate('day')} AS since),
     active_users AS (
       ${activeUserPeriodsQuery({ granularity: 'day', surveyIds })}
     ),
@@ -95,12 +105,13 @@ export const countActiveUsers = (
       (SELECT COUNT(DISTINCT user_uuid) FROM active_users) AS users_count,
       (SELECT COUNT(*) FROM apps_users WHERE web) AS web_users_count,
       (SELECT COUNT(*) FROM apps_users WHERE mobile) AS mobile_users_count`,
-    { periodsCount: daysCount, webAppId: AppInfos.appIds.arena },
-    (row: { users_count: string; web_users_count: string; mobile_users_count: string }) => ({
-      usersCount: Number(row.users_count),
-      webUsersCount: Number(row.web_users_count),
-      mobileUsersCount: Number(row.mobile_users_count),
-    })
+      { periodsCount: daysCount, webAppId: AppInfos.appIds.arena },
+      (row: { users_count: string; web_users_count: string; mobile_users_count: string }) => ({
+        usersCount: Number(row.users_count),
+        webUsersCount: Number(row.web_users_count),
+        mobileUsersCount: Number(row.mobile_users_count),
+      })
+    )
   )
 
 // registration date not stored: estimated as the earliest of the first access request, invitation, owned survey and activity
