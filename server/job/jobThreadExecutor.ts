@@ -1,6 +1,7 @@
 import { JobRepository, WebSocketEvent, WebSocketServer } from '@openforis/arena-server'
 
 import { throttle } from '@core/functionsDefer'
+import * as ProcessUtils from '@core/processUtils'
 import * as Log from '@server/log/log'
 import ThreadManager from '@server/threads/threadManager'
 import ThreadsCache from '@server/threads/threadsCache'
@@ -22,6 +23,14 @@ const heartbeatInterval = 5 * 60 * 1000 // 5 mins
 // keep active job summaries in a cache (used to get active job status)
 // items deletion is delayed: it can happen that the status of the job is requested after the job has complete.
 const activeJobSummariesByUserUuid = new DelayedDeleteCache({ deleteDelaySeconds: 30 })
+
+const getJobThreadOptions = () => ({
+  // a job thread has its own DB connections pool: keep it small
+  env: { ...process.env, PG_POOL_MAX: String(ProcessUtils.ENV.jobThreadPgPoolMax) },
+  resourceLimits: ProcessUtils.ENV.jobThreadMaxOldSpaceSize
+    ? { maxOldGenerationSizeMb: ProcessUtils.ENV.jobThreadMaxOldSpaceSize }
+    : undefined,
+})
 
 // USER JOB WORKERS
 
@@ -189,7 +198,13 @@ export const executeJobThread = (job: JobToExecute, onUpdate?: JobUpdateListener
 
   const { onJobUpdate, onThreadExit } = createJobThreadListeners({ jobUuid, jobType, userUuid, surveyId, onUpdate })
 
-  const thread = new ThreadManager('jobThread.js', { jobType, jobParams, jobUuid }, onJobUpdate, onThreadExit)
+  const thread = new ThreadManager(
+    'jobThread.js',
+    { jobType, jobParams, jobUuid },
+    onJobUpdate,
+    onThreadExit,
+    getJobThreadOptions()
+  )
   userJobThreads.putThread(userUuid, thread)
   jobThreadsByJobUuid.putThread(jobUuid, thread)
 }
