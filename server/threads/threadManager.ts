@@ -1,5 +1,5 @@
 import * as path from 'node:path'
-import { Worker } from 'node:worker_threads'
+import { Worker, type WorkerOptions } from 'node:worker_threads'
 
 import { WebSocketEvent, WebSocketServer } from '@openforis/arena-server'
 
@@ -29,11 +29,12 @@ export default class ThreadManager {
     fileName: string,
     data: Record<string, any>,
     messageListener: MessageListener,
-    exitHandler: (() => void) | null = null
+    exitHandler: (() => void) | null = null,
+    workerOptions: Pick<WorkerOptions, 'env' | 'resourceLimits'> = {}
   ) {
     const filePath = path.resolve(ProcessUtils.ENV.arenaDist, fileName)
 
-    this.worker = new Worker(filePath, { workerData: data })
+    this.worker = new Worker(filePath, { ...workerOptions, workerData: data })
     this.socketId = ThreadParams.getSocketId(data)
     this.threadId = this.worker.threadId
     this.logger = Log.getLogger(`ThreadManager - thread ID: ${this.threadId}`)
