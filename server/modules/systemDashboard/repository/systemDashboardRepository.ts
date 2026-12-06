@@ -23,8 +23,8 @@ type CountUsersByCountryRow = {
 
 /**
  * Counts the registered users and the active ones grouped by country (ISO 3166-1 alpha-3 code).
- * The country is the one of the IP address of the latest sign-in or, when not known, the one in the user props or in the
- * user access request.
+ * The country is the one of the IP address of the latest use of an app (sign-in, session refresh, WebSocket connection)
+ * or of the latest sign-in or, when not known, the one in the user props or in the user access request.
  * Web users are active with an open WebSocket connection, mobile users when Arena Mobile refreshed its session recently.
  */
 export const countUsersByCountry = (
@@ -44,6 +44,13 @@ export const countUsersByCountry = (
       WHERE props #>> '{appInfo,appId}' <> $/webAppId/
         AND (date_created + $/activeMobileUsersWindowMinutes/ * INTERVAL '1 minute') > NOW() AT TIME ZONE 'UTC'
     ),
+    -- alpha-2 code of the latest use of an app (sign-in, session refresh, WebSocket connection)
+    app_usage_country AS (
+      SELECT DISTINCT ON (user_uuid) user_uuid, country
+      FROM user_app_usage
+      WHERE country IS NOT NULL
+      ORDER BY user_uuid, last_seen_at DESC
+    ),
     -- alpha-2 code of the latest sign-in (known only for the sign-ins of the last 90 days, then deleted)
     sign_in_country AS (
       SELECT DISTINCT ON (user_uuid) user_uuid, country
@@ -59,6 +66,7 @@ export const countUsersByCountry = (
     users_country AS (
       SELECT
         COALESCE(
+          $/codeByAlpha2/::jsonb ->> auc.country,
           $/codeByAlpha2/::jsonb ->> sic.country,
           NULLIF(u.props ->> '${countryProp}', ''),
           arc.country
@@ -66,6 +74,7 @@ export const countUsersByCountry = (
         awu.user_uuid IS NOT NULL AS active_web,
         amu.user_uuid IS NOT NULL AS active_mobile
       FROM "user" u
+      LEFT JOIN app_usage_country auc ON auc.user_uuid = u.uuid
       LEFT JOIN sign_in_country sic ON sic.user_uuid = u.uuid
       LEFT JOIN access_request_country arc ON arc.email = u.email
       LEFT JOIN active_web_users awu ON awu.user_uuid = u.uuid
