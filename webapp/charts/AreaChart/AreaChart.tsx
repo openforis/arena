@@ -5,6 +5,7 @@ import { withAlpha } from '@webapp/theme/tokens'
 import {
   ChartWrapper,
   compactGridProps,
+  compactLegendWrapperStyle,
   compactMargin,
   compactTooltipProps,
   compactXAxisProps,
@@ -32,10 +33,21 @@ type AreaChartProps = {
   dataNames?: string[]
   labelDataKey?: string
   showLegend?: boolean
+  // compact only: series stacked on top of each other (in the non-compact chart they always are)
+  stacked?: boolean
 }
 
 const CompactAreaChart = (props: AreaChartProps & { colors: string[] }) => {
-  const { allowDecimals = true, colors, data, dataKeys, dataNames, labelDataKey = 'name' } = props
+  const {
+    allowDecimals = true,
+    colors,
+    data,
+    dataKeys,
+    dataNames,
+    labelDataKey = 'name',
+    showLegend = false,
+    stacked = false,
+  } = props
   return (
     <ChartWrapper>
       <ReChartsAreaChart data={data} margin={compactMargin}>
@@ -43,6 +55,7 @@ const CompactAreaChart = (props: AreaChartProps & { colors: string[] }) => {
         <XAxis dataKey={labelDataKey} {...compactXAxisProps} />
         <YAxis allowDecimals={allowDecimals} {...compactYAxisProps} />
         <Tooltip {...compactTooltipProps} />
+        {showLegend && <Legend verticalAlign="top" wrapperStyle={compactLegendWrapperStyle} />}
         {dataKeys.map((dataKey, index) => {
           const color = colors[index]
           return (
@@ -51,11 +64,13 @@ const CompactAreaChart = (props: AreaChartProps & { colors: string[] }) => {
               type="monotone"
               dataKey={dataKey}
               name={dataNames?.[index]}
+              stackId={stacked ? '1' : undefined}
               stroke={color}
-              strokeWidth={2}
-              fill={withAlpha(color, 0.15)}
-              dot={{ r: 3, fill: color, strokeWidth: 0 }}
-              activeDot={{ r: 5 }}
+              strokeWidth={stacked ? 1 : 2}
+              fill={withAlpha(color, stacked ? 0.6 : 0.15)}
+              // stacked areas: dots would hide the thin layers
+              dot={stacked ? false : { r: 3, fill: color, strokeWidth: 0 }}
+              activeDot={{ r: stacked ? 3 : 5 }}
               isAnimationActive={false}
             />
           )

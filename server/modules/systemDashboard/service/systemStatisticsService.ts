@@ -1,3 +1,5 @@
+import { AppInfos } from '@openforis/arena-core'
+
 import {
   type SystemStatistics,
   SystemStatisticsConstants,
@@ -5,13 +7,22 @@ import {
 } from '@common/systemDashboard/systemStatisticsTypes'
 import * as SystemStatisticsRepository from '../repository/systemStatisticsRepository'
 
+import { buildAppVersionsStats, buildVersionAdoption } from './appVersionsStats'
+
 /**
- * Fetches the trends of the active and registered users and the app versions in use.
+ * Fetches the trends of the active and registered users, the app versions in use and the Arena Mobile version adoption.
  */
 export const fetchStatistics = async (): Promise<SystemStatistics> => {
-  const { activeUsersDays, months } = SystemStatisticsConstants
+  const { activeUsersDays, months, versionAdoptionWeeks, versionAdoptionVersions } = SystemStatisticsConstants
   const surveyIds = await SystemStatisticsRepository.fetchSurveyIds()
-  const [dailyActiveUsers, monthlyActiveUsers, activeUsers, registeredUsersResult, appVersions] = await Promise.all([
+  const [
+    dailyActiveUsers,
+    monthlyActiveUsers,
+    activeUsers,
+    registeredUsersResult,
+    usersLatestAppVersions,
+    mobileWeekVersionUsers,
+  ] = await Promise.all([
     SystemStatisticsRepository.countActiveUsersByPeriod({
       granularity: 'day',
       periodsCount: activeUsersDays,
@@ -20,7 +31,11 @@ export const fetchStatistics = async (): Promise<SystemStatistics> => {
     SystemStatisticsRepository.countActiveUsersByPeriod({ granularity: 'month', periodsCount: months, surveyIds }),
     SystemStatisticsRepository.countActiveUsers({ daysCount: activeUsersDays, surveyIds }),
     SystemStatisticsRepository.countRegisteredUsersByMonth({ monthsCount: months }),
-    SystemStatisticsRepository.countUsersByAppVersion({ daysCount: activeUsersDays }),
+    SystemStatisticsRepository.fetchUsersLatestAppVersions({ daysCount: activeUsersDays }),
+    SystemStatisticsRepository.countUsersByWeekAndVersion({
+      appId: AppInfos.appIds.arenaMobile,
+      weeksCount: versionAdoptionWeeks,
+    }),
   ])
   const { months: registeredUsers, usersWithoutRegistrationDateCount } = registeredUsersResult
   return {
@@ -31,9 +46,11 @@ export const fetchStatistics = async (): Promise<SystemStatistics> => {
     activeMobileUsersCount: activeUsers.mobileUsersCount,
     registeredUsers,
     usersWithoutRegistrationDateCount,
-    appVersions,
+    ...buildAppVersionsStats(usersLatestAppVersions),
+    mobileVersionAdoption: buildVersionAdoption(mobileWeekVersionUsers, versionAdoptionVersions),
     activeUsersDays,
     months,
+    versionAdoptionWeeks,
     dateGenerated: new Date().toISOString(),
   }
 }
