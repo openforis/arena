@@ -109,6 +109,12 @@ USE_HTTPS=false
 ## Number of concurrent background jobs (default: 3)
 # JOB_QUEUE_CONCURRENCY=3
 
+## DB connections pool size of each background job thread (default: 10)
+# JOB_THREAD_PG_POOL_MAX=10
+
+## Max heap size (MB) of each background job thread; a job exceeding it fails (default: no limit other than the Node.js one)
+# JOB_THREAD_MAX_OLD_SPACE_SIZE=
+
 ## Set to true to disable activity logging
 # ACTIVITY_LOG_DISABLED=false
 
