@@ -1,10 +1,6 @@
 import DOMPurify from 'isomorphic-dompurify'
-import { marked } from 'marked'
 
-const markedOptions = {
-  headerIds: false,
-  mangle: false,
-} as any
+import { markdownToHtml } from './markdownToHtml'
 
 type ParseMarkdownOptions = {
   openLinksInNewTab?: boolean
@@ -19,7 +15,7 @@ export const parseMarkdown = (
   sanitize: boolean = true,
   { openLinksInNewTab = false }: ParseMarkdownOptions = {}
 ): string => {
-  const parsedSource = marked.parse(source, markedOptions) as unknown as string
+  const parsedSource = markdownToHtml(source)
   const html = sanitize ? DOMPurify.sanitize(parsedSource) : parsedSource
   return openLinksInNewTab ? addTargetBlankToLinks(html) : html
 }
