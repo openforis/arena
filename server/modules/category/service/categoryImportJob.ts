@@ -21,7 +21,6 @@ import * as CategoryManager from '../manager/categoryManager'
 
 import * as CategoryImportJobParams from './categoryImportJobParams'
 import CategoryItemsUpdater from './categoryItemsUpdater'
-import * as CategoryService from './categoryService'
 import { CategoryValidationJob } from './categoryValidationJob'
 
 const toNumber = (value: unknown) => Number(typeof value === 'string' ? value.replaceAll(',', '') : value)
@@ -114,7 +113,7 @@ export class CategoryImportInternalJob extends Job {
     const { category: categoryPlain, surveyId, tx } = this
     const categoryUuid = Category.getUuid(categoryPlain)
     const category = await CategoryManager.fetchCategoryAndLevelsByUuid({ surveyId, categoryUuid, draft: true }, tx)
-    await CategoryService.initializeSurveyCategoryItemsIndexes({ surveyId, category }, tx)
+    await CategoryManager.initializeSurveyCategoryItemsIndexes({ surveyId, category }, tx)
   }
 
   async logCategoryImportActivity() {
