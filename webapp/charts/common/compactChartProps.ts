@@ -17,3 +17,5 @@ export const compactTooltipProps = {
   contentStyle: { background: themeColors.surface, borderColor: themeColors.outline, color: themeColors.onSurface },
   cursor: { fill: withAlpha(themeColors.primary, 0.08), stroke: themeColors.outline },
 } as const
+
+export const compactLegendWrapperStyle = { color: themeColors.onSurface, fontSize: 12, paddingBottom: 8 } as const

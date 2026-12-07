@@ -2,7 +2,16 @@ import type { IconName } from '@webapp/components/AppIcon'
 import { themeColors } from '@webapp/theme/tokens'
 
 export type DashboardAccentKind =
-  'records' | 'contributors' | 'storage' | 'users' | 'activeUsers' | 'newUsers' | 'countries' | 'activeCountries'
+  | 'records'
+  | 'contributors'
+  | 'storage'
+  | 'users'
+  | 'activeUsers'
+  | 'newUsers'
+  | 'countries'
+  | 'activeCountries'
+  | 'mobileLatestVersion'
+  | 'mobilePlatforms'
 
 export type DashboardAccent = {
   color: string
@@ -18,6 +27,8 @@ const ACCENTS: Record<DashboardAccentKind, DashboardAccent> = {
   newUsers: { color: themeColors.primary, iconName: 'userAdd' },
   countries: { color: themeColors.primary, iconName: 'globeOutlined' },
   activeCountries: { color: themeColors.success, iconName: 'globeOutlined' },
+  mobileLatestVersion: { color: themeColors.success, iconName: 'check' },
+  mobilePlatforms: { color: themeColors.primary, iconName: 'mobile' },
 }
 
 /**
