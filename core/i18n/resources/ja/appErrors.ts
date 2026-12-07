@@ -246,6 +246,8 @@ export default {
   userNotAllowedToChangePref: 'このユーザーは設定を変更する権限がありません',
   userPrefsInvalid: 'ユーザー設定が無効です',
   userNotAuthorized: 'ユーザー{{userName}}には権限がありません',
+  jobOutputFileNotFoundOrExpired:
+    'ダウンロードするファイルが見つかりません。期限切れの可能性があります。もう一度エクスポートを実行してください。',
   userNotFound: 'ユーザーが見つかりません：{{userUuid}}',
   userNotInvitedToSurvey: 'このユーザーにはこの調査への保留中の招待がありません',
   usersBackupImport: {

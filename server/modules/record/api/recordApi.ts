@@ -16,6 +16,7 @@ import * as Survey from '@core/survey/survey'
 import * as SurveyFile from '@core/survey/surveyFile'
 import * as User from '@core/user/user'
 import * as JobUtils from '@server/job/jobUtils'
+import * as TempFileManager from '@server/modules/file/manager/tempFileManager'
 import * as SurveyFileService from '@server/modules/survey/service/surveyFileService'
 import * as SurveyService from '@server/modules/survey/service/surveyService'
 import * as FileUtils from '@server/utils/file/fileUtils'
@@ -459,11 +460,10 @@ export const init = (app: Router) => {
   app.get('/survey/:surveyId/validationReport/download', async (req, res) => {
     const { surveyId, cycle, tempFileName, fileFormat = FileFormats.xlsx } = Request.getParams(req)
 
-    FileUtils.checkIsValidTempFileName(tempFileName)
+    const filePath = await TempFileManager.getJobOutputFilePath({ fileName: tempFileName })
 
     const survey = await SurveyService.fetchSurveyById({ surveyId })
     const outputName = ExportFileNameGenerator.generate({ survey, cycle, fileType: 'ValidationReport', fileFormat })
-    const filePath = FileUtils.tempFilePath(tempFileName)
     Response.sendFile({ name: outputName, fileFormat, path: filePath, res })
   })
 

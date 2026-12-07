@@ -252,6 +252,8 @@ Tente atualizar a página.`,
   userNotAllowedToChangePref: 'Usuário sem permissão para alterar preferências',
   userPrefsInvalid: 'As preferências do usuário não são válidas',
   userNotAuthorized: 'Usuário {{userName}} não está autorizado',
+  jobOutputFileNotFoundOrExpired:
+    'O arquivo a ser baixado não foi encontrado; ele pode ter expirado. Execute a exportação novamente.',
   userNotFound: 'Usuário não encontrado: {{userUuid}}',
   userNotInvitedToSurvey: 'O usuário não possui nenhum convite pendente para este inventário',
   usersBackupImport: {
