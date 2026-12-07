@@ -7,7 +7,7 @@ import ArenaImportJob from './arenaImport/arenaImportJob'
 // ARENA SURVEY IMPORT
 export const startArenaImportJob = ({
   user,
-  filePath,
+  inputFileId,
   fileId,
   totalChunks,
   totalFileSize,
@@ -15,7 +15,7 @@ export const startArenaImportJob = ({
   options,
 }: {
   user: ArenaUser
-  filePath?: string
+  inputFileId?: string
   fileId?: string
   totalChunks?: number
   totalFileSize?: number
@@ -24,7 +24,7 @@ export const startArenaImportJob = ({
 }) => {
   const job = new ArenaImportJob({
     user,
-    filePath,
+    inputFileId,
     fileId,
     totalChunks,
     totalFileSize,

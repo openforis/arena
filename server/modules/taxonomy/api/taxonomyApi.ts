@@ -4,6 +4,7 @@ import { ExportFileNameGenerator } from '@common/dataExport/exportFileNameGenera
 import { DataImportTemplateTypes } from '@core/dataImport'
 import { FileFormats } from '@core/fileFormats'
 import SystemError, { StatusCodes } from '@core/systemError'
+import { storeUploadedFileForJob } from '@server/modules/file/service/requestChunkedFileProcessor'
 import * as ObjectUtils from '../../../../core/objectUtils'
 import * as Taxon from '../../../../core/survey/taxon'
 import * as Taxonomy from '../../../../core/survey/taxonomy'
@@ -304,16 +305,16 @@ export const init = (app: Router) => {
   app.post(
     '/survey/:surveyId/taxonomies/:taxonomyUuid/upload',
     AuthMiddleware.requireSurveyEditPermission,
-    (req, res) => {
+    async (req, res) => {
       const { surveyId, taxonomyUuid, fileFormat } = Request.getParams(req)
       const user = Request.getUser(req)
-      const file = Request.getFile(req)
+      const inputFileId = await storeUploadedFileForJob(req)
 
       const job = TaxonomyService.importTaxonomy({
         user,
         surveyId,
         taxonomyUuid,
-        filePath: file.tempFilePath,
+        inputFileId,
         fileFormat,
       })
 

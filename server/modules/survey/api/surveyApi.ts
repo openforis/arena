@@ -11,6 +11,7 @@ import * as SurveyFile from '@core/survey/surveyFile'
 import * as User from '@core/user/user'
 import * as Validation from '@core/validation/validation'
 import * as TempFileManager from '@server/modules/file/manager/tempFileManager'
+import { storeUploadedFileForJob } from '@server/modules/file/service/requestChunkedFileProcessor'
 import * as JobUtils from '../../../job/jobUtils'
 import * as Request from '../../../utils/request'
 import * as Response from '../../../utils/response'
@@ -425,12 +426,12 @@ export const init = (app: Router) => {
     res.json({ job: JobUtils.jobToJSON(job) })
   })
 
-  app.put('/survey/:surveyId/labels', AuthMiddleware.requireSurveyEditPermission, (req, res) => {
+  app.put('/survey/:surveyId/labels', AuthMiddleware.requireSurveyEditPermission, async (req, res) => {
     const user = Request.getUser(req)
-    const filePath = Request.getFilePath(req)
     const { surveyId, fileFormat } = Request.getParams(req)
+    const inputFileId = await storeUploadedFileForJob(req)
 
-    const job = SurveyService.startLabelsImportJob({ user, surveyId, filePath, fileFormat })
+    const job = SurveyService.startLabelsImportJob({ user, surveyId, inputFileId, fileFormat })
 
     res.json({ job: JobUtils.jobToJSON(job) })
   })

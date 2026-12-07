@@ -73,7 +73,7 @@ const getChunkedFileParams = (req: ExpressRequest) => {
 }
 
 export type ChunkedFileUploadResult = {
-  filePath?: string
+  inputFileId?: string
   fileId?: string
   totalChunks?: number
   totalFileSize?: number
@@ -81,9 +81,9 @@ export type ChunkedFileUploadResult = {
 
 /**
  * Processes an uploaded file request without merging the last chunked upload.
- * Returns the original file path for single-file uploads, chunk metadata for completed chunked uploads,
- * or null while chunks are still being uploaded.
- * @returns {Promise<{filePath?: string, fileId?: string, totalChunks?: number, totalFileSize?: number}|null>} The file path or chunk metadata when upload is complete; otherwise null.
+ * Returns the id of the job input file for single-file uploads (see TempFileManager.storeJobInputFile),
+ * chunk metadata for completed chunked uploads, or null while chunks are still being uploaded.
+ * @returns {Promise<{inputFileId?: string, fileId?: string, totalChunks?: number, totalFileSize?: number}|null>} The input file id or chunk metadata when upload is complete; otherwise null.
  */
 export const processChunkedFileForBackgroundMerge = async ({
   req,
@@ -106,10 +106,25 @@ export const processChunkedFileForBackgroundMerge = async ({
     return { fileId, totalChunks, totalFileSize }
   }
   if (isSingleFile) {
-    return { filePath }
+    if (!filePath) {
+      throw newBadRequestError('Missing file')
+    }
+    return { inputFileId: await TempFileManager.storeJobInputFile({ filePath }) }
   }
   if (Number(chunk) < Number(totalChunks)) {
     return null
   }
   throw new Error('Invalid chunk number')
+}
+
+/**
+ * Stores the file uploaded with the request (not chunked) as a job input file.
+ * @returns {Promise<string>} - The id to pass to the job as `inputFileId`.
+ */
+export const storeUploadedFileForJob = async (req: ExpressRequest): Promise<string> => {
+  const filePath = Request.getFilePath(req)
+  if (!filePath) {
+    throw newBadRequestError('Missing file')
+  }
+  return TempFileManager.storeJobInputFile({ filePath })
 }

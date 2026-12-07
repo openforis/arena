@@ -92,16 +92,16 @@ export const startPersistResultsJob = ({
   cycle,
   entityDefUuid,
   chainUuid,
-  filePath,
+  inputFileId,
 }: {
   user: ArenaUser
   surveyId: number
   cycle: string
   entityDefUuid: string
   chainUuid: string
-  filePath: string
+  inputFileId: string
 }) => {
-  const job = new PersistResultsJob({ user, surveyId, cycle, chainUuid, nodeDefUuid: entityDefUuid, filePath })
+  const job = new PersistResultsJob({ user, surveyId, cycle, chainUuid, nodeDefUuid: entityDefUuid, inputFileId })
   return JobManager.enqueueJob(job)
 }
 
@@ -110,15 +110,15 @@ export const startPersistOlapDataJob = ({
   surveyId,
   cycle,
   chainUuid,
-  filePath,
+  inputFileId,
 }: {
   user: ArenaUser
   surveyId: number
   cycle: string
   chainUuid: string
-  filePath: string
+  inputFileId: string
 }) => {
-  const job = new PersistOlapDataJob({ user, surveyId, cycle, chainUuid, filePath })
+  const job = new PersistOlapDataJob({ user, surveyId, cycle, chainUuid, inputFileId })
   return JobManager.enqueueJob(job)
 }
 

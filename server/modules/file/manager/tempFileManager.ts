@@ -1,5 +1,5 @@
 import SystemError from '@core/systemError'
-import { isUuid } from '@core/uuid'
+import { isUuid, uuidv4 } from '@core/uuid'
 import * as FileUtils from '@server/utils/file/fileUtils'
 import * as TempFileRepositoryFileSystem from '../repository/tempFileRepositoryFileSystem'
 import * as TempFileRepositoryS3Bucket from '../repository/tempFileRepositoryS3Bucket'
@@ -269,4 +269,89 @@ export const deleteJobOutputFile = async ({
     operation: 'deleteJobOutputFile',
   })
   await deleteFn({ fileName })
+}
+
+// job input files: local name in the temp folder (and name in the shared temp storage)
+const getJobInputFileName = (inputFileId: string) => `${inputFileId}.jobInput`
+
+const moveFile = async (src: string, dest: string) => {
+  try {
+    await FileUtils.renameFile(src, dest)
+  } catch (error) {
+    // the upload temp folder can be on another device
+    if (error?.code !== 'EXDEV') throw error
+    await FileUtils.copyFile(src, dest)
+    await FileUtils.deleteFileAsync(src)
+  }
+}
+
+const storeJobInputFunctionByStorageType = {
+  // already in the local temp folder
+  [fileContentStorageTypes.fileSystem]: () => Promise.resolve(),
+  [fileContentStorageTypes.s3Bucket]: TempFileRepositoryS3Bucket.storeJobInputFile,
+}
+
+const fetchJobInputFunctionByStorageType = {
+  [fileContentStorageTypes.fileSystem]: () => Promise.resolve(null),
+  [fileContentStorageTypes.s3Bucket]: TempFileRepositoryS3Bucket.fetchJobInputFile,
+}
+
+const deleteJobInputFunctionByStorageType = {
+  // only the local file
+  [fileContentStorageTypes.fileSystem]: () => Promise.resolve(),
+  [fileContentStorageTypes.s3Bucket]: TempFileRepositoryS3Bucket.deleteJobInputFile,
+}
+
+/**
+ * Moves an uploaded file into the shared temp storage, so a job can use it on any server instance.
+ * @returns {Promise<string>} - The id to pass to the job as `inputFileId`.
+ */
+export const storeJobInputFile = async ({ filePath }: { filePath: string }): Promise<string> => {
+  const inputFileId = uuidv4()
+  const fileName = getJobInputFileName(inputFileId)
+  await moveFile(filePath, FileUtils.tempFilePath(fileName))
+  const storeFn = getStorageFunctionOrThrow({
+    functionByStorageType: storeJobInputFunctionByStorageType,
+    operation: 'storeJobInputFile',
+  })
+  await storeFn({ fileName })
+  return inputFileId
+}
+
+/**
+ * Returns the local path of a file stored with storeJobInputFile, fetching it from the shared temp storage
+ * when it is not on this instance; throws if it cannot be found (e.g. expired).
+ */
+export const getJobInputFilePath = async ({ inputFileId }: { inputFileId: string }): Promise<string> => {
+  checkFileIdIsValid(inputFileId)
+  const fileName = getJobInputFileName(inputFileId)
+  const localFilePath = FileUtils.tempFilePath(fileName)
+  if (FileUtils.exists(localFilePath)) {
+    return localFilePath
+  }
+  const fetchFn = getStorageFunctionOrThrow({
+    functionByStorageType: fetchJobInputFunctionByStorageType,
+    operation: 'getJobInputFilePath',
+  })
+  const filePath = await fetchFn({ fileName })
+  if (!filePath) {
+    throw new SystemError('dataImport.pendingImportFileNotFoundOrExpired', { fileId: inputFileId })
+  }
+  return filePath
+}
+
+/**
+ * Deletes a file stored with storeJobInputFile, locally and from the shared temp storage.
+ */
+export const deleteJobInputFile = async ({ inputFileId }: { inputFileId: string }): Promise<void> => {
+  checkFileIdIsValid(inputFileId)
+  const localFilePath = FileUtils.tempFilePath(getJobInputFileName(inputFileId))
+  if (FileUtils.exists(localFilePath)) {
+    await FileUtils.deleteFileAsync(localFilePath)
+  }
+  const deleteFn = getStorageFunctionOrThrow({
+    functionByStorageType: deleteJobInputFunctionByStorageType,
+    operation: 'deleteJobInputFile',
+  })
+  await deleteFn({ fileName: getJobInputFileName(inputFileId) })
 }

@@ -12,7 +12,7 @@ import CollectImportJob from './collectImport/collectImportJob'
 // COLLECT SURVEY IMPORT
 export const startCollectImportJob = ({
   user,
-  filePath,
+  inputFileId,
   fileId,
   totalChunks,
   totalFileSize,
@@ -20,14 +20,14 @@ export const startCollectImportJob = ({
   options,
 }: {
   user: ArenaUser
-  filePath?: string
+  inputFileId?: string
   fileId?: string
   totalChunks?: number
   totalFileSize?: number
   newSurvey: ArenaSurvey
   options: { includeData?: boolean }
 }) => {
-  const job = new CollectImportJob({ user, filePath, fileId, totalChunks, totalFileSize, newSurvey, options })
+  const job = new CollectImportJob({ user, inputFileId, fileId, totalChunks, totalFileSize, newSurvey, options })
 
   JobManager.enqueueJob(job)
 
