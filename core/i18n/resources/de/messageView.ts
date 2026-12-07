@@ -12,12 +12,24 @@ Folgende Platzhaltervariablen sind verfügbar:
     confirmTitle: 'Möchten Sie diese Nachricht wirklich löschen?',
   },
   messageDeleted: 'Nachricht erfolgreich gelöscht.',
+  notificationDialog: {
+    title_one: 'Benachrichtigung',
+    title_other: 'Benachrichtigungen ({{count}})',
+    dontShowAgain: 'Nicht erneut anzeigen',
+    noNotifications: 'Es gibt keine Benachrichtigungen.',
+  },
   notificationType: {
     label: 'Benachrichtigungsart',
     email: 'E-Mail',
     push_notification: 'In-App-Benachrichtigung',
   },
   preview: 'Vorschau',
+  severity: {
+    label: 'Schweregrad',
+    info: 'Information',
+    warning: 'Warnung',
+    critical: 'Kritisch',
+  },
   sendMessage: {
     label: 'Nachricht senden',
     confirmTitle: 'Möchten Sie diese Nachricht wirklich senden?',
