@@ -49,7 +49,8 @@ export const toStoredJobParams = (
   const unsafePaths: string[] = []
   findUnsafePaths(otherParams, '', unsafePaths)
   try {
-    return { storedParams: JSON.parse(JSON.stringify(otherParams)), unsafePaths }
+    // the JSON round trip (not structuredClone) gives what is stored
+    return { storedParams: JSON.parse(JSON.stringify(otherParams)), unsafePaths } // NOSONAR
   } catch {
     // e.g. circular references
     return { storedParams: null, unsafePaths: ['(not serializable)'] }
