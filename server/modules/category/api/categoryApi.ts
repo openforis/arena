@@ -6,6 +6,7 @@ import * as Category from '@core/survey/category'
 import * as CategoryLevel from '@core/survey/categoryLevel'
 import * as Survey from '@core/survey/survey'
 import * as TempFileManager from '@server/modules/file/manager/tempFileManager'
+import { storeUploadedFileForJob } from '@server/modules/file/service/requestChunkedFileProcessor'
 import * as SurveyService from '@server/modules/survey/service/surveyService'
 import * as Request from '@server/utils/request'
 import * as Response from '@server/utils/response'
@@ -85,12 +86,12 @@ export const init = (app: Router) => {
     }
   )
 
-  app.post('/survey/:surveyId/categories/import', AuthMiddleware.requireSurveyEditPermission, (req, res) => {
+  app.post('/survey/:surveyId/categories/import', AuthMiddleware.requireSurveyEditPermission, async (req, res) => {
     const user = Request.getUser(req)
     const { surveyId } = Request.getParams(req)
-    const filePath = Request.getFilePath(req)
+    const inputFileId = await storeUploadedFileForJob(req)
 
-    const job = CategoryService.createBatchImportJob({ user, surveyId, filePath })
+    const job = CategoryService.createBatchImportJob({ user, surveyId, inputFileId })
 
     res.json({ job })
   })

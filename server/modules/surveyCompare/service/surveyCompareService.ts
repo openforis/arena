@@ -11,7 +11,7 @@ import { readKeptJson } from './surveyCompareSource'
 export const startSurveyCompareJob = (params: {
   user: ArenaUser
   surveyId: number
-  filePath?: string
+  inputFileId?: string
   fileId?: string
   totalChunks?: number
   totalFileSize?: number
