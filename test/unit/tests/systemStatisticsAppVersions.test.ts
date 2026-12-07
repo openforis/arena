@@ -30,13 +30,8 @@ describe('buildAppVersionsStats', () => {
   ])
   const android = stats.appPlatforms.find((group) => group.appId === 'am' && group.platform === 'android')
 
-  test('groups by app and platform, unknown app last', () =>
-    expect(stats.appPlatforms.map(({ appId, platform }) => `${appId}|${platform}`)).toEqual([
-      'am|android',
-      'am|ios',
-      'arena|web',
-      '|',
-    ]))
+  test('groups by mobile app and platform, web and unknown app excluded', () =>
+    expect(stats.appPlatforms.map(({ appId, platform }) => `${appId}|${platform}`)).toEqual(['am|android', 'am|ios']))
   test('latest version: the highest one, not the latest in text order', () =>
     expect(android?.latestVersion).toBe('3.0.3'))
   test('versions newest first', () =>
@@ -48,11 +43,6 @@ describe('buildAppVersionsStats', () => {
   test('users on latest and outdated', () => {
     expect(android?.latestVersionUsersCount).toBe(1)
     expect(android?.outdatedUsersCount).toBe(3)
-  })
-  test('unknown app: no latest version, no outdated users', () => {
-    const unknown = stats.appPlatforms.find((group) => group.appId === '')
-    expect(unknown?.latestVersion).toBeNull()
-    expect(unknown?.outdatedUsersCount).toBe(0)
   })
   test('outdated users: most outdated first, then the latest seen', () =>
     expect(stats.outdatedUsers.map(({ userUuid, latestVersion }) => `${userUuid}:${latestVersion}`)).toEqual([

@@ -25,8 +25,8 @@ export default {
     'Fecha de registro estimada a partir de la primera solicitud de acceso, invitación, encuesta o actividad del usuario.',
   usersWithoutRegistrationDate: 'Los usuarios sin ninguna ({{usersCount}}) se cuentan desde el primer mes.',
   appVersions: {
-    title: 'Aplicaciones en uso',
-    info: 'Cada usuario se cuenta una vez por aplicación y plataforma, con la última versión usada. Última versión: la más reciente en uso.',
+    title: 'Aplicaciones móviles en uso',
+    info: 'Cada usuario se cuenta una vez por aplicación móvil y plataforma, con la última versión usada. Última versión: la más reciente en uso.',
     app: 'Aplicación',
     platform: 'Plataforma',
     users: 'Usuarios',
@@ -36,8 +36,6 @@ export default {
     versionMix: 'Versiones',
     usersPerVersion: 'Usuarios por versión:',
     lastSeen: 'Última actividad',
-    unknownApp: 'Desconocida',
-    unknownAppInfo: 'Actividad registrada sin información de la aplicación (aplicación web de Arena anterior)',
     noActivity: 'Todavía no se ha registrado actividad',
   },
   outdatedUsers: {
