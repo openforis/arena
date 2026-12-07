@@ -25,8 +25,8 @@ export default {
     'Datum registracije je procenjen na osnovu prvog zahteva za pristup, poziva, istraživanja ili aktivnosti korisnika.',
   usersWithoutRegistrationDate: 'Korisnici bez ovih podataka ({{usersCount}}) računaju se od prvog meseca.',
   appVersions: {
-    title: 'Aplikacije u upotrebi',
-    info: 'Svaki korisnik se broji jednom po aplikaciji i platformi, sa poslednjom korišćenom verzijom. Najnovija verzija: najviša verzija u upotrebi.',
+    title: 'Mobilne aplikacije u upotrebi',
+    info: 'Svaki korisnik se broji jednom po mobilnoj aplikaciji i platformi, sa poslednjom korišćenom verzijom. Najnovija verzija: najviša verzija u upotrebi.',
     app: 'Aplikacija',
     platform: 'Platforma',
     users: 'Korisnici',
@@ -36,8 +36,6 @@ export default {
     versionMix: 'Verzije',
     usersPerVersion: 'Korisnici po verziji:',
     lastSeen: 'Poslednja aktivnost',
-    unknownApp: 'Nepoznato',
-    unknownAppInfo: 'Aktivnost zabeležena bez podataka o aplikaciji (starija Arena veb aplikacija)',
     noActivity: 'Još nije zabeležena aktivnost',
   },
   outdatedUsers: {

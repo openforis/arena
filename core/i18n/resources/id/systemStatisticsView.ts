@@ -25,8 +25,8 @@ export default {
     'Tanggal pendaftaran diperkirakan dari permintaan akses, undangan, survei, atau aktivitas pertama pengguna.',
   usersWithoutRegistrationDate: 'Pengguna tanpa data tersebut ({{usersCount}}) dihitung sejak bulan pertama.',
   appVersions: {
-    title: 'Aplikasi yang digunakan',
-    info: 'Setiap pengguna dihitung sekali per aplikasi dan platform, dengan versi terakhir yang digunakan. Versi terbaru: versi tertinggi yang digunakan.',
+    title: 'Aplikasi seluler yang digunakan',
+    info: 'Setiap pengguna dihitung sekali per aplikasi seluler dan platform, dengan versi terakhir yang digunakan. Versi terbaru: versi tertinggi yang digunakan.',
     app: 'Aplikasi',
     platform: 'Platform',
     users: 'Pengguna',
@@ -36,8 +36,6 @@ export default {
     versionMix: 'Versi',
     usersPerVersion: 'Pengguna per versi:',
     lastSeen: 'Terakhir aktif',
-    unknownApp: 'Tidak diketahui',
-    unknownAppInfo: 'Aktivitas tercatat tanpa info aplikasi (aplikasi web Arena lama)',
     noActivity: 'Belum ada aktivitas yang tercatat',
   },
   outdatedUsers: {

@@ -78,16 +78,13 @@ type AppVersionsStats = {
 const countDistinctUsers = (items: UserLatestAppVersion[]): number => new Set(items.map((i) => i.userUuid)).size
 
 /**
- * Users of every app and platform (each one with the latest version used), the outdated ones and the mobile users counts.
+ * Users of every mobile app and platform (each one with the latest version used), the outdated ones and the mobile users counts.
  */
 export const buildAppVersionsStats = (usersLatestVersions: UserLatestAppVersion[]): AppVersionsStats => {
-  const groups = [...groupBy(usersLatestVersions, groupKey).values()]
-  const appPlatforms = groups
-    .map(toAppPlatform)
-    // unknown app last
-    .sort((a, b) => Number(a.appId === '') - Number(b.appId === '') || b.usersCount - a.usersCount)
-
-  const latestVersionByGroup = new Map(appPlatforms.map((group) => [groupKey(group), group.latestVersion]))
+  const groups = [...groupBy(usersLatestVersions, groupKey).values()].map(toAppPlatform)
+  const latestVersionByGroup = new Map(groups.map((group) => [groupKey(group), group.latestVersion]))
+  // the web app version is the one of the server: only the mobile apps versions vary between users
+  const appPlatforms = groups.filter((group) => isMobileApp(group.appId)).sort((a, b) => b.usersCount - a.usersCount)
 
   const outdatedUsers: SystemStatisticsOutdatedUser[] = usersLatestVersions
     .filter((item) => isOutdated(item.appVersion, latestVersionByGroup.get(groupKey(item)) ?? null))
