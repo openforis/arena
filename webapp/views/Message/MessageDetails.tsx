@@ -8,12 +8,12 @@ import {
   MessageNotificationType,
   MessagePropsKey,
   Messages,
+  MessageSeverity,
   MessageStatus,
   MessageTargetUserType,
 } from '@openforis/arena-core'
 
 import * as DateUtils from '@core/dateUtils'
-import * as MessageSeverity from '@core/message/messageSeverity'
 import * as Validation from '@core/validation/validation'
 import * as Validator from '@core/validation/validator'
 import { Button, ButtonDelete, ButtonSave, Markdown, Switch } from '@webapp/components'
@@ -34,7 +34,7 @@ const notificationTypeItems = [MessageNotificationType.Email, MessageNotificatio
   })
 )
 
-const severityItems = MessageSeverity.messageSeverities.map((severity) => ({
+const severityItems = Object.values(MessageSeverity).map((severity) => ({
   key: severity,
   label: `messageView:severity.${severity}`,
 }))
@@ -101,7 +101,7 @@ const MessageDetails = () => {
 
   const onSeverityChange = useCallback(
     (value) => {
-      onMessageChange(MessageSeverity.assocSeverity(value)(message))
+      onMessageChange(Messages.assocSeverity(value)(message))
     },
     [message, onMessageChange]
   )
@@ -234,7 +234,7 @@ const MessageDetails = () => {
             groupName="messageSeverity"
             items={severityItems}
             onChange={onSeverityChange}
-            selectedItemKey={MessageSeverity.getSeverity(message)}
+            selectedItemKey={Messages.getSeverity(message)}
           />
         </FormItem>
       )}

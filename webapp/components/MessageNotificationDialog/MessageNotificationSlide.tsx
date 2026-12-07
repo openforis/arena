@@ -2,7 +2,6 @@ import type { ArenaMessage } from '@openforis/arena-core'
 import { Messages } from '@openforis/arena-core'
 
 import * as DateUtils from '@core/dateUtils'
-import * as MessageSeverity from '@core/message/messageSeverity'
 import { useI18nT } from '@webapp/store/system'
 import { AppIcon } from '../AppIcon'
 import Markdown from '../Markdown'
@@ -17,7 +16,7 @@ export const MessageNotificationSlide = (props: MessageNotificationSlideProps) =
   const { message } = props
 
   const t = useI18nT()
-  const severity = MessageSeverity.getSeverity(message)
+  const severity = Messages.getSeverity(message)
 
   return (
     <article className={`message-notification-slide message-notification-slide--${severity}`}>

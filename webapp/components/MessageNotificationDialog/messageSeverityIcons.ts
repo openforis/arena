@@ -1,8 +1,9 @@
-import { MessageSeverity } from '@core/message/messageSeverity'
+import { MessageSeverity } from '@openforis/arena-core'
+
 import type { IconName } from '../AppIcon'
 
 export const messageSeverityIconNames: Record<MessageSeverity, IconName> = {
-  [MessageSeverity.info]: 'info',
-  [MessageSeverity.warning]: 'warning',
-  [MessageSeverity.critical]: 'error',
+  [MessageSeverity.Info]: 'info',
+  [MessageSeverity.Warning]: 'warning',
+  [MessageSeverity.Critical]: 'error',
 }

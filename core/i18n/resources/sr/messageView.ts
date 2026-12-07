@@ -12,12 +12,25 @@ Dostupne su i neke zamjenske promjenljive:
     confirmTitle: 'Da li ste sigurni da želite da obrišete ovu poruku?',
   },
   messageDeleted: 'Poruka je uspješno obrisana.',
+  notificationDialog: {
+    title_one: 'Obavještenje',
+    title_few: 'Obavještenja ({{count}})',
+    title_other: 'Obavještenja ({{count}})',
+    dontShowAgain: 'Ne prikazuj ponovo',
+    noNotifications: 'Nema obavještenja.',
+  },
   notificationType: {
     label: 'Vrsta obavještenja',
     email: 'E-mail',
     push_notification: 'Obavještenje u aplikaciji',
   },
   preview: 'Pregled',
+  severity: {
+    label: 'Ozbiljnost',
+    info: 'Informacija',
+    warning: 'Upozorenje',
+    critical: 'Kritično',
+  },
   sendMessage: {
     label: 'Pošalji poruku',
     confirmTitle: 'Da li ste sigurni da želite da pošaljete ovu poruku?',

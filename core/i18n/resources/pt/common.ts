@@ -417,6 +417,7 @@ Para publicar sem atualizar os dados existentes, marque "Pular atualização de 
     about: 'Sobre',
     changelog: 'Registo de alterações',
     whatsNew: 'Novidades',
+    messageNotifications: 'Notificações',
     termsOfService: 'Termos de serviço',
     privacyPolicy: 'Política de privacidade',
     userManual: 'Manual do usuário',

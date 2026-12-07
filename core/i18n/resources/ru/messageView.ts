@@ -12,12 +12,26 @@ export default {
     confirmTitle: 'Вы уверены, что хотите удалить это сообщение?',
   },
   messageDeleted: 'Сообщение успешно удалено.',
+  notificationDialog: {
+    title_one: 'Уведомление',
+    title_few: 'Уведомления ({{count}})',
+    title_many: 'Уведомления ({{count}})',
+    title_other: 'Уведомления ({{count}})',
+    dontShowAgain: 'Больше не показывать',
+    noNotifications: 'Уведомлений нет.',
+  },
   notificationType: {
     label: 'Тип уведомления',
     email: 'Электронная почта',
     push_notification: 'Уведомление в приложении',
   },
   preview: 'Предпросмотр',
+  severity: {
+    label: 'Важность',
+    info: 'Информация',
+    warning: 'Предупреждение',
+    critical: 'Критическое',
+  },
   sendMessage: {
     label: 'Отправить сообщение',
     confirmTitle: 'Вы уверены, что хотите отправить это сообщение?',

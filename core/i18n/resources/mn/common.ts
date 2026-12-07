@@ -416,6 +416,7 @@ export default {
     about: 'Тухай',
     changelog: 'Өөрчлөлтийн түүх',
     whatsNew: 'Шинэ боломжууд',
+    messageNotifications: 'Мэдэгдлүүд',
     termsOfService: 'Үйлчилгээний нөхцөл',
     privacyPolicy: 'Нууцлалын бодлого',
     userManual: 'Хэрэглэгчийн гарын авлага',

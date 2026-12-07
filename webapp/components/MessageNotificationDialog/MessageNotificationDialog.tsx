@@ -2,7 +2,8 @@ import './MessageNotificationDialog.scss'
 
 import { useCallback, useState } from 'react'
 
-import * as MessageSeverity from '@core/message/messageSeverity'
+import { Messages, MessageSeverity } from '@openforis/arena-core'
+
 import { Button } from '../buttons'
 import { Checkbox } from '../form'
 import { Modal, ModalBody, ModalFooter } from '../Modal'
@@ -38,9 +39,7 @@ export const MessageNotificationDialog = (props: MessageNotificationDialogProps)
 
   if (messages.length === 0) return null
 
-  const hasCriticalMessages = messages.some(
-    (message) => MessageSeverity.getSeverity(message) === MessageSeverity.MessageSeverity.critical
-  )
+  const hasCriticalMessages = messages.some((message) => Messages.getSeverity(message) === MessageSeverity.Critical)
 
   return (
     <Modal

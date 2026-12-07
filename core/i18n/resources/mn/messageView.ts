@@ -12,12 +12,24 @@ export default {
     confirmTitle: 'Та энэ мессежийг устгахдаа итгэлтэй байна уу?',
   },
   messageDeleted: 'Мессеж амжилттай устгагдлаа.',
+  notificationDialog: {
+    title_one: 'Мэдэгдэл',
+    title_other: 'Мэдэгдлүүд ({{count}})',
+    dontShowAgain: 'Дахин харуулахгүй',
+    noNotifications: 'Мэдэгдэл байхгүй байна.',
+  },
   notificationType: {
     label: 'Мэдэгдлийн төрөл',
     email: 'Имэйл',
     push_notification: 'Апп доторх мэдэгдэл',
   },
   preview: 'Урьдчилан харах',
+  severity: {
+    label: 'Ач холбогдлын түвшин',
+    info: 'Мэдээлэл',
+    warning: 'Анхааруулга',
+    critical: 'Ноцтой',
+  },
   sendMessage: {
     label: 'Мессеж илгээх',
     confirmTitle: 'Та энэ мессежийг илгээхдээ итгэлтэй байна уу?',
