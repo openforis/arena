@@ -94,6 +94,15 @@
       "anchor": "nameddest=5Fjoevu814w2ml"
     },
     {
+      "id": "4.1",
+      "title": "Notifications",
+      "path": [
+        "4. Interface utilisateur principale"
+      ],
+      "text": "Les administrateurs système peuvent envoyer des messages aux utilisateurs sous forme de notifications dans l'application (voir 14.2). Lorsque vous ouvrez Arena et qu'il existe des notifications que vous n'avez pas encore masquées, elles sont affichées dans la boîte de dialogue Notifications, une à la fois : utilisez Précédent et Suivant pour passer de l’une à l’autre.\nLa couleur et l'icône de chaque notification indiquent sa gravité :\n- Information (bleu) : nouvelles générales, par ex. une formation ou une nouvelle fonction ;\n- Avertissement (orange) : quelque chose qui demande votre attention, par ex. un changement dans le fonctionnement d'Arena ;\n- Critique (rouge) : quelque chose d’important, par ex. une interruption programmée du service ; la boîte de dialogue ne se ferme qu’avec Fermer.\nCochez Ne plus afficher avant de cliquer sur Fermer pour ne plus afficher ces notifications à l'ouverture d'Arena ; sinon elles sont affichées de nouveau la fois suivante. Jusqu'à leur expiration, les notifications restent disponibles depuis l'icône en forme de cloche dans la barre supérieure et depuis Aide > Notifications dans la barre latérale gauche. La boîte de dialogue Nouveautés dans Arena, s'il y a des nouveautés, est affichée après les notifications.",
+      "anchor": "nameddest=messageNotifications"
+    },
+    {
       "id": "5",
       "title": "Sélection et création d'un formulaire (1/2)",
       "path": [],
@@ -1557,7 +1566,7 @@
       "path": [
         "14. Administration du système"
       ],
-      "text": "Dans Messages, cliquez sur Nouveau pour rédiger un message :\n- Objet et Corps : le corps peut être mis en forme avec Markdown et peut contenir les espaces réservés {{userTitleAndName}} et {{userName}} ; activez Aperçu pour voir le résultat ;\n- Type de notification : E-mail, Notification dans l'application ou les deux ;\n- Type d'utilisateur cible : Tous les utilisateurs, ou seulement certains types d'utilisateurs, par ex. Administrateurs de formulaire (pour écrire uniquement aux administrateurs des formulaires) ou Utilisateurs individuels (saisissez leurs adresses e-mail dans E-mails inclus) ; utilisez E-mails exclus pour exclure certains utilisateurs ;\n- Date de validité : date jusqu'à laquelle la notification dans l'application est affichée.\nCliquez sur Envoyer le message. Le message est envoyé en arrière-plan et une boîte de dialogue de progression s'affiche : vous pouvez y annuler l'envoi. Les messages déjà envoyés ne sont pas rappelés.",
+      "text": "Dans Messages, cliquez sur Nouveau pour rédiger un message :\n- Objet et Corps : le corps peut être mis en forme avec Markdown et peut contenir les espaces réservés {{userTitleAndName}} et {{userName}} ; activez Aperçu pour voir le résultat ;\n- Type de notification : E-mail, Notification dans l'application ou les deux ;\n- Gravité (uniquement pour les notifications dans l'application) : Information, Avertissement ou Critique ; elle définit la couleur et l'icône de la notification affichée aux utilisateurs (voir 4.1) ;\n- Type d'utilisateur cible : Tous les utilisateurs, ou seulement certains types d'utilisateurs, par ex. Administrateurs de formulaire (pour écrire uniquement aux administrateurs des formulaires) ou Utilisateurs individuels (saisissez leurs adresses e-mail dans E-mails inclus) ; utilisez E-mails exclus pour exclure certains utilisateurs ;\n- Date de validité : date jusqu'à laquelle la notification dans l'application est affichée.\nCliquez sur Envoyer le message. Le message est envoyé en arrière-plan et une boîte de dialogue de progression s'affiche : vous pouvez y annuler l'envoi. Les messages déjà envoyés ne sont pas rappelés.",
       "anchor": "nameddest=5FToc000027"
     },
     {

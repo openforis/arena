@@ -4,6 +4,7 @@ import { exportReducer } from '@webapp/utils/reduxUtils'
 import { MessageNotificationActionTypes } from './actions'
 
 const initialState = {
+  fetched: false,
   messages: [],
 }
 
@@ -14,6 +15,7 @@ const actionHandlers = {
 
   [MessageNotificationActionTypes.SET_MESSAGES]: (state, action) => ({
     ...state,
+    fetched: true,
     messages: action.messages,
   }),
 }

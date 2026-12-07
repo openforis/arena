@@ -36,6 +36,8 @@ test.describe('Messages', () => {
 
     // in app notification only (no emails), sent only to the test user (other workers must not see it)
     await page.getByRole('button', { name: 'Email', exact: true }).click()
+    // severity shown in the notification (color and icon)
+    await page.getByRole('button', { name: 'Warning', exact: true }).click()
     await page.getByRole('button', { name: 'Individual Users' }).click()
     await page.getByPlaceholder('Type an email address to include').fill(testUser.email)
     // the message is saved (debounced) after every change: wait for the last save before sending it
@@ -51,8 +53,22 @@ test.describe('Messages', () => {
     await expect(subjectInput).toBeDisabled()
     await expect(page.getByRole('button', { name: 'Send Message' })).toHaveCount(0)
 
-    // the notification is loaded when the app starts
+    // the notification is shown in a dialog when the app starts, with the style of its severity
     await page.reload()
+    const dialog = page.locator('.message-notification-dialog')
+    const slide = dialog.locator('.message-notification-slide')
+    await expect(slide.locator('.message-notification-slide__subject')).toHaveText(subject)
+    await expect(slide).toHaveClass(/message-notification-slide--warning/)
+    await expect(slide.locator('.message-notification-slide__body')).toContainText(`Dear ${testUser.name},`)
+    // dismissed: not shown again in the dialog
+    await dialog.getByText("Don't show these again").click()
+    await dialog.locator('.modal-footer').getByRole('button', { name: 'Close' }).click()
+    await expect(dialog).toHaveCount(0)
+    await page.reload()
+    await expect(page.locator('.app-header__user-controls')).toBeVisible()
+    await expect(dialog).toHaveCount(0)
+
+    // still available from the bell button in the header
     await page.locator('.app-header__user-controls button:has(.app-icon--notifications)').click()
     await expect(page.locator('.panel-right').getByText(subject)).toBeVisible()
     const notificationBody = page.locator('.message-notification__body')
