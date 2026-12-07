@@ -3,6 +3,10 @@ export const SystemStatisticsConstants = {
   activeUsersDays: 30,
   // monthly active users and registered users: the last months, the current one included
   months: 12,
+  // Arena Mobile version adoption: the last weeks, the current one included
+  versionAdoptionWeeks: 26,
+  // Arena Mobile version adoption: newest versions shown separately, the others grouped as older
+  versionAdoptionVersions: 5,
 } as const
 
 export type SystemStatisticsActiveUsers = {
@@ -19,14 +23,51 @@ export type SystemStatisticsRegisteredUsers = {
   newUsersCount: number
 }
 
-export type SystemStatisticsAppVersion = {
-  appId: string
+export type SystemStatisticsVersionUsers = {
   appVersion: string
+  usersCount: number
+}
+
+// users of an app and platform, each one counted once with the latest version they used
+export type SystemStatisticsAppPlatform = {
+  // empty: activity recorded without app info (older web app)
+  appId: string
   platform: string
   usersCount: number
-  loginsCount: number
-  connectionsCount: number
+  // highest version used in the period; null if no valid version
+  latestVersion: string | null
+  latestVersionUsersCount: number
+  outdatedUsersCount: number
+  // newest first
+  versions: SystemStatisticsVersionUsers[]
   lastSeenAt: string
+}
+
+// user whose latest version of an app and platform is older than the latest one in use
+export type SystemStatisticsOutdatedUser = {
+  userUuid: string
+  userName: string | null
+  userEmail: string
+  appId: string
+  platform: string
+  appVersion: string
+  latestVersion: string
+  lastSeenAt: string
+}
+
+export type SystemStatisticsVersionAdoptionWeek = {
+  // first day of the week (Monday), YYYY-MM-DD
+  period: string
+  // users by version (among the adoption versions)
+  usersCountByVersion: Record<string, number>
+  olderUsersCount: number
+}
+
+// users of Arena Mobile per week, each one counted once with the latest version used in the week
+export type SystemStatisticsVersionAdoption = {
+  // newest versions, newest first
+  versions: string[]
+  weeks: SystemStatisticsVersionAdoptionWeek[]
 }
 
 export type SystemStatistics = {
@@ -39,8 +80,16 @@ export type SystemStatistics = {
   registeredUsers: SystemStatisticsRegisteredUsers[]
   // registered users without a registration date (counted from the first month)
   usersWithoutRegistrationDateCount: number
-  appVersions: SystemStatisticsAppVersion[]
+  appPlatforms: SystemStatisticsAppPlatform[]
+  outdatedUsers: SystemStatisticsOutdatedUser[]
+  // Arena Mobile users (any platform) and those on the latest version of their platform
+  mobileUsersCount: number
+  mobileUsersOnLatestVersionCount: number
+  androidUsersCount: number
+  iosUsersCount: number
+  mobileVersionAdoption: SystemStatisticsVersionAdoption
   activeUsersDays: number
+  versionAdoptionWeeks: number
   months: number
   dateGenerated: string
 }

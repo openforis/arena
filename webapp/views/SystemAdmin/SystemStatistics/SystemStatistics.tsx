@@ -12,8 +12,10 @@ import { DashboardKpiCard } from '@webapp/views/Dashboard/components/DashboardKp
 import { DashboardSection } from '@webapp/views/Dashboard/components/DashboardSection'
 import { useReloadableData } from '../useReloadableData'
 
-import { AppVersionsTable } from './AppVersionsTable'
+import { AppPlatformsTable } from './AppPlatformsTable'
+import { OutdatedUsersTable } from './OutdatedUsersTable'
 import { StatisticsTrendChart } from './StatisticsTrendChart'
+import { VersionAdoptionChart } from './VersionAdoptionChart'
 
 type StatisticsSectionProps = {
   titleKey: string
@@ -34,7 +36,7 @@ const StatisticsSection = (props: StatisticsSectionProps) => {
 }
 
 /**
- * System admin statistics: trends of the active and registered users, app versions in use.
+ * System admin statistics: trends of the active and registered users, app versions in use and their adoption.
  */
 const SystemStatistics = () => {
   const i18n = useI18n()
@@ -54,11 +56,13 @@ const SystemStatistics = () => {
 
   if (!stats || !trends) return loadFailed ? null : <LoadingBar />
 
-  const { activeUsersDays: days, months, registeredUsers } = stats
+  const { activeUsersDays: days, months, registeredUsers, mobileUsersCount, mobileUsersOnLatestVersionCount } = stats
   const currentMonth = registeredUsers.at(-1)
   const lastDaysCaption = i18n.t('systemStatisticsView:lastDays', { days })
   const lastMonthsCaption = i18n.t('systemStatisticsView:lastMonths', { months })
   const usersSeriesName = i18n.t('systemStatisticsView:users')
+  const mobileOnLatestVersionPercent =
+    mobileUsersCount > 0 ? Math.round((mobileUsersOnLatestVersionCount * 100) / mobileUsersCount) : null
   const { usersWithoutRegistrationDateCount } = stats
   const registeredUsersCaption = [
     i18n.t('systemStatisticsView:registeredUsersInfo'),
@@ -111,6 +115,30 @@ const SystemStatistics = () => {
           value={currentMonth?.newUsersCount ?? 0}
           accent="newUsers"
         />
+        <DashboardKpiCard
+          titleKey="systemStatisticsView:kpi.mobileUsersOnLatestVersion"
+          value={mobileOnLatestVersionPercent === null ? '-' : `${mobileOnLatestVersionPercent}%`}
+          accent="mobileLatestVersion"
+          testId="system-statistics-kpi-mobile-latest-version"
+        >
+          <div className="system-admin-page__info">
+            {i18n.t('systemStatisticsView:kpi.mobileUsersOnLatestVersionDetail', {
+              days,
+              usersCount: mobileUsersOnLatestVersionCount,
+              mobileUsersCount,
+            })}
+          </div>
+        </DashboardKpiCard>
+        <DashboardKpiCard
+          titleKey="systemStatisticsView:kpi.mobilePlatforms"
+          value={`${stats.androidUsersCount} / ${stats.iosUsersCount}`}
+          accent="mobilePlatforms"
+          testId="system-statistics-kpi-mobile-platforms"
+        >
+          <div className="system-admin-page__info">
+            {i18n.t('systemStatisticsView:kpi.mobilePlatformsDetail', { days })}
+          </div>
+        </DashboardKpiCard>
       </div>
 
       <div className="system-admin-page__row">
@@ -137,8 +165,30 @@ const SystemStatistics = () => {
       </div>
 
       <DashboardSection titleKey="systemStatisticsView:appVersions.title">
-        <div className="system-admin-page__info">{lastDaysCaption}</div>
-        <AppVersionsTable appVersions={stats.appVersions} />
+        <div className="system-admin-page__info">
+          {lastDaysCaption}
+          {' · '}
+          {i18n.t('systemStatisticsView:appVersions.info')}
+        </div>
+        <AppPlatformsTable appPlatforms={stats.appPlatforms} />
+      </DashboardSection>
+
+      <DashboardSection titleKey="systemStatisticsView:outdatedUsers.title">
+        <div className="system-admin-page__info">
+          {lastDaysCaption}
+          {' · '}
+          {i18n.t('systemStatisticsView:outdatedUsers.info')}
+        </div>
+        <OutdatedUsersTable outdatedUsers={stats.outdatedUsers} />
+      </DashboardSection>
+
+      <DashboardSection titleKey="systemStatisticsView:versionAdoption.title">
+        <div className="system-admin-page__info">
+          {i18n.t('systemStatisticsView:lastWeeks', { weeks: stats.versionAdoptionWeeks })}
+          {' · '}
+          {i18n.t('systemStatisticsView:versionAdoption.info')}
+        </div>
+        <VersionAdoptionChart versionAdoption={stats.mobileVersionAdoption} />
       </DashboardSection>
     </div>
   )
