@@ -266,6 +266,8 @@ Versuchen Sie, die Seite zu aktualisieren.`,
   userNotAllowedToChangePref: 'Der Benutzer darf diese Einstellung nicht ändern',
   userPrefsInvalid: 'Die Benutzereinstellungen sind ungültig',
   userNotAuthorized: 'Benutzer {{userName}} ist nicht autorisiert',
+  jobOutputFileNotFoundOrExpired:
+    'Die herunterzuladende Datei ist nicht mehr vorhanden; sie ist möglicherweise abgelaufen. Bitte führen Sie den Export erneut aus.',
   userNotFound: 'Benutzer nicht gefunden: {{userUuid}}',
   userNotInvitedToSurvey: 'Für diesen Benutzer liegt keine ausstehende Einladung zu dieser Erhebung vor',
   usersBackupImport: {

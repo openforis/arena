@@ -22,6 +22,7 @@ export default class CategoriesExportJob extends Job {
     const outputFilePath = FileUtils.tempFilePath(tempFileName)
     this.logDebug(`using temp output file: ${tempFileName}`)
     this.setContext({ tempFileName })
+    this.registerOutputFile(tempFileName)
 
     // create archiver
     this.archiver = new ZipArchiver(FileUtils.createWriteStream(outputFilePath))

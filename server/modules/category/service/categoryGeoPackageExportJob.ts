@@ -105,6 +105,7 @@ export default class CategoryGeoPackageExportJob extends Job<CategoryGeoPackageE
     const tempFileName = `${uuidv4()}.${getExtensionByFileFormat(FileFormats.gpkg)}`
     const tempFilePath = FileUtils.tempFilePath(tempFileName)
     this.setContext({ tempFileName })
+    this.registerOutputFile(tempFileName)
 
     await FileUtils.mkdir(ProcessUtils.ENV.tempFolder)
 

@@ -20,6 +20,7 @@ export const startJobEnsuringEndNotification = async ({
   logger?: { error: (...msgs: unknown[]) => void } | null
 }): Promise<void> => {
   let startError: unknown = null
+  job.storesOutputFiles = true
   try {
     await job.start()
   } catch (error) {

@@ -78,7 +78,7 @@ export const init = (app: Router) => {
         includeTimestamp: true,
       })
 
-      sendTempFileToResponse({ res, tempFileUuid: exportUuid, fileFormat, outputFileName })
+      await sendTempFileToResponse({ res, tempFileUuid: exportUuid, fileFormat, outputFileName })
     }
   )
 }
