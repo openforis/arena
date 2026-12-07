@@ -3,7 +3,6 @@ import { AppInfos, Objects } from '@openforis/arena-core'
 import { Schemata } from '@common/model/db'
 import type {
   SystemStatisticsActiveUsers,
-  SystemStatisticsAppVersion,
   SystemStatisticsRegisteredUsers,
   SystemUserAppUsage,
 } from '@common/systemDashboard/systemStatisticsTypes'
@@ -12,9 +11,13 @@ import { DbOrder } from '@server/db'
 import { db, type DbClient } from '@server/db/db'
 import * as DbUtils from '@server/db/dbUtils'
 
-type Granularity = 'day' | 'month'
+type Granularity = 'day' | 'week' | 'month'
 
-const periodFormatByGranularity: Record<Granularity, string> = { day: 'YYYY-MM-DD', month: 'YYYY-MM' }
+const periodFormatByGranularity: Record<Granularity, string> = {
+  day: 'YYYY-MM-DD',
+  week: 'YYYY-MM-DD',
+  month: 'YYYY-MM',
+}
 
 const todayUtc = `(NOW() AT TIME ZONE 'UTC')::date`
 
@@ -38,6 +41,13 @@ const activeUserPeriodsQuery = ({ granularity, surveyIds }: { granularity: Granu
     ),
   ].join(' UNION ')
 
+// the active users queries have a UNION branch per survey: compiling them with JIT takes seconds, running them much less
+const withoutJit = <T>(client: DbClient, query: (t: DbClient) => Promise<T>): Promise<T> =>
+  client.tx(async (t) => {
+    await DbUtils.disableJitForTransaction(t)
+    return query(t)
+  })
+
 /**
  * Returns the ids of all the surveys (the activity log is in every survey schema).
  */
@@ -51,8 +61,9 @@ export const countActiveUsersByPeriod = (
   { granularity, periodsCount, surveyIds }: { granularity: Granularity; periodsCount: number; surveyIds: number[] },
   client: DbClient = db
 ): Promise<SystemStatisticsActiveUsers[]> =>
-  client.map(
-    `WITH since AS (SELECT ${sinceDate(granularity)} AS since),
+  withoutJit(client, (t) =>
+    t.map(
+      `WITH since AS (SELECT ${sinceDate(granularity)} AS since),
     active_user_periods AS (
       ${activeUserPeriodsQuery({ granularity, surveyIds })}
     )
@@ -61,8 +72,9 @@ export const countActiveUsersByPeriod = (
     LEFT JOIN active_user_periods aup ON aup.period = p.period::date
     GROUP BY p.period
     ORDER BY p.period`,
-    { periodsCount, periodFormat: periodFormatByGranularity[granularity] },
-    (row: { period: string; users_count: string }) => ({ period: row.period, usersCount: Number(row.users_count) })
+      { periodsCount, periodFormat: periodFormatByGranularity[granularity] },
+      (row: { period: string; users_count: string }) => ({ period: row.period, usersCount: Number(row.users_count) })
+    )
   )
 
 type ActiveUsersCounts = { usersCount: number; webUsersCount: number; mobileUsersCount: number }
@@ -74,8 +86,9 @@ export const countActiveUsers = (
   { daysCount, surveyIds }: { daysCount: number; surveyIds: number[] },
   client: DbClient = db
 ): Promise<ActiveUsersCounts> =>
-  client.one(
-    `WITH since AS (SELECT ${sinceDate('day')} AS since),
+  withoutJit(client, (t) =>
+    t.one(
+      `WITH since AS (SELECT ${sinceDate('day')} AS since),
     active_users AS (
       ${activeUserPeriodsQuery({ granularity: 'day', surveyIds })}
     ),
@@ -92,12 +105,13 @@ export const countActiveUsers = (
       (SELECT COUNT(DISTINCT user_uuid) FROM active_users) AS users_count,
       (SELECT COUNT(*) FROM apps_users WHERE web) AS web_users_count,
       (SELECT COUNT(*) FROM apps_users WHERE mobile) AS mobile_users_count`,
-    { periodsCount: daysCount, webAppId: AppInfos.appIds.arena },
-    (row: { users_count: string; web_users_count: string; mobile_users_count: string }) => ({
-      usersCount: Number(row.users_count),
-      webUsersCount: Number(row.web_users_count),
-      mobileUsersCount: Number(row.mobile_users_count),
-    })
+      { periodsCount: daysCount, webAppId: AppInfos.appIds.arena },
+      (row: { users_count: string; web_users_count: string; mobile_users_count: string }) => ({
+        usersCount: Number(row.users_count),
+        webUsersCount: Number(row.web_users_count),
+        mobileUsersCount: Number(row.mobile_users_count),
+      })
+    )
   )
 
 // registration date not stored: estimated as the earliest of the first access request, invitation, owned survey and activity
@@ -148,35 +162,83 @@ export const countRegisteredUsersByMonth = async (
   }
 }
 
+export type UserLatestAppVersion = {
+  userUuid: string
+  userName: string | null
+  userEmail: string
+  appId: string
+  appVersion: string
+  platform: string
+  lastSeenAt: string
+}
+
 /**
- * Counts the users, sign-ins and connections of every app version and platform in the last daysCount days.
+ * Fetches the latest version of every app and platform used by every user in the last daysCount days.
  */
-export const countUsersByAppVersion = (
+export const fetchUsersLatestAppVersions = (
   { daysCount }: { daysCount: number },
   client: DbClient = db
-): Promise<SystemStatisticsAppVersion[]> =>
+): Promise<UserLatestAppVersion[]> =>
   client.map(
-    `SELECT
-      app_id,
-      app_version,
-      platform,
-      COUNT(DISTINCT user_uuid) AS users_count,
-      SUM(logins_count) AS logins_count,
-      SUM(connections_count) AS connections_count,
-      ${DbUtils.selectDate('MAX(last_seen_at)', 'last_seen_at')}
-    FROM user_app_usage
-    WHERE date >= ${sinceDate('day')}
-    GROUP BY app_id, app_version, platform
-    ORDER BY users_count DESC, app_id, app_version DESC, platform`,
+    `SELECT DISTINCT ON (ua.user_uuid, ua.app_id, ua.platform)
+      ua.user_uuid,
+      u.name AS user_name,
+      u.email AS user_email,
+      ua.app_id,
+      ua.app_version,
+      ua.platform,
+      ${DbUtils.selectDate('ua.last_seen_at', 'last_seen_at')}
+    FROM user_app_usage ua
+    JOIN "user" u ON u.uuid = ua.user_uuid
+    WHERE ua.date >= ${sinceDate('day')}
+    ORDER BY ua.user_uuid, ua.app_id, ua.platform, ua.last_seen_at DESC`,
     { periodsCount: daysCount },
     (row) => ({
+      userUuid: row.user_uuid,
+      userName: row.user_name,
+      userEmail: row.user_email,
       appId: row.app_id,
       appVersion: row.app_version,
       platform: row.platform,
-      usersCount: Number(row.users_count),
-      loginsCount: Number(row.logins_count),
-      connectionsCount: Number(row.connections_count),
       lastSeenAt: row.last_seen_at,
+    })
+  )
+
+export type WeekVersionUsers = {
+  // YYYY-MM-DD (Monday)
+  period: string
+  // null in weeks without activity
+  appVersion: string | null
+  usersCount: number
+}
+
+/**
+ * Counts the users of an app in every one of the last weeksCount weeks (weeks without activity included),
+ * every user counted once with the latest version used in the week.
+ */
+export const countUsersByWeekAndVersion = (
+  { appId, weeksCount }: { appId: string; weeksCount: number },
+  client: DbClient = db
+): Promise<WeekVersionUsers[]> =>
+  client.map(
+    `WITH since AS (SELECT ${sinceDate('week')} AS since),
+    users_week_version AS (
+      SELECT DISTINCT ON (date_trunc('week', date), user_uuid)
+        date_trunc('week', date)::date AS week, user_uuid, app_version
+      FROM user_app_usage
+      WHERE app_id = $/appId/ AND date >= (SELECT since FROM since)
+      ORDER BY date_trunc('week', date), user_uuid, last_seen_at DESC
+    )
+    SELECT to_char(w.week, 'YYYY-MM-DD') AS period, uwv.app_version, COUNT(uwv.user_uuid) AS users_count
+    FROM generate_series((SELECT since FROM since), ${todayUtc}, INTERVAL '1 week') AS w(week)
+    LEFT JOIN users_week_version uwv ON uwv.week = w.week::date
+    GROUP BY w.week, uwv.app_version
+    ORDER BY w.week`,
+    { appId, periodsCount: weeksCount },
+    (row: { period: string; app_version: string | null; users_count: string }) => ({
+      period: row.period,
+      appVersion: row.app_version,
+      usersCount: Number(row.users_count),
     })
   )
 

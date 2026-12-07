@@ -288,6 +288,10 @@ export const getWhereClause = (...conditions: (string | null | undefined | false
 export const disableParallelQueryForTransaction = (client: DbClient): Promise<null> =>
   client.none('SET LOCAL max_parallel_workers_per_gather = 0')
 
+// Disables JIT compilation for the rest of the current transaction (SET LOCAL). Queries with many UNION branches
+// (e.g. one per survey schema) exceed the JIT cost threshold and compiling their plan can take far longer than running it.
+export const disableJitForTransaction = (client: DbClient): Promise<null> => client.none('SET LOCAL jit = off')
+
 // runs VACUUM on a table (not in a transaction): it removes dead tuples, making their space reusable;
 // full rewrites the table giving the space back to the OS (locking it), analyze updates the table statistics too
 export const vacuumTable = (
