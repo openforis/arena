@@ -13,6 +13,7 @@ export const keysPrefs = {
   notifyOnUserAccessRequest: 'notifyOnUserAccessRequest',
   notifyOnUserSelfRegistration: 'notifyOnUserSelfRegistration',
   whatsNewSeenIds: 'whatsNewSeenIds',
+  messageNotificationsSeenUuids: 'messageNotificationsSeenUuids',
   mapCustomLayers: 'mapCustomLayers', // { [surveyId]: MapCustomLayer[] }, written only by the custom layers API
 } as const
 
@@ -35,6 +36,7 @@ const pathLanguage = [keys.prefs, keysPrefs.language]
 const pathNotifyOnUserAccessRequest = [keys.prefs, keysPrefs.notifyOnUserAccessRequest]
 const pathNotifyOnUserSelfRegistration = [keys.prefs, keysPrefs.notifyOnUserSelfRegistration]
 const pathWhatsNewSeenIds = [keys.prefs, keysPrefs.whatsNewSeenIds]
+const pathMessageNotificationsSeenUuids = [keys.prefs, keysPrefs.messageNotificationsSeenUuids]
 
 const surveyCyclePrefPath = (surveyId: SurveyId) => surveyPrefPath({ surveyId, key: keysSurveyPrefs.cycle })
 const surveyLangPrefPath = (surveyId: SurveyId) => surveyPrefPath({ surveyId, key: keysSurveyPrefs.language })
@@ -87,6 +89,10 @@ export const getPrefNotifyOnUserSelfRegistration = (user: Record<string, unknown
 export const getPrefWhatsNewSeenIds = (user: Record<string, unknown>): string[] =>
   A.pathOr([], pathWhatsNewSeenIds, user) as string[]
 
+// uuids of the message notifications the user chose not to see again in the dialog
+export const getPrefMessageNotificationsSeenUuids = (user: object): string[] =>
+  A.pathOr([], pathMessageNotificationsSeenUuids, user) as string[]
+
 // ====== UPDATE
 export const assocPrefSurveyCycle = (surveyId: SurveyId, cycle: unknown) =>
   A.assocPath(surveyCyclePrefPath(surveyId), cycle)
@@ -110,6 +116,9 @@ export const assocPrefNotifyOnUserSelfRegistration = (value: boolean) =>
   A.assocPath(pathNotifyOnUserSelfRegistration, value)
 
 export const assocPrefWhatsNewSeenIds = (ids: string[]) => A.assocPath(pathWhatsNewSeenIds, ids)
+
+export const assocPrefMessageNotificationsSeenUuids = (uuids: string[]) =>
+  A.assocPath(pathMessageNotificationsSeenUuids, uuids)
 
 // ====== DELETE
 export const deletePrefSurvey = (surveyId: SurveyId) => (user: Record<string, unknown>) => {

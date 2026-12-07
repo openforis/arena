@@ -412,6 +412,7 @@ export default {
     about: 'このアプリについて',
     changelog: '変更履歴',
     whatsNew: '新機能',
+    messageNotifications: '通知',
     termsOfService: '利用規約',
     privacyPolicy: 'プライバシーポリシー',
     userManual: 'ユーザーマニュアル',

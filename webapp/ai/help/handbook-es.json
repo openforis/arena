@@ -94,6 +94,15 @@
       "anchor": "nameddest=5Fjoevu814w2ml"
     },
     {
+      "id": "4.1",
+      "title": "Notificaciones",
+      "path": [
+        "4. Interfaz de usuario principal"
+      ],
+      "text": "Los administradores del sistema pueden enviar mensajes a los usuarios como notificaciones en la aplicación (ver 14.2). Al abrir Arena, si hay notificaciones que aún no ha descartado, se muestran en el diálogo Notificaciones, una a la vez: utilice Anterior y Siguiente para pasar de una a otra.\nEl color y el icono de cada notificación indican su gravedad:\n- Información (azul): noticias generales, p. ej. una capacitación o una nueva función;\n- Advertencia (naranja): algo que requiere su atención, p. ej. un cambio en el funcionamiento de Arena;\n- Crítico (rojo): algo importante, p. ej. una interrupción programada del servicio; el diálogo solo se cierra con Cerrar.\nMarque No volver a mostrar antes de hacer clic en Cerrar para que estas notificaciones no se muestren más al abrir Arena; de lo contrario, se muestran de nuevo la próxima vez. Hasta que caduquen, las notificaciones están siempre disponibles desde el icono de la campana en la barra superior y desde Ayuda > Notificaciones en la barra lateral izquierda. El diálogo Novedades en Arena, si hay novedades, se muestra después de las notificaciones.",
+      "anchor": "nameddest=messageNotifications"
+    },
+    {
       "id": "5",
       "title": "Seleccionar y crear una encuesta (1/2)",
       "path": [],
@@ -1529,7 +1538,7 @@
       "path": [
         "14. Administración del sistema"
       ],
-      "text": "En Mensajes, haga clic en Nuevo para escribir un mensaje:\n- Asunto y Cuerpo: el cuerpo puede formatearse con Markdown y puede contener los marcadores de posición {{userTitleAndName}} y {{userName}}; active Vista previa para ver el resultado;\n- Tipo de notificación: Correo electrónico, Notificación en la aplicación o ambos;\n- Tipo de usuario objetivo: Todos los usuarios, o solo algunos tipos de usuarios, p. ej. Administradores de encuestas (para escribir solo a los administradores de las encuestas) o Usuarios individuales (escriba sus direcciones de correo electrónico en Correos electrónicos incluidos); utilice Correos electrónicos excluidos para excluir a algunos usuarios;\n- Fecha válida hasta: hasta cuándo se muestra la notificación en la aplicación.\nHaga clic en Enviar mensaje. El mensaje se envía en segundo plano y se muestra un cuadro de diálogo de progreso desde el que puede cancelar el envío. Los mensajes ya enviados no se retiran.",
+      "text": "En Mensajes, haga clic en Nuevo para escribir un mensaje:\n- Asunto y Cuerpo: el cuerpo puede formatearse con Markdown y puede contener los marcadores de posición {{userTitleAndName}} y {{userName}}; active Vista previa para ver el resultado;\n- Tipo de notificación: Correo electrónico, Notificación en la aplicación o ambos;\n- Gravedad (solo para notificaciones en la aplicación): Información, Advertencia o Crítico; define el color y el icono de la notificación mostrada a los usuarios (ver 4.1);\n- Tipo de usuario objetivo: Todos los usuarios, o solo algunos tipos de usuarios, p. ej. Administradores de encuestas (para escribir solo a los administradores de las encuestas) o Usuarios individuales (escriba sus direcciones de correo electrónico en Correos electrónicos incluidos); utilice Correos electrónicos excluidos para excluir a algunos usuarios;\n- Fecha válida hasta: hasta cuándo se muestra la notificación en la aplicación.\nHaga clic en Enviar mensaje. El mensaje se envía en segundo plano y se muestra un cuadro de diálogo de progreso desde el que puede cancelar el envío. Los mensajes ya enviados no se retiran.",
       "anchor": "nameddest=5FToc000027"
     },
     {

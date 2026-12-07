@@ -5,6 +5,7 @@ import { useUser } from '@webapp/store/user'
 
 import { About } from './About'
 import { Changelog } from './Changelog'
+import { MessageNotifications } from './MessageNotifications'
 import { WhatsNew } from './WhatsNew'
 
 const Help = () => {
@@ -24,6 +25,11 @@ const Help = () => {
         {
           component: WhatsNew,
           path: helpModules.whatsNew.path,
+        },
+        // Message notifications (sent to the user, also the ones dismissed from the dialog)
+        {
+          component: MessageNotifications,
+          path: helpModules.messageNotifications.path,
         },
         // Changelog (system admins, survey managers and survey admins)
         ...(canViewChangelog(user)

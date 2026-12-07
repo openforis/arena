@@ -3,6 +3,8 @@ import './MessageNotificationPanel.scss'
 import { Messages } from '@openforis/arena-core'
 
 import { Accordion, Markdown, PanelRight } from '@webapp/components'
+import { AppIcon } from '@webapp/components/AppIcon'
+import { messageSeverityIconNames } from '@webapp/components/MessageNotificationDialog'
 import { useMessageNotifications } from '@webapp/store/ui'
 
 type MessageNotificationPanelProps = {
@@ -19,7 +21,15 @@ export const MessageNotificationPanel = (props: MessageNotificationPanelProps) =
         items={messages.map((message) => ({
           key: message.uuid,
           defaultExpanded: true,
-          title: Messages.getSubject(message),
+          title: (
+            <span className="message-notification__title">
+              <AppIcon
+                className={`message-notification__icon--${Messages.getSeverity(message)}`}
+                name={messageSeverityIconNames[Messages.getSeverity(message)]}
+              />
+              {Messages.getSubject(message)}
+            </span>
+          ),
           content: (
             <div className="message-notification">
               <div className="message-notification__body">
