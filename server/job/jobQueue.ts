@@ -43,6 +43,7 @@ type JobQueueConfig = {
 
 interface Logger {
   debug(msg: string): void
+  warn(msg: string): void
   error(msg: string): void
 }
 
