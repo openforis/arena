@@ -246,6 +246,8 @@ export default {
   userNotAllowedToChangePref: 'Хэрэглэгч тохиргоог өөрчлөх боломжгүй',
   userPrefsInvalid: 'Хэрэглэгчийн тохиргоо буруу байна',
   userNotAuthorized: 'Хэрэглэгч {{userName}} эрхгүй байна',
+  jobOutputFileNotFoundOrExpired:
+    'Татах файл олдсонгүй; хугацаа нь дууссан байж магадгүй. Экспортыг дахин ажиллуулна уу.',
   userNotFound: 'Хэрэглэгч олдсонгүй: {{userUuid}}',
   userNotInvitedToSurvey: 'Хэрэглэгчид энэ судалгаанд хүлээгдэж буй урилга байхгүй байна',
   usersBackupImport: {

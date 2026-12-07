@@ -393,6 +393,7 @@ Para publicar sin actualizar los datos existentes, marque "Omitir actualización
     about: 'Acerca de',
     changelog: 'Registro de cambios',
     whatsNew: 'Novedades',
+    messageNotifications: 'Notificaciones',
     termsOfService: 'Términos de servicio',
     privacyPolicy: 'Política de privacidad',
     userManual: 'Manual de usuario',

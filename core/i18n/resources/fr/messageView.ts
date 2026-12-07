@@ -12,12 +12,24 @@ Certaines variables de substitution sont également disponibles :
     confirmTitle: 'Êtes-vous sûr(e) de vouloir supprimer ce message ?',
   },
   messageDeleted: 'Message supprimé avec succès.',
+  notificationDialog: {
+    title_one: 'Notification',
+    title_other: 'Notifications ({{count}})',
+    dontShowAgain: 'Ne plus afficher',
+    noNotifications: "Il n'y a aucune notification.",
+  },
   notificationType: {
     label: 'Type de notification',
     email: 'E-mail',
     push_notification: "Notification dans l'application",
   },
   preview: 'Aperçu',
+  severity: {
+    label: 'Gravité',
+    info: 'Information',
+    warning: 'Avertissement',
+    critical: 'Critique',
+  },
   sendMessage: {
     label: 'Envoyer le message',
     confirmTitle: 'Êtes-vous sûr(e) de vouloir envoyer ce message ?',

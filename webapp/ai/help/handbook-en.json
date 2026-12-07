@@ -94,6 +94,15 @@
       "anchor": "nameddest=5Fjoevu814w2ml"
     },
     {
+      "id": "4.1",
+      "title": "Notifications",
+      "path": [
+        "4. Main user interface"
+      ],
+      "text": "System administrators can send messages to the users as in-app notifications (see 14.2). When you open Arena and there are notifications you have not dismissed yet, they are shown in the Notifications dialog, one at a time: use Previous and Next to move between them.\nThe color and the icon of each notification show its severity:\n- Information (blue): general news, e.g. a training session or a new function;\n- Warning (orange): something that needs your attention, e.g. a change in how Arena works;\n- Critical (red): something important, e.g. a planned interruption of the service; the dialog is closed only with Close.\nCheck Don't show these again before clicking Close to stop showing these notifications when you open Arena; otherwise they are shown again the next time. Until they expire, the notifications are always available from the bell icon in the top bar and from Help > Notifications in the left sidebar. The What's new in Arena dialog, if there is news, is shown after the notifications.",
+      "anchor": "nameddest=messageNotifications"
+    },
+    {
       "id": "5",
       "title": "Selecting and creating a survey (1/2)",
       "path": [],
@@ -1461,7 +1470,7 @@
       "id": "14",
       "title": "System administration",
       "path": [],
-      "text": "Users with the System administrator privilege see the System Administration menu at the bottom of the sidebar. It is not linked to the current survey and contains the following items:\n- Users access requests: requests sent with the Request access link of the login page, or accounts created with the Create an account link, shown with the status Self-registered (shown only when access requests are enabled on the server);\n- Users list (all): all the users of the server, with Export to Excel, Backup / Restore and New User;\n- Job monitor: the background jobs (imports, exports, publishing...) of all users; select Active jobs only to see the running jobs, and cancel a job if needed;\n- System Logs: the server log, live;\n- Messages: messages sent to the users by email or as in-app notifications.\nSystem administrators, survey managers and survey administrators also see the Changelog in the Help menu, with all the changes and fixes of each release. They can open it from the What's new in Arena dialog too, with All changes and fixes (changelog).",
+      "text": "Users with the System administrator privilege see the System Administration menu at the bottom of the sidebar. It is not linked to the current survey and contains the following items:\n- Users access requests: requests sent with the Request access link of the login page, or accounts created with the Create an account link, shown with the status Self-registered (shown only when access requests are enabled on the server);\n- Users list (all): all the users of the server, with Export to Excel, Backup / Restore and New User;\n- Statistics: the active, registered and new users of the server and the apps used to access it (see 14.5);\n- Job monitor: the background jobs (imports, exports, publishing...) of all users; select Active jobs only to see the running jobs, and cancel a job if needed;\n- System Logs: the server log, live;\n- Messages: messages sent to the users by email or as in-app notifications.\nSystem administrators, survey managers and survey administrators also see the Changelog in the Help menu, with all the changes and fixes of each release. They can open it from the What's new in Arena dialog too, with All changes and fixes (changelog).",
       "anchor": "nameddest=5FToc000025"
     },
     {
@@ -1479,7 +1488,7 @@
       "path": [
         "14. System administration"
       ],
-      "text": "In Messages, click New to write a message:\n- Subject and Body: the body can be formatted with Markdown and can contain the placeholders {{userTitleAndName}} and {{userName}}; switch on Preview to see the result;\n- Notification Type: Email, In App Notification or both;\n- Target User Type: All Users, or only some types of users, e.g. Survey Administrators (to write only to the administrators of the surveys) or Individual Users (type their email addresses in Included Emails); use Excluded Emails to leave out some users;\n- Date Valid Until: until when the in-app notification is shown.\nClick Send Message. The message is sent in the background and a progress dialog is shown: you can cancel the sending from it. Messages already sent are not recalled.",
+      "text": "In Messages, click New to write a message:\n- Subject and Body: the body can be formatted with Markdown and can contain the placeholders {{userTitleAndName}} and {{userName}}; switch on Preview to see the result;\n- Notification Type: Email, In App Notification or both;\n- Severity (only for in-app notifications): Information, Warning or Critical; it sets the color and the icon of the notification shown to the users (see 4.1);\n- Target User Type: All Users, or only some types of users, e.g. Survey Administrators (to write only to the administrators of the surveys) or Individual Users (type their email addresses in Included Emails); use Excluded Emails to leave out some users;\n- Date Valid Until: until when the in-app notification is shown.\nClick Send Message. The message is sent in the background and a progress dialog is shown: you can cancel the sending from it. Messages already sent are not recalled.",
       "anchor": "nameddest=5FToc000027"
     },
     {
@@ -1499,6 +1508,15 @@
       ],
       "text": "In System Administration > Login Providers, system administrators configure the external login providers (Google, Microsoft or any OpenID Connect provider, such as Keycloak, Okta or the single sign-on of an organization). Their buttons are shown on the login page in the order of the list: use the arrows to change it.\nTo add a provider:\n- Click Add provider, choose the type (Google, Microsoft or OpenID Connect) and click Continue.\n- At the provider (e.g. Google Cloud console, Microsoft Entra admin center, Keycloak), register Arena as a web application and add the Redirect URI shown in the right panel of the form. The panel also lists the setup steps and links to a detailed guide for the provider type.\n- Fill in the Button label, the Identifier (it cannot be changed later; google or microsoft is suggested for those types), the Client ID and Client secret given by the provider and, for OpenID Connect, the Issuer URL (for Microsoft, the Tenant), then click Save.\nOther settings of a provider:\n- Allowed email domains: choose Allow all email domains, or Allow only specific domains and add the domains (e.g. example.org) one by one or pasted as a list; at least one is required. Only the accounts with these email domains can then use the provider.\n- Require Arena two-factor authentication: users who enabled 2FA must still enter their code; turn it off only if the provider requires its own multi-factor authentication.\n- Trust emails from this provider: links accounts by email even when the provider does not confirm that the email is verified.\n- Show on the login page: when unchecked, the provider has no button on the login page and users sign in with it using the direct link shown in the information of the option (e.g. https://arena.example.org/auth/oidc/org-sso).\nTest connection checks that Arena can reach the provider; Test sign-in signs you in at the provider and shows the data it returns and the Arena user that would match, without logging you in. Disable hides the button and refuses the sign-ins with the provider, keeping the linked accounts; Delete removes the provider and its links, and emails the users left without any sign-in method how to set a password.\nThe server must have an encryption key for the client secrets (AUTH_PROVIDER_SECRET_ENCRYPTION_KEY) and its public address (ARENA_PUBLIC_URL). Providers can also be defined in the server configuration (AUTH_PROVIDERS_CONFIG): they are shown read-only.",
       "anchor": "nameddest=loginProviders"
+    },
+    {
+      "id": "14.5",
+      "title": "Statistics",
+      "path": [
+        "14. System administration"
+      ],
+      "text": "In System Administration > Statistics, system administrators see how the server is used: the Active users, Registered users and New users this month cards, with the charts of the daily and monthly active users and of the registered and new users per month. The other cards and sections are about the apps used to access Arena (Arena in a browser, Arena Mobile on Android and iOS) in the last 30 days:\n- Mobile users up to date: the percentage of the Arena Mobile users who use the latest version of their platform;\n- Android / iOS users: the Arena Mobile users on each platform;\n- Mobile apps in use: one row per mobile app and platform (the version of Arena in a browser is the one of the server, the same for all the users), every user counted once with the latest version used: the Latest version (the highest one in use), the users On latest version and the Outdated ones, and the Versions in use (point at the bar to see the users of every version);\n- Users on outdated versions: the users whose latest version of an app is older than the latest one in use, the most outdated first, e.g. to ask them to update Arena Mobile. Click a user to open App Usage filtered by that user; the list can be exported to a CSV file.\nArena Mobile version adoption shows the Arena Mobile users per week in the last 26 weeks by version (the five newest versions, the others grouped in Older versions): it shows how quickly the users move to a new version.",
+      "anchor": "nameddest=systemStatistics"
     },
     {
       "id": "Acknowledgements",

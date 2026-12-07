@@ -7,8 +7,8 @@ import { MapUtils } from '@core/map/mapUtils'
 import * as JobUtils from '@server/job/jobUtils'
 import * as Log from '@server/log/log'
 import * as AuthMiddleware from '@server/modules/auth/authApiMiddleware'
+import * as TempFileManager from '@server/modules/file/manager/tempFileManager'
 import * as SrsManager from '@server/modules/geo/manager/srsManager'
-import * as FileUtils from '@server/utils/file/fileUtils'
 import * as Request from '@server/utils/request'
 import * as Response from '@server/utils/response'
 import { GeoService } from '../service/geoService'
@@ -125,12 +125,10 @@ export const init = (app: Router) => {
     }
   )
 
-  app.get(`${uriPrefix}geojsondata/download/:tempFileName`, (req, res) => {
+  app.get(`${uriPrefix}geojsondata/download/:tempFileName`, async (req, res) => {
     const { tempFileName } = Request.getParams(req)
 
-    FileUtils.checkIsValidTempFileName(tempFileName)
-
-    const filePath = FileUtils.tempFilePath(tempFileName)
+    const filePath = await TempFileManager.getJobOutputFilePath({ fileName: tempFileName })
 
     Response.sendFile({ contentType: Response.contentTypes.json, path: filePath, res })
   })

@@ -8,6 +8,7 @@ import {
   MessageNotificationType,
   MessagePropsKey,
   Messages,
+  MessageSeverity,
   MessageStatus,
   MessageTargetUserType,
 } from '@openforis/arena-core'
@@ -32,6 +33,11 @@ const notificationTypeItems = [MessageNotificationType.Email, MessageNotificatio
     label: `messageView:notificationType.${notificationType}`,
   })
 )
+
+const severityItems = [MessageSeverity.Info, MessageSeverity.Warning, MessageSeverity.Critical].map((severity) => ({
+  key: severity,
+  label: `messageView:severity.${severity}`,
+}))
 
 const targetUserTypeItems = [
   MessageTargetUserType.All,
@@ -89,6 +95,13 @@ const MessageDetails = () => {
   const onNotificationTypesChange = useCallback(
     (value) => {
       onMessageChange(Messages.assocNotificationTypes(value)(message))
+    },
+    [message, onMessageChange]
+  )
+
+  const onSeverityChange = useCallback(
+    (value) => {
+      onMessageChange(Messages.assocSeverity(value)(message))
     },
     [message, onMessageChange]
   )
@@ -174,6 +187,7 @@ const MessageDetails = () => {
 
   const messageBody = Messages.getBody(message) ?? ''
   const validation = Validation.getValidation(message)
+  const pushNotification = Messages.getNotificationTypes(message).includes(MessageNotificationType.PushNotification)
   const targetingIndividualUsers = Messages.getTargetUserTypes(message).includes(MessageTargetUserType.Individual)
   const dataValidUntilFormatted = DateUtils.format(Messages.getDateValidUntil(message), DateFormats.dateDisplay)
 
@@ -213,6 +227,17 @@ const MessageDetails = () => {
           />
         </ValidationTooltip>
       </FormItem>
+      {pushNotification && (
+        <FormItem label="messageView:severity.label">
+          <ButtonGroup
+            disabled={readOnly}
+            groupName="messageSeverity"
+            items={severityItems}
+            onChange={onSeverityChange}
+            selectedItemKey={Messages.getSeverity(message)}
+          />
+        </FormItem>
+      )}
       <FormItem label="messageView:target.userType.label">
         <ButtonGroup
           disabled={readOnly}

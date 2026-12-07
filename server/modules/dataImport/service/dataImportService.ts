@@ -39,7 +39,7 @@ const checkCollectDataImportOptions = async ({
  * Starts the import of the records of a Collect backup file.
  * @param {!object} params - The parameters.
  * @param {!object} params.user - The user starting the import.
- * @param {!string} params.filePath - The path of the Collect backup file.
+ * @param {!string} params.inputFileId - Id of the uploaded Collect backup file (see TempFileManager.storeJobInputFile).
  * @param {boolean} [params.deleteAllRecords] - Whether all the records of the cycle will be deleted before the import.
  * @param {string} [params.cycle] - The cycle to import the records into.
  * @param {boolean} [params.forceImport] - Whether to import data from a Collect survey with a different URI.
@@ -49,14 +49,14 @@ const checkCollectDataImportOptions = async ({
 export const startCollectDataImportJob = async ({
   user,
   surveyId,
-  filePath,
+  inputFileId,
   deleteAllRecords,
   cycle,
   forceImport,
 }: {
   user: ArenaUser
   surveyId: number
-  filePath: string
+  inputFileId: string
   deleteAllRecords: boolean
   cycle: string
   forceImport: boolean
@@ -66,7 +66,7 @@ export const startCollectDataImportJob = async ({
   const job = new CollectDataImportJob({
     user,
     surveyId,
-    filePath,
+    inputFileId,
     deleteAllRecords,
     cycle,
     forceImport,
@@ -100,7 +100,7 @@ export const checkFlatDataImportOptions = ({
 export const startFlatDataImportJob = ({
   user,
   surveyId,
-  filePath,
+  inputFileId,
   fileId,
   totalChunks,
   totalFileSize,
@@ -117,7 +117,7 @@ export const startFlatDataImportJob = ({
 }: {
   user: ArenaUser
   surveyId: number
-  filePath?: string
+  inputFileId?: string
   fileId?: string
   totalChunks?: number
   totalFileSize?: number
@@ -137,7 +137,7 @@ export const startFlatDataImportJob = ({
   const jobParams = {
     user,
     surveyId,
-    filePath,
+    inputFileId,
     fileId,
     totalChunks,
     totalFileSize,

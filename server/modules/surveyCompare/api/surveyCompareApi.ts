@@ -36,9 +36,9 @@ const getSourceParams = async (req: ExpressRequest) => {
   if (sourceSurveyId) return { sourceSurveyId: Number(sourceSurveyId) }
   if (sourceFileId) return { sourceFileId }
   checkDeclaredFileSize(req)
-  const fileParams = await processChunkedFileForBackgroundMerge({ req })
-  await checkUploadedFileSize(fileParams?.filePath)
-  return fileParams
+  // single file upload (or a chunk)
+  await checkUploadedFileSize(Request.getFilePath(req))
+  return processChunkedFileForBackgroundMerge({ req })
 }
 
 export const init = (app: Router) => {

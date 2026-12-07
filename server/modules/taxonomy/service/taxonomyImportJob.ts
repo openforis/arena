@@ -28,7 +28,6 @@ export default class TaxonomyImportJob extends Job {
   currentRow: number
   extraPropsDefs: Record<string, Record<string, unknown>> | null
   fileFormat: string
-  filePath: string
   flatDataReader: FlatDataReader.FlatDataReader
   missingPublishedTaxaCodes: string[]
   taxonCSVParser: TaxonCSVParser
@@ -42,10 +41,9 @@ export default class TaxonomyImportJob extends Job {
   constructor(params) {
     super(TaxonomyImportJob.type, params)
 
-    const { taxonomyUuid, filePath, fileFormat } = params
+    const { taxonomyUuid, fileFormat } = params
 
     this.taxonomyUuid = taxonomyUuid
-    this.filePath = filePath
     this.fileFormat = fileFormat
 
     this.flatDataReader = null
@@ -58,7 +56,9 @@ export default class TaxonomyImportJob extends Job {
   }
 
   async execute() {
-    const { filePath, fileFormat, user, surveyId, taxonomyUuid, tx } = this
+    const { fileFormat, user, surveyId, taxonomyUuid, tx } = this
+    // set in onStart when the file is passed by id (inputFileId)
+    const { filePath } = this.context
 
     this.logDebug(`starting taxonomy import on survey ${surveyId}, taxonomy ${taxonomyUuid}`)
 

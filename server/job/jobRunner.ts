@@ -1,6 +1,24 @@
 import type Job from './job'
 import { jobStatus } from './jobUtils'
 
+const deleteInputFileIfAny = async ({
+  job,
+  logger,
+}: {
+  job: Job
+  logger: { error: (...msgs: unknown[]) => void } | null
+}): Promise<void> => {
+  const { inputFileId } = job.params
+  if (!inputFileId) return
+  try {
+    const TempFileManager = await import('@server/modules/file/manager/tempFileManager')
+    await TempFileManager.deleteJobInputFile({ inputFileId })
+  } catch (error) {
+    // the temp files cleanup deletes it later
+    logger?.error(`Error deleting input file of job ${job.type} (${job.uuid}): ${error.stack ?? error}`)
+  }
+}
+
 /**
  * Starts the specified job and ensures that its end is always notified, even when the job terminates
  * without reaching an end status (e.g. an error occurs before it starts running) or without notifying it
@@ -20,12 +38,14 @@ export const startJobEnsuringEndNotification = async ({
   logger?: { error: (...msgs: unknown[]) => void } | null
 }): Promise<void> => {
   let startError: unknown = null
+  job.storesOutputFiles = true
   try {
     await job.start()
   } catch (error) {
     logger?.error(`Error running job ${job.type} (${job.uuid}): ${error.stack ?? error}`)
     startError = error
   }
+  await deleteInputFileIfAny({ job, logger })
   if (isEndNotified()) return
 
   if (!job.isEnded()) {

@@ -261,6 +261,8 @@ Essayez de rafraîchir la page.`,
   userNotAllowedToChangePref: 'Utilisateur non autorisé à modifier les préférences',
   userPrefsInvalid: "Les préférences de l'utilisateur ne sont pas valides",
   userNotAuthorized: 'Utilisateur {{userName}} non autorisé',
+  jobOutputFileNotFoundOrExpired:
+    "Le fichier à télécharger est introuvable ; il a peut-être expiré. Veuillez relancer l'export.",
   userNotFound: 'Utilisateur introuvable : {{userUuid}}',
   userNotInvitedToSurvey: "L'utilisateur n'a aucune invitation en attente pour ce formulaire",
   usersBackupImport: {

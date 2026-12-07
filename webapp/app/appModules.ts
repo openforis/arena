@@ -341,6 +341,10 @@ export const helpModules = {
     key: 'whatsNew',
     path: 'whats-new',
   },
+  messageNotifications: {
+    key: 'messageNotifications',
+    path: 'notifications',
+  },
   termsOfService: {
     key: 'termsOfService',
     uri: 'https://www.openforis.org/arena-terms/',

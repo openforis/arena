@@ -83,6 +83,7 @@ export default class SurveysListExportJob extends Job {
     })
 
     this.setContext({ outputTempFileName })
+    this.registerOutputFile(outputTempFileName)
   }
 
   beforeSuccess() {

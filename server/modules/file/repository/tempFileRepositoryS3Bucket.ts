@@ -192,4 +192,64 @@ export const deletePendingImportFileIfAny = async ({ fileId }: { fileId: string 
   await deleteFile({ fileNameOrPath: fileUuid })
 }
 
+const isNotFoundError = (error: any): boolean => error?.$metadata?.httpStatusCode === 404
+
+// files stored with a name, under temp/<prefix>, so the periodic temp files sweep removes them too;
+// the local copy is in the temp folder with the same name
+const createNamedFileFunctions = (prefix: string) => {
+  const getKey = (fileName: string) => `${prefix}${fileName}`
+
+  // the local copy is kept: the file is usually used again on the same instance
+  const store = async ({ fileName }: { fileName: string }) => {
+    const filePath = FileUtils.tempFilePath(fileName)
+    const contentStream = FileUtils.createReadStream(filePath)
+    const contentLength = FileUtils.getFileSize(filePath)
+    await uploadFileContentAsStream({ fileUuid: getKey(fileName), contentStream, contentLength })
+  }
+
+  // downloads the file into the local temp folder; returns null if it is not in the bucket
+  const fetch = async ({ fileName }: { fileName: string }): Promise<string | null> => {
+    const fileUuid = getKey(fileName)
+    try {
+      await getFileSize({ fileUuid })
+    } catch (error) {
+      if (isNotFoundError(error)) return null
+      throw error
+    }
+    const localFilePath = FileUtils.tempFilePath(fileName)
+    // write to a different file first, so that a partial download is never seen as the complete file
+    const partialFilePath = FileUtils.tempFilePath(`${fileName}.${FileUtils.newTempFileName()}`)
+    const writeStream = FileUtils.createWriteStream(partialFilePath)
+    try {
+      const contentStream = await getFileContentAsStream({ fileUuid })
+      await writeReadableToWritable({ readStream: contentStream, writeStream })
+      await endWriteStream(writeStream)
+      await FileUtils.renameFile(partialFilePath, localFilePath)
+      return localFilePath
+    } catch (error) {
+      writeStream.destroy(error)
+      await FileUtils.deleteFileAsync(partialFilePath).catch(() => null)
+      throw error
+    }
+  }
+
+  const remove = async ({ fileName }: { fileName: string }) => {
+    await deleteFile({ fileNameOrPath: getKey(fileName) })
+  }
+
+  return { store, fetch, remove }
+}
+
+const jobOutputFileFunctions = createNamedFileFunctions('jobOutput/')
+
+export const storeJobOutputFile = jobOutputFileFunctions.store
+export const fetchJobOutputFile = jobOutputFileFunctions.fetch
+export const deleteJobOutputFile = jobOutputFileFunctions.remove
+
+const jobInputFileFunctions = createNamedFileFunctions('jobInput/')
+
+export const storeJobInputFile = jobInputFileFunctions.store
+export const fetchJobInputFile = jobInputFileFunctions.fetch
+export const deleteJobInputFile = jobInputFileFunctions.remove
+
 export { uploadFileContent, uploadFileContentAsStream, getFileContentAsStream }

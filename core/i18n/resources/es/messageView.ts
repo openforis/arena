@@ -12,12 +12,24 @@ Algunas variables de marcador de posición también están disponibles:
     confirmTitle: '¿Está seguro de que desea eliminar este mensaje?',
   },
   messageDeleted: 'Mensaje eliminado exitosamente.',
+  notificationDialog: {
+    title_one: 'Notificación',
+    title_other: 'Notificaciones ({{count}})',
+    dontShowAgain: 'No volver a mostrar',
+    noNotifications: 'No hay notificaciones.',
+  },
   notificationType: {
     label: 'Tipo de notificación',
     email: 'Correo electrónico',
     push_notification: 'Notificación en la aplicación',
   },
   preview: 'Vista previa',
+  severity: {
+    label: 'Gravedad',
+    info: 'Información',
+    warning: 'Advertencia',
+    critical: 'Crítico',
+  },
   sendMessage: {
     label: 'Enviar mensaje',
     confirmTitle: '¿Está seguro de que desea enviar este mensaje?',

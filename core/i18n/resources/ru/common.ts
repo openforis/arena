@@ -474,6 +474,7 @@ export default {
     about: 'О программе',
     changelog: 'Журнал изменений',
     whatsNew: 'Что нового',
+    messageNotifications: 'Уведомления',
     termsOfService: 'Условия использования',
     privacyPolicy: 'Политика конфиденциальности',
     userManual: 'Руководство пользователя',
