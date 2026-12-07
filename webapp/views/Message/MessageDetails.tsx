@@ -34,7 +34,7 @@ const notificationTypeItems = [MessageNotificationType.Email, MessageNotificatio
   })
 )
 
-const severityItems = Object.values(MessageSeverity).map((severity) => ({
+const severityItems = [MessageSeverity.Info, MessageSeverity.Warning, MessageSeverity.Critical].map((severity) => ({
   key: severity,
   label: `messageView:severity.${severity}`,
 }))
