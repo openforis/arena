@@ -5,8 +5,8 @@ import * as ObjectUtils from '@core/objectUtils'
 import * as Category from '@core/survey/category'
 import * as CategoryLevel from '@core/survey/categoryLevel'
 import * as Survey from '@core/survey/survey'
+import * as TempFileManager from '@server/modules/file/manager/tempFileManager'
 import * as SurveyService from '@server/modules/survey/service/surveyService'
-import * as FileUtils from '@server/utils/file/fileUtils'
 import * as Request from '@server/utils/request'
 import * as Response from '@server/utils/response'
 import { sendRouteError } from '@server/utils/sendRouteError'
@@ -139,12 +139,11 @@ export const init = (app: Router) => {
     async (req, res) => {
       const { surveyId, draft = false, tempFileName } = Request.getParams(req)
 
-      FileUtils.checkIsValidTempFileName(tempFileName)
+      const exportedFilePath = await TempFileManager.getJobOutputFilePath({ fileName: tempFileName })
 
       const survey = await SurveyService.fetchSurveyById({ surveyId, draft })
       const surveyInfo = Survey.getSurveyInfo(survey)
       const name = `${Survey.getName(surveyInfo)}_categories.zip`
-      const exportedFilePath = FileUtils.tempFilePath(tempFileName)
 
       Response.sendFile({
         res,
@@ -268,13 +267,12 @@ export const init = (app: Router) => {
     async (req, res) => {
       const { surveyId, categoryUuid, draft = true, tempFileName } = Request.getParams(req)
 
-      FileUtils.checkIsValidTempFileName(tempFileName)
+      const exportedFilePath = await TempFileManager.getJobOutputFilePath({ fileName: tempFileName })
 
       const survey = await SurveyService.fetchSurveyById({ surveyId, draft })
       const surveyInfo = Survey.getSurveyInfo(survey)
       const category = await CategoryService.fetchCategoryAndLevelsByUuid({ surveyId, categoryUuid, draft })
       const name = `${Survey.getName(surveyInfo)}_${Category.getName(category)}.gpkg`
-      const exportedFilePath = FileUtils.tempFilePath(tempFileName)
 
       Response.sendFile({
         res,

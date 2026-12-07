@@ -250,6 +250,8 @@ Pokušajte da osvježite stranicu.`,
   userNotAllowedToChangePref: 'Korisniku nije dozvoljeno da mijenja postavku',
   userPrefsInvalid: 'Korisničke postavke nisu važeće',
   userNotAuthorized: 'Korisnik {{userName}} nije ovlašćen',
+  jobOutputFileNotFoundOrExpired:
+    'Datoteka za preuzimanje više nije dostupna; možda je istekla. Ponovo pokrenite izvoz.',
   userNotFound: 'Korisnik nije pronađen: {{userUuid}}',
   userNotInvitedToSurvey: 'Korisnik nema pozivnicu na čekanju za ovo istraživanje',
   usersBackupImport: {

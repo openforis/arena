@@ -258,6 +258,8 @@ export default {
   userNotAllowedToChangePref: 'Usuario no permitido para cambiar la preferencia',
   userPrefsInvalid: 'Las preferencias del usuario no son válidas',
   userNotAuthorized: 'El usuario {{userName}} no está autorizado',
+  jobOutputFileNotFoundOrExpired:
+    'El archivo a descargar ya no se encuentra; puede haber caducado. Vuelva a ejecutar la exportación.',
   userNotFound: 'Usuario no encontrado: {{userUuid}}',
   userNotInvitedToSurvey: 'El usuario no tiene ninguna invitación pendiente a esta encuesta',
   usersBackupImport: {
