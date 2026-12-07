@@ -26,8 +26,8 @@ export default {
   usersWithoutRegistrationDate:
     'Les utilisateurs sans aucune de ces informations ({{usersCount}}) sont comptés dès le premier mois.',
   appVersions: {
-    title: 'Applications utilisées',
-    info: 'Chaque utilisateur est compté une fois par application et plateforme, avec la dernière version utilisée. Dernière version : la plus récente utilisée.',
+    title: 'Applications mobiles utilisées',
+    info: 'Chaque utilisateur est compté une fois par application mobile et plateforme, avec la dernière version utilisée. Dernière version : la plus récente utilisée.',
     app: 'Application',
     platform: 'Plateforme',
     users: 'Utilisateurs',
@@ -37,8 +37,6 @@ export default {
     versionMix: 'Versions',
     usersPerVersion: 'Utilisateurs par version :',
     lastSeen: 'Dernière activité',
-    unknownApp: 'Inconnue',
-    unknownAppInfo: 'Activité enregistrée sans informations sur l’application (ancienne application web Arena)',
     noActivity: 'Aucune activité enregistrée pour le moment',
   },
   outdatedUsers: {

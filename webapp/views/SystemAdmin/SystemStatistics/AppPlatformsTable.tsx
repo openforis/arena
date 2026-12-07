@@ -19,7 +19,7 @@ const getRowId = (row: SystemStatisticsAppPlatform): string => `${row.appId}-${r
 const percent = (count: number, total: number): number => (total > 0 ? Math.round((count * 100) / total) : 0)
 
 /**
- * Users of every app and platform, each one counted once with the latest version they used.
+ * Users of every mobile app and platform, each one counted once with the latest version they used.
  */
 export const AppPlatformsTable = (props: AppPlatformsTableProps) => {
   const { appPlatforms } = props
@@ -40,10 +40,7 @@ export const AppPlatformsTable = (props: AppPlatformsTableProps) => {
         headerName: header('app'),
         flex: 1,
         minWidth: 120,
-        valueGetter: (appId: string) =>
-          appId ? AppInfo.getAppNameById(appId) : i18n.t('systemStatisticsView:appVersions.unknownApp'),
-        renderCell: ({ row, formattedValue }) =>
-          row.appId ? formattedValue : <span title={header('unknownAppInfo')}>{formattedValue}</span>,
+        valueGetter: (appId: string) => AppInfo.getAppNameById(appId),
       },
       { field: 'platform', headerName: header('platform'), flex: 0.6, minWidth: 90, valueGetter: textOrDash },
       numberColumn('usersCount', 'users'),
