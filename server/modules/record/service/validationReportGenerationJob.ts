@@ -136,6 +136,7 @@ export default class VaidationReportGenerationJob extends Job {
     )
 
     this.setContext({ tempFileName })
+    this.registerOutputFile(tempFileName)
   }
 
   generateResult() {

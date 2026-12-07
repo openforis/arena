@@ -34,6 +34,7 @@ export default class SchemaSummaryExportJob extends Job {
     await FlatDataWriter.writeItemsToStream({ outputStream, items, options: { removeNewLines: false }, fileFormat })
 
     this.setContext({ tempFileName })
+    this.registerOutputFile(tempFileName)
   }
 
   beforeSuccess() {

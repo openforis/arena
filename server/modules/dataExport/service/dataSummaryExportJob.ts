@@ -1,3 +1,4 @@
+import { FileFormats, getExtensionByFileFormat } from '@core/fileFormats'
 import Job, { type JobParams } from '@server/job/job'
 import * as SurveyService from '@server/modules/survey/service/surveyService'
 import * as SurveyRdbService from '@server/modules/surveyRdb/service/surveyRdbService'
@@ -18,6 +19,7 @@ export default class DataSummaryExportJob extends Job {
     await SurveyRdbService.fetchEntitiesDataSummaryToFlatData({ exportUuid, survey, cycle, lang, options })
 
     this.setContext({ exportUuid })
+    this.registerOutputFile(`${exportUuid}.${getExtensionByFileFormat(FileFormats.xlsx)}`)
   }
 
   async beforeSuccess() {
