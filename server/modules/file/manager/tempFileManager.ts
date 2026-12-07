@@ -193,21 +193,19 @@ export const checkJobOutputFileNameIsValid = (fileName: string, { fromDownloadTo
 }
 
 const storeJobOutputFunctionByStorageType = {
-  [fileContentStorageTypes.fileSystem]: async () => {
-    // already in the local temp folder
-  },
+  // already in the local temp folder
+  [fileContentStorageTypes.fileSystem]: () => Promise.resolve(),
   [fileContentStorageTypes.s3Bucket]: TempFileRepositoryS3Bucket.storeJobOutputFile,
 }
 
 const fetchJobOutputFunctionByStorageType = {
-  [fileContentStorageTypes.fileSystem]: async () => null,
+  [fileContentStorageTypes.fileSystem]: () => Promise.resolve(null),
   [fileContentStorageTypes.s3Bucket]: TempFileRepositoryS3Bucket.fetchJobOutputFile,
 }
 
 const deleteJobOutputFunctionByStorageType = {
-  [fileContentStorageTypes.fileSystem]: async () => {
-    // only the local file
-  },
+  // only the local file
+  [fileContentStorageTypes.fileSystem]: () => Promise.resolve(),
   [fileContentStorageTypes.s3Bucket]: TempFileRepositoryS3Bucket.deleteJobOutputFile,
 }
 
