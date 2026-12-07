@@ -251,6 +251,8 @@ Coba muat ulang halaman.`,
   userNotAllowedToChangePref: 'Pengguna tidak diizinkan mengubah preferensi',
   userPrefsInvalid: 'Preferensi pengguna tidak valid',
   userNotAuthorized: 'Pengguna {{userName}} tidak memiliki otorisasi',
+  jobOutputFileNotFoundOrExpired:
+    'Berkas yang akan diunduh tidak ditemukan lagi; mungkin sudah kedaluwarsa. Silakan jalankan ekspor lagi.',
   userNotFound: 'Pengguna tidak ditemukan: {{userUuid}}',
   userNotInvitedToSurvey: 'Pengguna tidak memiliki undangan tertunda untuk survei ini',
   usersBackupImport: {

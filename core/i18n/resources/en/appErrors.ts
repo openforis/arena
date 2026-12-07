@@ -243,6 +243,8 @@ Try to refresh the page.`,
   userNotAllowedToChangePref: 'User not allowed to change pref',
   userPrefsInvalid: 'The user preferences are not valid',
   userNotAuthorized: 'User {{userName}} is not authorized',
+  jobOutputFileNotFoundOrExpired:
+    'The file to download cannot be found anymore; it may have expired. Please run the export again.',
   userNotFound: 'User not found: {{userUuid}}',
   userNotInvitedToSurvey: 'The user has no pending invitation to this survey',
   usersBackupImport: {
