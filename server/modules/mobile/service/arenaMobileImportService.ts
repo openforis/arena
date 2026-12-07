@@ -6,7 +6,7 @@ import ArenaMobileDataImportSummaryJob from '@server/modules/mobile/service/aren
 
 export interface ArenaMobileImportSummaryParams {
   user: ArenaUser
-  filePath?: string
+  inputFileId?: string
   fileId?: string
   totalChunks?: number
   totalFileSize?: number
