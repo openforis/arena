@@ -110,20 +110,26 @@ const getSystemAdminModules = (user) => {
   ]
 }
 
-const getHelpModule = (user, lang) =>
+const getHelpModule = ({ user, lang, hasMessageNotifications }) =>
   getModule({
     module: appModules.help,
     children: [
       { ...helpModules.userManual, uri: getUserManualUri(lang) },
       helpModules.about,
       helpModules.whatsNew,
+      ...(hasMessageNotifications ? [helpModules.messageNotifications] : []),
       ...(canViewChangelog(user) ? [helpModules.changelog] : []),
       helpModules.termsOfService,
       helpModules.privacyPolicy,
     ],
   })
 
-export const getModulesHierarchy = (user, surveyInfo, lang?: string) => [
+export const getModulesHierarchy = (
+  user,
+  surveyInfo,
+  lang?: string,
+  { hasMessageNotifications = false }: { hasMessageNotifications?: boolean } = {}
+) => [
   getModule({ module: appModules.home }),
   // the dashboard is not available to data editors and survey guests
   getModule({ module: appModules.dashboard, hidden: !Authorizer.canCleanseRecords(user, surveyInfo) }),
@@ -131,7 +137,7 @@ export const getModulesHierarchy = (user, surveyInfo, lang?: string) => [
   getDataModule(user, surveyInfo),
   getAnalysisModule(user, surveyInfo),
   getUsersModule(user, surveyInfo),
-  getHelpModule(user, lang),
+  getHelpModule({ user, lang, hasMessageNotifications }),
   ...getSystemAdminModules(user),
 ]
 

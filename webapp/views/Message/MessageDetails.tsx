@@ -13,6 +13,7 @@ import {
 } from '@openforis/arena-core'
 
 import * as DateUtils from '@core/dateUtils'
+import * as MessageSeverity from '@core/message/messageSeverity'
 import * as Validation from '@core/validation/validation'
 import * as Validator from '@core/validation/validator'
 import { Button, ButtonDelete, ButtonSave, Markdown, Switch } from '@webapp/components'
@@ -32,6 +33,11 @@ const notificationTypeItems = [MessageNotificationType.Email, MessageNotificatio
     label: `messageView:notificationType.${notificationType}`,
   })
 )
+
+const severityItems = MessageSeverity.messageSeverities.map((severity) => ({
+  key: severity,
+  label: `messageView:severity.${severity}`,
+}))
 
 const targetUserTypeItems = [
   MessageTargetUserType.All,
@@ -89,6 +95,13 @@ const MessageDetails = () => {
   const onNotificationTypesChange = useCallback(
     (value) => {
       onMessageChange(Messages.assocNotificationTypes(value)(message))
+    },
+    [message, onMessageChange]
+  )
+
+  const onSeverityChange = useCallback(
+    (value) => {
+      onMessageChange(MessageSeverity.assocSeverity(value)(message))
     },
     [message, onMessageChange]
   )
@@ -174,6 +187,7 @@ const MessageDetails = () => {
 
   const messageBody = Messages.getBody(message) ?? ''
   const validation = Validation.getValidation(message)
+  const pushNotification = Messages.getNotificationTypes(message).includes(MessageNotificationType.PushNotification)
   const targetingIndividualUsers = Messages.getTargetUserTypes(message).includes(MessageTargetUserType.Individual)
   const dataValidUntilFormatted = DateUtils.format(Messages.getDateValidUntil(message), DateFormats.dateDisplay)
 
@@ -213,6 +227,17 @@ const MessageDetails = () => {
           />
         </ValidationTooltip>
       </FormItem>
+      {pushNotification && (
+        <FormItem label="messageView:severity.label">
+          <ButtonGroup
+            disabled={readOnly}
+            groupName="messageSeverity"
+            items={severityItems}
+            onChange={onSeverityChange}
+            selectedItemKey={MessageSeverity.getSeverity(message)}
+          />
+        </FormItem>
+      )}
       <FormItem label="messageView:target.userType.label">
         <ButtonGroup
           disabled={readOnly}
