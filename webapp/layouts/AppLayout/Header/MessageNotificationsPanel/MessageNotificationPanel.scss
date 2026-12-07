@@ -6,3 +6,21 @@
   font-size: inherit;
   text-decoration: underline;
 }
+
+.message-notification__title {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.message-notification__icon--info {
+  color: $colorPrimary;
+}
+
+.message-notification__icon--warning {
+  color: $colorWarning;
+}
+
+.message-notification__icon--critical {
+  color: $colorError;
+}

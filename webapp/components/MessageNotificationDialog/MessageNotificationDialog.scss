@@ -1,0 +1,92 @@
+@use '~@webapp/style/vars' as *;
+
+.message-notification-dialog .modal-content {
+  width: min(640px, 90vw);
+  max-height: 85vh;
+  overflow-y: auto;
+
+  .modal-body {
+    display: flex;
+    flex-direction: column;
+    min-height: 0;
+    padding-top: 0;
+  }
+
+  .modal-footer {
+    padding-top: 1rem;
+  }
+}
+
+// only the message body scrolls, the stepper and the footer stay visible
+.carousel.message-notification-carousel,
+.carousel.message-notification-carousel > .carousel__item,
+.message-notification-slide {
+  display: flex;
+  flex-direction: column;
+  flex: 0 1 auto;
+  min-height: 0;
+}
+
+// colors by severity: accent (border, icon) and tinted header band
+.message-notification-slide {
+  --severity-accent: #{$colorPrimary};
+  --severity-container: #{$colorPrimaryContainer};
+
+  &--warning {
+    --severity-accent: #{$colorWarning};
+    --severity-container: #{$colorWarningContainer};
+  }
+
+  &--critical {
+    --severity-accent: #{$colorError};
+    --severity-container: #{$colorErrorContainer};
+  }
+
+  gap: 0.75rem;
+  border-left: 4px solid var(--severity-accent);
+  border-radius: 4px;
+  background-color: $colorSurface;
+  overflow: hidden;
+
+  .message-notification-slide__header {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    padding: 0.75rem 1rem;
+    background-color: var(--severity-container);
+  }
+
+  .message-notification-slide__icon {
+    flex-shrink: 0;
+    color: var(--severity-accent);
+  }
+
+  .message-notification-slide__subject {
+    font-size: 1.15rem;
+    font-weight: 600;
+  }
+
+  .message-notification-slide__body {
+    min-height: 3rem;
+    padding: 0 1rem;
+    overflow-y: auto;
+    line-height: 1.5;
+
+    p + p {
+      margin-top: 0.5rem;
+    }
+
+    a {
+      color: $colorPrimary;
+      font-size: inherit;
+      text-decoration: underline;
+    }
+  }
+
+  .message-notification-slide__date {
+    align-self: flex-end;
+    padding: 0 1rem 0.75rem;
+    font-size: 0.8rem;
+    color: with-alpha($colorOnSurface, 0.6);
+  }
+}

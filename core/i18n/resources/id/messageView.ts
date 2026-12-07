@@ -12,12 +12,23 @@ Beberapa variabel placeholder juga tersedia:
     confirmTitle: 'Apakah Anda yakin ingin menghapus pesan ini?',
   },
   messageDeleted: 'Pesan berhasil dihapus.',
+  notificationDialog: {
+    title_other: 'Notifikasi ({{count}})',
+    dontShowAgain: 'Jangan tampilkan lagi',
+    noNotifications: 'Tidak ada notifikasi.',
+  },
   notificationType: {
     label: 'Jenis Notifikasi',
     email: 'Email',
     push_notification: 'Notifikasi Dalam Aplikasi',
   },
   preview: 'Pratinjau',
+  severity: {
+    label: 'Tingkat keparahan',
+    info: 'Informasi',
+    warning: 'Peringatan',
+    critical: 'Kritis',
+  },
   sendMessage: {
     label: 'Kirim Pesan',
     confirmTitle: 'Apakah Anda yakin ingin mengirim pesan ini?',

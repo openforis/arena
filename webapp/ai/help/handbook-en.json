@@ -94,6 +94,15 @@
       "anchor": "nameddest=5Fjoevu814w2ml"
     },
     {
+      "id": "4.1",
+      "title": "Notifications",
+      "path": [
+        "4. Main user interface"
+      ],
+      "text": "System administrators can send messages to the users as in-app notifications (see 14.2). When you open Arena and there are notifications you have not dismissed yet, they are shown in the Notifications dialog, one at a time: use Previous and Next to move between them.\nThe color and the icon of each notification show its severity:\n- Information (blue): general news, e.g. a training session or a new function;\n- Warning (orange): something that needs your attention, e.g. a change in how Arena works;\n- Critical (red): something important, e.g. a planned interruption of the service; the dialog is closed only with Close.\nCheck Don't show these again before clicking Close to stop showing these notifications when you open Arena; otherwise they are shown again the next time. Until they expire, the notifications are always available from the bell icon in the top bar and from Help > Notifications in the left sidebar. The What's new in Arena dialog, if there is news, is shown after the notifications.",
+      "anchor": "nameddest=messageNotifications"
+    },
+    {
       "id": "5",
       "title": "Selecting and creating a survey (1/2)",
       "path": [],
@@ -1479,7 +1488,7 @@
       "path": [
         "14. System administration"
       ],
-      "text": "In Messages, click New to write a message:\n- Subject and Body: the body can be formatted with Markdown and can contain the placeholders {{userTitleAndName}} and {{userName}}; switch on Preview to see the result;\n- Notification Type: Email, In App Notification or both;\n- Target User Type: All Users, or only some types of users, e.g. Survey Administrators (to write only to the administrators of the surveys) or Individual Users (type their email addresses in Included Emails); use Excluded Emails to leave out some users;\n- Date Valid Until: until when the in-app notification is shown.\nClick Send Message. The message is sent in the background and a progress dialog is shown: you can cancel the sending from it. Messages already sent are not recalled.",
+      "text": "In Messages, click New to write a message:\n- Subject and Body: the body can be formatted with Markdown and can contain the placeholders {{userTitleAndName}} and {{userName}}; switch on Preview to see the result;\n- Notification Type: Email, In App Notification or both;\n- Severity (only for in-app notifications): Information, Warning or Critical; it sets the color and the icon of the notification shown to the users (see 4.1);\n- Target User Type: All Users, or only some types of users, e.g. Survey Administrators (to write only to the administrators of the surveys) or Individual Users (type their email addresses in Included Emails); use Excluded Emails to leave out some users;\n- Date Valid Until: until when the in-app notification is shown.\nClick Send Message. The message is sent in the background and a progress dialog is shown: you can cancel the sending from it. Messages already sent are not recalled.",
       "anchor": "nameddest=5FToc000027"
     },
     {
