@@ -12,12 +12,23 @@ export default {
     confirmTitle: 'このメッセージを削除しますか？',
   },
   messageDeleted: 'メッセージを削除しました。',
+  notificationDialog: {
+    title_other: '通知 ({{count}})',
+    dontShowAgain: '今後表示しない',
+    noNotifications: '通知はありません。',
+  },
   notificationType: {
     label: '通知タイプ',
     email: 'メール',
     push_notification: 'アプリ内通知',
   },
   preview: 'プレビュー',
+  severity: {
+    label: '重要度',
+    info: '情報',
+    warning: '警告',
+    critical: '重大',
+  },
   sendMessage: {
     label: 'メッセージを送信',
     confirmTitle: 'このメッセージを送信しますか？',

@@ -7,11 +7,11 @@ import { appModules } from '@webapp/app/appModules'
 import { AssistantAreasProvider, AssistantPanelHost } from '@webapp/components/ai/Assistant'
 import { LocalServerConsentHost } from '@webapp/components/ai/LocalServerConsentHost'
 import ModuleSwitch from '@webapp/components/ModuleSwitch'
-import { WhatsNewDialog } from '@webapp/components/WhatsNew'
 import { injectReducers } from '@webapp/store'
 import { AppReducer, AppState } from '@webapp/store/app'
 import { useAuthCanCleanseRecords, useAuthCanUseAnalysis, useUserIsSystemAdmin } from '@webapp/store/user'
 
+import { AppStartupDialogs } from './AppStartupDialogs'
 import { FileUploadDialog } from './FileUploadDialog'
 import Header from './Header'
 import JobMonitor from './JobMonitor'
@@ -94,7 +94,7 @@ const AppLayout = () => {
       <ServiceErrors />
       <LocalServerConsentHost />
       <AssistantPanelHost />
-      <WhatsNewDialog />
+      <AppStartupDialogs />
     </AssistantAreasProvider>
   )
 }

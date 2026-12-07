@@ -10,9 +10,14 @@ export const MessageNotificationActionTypes = {
 const fetchMessagesNotifiedToUser =
   ({ i18n, user }) =>
   async (dispatch) => {
-    const messages = await API.fetchNotifiedMessages()
-    const messagesWithReplacedVariables = messages.map(Messages.replaceBodyTemplateVariables({ user, i18n }))
-    dispatch({ type: MessageNotificationActionTypes.SET_MESSAGES, messages: messagesWithReplacedVariables })
+    let messagesWithReplacedVariables = []
+    try {
+      const messages = await API.fetchNotifiedMessages()
+      messagesWithReplacedVariables = messages.map(Messages.replaceBodyTemplateVariables({ user, i18n }))
+    } finally {
+      // set as fetched even on error: the dialogs waiting for the notifications must not wait forever
+      dispatch({ type: MessageNotificationActionTypes.SET_MESSAGES, messages: messagesWithReplacedVariables })
+    }
   }
 
 export const MessageNotificationActions = {
