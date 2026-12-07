@@ -178,20 +178,20 @@ export const importTaxonomy = ({
   user,
   surveyId,
   taxonomyUuid,
-  filePath,
+  inputFileId,
   fileFormat,
 }: {
   user: ArenaUser
   surveyId: number
   taxonomyUuid: string
-  filePath: string
+  inputFileId: string
   fileFormat: string
 }) => {
   const job = new TaxonomyImportJob({
     user,
     surveyId,
     taxonomyUuid,
-    filePath,
+    inputFileId,
     fileFormat,
   })
 

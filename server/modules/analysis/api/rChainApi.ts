@@ -6,6 +6,7 @@ import * as Taxonomy from '@core/survey/taxonomy'
 import * as JobUtils from '@server/job/jobUtils'
 import * as AuthMiddleware from '@server/modules/auth/authApiMiddleware'
 import * as CategoryService from '@server/modules/category/service/categoryService'
+import { storeUploadedFileForJob } from '@server/modules/file/service/requestChunkedFileProcessor'
 import * as TaxonomyService from '@server/modules/taxonomy/service/taxonomyService'
 import * as Request from '@server/utils/request'
 import * as Response from '@server/utils/response'
@@ -138,13 +139,13 @@ export const init = (app: Router) => {
       entityUuid: ':entityDefUuid',
     }),
     AuthMiddleware.requireRecordAnalysisPermission,
-    (req, res) => {
-      const filePath = Request.getFilePath(req)
+    async (req, res) => {
       const { surveyId, cycle, chainUuid, entityDefUuid, token } = Request.getParams(req)
 
       AnalysisService.checkRStudioToken({ token, chainUuid })
 
       const user = Request.getUser(req)
+      const inputFileId = await storeUploadedFileForJob(req)
 
       const job = AnalysisService.startPersistResultsJob({
         user,
@@ -152,7 +153,7 @@ export const init = (app: Router) => {
         cycle,
         entityDefUuid,
         chainUuid,
-        filePath,
+        inputFileId,
       })
 
       res.json(JobUtils.jobToJSON(job))
@@ -197,15 +198,15 @@ export const init = (app: Router) => {
   app.put(
     ApiRoutes.rChain.olapData({ surveyId: ':surveyId', cycle: ':cycle', chainUuid: ':chainUuid' }),
     AuthMiddleware.requireRecordAnalysisPermission,
-    (req, res) => {
-      const filePath = Request.getFilePath(req)
+    async (req, res) => {
       const { surveyId, cycle, chainUuid, token } = Request.getParams(req)
 
       AnalysisService.checkRStudioToken({ token, chainUuid })
 
       const user = Request.getUser(req)
+      const inputFileId = await storeUploadedFileForJob(req)
 
-      const job = AnalysisService.startPersistOlapDataJob({ user, surveyId, cycle, chainUuid, filePath })
+      const job = AnalysisService.startPersistOlapDataJob({ user, surveyId, cycle, chainUuid, inputFileId })
 
       res.json(JobUtils.jobToJSON(job))
     }

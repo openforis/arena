@@ -51,6 +51,17 @@ export default class Job<C extends ArenaJobContext = any, R = any> extends JobBa
     await this.setStatus(JobStatus.failed)
   }
 
+  // the input file (stored with TempFileManager.storeJobInputFile) is made available as a local file to all the jobs
+  protected async onStart(): Promise<void> {
+    await super.onStart()
+    const { inputFileId, filePath } = this.context as any
+    if (inputFileId && !filePath) {
+      const TempFileManager = await import('@server/modules/file/manager/tempFileManager')
+      const inputFilePath = await TempFileManager.getJobInputFilePath({ inputFileId })
+      this.setContext({ filePath: inputFilePath } as unknown as Partial<C>)
+    }
+  }
+
   /**
    * Registers a file generated in the temp folder, so it is stored in the shared temp storage when the job succeeds
    * and it can be downloaded from any server instance.
