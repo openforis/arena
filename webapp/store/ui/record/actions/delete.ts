@@ -13,6 +13,7 @@ import * as RecordState from '../state'
 import * as ActionTypes from './actionTypes'
 import { checkAndConfirmUpdateNode } from './common'
 import { enqueueNodeRequest } from './nodeRequestsQueue'
+import { flushNodeUpdate } from './update'
 
 const _sendNodeDeleteRequest = async ({ dispatch, getState, nodeUuid, clearNonApplicableValuesConfirmed = false }) => {
   dispatch(AppSavingActions.showAppSaving())
@@ -39,8 +40,11 @@ const _sendNodeDeleteRequest = async ({ dispatch, getState, nodeUuid, clearNonAp
 
 export const removeNode = (nodeDef, node) => (dispatch, getState) => {
   const onOk = async () => {
+    const nodeUuid = Node.getUuid(node)
+    // the node could be not yet created server side (e.g. code item checked and unchecked quickly)
+    flushNodeUpdate(nodeUuid)
     dispatch({ type: ActionTypes.nodeDelete, node })
-    await _sendNodeDeleteRequest({ dispatch, getState, nodeUuid: Node.getUuid(node) })
+    await _sendNodeDeleteRequest({ dispatch, getState, nodeUuid })
   }
   checkAndConfirmUpdateNode({ dispatch, getState, node, nodeDef, onOk })
 }

@@ -11,7 +11,7 @@ import { objectToFormData } from '@webapp/service/api'
 import { AppSavingActions } from '@webapp/store/app'
 import { SurveyState } from '@webapp/store/survey'
 import { I18nState } from '@webapp/store/system'
-import { debounceAction } from '@webapp/utils/reduxUtils'
+import { debounceAction, flushDebouncedAction } from '@webapp/utils/reduxUtils'
 import * as RecordState from '../state'
 
 import * as ActionTypes from './actionTypes'
@@ -49,11 +49,19 @@ const _sendNodePersistRequest = async ({
   await enqueueNodeRequest(() => axios.post(`/api/survey/${surveyId}/record/${recordUuid}/node`, formData))
 }
 
+const _getNodeUpdateDebounceKey = (nodeUuid) => `node_update_${nodeUuid}`
+
 const _updateNodeDebounced = (node, file, delay) => {
   const action = async (dispatch, getState) => _sendNodePersistRequest({ dispatch, getState, node, file })
 
-  return debounceAction(action, `node_update_${Node.getUuid(node)}`, delay)
+  return debounceAction(action, _getNodeUpdateDebounceKey(Node.getUuid(node)), delay)
 }
+
+/**
+ * Sends now the pending (debounced) update of the specified node, if any,
+ * e.g. before deleting a node just created and not yet sent to the server.
+ */
+export const flushNodeUpdate = (nodeUuid) => flushDebouncedAction(_getNodeUpdateDebounceKey(nodeUuid))
 
 // sends again a node update, confirming that the values of attributes becoming non-applicable can be cleared
 export const persistNodeClearNonApplicableValuesConfirmed = (node) => async (dispatch, getState) =>
