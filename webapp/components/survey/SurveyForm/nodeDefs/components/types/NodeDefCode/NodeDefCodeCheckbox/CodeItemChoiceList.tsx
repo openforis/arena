@@ -31,7 +31,7 @@ export const CodeItemChoiceList = (props: CodeItemChoiceListProps) => {
   const placeholder = items.some((item) => ItemImageUtils.getImages(item).length > 0)
 
   return (
-    <div className={classNames('code-item-choices', { tiles })} role={multiple ? 'group' : 'radiogroup'}>
+    <fieldset className={classNames('code-item-choices', { tiles })}>
       {items.map((item) => {
         const uuid = CategoryItem.getUuid(item)
         const selected = selectedItems.some(CategoryItem.isEqual(item))
@@ -60,6 +60,6 @@ export const CodeItemChoiceList = (props: CodeItemChoiceListProps) => {
           </label>
         )
       })}
-    </div>
+    </fieldset>
   )
 }

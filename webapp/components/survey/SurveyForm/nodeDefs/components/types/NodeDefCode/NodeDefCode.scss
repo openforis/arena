@@ -53,6 +53,11 @@
   flex-direction: column;
   gap: 0.3rem;
   width: 100%;
+  // reset the default fieldset style
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  border: none;
 
   &.tiles {
     display: grid;
