@@ -61,6 +61,8 @@ export const getRecord = (zipFile: FileZip, recordUuid: string) => _getJson(zipF
 export const getSurveyFile = (zipFile: FileZip, fileUuid: string) =>
   zipFile.getEntryData(ExportFile.surveyFile({ fileUuid }))
 export const getChainMauFilesSummaries = (zipFile: FileZip) => _getJson(zipFile, ExportFile.chainMauFilesSummaries, [])
+export const getItemImageFilesSummaries = (zipFile: FileZip) =>
+  _getJson(zipFile, ExportFile.itemImageFilesSummaries, [])
 
 // Files
 export const getFilesSummaries = (zipFile: FileZip) => _getJson(zipFile, ExportFile.filesSummaries)

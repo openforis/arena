@@ -53,3 +53,17 @@
   line-height: inherit;
   color: inherit;
 }
+
+.survey-form__node-def-taxon-image {
+  justify-self: start;
+}
+
+.survey-form__node-def-table-cell-taxon .survey-form__node-def-taxon-image {
+  align-self: center;
+}
+
+.survey-form__node-def-taxon-autocomplete-scientific-name {
+  display: flex;
+  align-items: center;
+  gap: 0.3rem;
+}

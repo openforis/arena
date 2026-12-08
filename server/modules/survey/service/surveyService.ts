@@ -16,6 +16,7 @@ import * as A from '@core/arena'
 import { canExportSurveyData } from '@core/auth/surveyExportAuthorizer'
 import { parseAreaOfInterestJson } from '@core/geo/areaOfInterestParser'
 import * as i18nFactory from '@core/i18n/i18nFactory'
+import * as ItemImage from '@core/survey/itemImage'
 import * as Survey from '@core/survey/survey'
 import * as SurveyFile from '@core/survey/surveyFile'
 import SystemError, { StatusCodes } from '@core/systemError'
@@ -430,6 +431,34 @@ const checkAreaOfInterestFileContent = (content: Buffer) => {
   }
 }
 
+// the content is checked (not the declared type): only JPEG, PNG and WebP images are accepted
+const isSupportedImageContent = (content: Buffer): boolean => {
+  const isJpeg = content.length > 3 && content[0] === 0xff && content[1] === 0xd8 && content[2] === 0xff
+  const isPng = content.length > 8 && content.subarray(0, 8).equals(Buffer.from([137, 80, 78, 71, 13, 10, 26, 10]))
+  const isWebp =
+    content.length > 12 &&
+    content.subarray(0, 4).toString('ascii') === 'RIFF' &&
+    content.subarray(8, 12).toString('ascii') === 'WEBP'
+  return isJpeg || isPng || isWebp
+}
+
+const checkItemImageFileContent = async ({ surveyId, content }: { surveyId: number; content: Buffer }) => {
+  if (!isSupportedImageContent(content)) {
+    throw new SystemError('appErrors:survey.itemImageFormatNotSupported', {}, StatusCodes.BAD_REQUEST)
+  }
+  if (content.length > ItemImage.maxStoredFileSizeBytes) {
+    throw new SystemError(
+      'appErrors:survey.itemImageTooBig',
+      { size: `${Math.ceil(content.length / 1024)} KB`, maxSize: `${ItemImage.maxStoredFileSizeBytes / 1024} KB` },
+      StatusCodes.BAD_REQUEST
+    )
+  }
+  const { availableSpace } = await SurveyFileService.fetchFilesStatistics({ surveyId })
+  if (content.length > availableSpace) {
+    throw new SystemError('appErrors:survey.filesSpaceExceeded', {}, StatusCodes.BAD_REQUEST)
+  }
+}
+
 export const insertSurveyFile = async ({
   surveyId,
   filePath,
@@ -440,10 +469,13 @@ export const insertSurveyFile = async ({
   surveyFile: ArenaSurveyFile
 }) => {
   const content = await FileUtils.readBinaryFile(filePath)
-  if (SurveyFile.getType(surveyFile) === SurveyFile.SurveyFileType.areaOfInterest) {
+  const fileType = SurveyFile.getType(surveyFile)
+  if (fileType === SurveyFile.SurveyFileType.areaOfInterest) {
     checkAreaOfInterestFileContent(content)
+  } else if (SurveyFile.itemImageFileTypes.includes(fileType)) {
+    await checkItemImageFileContent({ surveyId, content })
   }
-  const surveyFileToStore = { ...surveyFile, content }
+  const surveyFileToStore = { ...SurveyFile.assocSize(content.length)(surveyFile), content }
   await SurveyFileManager.insertFile(surveyId, surveyFileToStore)
 }
 

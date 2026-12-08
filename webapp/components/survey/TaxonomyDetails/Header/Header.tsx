@@ -1,6 +1,7 @@
 import { DataImportTemplateTypes } from '@core/dataImport'
 import { FileFormats } from '@core/fileFormats'
 import * as StringUtils from '@core/stringUtils'
+import * as ItemImageUtils from '@core/survey/itemImage'
 import { isMetaItemNameDuplicate } from '@core/survey/metaItemNameValidator'
 import * as Survey from '@core/survey/survey'
 import * as Taxonomy from '@core/survey/taxonomy'
@@ -14,6 +15,7 @@ import { useSurvey, useSurveyId } from '@webapp/store/survey'
 import { useAuthCanEditSurvey } from '@webapp/store/user'
 import { TestId } from '@webapp/utils/testId'
 import { ExtraPropDefsEditorPanel } from '../../ExtraPropDefsEditor'
+import { ItemImagesSettingsEditor } from '../../ItemImages'
 import { metaItemTypes, newNameDuplicateValidation } from '../../MetaItemCreateDialog'
 import { MetaItemEditorHeader } from '../../MetaItemEditorHeader'
 import { State } from '../store'
@@ -82,6 +84,13 @@ const Header = (props: HeaderProps) => {
                 Actions.update({ key: Taxonomy.keysProps.descriptions, value: descriptions, state })
               }
             />
+            <FormItem label="itemImages.settingsTitle">
+              <ItemImagesSettingsEditor
+                list={taxonomy}
+                onChange={(value) => Actions.update({ key: ItemImageUtils.settingsPropKey, value, state })}
+                readOnly={!canEdit}
+              />
+            </FormItem>
           </>
         }
         fileActions={

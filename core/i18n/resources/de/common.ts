@@ -1303,6 +1303,47 @@ $t(common.appNameFull)
       samplingPointData: 'Stichprobenpunktdaten',
     },
   },
+  itemImages: {
+    title: 'Bilder',
+    add: 'Bild hinzufügen',
+    addHint:
+      'Klicken, ein Bild ablegen oder einfügen (JPEG, PNG oder WebP). Es wird vor dem Hochladen automatisch verkleinert.',
+    caption: 'Bildunterschrift',
+    credit: 'Urheber',
+    creditPlaceholder: 'Fotograf, Lizenz...',
+    delete: 'Bild löschen',
+    deleteConfirm: 'Dieses Bild löschen?',
+    errors: {
+      formatNotSupported:
+        'Format nicht unterstützt: JPEG, PNG oder WebP verwenden (HEIC-Fotos müssen zuerst konvertiert werden)',
+      maxCountReached: 'Maximale Anzahl an Bildern erreicht ({{maxCount}})',
+      originalTooBig: 'Die Datei ist zu groß ({{size}}): das Maximum ist {{maxSize}}',
+      readError: 'Das Bild konnte nicht gelesen werden',
+    },
+    maxCount: 'Max. Bilder pro Element',
+    moveLeft: 'Nach links',
+    moveRight: 'Nach rechts',
+    pictureType: 'Bildtyp',
+    pictureTypes: {
+      wholePlant: 'Ganzer Baum / ganze Pflanze',
+      leaf: 'Blatt',
+      bark: 'Rinde',
+      flower: 'Blüte',
+      fruit: 'Frucht',
+      seed: 'Samen',
+      general: 'Allgemein',
+      detail: 'Detail',
+      other: 'Sonstiges',
+    },
+    quality: 'Bildqualität',
+    qualities: {
+      standard: 'Standard (1280 px, ~200 KB)',
+      compact: 'Kompakt (800 px, ~80 KB)',
+    },
+    settingsTitle: 'Elementbilder',
+    uploading: 'Bild wird hochgeladen...',
+    viewerTitle: 'Bilder von {{item}}',
+  },
   categoryEdit: {
     header: 'Kategorie',
     nameDuplicateNotSaved:

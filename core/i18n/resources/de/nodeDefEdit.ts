@@ -267,6 +267,13 @@ Damit lassen sich ganze Bereiche abhängig vom angemeldeten Benutzer, etwa seine
       yesNo: '$t(common.yes)/$t(common.no)',
     },
   },
+  itemImagesDisplay: {
+    label: 'Elementbilder',
+    info: 'Wie die Bilder der Kategorieelemente / Taxa bei der Dateneingabe angezeigt werden',
+    none: 'Ausgeblendet',
+    thumbnails: 'Kleine Vorschaubilder',
+    tiles: 'Große Kacheln',
+  },
   codeProps: {
     category: 'Kategorie',
     codeShown: 'Code anzeigen',

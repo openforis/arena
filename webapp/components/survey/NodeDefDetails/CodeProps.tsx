@@ -13,6 +13,7 @@ import { useSurvey, useSurveyCycleKey } from '@webapp/store/survey'
 import { useAuthCanEditSurvey } from '@webapp/store/user'
 import { TestId } from '@webapp/utils/testId'
 
+import { ItemImagesDisplayFormItem } from './ItemImagesDisplayFormItem'
 import { State, useNodeDefEditReadOnly } from './store'
 
 const displayAsItems = [
@@ -115,6 +116,8 @@ const CodeProps = (props: CodePropsProps) => {
               onChange={(value) => Actions.setLayoutProp({ state, key: NodeDefLayout.keys.codeShown, value })}
             />
           </FormItem>
+
+          <ItemImagesDisplayFormItem state={state} Actions={Actions} readOnly={readOnly} />
         </>
       )}
     </>

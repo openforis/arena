@@ -266,6 +266,13 @@ Si se cumplen las condiciones definidas, el campo se puede editar. Si no, será 
       yesNo: '$t(common.yes)/$t(common.no)',
     },
   },
+  itemImagesDisplay: {
+    label: 'Imágenes de los elementos',
+    info: 'Cómo se muestran en la entrada de datos las imágenes de los elementos de categoría / taxones',
+    none: 'Ocultas',
+    thumbnails: 'Miniaturas pequeñas',
+    tiles: 'Mosaicos grandes',
+  },
   codeProps: {
     category: 'Categoría',
     codeShown: 'Mostrar código',

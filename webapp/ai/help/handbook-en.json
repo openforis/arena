@@ -634,6 +634,16 @@
       "anchor": "nameddest=5FToc000012"
     },
     {
+      "id": "7.5.8",
+      "title": "Item images",
+      "path": [
+        "7. Survey",
+        "7.5. Categories"
+      ],
+      "text": "Pictures can be associated to the items of a category (e.g. the reference pictures of a land use class or of a disturbance type), so that the data entry operators can check them while choosing a code.\nIn the category editor, the Item images settings define how the images are stored:\n- Image quality: Standard (1280 px, about 200 KB per image) or Compact (800 px, about 80 KB per image, to keep the survey and the Arena Mobile package small);\n- Max images per item: from 1 to 5 (2 by default).\nOpen an item to manage its Images: click Add image, drop an image file on it or paste an image from the clipboard. JPEG, PNG and WebP images up to 25 MB are accepted (HEIC photos must be converted first): they are resized automatically in the browser before being uploaded. For each image you can set the Picture type, a Caption in every survey language and a Credit (photographer, license...); the buttons next to the image move it or delete it. The first image is the main one, shown as thumbnail next to the item label.\nIn the form designer, the Item images option of a code attribute defines how the images are shown in data entry: Hidden, Small thumbnails (default) or Large tiles (only for codes shown as checkboxes or radio buttons). In the dropdown, the thumbnail is shown next to every item.\nClick a thumbnail to open the image viewer, showing all the images of the item with their picture type, caption and credit.\nNote: like the other category changes, the images are shown in data entry after the survey is published; the image files that are no longer used are deleted when the survey is published. The images are kept when the category is imported again from a CSV or Excel file (they are matched by item codes) and are included in the survey export and in the Arena Mobile package.",
+      "anchor": "nameddest=itemImagesSection"
+    },
+    {
       "id": "7.6",
       "title": "Taxonomies",
       "path": [
@@ -691,6 +701,16 @@
       ],
       "text": "The taxa can also be added, edited and sorted one by one in the taxonomy editor, even after the survey has been published. Above the list of taxa:\n- Add taxon opens the taxon form to add a new taxon: it is added before the predefined taxa Unknown (UNK) and Unlisted (UNL);\n- Sort sorts all the taxa By code or By scientific name; the predefined taxa stay at the end;\n- Extra properties and Vernacular languages (second row of buttons, on the right) open the panels to manage the extra properties of the taxonomy (see 7.6.1) and the languages of the vernacular names (see below).\nThe buttons at the end of each row (always visible, also when the table is scrolled to the right):\n- Edit (pencil) opens the taxon form (clicking the row does the same); the predefined taxa can only be viewed;\n- Move up and Move down move the taxon by one position;\n- Delete deletes the taxon: only the taxa added after the last publication of the survey can be deleted (they can be deleted from the taxon form too).\nIn the taxon form, enter the code, the scientific name, the genus (filled in with the first word of the scientific name), the family, the vernacular names and the extra properties. Each language of the taxonomy has its list of vernacular names: Add name adds a name, the delete button next to a name removes it (published names can be renamed but not deleted). Position moves the taxon to another position in the list. Click Save to save the changes: invalid fields, e.g. a code or a scientific name already used by another taxon, are shown in red and checked again while you edit them.\nThe vernacular name languages of the taxonomy are managed with the Vernacular languages button (second row of buttons, on the right): select a language in the list to add it, or click the delete button next to a language to remove it (a language used by published vernacular names cannot be removed; when only unpublished vernacular names use it, they are deleted with it, after a confirmation). The taxon form shows a list of vernacular names for each language.\nNote: the code of a published taxon cannot be changed, and its published vernacular names can be renamed but not deleted, because the collected records refer to them. The changes are applied to data entry when the survey is published again.",
       "anchor": "nameddest=taxaEdit"
+    },
+    {
+      "id": "7.6.5",
+      "title": "Taxon images",
+      "path": [
+        "7. Survey",
+        "7.6. Taxonomies"
+      ],
+      "text": "Pictures can be associated to the taxa too (e.g. whole tree, leaf, bark, flower, fruit, seed), to help the identification of the species in the field. The Item images settings (image quality and max images per taxon) are in the taxonomy editor header, next to the description.\nIn the taxon form, the Images section works like the one of the category items (see 7.5.8): add, sort and delete the images, and set their picture type, caption and credit. The main image is shown as thumbnail next to the scientific name in the list of taxa.\nIn data entry, the thumbnail of the selected taxon is shown next to the taxon attribute and in the autocomplete list, according to the Item images option of the taxon attribute (Hidden or Small thumbnails). The images are kept when the taxonomy is updated from a CSV file (they are matched by taxon code).",
+      "anchor": "nameddest=taxonImagesSection"
     },
     {
       "id": "8",

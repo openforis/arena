@@ -268,6 +268,13 @@ Se as condições definidas forem atendidas, o campo pode ser editado. Caso cont
       yesNo: '$t(common.yes)/$t(common.no)',
     },
   },
+  itemImagesDisplay: {
+    label: 'Imagens dos itens',
+    info: 'Como as imagens dos itens de categoria / táxons são mostradas na entrada de dados',
+    none: 'Ocultas',
+    thumbnails: 'Miniaturas pequenas',
+    tiles: 'Blocos grandes',
+  },
   codeProps: {
     category: 'Categoria',
     codeShown: 'Mostrar código',

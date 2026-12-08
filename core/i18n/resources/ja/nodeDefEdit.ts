@@ -261,6 +261,13 @@ now()やuuid()のように、属性値が最初に生成される時だけ評価
       yesNo: '$t(common.yes)/$t(common.no)',
     },
   },
+  itemImagesDisplay: {
+    label: '項目の画像',
+    info: 'データ入力時にカテゴリ項目 / 分類群の画像をどのように表示するか',
+    none: '非表示',
+    thumbnails: '小さいサムネイル',
+    tiles: '大きいタイル',
+  },
   codeProps: {
     category: 'カテゴリ',
     codeShown: 'コードを表示',

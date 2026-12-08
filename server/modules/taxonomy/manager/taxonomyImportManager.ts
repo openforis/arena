@@ -2,6 +2,7 @@ import type { ArenaTaxon, ArenaTaxonomy, ArenaUser } from '@openforis/arena-core
 
 import * as A from '@core/arena'
 import * as ObjectUtils from '@core/objectUtils'
+import type { ItemImage } from '@core/survey/itemImage'
 import * as Taxon from '@core/survey/taxon'
 import * as Taxonomy from '@core/survey/taxonomy'
 import SystemError from '@core/systemError'
@@ -38,6 +39,8 @@ export default class TaxonomyImportManager {
   existingTaxaByCode: { [code: string]: ArenaTaxon }
   existingTaxaByScientificName: { [scientificName: string]: ArenaTaxon }
   extraPropsDefs: Record<string, Record<string, unknown>>
+  // images of the taxa deleted before the import (draft taxonomy), by code
+  imagesByCode: Record<string, ItemImage[]>
   insertedCodes: Set<string>
   insertedScientificNames: Set<string>
   seenCodes: Set<string>
@@ -47,8 +50,9 @@ export default class TaxonomyImportManager {
   user: ArenaUser
   vernacularLanguageCodes: string[]
 
-  constructor({ user, surveyId, taxonomy, vernacularLanguageCodes, extraPropsDefs, tx }) {
+  constructor({ user, surveyId, taxonomy, vernacularLanguageCodes, extraPropsDefs, imagesByCode = {}, tx }) {
     this.user = user
+    this.imagesByCode = imagesByCode
     this.surveyId = surveyId
     this.taxonomy = taxonomy
     this.vernacularLanguageCodes = vernacularLanguageCodes
@@ -137,7 +141,9 @@ export default class TaxonomyImportManager {
     }
 
     // Insert new one
-    await this.batchPersisterInsert.addItem(A.omit([Validation.keys.validation], taxon))
+    const images = this.imagesByCode[code]
+    const taxonToInsert = images ? Taxon.setProp(Taxon.propKeys.images, images)(taxon) : taxon
+    await this.batchPersisterInsert.addItem(A.omit([Validation.keys.validation], taxonToInsert))
 
     this.insertedCodes.add(code)
     this.seenCodes.add(code)

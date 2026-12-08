@@ -13,8 +13,9 @@ import * as NodeDef from '@core/survey/nodeDef'
 import * as NodeDefLayout from '@core/survey/nodeDefLayout'
 import * as Taxon from '@core/survey/taxon'
 import { FormItem } from '@webapp/components/form/Input'
+import { ItemImagesPreview } from '@webapp/components/survey/ItemImages'
 import * as NodeDefUIProps from '@webapp/components/survey/SurveyForm/nodeDefs/nodeDefUIProps'
-import { SurveyState, useSurveyPreferredLang } from '@webapp/store/survey'
+import { SurveyState, useSurveyCycleKey, useSurveyPreferredLang } from '@webapp/store/survey'
 import { TestId } from '@webapp/utils/testId'
 import type { NodeDefComponentProps } from '../nodeDefComponentProps'
 import NodeDefErrorBadge from '../NodeDefErrorBadge'
@@ -55,6 +56,7 @@ const NodeDefTaxon = (props: NodeDefTaxonProps) => {
   const elementRef = useRef(null)
 
   const lang = useSurveyPreferredLang()
+  const surveyCycleKey = useSurveyCycleKey()
   const taxonRefData = edit ? null : NodeRefData.getTaxon(node)
   const visibleFields = useMemo(() => NodeDef.getVisibleFields(nodeDef), [nodeDef])
 
@@ -144,6 +146,8 @@ const NodeDefTaxon = (props: NodeDefTaxonProps) => {
   ])
 
   const isTableBody = renderType === NodeDefLayout.renderType.tableBody
+  const imagesVisible =
+    !edit && NodeDefLayout.getItemImagesDisplay(surveyCycleKey)(nodeDef) !== NodeDefLayout.itemImagesDisplayTypes.none
   const className = isTableBody
     ? 'survey-form__node-def-table-cell-taxon survey-form__node-def-table-cell-composite'
     : 'survey-form__node-def-taxon'
@@ -188,6 +192,14 @@ const NodeDefTaxon = (props: NodeDefTaxonProps) => {
           </FormItem>
         )
       })}
+      {imagesVisible && taxonRefData && (
+        <ItemImagesPreview
+          className="survey-form__node-def-taxon-image"
+          item={taxonRefData}
+          itemLabel={Taxon.getScientificName(taxonRefData)}
+          size={isTableBody ? 24 : 48}
+        />
+      )}
     </div>
   )
 }

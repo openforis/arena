@@ -1,11 +1,16 @@
+import classNames from 'classnames'
+
 import { ArrayUtils } from '@core/arrayUtils'
 import * as CategoryItem from '@core/survey/categoryItem'
+import * as NodeDefLayout from '@core/survey/nodeDefLayout'
+import { ItemImagesPreview } from '@webapp/components/survey/ItemImages'
 import { useI18n } from '@webapp/store/system'
 
 type NodeDefCodeCheckboxProps = {
   canEditRecord?: boolean
   edit?: boolean
   itemLabelFunction: (...args: any[]) => any
+  imagesDisplay?: string
   items?: Record<string, any>[]
   onItemAdd: (...args: any[]) => any
   onItemRemove: (...args: any[]) => any
@@ -17,6 +22,7 @@ const NodeDefCodeCheckbox = (props: NodeDefCodeCheckboxProps) => {
   const {
     canEditRecord = false,
     edit = false,
+    imagesDisplay = NodeDefLayout.itemImagesDisplayTypes.none,
     itemLabelFunction,
     items = [],
     onItemAdd,
@@ -45,11 +51,14 @@ const NodeDefCodeCheckbox = (props: NodeDefCodeCheckboxProps) => {
           ))
         : items.map((item) => {
             const selected = selectedItems.some(CategoryItem.isEqual(item))
+            const itemLabel = itemLabelFunction(item)
+            const tiles = imagesDisplay === NodeDefLayout.itemImagesDisplayTypes.tiles
+            const imagesVisible = imagesDisplay !== NodeDefLayout.itemImagesDisplayTypes.none
             return (
               <button
                 key={CategoryItem.getUuid(item)}
                 type="button"
-                className={`btn btn-s code-checkbox-btn deselectable${selected ? ' active' : ''}`}
+                className={classNames('btn btn-s code-checkbox-btn deselectable', { active: selected, tile: tiles })}
                 aria-disabled={disabled}
                 disabled={disabled}
                 onClick={() => {
@@ -57,7 +66,15 @@ const NodeDefCodeCheckbox = (props: NodeDefCodeCheckboxProps) => {
                   else onItemAdd(item)
                 }}
               >
-                {itemLabelFunction(item)}
+                {imagesVisible && (
+                  <ItemImagesPreview
+                    className="code-checkbox-btn__image"
+                    item={item}
+                    itemLabel={itemLabel}
+                    size={tiles ? 96 : 24}
+                  />
+                )}
+                <span className="code-checkbox-btn__label">{itemLabel}</span>
               </button>
             )
           })}

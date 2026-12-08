@@ -980,3 +980,20 @@ export const deleteItems = (surveyId: number, itemUuids: string[], client: DbCli
 
 export const deleteItemLabels = (surveyId: number, langCode: string, client: DbClient = db) =>
   deleteSurveySchemaTableProp(surveyId, 'category_item', ['labels', langCode], client)
+
+// file uuids of the images of the items (published and draft props), used to delete the unused image files
+export const fetchItemImageFileUuids = async ({ surveyId }: { surveyId: number }, client: DbClient = db) => {
+  const schema = Schemata.getSchemaSurvey(surveyId)
+  return client.map(
+    `
+    SELECT DISTINCT img ->> 'fileUuid' AS file_uuid
+    FROM ${schema}.category_item i,
+      jsonb_array_elements(
+        CASE WHEN jsonb_typeof(i.props -> 'images') = 'array' THEN i.props -> 'images' ELSE '[]'::jsonb END ||
+        CASE WHEN jsonb_typeof(i.props_draft -> 'images') = 'array' THEN i.props_draft -> 'images' ELSE '[]'::jsonb END
+      ) img
+    `,
+    [],
+    (row: { file_uuid: string }) => row.file_uuid
+  )
+}

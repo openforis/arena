@@ -12,6 +12,7 @@ import * as NodeDef from '@core/survey/nodeDef'
 import * as NodeDefLayout from '@core/survey/nodeDefLayout'
 import * as Survey from '@core/survey/survey'
 import { LabelWithTooltip } from '@webapp/components/form/LabelWithTooltip'
+import { ItemImagesPreview } from '@webapp/components/survey/ItemImages'
 import { useSurvey, useSurveyCycleKey, useSurveyPreferredLang } from '@webapp/store/survey'
 import { useRecordCodeAttributesUuidsHierarchy } from '@webapp/store/ui/record/hooks'
 import type { NodeDefComponentProps } from '../../nodeDefComponentProps'
@@ -54,6 +55,7 @@ const NodeDefCode = (props: NodeDefCodeProps) => {
   const items = useItems({ nodeDef, parentNode, draft, edit, entryDataQuery, itemsNeeded })
   const autocomplete = typeof items === 'function'
   const renderType = NodeDefLayout.getRenderType(surveyCycleKey)(nodeDef) ?? NodeDefLayout.renderType.dropdown
+  const imagesDisplay = NodeDefLayout.getItemImagesDisplay(surveyCycleKey)(nodeDef)
 
   const selectedItems = useMemo(
     () => (edit ? [] : nodes.map((node) => NodeRefData.getCategoryItem(node)).filter(Boolean)),
@@ -114,7 +116,18 @@ const NodeDefCode = (props: NodeDefCodeProps) => {
         <LabelWithTooltip label={nodesValueSummary} />
       </div>
     ) : (
-      <span className="value-preview">{nodesValueSummary}</span>
+      <span className="value-preview survey-form__node-def-code-read-only">
+        {imagesDisplay !== NodeDefLayout.itemImagesDisplayTypes.none &&
+          selectedItems.map((item) => (
+            <ItemImagesPreview
+              key={CategoryItem.getUuid(item)}
+              item={item}
+              itemLabel={itemLabelFunction(item)}
+              size={imagesDisplay === NodeDefLayout.itemImagesDisplayTypes.tiles ? 96 : 28}
+            />
+          ))}
+        {nodesValueSummary}
+      </span>
     )
   }
 
@@ -124,6 +137,7 @@ const NodeDefCode = (props: NodeDefCodeProps) => {
         canEditRecord={canEditRecord}
         edit={edit}
         entryDataQuery={entryDataQuery}
+        imagesDisplay={imagesDisplay}
         itemLabelFunction={itemLabelFunction}
         items={items}
         nodeDef={nodeDef}
@@ -138,6 +152,7 @@ const NodeDefCode = (props: NodeDefCodeProps) => {
     <NodeDefCodeCheckbox
       canEditRecord={canEditRecord}
       edit={edit}
+      imagesDisplay={imagesDisplay}
       itemLabelFunction={itemLabelFunction}
       items={items}
       onItemAdd={onItemAdd}

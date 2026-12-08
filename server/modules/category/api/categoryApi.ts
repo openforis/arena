@@ -3,7 +3,9 @@ import type { Router } from 'express'
 import { FileFormats } from '@core/fileFormats'
 import * as ObjectUtils from '@core/objectUtils'
 import * as Category from '@core/survey/category'
+import * as CategoryItem from '@core/survey/categoryItem'
 import * as CategoryLevel from '@core/survey/categoryLevel'
+import * as ItemImage from '@core/survey/itemImage'
 import * as Survey from '@core/survey/survey'
 import * as TempFileManager from '@server/modules/file/manager/tempFileManager'
 import { storeUploadedFileForJob } from '@server/modules/file/service/requestChunkedFileProcessor'
@@ -22,6 +24,7 @@ const categoryUpdatablePropKeys = [
   Category.keysProps.name,
   Category.keysProps.designerNotes,
   Category.keysProps.reportingData,
+  ItemImage.settingsPropKey,
 ]
 const levelUpdatablePropKeys = [CategoryLevel.keysProps.name]
 
@@ -412,8 +415,9 @@ export const init = (app: Router) => {
     AuthMiddleware.requireSurveyEditPermission,
     async (req, res) => {
       try {
-        const { surveyId, categoryUuid, value } = Request.getParams(req)
+        const { surveyId, categoryUuid, value: valueParam } = Request.getParams(req)
         const key = Request.getUpdatablePropKey(req, categoryUpdatablePropKeys)
+        const value = key === ItemImage.settingsPropKey ? ItemImage.cleanupSettings(valueParam) : valueParam
         const user = Request.getUser(req)
 
         const category = await CategoryService.updateCategoryProp({ user, surveyId, categoryUuid, key, value })
@@ -464,8 +468,10 @@ export const init = (app: Router) => {
     '/survey/:surveyId/categories/:categoryUuid/items/:itemUuid',
     AuthMiddleware.requireSurveyEditPermission,
     async (req, res) => {
-      const { surveyId, categoryUuid, itemUuid, key, value } = Request.getParams(req)
+      const { surveyId, categoryUuid, itemUuid, key, value: valueParam } = Request.getParams(req)
       const user = Request.getUser(req)
+      const value =
+        key === CategoryItem.keysProps.images ? ItemImage.cleanupImages(Request.getJsonParam(req, 'value')) : valueParam
 
       const { category } = await CategoryService.updateItemProp(user, surveyId, categoryUuid, itemUuid, key, value)
 

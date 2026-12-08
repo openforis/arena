@@ -10,6 +10,7 @@ import * as Category from '@core/survey/category'
 import * as CategoryImportSummary from '@core/survey/categoryImportSummary'
 import * as CategoryLevel from '@core/survey/categoryLevel'
 import { type ExtraPropDataType, ExtraPropDef, type ExtraPropDefItems } from '@core/survey/extraPropDef'
+import type { ItemImage } from '@core/survey/itemImage'
 import * as Survey from '@core/survey/survey'
 import * as Validation from '@core/validation/validation'
 import * as ValidationResult from '@core/validation/validationResult'
@@ -20,7 +21,7 @@ import * as CategoryImportFlatDataParser from '../manager/categoryImportFlatData
 import * as CategoryManager from '../manager/categoryManager'
 
 import * as CategoryImportJobParams from './categoryImportJobParams'
-import CategoryItemsUpdater from './categoryItemsUpdater'
+import CategoryItemsUpdater, { fetchItemImagesByCodes } from './categoryItemsUpdater'
 import { CategoryValidationJob } from './categoryValidationJob'
 
 const toNumber = (value: unknown) => Number(typeof value === 'string' ? value.replaceAll(',', '') : value)
@@ -46,6 +47,7 @@ export class CategoryImportInternalJob extends Job {
   category: ArenaCategory
   itemsByCodes: { [codes: string]: ArenaCategoryItem }
   itemsUpdater: CategoryItemsUpdater | null
+  itemImagesByCodes: Record<string, ItemImage[]> = {}
   srsIndex: { [srsCode: string]: unknown } | null
   summary: CategoryImportSummary.CategoryImportSummary
   survey: ArenaSurvey | null
@@ -82,6 +84,13 @@ export class CategoryImportInternalJob extends Job {
     this.category = await this._fetchOrCreateCategory()
 
     await this.logCategoryImportActivity()
+
+    // images are not in the import file: keep the ones of the items with the same codes (draft items are deleted)
+    this.itemImagesByCodes = await fetchItemImagesByCodes({
+      surveyId: this.surveyId,
+      categoryUuid: Category.getUuid(this.category),
+      tx: this.tx,
+    })
 
     // 3. import levels
     await this._importLevels()
@@ -326,6 +335,7 @@ export class CategoryImportInternalJob extends Job {
       user,
       errorHandler: this._addError.bind(this),
       itemExtraPropsExtrator: this.extractItemExtraProps.bind(this),
+      imagesByCodes: this.itemImagesByCodes,
       tx,
     })
     await this.itemsUpdater.init()

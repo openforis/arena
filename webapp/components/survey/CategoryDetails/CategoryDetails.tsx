@@ -7,6 +7,7 @@ import { FileFormats } from '@core/fileFormats'
 import * as StringUtils from '@core/stringUtils'
 import * as Category from '@core/survey/category'
 import * as CategoryLevel from '@core/survey/categoryLevel'
+import * as ItemImageUtils from '@core/survey/itemImage'
 import { isMetaItemNameDuplicate } from '@core/survey/metaItemNameValidator'
 import * as Survey from '@core/survey/survey'
 import * as Validation from '@core/validation/validation'
@@ -21,6 +22,7 @@ import { useAuthCanEditSurvey } from '@webapp/store/user'
 import { FileUtils } from '@webapp/utils/fileUtils'
 import { TestId } from '@webapp/utils/testId'
 import { ExtraPropDefsEditorPanel } from '../ExtraPropDefsEditor'
+import { ItemImagesSettingsEditor } from '../ItemImages'
 import { metaItemTypes, newNameDuplicateValidation, useNotifyNameDuplicateNotSaved } from '../MetaItemCreateDialog'
 import { MetaItemEditorHeader } from '../MetaItemEditorHeader'
 
@@ -210,6 +212,13 @@ const CategoryDetails = (props: CategoryDetailsProps) => {
                   readOnly={readOnly}
                   validation={Validation.getFieldValidation(Category.keysProps.designerNotes)(validation)}
                   value={Category.getDesignerNotes(category)}
+                />
+              </FormItem>
+              <FormItem label="itemImages.settingsTitle">
+                <ItemImagesSettingsEditor
+                  list={category}
+                  onChange={(value) => Actions.updateCategoryProp({ key: ItemImageUtils.settingsPropKey, value })}
+                  readOnly={readOnly}
                 />
               </FormItem>
             </>

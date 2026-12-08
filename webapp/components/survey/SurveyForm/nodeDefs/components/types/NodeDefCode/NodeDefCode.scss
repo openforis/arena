@@ -34,6 +34,17 @@
 
   .code-checkbox-btn {
     cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.3rem;
+
+    &.tile {
+      flex-direction: column;
+      height: auto;
+      max-width: 120px;
+      padding: 0.3rem;
+      white-space: normal;
+    }
 
     &[aria-disabled='true'] {
       cursor: default;
@@ -45,4 +56,18 @@
   .survey-form__node-def-code {
     justify-content: center;
   }
+}
+
+.survey-form__node-def-code-option {
+  display: flex;
+  align-items: center;
+  gap: 0.3rem;
+  min-width: 0;
+}
+
+.survey-form__node-def-code-read-only {
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.3rem;
 }

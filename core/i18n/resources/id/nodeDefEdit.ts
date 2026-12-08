@@ -267,6 +267,13 @@ Ini sangat cocok untuk menyembunyikan seluruh bagian survei berdasarkan siapa ya
       yesNo: '$t(common.yes)/$t(common.no)',
     },
   },
+  itemImagesDisplay: {
+    label: 'Gambar item',
+    info: 'Cara gambar item kategori / takson ditampilkan saat entri data',
+    none: 'Disembunyikan',
+    thumbnails: 'Gambar mini kecil',
+    tiles: 'Ubin besar',
+  },
   codeProps: {
     category: 'Kategori',
     codeShown: 'Tampilkan kode',

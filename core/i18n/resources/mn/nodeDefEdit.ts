@@ -263,6 +263,13 @@ export default {
       yesNo: '$t(common.yes)/$t(common.no)',
     },
   },
+  itemImagesDisplay: {
+    label: 'Зүйлсийн зураг',
+    info: 'Өгөгдөл оруулахад ангиллын зүйл / таксоны зургийг хэрхэн харуулах',
+    none: 'Нуух',
+    thumbnails: 'Жижиг зураг',
+    tiles: 'Том хавтан',
+  },
   codeProps: {
     category: 'Ангилал',
     codeShown: 'Кодыг харуулах',

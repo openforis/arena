@@ -4,6 +4,7 @@ import * as ActivityLog from '@common/activityLog/activityLog'
 import { languageCodesISO639part2 } from '@core/app/languages'
 import * as A from '@core/arena'
 import * as StringUtils from '@core/stringUtils'
+import type { ItemImage } from '@core/survey/itemImage'
 import * as Taxon from '@core/survey/taxon'
 import * as Taxonomy from '@core/survey/taxonomy'
 import SystemError from '@core/systemError'
@@ -33,6 +34,7 @@ export default class TaxonomyImportJob extends Job {
   taxonCSVParser: TaxonCSVParser
   taxonomy: ArenaTaxonomy
   taxonomyImportManager: TaxonomyImportManager
+  taxonImagesByCode: Record<string, ItemImage[]> = {}
   taxonomyUuid: string
   vernacularLanguageCodes: string[]
 
@@ -76,6 +78,12 @@ export default class TaxonomyImportJob extends Job {
     this.taxonomy = await TaxonomyManager.fetchTaxonomyByUuid(surveyId, taxonomyUuid, true, false, tx)
 
     if (!Taxonomy.isPublished(this.taxonomy)) {
+      // images are not in the import file: keep the ones of the taxa with the same code
+      const taxa = await TaxonomyManager.fetchTaxaWithVernacularNames({ surveyId, taxonomyUuid, draft: true }, tx)
+      for (const taxon of taxa) {
+        const images = Taxon.getImages(taxon)
+        if (images.length > 0) this.taxonImagesByCode[Taxon.getCode(taxon)] = images
+      }
       // 2. delete old draft taxa (only if taxonomy is not published)
       this.logDebug('delete old draft taxa')
       await TaxonomyManager.deleteDraftTaxaByTaxonomyUuid(user, surveyId, taxonomyUuid, tx)
@@ -167,6 +175,7 @@ export default class TaxonomyImportJob extends Job {
         taxonomy: this.taxonomy,
         vernacularLanguageCodes: this.vernacularLanguageCodes,
         extraPropsDefs: this.extraPropsDefs,
+        imagesByCode: this.taxonImagesByCode,
         tx: this.tx,
       })
       await this.taxonomyImportManager.init()

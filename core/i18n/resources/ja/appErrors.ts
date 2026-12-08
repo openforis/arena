@@ -139,6 +139,9 @@ export default {
     languageCodeInvalid: '言語コードが無効です：{{lang}}',
     cycleKeysInvalid: 'サイクルは1から始まる連番である必要があります',
     srsCodeInvalid: '空間参照系のコードが無効です：{{code}}',
+    itemImageFormatNotSupported: 'サポートされていない画像形式です：JPEG、PNG、WebP を使用してください',
+    itemImageTooBig: '画像が大きすぎます（{{size}}）：最大サイズは {{maxSize}} です',
+    filesSpaceExceeded: '調査ファイル用の空き容量が不足しています',
   },
   unsupportedFunctionType: 'サポートされていない関数の型です：{{exprType}}',
   // AI gateway errors

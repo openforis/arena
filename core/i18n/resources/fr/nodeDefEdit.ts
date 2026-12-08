@@ -269,6 +269,13 @@ Ex. this.region = nom_attribut_region
       yesNo: '$t(common.yes)/$t(common.no)',
     },
   },
+  itemImagesDisplay: {
+    label: 'Images des éléments',
+    info: 'Comment les images des éléments de catégorie / taxons sont affichées lors de la saisie des données',
+    none: 'Masquées',
+    thumbnails: 'Petites vignettes',
+    tiles: 'Grandes tuiles',
+  },
   codeProps: {
     category: 'Catégorie',
     codeShown: 'Afficher le code',

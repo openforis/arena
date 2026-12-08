@@ -266,6 +266,13 @@ export default {
       yesNo: '$t(common.yes)/$t(common.no)',
     },
   },
+  itemImagesDisplay: {
+    label: 'Изображения элементов',
+    info: 'Как изображения элементов категории / таксонов показываются при вводе данных',
+    none: 'Скрыты',
+    thumbnails: 'Маленькие миниатюры',
+    tiles: 'Большие плитки',
+  },
   codeProps: {
     category: 'Категория',
     codeShown: 'Показать код',
