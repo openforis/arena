@@ -177,7 +177,7 @@ export const exportTaxaImportTemplate = async ({
       count: generic ? ItemImage.maxCountDefault : ItemImage.getMaxCount(taxonomy),
       langs: Survey.getLanguages(Survey.getSurveyInfo(survey)) as string[],
       pictureTypes: ItemImage.pictureTypesForTaxa,
-      getRowName: (row) => String(row.code),
+      getRowName: (row) => row.code as string,
     })
     const tableFileName = ExportFileNameGenerator.generate({ survey, fileType, itemName, fileFormat })
     await ItemImagesImportTemplate.sendTemplateZip({

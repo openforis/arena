@@ -30,6 +30,33 @@ Large images are resized in the browser before the upload (maximum 1 MB per imag
 
 const toSafeFileName = (value: string): string => value.replaceAll(/[^\w-]+/g, '_')
 
+const generateImageColumns = ({
+  index,
+  rowName,
+  langs,
+  pictureType,
+}: {
+  index: number
+  rowName: string
+  langs: string[]
+  pictureType: string
+}): Record<string, string> => ({
+  [ItemImageImportColumns.getFileNameColumn(index)]: `${toSafeFileName(rowName)}_${index}.png`,
+  [ItemImageImportColumns.getTypeColumn(index)]: pictureType,
+  ...Object.fromEntries(
+    langs.map((lang) => [ItemImageImportColumns.getCaptionColumn(index, lang), `${rowName} - image ${index} (${lang})`])
+  ),
+  [ItemImageImportColumns.getCreditColumn(index)]: 'Author name',
+})
+
+const generateEmptyImageColumns = ({ index, langs }: { index: number; langs: string[] }): Record<string, string> =>
+  Object.fromEntries(
+    ItemImageImportColumns.getColumnNames({ count: 1, langs }).map((column) => [
+      column.replace(/^image_1/, `image_${index}`),
+      '',
+    ])
+  )
+
 /**
  * Adds the image columns to the rows of an import template; the first rows have example images.
  */
@@ -51,22 +78,16 @@ export const addImageColumns = ({
   const imageFileNames: string[] = []
   const rowsUpdated = rows.map((row, rowIndex) => {
     const rowUpdated = { ...row }
+    const rowName = getRowName(row)
     // the first row has all the images, the next ones only one
     const imagesInRow = rowIndex === 0 ? count : 1
     for (let index = 1; index <= count; index++) {
       const withImage = rowIndex < rowsWithImages && index <= imagesInRow
-      const fileName = withImage ? `${toSafeFileName(getRowName(row))}_${index}.png` : ''
-      if (withImage) imageFileNames.push(fileName)
-      rowUpdated[ItemImageImportColumns.getFileNameColumn(index)] = fileName
-      rowUpdated[ItemImageImportColumns.getTypeColumn(index)] = withImage
-        ? pictureTypes[(index - 1) % pictureTypes.length]
-        : ''
-      for (const lang of langs) {
-        rowUpdated[ItemImageImportColumns.getCaptionColumn(index, lang)] = withImage
-          ? `${getRowName(row)} - image ${index} (${lang})`
-          : ''
-      }
-      rowUpdated[ItemImageImportColumns.getCreditColumn(index)] = withImage ? 'Author name' : ''
+      const imageColumns = withImage
+        ? generateImageColumns({ index, rowName, langs, pictureType: pictureTypes[(index - 1) % pictureTypes.length] })
+        : generateEmptyImageColumns({ index, langs })
+      if (withImage) imageFileNames.push(imageColumns[ItemImageImportColumns.getFileNameColumn(index)])
+      Object.assign(rowUpdated, imageColumns)
     }
     return rowUpdated
   })

@@ -143,8 +143,8 @@ const sendTemplateWithImages = async ({
     // item codes (code columns are the first ones)
     getRowName: (row) =>
       `item_${Object.entries(row)
-        .filter(([column, value]) => column.endsWith('code') && value)
-        .map(([, value]) => value)
+        .filter(([column, value]) => column.endsWith('code') && typeof value === 'string' && value)
+        .map(([, value]) => value as string)
         .join('-')}`,
   })
   const tableFileName = ExportFileNameGenerator.generate({ survey, fileType, itemName, fileFormat })

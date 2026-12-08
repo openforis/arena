@@ -44,7 +44,11 @@ export interface ItemImageRef {
   credit?: string
 }
 
-const trimValue = (value: unknown): string => (value === null || value === undefined ? '' : String(value).trim())
+const trimValue = (value: unknown): string => {
+  if (typeof value === 'string') return value.trim()
+  if (typeof value === 'number' || typeof value === 'boolean') return String(value)
+  return ''
+}
 
 const getOrCreateRef = (refsByIndex: Map<number, Partial<ItemImageRef>>, index: number) => {
   let ref = refsByIndex.get(index)
