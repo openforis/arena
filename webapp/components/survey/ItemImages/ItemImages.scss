@@ -59,8 +59,10 @@
     gap: 0.25rem;
     min-width: 0;
 
-    .form-item {
-      grid-template-columns: 7rem 1fr;
+    // same label column for the form items and the captions editor (--item-images-label-width set by the container form)
+    .form-item,
+    .labels-editor.with-label {
+      grid-template-columns: var(--item-images-label-width, 7rem) minmax(0, 1fr);
     }
   }
 
