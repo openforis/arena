@@ -33,6 +33,7 @@ describe('CategoryImportSummaryGenerator Test', () => {
           newItem({ key: 'extra_prop', columns: ['extra_prop'], type: extra, dataType: text }),
         ],
       }),
+      imageColumns: ['image_1', 'image_1_type', 'image_1_caption_en'],
     },
     {
       title: 'flat code list with label',
@@ -233,6 +234,7 @@ describe('CategoryImportSummaryGenerator Test', () => {
       codeColumnPattern,
       ignoreLabelsAndDescriptions,
       withImages,
+      imageColumns,
       summary: summaryExpected,
       error: errorExpected,
     } = item
@@ -251,7 +253,7 @@ describe('CategoryImportSummaryGenerator Test', () => {
       })
     } else {
       it(`${title}`, () => {
-        expect(createSummary()).toStrictEqual(summaryExpected)
+        expect(createSummary()).toStrictEqual(imageColumns ? { ...summaryExpected, imageColumns } : summaryExpected)
       })
     }
   })

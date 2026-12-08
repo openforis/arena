@@ -25,6 +25,22 @@ export const getCreditColumn = (index: number): string => `${getFileNameColumn(i
 export const isImageColumn = (columnName: string): boolean => columnPattern.test(columnName)
 
 /**
+ * Groups the image columns by image index (sorted by index).
+ */
+export const groupColumnsByImageIndex = (columnNames: string[]): { index: number; columns: string[] }[] => {
+  const columnsByIndex = new Map<number, string[]>()
+  for (const columnName of columnNames) {
+    const match = columnPattern.exec(columnName)
+    if (!match) continue
+    const index = Number(match[1])
+    columnsByIndex.set(index, [...(columnsByIndex.get(index) ?? []), columnName])
+  }
+  return [...columnsByIndex.entries()]
+    .sort(([indexA], [indexB]) => indexA - indexB)
+    .map(([index, columns]) => ({ index, columns }))
+}
+
+/**
  * Returns the names of the image columns for the specified number of images and languages.
  */
 export const getColumnNames = ({ count, langs }: { count: number; langs: string[] }): string[] =>

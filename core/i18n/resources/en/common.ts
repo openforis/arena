@@ -1400,6 +1400,10 @@ A '${locationItemExtraDefName}' extra property will be added to the items.`,
     },
 
     importSummary: {
+      columnTypeImage: 'Image {{index}}',
+      imagesInfo:
+        '{{count}} image files found in the ZIP file: the images of the items will be replaced by the ones in the file (items with empty image columns will have no images).',
+      imagesInfoNoColumns: 'The ZIP file has no image columns: the images of the items will be kept.',
       columns: 'Column',
       columnTypeSummary: 'Level {{level}} $t(categoryEdit.importSummary.columnType.{{type}})',
       columnTypeExtra: '$t(extraProp.label)',

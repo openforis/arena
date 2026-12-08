@@ -1397,6 +1397,10 @@ $t(common.cantUndoWarning)`,
     },
 
     importSummary: {
+      columnTypeImage: '画像 {{index}}',
+      imagesInfo:
+        'ZIPファイルに {{count}} 個の画像ファイルが見つかりました: 項目の画像はファイルの画像に置き換えられます (画像列が空の項目には画像がなくなります)。',
+      imagesInfoNoColumns: 'ZIPファイルに画像列がありません: 項目の画像は保持されます。',
       columns: '列',
       columnTypeSummary: 'レベル{{level}} $t(categoryEdit.importSummary.columnType.{{type}})',
       columnTypeExtra: '$t(extraProp.label)',

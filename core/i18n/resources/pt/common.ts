@@ -1411,6 +1411,10 @@ Uma propriedade extra '${locationItemExtraDefName}' será adicionada aos itens.`
     },
 
     importSummary: {
+      columnTypeImage: 'Imagem {{index}}',
+      imagesInfo:
+        '{{count}} arquivos de imagem encontrados no arquivo ZIP: as imagens dos itens serão substituídas pelas do arquivo (itens com as colunas de imagem vazias não terão imagens).',
+      imagesInfoNoColumns: 'O arquivo ZIP não tem colunas de imagem: as imagens dos itens serão mantidas.',
       columns: 'Coluna',
       columnTypeSummary: 'Nível {{level}} $t(categoryEdit.importSummary.columnType.{{type}})',
       columnTypeExtra: '$t(extraProp.label)',

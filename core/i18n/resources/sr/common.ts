@@ -1447,6 +1447,10 @@ Stavkama će biti dodato dodatno svojstvo '${locationItemExtraDefName}'.`,
     },
 
     importSummary: {
+      columnTypeImage: 'Slika {{index}}',
+      imagesInfo:
+        'U ZIP datoteci pronađeno je {{count}} datoteka slika: slike stavki biće zamenjene slikama iz datoteke (stavke sa praznim kolonama slika neće imati slike).',
+      imagesInfoNoColumns: 'ZIP datoteka nema kolone slika: slike stavki biće zadržane.',
       columns: 'Kolona',
       columnTypeSummary: 'Nivo {{level}} $t(categoryEdit.importSummary.columnType.{{type}})',
       columnTypeExtra: '$t(extraProp.label)',

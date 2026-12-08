@@ -135,11 +135,11 @@ const sendTemplateWithImages = async ({
 }) => {
   const itemName = category ? Category.getName(category) : undefined
   const langs = Survey.getLanguages(Survey.getSurveyInfo(survey)) as string[]
-  const { rows: rowsWithImages, imageFileNames } = ItemImagesImportTemplate.addImageColumns({
+  const { rows: rowsWithImages, imageFiles } = ItemImagesImportTemplate.addImageColumns({
     rows,
     count: category ? ItemImage.getMaxCount(category) : ItemImage.maxCountDefault,
     langs,
-    pictureTypes: ItemImage.pictureTypesForCategoryItems,
+    examples: ItemImagesImportTemplate.exampleImages.categoryItems,
     // item codes (code columns are the first ones)
     getRowName: (row) =>
       `item_${Object.entries(row)
@@ -154,7 +154,7 @@ const sendTemplateWithImages = async ({
     tableFileName: tableFileName.slice(0, tableFileName.lastIndexOf('.')),
     fileFormat,
     rows: rowsWithImages,
-    imageFileNames,
+    imageFiles,
   })
 }
 

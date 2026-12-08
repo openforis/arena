@@ -219,7 +219,12 @@ export const createImportSummaryFromColumnNames = ({
 
   _validateSummary(summary)
 
-  return summary
+  return withImages
+    ? {
+        ...summary,
+        [CategoryImportSummary.keys.imageColumns]: columnNames.filter(ItemImageImportColumns.isImageColumn),
+      }
+    : summary
 }
 
 export const createImportSummaryFromStream = async ({
@@ -265,7 +270,8 @@ const extractTableFileFromZip = async (zipFilePath: string) => {
   const zip = new ItemImagesImportZip(zipFilePath)
   try {
     await zip.init()
-    return await zip.extractTableFile()
+    const { filePath, fileFormat } = await zip.extractTableFile()
+    return { filePath, fileFormat, imageFilesCount: zip.countImageFiles() }
   } finally {
     zip.close()
   }
@@ -284,9 +290,11 @@ export const createImportSummary = async ({
   defaultLang: string
 }) => {
   const withImages = fileFormat === FileFormats.zip
-  const { filePath: tableFilePath, fileFormat: tableFileFormat } = withImages
-    ? await extractTableFileFromZip(filePath)
-    : { filePath, fileFormat }
+  const {
+    filePath: tableFilePath,
+    fileFormat: tableFileFormat,
+    imageFilesCount = 0,
+  } = withImages ? await extractTableFileFromZip(filePath) : { filePath, fileFormat }
 
   const summary = await createImportSummaryFromStream({
     stream: fs.createReadStream(tableFilePath),
@@ -298,5 +306,6 @@ export const createImportSummary = async ({
     ...summary,
     [CategoryImportSummary.keys.filePath]: tableFilePath,
     [CategoryImportSummary.keys.imagesFilePath]: withImages ? filePath : null,
+    ...(withImages ? { [CategoryImportSummary.keys.imageFilesCount]: imageFilesCount } : {}),
   }
 }

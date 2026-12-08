@@ -47,6 +47,10 @@ test.describe('Category item and taxon images import (ZIP)', () => {
     await page.locator('.import-btn').click()
     await page.locator('.file-upload-dialog input[type="file"]').setInputFiles(zipPath)
     await page.locator('.file-upload-dialog').getByRole('button', { name: 'Ok' }).click()
+    // the import summary shows the image columns and the number of image files
+    const summary = page.locator('.category__import-summary')
+    await expect(summary.getByText('Image 1', { exact: true })).toBeVisible()
+    await expect(summary.locator('.category__import-summary-images-info')).toContainText('3 image files')
     await page.locator('.btn-import').click()
     expect(await waitForJobEnd(page), await page.locator('.app-job-monitor').innerText()).toBe('succeeded')
 

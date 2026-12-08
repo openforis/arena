@@ -1,16 +1,44 @@
 import type { Response as ExpressResponse } from 'express'
+import fs from 'node:fs'
+import path from 'node:path'
 import { PassThrough } from 'node:stream'
 
 import { getExtensionByFileFormat } from '@core/fileFormats'
+import { ENV as ProcessEnv } from '@core/processUtils'
+import * as ItemImage from '@core/survey/itemImage'
 import * as ItemImageImportColumns from '@core/survey/itemImageImportColumns'
 import * as FlatDataWriter from '@server/utils/file/flatDataWriter'
 import * as Response from '@server/utils/response'
 
-// small PNG used as example image in the import templates
-const exampleImageContent = Buffer.from(
-  'iVBORw0KGgoAAAANSUhEUgAAAEAAAABACAIAAAAlC+aJAAAAZUlEQVR42u3ZwQkAIAwDwM4njuZguohzOEMLguBB3qH3DI25Vyp9tFRu9wcAAAAAAAAAAAAAQBnw2kHZfgAAAAAAAAAAAACAOsAiAwAAAAAAAAAAAPAfsMgAAAAAAAAAAAAAvgMc6c/JpaK7oPAAAAAASUVORK5CYII=',
-  'base64'
+// example images (drawings) of the import templates, read from the server folder (copied in the Docker image too)
+const exampleImagesFolder = path.join(
+  ProcessEnv.arenaRoot ?? process.cwd(),
+  'server',
+  'modules',
+  'survey',
+  'manager',
+  'itemImagesTemplateExamples'
 )
+
+export type TemplateExampleImage = { file: string; pictureType: string }
+
+// example images by template row (the first rows only)
+export const exampleImages: Record<'categoryItems' | 'taxa', TemplateExampleImage[][]> = {
+  categoryItems: [
+    [
+      { file: 'forest.jpg', pictureType: ItemImage.pictureTypes.general },
+      { file: 'bark.jpg', pictureType: ItemImage.pictureTypes.detail },
+    ],
+    [{ file: 'grassland.jpg', pictureType: ItemImage.pictureTypes.general }],
+  ],
+  taxa: [
+    [
+      { file: 'acacia.jpg', pictureType: ItemImage.pictureTypes.wholePlant },
+      { file: 'leaf.jpg', pictureType: ItemImage.pictureTypes.leaf },
+    ],
+    [{ file: 'ceiba.jpg', pictureType: ItemImage.pictureTypes.wholePlant }],
+  ],
+}
 
 const readmeContent = `Import file with images
 
@@ -34,14 +62,16 @@ const generateImageColumns = ({
   index,
   rowName,
   langs,
+  fileName,
   pictureType,
 }: {
   index: number
   rowName: string
   langs: string[]
+  fileName: string
   pictureType: string
 }): Record<string, string> => ({
-  [ItemImageImportColumns.getFileNameColumn(index)]: `${toSafeFileName(rowName)}_${index}.png`,
+  [ItemImageImportColumns.getFileNameColumn(index)]: fileName,
   [ItemImageImportColumns.getTypeColumn(index)]: pictureType,
   ...Object.fromEntries(
     langs.map((lang) => [ItemImageImportColumns.getCaptionColumn(index, lang), `${rowName} - image ${index} (${lang})`])
@@ -57,41 +87,43 @@ const generateEmptyImageColumns = ({ index, langs }: { index: number; langs: str
     ])
   )
 
+export type TemplateImageFile = { name: string; exampleFile: string }
+
 /**
- * Adds the image columns to the rows of an import template; the first rows have example images.
+ * Adds the image columns to the rows of an import template; the first rows have the example images.
  */
 export const addImageColumns = ({
   rows,
   count,
   langs,
-  pictureTypes,
+  examples,
   getRowName,
-  rowsWithImages = 2,
 }: {
   rows: Record<string, unknown>[]
   count: number
   langs: string[]
-  pictureTypes: string[]
+  examples: TemplateExampleImage[][]
   getRowName: (row: Record<string, unknown>) => string
-  rowsWithImages?: number
-}): { rows: Record<string, unknown>[]; imageFileNames: string[] } => {
-  const imageFileNames: string[] = []
+}): { rows: Record<string, unknown>[]; imageFiles: TemplateImageFile[] } => {
+  const imageFiles: TemplateImageFile[] = []
   const rowsUpdated = rows.map((row, rowIndex) => {
     const rowUpdated = { ...row }
     const rowName = getRowName(row)
-    // the first row has all the images, the next ones only one
-    const imagesInRow = rowIndex === 0 ? count : 1
+    const rowExamples = examples[rowIndex] ?? []
     for (let index = 1; index <= count; index++) {
-      const withImage = rowIndex < rowsWithImages && index <= imagesInRow
-      const imageColumns = withImage
-        ? generateImageColumns({ index, rowName, langs, pictureType: pictureTypes[(index - 1) % pictureTypes.length] })
-        : generateEmptyImageColumns({ index, langs })
-      if (withImage) imageFileNames.push(imageColumns[ItemImageImportColumns.getFileNameColumn(index)])
-      Object.assign(rowUpdated, imageColumns)
+      const example = rowExamples[index - 1]
+      if (example) {
+        const fileName = `${toSafeFileName(rowName)}_${index}${path.extname(example.file)}`
+        imageFiles.push({ name: fileName, exampleFile: example.file })
+        const { pictureType } = example
+        Object.assign(rowUpdated, generateImageColumns({ index, rowName, langs, fileName, pictureType }))
+      } else {
+        Object.assign(rowUpdated, generateEmptyImageColumns({ index, langs }))
+      }
     }
     return rowUpdated
   })
-  return { rows: rowsUpdated, imageFileNames }
+  return { rows: rowsUpdated, imageFiles }
 }
 
 const writeTableToBuffer = async ({
@@ -123,21 +155,26 @@ export const sendTemplateZip = async ({
   tableFileName,
   fileFormat,
   rows,
-  imageFileNames,
+  imageFiles,
 }: {
   res: ExpressResponse
   zipFileName: string
   tableFileName: string
   fileFormat: string
   rows: Record<string, unknown>[]
-  imageFileNames: string[]
+  imageFiles: TemplateImageFile[]
 }): Promise<void> => {
   const tableContent = await writeTableToBuffer({ rows, fileFormat })
   const extension = getExtensionByFileFormat(fileFormat as Parameters<typeof getExtensionByFileFormat>[0])
   const folder = ItemImageImportColumns.imagesFolderName
   Response.sendFilesAsZip(res, zipFileName, [
     { name: `${tableFileName}.${extension}`, data: tableContent },
-    ...imageFileNames.map((name) => ({ name: `${folder}/${name}`, data: exampleImageContent })),
+    ...(await Promise.all(
+      imageFiles.map(async ({ name, exampleFile }) => ({
+        name: `${folder}/${name}`,
+        data: await fs.promises.readFile(path.join(exampleImagesFolder, exampleFile)),
+      }))
+    )),
     { name: 'README.txt', data: readmeContent },
   ])
 }

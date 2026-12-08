@@ -71,6 +71,15 @@ export class ItemImagesImportZip {
     return { filePath, fileFormat: tableFileFormatByExtension[FileUtils.getFileExtension(entryName).toLowerCase()] }
   }
 
+  /**
+   * Counts the image files (by extension) in the ZIP file, in any folder.
+   */
+  countImageFiles(): number {
+    return this.fileZip
+      .getEntryNames({ onlyFirstLevel: false })
+      .filter((name) => ItemImage.acceptedExtensions.includes(FileUtils.getFileExtension(name).toLowerCase())).length
+  }
+
   getImageEntryName(fileName: string): string | null {
     return (
       ItemImageImportColumns.getZipEntryNameCandidates(fileName).find((name) => this.fileZip.hasEntry(name)) ?? null

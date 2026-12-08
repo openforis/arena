@@ -1397,6 +1397,10 @@ Properti tambahan '${locationItemExtraDefName}' akan ditambahkan ke item.`,
     },
 
     importSummary: {
+      columnTypeImage: 'Gambar {{index}}',
+      imagesInfo:
+        '{{count}} file gambar ditemukan dalam file ZIP: gambar item akan diganti dengan gambar dari file (item dengan kolom gambar kosong tidak akan memiliki gambar).',
+      imagesInfoNoColumns: 'File ZIP tidak memiliki kolom gambar: gambar item akan dipertahankan.',
       columns: 'Kolom',
       columnTypeSummary: 'Tingkat {{level}} $t(categoryEdit.importSummary.columnType.{{type}})',
       columnTypeExtra: '$t(extraProp.label)',

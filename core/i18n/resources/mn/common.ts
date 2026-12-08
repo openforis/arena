@@ -1402,6 +1402,10 @@ $t(common.cantUndoWarning)`,
     },
 
     importSummary: {
+      columnTypeImage: 'Зураг {{index}}',
+      imagesInfo:
+        'ZIP файлд {{count}} зургийн файл олдлоо: зүйлсийн зургийг файлын зургаар солино (зургийн багана хоосон зүйлд зураг байхгүй болно).',
+      imagesInfoNoColumns: 'ZIP файлд зургийн багана байхгүй: зүйлсийн зургийг хадгална.',
       columns: 'Багана',
       columnTypeSummary: 'Түвшин {{level}} $t(categoryEdit.importSummary.columnType.{{type}})',
       columnTypeExtra: '$t(extraProp.label)',

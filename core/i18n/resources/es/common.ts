@@ -1299,6 +1299,10 @@ $t(common.appNameFull)
       selectItemFromPreviousLevel: 'Seleccione un elemento del nivel anterior',
     },
     importSummary: {
+      columnTypeImage: 'Imagen {{index}}',
+      imagesInfo:
+        '{{count}} archivos de imagen encontrados en el archivo ZIP: las imágenes de los elementos se reemplazarán por las del archivo (los elementos con las columnas de imagen vacías no tendrán imágenes).',
+      imagesInfoNoColumns: 'El archivo ZIP no tiene columnas de imagen: se conservarán las imágenes de los elementos.',
       columns: 'Columna',
       columnTypeSummary: 'Nivel {{level}} $t(categoryEdit.importSummary.columnType.{{type}})',
       columnTypeExtra: '$t(extraProp.label)',

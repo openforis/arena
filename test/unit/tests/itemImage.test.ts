@@ -109,6 +109,13 @@ describe('ItemImage', () => {
       { index: 1, fileName: 'a.png', pictureType: 'leaf', captions: { en: 'Leaf' }, credit: 'Me' },
       { index: 2, fileName: 'b.jpg' },
     ])
+    expect(
+      ItemImageImportColumns.groupColumnsByImageIndex(['code', 'image_2', 'image_1_type', 'image_1', 'image_10'])
+    ).toEqual([
+      { index: 1, columns: ['image_1_type', 'image_1'] },
+      { index: 2, columns: ['image_2'] },
+      { index: 10, columns: ['image_10'] },
+    ])
     expect(ItemImageImportColumns.isValidPictureType('leaf')).toBe(true)
     expect(ItemImageImportColumns.isValidPictureType('unknown')).toBe(false)
     expect(ItemImageImportColumns.getZipEntryNameCandidates('a.png')).toEqual(['images/a.png', 'a.png'])

@@ -172,11 +172,11 @@ export const exportTaxaImportTemplate = async ({
   const fileType = `TaxonomyImport${generic ? 'Generic' : ''}`
   const itemName = Taxonomy.getName(taxonomy)
   if (withImages) {
-    const { rows, imageFileNames } = ItemImagesImportTemplate.addImageColumns({
+    const { rows, imageFiles } = ItemImagesImportTemplate.addImageColumns({
       rows: templateData,
       count: generic ? ItemImage.maxCountDefault : ItemImage.getMaxCount(taxonomy),
       langs: Survey.getLanguages(Survey.getSurveyInfo(survey)) as string[],
-      pictureTypes: ItemImage.pictureTypesForTaxa,
+      examples: ItemImagesImportTemplate.exampleImages.taxa,
       getRowName: (row) => row.code as string,
     })
     const tableFileName = ExportFileNameGenerator.generate({ survey, fileType, itemName, fileFormat })
@@ -186,7 +186,7 @@ export const exportTaxaImportTemplate = async ({
       tableFileName: tableFileName.slice(0, tableFileName.lastIndexOf('.')),
       fileFormat,
       rows,
-      imageFileNames,
+      imageFiles,
     })
     return
   }

@@ -1492,6 +1492,10 @@ $t(common.cantUndoWarning)`,
     },
 
     importSummary: {
+      columnTypeImage: 'Изображение {{index}}',
+      imagesInfo:
+        'В ZIP-файле найдено файлов изображений: {{count}}. Изображения элементов будут заменены изображениями из файла (у элементов с пустыми столбцами изображений не будет изображений).',
+      imagesInfoNoColumns: 'В ZIP-файле нет столбцов изображений: изображения элементов будут сохранены.',
       columns: 'Столбец',
       columnTypeSummary: 'Уровень {{level}} $t(categoryEdit.importSummary.columnType.{{type}})',
       columnTypeExtra: '$t(extraProp.label)',
