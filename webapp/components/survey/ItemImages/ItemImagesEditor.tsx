@@ -56,7 +56,7 @@ const ItemImageEditor = (props: ItemImageEditorProps) => {
         image={image}
         onClick={onEnlarge}
         size={96}
-        title={`${image.name ? `${image.name} - ` : ''}${t('itemImages.enlarge')}`}
+        title={[image.name, t('itemImages.enlarge')].filter(Boolean).join(' - ')}
       />
       <div className="item-images-editor__image-props">
         <FormItem label="itemImages.pictureType">
