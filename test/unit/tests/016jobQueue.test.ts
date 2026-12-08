@@ -159,6 +159,7 @@ describe('JobQueue test', () => {
       userUuid: user1.uuid,
       surveyId: surveyId1,
       type: 'SurveyJob',
+      params: { surveyId: surveyId1 },
     })
   })
 
@@ -173,6 +174,7 @@ describe('JobQueue test', () => {
       userUuid: user1.uuid,
       surveyId: undefined,
       type: 'GlobalJob',
+      params: {},
     })
   })
 
