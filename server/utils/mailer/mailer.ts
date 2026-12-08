@@ -40,20 +40,22 @@ const emailProviders: Record<string, EmailProvider> = {
   [emailServices.amazonSES]: MailerAmazonSES,
 }
 
-const emailProvider = emailProviders[emailService]
+const emailProvider: EmailProvider | null = emailService ? emailProviders[emailService] : null
 
-if (!emailProvider) {
+if (!emailService) {
+  logger.warn('email service not configured (set EMAIL_SERVICE or SENDGRID_API_KEY): emails will not be sent')
+} else if (emailProvider) {
+  logger.debug(`using ${emailService} email service`)
+
+  if (typeof emailProvider.logTransportOptionsType === 'function') {
+    logger.debug(`using ${emailProvider.logTransportOptionsType()} email transport options`)
+  }
+
+  emailProvider.validateEnv({ from })
+  emailProvider.init?.()
+} else {
   throw new Error(`Invalid email service specified: ${emailService}`)
 }
-
-logger.debug(`using ${emailService} email service`)
-
-if (typeof emailProvider.logTransportOptionsType === 'function') {
-  logger.debug(`using ${emailProvider.logTransportOptionsType()} email transport options`)
-}
-
-emailProvider.validateEnv({ from })
-emailProvider.init?.()
 
 export const sendCustomEmail = async ({
   to = null,
@@ -71,6 +73,12 @@ export const sendCustomEmail = async ({
     const subjectTruncated =
       subject?.length > subjectTruncationLength ? subject.substring(0, subjectTruncationLength) + '...' : subject
     logMessageCommonPart = `email to ${recipientsCount} recipient(s) with subject ${subjectTruncated}`
+  }
+  if (!emailProvider) {
+    if (log) {
+      logger.debug(`email service not configured: ${logMessageCommonPart} not sent`)
+    }
+    return { accepted: [], rejected: [] }
   }
   if (log) {
     logger.debug(`sending ${logMessageCommonPart}`)
