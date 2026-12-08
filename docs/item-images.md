@@ -33,6 +33,8 @@ Web clients read the images with `GET /api/survey/:surveyId/file/:fileUuid` (aut
   (`SurveyManager.deleteUnusedSurveyFiles`): the referenced uuids are read from `props` and `props_draft` of the items
   and taxa.
 - Data entry of published surveys shows the published images (node ref data); the form preview the draft ones.
+- The mobile preview (Arena Mobile web build in an iframe) cannot call the API: it asks Arena for each image
+  (`itemImageRequest` message) and `MobilePreviewPanel` sends back the file as a Blob (`itemImage` message).
 - Category and taxonomy imports (CSV / Excel) keep the images of the items with the same codes: the images are not in
   the import files (`fetchItemImagesByCodes` in `categoryItemsUpdater.ts`, `taxonImagesByCode` in `taxonomyImportJob.ts`).
 - Imports from a ZIP file (see below) replace the images of every item with the ones in the file.
