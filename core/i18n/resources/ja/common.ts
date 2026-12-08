@@ -1282,6 +1282,8 @@ $t(common.appNameFull)
     creditPlaceholder: '撮影者、ライセンス...',
     delete: '画像を削除',
     deleteConfirm: 'この画像を削除しますか？',
+    download: '画像をダウンロード',
+    enlarge: 'クリックして拡大',
     errors: {
       formatNotSupported:
         'サポートされていない形式です：JPEG、PNG、WebP を使用してください（HEIC 写真は先に変換してください）',

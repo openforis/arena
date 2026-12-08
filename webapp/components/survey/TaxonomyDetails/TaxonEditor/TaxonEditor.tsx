@@ -218,6 +218,7 @@ export const TaxonEditor = (props: TaxonEditorProps) => {
           <ItemImagesEditor
             fileType={SurveyFile.SurveyFileType.taxonImage}
             images={form.images}
+            itemLabel={form.scientificName}
             maxCount={ItemImageUtils.getMaxCount(taxonomy)}
             onChange={(images) => updateForm((formPrev) => ({ ...formPrev, images }))}
             pictureTypes={ItemImageUtils.pictureTypesForTaxa}

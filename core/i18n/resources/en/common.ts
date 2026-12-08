@@ -1287,6 +1287,8 @@ $t(common.appNameFull)
     creditPlaceholder: 'Photographer, license...',
     delete: 'Delete image',
     deleteConfirm: 'Delete this image?',
+    download: 'Download image',
+    enlarge: 'Click to enlarge',
     errors: {
       formatNotSupported: 'Format not supported: use JPEG, PNG or WebP (HEIC photos must be converted first)',
       maxCountReached: 'Maximum number of images reached ({{maxCount}})',

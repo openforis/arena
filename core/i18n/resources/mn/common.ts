@@ -1288,6 +1288,8 @@ $t(common.appNameFull)
     creditPlaceholder: 'Гэрэл зурагчин, лиценз...',
     delete: 'Зураг устгах',
     deleteConfirm: 'Энэ зургийг устгах уу?',
+    download: 'Зураг татах',
+    enlarge: 'Томруулахын тулд дарна уу',
     errors: {
       formatNotSupported: 'Формат дэмжигдэхгүй: JPEG, PNG эсвэл WebP ашиглана уу (HEIC зургийг эхлээд хөрвүүлнэ үү)',
       maxCountReached: 'Зургийн дээд тоонд хүрсэн ({{maxCount}})',

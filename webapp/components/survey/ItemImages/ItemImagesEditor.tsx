@@ -9,13 +9,18 @@ import { useConfirm, useNotifyError } from '@webapp/components/hooks'
 import LabelsEditor from '@webapp/components/survey/LabelsEditor'
 import { useSurveyId } from '@webapp/store/survey'
 import { useI18nT } from '@webapp/store/system'
+import * as DomUtils from '@webapp/utils/domUtils'
 
+import { ItemImagesViewer } from './ItemImagesViewer'
 import { ItemImageThumbnail } from './ItemImageThumbnail'
 import { ItemImageUploadError, uploadItemImage } from './itemImageUploader'
+import { getSurveyFileObjectUrl } from './useSurveyFileObjectUrl'
 
 type ItemImagesEditorProps = {
   fileType: string // survey file type (categoryItemImage or taxonImage)
   images: ItemImage[]
+  // label of the category item / taxon, in the title of the image viewer
+  itemLabel?: string
   maxCount: number
   onChange: (images: ItemImage[]) => void
   pictureTypes: string[]
@@ -29,13 +34,15 @@ type ItemImageEditorProps = {
   count: number
   pictureTypes: string[]
   readOnly: boolean
+  onDownload: () => void
+  onEnlarge: () => void
   onUpdate: (image: ItemImage) => void
   onMove: (offset: number) => void
   onDelete: () => void
 }
 
 const ItemImageEditor = (props: ItemImageEditorProps) => {
-  const { image, index, count, pictureTypes, readOnly, onUpdate, onMove, onDelete } = props
+  const { image, index, count, pictureTypes, readOnly, onDownload, onEnlarge, onUpdate, onMove, onDelete } = props
   const t = useI18nT()
 
   const pictureTypeItems = pictureTypes.map((key) => ({ key, label: t(`itemImages.pictureTypes.${key}`) }))
@@ -44,7 +51,13 @@ const ItemImageEditor = (props: ItemImageEditorProps) => {
 
   return (
     <div className="item-images-editor__image">
-      <ItemImageThumbnail image={image} size={96} title={image.name} />
+      <ItemImageThumbnail
+        alt={image.name}
+        image={image}
+        onClick={onEnlarge}
+        size={96}
+        title={`${image.name ? `${image.name} - ` : ''}${t('itemImages.enlarge')}`}
+      />
       <div className="item-images-editor__image-props">
         <FormItem label="itemImages.pictureType">
           <Dropdown
@@ -73,25 +86,28 @@ const ItemImageEditor = (props: ItemImageEditorProps) => {
           />
         </FormItem>
       </div>
-      {!readOnly && (
-        <div className="item-images-editor__image-buttons">
-          <Button
-            disabled={index === 0}
-            iconName="arrowBack"
-            onClick={() => onMove(-1)}
-            title="itemImages.moveLeft"
-            variant="text"
-          />
-          <Button
-            disabled={index === count - 1}
-            iconName="arrowForward"
-            onClick={() => onMove(1)}
-            title="itemImages.moveRight"
-            variant="text"
-          />
-          <ButtonIconDelete onClick={onDelete} title="itemImages.delete" />
-        </div>
-      )}
+      <div className="item-images-editor__image-buttons">
+        <Button iconName="download" onClick={onDownload} title="itemImages.download" variant="text" />
+        {!readOnly && (
+          <>
+            <Button
+              disabled={index === 0}
+              iconName="arrowBack"
+              onClick={() => onMove(-1)}
+              title="itemImages.moveLeft"
+              variant="text"
+            />
+            <Button
+              disabled={index === count - 1}
+              iconName="arrowForward"
+              onClick={() => onMove(1)}
+              title="itemImages.moveRight"
+              variant="text"
+            />
+            <ButtonIconDelete onClick={onDelete} title="itemImages.delete" />
+          </>
+        )}
+      </div>
     </div>
   )
 }
@@ -100,7 +116,7 @@ const ItemImageEditor = (props: ItemImageEditorProps) => {
  * Editor of the images of a category item or taxon: add (click, drop or paste), reorder, delete and describe them.
  */
 export const ItemImagesEditor = (props: ItemImagesEditorProps) => {
-  const { fileType, images, maxCount, onChange, pictureTypes, quality, readOnly = false } = props
+  const { fileType, images, itemLabel, maxCount, onChange, pictureTypes, quality, readOnly = false } = props
 
   const t = useI18nT()
   const surveyId = useSurveyId()
@@ -109,6 +125,7 @@ export const ItemImagesEditor = (props: ItemImagesEditorProps) => {
   const inputRef = useRef<HTMLInputElement>(null)
   const [uploading, setUploading] = useState(false)
   const [dragOver, setDragOver] = useState(false)
+  const [viewerIndex, setViewerIndex] = useState<number | null>(null)
 
   const canAdd = !readOnly && !uploading && images.length < maxCount
 
@@ -156,6 +173,15 @@ export const ItemImagesEditor = (props: ItemImagesEditorProps) => {
     onChange(imagesUpdated)
   }
 
+  const downloadImage = (image: ItemImage) => async () => {
+    const url = await getSurveyFileObjectUrl({ surveyId, fileUuid: image.fileUuid })
+    if (url) {
+      DomUtils.downloadToFile(url, image.name ?? image.fileUuid)
+    } else {
+      notifyError({ key: 'itemImages.errors.readError' })
+    }
+  }
+
   const deleteImage = (index: number) => () =>
     confirm({
       key: 'itemImages.deleteConfirm',
@@ -176,6 +202,8 @@ export const ItemImagesEditor = (props: ItemImagesEditorProps) => {
           count={images.length}
           pictureTypes={pictureTypes}
           readOnly={readOnly}
+          onDownload={downloadImage(image)}
+          onEnlarge={() => setViewerIndex(index)}
           onUpdate={updateImage(index)}
           onMove={moveImage(index)}
           onDelete={deleteImage(index)}
@@ -214,6 +242,14 @@ export const ItemImagesEditor = (props: ItemImagesEditorProps) => {
           event.target.value = ''
         }}
       />
+      {viewerIndex !== null && (
+        <ItemImagesViewer
+          images={images}
+          initialIndex={viewerIndex}
+          itemLabel={itemLabel ?? ''}
+          onClose={() => setViewerIndex(null)}
+        />
+      )}
     </fieldset>
   )
 }

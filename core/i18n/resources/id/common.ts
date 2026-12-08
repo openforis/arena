@@ -1283,6 +1283,8 @@ $t(common.appNameFull)
     creditPlaceholder: 'Fotografer, lisensi...',
     delete: 'Hapus gambar',
     deleteConfirm: 'Hapus gambar ini?',
+    download: 'Unduh gambar',
+    enlarge: 'Klik untuk memperbesar',
     errors: {
       formatNotSupported:
         'Format tidak didukung: gunakan JPEG, PNG, atau WebP (foto HEIC harus dikonversi terlebih dahulu)',

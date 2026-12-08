@@ -20,8 +20,6 @@ type ItemImagesPreviewProps = {
   size?: number | null
 }
 
-const stopPropagation = (event: React.SyntheticEvent) => event.stopPropagation()
-
 // thumbnail of the main image of a category item / taxon: a click opens the viewer with all its images
 export const ItemImagesPreview = (props: ItemImagesPreviewProps) => {
   const { className, enlargeButton = false, item, itemLabel, placeholder = false, size = 28 } = props
@@ -64,17 +62,7 @@ export const ItemImagesPreview = (props: ItemImagesPreviewProps) => {
           title={viewerTitle}
         />
       )}
-      {viewerOpen && (
-        // the viewer is in a portal, but its React events bubble up to the item (e.g. a dropdown option): stop them
-        <span
-          role="presentation"
-          className="item-images-preview__viewer"
-          onClick={stopPropagation}
-          onKeyDown={stopPropagation}
-        >
-          <ItemImagesViewer images={images} itemLabel={itemLabel} onClose={() => setViewerOpen(false)} />
-        </span>
-      )}
+      {viewerOpen && <ItemImagesViewer images={images} itemLabel={itemLabel} onClose={() => setViewerOpen(false)} />}
     </>
   )
 }

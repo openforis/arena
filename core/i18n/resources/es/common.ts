@@ -1201,6 +1201,8 @@ $t(common.appNameFull)
     creditPlaceholder: 'Fotógrafo, licencia...',
     delete: 'Eliminar imagen',
     deleteConfirm: '¿Eliminar esta imagen?',
+    download: 'Descargar imagen',
+    enlarge: 'Haga clic para ampliar',
     errors: {
       formatNotSupported: 'Formato no admitido: use JPEG, PNG o WebP (las fotos HEIC deben convertirse primero)',
       maxCountReached: 'Número máximo de imágenes alcanzado ({{maxCount}})',

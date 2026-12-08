@@ -1376,6 +1376,8 @@ $t(common.appNameFull)
     creditPlaceholder: 'Фотограф, лицензия...',
     delete: 'Удалить изображение',
     deleteConfirm: 'Удалить это изображение?',
+    download: 'Скачать изображение',
+    enlarge: 'Нажмите, чтобы увеличить',
     errors: {
       formatNotSupported:
         'Формат не поддерживается: используйте JPEG, PNG или WebP (фото HEIC нужно сначала преобразовать)',

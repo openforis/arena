@@ -1305,6 +1305,8 @@ $t(common.appNameFull)
     creditPlaceholder: 'Photographe, licence...',
     delete: "Supprimer l'image",
     deleteConfirm: 'Supprimer cette image ?',
+    download: "Télécharger l'image",
+    enlarge: 'Cliquez pour agrandir',
     errors: {
       formatNotSupported:
         "Format non pris en charge : utilisez JPEG, PNG ou WebP (les photos HEIC doivent d'abord être converties)",

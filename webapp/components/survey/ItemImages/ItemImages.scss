@@ -91,6 +91,7 @@
 
     > .item-image-thumbnail {
       grid-area: thumbnail;
+      cursor: zoom-in;
     }
   }
 
@@ -207,7 +208,10 @@
     color: $colorOnSurfaceVariant;
   }
 
-  &__counter {
+  &__actions {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
     margin-left: auto;
   }
 }

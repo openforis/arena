@@ -30,6 +30,8 @@ WebP, or JPEG when the browser cannot encode WebP) with the quality of the list,
 `POST /api/survey/:surveyId/file`. The server (`SurveyService.insertSurveyFile`) checks the content (JPEG, PNG or WebP),
 the size (at most 1 MB after resize) and the survey files quota. The editor then saves the `images` prop of the item
 (category item prop update, with `ItemImage.cleanupImages`) or the taxon (taxon editor save).
+In the editor (`ItemImagesEditor`) a click on an image opens it in the viewer (`ItemImagesViewer`); the editor and the
+viewer can download the stored (resized) image.
 
 Web clients read the images with `GET /api/survey/:surveyId/file/:fileUuid` (auth token in the header, see
 `useSurveyFileObjectUrl`, which caches them for the session: files are immutable).

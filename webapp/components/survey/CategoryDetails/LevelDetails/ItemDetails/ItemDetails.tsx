@@ -216,6 +216,7 @@ const ItemDetails = (props: ItemDetailsProps) => {
             <ItemImagesEditor
               fileType={SurveyFile.SurveyFileType.categoryItemImage}
               images={itemImages}
+              itemLabel={CategoryItem.getLabelWithCode(lang)(item)}
               maxCount={ItemImageUtils.getMaxCount(category)}
               onChange={(images) => updateProp({ key: CategoryItem.keysProps.images, value: images })}
               pictureTypes={ItemImageUtils.pictureTypesForCategoryItems}

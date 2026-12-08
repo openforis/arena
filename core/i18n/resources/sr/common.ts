@@ -1333,6 +1333,8 @@ Ažuriranih: {{updatedCategories}}`,
     creditPlaceholder: 'Fotograf, licenca...',
     delete: 'Obriši sliku',
     deleteConfirm: 'Obrisati ovu sliku?',
+    download: 'Preuzmi sliku',
+    enlarge: 'Kliknite za uvećanje',
     errors: {
       formatNotSupported:
         'Format nije podržan: koristite JPEG, PNG ili WebP (HEIC fotografije prvo treba konvertovati)',
