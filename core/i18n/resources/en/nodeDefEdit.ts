@@ -266,7 +266,8 @@ This is perfect for hiding entire parts of a survey based on who is logged in (l
   },
   itemImagesDisplay: {
     label: 'Item images',
-    info: 'How the images associated to the category items / taxa are shown in data entry',
+    infoCategoryItems: 'How the images associated to the category items are shown in data entry',
+    infoTaxa: 'How the images associated to the taxa are shown in data entry',
     none: 'Hidden',
     thumbnails: 'Small thumbnails',
     tiles: 'Large tiles',

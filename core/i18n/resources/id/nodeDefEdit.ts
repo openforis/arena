@@ -269,7 +269,8 @@ Ini sangat cocok untuk menyembunyikan seluruh bagian survei berdasarkan siapa ya
   },
   itemImagesDisplay: {
     label: 'Gambar item',
-    info: 'Cara gambar item kategori / takson ditampilkan saat entri data',
+    infoCategoryItems: 'Cara gambar item kategori ditampilkan saat entri data',
+    infoTaxa: 'Cara gambar takson ditampilkan saat entri data',
     none: 'Disembunyikan',
     thumbnails: 'Gambar mini kecil',
     tiles: 'Ubin besar',

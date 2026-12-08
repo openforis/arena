@@ -271,7 +271,8 @@ Ex. this.region = nom_attribut_region
   },
   itemImagesDisplay: {
     label: 'Images des éléments',
-    info: 'Comment les images des éléments de catégorie / taxons sont affichées lors de la saisie des données',
+    infoCategoryItems: 'Comment les images des éléments de catégorie sont affichées lors de la saisie des données',
+    infoTaxa: 'Comment les images des taxons sont affichées lors de la saisie des données',
     none: 'Masquées',
     thumbnails: 'Petites vignettes',
     tiles: 'Grandes tuiles',

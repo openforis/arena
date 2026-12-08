@@ -270,7 +270,8 @@ Se as condições definidas forem atendidas, o campo pode ser editado. Caso cont
   },
   itemImagesDisplay: {
     label: 'Imagens dos itens',
-    info: 'Como as imagens dos itens de categoria / táxons são mostradas na entrada de dados',
+    infoCategoryItems: 'Como as imagens dos itens de categoria são mostradas na entrada de dados',
+    infoTaxa: 'Como as imagens dos táxons são mostradas na entrada de dados',
     none: 'Ocultas',
     thumbnails: 'Miniaturas pequenas',
     tiles: 'Blocos grandes',

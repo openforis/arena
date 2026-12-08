@@ -266,7 +266,8 @@ Ovo je idealno za skrivanje cijelih djelova istraživanja u zavisnosti od toga k
   },
   itemImagesDisplay: {
     label: 'Slike stavki',
-    info: 'Kako se slike stavki kategorije / taksona prikazuju pri unosu podataka',
+    infoCategoryItems: 'Kako se slike stavki kategorije prikazuju pri unosu podataka',
+    infoTaxa: 'Kako se slike taksona prikazuju pri unosu podataka',
     none: 'Sakrivene',
     thumbnails: 'Male sličice',
     tiles: 'Velike pločice',

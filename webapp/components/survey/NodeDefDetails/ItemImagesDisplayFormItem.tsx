@@ -35,8 +35,12 @@ export const ItemImagesDisplayFormItem = (props: ItemImagesDisplayFormItemProps)
       ? NodeDefLayout.itemImagesDisplayTypes.thumbnails
       : selected
 
+  const info = NodeDef.isCode(nodeDef)
+    ? 'nodeDefEdit:itemImagesDisplay.infoCategoryItems'
+    : 'nodeDefEdit:itemImagesDisplay.infoTaxa'
+
   return (
-    <FormItem label="nodeDefEdit:itemImagesDisplay.label" info="nodeDefEdit:itemImagesDisplay.info">
+    <FormItem label="nodeDefEdit:itemImagesDisplay.label" info={info}>
       <ButtonGroup
         disabled={readOnly}
         selectedItemKey={selectedItemKey}
