@@ -57,6 +57,18 @@ export default class TaxonomyImportJob extends Job {
     this.missingPublishedTaxaCodes = []
   }
 
+  // 2. delete old draft taxa (only if taxonomy is not published); images are not in the import file: keep them by code
+  async _deleteDraftTaxaKeepingImages() {
+    const { user, surveyId, taxonomyUuid, tx } = this
+    const taxa = await TaxonomyManager.fetchTaxaWithVernacularNames({ surveyId, taxonomyUuid, draft: true }, tx)
+    for (const taxon of taxa) {
+      const images = Taxon.getImages(taxon)
+      if (images.length > 0) this.taxonImagesByCode[Taxon.getCode(taxon)] = images
+    }
+    this.logDebug('delete old draft taxa')
+    await TaxonomyManager.deleteDraftTaxaByTaxonomyUuid(user, surveyId, taxonomyUuid, tx)
+  }
+
   async execute() {
     const { fileFormat, user, surveyId, taxonomyUuid, tx } = this
     // set in onStart when the file is passed by id (inputFileId)
@@ -78,15 +90,7 @@ export default class TaxonomyImportJob extends Job {
     this.taxonomy = await TaxonomyManager.fetchTaxonomyByUuid(surveyId, taxonomyUuid, true, false, tx)
 
     if (!Taxonomy.isPublished(this.taxonomy)) {
-      // images are not in the import file: keep the ones of the taxa with the same code
-      const taxa = await TaxonomyManager.fetchTaxaWithVernacularNames({ surveyId, taxonomyUuid, draft: true }, tx)
-      for (const taxon of taxa) {
-        const images = Taxon.getImages(taxon)
-        if (images.length > 0) this.taxonImagesByCode[Taxon.getCode(taxon)] = images
-      }
-      // 2. delete old draft taxa (only if taxonomy is not published)
-      this.logDebug('delete old draft taxa')
-      await TaxonomyManager.deleteDraftTaxaByTaxonomyUuid(user, surveyId, taxonomyUuid, tx)
+      await this._deleteDraftTaxaKeepingImages()
     }
 
     // 3. start CSV row parsing

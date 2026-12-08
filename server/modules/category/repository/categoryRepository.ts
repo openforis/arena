@@ -982,7 +982,7 @@ export const deleteItemLabels = (surveyId: number, langCode: string, client: DbC
   deleteSurveySchemaTableProp(surveyId, 'category_item', ['labels', langCode], client)
 
 // file uuids of the images of the items (published and draft props), used to delete the unused image files
-export const fetchItemImageFileUuids = async ({ surveyId }: { surveyId: number }, client: DbClient = db) => {
+export const fetchItemImageFileUuids = ({ surveyId }: { surveyId: number }, client: DbClient = db) => {
   const schema = Schemata.getSchemaSurvey(surveyId)
   return client.map(
     `

@@ -1080,7 +1080,7 @@ export const deleteDraftTaxaByTaxonomyUuid = (surveyId: number, taxonomyUuid: st
   )
 
 // file uuids of the images of the taxa (published and draft props), used to delete the unused image files
-export const fetchTaxonImageFileUuids = async ({ surveyId }: { surveyId: number }, client: DbClient = db) => {
+export const fetchTaxonImageFileUuids = ({ surveyId }: { surveyId: number }, client: DbClient = db) => {
   const schema = Schemata.getSchemaSurvey(surveyId)
   return client.map(
     `

@@ -27,26 +27,16 @@ export const ItemImageThumbnail = (props: ItemImageThumbnailProps) => {
   const classNameFull = classNames('item-image-thumbnail', className, { clickable: !!onClick })
 
   if (onClick) {
-    // a span (not a button): the thumbnail can be inside a button (e.g. a code attribute checkbox)
-    const onActivate = (event: React.MouseEvent | React.KeyboardEvent) => {
+    // must not be inside another button; the click must not reach the item (e.g. a dropdown option)
+    const onButtonClick = (event: React.MouseEvent) => {
       event.preventDefault()
       event.stopPropagation()
-      onClick(event as React.MouseEvent)
+      onClick(event)
     }
     return (
-      <span
-        role="button"
-        tabIndex={0}
-        className={classNameFull}
-        style={style}
-        title={title}
-        onClick={onActivate}
-        onKeyDown={(event) => {
-          if (event.key === 'Enter' || event.key === ' ') onActivate(event)
-        }}
-      >
+      <button type="button" className={classNameFull} style={style} title={title} onClick={onButtonClick}>
         {content}
-      </span>
+      </button>
     )
   }
   return (

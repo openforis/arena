@@ -18,11 +18,11 @@ type NodeDefTaxonAutocompleteItemRendererProps = {
   onMouseDown?: (...args: any[]) => any
 }
 
-const NodeDefTaxonAutocompleteItemWithImageRenderer = (props: NodeDefTaxonAutocompleteItemRendererProps) => (
+const NodeDefTaxonAutocompleteItemWithImageRenderer = (props: Readonly<NodeDefTaxonAutocompleteItemRendererProps>) => (
   <NodeDefTaxonAutocompleteItemRenderer {...props} imagesVisible />
 )
 
-function NodeDefTaxonAutocompleteItemRenderer(props: NodeDefTaxonAutocompleteItemRendererProps) {
+function NodeDefTaxonAutocompleteItemRenderer(props: Readonly<NodeDefTaxonAutocompleteItemRendererProps>) {
   const { imagesVisible = false, item: taxon, onKeyDown, onMouseDown } = props
   const images = imagesVisible ? Taxon.getImages(taxon) : []
 

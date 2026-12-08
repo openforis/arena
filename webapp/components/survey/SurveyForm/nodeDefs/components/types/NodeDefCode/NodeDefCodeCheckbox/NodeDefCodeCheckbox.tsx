@@ -2,6 +2,7 @@ import classNames from 'classnames'
 
 import { ArrayUtils } from '@core/arrayUtils'
 import * as CategoryItem from '@core/survey/categoryItem'
+import * as ItemImageUtils from '@core/survey/itemImage'
 import * as NodeDefLayout from '@core/survey/nodeDefLayout'
 import { ItemImagesPreview } from '@webapp/components/survey/ItemImages'
 import { useI18n } from '@webapp/store/system'
@@ -54,11 +55,11 @@ const NodeDefCodeCheckbox = (props: NodeDefCodeCheckboxProps) => {
             const itemLabel = itemLabelFunction(item)
             const tiles = imagesDisplay === NodeDefLayout.itemImagesDisplayTypes.tiles
             const imagesVisible = imagesDisplay !== NodeDefLayout.itemImagesDisplayTypes.none
-            return (
+            const checkboxButton = (
               <button
                 key={CategoryItem.getUuid(item)}
                 type="button"
-                className={classNames('btn btn-s code-checkbox-btn deselectable', { active: selected, tile: tiles })}
+                className={classNames('btn btn-s code-checkbox-btn deselectable', { active: selected })}
                 aria-disabled={disabled}
                 disabled={disabled}
                 onClick={() => {
@@ -66,16 +67,16 @@ const NodeDefCodeCheckbox = (props: NodeDefCodeCheckboxProps) => {
                   else onItemAdd(item)
                 }}
               >
-                {imagesVisible && (
-                  <ItemImagesPreview
-                    className="code-checkbox-btn__image"
-                    item={item}
-                    itemLabel={itemLabel}
-                    size={tiles ? 96 : 24}
-                  />
-                )}
-                <span className="code-checkbox-btn__label">{itemLabel}</span>
+                {itemLabel}
               </button>
+            )
+            if (!imagesVisible || ItemImageUtils.getImages(item).length === 0) return checkboxButton
+            // the image (a button opening the viewer) next to the checkbox button, not inside it
+            return (
+              <span key={CategoryItem.getUuid(item)} className={classNames('code-checkbox-item', { tile: tiles })}>
+                <ItemImagesPreview item={item} itemLabel={itemLabel} size={tiles ? 96 : 24} />
+                {checkboxButton}
+              </span>
             )
           })}
     </div>

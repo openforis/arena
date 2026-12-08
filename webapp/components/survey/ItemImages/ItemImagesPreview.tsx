@@ -36,8 +36,13 @@ export const ItemImagesPreview = (props: ItemImagesPreviewProps) => {
         title={t('itemImages.viewerTitle', { item: itemLabel })}
       />
       {viewerOpen && (
-        // the viewer is in a portal, but its React events bubble up to the item (e.g. a checkbox button): stop them
-        <span className="item-images-preview__viewer" onClick={stopPropagation} onKeyDown={stopPropagation}>
+        // the viewer is in a portal, but its React events bubble up to the item (e.g. a dropdown option): stop them
+        <span
+          role="presentation"
+          className="item-images-preview__viewer"
+          onClick={stopPropagation}
+          onKeyDown={stopPropagation}
+        >
           <ItemImagesViewer images={images} itemLabel={itemLabel} onClose={() => setViewerOpen(false)} />
         </span>
       )}
