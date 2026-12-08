@@ -117,6 +117,9 @@ USE_HTTPS=false
 
 ## Set to true to disable activity logging
 # ACTIVITY_LOG_DISABLED=false
+## Categories of activities to log, comma separated (all if not set): survey, category, taxonomy, record,
+## recordData (node creations, value updates and deletions: by far the largest part of the activity log), user, analysis
+# ACTIVITY_LOG_CATEGORIES=survey,category,taxonomy,record,user,analysis
 
 ## Set to true to enable experimental features
 # EXPERIMENTAL_FEATURES=false
