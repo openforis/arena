@@ -10,7 +10,7 @@ import * as ItemImageImportColumns from '@core/survey/itemImageImportColumns'
 import * as FlatDataWriter from '@server/utils/file/flatDataWriter'
 import * as Response from '@server/utils/response'
 
-// example images (drawings) of the import templates, read from the server folder (copied in the Docker image too)
+// example photos of the import templates (public domain / CC0, see SOURCES.md there), read from the server folder (copied in the Docker image too)
 const exampleImagesFolder = path.join(
   ProcessEnv.arenaRoot ?? process.cwd(),
   'server',
@@ -20,23 +20,23 @@ const exampleImagesFolder = path.join(
   'itemImagesTemplateExamples'
 )
 
-export type TemplateExampleImage = { file: string; pictureType: string }
+export type TemplateExampleImage = { file: string; pictureType: string; credit: string }
 
 // example images by template row (the first rows only)
 export const exampleImages: Record<'categoryItems' | 'taxa', TemplateExampleImage[][]> = {
   categoryItems: [
     [
-      { file: 'forest.jpg', pictureType: ItemImage.pictureTypes.general },
-      { file: 'bark.jpg', pictureType: ItemImage.pictureTypes.detail },
+      { file: 'forest.jpg', pictureType: ItemImage.pictureTypes.general, credit: 'W.carter (CC0)' },
+      { file: 'bark.jpg', pictureType: ItemImage.pictureTypes.detail, credit: 'Titus Tscharntke (public domain)' },
     ],
-    [{ file: 'grassland.jpg', pictureType: ItemImage.pictureTypes.general }],
+    [{ file: 'grassland.jpg', pictureType: ItemImage.pictureTypes.general, credit: 'Yoshi Canopus (CC0)' }],
   ],
   taxa: [
     [
-      { file: 'acacia.jpg', pictureType: ItemImage.pictureTypes.wholePlant },
-      { file: 'leaf.jpg', pictureType: ItemImage.pictureTypes.leaf },
+      { file: 'acacia.jpg', pictureType: ItemImage.pictureTypes.wholePlant, credit: 'Javier martin (public domain)' },
+      { file: 'leaf.jpg', pictureType: ItemImage.pictureTypes.leaf, credit: 'JHenryW (CC0)' },
     ],
-    [{ file: 'ceiba.jpg', pictureType: ItemImage.pictureTypes.wholePlant }],
+    [{ file: 'ceiba.jpg', pictureType: ItemImage.pictureTypes.wholePlant, credit: 'prodewald (CC0)' }],
   ],
 }
 
@@ -64,19 +64,21 @@ const generateImageColumns = ({
   langs,
   fileName,
   pictureType,
+  credit,
 }: {
   index: number
   rowName: string
   langs: string[]
   fileName: string
   pictureType: string
+  credit: string
 }): Record<string, string> => ({
   [ItemImageImportColumns.getFileNameColumn(index)]: fileName,
   [ItemImageImportColumns.getTypeColumn(index)]: pictureType,
   ...Object.fromEntries(
     langs.map((lang) => [ItemImageImportColumns.getCaptionColumn(index, lang), `${rowName} - image ${index} (${lang})`])
   ),
-  [ItemImageImportColumns.getCreditColumn(index)]: 'Author name',
+  [ItemImageImportColumns.getCreditColumn(index)]: credit,
 })
 
 const generateEmptyImageColumns = ({ index, langs }: { index: number; langs: string[] }): Record<string, string> =>
@@ -115,8 +117,8 @@ export const addImageColumns = ({
       if (example) {
         const fileName = `${toSafeFileName(rowName)}_${index}${path.extname(example.file)}`
         imageFiles.push({ name: fileName, exampleFile: example.file })
-        const { pictureType } = example
-        Object.assign(rowUpdated, generateImageColumns({ index, rowName, langs, fileName, pictureType }))
+        const { pictureType, credit } = example
+        Object.assign(rowUpdated, generateImageColumns({ index, rowName, langs, fileName, pictureType, credit }))
       } else {
         Object.assign(rowUpdated, generateEmptyImageColumns({ index, langs }))
       }

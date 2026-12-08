@@ -8,7 +8,9 @@ import type { ArenaApi } from '../fixtures/arenaApi'
 import { category, taxonomy } from '../fixtures/seed/sampleSurveyModel'
 import { waitForJobEnd } from '../helpers/publish'
 
-type ImageRow = { images: { fileUuid: string; name: string; pictureType?: string; captions?: object }[] }
+type ImageRow = {
+  images: { fileUuid: string; name: string; pictureType?: string; captions?: object; credit?: string }[]
+}
 
 const fetchUuidByName = (survey: TestSurvey, table: string, name: string): Promise<string> =>
   DB.one(
@@ -83,6 +85,8 @@ test.describe('Category item and taxon images import (ZIP)', () => {
         .map((image) => image.pictureType)
         .sort()
     ).toEqual(['leaf', 'wholePlant', 'wholePlant'])
+    // the template credits the authors of the example photos
+    expect(rows.flatMap((row) => row.images).map((image) => image.credit)).toContain('prodewald (CC0)')
     await expect(page.locator('.taxonomy__taxon-scientific-name .item-image-thumbnail img').first()).toBeVisible()
   })
 })

@@ -51,7 +51,8 @@ such a ZIP file (`itemImagesImportTemplate.ts`): table with the image columns, e
 - The image columns are recognized only in ZIP files: in CSV / Excel imports they are still extra properties.
 - The category import summary lists the image columns (one row per image) and the number of image files in the ZIP file
   (`imageColumns`, `imageFilesCount` in the summary).
-- The template example images are drawings in `server/modules/survey/manager/itemImagesTemplateExamples`.
+- The template example images are public domain / CC0 photos in `server/modules/survey/manager/itemImagesTemplateExamples`
+  (sources and authors in its `SOURCES.md`, authors also in the credit column of the templates).
 - The browser resizes the images in the ZIP file before the upload, with the quality of the list
   (`prepareItemImagesImportZip`), keeping the entry names.
 - The server extracts the table file into a temp file and reads the images from the ZIP file (`ItemImagesImportZip`),
