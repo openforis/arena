@@ -3,6 +3,7 @@ import { JobRepository, JobRow, WebSocketEvent, WebSocketServer } from '@openfor
 
 import * as Log from '@server/log/log'
 
+import { toStoredJobParams } from './jobParams'
 import * as JobThreadExecutor from './jobThreadExecutor'
 import { jobRowToSummary } from './jobUtils'
 
@@ -42,6 +43,7 @@ type JobQueueConfig = {
 
 interface Logger {
   debug(msg: string): void
+  warn(msg: string): void
   error(msg: string): void
 }
 
@@ -549,12 +551,19 @@ export class JobQueue {
     }
     this._jobUuidsByUserUuid[userUuid].add(uuid)
 
+    const { storedParams, unsafePaths } = toStoredJobParams(params)
+    if (unsafePaths.length > 0) {
+      // such a job could not be rebuilt from its stored params by a job worker process
+      this._logger.warn(`job ${type} (${uuid}) params not JSON serializable: ${unsafePaths.join(', ')}`)
+    }
     // Fire-and-forget: makes the job pollable from any dyno via JobManager.getJobSummary/getActiveJobSummary.
     // Stashed on jobInfo so _startNextJobInternal can await it before this job's first status/
     // progress write - see the comment there for why that matters.
-    jobInfo.persistPromise = JobRepository.insert({ uuid, userUuid, surveyId, type }).catch((error) => {
-      this._logger.error(`error persisting job ${uuid}: ${error}`)
-    })
+    jobInfo.persistPromise = JobRepository.insert({ uuid, userUuid, surveyId, type, params: storedParams }).catch(
+      (error) => {
+        this._logger.error(`error persisting job ${uuid}: ${error}`)
+      }
+    )
 
     this._startNextJob()
   }

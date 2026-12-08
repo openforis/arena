@@ -91,6 +91,31 @@ New env variable `JOB_RUNNER`:
 `external` requires shared file storage (see [Files](#files)) and at least one job worker process: the web process logs
 an error at boot if no worker has sent a heartbeat for a while (see [Worker liveness](#worker-liveness)).
 
+### Swappable queue backend
+
+The queue technology is kept behind two small interfaces, so that it can later be replaced (e.g. by BullMQ on Redis)
+without touching the jobs, the API or the webapp:
+
+- **`JobDispatcher`** (web side), the only thing `JobManager` calls: `enqueue(job)`, `cancelByUuid(jobUuid)`,
+  `cancelByUserUuid(userUuid)`, `getJobSummary(jobUuid)`, `getActiveJobSummary(userUuid)`. Implementations:
+  `InProcessJobDispatcher` (today's `JobQueue`), `DbJobDispatcher` (`external` mode); a `BullMqJobDispatcher` would add
+  the job to a BullMQ queue instead of claiming it from the DB.
+- **`JobSource`** (worker side): `start(onJob)`, `stop()`; it hands a claimed job (`uuid`, `type`, `params`,
+  `userUuid`, `surveyId`) to the worker, which runs it with the shared execution code. Implementations: `DbJobSource`
+  (claim query, `jobEnqueued` wake-up, poll); a BullMQ `Worker` would be another one.
+
+What stays the same whatever the backend:
+
+- the `job` table is the record of every job (status, progress, summary, result) read by the Jobs Monitor and by the
+  summary endpoints: a backend only decides which job runs where and when;
+- job params are plain JSON (already required by BullMQ job data), with the user referenced by `user_uuid`;
+- job input and output files are in the shared storage, referenced by id;
+- progress and cancel go through `ClusterBus`, not through the backend.
+
+Moving to BullMQ would mean writing the two implementations and mapping the queue rules: global jobs and one job per
+user / survey need BullMQ groups (BullMQ Pro) or a per-group concurrency of 1, which are not equivalent to the claim
+query below and should be checked then.
+
 ### Job worker entry point
 
 - New webpack entry `server/jobWorker.ts` → `dist/jobWorker.js`, next to `server.ts` and `jobThread.ts`.
@@ -252,9 +277,10 @@ a worker. The schedulers that only touch the DB keep running in the web process.
 **arena**
 
 - `server/jobWorker.ts` (entry point) and its webpack entry.
-- `JobManager`: in `external` mode, `enqueueJob` inserts the row with params and publishes `jobEnqueued`; reads
-  summaries from the DB; cancels pending jobs with `cancelPending`.
-- `JobQueue`: a source of jobs (in-memory queue, or DB claims), sharing the execution code.
+- `JobDispatcher` / `JobSource` interfaces (see [Swappable queue backend](#swappable-queue-backend)); `JobManager`
+  delegates to the dispatcher of the configured run mode. In `external` mode the dispatcher inserts the row with params
+  and publishes `jobEnqueued`, reads summaries from the DB and cancels pending jobs with `cancelPending`.
+- `JobQueue`: execution code shared by the in-process dispatcher and the worker's job source.
 - Job params audit (JSON-serializable), user loaded from `user_uuid`.
 - Files: job inputs as `fileId`s, job outputs in the temp storage, download routes reading from it.
 - Jobs Monitor: workers list, "no worker alive" warning.
@@ -293,6 +319,7 @@ let the workers drain the queue first, otherwise `StaleJobsCleanup` fails them a
 - **Job queue library on PostgreSQL** (pg-boss, Graphile Worker): mature claiming, retries and scheduling, but the
   per-user / per-survey / global rules, the progress and summary, the cancel and the Jobs Monitor would still be ours,
   and we would have two job tables to keep in sync. The claim query above covers what we need.
-- **Redis queue** (BullMQ): adds a service to operate, for a load (a few jobs per minute) that PostgreSQL handles.
+- **Redis queue** (BullMQ): adds a service to operate, for a load (a few jobs per minute) that PostgreSQL handles. Kept
+  possible for later through the [swappable queue backend](#swappable-queue-backend).
 - **Keep jobs in the web process, run them on its main thread** (no worker threads): saves the thread overhead but a
   CPU-heavy step blocks requests and a job crash takes down the instance: the opposite of the goal.
