@@ -52,7 +52,7 @@ const NodeDefCodeDropdown = (props: NodeDefCodeDropdownProps) => {
   const renderLabelWithImage = ({ data }) => (
     <span className="survey-form__node-def-code-option">
       <ItemImagesPreview item={data} itemLabel={data.label} size={22} />
-      <LabelWithTooltip label={data.label} />
+      <LabelWithTooltip className="dropdown-option__label" label={data.label} />
     </span>
   )
 
