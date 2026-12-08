@@ -155,6 +155,7 @@ const NodeDefCode = (props: NodeDefCodeProps) => {
       imagesDisplay={imagesDisplay}
       itemLabelFunction={itemLabelFunction}
       items={items}
+      multiple={NodeDef.isMultiple(nodeDef)}
       onItemAdd={onItemAdd}
       onItemRemove={onItemRemove}
       readOnly={readOnly}

@@ -4,8 +4,9 @@ import { ArrayUtils } from '@core/arrayUtils'
 import * as CategoryItem from '@core/survey/categoryItem'
 import * as ItemImageUtils from '@core/survey/itemImage'
 import * as NodeDefLayout from '@core/survey/nodeDefLayout'
-import { ItemImagesPreview } from '@webapp/components/survey/ItemImages'
 import { useI18n } from '@webapp/store/system'
+
+import { CodeItemChoiceList } from './CodeItemChoiceList'
 
 type NodeDefCodeCheckboxProps = {
   canEditRecord?: boolean
@@ -13,6 +14,7 @@ type NodeDefCodeCheckboxProps = {
   itemLabelFunction: (...args: any[]) => any
   imagesDisplay?: string
   items?: Record<string, any>[]
+  multiple?: boolean
   onItemAdd: (...args: any[]) => any
   onItemRemove: (...args: any[]) => any
   readOnly?: boolean
@@ -26,6 +28,7 @@ const NodeDefCodeCheckbox = (props: NodeDefCodeCheckboxProps) => {
     imagesDisplay = NodeDefLayout.itemImagesDisplayTypes.none,
     itemLabelFunction,
     items = [],
+    multiple = false,
     onItemAdd,
     onItemRemove,
     readOnly = false,
@@ -35,6 +38,28 @@ const NodeDefCodeCheckbox = (props: NodeDefCodeCheckboxProps) => {
   const i18n = useI18n()
 
   const disabled = edit || !canEditRecord || readOnly
+
+  const withImages =
+    !edit &&
+    imagesDisplay !== NodeDefLayout.itemImagesDisplayTypes.none &&
+    items.some((item) => ItemImageUtils.getImages(item).length > 0)
+
+  if (withImages) {
+    return (
+      <div className="survey-form__node-def-code">
+        <CodeItemChoiceList
+          disabled={disabled}
+          imagesDisplay={imagesDisplay}
+          itemLabelFunction={itemLabelFunction}
+          items={items}
+          multiple={multiple}
+          onItemAdd={onItemAdd}
+          onItemRemove={onItemRemove}
+          selectedItems={selectedItems}
+        />
+      </div>
+    )
+  }
 
   return (
     <div className="survey-form__node-def-code">
@@ -52,10 +77,7 @@ const NodeDefCodeCheckbox = (props: NodeDefCodeCheckboxProps) => {
           ))
         : items.map((item) => {
             const selected = selectedItems.some(CategoryItem.isEqual(item))
-            const itemLabel = itemLabelFunction(item)
-            const tiles = imagesDisplay === NodeDefLayout.itemImagesDisplayTypes.tiles
-            const imagesVisible = imagesDisplay !== NodeDefLayout.itemImagesDisplayTypes.none
-            const checkboxButton = (
+            return (
               <button
                 key={CategoryItem.getUuid(item)}
                 type="button"
@@ -67,16 +89,8 @@ const NodeDefCodeCheckbox = (props: NodeDefCodeCheckboxProps) => {
                   else onItemAdd(item)
                 }}
               >
-                {itemLabel}
+                {itemLabelFunction(item)}
               </button>
-            )
-            if (!imagesVisible || ItemImageUtils.getImages(item).length === 0) return checkboxButton
-            // the image (a button opening the viewer) next to the checkbox button, not inside it
-            return (
-              <span key={CategoryItem.getUuid(item)} className={classNames('code-checkbox-item', { tile: tiles })}>
-                <ItemImagesPreview item={item} itemLabel={itemLabel} size={tiles ? 96 : 24} />
-                {checkboxButton}
-              </span>
             )
           })}
     </div>

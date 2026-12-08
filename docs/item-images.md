@@ -15,6 +15,11 @@ shown during data entry in Arena and Arena Mobile.
   and `maxCount` (images per item, default 2, at most 5).
 - Display in data entry: `itemImagesDisplay` layout prop of code and taxon node defs (`none`, `thumbnails` (default),
   `tiles`, only for code attributes rendered as checkboxes).
+- Code attributes rendered as checkboxes, when some items have images (`CodeItemChoiceList`): every item is a bordered
+  selectable box with the radio button / checkbox, the image and the label, so that it is clear which item an image
+  belongs to; `thumbnails`: a list (an empty box for the items without images keeps the labels aligned); `tiles`: a grid
+  of cards with the image on top (an "enlarge" button opens the viewer) and the radio button / checkbox with the label
+  below. Thumbnails show the number of images of the item when more than one.
 
 ## Upload
 
