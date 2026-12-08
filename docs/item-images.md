@@ -20,6 +20,8 @@ shown during data entry in Arena and Arena Mobile.
   belongs to; `thumbnails`: a list (an empty box for the items without images keeps the labels aligned); `tiles`: a grid
   of cards with the image on top (an "enlarge" button opens the viewer) and the radio button / checkbox with the label
   below. Thumbnails show the number of images of the item when more than one.
+- Taxon attributes (`NodeDefTaxon`): the selected taxon's image (96 px) is next to the code / name fields, or below
+  them when the attribute is too narrow; 24 px in table cells.
 
 ## Upload
 

@@ -9,6 +9,7 @@ import * as A from '@core/arena'
 import * as Node from '@core/record/node'
 import * as NodeRefData from '@core/record/nodeRefData'
 import * as StringUtils from '@core/stringUtils'
+import * as ItemImageUtils from '@core/survey/itemImage'
 import * as NodeDef from '@core/survey/nodeDef'
 import * as NodeDefLayout from '@core/survey/nodeDefLayout'
 import * as Taxon from '@core/survey/taxon'
@@ -148,58 +149,73 @@ const NodeDefTaxon = (props: NodeDefTaxonProps) => {
   const isTableBody = renderType === NodeDefLayout.renderType.tableBody
   const imagesVisible =
     !edit && NodeDefLayout.getItemImagesDisplay(surveyCycleKey)(nodeDef) !== NodeDefLayout.itemImagesDisplayTypes.none
+  const withImage = imagesVisible && !!taxonRefData && ItemImageUtils.getImages(taxonRefData).length > 0
   const className = isTableBody
     ? 'survey-form__node-def-table-cell-taxon survey-form__node-def-table-cell-composite'
     : 'survey-form__node-def-taxon'
 
+  // eslint-disable-next-line react-hooks/refs -- refs are read while rendering the fields (pre-existing)
+  const fields = visibleFields.map((field) => {
+    const inputField = (
+      <NodeDefTaxonInputField
+        id={TestId.surveyForm.taxonField(NodeDef.getName(nodeDef), field)}
+        key={field}
+        surveyId={surveyId}
+        nodeDef={nodeDef}
+        parentNode={parentNode}
+        edit={edit}
+        entryDataQuery={entryDataQuery}
+        draft={draft}
+        canEditRecord={canEditRecord}
+        readOnly={readOnly}
+        field={field}
+        selection={selection}
+        onChangeTaxon={onChangeTaxon}
+        onChangeSelectionField={onChangeSelectionField}
+        autocompleteSourceElement={isTableBody ? elementRef.current : null}
+      />
+    )
+
+    if (isTableBody) {
+      return (
+        <div key={field} style={{ flex: NodeDefUIProps.getTableColumnFlex(field)(nodeDef) }}>
+          {inputField}
+        </div>
+      )
+    }
+    const fieldLabelKey =
+      (field === vernacularName ? NodeDef.getVernacularNameLabel(lang)(nodeDef) : null) ||
+      `surveyForm:nodeDefTaxon.${field}`
+    return (
+      <FormItem key={field} label={fieldLabelKey}>
+        {inputField}
+      </FormItem>
+    )
+  })
+
+  const image = withImage && (
+    <ItemImagesPreview
+      className="survey-form__node-def-taxon-image"
+      item={taxonRefData}
+      itemLabel={Taxon.getScientificName(taxonRefData)}
+      size={isTableBody ? 24 : 96}
+    />
+  )
+
+  if (withImage && !isTableBody) {
+    // the image wraps below the fields when the attribute is too narrow
+    return (
+      <div className="survey-form__node-def-taxon with-image" ref={elementRef}>
+        <div className="survey-form__node-def-taxon-fields">{fields}</div>
+        {image}
+      </div>
+    )
+  }
+
   return (
     <div className={className} ref={elementRef}>
-      {/* eslint-disable-next-line react-hooks/refs -- refs are read while rendering the fields (pre-existing) */}
-      {visibleFields.map((field) => {
-        const inputField = (
-          <NodeDefTaxonInputField
-            id={TestId.surveyForm.taxonField(NodeDef.getName(nodeDef), field)}
-            key={field}
-            surveyId={surveyId}
-            nodeDef={nodeDef}
-            parentNode={parentNode}
-            edit={edit}
-            entryDataQuery={entryDataQuery}
-            draft={draft}
-            canEditRecord={canEditRecord}
-            readOnly={readOnly}
-            field={field}
-            selection={selection}
-            onChangeTaxon={onChangeTaxon}
-            onChangeSelectionField={onChangeSelectionField}
-            autocompleteSourceElement={isTableBody ? elementRef.current : null}
-          />
-        )
-
-        if (isTableBody) {
-          return (
-            <div key={field} style={{ flex: NodeDefUIProps.getTableColumnFlex(field)(nodeDef) }}>
-              {inputField}
-            </div>
-          )
-        }
-        const fieldLabelKey =
-          (field === vernacularName ? NodeDef.getVernacularNameLabel(lang)(nodeDef) : null) ||
-          `surveyForm:nodeDefTaxon.${field}`
-        return (
-          <FormItem key={field} label={fieldLabelKey}>
-            {inputField}
-          </FormItem>
-        )
-      })}
-      {imagesVisible && taxonRefData && (
-        <ItemImagesPreview
-          className="survey-form__node-def-taxon-image"
-          item={taxonRefData}
-          itemLabel={Taxon.getScientificName(taxonRefData)}
-          size={isTableBody ? 24 : 48}
-        />
-      )}
+      {fields}
+      {image}
     </div>
   )
 }
