@@ -11,11 +11,14 @@ import * as CategoryImportSummary from '@core/survey/categoryImportSummary'
 import * as CategoryLevel from '@core/survey/categoryLevel'
 import { type ExtraPropDataType, ExtraPropDef, type ExtraPropDefItems } from '@core/survey/extraPropDef'
 import type { ItemImage } from '@core/survey/itemImage'
+import * as ItemImageUtils from '@core/survey/itemImage'
 import * as Survey from '@core/survey/survey'
+import * as SurveyFile from '@core/survey/surveyFile'
 import * as Validation from '@core/validation/validation'
 import * as ValidationResult from '@core/validation/validationResult'
 import Job from '@server/job/job'
 import * as ActivityLogManager from '@server/modules/activityLog/manager/activityLogManager'
+import { ItemImagesImporter, ItemImagesImportZip } from '@server/modules/survey/manager/itemImagesImporter'
 import * as SurveyManager from '@server/modules/survey/manager/surveyManager'
 import * as CategoryImportFlatDataParser from '../manager/categoryImportFlatDataParser'
 import * as CategoryManager from '../manager/categoryManager'
@@ -48,6 +51,8 @@ export class CategoryImportInternalJob extends Job {
   itemsByCodes: { [codes: string]: ArenaCategoryItem }
   itemsUpdater: CategoryItemsUpdater | null
   itemImagesByCodes: Record<string, ItemImage[]> = {}
+  // set when importing a ZIP file with the item images
+  itemImagesImporter: ItemImagesImporter | null = null
   srsIndex: { [srsCode: string]: unknown } | null
   summary: CategoryImportSummary.CategoryImportSummary
   survey: ArenaSurvey | null
@@ -326,7 +331,7 @@ export class CategoryImportInternalJob extends Job {
   async _importItems() {
     this.logDebug('reading flat data file rows')
 
-    const { surveyId, survey, category, summary, user, tx } = this
+    const { surveyId, category, user, tx } = this
 
     // init items updater
     this.itemsUpdater = new CategoryItemsUpdater({
@@ -339,6 +344,34 @@ export class CategoryImportInternalJob extends Job {
       tx,
     })
     await this.itemsUpdater.init()
+
+    const imagesZip = await this._openImagesZip()
+    try {
+      await this._readItems()
+    } finally {
+      imagesZip?.close()
+    }
+  }
+
+  async _openImagesZip(): Promise<ItemImagesImportZip | null> {
+    const imagesFilePath = CategoryImportSummary.getImagesFilePath(this.summary)
+    if (!imagesFilePath) return null
+
+    const zip = new ItemImagesImportZip(imagesFilePath)
+    await zip.init()
+    this.itemImagesImporter = new ItemImagesImporter({
+      surveyId: this.surveyId,
+      fileType: SurveyFile.SurveyFileType.categoryItemImage,
+      maxCount: ItemImageUtils.getMaxCount(this.category),
+      zip,
+      tx: this.tx,
+    })
+    await this.itemImagesImporter.init()
+    return zip
+  }
+
+  async _readItems() {
+    const { survey, summary } = this
 
     const reader = CategoryImportFlatDataParser.createRowsReaderFromStream({
       stream: await this.createReadStream(),
@@ -362,7 +395,7 @@ export class CategoryImportInternalJob extends Job {
   }
 
   async _onItemRow(itemRow) {
-    const { error, levelIndex, codes, labelsByLang, descriptionsByLang, extra } = itemRow
+    const { error, levelIndex, codes, labelsByLang, descriptionsByLang, extra, imageRefs } = itemRow
     if (error) {
       this._addError(error.key, error.params)
     } else if (this._checkCodesNotEmpty(codes)) {
@@ -374,6 +407,7 @@ export class CategoryImportInternalJob extends Job {
       } else if (!itemCached) {
         const levels = Category.getLevelsArray(this.category)
         const level = levels[levelIndex]
+        const images = await this._importItemImages(imageRefs)
 
         const { inserted } = await this.itemsUpdater.insertOrUpdateItem({
           itemCodes: codes,
@@ -382,6 +416,7 @@ export class CategoryImportInternalJob extends Job {
           labelsByLang,
           descriptionsByLang,
           extra,
+          images,
         })
 
         if (inserted) {
@@ -390,6 +425,16 @@ export class CategoryImportInternalJob extends Job {
       }
     }
     this.incrementProcessedItems()
+  }
+
+  // stores the images of a row (ZIP import file) and returns them; null to keep the existing ones
+  async _importItemImages(imageRefs): Promise<ItemImage[] | null> {
+    if (!this.itemImagesImporter || !imageRefs) return null
+    const { images, errors } = await this.itemImagesImporter.importImages(imageRefs)
+    for (const { key, params } of errors) {
+      this._addError(key, params)
+    }
+    return images
   }
 
   _checkCodesNotEmpty(codes) {

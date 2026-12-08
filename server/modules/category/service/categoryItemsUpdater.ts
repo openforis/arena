@@ -111,7 +111,24 @@ export default class CategoryItemsUpdater {
     }
   }
 
-  async insertOrUpdateItem({ itemCodes, level, placeholder, labelsByLang, descriptionsByLang, extra }) {
+  // images: the ones read from the import file (if any), otherwise the existing ones are kept
+  async insertOrUpdateItem({
+    itemCodes,
+    level,
+    placeholder,
+    labelsByLang,
+    descriptionsByLang,
+    extra,
+    images: imagesFromFile = null,
+  }: {
+    itemCodes: string[]
+    level: unknown
+    placeholder: boolean
+    labelsByLang?: Record<string, string>
+    descriptionsByLang?: Record<string, string>
+    extra?: Record<string, unknown>
+    images?: ItemImage[] | null
+  }) {
     const itemCached = this.getItemCachedByCodes(itemCodes)
     let item = null
     // --- Compute index among siblings using latestIndexByParent ---
@@ -121,7 +138,7 @@ export default class CategoryItemsUpdater {
     }
     const index = this.latestIndexByParent[parentItemUuid]++
 
-    const itemProps = {
+    const itemProps: Record<string, unknown> = {
       [CategoryItem.keysProps.code]: ArrayUtils.last(itemCodes),
       [CategoryItem.keysProps.index]: index,
     }
@@ -130,8 +147,8 @@ export default class CategoryItemsUpdater {
     if (!placeholder) {
       ObjectUtils.setInPath([CategoryItem.keysProps.extra], this.itemExtraPropsExtrator(extra), false)(itemProps)
     }
-    const images = this.imagesByCodes[codesKey(itemCodes)]
-    if (images) {
+    const images = imagesFromFile ?? this.imagesByCodes[codesKey(itemCodes)]
+    if (images?.length) {
       itemProps[CategoryItem.keysProps.images] = images
     }
 

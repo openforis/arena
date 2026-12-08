@@ -215,9 +215,18 @@ export const init = (app: Router) => {
         draft = true,
         fileFormat = FileFormats.csv,
         templateType = DataImportTemplateTypes.generic,
+        withImages = false,
       } = Request.getParams(req)
 
-      await TaxonomyService.exportTaxaImportTemplate({ surveyId, taxonomyUuid, draft, res, fileFormat, templateType })
+      await TaxonomyService.exportTaxaImportTemplate({
+        surveyId,
+        taxonomyUuid,
+        draft,
+        res,
+        fileFormat,
+        templateType,
+        withImages,
+      })
     }
   )
 

@@ -23,6 +23,11 @@ import { VernacularLanguagesEditorPanel } from '../VernacularLanguagesEditorPane
 
 const templateFileFormats = [FileFormats.csv, FileFormats.xlsx]
 
+const templateVariants = Object.values(DataImportTemplateTypes).flatMap((templateType) => [
+  { templateType, withImages: false },
+  { templateType, withImages: true },
+])
+
 type HeaderProps = {
   state: Record<string, any>
   Actions: Record<string, any>
@@ -99,7 +104,7 @@ const Header = (props: HeaderProps) => {
             {canEdit && (
               <>
                 <UploadButton
-                  accept=".csv,.xlsx"
+                  accept=".csv,.xlsx,.zip"
                   inputFieldId="taxonomy-upload-input"
                   label="common.import"
                   onChange={([file]) => Actions.upload({ state, file })}
@@ -110,14 +115,14 @@ const Header = (props: HeaderProps) => {
                   label="dataImportView:templateForImport"
                   iconName="download"
                   iconSize={16}
-                  items={Object.values(DataImportTemplateTypes).flatMap((templateType) =>
+                  items={templateVariants.flatMap(({ templateType, withImages }) =>
                     templateFileFormats.map((fileFormat) => ({
-                      key: `taxonomy-import-template-${templateType}-${fileFormat}`,
+                      key: `taxonomy-import-template-${templateType}${withImages ? '-with-images' : ''}-${fileFormat}`,
                       content: (
                         <ButtonDownload
                           href={`/api/survey/${surveyId}/taxonomies/${taxonomyUuid}/import-template/`}
-                          requestParams={{ draft: canEdit, fileFormat, templateType }}
-                          label={`dataImportView:templateFor_${templateType}DataImport_${fileFormat}`}
+                          requestParams={{ draft: canEdit, fileFormat, templateType, withImages }}
+                          label={`dataImportView:templateFor_${templateType}DataImport${withImages ? '_withImages' : ''}_${fileFormat}`}
                           variant="text"
                         />
                       ),

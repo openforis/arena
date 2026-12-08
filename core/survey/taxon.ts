@@ -150,6 +150,8 @@ export const mergeProps =
         [propKeys.scientificName]: getScientificName(taxonNew),
         [propKeys.extra]: getExtra(taxonNew),
         ...(A.isNil(positionNew) ? {} : { [propKeys.position]: positionNew }),
+        // images only when specified in the new taxon (e.g. imported from a ZIP file), otherwise the existing are kept
+        ...(propKeys.images in getProps(taxonNew) ? { [propKeys.images]: getImages(taxonNew) } : {}),
       },
       [keys.vernacularNames]: vernacularNamesUpdated,
     }

@@ -35,6 +35,23 @@ Web clients read the images with `GET /api/survey/:surveyId/file/:fileUuid` (aut
 - Data entry of published surveys shows the published images (node ref data); the form preview the draft ones.
 - Category and taxonomy imports (CSV / Excel) keep the images of the items with the same codes: the images are not in
   the import files (`fetchItemImagesByCodes` in `categoryItemsUpdater.ts`, `taxonImagesByCode` in `taxonomyImportJob.ts`).
+- Imports from a ZIP file (see below) replace the images of every item with the ones in the file.
+
+## Import with images (ZIP)
+
+Categories and taxonomies can be imported from a ZIP file with the table file (CSV or Excel, in the root folder) and
+the image files (in the `images` folder). The "Template for import" menus have "with images" variants that generate
+such a ZIP file (`itemImagesImportTemplate.ts`): table with the image columns, example images and a README.
+
+- Columns (`core/survey/itemImageImportColumns.ts`), for N from 1 to the max number of images per item: `image_N` (file
+  name, looked up in `images/` and then in the root folder), `image_N_type` (picture type), `image_N_caption_LANG`,
+  `image_N_credit`. An item with empty image columns has no images.
+- The image columns are recognized only in ZIP files: in CSV / Excel imports they are still extra properties.
+- The browser resizes the images in the ZIP file before the upload, with the quality of the list
+  (`prepareItemImagesImportZip`), keeping the entry names.
+- The server extracts the table file into a temp file and reads the images from the ZIP file (`ItemImagesImportZip`),
+  then checks and stores them in the import transaction (`ItemImagesImporter`: format, 1 MB, survey files space, max
+  number of images, picture type); the same image file used by more items is stored once.
 - Survey export / import and clone: the image files are exported in `surveyfiles/` with their summaries in
   `surveyfiles/itemImageFiles.json` (`SurveyFilesExportJob`, `SurveyFilesImportJob`).
 

@@ -4,11 +4,14 @@ import type { Readable } from 'node:stream'
 import { Strings } from '@openforis/arena-core'
 
 import * as A from '@core/arena'
+import { FileFormats } from '@core/fileFormats'
 import * as StringUtils from '@core/stringUtils'
 import * as CategoryImportSummary from '@core/survey/categoryImportSummary'
 import { ExtraPropDef } from '@core/survey/extraPropDef'
+import * as ItemImageImportColumns from '@core/survey/itemImageImportColumns'
 import SystemError from '@core/systemError'
 import * as Validation from '@core/validation/validation'
+import { ItemImagesImportZip } from '@server/modules/survey/manager/itemImagesImporter'
 import * as FlatDataReader from '@server/utils/file/flatDataReader'
 
 const defaultLevelName = 'level_1'
@@ -125,12 +128,15 @@ export const createImportSummaryFromColumnNames = ({
   itemsCount = 0,
   codeColumnPattern = null,
   ignoreLabelsAndDescriptions = false,
+  withImages = false,
 }: {
   columnNames: string[]
   defaultLang: string
   itemsCount?: number
   codeColumnPattern?: RegExp
   ignoreLabelsAndDescriptions?: boolean
+  // image columns (read by the import job) are not items of the summary
+  withImages?: boolean
 }) => {
   if (A.find(StringUtils.isBlank)(columnNames)) {
     throw new SystemError(Validation.messageKeys.categoryImport.emptyHeaderFound)
@@ -161,7 +167,11 @@ export const createImportSummaryFromColumnNames = ({
 
   let someExtraWasCreated = false // once an 'extra' info column is found, all other columns will be considered as extra
 
-  const items = columnNames.reduce((acc, columnName) => {
+  const columnNamesToProcess = withImages
+    ? columnNames.filter((columnName) => !ItemImageImportColumns.isImageColumn(columnName))
+    : columnNames
+
+  const items = columnNamesToProcess.reduce((acc, columnName) => {
     const isGeometryPointType = _isGeometryPointType({ columnName, columnNames })
 
     const columnType =
@@ -218,12 +228,14 @@ export const createImportSummaryFromStream = async ({
   defaultLang,
   codeColumnPattern = null,
   ignoreLabelsAndDescriptions = false,
+  withImages = false,
 }: {
   stream: Readable
   fileFormat?: string
   defaultLang: string
   codeColumnPattern?: RegExp
   ignoreLabelsAndDescriptions?: boolean
+  withImages?: boolean
 }) => {
   let columnNames = []
   let rowsCount = 0
@@ -244,10 +256,24 @@ export const createImportSummaryFromStream = async ({
     itemsCount: rowsCount - 1, // exclude header row
     codeColumnPattern,
     ignoreLabelsAndDescriptions,
+    withImages,
   })
   return CategoryImportSummary.assocFileFormat(fileFormat)(summary)
 }
 
+const extractTableFileFromZip = async (zipFilePath: string) => {
+  const zip = new ItemImagesImportZip(zipFilePath)
+  try {
+    await zip.init()
+    return await zip.extractTableFile()
+  } finally {
+    zip.close()
+  }
+}
+
+/**
+ * Creates the import summary of a CSV / Excel file or of a ZIP file with the table file and the item images.
+ */
 export const createImportSummary = async ({
   filePath,
   fileFormat,
@@ -257,13 +283,20 @@ export const createImportSummary = async ({
   fileFormat: string
   defaultLang: string
 }) => {
+  const withImages = fileFormat === FileFormats.zip
+  const { filePath: tableFilePath, fileFormat: tableFileFormat } = withImages
+    ? await extractTableFileFromZip(filePath)
+    : { filePath, fileFormat }
+
   const summary = await createImportSummaryFromStream({
-    stream: fs.createReadStream(filePath),
-    fileFormat,
+    stream: fs.createReadStream(tableFilePath),
+    fileFormat: tableFileFormat,
     defaultLang,
+    withImages,
   })
   return {
     ...summary,
-    [CategoryImportSummary.keys.filePath]: filePath,
+    [CategoryImportSummary.keys.filePath]: tableFilePath,
+    [CategoryImportSummary.keys.imagesFilePath]: withImages ? filePath : null,
   }
 }

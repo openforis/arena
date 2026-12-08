@@ -29,6 +29,7 @@ import { RecordsUpdateThreadService } from '@server/modules/record/service/updat
 import * as SurveyFileService from '@server/modules/survey/service/surveyFileService'
 import * as FileUtils from '@server/utils/file/fileUtils'
 import * as Response from '@server/utils/response'
+import { isSupportedImageContent } from '../manager/itemImagesImporter'
 import * as SurveyFileManager from '../manager/surveyFileManager'
 import * as SurveyManager from '../manager/surveyManager'
 
@@ -432,16 +433,6 @@ const checkAreaOfInterestFileContent = (content: Buffer) => {
 }
 
 // the content is checked (not the declared type): only JPEG, PNG and WebP images are accepted
-const isSupportedImageContent = (content: Buffer): boolean => {
-  const isJpeg = content.length > 3 && content[0] === 0xff && content[1] === 0xd8 && content[2] === 0xff
-  const isPng = content.length > 8 && content.subarray(0, 8).equals(Buffer.from([137, 80, 78, 71, 13, 10, 26, 10]))
-  const isWebp =
-    content.length > 12 &&
-    content.subarray(0, 4).toString('ascii') === 'RIFF' &&
-    content.subarray(8, 12).toString('ascii') === 'WEBP'
-  return isJpeg || isPng || isWebp
-}
-
 const checkItemImageFileContent = async ({ surveyId, content }: { surveyId: number; content: Buffer }) => {
   if (!isSupportedImageContent(content)) {
     throw new SystemError('appErrors:survey.itemImageFormatNotSupported', {}, StatusCodes.BAD_REQUEST)

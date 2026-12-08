@@ -4,6 +4,8 @@ export const keys = {
   items: 'items',
   filePath: 'filePath',
   fileFormat: 'fileFormat',
+  // ZIP file with the images (the table file is extracted into filePath)
+  imagesFilePath: 'imagesFilePath',
   itemsCount: 'rowsCount',
 } as const
 
@@ -42,6 +44,7 @@ export interface CategoryImportSummary {
   items: CategoryImportSummaryItem[]
   filePath?: string | null
   fileFormat?: string
+  imagesFilePath?: string | null
   rowsCount?: number
 }
 
@@ -69,6 +72,9 @@ export const getItemsCount = (summary: CategoryImportSummary): number => A.propO
 export const getFilePath = (summary: CategoryImportSummary): string | null | undefined => A.prop(keys.filePath)(summary)
 
 export const getFileFormat = (summary: CategoryImportSummary): string | undefined => A.prop(keys.fileFormat)(summary)
+
+export const getImagesFilePath = (summary: CategoryImportSummary): string | null | undefined =>
+  A.prop(keys.imagesFilePath)(summary)
 
 // ===== ITEM
 

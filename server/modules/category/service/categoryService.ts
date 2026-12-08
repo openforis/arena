@@ -1,6 +1,6 @@
 import type { Response as ExpressResponse } from 'express'
 
-import type { ArenaUser } from '@openforis/arena-core'
+import type { ArenaCategory, ArenaSurvey, ArenaUser } from '@openforis/arena-core'
 import { Authorizer, Points } from '@openforis/arena-core'
 
 import { ExportFileNameGenerator } from '@common/dataExport/exportFileNameGenerator'
@@ -10,12 +10,14 @@ import * as Record from '@core/record/record'
 import * as Category from '@core/survey/category'
 import type { CategoryImportSummary } from '@core/survey/categoryImportSummary'
 import * as CategoryItem from '@core/survey/categoryItem'
+import * as ItemImage from '@core/survey/itemImage'
 import * as Survey from '@core/survey/survey'
 import * as User from '@core/user/user'
 import * as JobManager from '@server/job/jobManager'
 import { CategoryImportTemplateGenerator } from '@server/modules/category/manager/categoryImportTemplateGenerator'
 import * as CategoryItemLabelsManager from '@server/modules/category/manager/categoryItemLabelsManager'
 import * as CategoryManager from '@server/modules/category/manager/categoryManager'
+import * as ItemImagesImportTemplate from '@server/modules/survey/manager/itemImagesImportTemplate'
 import * as SurveyManager from '@server/modules/survey/manager/surveyManager'
 import * as FlatDataWriter from '@server/utils/file/flatDataWriter'
 import * as Response from '@server/utils/response'
@@ -115,20 +117,68 @@ export const exportCategory = async ({
   })
 }
 
+// ZIP file with the table file (with the image columns) and the example images
+const sendTemplateWithImages = async ({
+  res,
+  survey,
+  category,
+  fileType,
+  fileFormat,
+  rows,
+}: {
+  res: ExpressResponse
+  survey: ArenaSurvey
+  category: ArenaCategory | null
+  fileType: string
+  fileFormat: string
+  rows: Record<string, unknown>[]
+}) => {
+  const itemName = category ? Category.getName(category) : undefined
+  const langs = Survey.getLanguages(Survey.getSurveyInfo(survey)) as string[]
+  const { rows: rowsWithImages, imageFileNames } = ItemImagesImportTemplate.addImageColumns({
+    rows,
+    count: category ? ItemImage.getMaxCount(category) : ItemImage.maxCountDefault,
+    langs,
+    pictureTypes: ItemImage.pictureTypesForCategoryItems,
+    // item codes (code columns are the first ones)
+    getRowName: (row) =>
+      `item_${Object.entries(row)
+        .filter(([column, value]) => column.endsWith('code') && value)
+        .map(([, value]) => value)
+        .join('-')}`,
+  })
+  const tableFileName = ExportFileNameGenerator.generate({ survey, fileType, itemName, fileFormat })
+  await ItemImagesImportTemplate.sendTemplateZip({
+    res,
+    zipFileName: ExportFileNameGenerator.generate({ survey, fileType, itemName, fileFormat: FileFormats.zip }),
+    tableFileName: tableFileName.slice(0, tableFileName.lastIndexOf('.')),
+    fileFormat,
+    rows: rowsWithImages,
+    imageFileNames,
+  })
+}
+
 export const exportCategoryImportTemplateGeneric = async ({
   surveyId,
   draft,
   res,
   fileFormat,
+  withImages = false,
 }: {
   surveyId: number
   draft: boolean
   res: ExpressResponse
   fileFormat: string
+  withImages?: boolean
 }) => {
   const survey = await SurveyManager.fetchSurveyById({ surveyId, draft })
   const templateData = CategoryImportTemplateGenerator.generateTemplate({ survey })
-  const fileName = ExportFileNameGenerator.generate({ survey, fileType: 'CategoryImportGeneric', fileFormat })
+  const fileType = 'CategoryImportGeneric'
+  if (withImages) {
+    await sendTemplateWithImages({ res, survey, category: null, fileType, fileFormat, rows: templateData })
+    return
+  }
+  const fileName = ExportFileNameGenerator.generate({ survey, fileType, fileFormat })
   Response.setContentTypeFile({ res, fileName, fileFormat })
   await FlatDataWriter.writeItemsToStream({ outputStream: res, fileFormat, items: templateData })
 }
@@ -139,16 +189,22 @@ export const exportCategoryImportTemplate = async ({
   draft,
   res,
   fileFormat,
+  withImages = false,
 }: {
   surveyId: number
   categoryUuid: string
   draft: boolean
   res: ExpressResponse
   fileFormat: string
+  withImages?: boolean
 }) => {
   const category = await CategoryManager.fetchCategoryAndLevelsByUuid({ surveyId, categoryUuid, draft })
   const survey = await SurveyManager.fetchSurveyById({ surveyId, draft })
   const templateData = CategoryImportTemplateGenerator.generateTemplate({ survey, category })
+  if (withImages) {
+    await sendTemplateWithImages({ res, survey, category, fileType: 'CategoryImport', fileFormat, rows: templateData })
+    return
+  }
   const categoryName = Category.getName(category)
   const fileName = ExportFileNameGenerator.generate({
     survey,

@@ -241,6 +241,16 @@ export default {
       'この分類体系は既にこの調査に複製されています（現在の名前：「{{name}}」）。再度複製することはできません。',
   },
 
+  itemImagesImport: {
+    fileNotFound: 'ZIPファイル内に画像ファイルが見つかりません: {{fileName}}',
+    fileTooBig: '画像 {{fileName}} が大きすぎます ({{size}}): 最大サイズは {{maxSize}} です',
+    filesSpaceExceeded: '調査ファイル用の空き容量が不足しています (画像 {{fileName}})',
+    formatNotSupported: 'サポートされていない画像形式です ({{fileName}}): JPEG、PNG、WebP を使用してください',
+    invalidPictureType: '画像 {{fileName}} の画像の種類 "{{pictureType}}" が無効です',
+    tableFileNotFound: 'ZIPファイルのルートフォルダにCSVまたはExcelファイルが見つかりません',
+    tooManyImages: '画像が多すぎます: 最大 {{maxCount}} 枚まで',
+  },
+
   taxonomyImportJob: {
     duplicateExtraPropsColumns: '追加情報列が重複しています：{{duplicateColumns}}',
     invalidExtraPropColumn: '追加情報列名「{{columnName}}」が無効です：予約語は使用できません',

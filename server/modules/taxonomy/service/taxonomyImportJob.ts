@@ -3,8 +3,12 @@ import type { ArenaTaxonomy } from '@openforis/arena-core'
 import * as ActivityLog from '@common/activityLog/activityLog'
 import { languageCodesISO639part2 } from '@core/app/languages'
 import * as A from '@core/arena'
+import { FileFormats } from '@core/fileFormats'
 import * as StringUtils from '@core/stringUtils'
 import type { ItemImage } from '@core/survey/itemImage'
+import * as ItemImageUtils from '@core/survey/itemImage'
+import * as ItemImageImportColumns from '@core/survey/itemImageImportColumns'
+import * as SurveyFile from '@core/survey/surveyFile'
 import * as Taxon from '@core/survey/taxon'
 import * as Taxonomy from '@core/survey/taxonomy'
 import SystemError from '@core/systemError'
@@ -12,6 +16,7 @@ import * as Validation from '@core/validation/validation'
 import * as Validator from '@core/validation/validator'
 import Job from '@server/job/job'
 import * as ActivityLogManager from '@server/modules/activityLog/manager/activityLogManager'
+import { ItemImagesImporter, ItemImagesImportZip } from '@server/modules/survey/manager/itemImagesImporter'
 import * as FlatDataReader from '@server/utils/file/flatDataReader'
 import TaxonomyImportManager from '../manager/taxonomyImportManager'
 import * as TaxonomyManager from '../manager/taxonomyManager'
@@ -21,8 +26,14 @@ import TaxonCSVParser from './taxonCSVParser'
 const requiredColumns = Taxonomy.requiredColumnNames
 const fixedColumns = new Set(Taxonomy.fixedColumnNames)
 
-const filterExtraPropsColumns = (columns: string[]) =>
-  columns.filter((column) => !fixedColumns.has(column) && !languageCodesISO639part2.includes(column))
+// image columns are considered only when importing a ZIP file with the images
+const filterExtraPropsColumns = (columns: string[], withImages = false) =>
+  columns.filter(
+    (column) =>
+      !fixedColumns.has(column) &&
+      !languageCodesISO639part2.includes(column) &&
+      !(withImages && ItemImageImportColumns.isImageColumn(column))
+  )
 
 export default class TaxonomyImportJob extends Job {
   static readonly type = 'TaxonomyImportJob'
@@ -35,6 +46,9 @@ export default class TaxonomyImportJob extends Job {
   taxonomy: ArenaTaxonomy
   taxonomyImportManager: TaxonomyImportManager
   taxonImagesByCode: Record<string, ItemImage[]> = {}
+  // set when importing a ZIP file with the taxon images
+  imagesImporter: ItemImagesImporter | null = null
+  imagesZip: ItemImagesImportZip | null = null
   taxonomyUuid: string
   vernacularLanguageCodes: string[]
 
@@ -70,9 +84,35 @@ export default class TaxonomyImportJob extends Job {
   }
 
   async execute() {
-    const { fileFormat, user, surveyId, taxonomyUuid, tx } = this
+    try {
+      await this._import()
+    } finally {
+      this.imagesZip?.close()
+    }
+  }
+
+  // ZIP file: the table file is extracted and the images are read from the ZIP file
+  async _prepareInputFile(): Promise<{ filePath: string; fileFormat: string }> {
     // set in onStart when the file is passed by id (inputFileId)
     const { filePath } = this.context
+    if (this.fileFormat !== FileFormats.zip) {
+      return { filePath, fileFormat: this.fileFormat }
+    }
+    this.imagesZip = new ItemImagesImportZip(filePath)
+    await this.imagesZip.init()
+    this.imagesImporter = new ItemImagesImporter({
+      surveyId: this.surveyId,
+      fileType: SurveyFile.SurveyFileType.taxonImage,
+      maxCount: ItemImageUtils.getMaxCount(this.taxonomy),
+      zip: this.imagesZip,
+      tx: this.tx,
+    })
+    await this.imagesImporter.init()
+    return this.imagesZip.extractTableFile()
+  }
+
+  async _import() {
+    const { user, surveyId, taxonomyUuid, tx } = this
 
     this.logDebug(`starting taxonomy import on survey ${surveyId}, taxonomy ${taxonomyUuid}`)
 
@@ -92,6 +132,8 @@ export default class TaxonomyImportJob extends Job {
     if (!Taxonomy.isPublished(this.taxonomy)) {
       await this._deleteDraftTaxaKeepingImages()
     }
+
+    const { filePath, fileFormat } = await this._prepareInputFile()
 
     // 3. start CSV row parsing
     this.logDebug('start CSV file parsing')
@@ -164,7 +206,7 @@ export default class TaxonomyImportJob extends Job {
       // vernacular lang codes
       this.vernacularLanguageCodes = A.innerJoin((a, b) => a === b, languageCodesISO639part2, headers)
       // extra prop defs
-      const extraPropsColumns = filterExtraPropsColumns(headers)
+      const extraPropsColumns = filterExtraPropsColumns(headers, Boolean(this.imagesImporter))
 
       this.extraPropsDefs = extraPropsColumns.reduce((extraPropsAcc, header, index) => {
         const extraPropNameNormalized = StringUtils.normalizeName(header)
@@ -198,15 +240,33 @@ export default class TaxonomyImportJob extends Job {
 
   async _onRow(row) {
     this.currentRow += 1
-    const taxon = await this.taxonCSVParser.parseTaxon(row)
+    const taxonParsed = await this.taxonCSVParser.parseTaxon(row)
 
-    if (Validation.isObjValid(taxon)) {
+    if (Validation.isObjValid(taxonParsed)) {
+      const taxon = await this._importTaxonImages({ taxon: taxonParsed, row })
       await this.addTaxonToUpdateBuffer(taxon)
     } else {
-      this.addError(A.pipe(Validation.getValidation, Validation.getFieldValidations)(taxon))
+      this.addError(A.pipe(Validation.getValidation, Validation.getFieldValidations)(taxonParsed))
     }
 
     this.incrementProcessedItems()
+  }
+
+  // stores the images of the row (ZIP import file) and sets them in the taxon; without images columns they are kept
+  async _importTaxonImages({ taxon, row }) {
+    const imageRefs = this.imagesImporter ? ItemImageImportColumns.extractImageRefsFromRow(row) : null
+    if (!imageRefs) return taxon
+
+    const { images, errors } = await this.imagesImporter.importImages(imageRefs)
+    for (const { key, params } of errors) {
+      this.addError({
+        [Taxon.propKeys.images]: {
+          valid: false,
+          errors: [{ key, params: { ...params, currentRow: this.currentRow } }],
+        },
+      })
+    }
+    return Taxon.setProp(Taxon.propKeys.images, images)(taxon)
   }
 
   async addTaxonToUpdateBuffer(taxon) {
@@ -244,7 +304,7 @@ export default class TaxonomyImportJob extends Job {
     }
 
     // validate extra props column names (normalized) uniqueness
-    const extraPropsColumns = filterExtraPropsColumns(columns)
+    const extraPropsColumns = filterExtraPropsColumns(columns, Boolean(this.imagesImporter))
     const extraPropsColumnsNormalized: string[] = extraPropsColumns.map((column) => StringUtils.normalizeName(column))
     if (extraPropsColumns.length !== new Set(extraPropsColumnsNormalized).size) {
       const duplicateColumns = Array.from(

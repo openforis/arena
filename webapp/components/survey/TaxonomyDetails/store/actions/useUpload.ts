@@ -2,7 +2,9 @@ import { useCallback } from 'react'
 
 import * as JobSerialized from '@common/job/jobSerialized'
 import { FileFormats } from '@core/fileFormats'
+import * as ItemImageUtils from '@core/survey/itemImage'
 import * as Taxonomy from '@core/survey/taxonomy'
+import { prepareItemImagesImportZip } from '@webapp/components/survey/ItemImages'
 import * as API from '@webapp/service/api'
 import { useAppDispatch } from '@webapp/store'
 import { JobActions } from '@webapp/store/app'
@@ -13,7 +15,11 @@ import { State } from '../state'
 
 import { useRefreshTaxonomy } from './useRefreshTaxonomy'
 
-const allowedFileFormats = new Set([FileFormats.csv, FileFormats.xlsx])
+// ZIP: table file with the taxon images
+const allowedFileFormats = new Set([FileFormats.csv, FileFormats.xlsx, FileFormats.zip])
+
+const zipFileFormatOrUndefined = (file: File) =>
+  FileUtils.getExtension(file)?.toLowerCase() === FileFormats.zip ? FileFormats.zip : undefined
 
 export const useUpload = ({ setState }) => {
   const dispatch = useAppDispatch()
@@ -50,7 +56,7 @@ export const useUpload = ({ setState }) => {
 
   return useCallback(
     async ({ state, file }) => {
-      const fileFormat = FileUtils.determineFileFormatFromFileName(file.name)
+      const fileFormat = FileUtils.determineFileFormatFromFileName(file.name) ?? zipFileFormatOrUndefined(file)
       if (!allowedFileFormats.has(fileFormat)) {
         const extension = FileUtils.getExtension(file)
         dispatch(
@@ -60,7 +66,12 @@ export const useUpload = ({ setState }) => {
       }
       const taxonomy = State.getTaxonomy(state)
       const taxonomyUuid = Taxonomy.getUuid(taxonomy)
-      const formData = API.objectToFormData({ file, fileFormat })
+      // the images in the ZIP file are resized before the upload
+      const fileToUpload =
+        fileFormat === FileFormats.zip
+          ? await prepareItemImagesImportZip({ file, quality: ItemImageUtils.getQuality(taxonomy) })
+          : file
+      const formData = API.objectToFormData({ file: fileToUpload, fileFormat })
 
       const { data } = await API.uploadTaxa({ surveyId, taxonomyUuid, formData })
 

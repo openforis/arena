@@ -141,8 +141,10 @@ export default class TaxonomyImportManager {
     }
 
     // Insert new one
+    // images read from the import file (ZIP) take precedence over the ones of the deleted taxon with the same code
     const images = this.imagesByCode[code]
-    const taxonToInsert = images ? Taxon.setProp(Taxon.propKeys.images, images)(taxon) : taxon
+    const keepImages = images && !(Taxon.propKeys.images in Taxon.getProps(taxon))
+    const taxonToInsert = keepImages ? Taxon.setProp(Taxon.propKeys.images, images)(taxon) : taxon
     await this.batchPersisterInsert.addItem(A.omit([Validation.keys.validation], taxonToInsert))
 
     this.insertedCodes.add(code)

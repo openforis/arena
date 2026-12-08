@@ -1,5 +1,6 @@
 import * as CategoryItem from '@core/survey/categoryItem'
 import * as ItemImage from '@core/survey/itemImage'
+import * as ItemImageImportColumns from '@core/survey/itemImageImportColumns'
 import * as NodeDefLayout from '@core/survey/nodeDefLayout'
 import * as SurveyFile from '@core/survey/surveyFile'
 import { SurveyMobilePackage } from '@core/survey/surveyMobilePackage'
@@ -77,5 +78,40 @@ describe('ItemImage', () => {
     expect(SurveyMobilePackage.getAllFileSummaries(survey, { excludedFileUuids: ['c1'] })).toEqual([
       { uuid: 't1img', type: SurveyFile.SurveyFileType.taxonImage, name: undefined, size: 7 },
     ])
+  })
+
+  test('import file image columns', () => {
+    expect(ItemImageImportColumns.getColumnNames({ count: 1, langs: ['en', 'fr'] })).toEqual([
+      'image_1',
+      'image_1_type',
+      'image_1_caption_en',
+      'image_1_caption_fr',
+      'image_1_credit',
+    ])
+    expect(ItemImageImportColumns.isImageColumn('image_2_caption_en')).toBe(true)
+    expect(ItemImageImportColumns.isImageColumn('image_extra')).toBe(false)
+
+    // no image columns: existing images kept
+    expect(ItemImageImportColumns.extractImageRefsFromRow({ code: '1' })).toBeNull()
+    // empty image columns: no images
+    expect(ItemImageImportColumns.extractImageRefsFromRow({ code: '1', image_1: ' ' })).toEqual([])
+    expect(
+      ItemImageImportColumns.extractImageRefsFromRow({
+        code: '1',
+        image_2: 'b.jpg',
+        image_1: 'a.png',
+        image_1_type: 'leaf',
+        image_1_caption_en: 'Leaf',
+        image_1_credit: 'Me',
+        image_2_type: '',
+      })
+    ).toEqual([
+      { index: 1, fileName: 'a.png', pictureType: 'leaf', captions: { en: 'Leaf' }, credit: 'Me' },
+      { index: 2, fileName: 'b.jpg' },
+    ])
+    expect(ItemImageImportColumns.isValidPictureType('leaf')).toBe(true)
+    expect(ItemImageImportColumns.isValidPictureType('unknown')).toBe(false)
+    expect(ItemImageImportColumns.getZipEntryNameCandidates('a.png')).toEqual(['images/a.png', 'a.png'])
+    expect(ItemImageImportColumns.getZipEntryNameCandidates('images/a.png')).toEqual(['images/a.png'])
   })
 })

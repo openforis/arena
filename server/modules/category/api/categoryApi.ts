@@ -298,14 +298,22 @@ export const init = (app: Router) => {
         generic = false,
         samplingPointData = false,
         fileFormat = FileFormats.csv,
+        withImages = false,
       } = Request.getParams(req)
 
       if (generic) {
-        await CategoryService.exportCategoryImportTemplateGeneric({ surveyId, draft, res, fileFormat })
+        await CategoryService.exportCategoryImportTemplateGeneric({ surveyId, draft, res, fileFormat, withImages })
       } else if (samplingPointData) {
         await CategoryService.exportCategoryImportTemplateSamplingPointData({ surveyId, draft, res, fileFormat })
       } else {
-        await CategoryService.exportCategoryImportTemplate({ surveyId, categoryUuid, draft, res, fileFormat })
+        await CategoryService.exportCategoryImportTemplate({
+          surveyId,
+          categoryUuid,
+          draft,
+          res,
+          fileFormat,
+          withImages,
+        })
       }
     }
   )
