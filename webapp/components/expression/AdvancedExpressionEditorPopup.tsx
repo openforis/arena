@@ -3,7 +3,7 @@ import './ExpressionEditorPopup.scss'
 import { useCallback, useMemo, useState } from 'react'
 import { autocompletion } from '@codemirror/autocomplete'
 import { javascript } from '@codemirror/lang-javascript'
-import ReactCodeMirror from '@uiw/react-codemirror'
+import ReactCodeMirror, { EditorView, Prec } from '@uiw/react-codemirror'
 
 import type { ArenaAnyNodeDef } from '@openforis/arena-core'
 
@@ -12,10 +12,43 @@ import * as NodeDef from '@core/survey/nodeDef'
 import * as NodeDefExpressionValidator from '@core/survey/nodeDefExpressionValidator'
 import { useSurvey } from '@webapp/store/survey'
 import { useI18n, useI18nT } from '@webapp/store/system'
+import { useThemeMode } from '@webapp/theme/useThemeMode'
 
 import { useAutocompletionSource } from './useAutocompletionSource'
 
 const codeMirrorBasicSetup = { foldGutter: false, lineNumbers: false }
+
+// colors from the app theme tokens, on top of the CodeMirror theme (light or one dark) that provides syntax highlighting
+const codeMirrorAppTheme = Prec.highest(
+  EditorView.theme({
+    '&': {
+      backgroundColor: 'var(--color-surface)',
+      color: 'var(--color-on-surface)',
+      border: '1px solid var(--color-outline)',
+    },
+    '&.cm-focused': { outline: '1px solid var(--color-primary)' },
+    '.cm-content': { caretColor: 'var(--color-on-surface)' },
+    '.cm-cursor, .cm-dropCursor': { borderLeftColor: 'var(--color-on-surface)' },
+    '&.cm-focused > .cm-scroller > .cm-selectionLayer .cm-selectionBackground, .cm-selectionBackground, ::selection': {
+      backgroundColor: 'var(--color-primary-container)',
+    },
+    '.cm-activeLine': { backgroundColor: 'var(--color-primary-container-low)' },
+    '.cm-gutters': {
+      backgroundColor: 'var(--color-surface-variant)',
+      color: 'var(--color-on-surface-variant)',
+      borderRightColor: 'var(--color-outline)',
+    },
+    '.cm-tooltip': {
+      backgroundColor: 'var(--color-surface)',
+      color: 'var(--color-on-surface)',
+      border: '1px solid var(--color-outline)',
+    },
+    '.cm-tooltip-autocomplete > ul > li[aria-selected]': {
+      backgroundColor: 'var(--color-primary-container)',
+      color: 'var(--color-on-surface)',
+    },
+  })
+)
 
 const completionsCompareFn = (contextUuid) => (completionA, completionB) => {
   const { apply: applyA, label: labelA, parentUuid: parentUuidA, type: typeA } = completionA
@@ -59,6 +92,7 @@ const AdvancedExpressionEditorPopup = (props: AdvancedExpressionEditorPopupProps
   // validation errors can include operators like &&
   const tUnescaped = useI18nT({ unescapeHtml: true })
   const survey = useSurvey()
+  const { mode: themeMode } = useThemeMode()
   const nodeDefCurrentParentUuid = NodeDef.getParentUuid(nodeDefCurrent)
 
   const [errorMessage, setErrorMessage] = useState(null)
@@ -86,6 +120,7 @@ const AdvancedExpressionEditorPopup = (props: AdvancedExpressionEditorPopupProps
         override: [autocompletionSource],
         optionClass: (completion) => `cm-completion-option ${completion.type}`,
       }),
+      codeMirrorAppTheme,
     ],
     [autocompletionSource, nodeDefCurrentParentUuid]
   )
@@ -131,6 +166,7 @@ const AdvancedExpressionEditorPopup = (props: AdvancedExpressionEditorPopupProps
           basicSetup={codeMirrorBasicSetup}
           extensions={codeMirrorExtensions}
           onChange={onEditorChange}
+          theme={themeMode}
           value={query}
         />
       </div>
