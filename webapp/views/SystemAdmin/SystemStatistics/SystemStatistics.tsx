@@ -14,6 +14,7 @@ import { useReloadableData } from '../useReloadableData'
 
 import { AppPlatformsTable } from './AppPlatformsTable'
 import { OutdatedUsersTable } from './OutdatedUsersTable'
+import { RStudioSurveysTable } from './RStudioSurveysTable'
 import { StatisticsTrendChart } from './StatisticsTrendChart'
 import { VersionAdoptionChart } from './VersionAdoptionChart'
 
@@ -36,7 +37,8 @@ const StatisticsSection = (props: StatisticsSectionProps) => {
 }
 
 /**
- * System admin statistics: trends of the active and registered users, app versions in use and their adoption.
+ * System admin statistics: trends of the active and registered users, app versions in use and their adoption,
+ * RStudio instances created (when logged in the activity log).
  */
 const SystemStatistics = () => {
   const i18n = useI18n()
@@ -51,6 +53,10 @@ const SystemStatistics = () => {
       monthly: toPoints(stats.monthlyActiveUsers),
       registered: toPoints(stats.registeredUsers),
       newUsers: stats.registeredUsers.map(({ period, newUsersCount }) => ({ period, value: newUsersCount })),
+      rStudioInstances: (stats.rStudio?.monthly ?? []).map(({ period, instancesCount }) => ({
+        period,
+        value: instancesCount,
+      })),
     }
   }, [stats])
 
@@ -190,6 +196,31 @@ const SystemStatistics = () => {
         </div>
         <VersionAdoptionChart versionAdoption={stats.mobileVersionAdoption} />
       </DashboardSection>
+
+      {stats.rStudio && (
+        <div className="system-admin-page__row">
+          <StatisticsSection
+            titleKey="systemStatisticsView:rStudio.title"
+            caption={`${lastMonthsCaption} · ${i18n.t('systemStatisticsView:rStudio.info')}`}
+          >
+            <div className="system-admin-page__info" data-testid="system-statistics-rstudio-recent">
+              {i18n.t('systemStatisticsView:rStudio.recent', {
+                days,
+                instancesCount: stats.rStudio.instancesCount,
+                usersCount: stats.rStudio.usersCount,
+              })}
+            </div>
+            <StatisticsTrendChart
+              data={trends.rStudioInstances}
+              seriesName={i18n.t('systemStatisticsView:rStudio.instances')}
+              testId="system-statistics-rstudio-monthly"
+            />
+          </StatisticsSection>
+          <StatisticsSection titleKey="systemStatisticsView:rStudio.surveysTitle" caption={lastMonthsCaption}>
+            <RStudioSurveysTable surveys={stats.rStudio.surveys} />
+          </StatisticsSection>
+        </div>
+      )}
     </div>
   )
 }
