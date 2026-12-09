@@ -1,5 +1,6 @@
 import * as Category from '@core/survey/category'
 import * as CategoryLevel from '@core/survey/categoryLevel'
+import { type ItemImagesSettings, settingsPropKey as itemImagesSettingsPropKey } from '@core/survey/itemImage'
 import * as CategoryManager from '@server/modules/category/manager/categoryManager'
 
 import type { ItemBuilder } from './categoryItemBuilder'
@@ -9,6 +10,7 @@ export class CategoryBuilder {
   childItemBuilders: ItemBuilder[]
   levelNames: string[]
   _extraProps: Record<string, any>
+  _itemImagesSettings: ItemImagesSettings | null
   _built: Record<string, any>
 
   constructor(name) {
@@ -16,6 +18,7 @@ export class CategoryBuilder {
     this.childItemBuilders = []
     this.levelNames = []
     this._extraProps = {}
+    this._itemImagesSettings = null
   }
 
   levels(...levelNames) {
@@ -25,6 +28,11 @@ export class CategoryBuilder {
 
   items(...itemBuilders) {
     this.childItemBuilders = [...itemBuilders]
+    return this
+  }
+
+  itemImages(settings: ItemImagesSettings) {
+    this._itemImagesSettings = settings
     return this
   }
 
@@ -41,6 +49,7 @@ export class CategoryBuilder {
     let category = Category.newCategory({
       [Category.keysProps.name]: this.name,
       [Category.keysProps.itemExtraDef]: this._extraProps,
+      ...(this._itemImagesSettings ? { [itemImagesSettingsPropKey]: this._itemImagesSettings } : {}),
     })
     if (this.levelNames.length > 0) {
       const levels = this.levelNames.map((levelName, index) =>

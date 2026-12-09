@@ -69,6 +69,7 @@ const NodeDefCodeDropdown = (props: NodeDefCodeDropdownProps) => {
           selection={selectedItems}
           onItemAdd={onItemAdd}
           onItemRemove={onItemRemove}
+          renderItemLabel={imagesVisible ? renderLabelWithImage : undefined}
         />
       ) : (
         <Dropdown
