@@ -72,6 +72,8 @@ export const type = {
   analysisNodeDefPropUpdate: 'analysisNodeDefPropUpdate',
   chainStatusExecSuccess: 'chainStatusExecSuccess',
   chainDelete: 'chainDelete',
+  // RStudio instance started in the RStudio pool server
+  rStudioInstanceCreate: 'rStudioInstanceCreate',
 }
 
 export const keys = {
@@ -126,6 +128,7 @@ export const keysContent = {
   chainUuid: 'chainUuid',
   indexFrom: 'indexFrom',
   indexTo: 'indexTo',
+  instanceId: 'instanceId',
 }
 
 export interface ActivityLog {

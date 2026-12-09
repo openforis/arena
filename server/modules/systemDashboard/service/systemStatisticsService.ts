@@ -1,19 +1,31 @@
 import { AppInfos } from '@openforis/arena-core'
 
+import * as ActivityLog from '@common/activityLog/activityLog'
+import * as ActivityLogCategories from '@common/activityLog/activityLogCategories'
 import {
   type SystemStatistics,
   SystemStatisticsConstants,
   type SystemUserAppUsage,
 } from '@common/systemDashboard/systemStatisticsTypes'
+import * as ProcessUtils from '@core/processUtils'
 import * as SystemStatisticsRepository from '../repository/systemStatisticsRepository'
 
 import { buildAppVersionsStats, buildVersionAdoption } from './appVersionsStats'
 
+const isRStudioInstanceCreateLogged = (): boolean =>
+  ActivityLogCategories.isActivityTypeLogged({
+    activityType: ActivityLog.type.rStudioInstanceCreate,
+    disabled: ProcessUtils.ENV.activityLogDisabled,
+    categories: ProcessUtils.ENV.activityLogCategories,
+  })
+
 /**
- * Fetches the trends of the active and registered users, the app versions in use and the Arena Mobile version adoption.
+ * Fetches the trends of the active and registered users, the app versions in use, the Arena Mobile version adoption
+ * and the RStudio instances created (when logged in the activity log).
  */
 export const fetchStatistics = async (): Promise<SystemStatistics> => {
-  const { activeUsersDays, months, versionAdoptionWeeks, versionAdoptionVersions } = SystemStatisticsConstants
+  const { activeUsersDays, months, versionAdoptionWeeks, versionAdoptionVersions, rStudioSurveysLimit } =
+    SystemStatisticsConstants
   const surveyIds = await SystemStatisticsRepository.fetchSurveyIds()
   const [
     dailyActiveUsers,
@@ -22,6 +34,7 @@ export const fetchStatistics = async (): Promise<SystemStatistics> => {
     registeredUsersResult,
     usersLatestAppVersions,
     mobileWeekVersionUsers,
+    rStudio,
   ] = await Promise.all([
     SystemStatisticsRepository.countActiveUsersByPeriod({
       granularity: 'day',
@@ -36,6 +49,14 @@ export const fetchStatistics = async (): Promise<SystemStatistics> => {
       appId: AppInfos.appIds.arenaMobile,
       weeksCount: versionAdoptionWeeks,
     }),
+    isRStudioInstanceCreateLogged()
+      ? SystemStatisticsRepository.fetchRStudioStatistics({
+          daysCount: activeUsersDays,
+          monthsCount: months,
+          surveysLimit: rStudioSurveysLimit,
+          surveyIds,
+        })
+      : null,
   ])
   const { months: registeredUsers, usersWithoutRegistrationDateCount } = registeredUsersResult
   return {
@@ -48,6 +69,7 @@ export const fetchStatistics = async (): Promise<SystemStatistics> => {
     usersWithoutRegistrationDateCount,
     ...buildAppVersionsStats(usersLatestAppVersions),
     mobileVersionAdoption: buildVersionAdoption(mobileWeekVersionUsers, versionAdoptionVersions),
+    rStudio,
     activeUsersDays,
     months,
     versionAdoptionWeeks,

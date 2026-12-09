@@ -56,5 +56,6 @@ export default {
     [ActivityLog.type.analysisNodeDefPropUpdate]: '計算ノード定義{{name}}の{{key}}を{{value}}に更新しました',
     [ActivityLog.type.chainStatusExecSuccess]: '処理チェーン{{label}}の実行に成功しました',
     [ActivityLog.type.chainDelete]: '処理チェーン{{label}}を削除しました',
+    [ActivityLog.type.rStudioInstanceCreate]: 'RStudioインスタンスを起動しました',
   },
 }

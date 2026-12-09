@@ -7,6 +7,8 @@ export const SystemStatisticsConstants = {
   versionAdoptionWeeks: 26,
   // Arena Mobile version adoption: newest versions shown separately, the others grouped as older
   versionAdoptionVersions: 5,
+  // RStudio instances: surveys shown in the table, the most used first
+  rStudioSurveysLimit: 100,
 } as const
 
 export type SystemStatisticsActiveUsers = {
@@ -70,6 +72,31 @@ export type SystemStatisticsVersionAdoption = {
   weeks: SystemStatisticsVersionAdoptionWeek[]
 }
 
+export type SystemStatisticsRStudioMonth = {
+  // YYYY-MM
+  period: string
+  instancesCount: number
+}
+
+export type SystemStatisticsRStudioSurvey = {
+  surveyId: number
+  surveyName: string
+  instancesCount: number
+  usersCount: number
+  lastCreatedAt: string
+}
+
+// RStudio instances started in the RStudio pool server (from the activity log of every survey)
+export type SystemStatisticsRStudio = {
+  // in the last activeUsersDays days
+  instancesCount: number
+  usersCount: number
+  // last months, the current one included
+  monthly: SystemStatisticsRStudioMonth[]
+  // last months, the most used first
+  surveys: SystemStatisticsRStudioSurvey[]
+}
+
 export type SystemStatistics = {
   dailyActiveUsers: SystemStatisticsActiveUsers[]
   monthlyActiveUsers: SystemStatisticsActiveUsers[]
@@ -88,6 +115,8 @@ export type SystemStatistics = {
   androidUsersCount: number
   iosUsersCount: number
   mobileVersionAdoption: SystemStatisticsVersionAdoption
+  // null when the RStudio instances are not written to the activity log
+  rStudio: SystemStatisticsRStudio | null
   activeUsersDays: number
   versionAdoptionWeeks: number
   months: number
