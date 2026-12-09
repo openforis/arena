@@ -1,4 +1,5 @@
 import * as ActivityLog from '@common/activityLog/activityLog'
+import * as ActivityLogCategories from '@common/activityLog/activityLogCategories'
 import { Schemata } from '@common/model/db'
 import * as ProcessUtils from '@core/processUtils'
 import * as Category from '@core/survey/category'
@@ -89,7 +90,12 @@ describe('Category item labels update (053)', () => {
     expect(props_draft.labels).toEqual({ en: 'Red', fr: 'Rouge' })
     const surveyInfo = await SurveyRepository.fetchSurveyById({ surveyId, draft: true })
     expect(Survey.isDraft(surveyInfo)).toBe(true)
-    const expectedActivities = ProcessUtils.ENV.activityLogDisabled ? 0 : 1
+    const activityLogged = ActivityLogCategories.isActivityTypeLogged({
+      activityType: ActivityLog.type.categoryItemPropUpdate,
+      disabled: ProcessUtils.ENV.activityLogDisabled,
+      categories: ProcessUtils.ENV.activityLogCategories,
+    })
+    const expectedActivities = activityLogged ? 1 : 0
     expect((await countLabelActivities(itemUuid)) - activitiesBefore).toBe(expectedActivities)
   })
 

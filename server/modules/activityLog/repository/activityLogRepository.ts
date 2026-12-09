@@ -4,6 +4,7 @@ import type { ArenaSurvey, ArenaUser } from '@openforis/arena-core'
 import { Schemata } from '@openforis/arena-server'
 
 import * as ActivityLog from '@common/activityLog/activityLog'
+import * as ActivityLogCategories from '@common/activityLog/activityLogCategories'
 import * as Chain from '@common/analysis/chain'
 import * as A from '@core/arena'
 import * as ProcessUtils from '@core/processUtils'
@@ -11,6 +12,7 @@ import * as Survey from '@core/survey/survey'
 import * as User from '@core/user/user'
 import { db, DbClient } from '@server/db/db'
 import * as DbUtils from '@server/db/dbUtils'
+import { getLogger } from '@server/log/log'
 import * as NodeKeysHierarchyView from '@server/modules/surveyRdb/schemaRdb/nodeKeysHierarchyView'
 
 export const tableName = 'activity_log'
@@ -23,6 +25,20 @@ export const tableColumns = [
   'date_created',
 ] // Used for activity_logs values batch insert
 
+const logger = getLogger('ActivityLogRepository')
+
+const invalidCategoryNames = ActivityLogCategories.getInvalidCategoryNames(ProcessUtils.ENV.activityLogCategories)
+if (invalidCategoryNames.length > 0) {
+  logger.warn(`ACTIVITY_LOG_CATEGORIES: unknown categories ignored: ${invalidCategoryNames.join(', ')}`)
+}
+
+const isActivityTypeLogged = (activityType: string | undefined): boolean =>
+  ActivityLogCategories.isActivityTypeLogged({
+    activityType: activityType ?? '',
+    disabled: ProcessUtils.ENV.activityLogDisabled,
+    categories: ProcessUtils.ENV.activityLogCategories,
+  })
+
 // ===== CREATE
 export const insert = async (
   user: ArenaUser,
@@ -32,7 +48,7 @@ export const insert = async (
   system: boolean,
   client: DbClient = db
 ): Promise<void> => {
-  if (ProcessUtils.ENV.activityLogDisabled) {
+  if (!isActivityTypeLogged(type)) {
     return
   }
   await client.none(
@@ -49,7 +65,9 @@ export const insertMany = async (
   activities: ActivityLog.ActivityLog[],
   client: DbClient = db
 ): Promise<void> => {
-  if (activities.length === 0 || ProcessUtils.ENV.activityLogDisabled) {
+  // activities of different types (and categories) can be inserted together
+  const activitiesToLog = activities.filter((activity) => isActivityTypeLogged(ActivityLog.getType(activity)))
+  if (activitiesToLog.length === 0) {
     return
   }
   await client.none(
@@ -57,7 +75,7 @@ export const insertMany = async (
       Schemata.getSchemaSurvey(surveyId),
       tableName,
       tableColumns,
-      activities.map((activity) => ({
+      activitiesToLog.map((activity) => ({
         ...activity,
         user_uuid: User.getUuid(user),
         date_created: ActivityLog.getDateCreated(activity) || new Date(),
