@@ -56,5 +56,6 @@ export default {
     [ActivityLog.type.analysisNodeDefPropUpdate]: 'updated {{key}} to {{value}} of calculated node definition {{name}}',
     [ActivityLog.type.chainStatusExecSuccess]: 'successfully executed processing chain {{label}}',
     [ActivityLog.type.chainDelete]: 'deleted processing chain {{label}}',
+    [ActivityLog.type.rStudioInstanceCreate]: 'started an RStudio instance',
   },
 }

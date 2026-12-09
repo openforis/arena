@@ -102,7 +102,9 @@ for localhost), so R calls back the URL it downloaded from.
   returns nothing and the UI opens `/rstudio/` on Arena's own host: one RStudio shared by all users
   (see [infra/k8s/README.md](../infra/k8s/README.md)). The snippet first clears the RStudio workspace
   and working directory, then unzips the project there and opens `arena.R`. Canceling the dialog
-  terminates the instance if it was created for it.
+  terminates the instance if it was created for it. Every instance returned by the pool service is written
+  to the survey activity log (`rStudioInstanceCreate`, category `analysis`, with the instance id): the
+  System Administration statistics count them per month and per survey.
 - **RStudio (local)**: the snippet unzips the project into `~/arena/arena-<survey name>-<timestamp>` and
   opens it as an RStudio project (its `.Rprofile` then opens `arena.R`). The local RStudio must reach
   the Arena server: in development, `RSTUDIO_DOWNLOAD_SERVER_URL` (read by the webapp at build time)

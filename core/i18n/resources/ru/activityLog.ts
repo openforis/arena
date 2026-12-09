@@ -58,5 +58,6 @@ export default {
       'обновил(а) {{key}} на {{value}} вычисляемого определения узла {{name}}',
     [ActivityLog.type.chainStatusExecSuccess]: 'успешно выполнил(а) цепочку обработки {{label}}',
     [ActivityLog.type.chainDelete]: 'удалил(а) цепочку обработки {{label}}',
+    [ActivityLog.type.rStudioInstanceCreate]: 'запустил(а) экземпляр RStudio',
   },
 }

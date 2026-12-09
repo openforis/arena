@@ -81,6 +81,7 @@ const categoryByType: Record<ActivityLogType, ActivityLogCategory> = {
   [type.analysisNodeDefPropUpdate]: ActivityLogCategory.analysis,
   [type.chainStatusExecSuccess]: ActivityLogCategory.analysis,
   [type.chainDelete]: ActivityLogCategory.analysis,
+  [type.rStudioInstanceCreate]: ActivityLogCategory.analysis,
 }
 
 const categoryValues: string[] = Object.values(ActivityLogCategory)
