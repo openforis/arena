@@ -147,6 +147,7 @@ export const {
   getPrefNotifyOnUserAccessRequest,
   getPrefNotifyOnUserSelfRegistration,
   getPrefWhatsNewSeenIds,
+  getPrefMessageNotificationsSeenUuids,
   assocPrefSurveyCurrent,
   assocPrefSurveyCycle,
   assocPrefSurveyLang,
@@ -156,6 +157,7 @@ export const {
   assocPrefNotifyOnUserAccessRequest,
   assocPrefNotifyOnUserSelfRegistration,
   assocPrefWhatsNewSeenIds,
+  assocPrefMessageNotificationsSeenUuids,
 } = UserPrefs
 
 // PROPS

@@ -103,6 +103,7 @@ export class GeoJsonDataExportJob extends Job {
     const tempFilePath = FileUtils.tempFilePath(tempFileName)
     await FileUtils.writeFile(tempFilePath, JSON.stringify(geoJson, null, 2))
     this.setContext({ tempFileName })
+    this.registerOutputFile(tempFileName)
   }
 
   generateResult() {

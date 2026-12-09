@@ -381,6 +381,9 @@ Para publicar sin actualizar los datos existentes, marque "Omitir actualización
     message_other: '$t(common.messages)',
 
     systemAdmin: 'Administración del sistema',
+    systemDashboard: 'Panel',
+    systemStatistics: 'Estadísticas',
+    appUsage: 'Uso de las aplicaciones',
     jobMonitor: 'Monitor de trabajos',
     systemLogs: 'Registros del sistema',
     authProviders: 'Proveedores de inicio de sesión',
@@ -390,6 +393,7 @@ Para publicar sin actualizar los datos existentes, marque "Omitir actualización
     about: 'Acerca de',
     changelog: 'Registro de cambios',
     whatsNew: 'Novedades',
+    messageNotifications: 'Notificaciones',
     termsOfService: 'Términos de servicio',
     privacyPolicy: 'Política de privacidad',
     userManual: 'Manual de usuario',

@@ -5,14 +5,29 @@ import MessageDetails from '../Message/MessageDetails'
 import { MessageList } from '../Message/MessageList'
 import SystemLogs from '../SystemLogs'
 
+import AppUsage from './AppUsage'
 import AuthProviderEdit from './AuthProviders/AuthProviderEdit'
 import AuthProvidersList from './AuthProviders/AuthProvidersList'
+import SystemDashboard from './SystemDashboard'
+import SystemStatistics from './SystemStatistics'
 
 const SystemAdmin = () => (
   <ModuleSwitch
     moduleRoot={appModules.systemAdmin}
-    moduleDefault={systemAdminModules.jobMonitor}
+    moduleDefault={systemAdminModules.dashboard}
     modules={[
+      {
+        component: SystemDashboard,
+        path: systemAdminModules.dashboard.path,
+      },
+      {
+        component: SystemStatistics,
+        path: systemAdminModules.statistics.path,
+      },
+      {
+        component: AppUsage,
+        path: systemAdminModules.appUsage.path,
+      },
       {
         component: JobsMonitor,
         path: systemAdminModules.jobMonitor.path,

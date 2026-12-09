@@ -7,6 +7,36 @@ export default {
   slideCounter: '{{current}} von {{total}}',
   noItems: 'Keine neuen Funktionen vorhanden.',
   items: {
+    signInActivity: {
+      title: 'Anmeldeaktivität',
+      description: `Unter **Mein Profil > Anmeldeaktivität** sehen Sie, wo und wann Ihr Konto verwendet wird: die **offenen Sitzungen** (Arena im Browser, Arena Mobile auf einem Gerät) und die **Anmeldungen** der letzten 90 Tage, mit App, Uhrzeit, Land und IP-Adresse.
+
+Zeigen Sie auf das Infosymbol einer Zeile, um Browser, Betriebssystem und Gerät zu sehen. Wenn Sie eine Sitzung oder Anmeldung nicht erkennen, ändern Sie Ihr Passwort und aktivieren Sie die Zwei-Faktor-Authentifizierung.`,
+    },
+    systemDashboardStatistics: {
+      title: 'Systemverwaltung: Dashboard, Statistiken und App-Nutzung',
+      description: `Neue Seiten in der **Systemverwaltung** für Systemadministratoren:
+
+- **Dashboard**: registrierte und aktuell aktive Benutzer (Web und Arena Mobile) auf einer Weltkarte nach Ländern und in der Liste der aktivsten Länder.
+- **Statistiken**: täglich und monatlich aktive Benutzer, registrierte Benutzer und neue Benutzer pro Monat.
+- **App-Nutzung**: Nutzung von Arena und Arena Mobile durch die Benutzer pro Tag, App-Version und Plattform (Anmeldungen, Sitzungsaktualisierungen und geöffnete Seiten), mit einem Filter und einem Menü **Sichtbare Spalten**.
+
+Das Land eines Benutzers ist das der IP-Adresse seiner letzten Anmeldung (IP-Geolokalisierung von DB-IP), andernfalls das in seinem Profil.`,
+    },
+    aiFeaturesEnable: {
+      title: 'KI-Funktionen: in Ihrem Profil aktivieren',
+      description: `KI-Funktionen sind jetzt verfügbar, aber ausgeschaltet, bis Sie sie aktivieren: Öffnen Sie **Mein Profil** (klicken Sie oben rechts auf Ihr Bild), gehen Sie zu **KI-Funktionen**, wählen Sie **Was die KI sehen darf** (z. B. **Nur Hilfe** oder **+ Erhebungsdesign**) und klicken Sie auf **Speichern**.
+
+Der Anbieter **Arena-Standard** ist sofort einsatzbereit, ohne API-Schlüssel. Sie können Ihre Auswahl jederzeit ändern oder die KI ausschalten.`,
+    },
+    taxonEditor: {
+      title: 'Taxonomie-Editor: Taxa hinzufügen, bearbeiten und sortieren',
+      description: `Taxa müssen nicht mehr aus einer Datei importiert werden: Klicken Sie im Taxonomie-Editor auf **Taxon hinzufügen**, um eines hinzuzufügen, oder klicken Sie auf ein Taxon (oder seine Bearbeiten-Schaltfläche), um es im neuen **Taxon**-Editor zu ändern, mit einem Eingabefeld pro Trivialname (**Namen hinzufügen** für weitere Namen in derselben Sprache). Taxa können mit den Pfeilen nach oben und unten oder durch Ändern ihrer **Position** verschoben werden.
+
+Klicken Sie auf **Sortieren**, um alle Taxa **Nach Code** oder **Nach wissenschaftlichem Namen** zu sortieren.
+
+Das funktioniert auch in veröffentlichten Taxonomien: Die veröffentlichten Codes können nicht geändert und die veröffentlichten Trivialnamen nicht gelöscht werden.`,
+    },
     appInfoAndNodeDateFunctions: {
       title: 'Neue Ausdrucksfunktionen: App-Informationen und Knotendaten',
       description: `Neue Funktionen für Standardwerte, Relevanz- und Validierungsregeln:

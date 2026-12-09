@@ -1,4 +1,4 @@
-import { Authorizer, Dates, Records } from '@openforis/arena-core'
+import { Authorizer, Dates, RecordFixer, Records } from '@openforis/arena-core'
 
 import { RecordImportAction } from '@common/dataImport'
 import * as Node from '@core/record/node'
@@ -161,6 +161,35 @@ export default class RecordsImportJob extends DataImportBaseJob {
     }
     // build index from scratch, with only the valid nodes
     this.currentRecord = Record.replaceNodes(nodes)(record)
+
+    await this.insertMissingSingleNodes()
+  }
+
+  // records collected with an older survey version miss the nodes of the attributes and entities added later
+  async insertMissingSingleNodes() {
+    const { context, currentRecord: record, user } = this
+    const { survey } = context
+
+    const { record: recordWithMissingNodes, nodes: missingNodes } = RecordFixer.insertMissingSingleNodes({
+      survey,
+      record,
+      sideEffect: true,
+    })
+    if (Object.keys(missingNodes).length === 0) return
+
+    this.logDebug(`record ${Record.getUuid(record)}: inserting ${Object.keys(missingNodes).length} missing nodes`)
+
+    // apply default values and applicability to the inserted nodes, then validate them and their dependents
+    const { record: recordUpdated, nodes: nodesUpdated } = await Record.afterNodesUpdate({
+      ...createRecordEvaluationContext({ user, survey }),
+      record: recordWithMissingNodes,
+      nodes: missingNodes,
+      sideEffect: true,
+    })
+    for (const node of Object.values(nodesUpdated)) {
+      Node.removeFlags({ sideEffect: true })(node)
+    }
+    this.currentRecord = recordUpdated
   }
 
   async insertOrSkipRecord() {

@@ -7,6 +7,36 @@ export default {
   slideCounter: '{{current}} sur {{total}}',
   noItems: 'Aucune nouveauté à afficher.',
   items: {
+    signInActivity: {
+      title: 'Activité de connexion',
+      description: `Dans **Mon profil > Activité de connexion**, vous voyez où et quand votre compte est utilisé : les **sessions ouvertes** (Arena dans un navigateur, Arena Mobile sur un appareil) et les **connexions** des 90 derniers jours, avec l'application, l'heure, le pays et l'adresse IP.
+
+Placez le pointeur sur l'icône d'information d'une ligne pour voir le navigateur, le système d'exploitation et l'appareil. Si vous voyez une session ou une connexion que vous ne reconnaissez pas, changez votre mot de passe et activez l'authentification à deux facteurs.`,
+    },
+    systemDashboardStatistics: {
+      title: 'Administration du système : tableau de bord, statistiques et utilisation des applications',
+      description: `Nouvelles pages dans **Administration du système**, pour les administrateurs du système :
+
+- **Tableau de bord** : utilisateurs inscrits et actifs en ce moment (web et Arena Mobile), sur une carte du monde par pays et dans la liste des pays les plus actifs.
+- **Statistiques** : utilisateurs actifs par jour et par mois, utilisateurs inscrits et nouveaux utilisateurs par mois.
+- **Utilisation des applications** : utilisation d'Arena et d'Arena Mobile par les utilisateurs par jour, version de l'application et plateforme (connexions, renouvellements de session et pages ouvertes), avec un filtre et un menu **Colonnes visibles**.
+
+Le pays d'un utilisateur est celui de l'adresse IP de sa dernière connexion (géolocalisation IP par DB-IP), sinon celui de son profil.`,
+    },
+    aiFeaturesEnable: {
+      title: 'Fonctionnalités IA : activez-les dans votre profil',
+      description: `Les fonctionnalités IA sont maintenant disponibles, mais désactivées tant que vous ne les activez pas : ouvrez **Mon profil** (cliquez sur votre photo en haut à droite), allez à **Fonctionnalités IA**, choisissez **Ce que l'IA peut voir** (par ex. **Aide seulement** ou **+ Conception du formulaire**) et cliquez sur **Sauvegarder**.
+
+Le **Fournisseur par défaut d'Arena** est prêt à l'emploi, sans clé API à saisir. Vous pouvez modifier votre choix ou désactiver l'IA à tout moment.`,
+    },
+    taxonEditor: {
+      title: 'Éditeur de taxonomies : ajouter, modifier et trier les taxons',
+      description: `Les taxons n'ont plus besoin d'être importés depuis un fichier : dans l'éditeur de taxonomies, cliquez sur **Ajouter un taxon** pour en ajouter un, ou cliquez sur un taxon (ou sur son bouton de modification) pour le modifier dans le nouvel éditeur de **Taxon**, avec un champ par nom vernaculaire (**Ajouter un nom** pour d'autres noms dans la même langue). Les taxons peuvent être déplacés avec les flèches haut et bas, ou en changeant leur **Position**.
+
+Cliquez sur **Trier** pour trier tous les taxons **Par code** ou **Par nom scientifique**.
+
+Cela fonctionne aussi dans les taxonomies publiées : les codes publiés ne peuvent pas être modifiés et les noms vernaculaires publiés ne peuvent pas être supprimés.`,
+    },
     appInfoAndNodeDateFunctions: {
       title: "Nouvelles fonctions d'expression : application et dates des nœuds",
       description: `Nouvelles fonctions pour les valeurs par défaut, les règles de pertinence et de validation :

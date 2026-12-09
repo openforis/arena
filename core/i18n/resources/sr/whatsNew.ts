@@ -7,6 +7,36 @@ export default {
   slideCounter: '{{current}} od {{total}}',
   noItems: 'Nema novih funkcija za prikaz.',
   items: {
+    signInActivity: {
+      title: 'Aktivnost prijavljivanja',
+      description: `U **Moj profil > Aktivnost prijavljivanja** vidite gde i kada se vaš nalog koristi: **otvorene sesije** (Arena u pregledaču, Arena Mobile na uređaju) i **prijave** u poslednjih 90 dana, sa aplikacijom, vremenom, zemljom i IP adresom.
+
+Postavite pokazivač na ikonu informacija u redu da vidite pregledač, operativni sistem i uređaj. Ako vidite sesiju ili prijavu koju ne prepoznajete, promenite lozinku i uključite dvofaktorsku autentifikaciju.`,
+    },
+    systemDashboardStatistics: {
+      title: 'Administracija sistema: kontrolna tabla, statistika i korišćenje aplikacija',
+      description: `Nove stranice u **Administraciji sistema**, za administratore sistema:
+
+- **Kontrolna tabla**: registrovani i trenutno aktivni korisnici (veb i Arena Mobile), na mapi sveta po zemljama i na listi najaktivnijih zemalja.
+- **Statistika**: dnevno i mesečno aktivni korisnici, registrovani korisnici i novi korisnici po mesecu.
+- **Korišćenje aplikacija**: korišćenje aplikacija Arena i Arena Mobile od strane korisnika po danu, verziji aplikacije i platformi (prijave, osvežavanja sesije i otvorene stranice), sa filterom i menijem **Vidljive kolone**.
+
+Zemlja korisnika je zemlja IP adrese njegove poslednje prijave (IP geolokacija: DB-IP), inače zemlja iz njegovog profila.`,
+    },
+    aiFeaturesEnable: {
+      title: 'AI funkcije: uključite ih u svom profilu',
+      description: `AI funkcije su sada dostupne, ali isključene dok ih ne uključite: otvorite **Moj profil** (kliknite na svoju sliku u gornjem desnom uglu), idite na **AI funkcije**, izaberite **Šta AI može da vidi** (npr. **Samo pomoć** ili **+ Dizajn istraživanja**) i kliknite **Sačuvaj**.
+
+**Podrazumijevani provajder Arene** je spreman za upotrebu, bez unosa API ključa. Svoj izbor možete promeniti ili isključiti AI u bilo kom trenutku.`,
+    },
+    taxonEditor: {
+      title: 'Uređivač taksonomija: dodavanje, izmena i sortiranje taksona',
+      description: `Taksoni više ne moraju da se uvoze iz datoteke: u uređivaču taksonomije kliknite **Dodaj takson** da biste ga dodali, ili kliknite na takson (ili njegovo dugme za izmenu) da biste ga izmenili u novom uređivaču **Takson**, sa po jednim poljem za svaki narodni naziv (**Dodaj naziv** za više naziva na istom jeziku). Taksoni se mogu pomerati strelicama gore i dole, ili promenom njihove **Pozicije**.
+
+Kliknite **Sortiraj** da biste sortirali sve taksone **Po šifri** ili **Po naučnom nazivu**.
+
+Ovo radi i u objavljenim taksonomijama: objavljene šifre se ne mogu menjati, a objavljeni narodni nazivi se ne mogu brisati.`,
+    },
     appInfoAndNodeDateFunctions: {
       title: 'Nove funkcije izraza: podaci o aplikaciji i datumi čvorova',
       description: `Nove funkcije za podrazumevane vrednosti, pravila relevantnosti i validacije:

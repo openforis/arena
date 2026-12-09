@@ -2,7 +2,7 @@ import './UserAiSettingsPanel.scss'
 
 import React, { useEffect, useImperativeHandle } from 'react'
 
-import { Fieldset } from '@webapp/components/Fieldset'
+import { Fieldset } from '@webapp/components/form/Fieldset'
 
 import { AiAccessLevel } from './AiAccessLevel'
 import { ProviderList } from './ProviderList'

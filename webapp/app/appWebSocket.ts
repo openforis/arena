@@ -2,6 +2,7 @@ import axios from 'axios'
 import io from 'socket.io-client'
 
 import { WebSocketEvents } from '@common/webSocket/webSocketEvents'
+import { AppInfo } from '@core/app/appInfo'
 import { ApiConstants } from '@webapp/service/api/utils/apiConstants'
 
 let socket = null
@@ -45,7 +46,8 @@ export const openSocket = (throwErrorFn) => {
   const authToken = ApiConstants.getAuthToken()
 
   socket = io(globalThis.window.location.origin, {
-    auth: { token: authToken },
+    // the app info is recorded in the app usage
+    auth: { token: authToken, appInfo: AppInfo.currentAppInfo },
     reconnection: true,
     reconnectionAttempts: Infinity,
   })

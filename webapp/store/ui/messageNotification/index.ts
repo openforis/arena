@@ -1,4 +1,4 @@
 export { MessageNotificationActions } from './actions'
-export { useMessageNotifications, useHasMessageNotifications } from './hooks'
+export { useHasMessageNotifications, useMessageNotifications, useMessageNotificationsFetched } from './hooks'
 export { MessageNotificationReducer } from './reducer'
 export { MessageNotificationState } from './state'

@@ -462,6 +462,9 @@ export default {
     message_other: '$t(common.messages)',
 
     systemAdmin: 'Администрирование системы',
+    systemDashboard: 'Панель мониторинга',
+    systemStatistics: 'Статистика',
+    appUsage: 'Использование приложений',
     jobMonitor: 'Монитор заданий',
     systemLogs: 'Системные журналы',
     authProviders: 'Провайдеры входа',
@@ -471,6 +474,7 @@ export default {
     about: 'О программе',
     changelog: 'Журнал изменений',
     whatsNew: 'Что нового',
+    messageNotifications: 'Уведомления',
     termsOfService: 'Условия использования',
     privacyPolicy: 'Политика конфиденциальности',
     userManual: 'Руководство пользователя',

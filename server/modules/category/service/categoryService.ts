@@ -54,13 +54,13 @@ export const importCategory = ({
 export const createBatchImportJob = ({
   user,
   surveyId,
-  filePath,
+  inputFileId,
 }: {
   user: ArenaUser
   surveyId: number
-  filePath: string
+  inputFileId: string
 }) => {
-  const job = new CategoriesBatchImportJob({ user, surveyId, filePath })
+  const job = new CategoriesBatchImportJob({ user, surveyId, inputFileId })
   JobManager.enqueueJob(job)
   return job
 }

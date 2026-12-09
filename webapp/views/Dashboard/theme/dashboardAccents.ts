@@ -1,21 +1,34 @@
-import DescriptionOutlined from '@mui/icons-material/DescriptionOutlined'
-import GroupOutlined from '@mui/icons-material/GroupOutlined'
-import StorageOutlined from '@mui/icons-material/StorageOutlined'
-import type { ElementType } from 'react'
-
+import type { IconName } from '@webapp/components/AppIcon'
 import { themeColors } from '@webapp/theme/tokens'
 
-export type DashboardAccentKind = 'records' | 'contributors' | 'storage'
+export type DashboardAccentKind =
+  | 'records'
+  | 'contributors'
+  | 'storage'
+  | 'users'
+  | 'activeUsers'
+  | 'newUsers'
+  | 'countries'
+  | 'activeCountries'
+  | 'mobileLatestVersion'
+  | 'mobilePlatforms'
 
 export type DashboardAccent = {
   color: string
-  Icon: ElementType
+  iconName: IconName
 }
 
 const ACCENTS: Record<DashboardAccentKind, DashboardAccent> = {
-  records: { color: themeColors.primary, Icon: DescriptionOutlined },
-  contributors: { color: themeColors.success, Icon: GroupOutlined },
-  storage: { color: themeColors.warning, Icon: StorageOutlined },
+  records: { color: themeColors.primary, iconName: 'fileDoc' },
+  contributors: { color: themeColors.success, iconName: 'users' },
+  storage: { color: themeColors.warning, iconName: 'database' },
+  users: { color: themeColors.primary, iconName: 'users' },
+  activeUsers: { color: themeColors.success, iconName: 'userLocation' },
+  newUsers: { color: themeColors.primary, iconName: 'userAdd' },
+  countries: { color: themeColors.primary, iconName: 'globeOutlined' },
+  activeCountries: { color: themeColors.success, iconName: 'globeOutlined' },
+  mobileLatestVersion: { color: themeColors.success, iconName: 'check' },
+  mobilePlatforms: { color: themeColors.primary, iconName: 'mobile' },
 }
 
 /**

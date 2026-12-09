@@ -13,8 +13,8 @@ import SystemError, { StatusCodes } from '@core/systemError'
 import * as User from '@core/user/user'
 import * as UserValidator from '@core/user/userValidator'
 import * as Validation from '@core/validation/validation'
+import * as TempFileManager from '@server/modules/file/manager/tempFileManager'
 import * as SurveyManager from '@server/modules/survey/manager/surveyManager'
-import * as FileUtils from '@server/utils/file/fileUtils'
 import { createGuestRateLimit } from '@server/utils/guestRateLimit'
 import * as Request from '@server/utils/request'
 import * as Response from '@server/utils/response'
@@ -197,13 +197,12 @@ export const init = (app: Router) => {
     res.json({ job })
   })
 
-  app.get('/users/backup/export/download', AuthMiddleware.requireAdminPermission, (req, res) => {
+  app.get('/users/backup/export/download', AuthMiddleware.requireAdminPermission, async (req, res) => {
     const { tempFileName } = Request.getParams(req)
-    FileUtils.checkIsValidTempFileName(tempFileName)
-    const path = FileUtils.tempFilePath(tempFileName)
+    const path = await TempFileManager.getJobOutputFilePath({ fileName: tempFileName })
     const name = `arena_users_backup_${DateUtils.nowFormatDefault()}.zip`
     // the file contains password hashes: delete it once downloaded
-    Response.sendFile({ res, path, name, onEnd: () => FileUtils.deleteFileAsync(path) })
+    Response.sendFile({ res, path, name, onEnd: () => TempFileManager.deleteJobOutputFile({ fileName: tempFileName }) })
   })
 
   // reads the uploaded backup: the import starts only after choosing what to do with every user

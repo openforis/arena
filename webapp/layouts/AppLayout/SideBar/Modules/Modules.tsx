@@ -1,9 +1,10 @@
 import { useId } from 'react'
-import { List } from '@mui/material'
 
 import type { ArenaUser } from '@openforis/arena-core'
 
+import { List } from '@webapp/components/ui'
 import { useI18n, useLang } from '@webapp/store/system'
+import { useHasMessageNotifications } from '@webapp/store/ui'
 
 import ModuleItem from './ModuleItem'
 import PopupMenu from './PopupMenu'
@@ -29,7 +30,9 @@ const Modules = (props: ModulesProps) => {
   const popupMenuId = useId()
   const { popupMenu, open: openPopupMenu, close: closePopupMenu, cancelClose } = usePopupMenu({ expanded })
 
-  const modules = SideBarModule.getModulesHierarchy(user, surveyInfo, lang).filter(
+  const hasMessageNotifications = useHasMessageNotifications()
+
+  const modules = SideBarModule.getModulesHierarchy(user, surveyInfo, lang, { hasMessageNotifications }).filter(
     (module) => !SideBarModule.isHidden(module)
   )
   const popupMenuModuleKey = popupMenu ? SideBarModule.getKey(popupMenu.module) : null

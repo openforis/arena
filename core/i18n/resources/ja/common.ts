@@ -400,6 +400,9 @@ export default {
     message_other: '$t(common.messages)',
 
     systemAdmin: 'システム管理',
+    systemDashboard: 'ダッシュボード',
+    systemStatistics: '統計',
+    appUsage: 'アプリの使用状況',
     jobMonitor: 'ジョブモニター',
     systemLogs: 'システムログ',
     authProviders: 'ログインプロバイダー',
@@ -409,6 +412,7 @@ export default {
     about: 'このアプリについて',
     changelog: '変更履歴',
     whatsNew: '新機能',
+    messageNotifications: '通知',
     termsOfService: '利用規約',
     privacyPolicy: 'プライバシーポリシー',
     userManual: 'ユーザーマニュアル',

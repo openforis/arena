@@ -7,6 +7,36 @@ export default {
   slideCounter: '{{current}} of {{total}}',
   noItems: 'No new features to show.',
   items: {
+    signInActivity: {
+      title: 'Sign-in activity',
+      description: `In **My profile > Sign-in activity** you can see where and when your account is used: the **open sessions** (Arena in a browser, Arena Mobile on a device) and the **sign-ins** of the last 90 days, with app, time, country and IP address.
+
+Point at the info icon of a row to see the browser, operating system and device. If you see a session or a sign-in that you don't recognize, change your password and turn on two-factor authentication.`,
+    },
+    systemDashboardStatistics: {
+      title: 'System administration: dashboard, statistics and app usage',
+      description: `New pages in **System Administration**, for system admins:
+
+- **Dashboard**: registered and active users right now (web and Arena Mobile), on a world map by country and in the list of the most active countries.
+- **Statistics**: daily and monthly active users, registered users and new users per month.
+- **App Usage**: use of Arena and Arena Mobile by the users per day, app version and platform (sign-ins, session refreshes and pages opened), with a filter and a **Visible columns** menu.
+
+The country of a user is the one of the IP address of their latest sign-in (IP geolocation by DB-IP), otherwise the one in their profile.`,
+    },
+    aiFeaturesEnable: {
+      title: 'AI features: turn them on in your profile',
+      description: `AI features are now available, but they are off until you turn them on: open **My profile** (click your picture at the top right), go to **AI features**, choose **What AI can see** (e.g. **Help only** or **+ Survey design**) and click **Save**.
+
+The **Arena default** provider is ready to use, with no API key to enter. You can change your choice or turn AI **Off** at any time.`,
+    },
+    taxonEditor: {
+      title: 'Taxonomy editor: add, edit and sort taxa',
+      description: `Taxa no longer need to be imported from a file: in the taxonomy editor click **Add taxon** to add one, or click a taxon (or its edit button) to change it in the new **Taxon** editor, with one input per vernacular name (**Add name** for more names in the same language). Taxa can be moved with the up and down arrows, or by changing their **Position**.
+
+Click **Sort** to sort all the taxa **By code** or **By scientific name**.
+
+It works in published taxonomies too: the published codes cannot be changed and the published vernacular names cannot be deleted.`,
+    },
     appInfoAndNodeDateFunctions: {
       title: 'New expression functions: app info and node dates',
       description: `New functions for default values, relevance and validation rules:

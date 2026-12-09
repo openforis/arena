@@ -13,6 +13,8 @@ export interface ZipFileCreatorJobContext extends ArenaJobContext {
 }
 
 export default class ZipFileCreatorBaseJob<C extends ZipFileCreatorJobContext = any> extends Job<C> {
+  private outputFileClosed: Promise<unknown> = Promise.resolve()
+
   async onStart(): Promise<void> {
     await super.onStart()
     const { outputFileName: outputFileNameParam = null, surveyId } = this.context
@@ -26,16 +28,25 @@ export default class ZipFileCreatorBaseJob<C extends ZipFileCreatorJobContext = 
 
     const outputFileStream = FileUtils.createWriteStream(outputFilePath)
 
+    // resolved when the zip file has been completely written
+    this.outputFileClosed = new Promise((resolve, reject) => {
+      outputFileStream.on('close', resolve).on('error', reject)
+    })
+    // avoid unhandled rejections when the job fails before awaiting it
+    this.outputFileClosed.catch(() => null)
+
     const archive = new ZipArchive()
     archive.pipe(outputFileStream)
 
     this.setContext({ archive, outputFileName, filePath: outputFilePath } as Partial<C>)
+    this.registerOutputFile(outputFileName)
   }
 
   async beforeSuccess(): Promise<void> {
     await super.beforeSuccess()
     const { archive } = this.context
     await archive?.finalize()
+    await this.outputFileClosed
   }
 
   async generateResult(): Promise<Record<string, unknown>> {

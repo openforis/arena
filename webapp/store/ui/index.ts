@@ -12,6 +12,7 @@ export {
   MessageNotificationState,
   useMessageNotifications,
   useHasMessageNotifications,
+  useMessageNotificationsFetched,
 } from './messageNotification'
 
 // ====== Loader

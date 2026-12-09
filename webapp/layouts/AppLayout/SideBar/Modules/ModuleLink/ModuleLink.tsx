@@ -1,6 +1,5 @@
-import { ListItemButton, ListItemIcon, ListItemText } from '@mui/material'
-
 import { AppIcon } from '@webapp/components/AppIcon'
+import { ListItemButton, ListItemIcon, ListItemText } from '@webapp/components/ui'
 import { useI18n } from '@webapp/store/system'
 import { TestId } from '@webapp/utils/testId'
 import * as SideBarModule from '../utils'

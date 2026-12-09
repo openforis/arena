@@ -6,3 +6,5 @@ export const useMessageNotifications = () => useSelector((state) => MessageNotif
 
 export const useHasMessageNotifications = () =>
   useSelector((state) => MessageNotificationState.getMessages(state).length > 0)
+
+export const useMessageNotificationsFetched = () => useSelector((state) => MessageNotificationState.isFetched(state))

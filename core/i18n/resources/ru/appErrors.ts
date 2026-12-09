@@ -249,6 +249,8 @@ export default {
   userNotAllowedToChangePref: 'Пользователю не разрешено изменять настройки',
   userPrefsInvalid: 'Настройки пользователя недопустимы',
   userNotAuthorized: 'Пользователь {{userName}} не авторизован',
+  jobOutputFileNotFoundOrExpired:
+    'Файл для загрузки больше не найден; возможно, срок его хранения истёк. Запустите экспорт снова.',
   userNotFound: 'Пользователь не найден: {{userUuid}}',
   userNotInvitedToSurvey: 'У пользователя нет ожидающего приглашения в этот опрос',
   usersBackupImport: {

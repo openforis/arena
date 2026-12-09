@@ -6,12 +6,12 @@ import { ExportFileNameGenerator } from '@common/dataExport/exportFileNameGenera
 import * as A from '@core/arena'
 import * as DateUtils from '@core/dateUtils'
 import { FileFormats } from '@core/fileFormats'
-import * as ProcessUtils from '@core/processUtils'
 import * as Survey from '@core/survey/survey'
 import * as SurveyFile from '@core/survey/surveyFile'
 import * as User from '@core/user/user'
 import * as Validation from '@core/validation/validation'
-import * as FileUtils from '@server/utils/file/fileUtils'
+import * as TempFileManager from '@server/modules/file/manager/tempFileManager'
+import { storeUploadedFileForJob } from '@server/modules/file/service/requestChunkedFileProcessor'
 import * as JobUtils from '../../../job/jobUtils'
 import * as Request from '../../../utils/request'
 import * as Response from '../../../utils/response'
@@ -152,10 +152,9 @@ export const init = (app: Router) => {
   })
 
   // surveys list export (download generated zip file)
-  app.get('/surveys/export/download', AuthMiddleware.requireCanExportSurveysList, (req, res) => {
+  app.get('/surveys/export/download', AuthMiddleware.requireCanExportSurveysList, async (req, res) => {
     const { tempFileName, fileFormat } = Request.getParams(req)
-    FileUtils.checkIsValidTempFileName(tempFileName)
-    const exportedFilePath = FileUtils.tempFilePath(tempFileName)
+    const exportedFilePath = await TempFileManager.getJobOutputFilePath({ fileName: tempFileName })
     const date = DateUtils.nowFormatDefault()
     const name = `arena_surveys_${date}.xlsx`
 
@@ -249,7 +248,7 @@ export const init = (app: Router) => {
   })
 
   // download generated survey export file
-  app.get('/survey/:surveyId/export/download', AuthMiddleware.requireDownloadToken, (req, res) => {
+  app.get('/survey/:surveyId/export/download', AuthMiddleware.requireDownloadToken, async (req, res) => {
     const downloadFileName = Request.getDownloadFileName(req)
     const {
       surveyName,
@@ -258,7 +257,7 @@ export const init = (app: Router) => {
       includeActivityLog = true,
     } = Request.getParams(req)
 
-    const path = FileUtils.join(ProcessUtils.ENV.tempFolder, downloadFileName)
+    const path = await TempFileManager.getJobOutputFilePath({ fileName: downloadFileName, fromDownloadToken: true })
 
     const outputFileNameParts = [includeData ? 'arena_backup' : 'arena_survey']
     if (includeData) {
@@ -347,10 +346,9 @@ export const init = (app: Router) => {
     AuthMiddleware.requireSurveyViewPermission,
     async (req, res) => {
       const { surveyId, cycle, fileFormat = FileFormats.xlsx, tempFileName } = Request.getParams(req)
-      FileUtils.checkIsValidTempFileName(tempFileName)
+      const exportedFilePath = await TempFileManager.getJobOutputFilePath({ fileName: tempFileName })
       const survey = await SurveyService.fetchSurveyById({ surveyId, draft: true })
       const fileName = ExportFileNameGenerator.generate({ survey, cycle, fileType: 'SchemaSummary', fileFormat })
-      const exportedFilePath = FileUtils.tempFilePath(tempFileName)
       Response.sendFile({ res, path: exportedFilePath, name: fileName, fileFormat })
     }
   )
@@ -428,12 +426,12 @@ export const init = (app: Router) => {
     res.json({ job: JobUtils.jobToJSON(job) })
   })
 
-  app.put('/survey/:surveyId/labels', AuthMiddleware.requireSurveyEditPermission, (req, res) => {
+  app.put('/survey/:surveyId/labels', AuthMiddleware.requireSurveyEditPermission, async (req, res) => {
     const user = Request.getUser(req)
-    const filePath = Request.getFilePath(req)
     const { surveyId, fileFormat } = Request.getParams(req)
+    const inputFileId = await storeUploadedFileForJob(req)
 
-    const job = SurveyService.startLabelsImportJob({ user, surveyId, filePath, fileFormat })
+    const job = SurveyService.startLabelsImportJob({ user, surveyId, inputFileId, fileFormat })
 
     res.json({ job: JobUtils.jobToJSON(job) })
   })

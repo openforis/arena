@@ -46,7 +46,8 @@ export const ENV = {
   // APP VERSION
   applicationVersion: process.env.APP_VERSION,
   // EMAIL
-  emailService: process.env.EMAIL_SERVICE || 'sendgrid',
+  // not set: sendgrid when its API key is set, otherwise no email service (emails are not sent)
+  emailService: process.env.EMAIL_SERVICE || (process.env.SENDGRID_API_KEY ? 'sendgrid' : null),
   emailFrom: process.env.EMAIL_FROM,
   emailAuthUser: process.env.EMAIL_AUTH_USER,
   emailAuthPassword: process.env.EMAIL_AUTH_PASSWORD,
@@ -105,6 +106,10 @@ export const ENV = {
   fileStorageAwsS3BucketRegion: process.env.FILE_STORAGE_AWS_S3_BUCKET_REGION,
   // Job queue
   jobQueueConcurrency: process.env.JOB_QUEUE_CONCURRENCY || 3,
+  // DB connections pool size of each job thread (a job runs in a single transaction)
+  jobThreadPgPoolMax: process.env.JOB_THREAD_PG_POOL_MAX || 10,
+  // max heap size (MB) of each job thread: a job exceeding it fails instead of exhausting the server memory
+  jobThreadMaxOldSpaceSize: Number(process.env.JOB_THREAD_MAX_OLD_SPACE_SIZE) || undefined,
   // WHISP
   whispApiKey: process.env.WHISP_API_KEY,
   // Activity log

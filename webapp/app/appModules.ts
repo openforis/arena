@@ -290,6 +290,18 @@ export const user2FADeviceModules = {
 } satisfies Record<string, AppModule>
 
 export const systemAdminModules = {
+  dashboard: {
+    key: 'systemDashboard',
+    path: 'dashboard',
+  },
+  statistics: {
+    key: 'systemStatistics',
+    path: 'statistics',
+  },
+  appUsage: {
+    key: 'appUsage',
+    path: 'appUsage',
+  },
   jobMonitor: {
     key: 'jobMonitor',
     path: 'jobMonitor',
@@ -328,6 +340,10 @@ export const helpModules = {
   whatsNew: {
     key: 'whatsNew',
     path: 'whats-new',
+  },
+  messageNotifications: {
+    key: 'messageNotifications',
+    path: 'notifications',
   },
   termsOfService: {
     key: 'termsOfService',

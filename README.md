@@ -76,6 +76,7 @@ FILE_STORAGE_PATH=
 
 # Email
 # email service; allowed values: sendgrid / office365 / amazonSES
+# if not set, sendgrid is used when SENDGRID_API_KEY is set, otherwise emails are not sent
 # - sendgrid service, only SENDGRID_API_KEY is required
 # - office365 service: EMAIL_AUTH_USER and EMAIL_AUTH_PASSWORD are required
 # - amazonSES service: EMAIL_AMAZON_SES_HOST and optionally EMAIL_AMAZON_SES_PORT are required
@@ -108,6 +109,12 @@ USE_HTTPS=false
 
 ## Number of concurrent background jobs (default: 3)
 # JOB_QUEUE_CONCURRENCY=3
+
+## DB connections pool size of each background job thread (default: 10)
+# JOB_THREAD_PG_POOL_MAX=10
+
+## Max heap size (MB) of each background job thread; a job exceeding it fails (default: no limit other than the Node.js one)
+# JOB_THREAD_MAX_OLD_SPACE_SIZE=
 
 ## Set to true to disable activity logging
 # ACTIVITY_LOG_DISABLED=false

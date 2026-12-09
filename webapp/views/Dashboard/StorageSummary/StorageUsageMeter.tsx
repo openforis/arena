@@ -1,5 +1,4 @@
-import Box from '@mui/material/Box'
-
+import { Box } from '@webapp/components/ui'
 import { themeColors } from '@webapp/theme/tokens'
 
 type StorageUsageMeterProps = {

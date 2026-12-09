@@ -404,6 +404,9 @@ export default {
     message_other: '$t(common.messages)',
 
     systemAdmin: 'Системийн удирдлага',
+    systemDashboard: 'Хяналтын самбар',
+    systemStatistics: 'Статистик',
+    appUsage: 'Аппын хэрэглээ',
     jobMonitor: 'Ажлын хяналт',
     systemLogs: 'Системийн бүртгэл',
     authProviders: 'Нэвтрэх үйлчилгээ үзүүлэгчид',
@@ -413,6 +416,7 @@ export default {
     about: 'Тухай',
     changelog: 'Өөрчлөлтийн түүх',
     whatsNew: 'Шинэ боломжууд',
+    messageNotifications: 'Мэдэгдлүүд',
     termsOfService: 'Үйлчилгээний нөхцөл',
     privacyPolicy: 'Нууцлалын бодлого',
     userManual: 'Хэрэглэгчийн гарын авлага',

@@ -1,3 +1,4 @@
+import { iconComponents } from '@webapp/components/AppIcon/iconComponents'
 import { themeColors, withAlpha } from '@webapp/theme/tokens'
 import { getDashboardAccent } from '@webapp/views/Dashboard/theme/dashboardAccents'
 
@@ -24,9 +25,9 @@ describe('getDashboardAccent', () => {
     expect(getDashboardAccent('storage').color).toBe(themeColors.warning)
   })
 
-  it('exposes an Icon component for each kind', () => {
+  it('exposes an icon of the app icons for each kind', () => {
     for (const kind of ['records', 'contributors', 'storage'] as const) {
-      expect(typeof getDashboardAccent(kind).Icon).toBe('object')
+      expect(iconComponents[getDashboardAccent(kind).iconName]).toBeDefined()
     }
   })
 })

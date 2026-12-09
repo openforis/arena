@@ -81,6 +81,8 @@ export default class DataExportJob extends Job {
 
     const { token: downloadToken } = this.generateDownloadToken()
 
+    this.registerOutputFile(this.context.outputFileName)
+
     return { ...result, downloadToken }
   }
 

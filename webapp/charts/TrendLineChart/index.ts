@@ -1,0 +1,1 @@
+export { TrendLineChart } from './TrendLineChart'

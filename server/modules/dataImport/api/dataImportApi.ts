@@ -1,7 +1,10 @@
 import type { Router } from 'express'
 
 import * as JobUtils from '@server/job/jobUtils'
-import { processChunkedFileForBackgroundMerge } from '@server/modules/file/service/requestChunkedFileProcessor'
+import {
+  processChunkedFileForBackgroundMerge,
+  storeUploadedFileForJob,
+} from '@server/modules/file/service/requestChunkedFileProcessor'
 import * as Request from '@server/utils/request'
 import { requireRecordCreatePermission } from '../../auth/authApiMiddleware'
 import * as DataImportService from '../service/dataImportService'
@@ -13,12 +16,12 @@ export const init = (app: Router) => {
   app.post(`${uriPrefix}/collect`, requireRecordCreatePermission, async (req, res) => {
     const user = Request.getUser(req)
     const { surveyId, deleteAllRecords, cycle, forceImport } = Request.getParams(req)
-    const file = Request.getFile(req)
+    const inputFileId = await storeUploadedFileForJob(req)
 
     const job = await DataImportService.startCollectDataImportJob({
       user,
       surveyId,
-      filePath: file.tempFilePath,
+      inputFileId,
       deleteAllRecords,
       cycle,
       forceImport,

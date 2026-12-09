@@ -7,6 +7,36 @@ export default {
   slideCounter: '{{current}} de {{total}}',
   noItems: 'Não há novidades para mostrar.',
   items: {
+    signInActivity: {
+      title: 'Atividade de início de sessão',
+      description: `Em **Meu perfil > Atividade de início de sessão** você vê onde e quando sua conta é usada: as **sessões abertas** (Arena em um navegador, Arena Mobile em um dispositivo) e os **inícios de sessão** dos últimos 90 dias, com aplicativo, hora, país e endereço IP.
+
+Passe o ponteiro sobre o ícone de informação de uma linha para ver o navegador, o sistema operacional e o dispositivo. Se você vir uma sessão ou um início de sessão que não reconhece, altere sua senha e ative a autenticação de dois fatores.`,
+    },
+    systemDashboardStatistics: {
+      title: 'Administração do sistema: painel, estatísticas e uso dos aplicativos',
+      description: `Novas páginas em **Administração do sistema**, para os administradores do sistema:
+
+- **Painel**: usuários registrados e ativos neste momento (web e Arena Mobile), em um mapa-múndi por país e na lista dos países mais ativos.
+- **Estatísticas**: usuários ativos por dia e por mês, usuários registrados e novos usuários por mês.
+- **Uso dos aplicativos**: uso do Arena e do Arena Mobile pelos usuários por dia, versão do aplicativo e plataforma (inícios de sessão, renovações de sessão e páginas abertas), com um filtro e um menu **Colunas visíveis**.
+
+O país de um usuário é o do endereço IP do seu último início de sessão (geolocalização IP por DB-IP); caso contrário, o do seu perfil.`,
+    },
+    aiFeaturesEnable: {
+      title: 'Recursos de IA: ative-os no seu perfil',
+      description: `Os recursos de IA já estão disponíveis, mas ficam desativados até que você os ative: abra **Meu perfil** (clique na sua foto no canto superior direito), vá para **Recursos de IA**, escolha **O que a IA pode ver** (por ex. **Só ajuda** ou **+ Estrutura do inventário**) e clique em **Salvar**.
+
+O provedor **Padrão do Arena** está pronto para uso, sem chave de API a informar. Você pode mudar sua escolha ou desativar a IA a qualquer momento.`,
+    },
+    taxonEditor: {
+      title: 'Editor de taxonomias: adicionar, editar e ordenar táxons',
+      description: `Os táxons já não precisam ser importados de um arquivo: no editor de taxonomias clique em **Adicionar táxon** para adicionar um, ou clique em um táxon (ou no seu botão de edição) para alterá-lo no novo editor de **Táxon**, com um campo para cada nome vernáculo (**Adicionar nome** para mais nomes no mesmo idioma). Os táxons podem ser movidos com as setas para cima e para baixo, ou alterando sua **Posição**.
+
+Clique em **Ordenar** para ordenar todos os táxons **Por código** ou **Por nome científico**.
+
+Funciona também em taxonomias publicadas: os códigos publicados não podem ser alterados e os nomes vernáculos publicados não podem ser excluídos.`,
+    },
     appInfoAndNodeDateFunctions: {
       title: 'Novas funções de expressão: informações do aplicativo e datas dos nós',
       description: `Novas funções para valores padrão e regras de relevância e validação:

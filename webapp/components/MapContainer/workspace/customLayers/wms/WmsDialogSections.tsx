@@ -1,5 +1,4 @@
 import React from 'react'
-import { Checkbox, FormControlLabel, Radio, RadioGroup, Slider, TextField } from '@mui/material'
 
 import {
   MAP_CUSTOM_LAYER_ATTRIBUTION_MAX_LENGTH,
@@ -8,6 +7,9 @@ import {
   type MapCustomLayerScope,
   type MapImageFormat,
 } from '@core/map/customLayers/mapCustomLayer'
+import Checkbox from '@webapp/components/form/Checkbox'
+import Dropdown from '@webapp/components/form/Dropdown'
+import { RadioButtonGroup } from '@webapp/components/form/RadioButtonGroup'
 import { SimpleTextInput } from '@webapp/components/form/SimpleTextInput'
 import {
   getSummary,
@@ -17,6 +19,7 @@ import {
   type WmsDialogFormAction,
   type WmsDialogFormState,
 } from '@webapp/components/MapContainer/workspace/customLayers/wms/wmsDialogForm'
+import { SliderBase } from '@webapp/components/ui'
 import { useI18nT } from '@webapp/store/system'
 import { TestId } from '@webapp/utils/testId'
 
@@ -63,17 +66,13 @@ export const WmsLayersChecklist = ({ state, dispatch }: SectionProps): React.Rea
       <legend>{t('mapWorkspace.wms.layersToAdd')}</legend>
       <div className="map-wms-dialog__layers">
         {layers.map((layer) => (
-          <FormControlLabel
+          <Checkbox
             key={layer.name}
-            data-testid={TestId.mapWorkspace.wmsLayerItem(layer.name)}
+            testId={TestId.mapWorkspace.wmsLayerItem(layer.name)}
             disabled={!isLayerSelectable({ capabilities, layer })}
-            control={
-              <Checkbox
-                size="small"
-                checked={state.selectedLayerNames.includes(layer.name)}
-                onChange={() => dispatch({ type: 'toggleLayer', name: layer.name })}
-              />
-            }
+            size="small"
+            checked={state.selectedLayerNames.includes(layer.name)}
+            onChange={() => dispatch({ type: 'toggleLayer', name: layer.name })}
             label={
               <span className="map-wms-dialog__layer-label">
                 <span>{layer.title}</span>
@@ -103,24 +102,13 @@ export const WmsAddAsField = ({ state, dispatch }: SectionProps): React.ReactEle
   return (
     <fieldset className="map-wms-dialog__section">
       <legend>{t('mapWorkspace.wms.addAs')}</legend>
-      <RadioGroup
+      <RadioButtonGroup
         row
+        size="small"
         value={state.role}
-        onChange={(event) => dispatch({ type: 'setRole', role: event.target.value as MapCustomLayerRole })}
-      >
-        {roles.map((role) => {
-          // a variable, not a literal: the input slot type has no data-* attributes
-          const input = { 'data-testid': TestId.mapWorkspace.wmsAddAs(role) }
-          return (
-            <FormControlLabel
-              key={role}
-              value={role}
-              control={<Radio size="small" slotProps={{ input }} />}
-              label={t(labelKey(role))}
-            />
-          )
-        })}
-      </RadioGroup>
+        onChange={(role: MapCustomLayerRole) => dispatch({ type: 'setRole', role })}
+        items={roles.map((role) => ({ key: role, label: labelKey(role), testId: TestId.mapWorkspace.wmsAddAs(role) }))}
+      />
       <div className="map-wms-dialog__hint">{t(`${labelKey(state.role)}Description`)}</div>
     </fieldset>
   )
@@ -140,6 +128,7 @@ export const WmsDisplayFields = ({
 }: SectionProps & { formats: MapImageFormat[] }): React.ReactElement => {
   const t = useI18nT()
   const single = isSingleLayer(state)
+  const formatItems = formats.map((format) => ({ value: format, label: t(formatLabelKeys[format]) }))
   return (
     <div className="map-wms-dialog__fields">
       <SimpleTextInput
@@ -152,24 +141,18 @@ export const WmsDisplayFields = ({
         testId={TestId.mapWorkspace.wmsNameInput}
       />
       {formats.length > 0 && (
-        <TextField
-          select
-          size="small"
-          label={t('mapWorkspace.wms.imageFormat')}
-          value={state.format}
-          onChange={(event) => dispatch({ type: 'setFormat', format: event.target.value as MapImageFormat })}
-          slotProps={{ select: { native: true }, inputLabel: { shrink: true } }}
-        >
-          {formats.map((format) => (
-            <option key={format} value={format}>
-              {t(formatLabelKeys[format])}
-            </option>
-          ))}
-        </TextField>
+        <Dropdown
+          clearable={false}
+          items={formatItems}
+          label="mapWorkspace.wms.imageFormat"
+          onChange={(item) => dispatch({ type: 'setFormat', format: item.value as MapImageFormat })}
+          searchable={false}
+          selection={formatItems.find((item) => item.value === state.format)}
+        />
       )}
       <div className="map-wms-dialog__opacity">
         <span id="map-wms-opacity-label">{t('mapWorkspace.wms.opacity')}</span>
-        <Slider
+        <SliderBase
           size="small"
           aria-labelledby="map-wms-opacity-label"
           min={WMS_MIN_OPACITY_PERCENT}
@@ -209,19 +192,16 @@ export const WmsScopeField = ({
   return (
     <fieldset className="map-wms-dialog__section">
       <legend>{t('mapWorkspace.wms.whoSeesIt')}</legend>
-      <RadioGroup
+      <RadioButtonGroup
         row
+        size="small"
         value={state.scope}
-        onChange={(event) => dispatch({ type: 'setScope', scope: event.target.value as MapCustomLayerScope })}
-      >
-        <FormControlLabel
-          value="survey"
-          disabled={!canEditSurvey}
-          control={<Radio size="small" />}
-          label={t('mapWorkspace.wms.scopeSurvey')}
-        />
-        <FormControlLabel value="user" control={<Radio size="small" />} label={t('mapWorkspace.wms.scopeUser')} />
-      </RadioGroup>
+        onChange={(scope: MapCustomLayerScope) => dispatch({ type: 'setScope', scope })}
+        items={[
+          { key: 'survey', label: 'mapWorkspace.wms.scopeSurvey', disabled: !canEditSurvey },
+          { key: 'user', label: 'mapWorkspace.wms.scopeUser' },
+        ]}
+      />
     </fieldset>
   )
 }

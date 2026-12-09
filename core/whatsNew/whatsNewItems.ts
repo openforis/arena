@@ -29,6 +29,39 @@ export type WhatsNewItem = {
 // newest first
 export const whatsNewItems: WhatsNewItem[] = [
   {
+    id: 'signInActivity',
+    version: '3.0.5',
+    audience: whatsNewAudiences.all,
+    images: ['/img/whats-new/signInActivity.png'],
+  },
+  {
+    id: 'systemDashboardStatistics',
+    version: '3.0.5',
+    audience: whatsNewAudiences.systemAdmin,
+    images: [
+      '/img/whats-new/systemDashboard.png',
+      '/img/whats-new/systemStatistics.png',
+      '/img/whats-new/appUsage.png',
+    ],
+  },
+  {
+    id: 'aiFeaturesEnable',
+    version: '3.0.3',
+    audience: whatsNewAudiences.all,
+    aiFeatures: true,
+    images: ['/img/whats-new/aiFeaturesEnable.png'],
+  },
+  {
+    id: 'taxonEditor',
+    version: '3.0.3',
+    audience: whatsNewAudiences.surveyAdmin,
+    images: [
+      '/img/whats-new/taxonomyEditor.png',
+      '/img/whats-new/taxonEditor.png',
+      '/img/whats-new/taxonomyEditorSort.png',
+    ],
+  },
+  {
     id: 'appInfoAndNodeDateFunctions',
     version: '3.0.1',
     audience: whatsNewAudiences.surveyAdmin,

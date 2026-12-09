@@ -7,6 +7,36 @@ export default {
   slideCounter: '{{current}} de {{total}}',
   noItems: 'No hay novedades para mostrar.',
   items: {
+    signInActivity: {
+      title: 'Actividad de inicio de sesión',
+      description: `En **Mi perfil > Actividad de inicio de sesión** puede ver dónde y cuándo se usa su cuenta: las **sesiones abiertas** (Arena en un navegador, Arena Mobile en un dispositivo) y los **inicios de sesión** de los últimos 90 días, con aplicación, hora, país y dirección IP.
+
+Coloque el puntero sobre el icono de información de una fila para ver el navegador, el sistema operativo y el dispositivo. Si ve una sesión o un inicio de sesión que no reconoce, cambie su contraseña y active la autenticación de dos factores.`,
+    },
+    systemDashboardStatistics: {
+      title: 'Administración del sistema: panel, estadísticas y uso de las aplicaciones',
+      description: `Nuevas páginas en **Administración del sistema**, para los administradores del sistema:
+
+- **Panel**: usuarios registrados y activos en este momento (web y Arena Mobile), en un mapa del mundo por país y en la lista de los países más activos.
+- **Estadísticas**: usuarios activos por día y por mes, usuarios registrados y nuevos usuarios por mes.
+- **Uso de las aplicaciones**: uso de Arena y Arena Mobile por los usuarios por día, versión de la aplicación y plataforma (inicios de sesión, renovaciones de sesión y páginas abiertas), con un filtro y un menú **Columnas visibles**.
+
+El país de un usuario es el de la dirección IP de su último inicio de sesión (geolocalización IP por DB-IP); si no, el de su perfil.`,
+    },
+    aiFeaturesEnable: {
+      title: 'Funciones de IA: actívelas en su perfil',
+      description: `Las funciones de IA ya están disponibles, pero desactivadas hasta que usted las active: abra **Mi perfil** (haga clic en su foto arriba a la derecha), vaya a **Funciones de IA**, elija **Qué puede ver la IA** (p. ej. **Solo ayuda** o **+ Diseño de la encuesta**) y haga clic en **Guardar**.
+
+El proveedor **Predeterminado de Arena** está listo para usar, sin clave API que introducir. Puede cambiar su elección o desactivar la IA en cualquier momento.`,
+    },
+    taxonEditor: {
+      title: 'Editor de taxonomías: añadir, editar y ordenar taxones',
+      description: `Ya no es necesario importar los taxones desde un archivo: en el editor de taxonomías haga clic en **Añadir taxón** para añadir uno, o haga clic en un taxón (o en su botón de edición) para modificarlo en el nuevo editor de **Taxón**, con un campo por cada nombre vernáculo (**Añadir nombre** para más nombres en el mismo idioma). Los taxones se pueden mover con las flechas arriba y abajo, o cambiando su **Posición**.
+
+Haga clic en **Ordenar** para ordenar todos los taxones **Por código** o **Por nombre científico**.
+
+Funciona también en las taxonomías publicadas: los códigos publicados no se pueden cambiar y los nombres vernáculos publicados no se pueden eliminar.`,
+    },
     appInfoAndNodeDateFunctions: {
       title: 'Nuevas funciones de expresión: aplicación y fechas de los nodos',
       description: `Nuevas funciones para valores predeterminados y reglas de relevancia y validación:

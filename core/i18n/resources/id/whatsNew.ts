@@ -7,6 +7,36 @@ export default {
   slideCounter: '{{current}} dari {{total}}',
   noItems: 'Tidak ada fitur baru untuk ditampilkan.',
   items: {
+    signInActivity: {
+      title: 'Aktivitas masuk',
+      description: `Di **Profil saya > Aktivitas masuk** Anda dapat melihat di mana dan kapan akun Anda digunakan: **sesi terbuka** (Arena di peramban, Arena Mobile di perangkat) dan **aktivitas masuk** 90 hari terakhir, dengan aplikasi, waktu, negara, dan alamat IP.
+
+Arahkan penunjuk ke ikon info pada sebuah baris untuk melihat peramban, sistem operasi, dan perangkat. Jika Anda melihat sesi atau aktivitas masuk yang tidak Anda kenali, ubah kata sandi Anda dan aktifkan autentikasi dua faktor.`,
+    },
+    systemDashboardStatistics: {
+      title: 'Administrasi sistem: dasbor, statistik, dan penggunaan aplikasi',
+      description: `Halaman baru di **Administrasi Sistem**, untuk admin sistem:
+
+- **Dasbor**: pengguna terdaftar dan pengguna yang aktif saat ini (web dan Arena Mobile), pada peta dunia per negara dan dalam daftar negara paling aktif.
+- **Statistik**: pengguna aktif harian dan bulanan, pengguna terdaftar, dan pengguna baru per bulan.
+- **Penggunaan aplikasi**: penggunaan Arena dan Arena Mobile oleh pengguna per hari, versi aplikasi, dan platform (proses masuk, pembaruan sesi, dan halaman yang dibuka), dengan filter dan menu **Kolom yang terlihat**.
+
+Negara pengguna adalah negara dari alamat IP proses masuk terakhirnya (geolokasi IP oleh DB-IP), jika tidak ada, negara di profilnya.`,
+    },
+    aiFeaturesEnable: {
+      title: 'Fitur AI: aktifkan di profil Anda',
+      description: `Fitur AI kini tersedia, tetapi nonaktif sampai Anda mengaktifkannya: buka **Profil saya** (klik foto Anda di kanan atas), masuk ke **Fitur AI**, pilih **Apa yang dapat dilihat AI** (mis. **Hanya bantuan** atau **+ Desain survei**) lalu klik **Simpan**.
+
+Penyedia **Bawaan Arena** siap digunakan tanpa perlu memasukkan kunci API. Anda dapat mengubah pilihan atau menonaktifkan AI kapan saja.`,
+    },
+    taxonEditor: {
+      title: 'Editor taksonomi: tambah, ubah, dan urutkan takson',
+      description: `Takson tidak perlu lagi diimpor dari file: di editor taksonomi klik **Tambah takson** untuk menambahkannya, atau klik sebuah takson (atau tombol ubahnya) untuk mengubahnya di editor **Takson** yang baru, dengan satu isian per nama lokal (**Tambah nama** untuk nama lain dalam bahasa yang sama). Takson dapat dipindahkan dengan panah atas dan bawah, atau dengan mengubah **Posisi**-nya.
+
+Klik **Urutkan** untuk mengurutkan semua takson **Berdasarkan kode** atau **Berdasarkan nama ilmiah**.
+
+Ini juga berlaku pada taksonomi yang sudah dipublikasikan: kode yang dipublikasikan tidak dapat diubah dan nama lokal yang dipublikasikan tidak dapat dihapus.`,
+    },
     appInfoAndNodeDateFunctions: {
       title: 'Fungsi ekspresi baru: info aplikasi dan tanggal node',
       description: `Fungsi baru untuk nilai bawaan, relevansi, dan aturan validasi:

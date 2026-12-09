@@ -36,6 +36,7 @@ export default class DataMatrixExportJob extends Job<DataMatrixExportJobContext>
       this.tx
     )
     this.setContext({ fileFormat, tempFileName })
+    this.registerOutputFile(tempFileName)
   }
 
   async generateResult() {

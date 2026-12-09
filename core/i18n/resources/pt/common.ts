@@ -405,6 +405,9 @@ Para publicar sem atualizar os dados existentes, marque "Pular atualização de 
     message_other: '$t(common.messages)',
 
     systemAdmin: 'Administração do sistema',
+    systemDashboard: 'Painel',
+    systemStatistics: 'Estatísticas',
+    appUsage: 'Uso dos aplicativos',
     jobMonitor: 'Monitor de tarefas',
     systemLogs: 'Registos do sistema',
     authProviders: 'Fornecedores de início de sessão',
@@ -414,6 +417,7 @@ Para publicar sem atualizar os dados existentes, marque "Pular atualização de 
     about: 'Sobre',
     changelog: 'Registo de alterações',
     whatsNew: 'Novidades',
+    messageNotifications: 'Notificações',
     termsOfService: 'Termos de serviço',
     privacyPolicy: 'Política de privacidade',
     userManual: 'Manual do usuário',

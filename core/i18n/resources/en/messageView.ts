@@ -12,12 +12,24 @@ Some placeholder variables are also available:
     confirmTitle: 'Are you sure you want to delete this message?',
   },
   messageDeleted: 'Message deleted successfully.',
+  notificationDialog: {
+    title_one: 'Notification',
+    title_other: 'Notifications ({{count}})',
+    dontShowAgain: `Don't show these again`,
+    noNotifications: 'There are no notifications.',
+  },
   notificationType: {
     label: 'Notification Type',
     email: 'Email',
     push_notification: 'In App Notification',
   },
   preview: 'Preview',
+  severity: {
+    label: 'Severity',
+    info: 'Information',
+    warning: 'Warning',
+    critical: 'Critical',
+  },
   sendMessage: {
     label: 'Send Message',
     confirmTitle: 'Are you sure you want to send this message?',

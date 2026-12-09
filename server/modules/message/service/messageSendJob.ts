@@ -3,12 +3,12 @@ import { MessageNotificationType, Messages, MessageStatus } from '@openforis/are
 import { ServerServiceType } from '@openforis/arena-server'
 
 import * as i18nFactory from '@core/i18n/i18nFactory'
-import { parseMarkdown } from '@core/markdownUtils'
 import * as User from '@core/user/user'
 import Job from '@server/job/job'
 import * as UserService from '@server/modules/user/service/userService'
 import { initArenaServerServices } from '@server/system/arenaServerServices'
 import * as Mailer from '@server/utils/mailer'
+import { markdownToSanitizedHtml } from '@server/utils/markdownSanitizedHtml'
 
 // the methods of the arena-server message service used here
 interface MessageService {
@@ -90,7 +90,7 @@ export default class MessageSendJob extends Job {
     const subject = Messages.getSubject(message)
     this.logDebug(`sending ${this.total} emails (out of ${users.length} accepted users) for message ${subject}`)
 
-    const bodyHtml = parseMarkdown(Messages.getBody(message))
+    const bodyHtml = await markdownToSanitizedHtml(Messages.getBody(message))
     const messageWithBodyHtml = Messages.assocBody(bodyHtml)(message)
 
     for (const user of usersFiltered) {

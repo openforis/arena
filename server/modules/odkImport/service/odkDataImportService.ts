@@ -10,7 +10,7 @@ import OdkDataImportJob from './odkImport/odkDataImportJob'
  * @param params - Function parameters.
  * @param params.user - The user performing the import.
  * @param params.surveyId - The target survey id (must already have a matching schema).
- * @param params.filePath - Path to the (already merged, if chunked) uploaded zip.
+ * @param params.inputFileId - Id of the uploaded zip, if not chunked (see TempFileManager.storeJobInputFile).
  * @param params.fileId - Chunked-upload file id, if the file is still being merged.
  * @param params.totalChunks - Total chunk count, if the file is still being merged.
  * @param params.totalFileSize - Total file size, if the file is still being merged.
@@ -20,7 +20,7 @@ import OdkDataImportJob from './odkImport/odkDataImportJob'
 export const startOdkDataImportJob = ({
   user,
   surveyId,
-  filePath,
+  inputFileId,
   fileId,
   totalChunks,
   totalFileSize,
@@ -28,13 +28,13 @@ export const startOdkDataImportJob = ({
 }: {
   user: ArenaUser
   surveyId: number
-  filePath?: string
+  inputFileId?: string
   fileId?: string
   totalChunks?: number
   totalFileSize?: number
   cycle?: string
 }) => {
-  const job = new OdkDataImportJob({ user, surveyId, filePath, fileId, totalChunks, totalFileSize, cycle })
+  const job = new OdkDataImportJob({ user, surveyId, inputFileId, fileId, totalChunks, totalFileSize, cycle })
 
   JobManager.enqueueJob(job)
 

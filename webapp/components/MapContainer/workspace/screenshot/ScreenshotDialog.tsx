@@ -1,9 +1,6 @@
 import './ScreenshotDialog.scss'
 
 import React, { useCallback } from 'react'
-import Dialog from '@mui/material/Dialog'
-import DialogContent from '@mui/material/DialogContent'
-import DialogTitle from '@mui/material/DialogTitle'
 
 import { AppIcon } from '@webapp/components/AppIcon'
 import { useMapWorkspace } from '@webapp/components/MapContainer/workspace/MapWorkspaceContext'
@@ -23,6 +20,7 @@ import {
   type ScreenshotPreview,
   useScreenshotPreview,
 } from '@webapp/components/MapContainer/workspace/screenshot/useScreenshotPreview'
+import { Dialog, DialogContent, DialogTitle } from '@webapp/components/ui'
 import { useI18n } from '@webapp/store/system'
 import { TestId } from '@webapp/utils/testId'
 

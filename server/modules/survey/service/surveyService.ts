@@ -412,15 +412,15 @@ export const deleteSurvey = async (surveyId: number) => {
 export const startLabelsImportJob = ({
   user,
   surveyId,
-  filePath,
+  inputFileId,
   fileFormat,
 }: {
   user: ArenaUser
   surveyId: number
-  filePath: string
+  inputFileId: string
   fileFormat: string
 }) => {
-  const job = new SurveyLabelsImportJob({ user, surveyId, filePath, fileFormat })
+  const job = new SurveyLabelsImportJob({ user, surveyId, inputFileId, fileFormat })
   return JobManager.enqueueJob(job)
 }
 

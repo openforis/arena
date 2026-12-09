@@ -1,7 +1,8 @@
 import { ReactNode } from 'react'
-import { GridColDef } from '@mui/x-data-grid'
 
 import { ButtonDownload, ButtonIconDelete, ButtonIconEdit, ButtonIconMap } from '@webapp/components/buttons'
+
+import type { DataGridColumn } from './dataGridTypes'
 
 type RowActions<R> = {
   getDownloadUrl?: (row: R) => string
@@ -10,7 +11,7 @@ type RowActions<R> = {
   onDelete?: (row: R) => void
 }
 
-const actionColumn = <R,>(field: string, renderButton: (row: R) => ReactNode): GridColDef => ({
+const actionColumn = <R,>(field: string, renderButton: (row: R) => ReactNode): DataGridColumn => ({
   field,
   headerName: '',
   width: 60,
@@ -29,7 +30,7 @@ export const rowActionColumns = <R,>({
   onShowOnMap,
   onEdit,
   onDelete,
-}: RowActions<R>): GridColDef[] => [
+}: RowActions<R>): DataGridColumn[] => [
   ...(getDownloadUrl
     ? [
         actionColumn<R>('download', (row) => (
