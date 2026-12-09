@@ -1,7 +1,7 @@
 import JSZip from 'jszip'
 
 // true if the entry name, resolved like a relative path, goes above the extraction directory (ZipSlip)
-const isPathTraversal = (entryName) => {
+export const isPathTraversal = (entryName: string): boolean => {
   let depth = 0
   for (const segment of entryName.split('/')) {
     if (segment === '..') {

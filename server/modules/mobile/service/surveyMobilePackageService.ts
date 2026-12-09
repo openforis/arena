@@ -52,18 +52,21 @@ const appendSurveyFile = async ({
  * @param {object} params.user - The user downloading the survey.
  * @param {object} params.survey - The survey, as returned by the mobile survey endpoint.
  * @param {Writable} params.outputStream - Stream the zip is written to (e.g. the HTTP response).
+ * @param {string[]} [params.excludedFileUuids] - Item images already on the device, not included in the package.
  */
 export const writeSurveyMobilePackage = async ({
   user,
   survey,
   outputStream,
+  excludedFileUuids = [],
 }: {
   user: ArenaUser
   survey: ArenaSurvey
   outputStream: Writable
+  excludedFileUuids?: string[]
 }): Promise<void> => {
   const surveyId = Survey.getId(survey)
-  const fileSummaries = SurveyMobilePackage.getFileSummaries(Survey.getSurveyInfo(survey))
+  const fileSummaries = SurveyMobilePackage.getAllFileSummaries(survey, { excludedFileUuids })
 
   const zip = new ZipArchive()
   const finished = new Promise<void>((resolve, reject) => {

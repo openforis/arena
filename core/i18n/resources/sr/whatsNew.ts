@@ -7,6 +7,12 @@ export default {
   slideCounter: '{{current}} od {{total}}',
   noItems: 'Nema novih funkcija za prikaz.',
   items: {
+    itemImages: {
+      title: 'Slike stavki kategorija i taksona',
+      description: `Stavke kategorija i taksoni sada mogu imati **slike** (do 5 po stavci), npr. referentne fotografije klase korišćenja zemljišta ili vrste drveća: otvorite stavku u uređivaču kategorija, ili takson u uređivaču taksonomije, i kliknite na **Dodaj sliku** (ili prevucite ili nalepite sliku). Podesite tip slike, natpis i autora; kliknite na sliku da je uvećate ili preuzmete.
+
+U dizajneru obrazaca, opcija **Slike stavki** atributa koda i taksona prikazuje ih pri unosu podataka kao **Male sličice** ili **Velike pločice**: kliknite na sliku da otvorite pregledač sa svim slikama stavke. Prikazuju se i u aplikaciji Arena Mobile.`,
+    },
     signInActivity: {
       title: 'Aktivnost prijavljivanja',
       description: `U **Moj profil > Aktivnost prijavljivanja** vidite gde i kada se vaš nalog koristi: **otvorene sesije** (Arena u pregledaču, Arena Mobile na uređaju) i **prijave** u poslednjih 90 dana, sa aplikacijom, vremenom, zemljom i IP adresom.

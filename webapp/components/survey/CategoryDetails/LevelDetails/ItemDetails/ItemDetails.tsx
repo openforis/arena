@@ -8,11 +8,14 @@ import type { ArenaCategoryItem, ArenaCategoryLevel } from '@openforis/arena-cor
 import * as Category from '@core/survey/category'
 import * as CategoryItem from '@core/survey/categoryItem'
 import * as CategoryLevel from '@core/survey/categoryLevel'
+import * as ItemImageUtils from '@core/survey/itemImage'
+import * as SurveyFile from '@core/survey/surveyFile'
 import * as Validation from '@core/validation/validation'
 import { Button, ButtonDelete } from '@webapp/components'
 import { AppIcon } from '@webapp/components/AppIcon'
 import ErrorBadge from '@webapp/components/ErrorBadge'
 import { FormItem, Input } from '@webapp/components/form/Input'
+import { ItemImagesEditor, ItemImageThumbnail } from '@webapp/components/survey/ItemImages'
 import LabelsEditor from '@webapp/components/survey/LabelsEditor'
 import { useSurveyPreferredLang } from '@webapp/store/survey'
 import { useAuthCanEditSurvey } from '@webapp/store/user'
@@ -48,6 +51,7 @@ const ItemDetails = (props: ItemDetailsProps) => {
   const { published: disabled } = item
   const code = CategoryItem.getCode(item)
   const label = CategoryItem.getLabel(lang, false)(item)
+  const itemImages = CategoryItem.getImages(item)
 
   const levelIndex = useMemo(() => CategoryLevel.getIndex(level), [level])
   const levelIsLast = levelIndex === Category.getLevelsArray(category).length - 1
@@ -165,7 +169,12 @@ const ItemDetails = (props: ItemDetailsProps) => {
         )}
         <div className="category__item-index">#{index + 1}</div>
         <div className={classNames('ellipsis', 'category__item-code', { empty: !code })}>{code || '---'}</div>
-        <div className={classNames('ellipsis', 'category__item-label', { empty: !label })}>{label || '---'}</div>
+        <div className={classNames('ellipsis', 'category__item-label', { empty: !label })}>
+          {itemImages.length > 0 && (
+            <ItemImageThumbnail className="category__item-thumbnail" image={itemImages[0]} size={20} />
+          )}
+          {label || '---'}
+        </div>
         <span className="category__item-toggle-btn">
           <AppIcon className="category__item-toggle-icon" name="expandMore" size={14} />
         </span>
@@ -202,6 +211,19 @@ const ItemDetails = (props: ItemDetailsProps) => {
             onChange={(descriptions) => updateProp({ key: CategoryItem.keysProps.descriptions, value: descriptions })}
             readOnly={readOnly}
           />
+
+          {(!readOnly || itemImages.length > 0) && (
+            <ItemImagesEditor
+              fileType={SurveyFile.SurveyFileType.categoryItemImage}
+              images={itemImages}
+              itemLabel={CategoryItem.getLabelWithCode(lang)(item)}
+              maxCount={ItemImageUtils.getMaxCount(category)}
+              onChange={(images) => updateProp({ key: CategoryItem.keysProps.images, value: images })}
+              pictureTypes={ItemImageUtils.pictureTypesForCategoryItems}
+              quality={ItemImageUtils.getQuality(category)}
+              readOnly={readOnly}
+            />
+          )}
 
           {extraPropsEditorVisible && (
             <ItemExtraPropsEditor

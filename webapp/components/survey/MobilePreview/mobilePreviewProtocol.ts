@@ -6,13 +6,22 @@ export const MobilePreviewMessageType = {
   survey: `${prefix}survey`,
   lang: `${prefix}lang`,
   error: `${prefix}error`,
+  // the preview cannot call the API: category item / taxon image files are fetched by Arena
+  itemImageRequest: `${prefix}itemImageRequest`,
+  itemImage: `${prefix}itemImage`,
 } as const
 
 type MobilePreviewIncomingMessage =
-  { type: typeof MobilePreviewMessageType.ready } | { type: typeof MobilePreviewMessageType.error; message: string }
+  | { type: typeof MobilePreviewMessageType.ready }
+  | { type: typeof MobilePreviewMessageType.error; message: string }
+  | { type: typeof MobilePreviewMessageType.itemImageRequest; fileUuid: string }
+
+const isNonEmptyString = (value: unknown): value is string => typeof value === 'string' && value.length > 0
 
 const isIncomingMessage = (data: unknown): data is MobilePreviewIncomingMessage => {
-  const type = (data as { type?: unknown } | null)?.type
+  const message = data as { type?: unknown; fileUuid?: unknown } | null
+  const type = message?.type
+  if (type === MobilePreviewMessageType.itemImageRequest) return isNonEmptyString(message?.fileUuid)
   return type === MobilePreviewMessageType.ready || type === MobilePreviewMessageType.error
 }
 

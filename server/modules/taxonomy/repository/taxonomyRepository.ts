@@ -1078,3 +1078,20 @@ export const deleteDraftTaxaByTaxonomyUuid = (surveyId: number, taxonomyUuid: st
        AND props::text = '{}'::text`,
     [taxonomyUuid]
   )
+
+// file uuids of the images of the taxa (published and draft props), used to delete the unused image files
+export const fetchTaxonImageFileUuids = ({ surveyId }: { surveyId: number }, client: DbClient = db) => {
+  const schema = Schemata.getSchemaSurvey(surveyId)
+  return client.map(
+    `
+    SELECT DISTINCT img ->> 'fileUuid' AS file_uuid
+    FROM ${schema}.taxon t,
+      jsonb_array_elements(
+        CASE WHEN jsonb_typeof(t.props -> 'images') = 'array' THEN t.props -> 'images' ELSE '[]'::jsonb END ||
+        CASE WHEN jsonb_typeof(t.props_draft -> 'images') = 'array' THEN t.props_draft -> 'images' ELSE '[]'::jsonb END
+      ) img
+    `,
+    [],
+    (row: { file_uuid: string }) => row.file_uuid
+  )
+}

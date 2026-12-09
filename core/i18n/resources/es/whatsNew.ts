@@ -7,6 +7,12 @@ export default {
   slideCounter: '{{current}} de {{total}}',
   noItems: 'No hay novedades para mostrar.',
   items: {
+    itemImages: {
+      title: 'Imágenes de los elementos de categoría y de los taxones',
+      description: `Los elementos de categoría y los taxones ahora pueden tener **imágenes** (hasta 5 cada uno), por ejemplo fotos de referencia de una clase de uso de la tierra o de una especie de árbol: abra un elemento en el editor de categorías, o un taxón en el editor de taxonomías, y haga clic en **Añadir imagen** (o arrastre o pegue una imagen). Defina el tipo de imagen, una leyenda y los créditos; haga clic en una imagen para ampliarla o descargarla.
+
+En el diseñador de formularios, la opción **Imágenes de los elementos** de los atributos código y taxón las muestra en la entrada de datos como **Miniaturas pequeñas** o **Mosaicos grandes**: haga clic en una imagen para abrir el visor con todas las imágenes del elemento. También se muestran en Arena Mobile.`,
+    },
     signInActivity: {
       title: 'Actividad de inicio de sesión',
       description: `En **Mi perfil > Actividad de inicio de sesión** puede ver dónde y cuándo se usa su cuenta: las **sesiones abiertas** (Arena en un navegador, Arena Mobile en un dispositivo) y los **inicios de sesión** de los últimos 90 días, con aplicación, hora, país y dirección IP.

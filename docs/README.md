@@ -11,6 +11,7 @@ Documentation for people working on the Arena code. User documentation: the [use
 - [Analysis chains](analysis-chain.md): chains, R scripts generation, RStudio and analysis results.
 - [Sampling "plot area" and "weight" node defs](sampling-plot-area-node-defs.md) generated for
   analysis chains.
+- [Category item and taxon images](item-images.md): model, upload, lifecycle and Arena Mobile package.
 - [Collect import](collect-import.md): how Open Foris Collect surveys and backups are imported.
 - [Webapp conventions](webapp-conventions.md): React components, styling, state, i18n.
 - [Server requirements](server-requirements.md): software, hardware, storage and infrastructure to host

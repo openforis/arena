@@ -1,6 +1,8 @@
 type TimeoutMap = Record<string, ReturnType<typeof setTimeout>>
 
 const debounceTimeouts: TimeoutMap = {}
+// functions waiting for their debounce timeout (to run them earlier with flushDebounce)
+const debouncePendingFunctions: Record<string, () => void> = {}
 const throttleTimeouts: TimeoutMap = {}
 const throttleLastRan: Record<string, number> = {}
 
@@ -9,6 +11,18 @@ export const cancelDebounce = (id: string): void => {
   if (timeoutId) {
     clearTimeout(debounceTimeouts[id])
     delete debounceTimeouts[id]
+  }
+  delete debouncePendingFunctions[id]
+}
+
+/**
+ * Runs now the debounced function with the specified id, if it is waiting for its timeout.
+ */
+export const flushDebounce = (id: string): void => {
+  const pendingFunction = debouncePendingFunctions[id]
+  if (pendingFunction) {
+    cancelDebounce(id)
+    pendingFunction()
   }
 }
 
@@ -21,6 +35,7 @@ export const debounce = <TArgs extends unknown[]>(
   return function (this: unknown, ...args: TArgs): void {
     const onTimeout = (): void => {
       delete debounceTimeouts[id]
+      delete debouncePendingFunctions[id]
       if (!immediate) {
         func.apply(this, args)
       }
@@ -29,6 +44,9 @@ export const debounce = <TArgs extends unknown[]>(
     const callNow = immediate && !debounceTimeouts[id]
     cancelDebounce(id)
     debounceTimeouts[id] = setTimeout(onTimeout, delay)
+    if (!immediate) {
+      debouncePendingFunctions[id] = () => func.apply(this, args)
+    }
     if (callNow) {
       func.apply(this, args)
     }

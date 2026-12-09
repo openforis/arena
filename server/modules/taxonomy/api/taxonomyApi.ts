@@ -3,6 +3,7 @@ import type { Response as ExpressResponse, Router } from 'express'
 import { ExportFileNameGenerator } from '@common/dataExport/exportFileNameGenerator'
 import { DataImportTemplateTypes } from '@core/dataImport'
 import { FileFormats } from '@core/fileFormats'
+import * as ItemImage from '@core/survey/itemImage'
 import SystemError, { StatusCodes } from '@core/systemError'
 import { storeUploadedFileForJob } from '@server/modules/file/service/requestChunkedFileProcessor'
 import * as ObjectUtils from '../../../../core/objectUtils'
@@ -23,7 +24,7 @@ const sendTaxonomies = async (res: ExpressResponse, surveyId: number, draft: boo
 }
 
 // props edited by the taxonomy editor: extra props and vernacular languages are updated through dedicated routes or import
-const taxonomyUpdatablePropKeys = [Taxonomy.keysProps.name, Taxonomy.keysProps.descriptions]
+const taxonomyUpdatablePropKeys = [Taxonomy.keysProps.name, Taxonomy.keysProps.descriptions, ItemImage.settingsPropKey]
 
 export const init = (app: Router) => {
   // ====== CREATE
@@ -214,9 +215,18 @@ export const init = (app: Router) => {
         draft = true,
         fileFormat = FileFormats.csv,
         templateType = DataImportTemplateTypes.generic,
+        withImages = false,
       } = Request.getParams(req)
 
-      await TaxonomyService.exportTaxaImportTemplate({ surveyId, taxonomyUuid, draft, res, fileFormat, templateType })
+      await TaxonomyService.exportTaxaImportTemplate({
+        surveyId,
+        taxonomyUuid,
+        draft,
+        res,
+        fileFormat,
+        templateType,
+        withImages,
+      })
     }
   )
 
@@ -239,8 +249,9 @@ export const init = (app: Router) => {
     AuthMiddleware.requireSurveyEditPermission,
     async (req, res) => {
       try {
-        const { surveyId, taxonomyUuid, value } = Request.getParams(req)
+        const { surveyId, taxonomyUuid, value: valueParam } = Request.getParams(req)
         const key = Request.getUpdatablePropKey(req, taxonomyUpdatablePropKeys)
+        const value = key === ItemImage.settingsPropKey ? ItemImage.cleanupSettings(valueParam) : valueParam
         const user = Request.getUser(req)
 
         await TaxonomyService.updateTaxonomyProp(user, surveyId, taxonomyUuid, key, value)
