@@ -55,6 +55,17 @@ export default {
     info: 'Korisnici po nedeljama (UTC, od ponedeljka), svaki korisnik se broji sa poslednjom verzijom korišćenom u toj nedelji.',
     older: 'Starije verzije',
   },
+  rStudio: {
+    recent: 'Poslednjih {{days}} dana · Instance: {{instancesCount}} · Korisnici: {{usersCount}}',
+    title: 'RStudio instance po mesecu',
+    info: 'RStudio instance pokrenute iz lanaca obrade (iz dnevnika aktivnosti, kategorija "analysis"): instanca ponovo otvorena dok radi broji se jednom.',
+    instances: 'Instance',
+    surveysTitle: 'RStudio instance po istraživanju',
+    survey: 'Istraživanje',
+    users: 'Korisnici',
+    lastCreated: 'Poslednje pokretanje',
+    none: 'Još nije pokrenuta nijedna RStudio instanca',
+  },
   appUsage: {
     info: 'Korišćenje aplikacija od strane korisnika po danu (UTC), verziji aplikacije i platformi: prijave, obnavljanja sesije (Arena Mobile obnavlja sesiju najviše jednom na sat dok se koristi) i povezivanja (otvorene stranice Arene).',
     searchPlaceholder: 'Filtriraj po korisniku, aplikaciji, verziji ili platformi',

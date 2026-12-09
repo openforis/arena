@@ -58,5 +58,6 @@ export default {
       'atualizou {{key}} para {{value}} da definição de nó calculado {{name}}',
     [ActivityLog.type.chainStatusExecSuccess]: 'executou com sucesso a cadeia de processamento {{label}}',
     [ActivityLog.type.chainDelete]: 'excluiu a cadeia de processamento {{label}}',
+    [ActivityLog.type.rStudioInstanceCreate]: 'iniciou uma instância do RStudio',
   },
 }

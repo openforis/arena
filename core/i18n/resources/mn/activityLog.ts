@@ -58,5 +58,6 @@ export default {
       '{{name}} тооцоолсон зангилааны тодорхойлолтын {{key}}-г {{value}} болгож шинэчилсэн',
     [ActivityLog.type.chainStatusExecSuccess]: '{{label}} боловсруулах гинжийг амжилттай ажиллуулсан',
     [ActivityLog.type.chainDelete]: '{{label}} боловсруулах гинжийг устгасан',
+    [ActivityLog.type.rStudioInstanceCreate]: 'RStudio инстанц эхлүүлсэн',
   },
 }

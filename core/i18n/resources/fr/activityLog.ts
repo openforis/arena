@@ -64,5 +64,6 @@ export default {
       'a mis à jour {{key}} à {{value}} de la définition de nœud calculé {{name}}',
     [ActivityLog.type.chainStatusExecSuccess]: 'a exécuté avec succès la chaîne de traitement {{label}}',
     [ActivityLog.type.chainDelete]: 'a supprimé la chaîne de traitement {{label}}',
+    [ActivityLog.type.rStudioInstanceCreate]: 'a démarré une instance RStudio',
   },
 }

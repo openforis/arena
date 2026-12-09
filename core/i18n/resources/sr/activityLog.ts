@@ -58,5 +58,6 @@ export default {
       'je ažurirao/la {{key}} na {{value}} izračunate definicije čvora {{name}}',
     [ActivityLog.type.chainStatusExecSuccess]: 'je uspješno izvršio/la lanac obrade {{label}}',
     [ActivityLog.type.chainDelete]: 'je obrisao/la lanac obrade {{label}}',
+    [ActivityLog.type.rStudioInstanceCreate]: 'je pokrenuo/la RStudio instancu',
   },
 }
