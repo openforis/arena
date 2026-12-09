@@ -1,3 +1,4 @@
+import { type ItemImagesSettings, settingsPropKey as itemImagesSettingsPropKey } from '@core/survey/itemImage'
 import * as Taxonomy from '@core/survey/taxonomy'
 import * as TaxonomyManager from '@server/modules/taxonomy/manager/taxonomyManager'
 
@@ -6,6 +7,7 @@ import type { TaxonBuilder } from './taxonBuilder'
 export class TaxonomyBuilder {
   name: string
   _extraProps: Record<string, any>
+  _itemImagesSettings: ItemImagesSettings | null
   _descriptions: Record<string, any>
   taxonBuilders: TaxonBuilder[]
   _built: Record<string, any>
@@ -13,11 +15,17 @@ export class TaxonomyBuilder {
   constructor(name) {
     this.name = name
     this._extraProps = {}
+    this._itemImagesSettings = null
     this._descriptions = {}
   }
 
   description(description, lang = 'en') {
     this._descriptions[lang] = description
+    return this
+  }
+
+  itemImages(settings: ItemImagesSettings) {
+    this._itemImagesSettings = settings
     return this
   }
 
@@ -40,6 +48,7 @@ export class TaxonomyBuilder {
       [Taxonomy.keysProps.name]: this.name,
       [Taxonomy.keysProps.extraPropsDefs]: this._extraProps,
       [Taxonomy.keysProps.descriptions]: this._descriptions,
+      ...(this._itemImagesSettings ? { [itemImagesSettingsPropKey]: this._itemImagesSettings } : {}),
     })
 
     const taxa = this.taxonBuilders.map((taxonBuilder) => taxonBuilder.build(taxonomy))

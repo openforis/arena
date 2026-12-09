@@ -1,5 +1,6 @@
 import type { ArenaVernacularName } from '@openforis/arena-core'
 
+import type { ItemImage } from '@core/survey/itemImage'
 import * as Taxon from '@core/survey/taxon'
 import * as Taxonomy from '@core/survey/taxonomy'
 import * as TaxonVernacularName from '@core/survey/taxonVernacularName'
@@ -11,6 +12,7 @@ export class TaxonBuilder {
   scientificName: string
   vernacularNames: Record<string, ArenaVernacularName[]>
   _extra: Record<string, unknown>
+  _images: ItemImage[]
 
   constructor(code: string, family: string, genus: string, scientificName: string) {
     this.code = code
@@ -19,6 +21,7 @@ export class TaxonBuilder {
     this.scientificName = scientificName
     this.vernacularNames = {}
     this._extra = {}
+    this._images = []
   }
 
   vernacularName(lang: string, name: string) {
@@ -35,8 +38,13 @@ export class TaxonBuilder {
     return this
   }
 
+  images(...images: ItemImage[]) {
+    this._images = [...images]
+    return this
+  }
+
   build(taxonomy) {
-    return Taxon.newTaxon({
+    const taxon = Taxon.newTaxon({
       taxonomyUuid: Taxonomy.getUuid(taxonomy),
       code: this.code,
       family: this.family,
@@ -45,5 +53,6 @@ export class TaxonBuilder {
       vernacularNames: this.vernacularNames,
       extra: this._extra,
     })
+    return this._images.length > 0 ? Taxon.setProp(Taxon.propKeys.images, this._images)(taxon) : taxon
   }
 }
