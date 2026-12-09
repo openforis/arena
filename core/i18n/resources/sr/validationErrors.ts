@@ -244,6 +244,16 @@ export default {
       'Ova taksonomija je već klonirana u ovo istraživanje (trenutni naziv: "{{name}}"). Ne može se ponovo klonirati.',
   },
 
+  itemImagesImport: {
+    fileNotFound: 'Datoteka slike nije pronađena u ZIP datoteci: {{fileName}}',
+    fileTooBig: 'Slika {{fileName}} je prevelika ({{size}}): najveća veličina je {{maxSize}}',
+    filesSpaceExceeded: 'Nema dovoljno prostora za datoteke istraživanja (slika {{fileName}})',
+    formatNotSupported: 'Format slike nije podržan ({{fileName}}): koristite JPEG, PNG ili WebP',
+    invalidPictureType: 'Nevažeći tip slike "{{pictureType}}" za sliku {{fileName}}',
+    tableFileNotFound: 'U korenskoj fascikli ZIP datoteke nije pronađena CSV ili Excel datoteka',
+    tooManyImages: 'Previše slika: dozvoljeno je najviše {{maxCount}}',
+  },
+
   taxonomyImportJob: {
     duplicateExtraPropsColumns: 'Duplirane kolone dodatnih informacija: {{duplicateColumns}}',
     invalidExtraPropColumn:

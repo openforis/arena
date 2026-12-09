@@ -7,6 +7,7 @@ import { FileFormats } from '@core/fileFormats'
 import * as StringUtils from '@core/stringUtils'
 import * as Category from '@core/survey/category'
 import * as CategoryLevel from '@core/survey/categoryLevel'
+import * as ItemImageUtils from '@core/survey/itemImage'
 import { isMetaItemNameDuplicate } from '@core/survey/metaItemNameValidator'
 import * as Survey from '@core/survey/survey'
 import * as Validation from '@core/validation/validation'
@@ -21,6 +22,7 @@ import { useAuthCanEditSurvey } from '@webapp/store/user'
 import { FileUtils } from '@webapp/utils/fileUtils'
 import { TestId } from '@webapp/utils/testId'
 import { ExtraPropDefsEditorPanel } from '../ExtraPropDefsEditor'
+import { ItemImagesSettingsEditor } from '../ItemImages'
 import { metaItemTypes, newNameDuplicateValidation, useNotifyNameDuplicateNotSaved } from '../MetaItemCreateDialog'
 import { MetaItemEditorHeader } from '../MetaItemEditorHeader'
 
@@ -32,7 +34,8 @@ import { State, useActions, useLocalState } from './store'
 
 const MAX_LEVELS = 5
 
-const allowedImportExtensions = '.csv,.xlsx'
+// ZIP: table file (CSV or Excel) with the item images
+const allowedImportExtensions = '.csv,.xlsx,.zip'
 
 const templateFileFormats = [FileFormats.csv, FileFormats.xlsx]
 
@@ -40,6 +43,21 @@ const templateTypes = {
   specificDataImport: 'specificDataImport',
   genericDataImport: 'genericDataImport',
   samplingPointDataImport: 'samplingPointDataImport',
+}
+
+const templateVariants = [
+  { templateType: templateTypes.specificDataImport, withImages: false },
+  { templateType: templateTypes.specificDataImport, withImages: true },
+  { templateType: templateTypes.genericDataImport, withImages: false },
+  { templateType: templateTypes.genericDataImport, withImages: true },
+  { templateType: templateTypes.samplingPointDataImport, withImages: false },
+]
+
+const getTemplateLabel = ({ templateType, withImages, fileFormat }) => {
+  if (templateType === templateTypes.samplingPointDataImport) {
+    return `categoryEdit.templateFor_${templateType}_${fileFormat}`
+  }
+  return `dataImportView:templateFor_${templateType}${withImages ? '_withImages' : ''}_${fileFormat}`
 }
 
 type CategoryDetailsProps = {
@@ -212,6 +230,13 @@ const CategoryDetails = (props: CategoryDetailsProps) => {
                   value={Category.getDesignerNotes(category)}
                 />
               </FormItem>
+              <FormItem label="itemImages.settingsTitle">
+                <ItemImagesSettingsEditor
+                  list={category}
+                  onChange={(value) => Actions.updateCategoryProp({ key: ItemImageUtils.settingsPropKey, value })}
+                  readOnly={readOnly}
+                />
+              </FormItem>
             </>
           }
           fileActions={
@@ -224,7 +249,12 @@ const CategoryDetails = (props: CategoryDetailsProps) => {
                     label="common.import"
                     accept={allowedImportExtensions}
                     onOk={({ files, onUploadProgress }) =>
-                      Actions.uploadCategory({ categoryUuid, file: files[0], onUploadProgress })
+                      Actions.uploadCategory({
+                        categoryUuid,
+                        file: files[0],
+                        onUploadProgress,
+                        imagesQuality: ItemImageUtils.getQuality(category),
+                      })
                     }
                   />
                   <ButtonMenu
@@ -232,9 +262,9 @@ const CategoryDetails = (props: CategoryDetailsProps) => {
                     label="dataImportView:templateForImport"
                     iconName="download"
                     iconSize={16}
-                    items={Object.keys(templateTypes).flatMap((templateType) =>
+                    items={templateVariants.flatMap(({ templateType, withImages }) =>
                       templateFileFormats.map((fileFormat) => ({
-                        key: `data-import-template-${templateType}-${fileFormat}`,
+                        key: `data-import-template-${templateType}${withImages ? '-with-images' : ''}-${fileFormat}`,
                         content: (
                           <ButtonDownload
                             href={`/api/survey/${surveyId}/categories/${categoryUuid}/import-template/`}
@@ -242,12 +272,9 @@ const CategoryDetails = (props: CategoryDetailsProps) => {
                               fileFormat,
                               generic: templateType === templateTypes.genericDataImport,
                               samplingPointData: templateType === templateTypes.samplingPointDataImport,
+                              withImages,
                             }}
-                            label={
-                              templateType === templateTypes.samplingPointDataImport
-                                ? `categoryEdit.templateFor_${templateType}_${fileFormat}`
-                                : `dataImportView:templateFor_${templateType}_${fileFormat}`
-                            }
+                            label={getTemplateLabel({ templateType, withImages, fileFormat })}
                             variant="text"
                           />
                         ),

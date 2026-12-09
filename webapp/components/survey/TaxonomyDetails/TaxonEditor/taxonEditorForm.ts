@@ -1,5 +1,6 @@
 import type { ArenaTaxon, ArenaVernacularName } from '@openforis/arena-core'
 
+import type { ItemImage } from '@core/survey/itemImage'
 import * as Taxon from '@core/survey/taxon'
 import * as TaxonVernacularName from '@core/survey/taxonVernacularName'
 import { uuidv4 } from '@core/uuid'
@@ -20,6 +21,7 @@ export type TaxonEditorForm = {
   // names of each language
   vernacularNames: Record<string, VernacularNameFormItem[]>
   extra: Record<string, string>
+  images: ItemImage[]
   position: number | null
 }
 
@@ -66,6 +68,7 @@ export const formFromTaxon = ({
     scientificName: taxon ? Taxon.getScientificName(taxon) : '',
     vernacularNames,
     extra,
+    images: taxon ? Taxon.getImages(taxon) : [],
     position,
   }
 }
@@ -98,6 +101,7 @@ export const taxonFromForm = ({ form }: { form: TaxonEditorForm }) => {
       [Taxon.propKeys.genus]: form.genus,
       [Taxon.propKeys.scientificName]: form.scientificName,
       [Taxon.propKeys.extra]: form.extra,
+      [Taxon.propKeys.images]: form.images,
     },
     vernacularNames,
   }

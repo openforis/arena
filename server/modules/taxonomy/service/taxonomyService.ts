@@ -7,12 +7,15 @@ import { Authorizer } from '@openforis/arena-core'
 import { ExportFileNameGenerator } from '@common/dataExport/exportFileNameGenerator'
 import { DataImportTemplateTypes } from '@core/dataImport'
 import type { DataImportTemplateType } from '@core/dataImport/dataImportTemplateTypes'
+import { FileFormats } from '@core/fileFormats'
 import * as NumberUtils from '@core/numberUtils'
+import * as ItemImage from '@core/survey/itemImage'
 import * as Survey from '@core/survey/survey'
 import * as Taxonomy from '@core/survey/taxonomy'
 import * as User from '@core/user/user'
 import * as DbUtils from '@server/db/dbUtils'
 import * as JobManager from '@server/job/jobManager'
+import * as ItemImagesImportTemplate from '@server/modules/survey/manager/itemImagesImportTemplate'
 import * as SurveyManager from '@server/modules/survey/manager/surveyManager'
 import * as FlatDataWriter from '@server/utils/file/flatDataWriter'
 import * as Response from '@server/utils/response'
@@ -150,6 +153,7 @@ export const exportTaxaImportTemplate = async ({
   res,
   fileFormat,
   templateType,
+  withImages = false,
 }: {
   surveyId: number
   taxonomyUuid: string
@@ -157,19 +161,36 @@ export const exportTaxaImportTemplate = async ({
   res: ExpressResponse
   fileFormat: string
   templateType: DataImportTemplateType
+  withImages?: boolean
 }) => {
   const [survey, taxonomy] = await Promise.all([
     SurveyManager.fetchSurveyById({ surveyId, draft }),
     TaxonomyManager.fetchTaxonomyByUuid(surveyId, taxonomyUuid, draft),
   ])
   const templateData = TaxonomyImportTemplateGenerator.generateTemplate({ taxonomy, templateType })
-  const fileTypeSuffix = templateType === DataImportTemplateTypes.generic ? 'Generic' : ''
-  const fileName = ExportFileNameGenerator.generate({
-    survey,
-    fileType: `TaxonomyImport${fileTypeSuffix}`,
-    itemName: Taxonomy.getName(taxonomy),
-    fileFormat,
-  })
+  const generic = templateType === DataImportTemplateTypes.generic
+  const fileType = `TaxonomyImport${generic ? 'Generic' : ''}`
+  const itemName = Taxonomy.getName(taxonomy)
+  if (withImages) {
+    const { rows, imageFiles } = ItemImagesImportTemplate.addImageColumns({
+      rows: templateData,
+      count: generic ? ItemImage.maxCountDefault : ItemImage.getMaxCount(taxonomy),
+      langs: Survey.getLanguages(Survey.getSurveyInfo(survey)) as string[],
+      examples: ItemImagesImportTemplate.exampleImages.taxa,
+      getRowName: (row) => row.code as string,
+    })
+    const tableFileName = ExportFileNameGenerator.generate({ survey, fileType, itemName, fileFormat })
+    await ItemImagesImportTemplate.sendTemplateZip({
+      res,
+      zipFileName: ExportFileNameGenerator.generate({ survey, fileType, itemName, fileFormat: FileFormats.zip }),
+      tableFileName: tableFileName.slice(0, tableFileName.lastIndexOf('.')),
+      fileFormat,
+      rows,
+      imageFiles,
+    })
+    return
+  }
+  const fileName = ExportFileNameGenerator.generate({ survey, fileType, itemName, fileFormat })
   Response.setContentTypeFile({ res, fileName, fileFormat })
   await FlatDataWriter.writeItemsToStream({ outputStream: res, fileFormat, items: templateData })
 }

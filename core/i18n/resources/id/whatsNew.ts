@@ -7,6 +7,12 @@ export default {
   slideCounter: '{{current}} dari {{total}}',
   noItems: 'Tidak ada fitur baru untuk ditampilkan.',
   items: {
+    itemImages: {
+      title: 'Gambar item kategori dan takson',
+      description: `Item kategori dan takson kini dapat memiliki **gambar** (hingga 5 masing-masing), misalnya foto referensi kelas penggunaan lahan atau spesies pohon: buka item di editor kategori, atau takson di editor taksonomi, lalu klik **Tambah gambar** (atau seret atau tempel gambar). Atur jenis gambar, keterangan, dan kredit; klik gambar untuk memperbesar atau mengunduhnya.
+
+Di perancang formulir, opsi **Gambar item** pada atribut kode dan takson menampilkannya saat entri data sebagai **Gambar mini kecil** atau **Ubin besar**: klik gambar untuk membuka penampil dengan semua gambar item tersebut. Gambar juga ditampilkan di Arena Mobile.`,
+    },
     signInActivity: {
       title: 'Aktivitas masuk',
       description: `Di **Profil saya > Aktivitas masuk** Anda dapat melihat di mana dan kapan akun Anda digunakan: **sesi terbuka** (Arena di peramban, Arena Mobile di perangkat) dan **aktivitas masuk** 90 hari terakhir, dengan aplikasi, waktu, negara, dan alamat IP.

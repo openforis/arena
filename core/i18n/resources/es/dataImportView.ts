@@ -127,6 +127,10 @@ export default {
   templateFor_specificDataImport_xlsx: 'Plantilla para importación de datos (Excel)',
   templateFor_genericDataImport_csv: 'Plantilla para importación de datos (genérica, CSV)',
   templateFor_genericDataImport_xlsx: 'Plantilla para importación de datos (genérica, Excel)',
+  templateFor_specificDataImport_withImages_csv: 'Plantilla para importación con imágenes (ZIP, CSV)',
+  templateFor_specificDataImport_withImages_xlsx: 'Plantilla para importación con imágenes (ZIP, Excel)',
+  templateFor_genericDataImport_withImages_csv: 'Plantilla para importación con imágenes (genérica, ZIP, CSV)',
+  templateFor_genericDataImport_withImages_xlsx: 'Plantilla para importación con imágenes (genérica, ZIP, Excel)',
   validateFile: 'Validar archivo',
   validateFileInfo:
     'El proceso de validación verifica que el archivo contenga datos válidos de acuerdo con el tipo de datos de cada atributo.',

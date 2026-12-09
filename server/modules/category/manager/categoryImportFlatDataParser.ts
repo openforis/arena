@@ -7,6 +7,7 @@ import * as Srs from '@core/geo/srs'
 import * as StringUtils from '@core/stringUtils'
 import * as CategoryImportSummary from '@core/survey/categoryImportSummary'
 import { ExtraPropDef } from '@core/survey/extraPropDef'
+import * as ItemImageImportColumns from '@core/survey/itemImageImportColumns'
 import * as Survey from '@core/survey/survey'
 import * as Validation from '@core/validation/validation'
 import * as FlatDataReader from '@server/utils/file/flatDataReader'
@@ -80,12 +81,15 @@ export const createRowsReaderFromStream = ({
     labelsByLang?: { [lang: string]: string }
     descriptionsByLang?: { [lang: string]: string }
     extra?: { [key: string]: unknown }
+    // null when the file has no images (the existing images are kept)
+    imageRefs?: ItemImageImportColumns.ItemImageRef[] | null
     error?: unknown
   }) => Promise<void> | void
   onTotalChange: ((total: number) => void) | null
 }) => {
   const fileFormat = CategoryImportSummary.getFileFormat(summary)
   const items = CategoryImportSummary.getItems(summary)
+  const withImages = Boolean(CategoryImportSummary.getImagesFilePath(summary))
 
   return FlatDataReader.createReaderFromStream({
     stream,
@@ -129,6 +133,7 @@ export const createRowsReaderFromStream = ({
           labelsByLang,
           descriptionsByLang,
           extra,
+          imageRefs: withImages ? ItemImageImportColumns.extractImageRefsFromRow(row) : null,
         })
       } catch (error) {
         await onRowItem({ error })

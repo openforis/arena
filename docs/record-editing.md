@@ -159,7 +159,9 @@ Redux store (node flagged dirty), then sends it debounced (500 ms per node, imme
 placeholder nodes) as multipart form data, so a file can travel with it. Requests go through
 `enqueueNodeRequest` (`nodeRequestsQueue.js`), which sends them one after the other: otherwise e.g. an
 attribute of a just added entity could reach the server before the entity. Deletions follow the same
-path (`RecordActions.removeNode` → `DELETE .../node/:nodeUuid` → `nodeDelete` message). A "saving"
+path (`RecordActions.removeNode` → `DELETE .../node/:nodeUuid` → `nodeDelete` message); `removeNode` first
+sends the node's pending debounced update, if any (`flushNodeUpdate`), so that a node added and removed
+quickly (e.g. a code item checked twice) is created before being deleted. A "saving"
 indicator stays on until `nodesUpdateCompleted` arrives.
 
 **In the API.** `RecordService.persistNode` stores the uploaded file, if any (checking the survey's
@@ -244,6 +246,8 @@ records update thread. Edits to the same record are kept consistent by:
 They skip the records update thread: Arena Mobile updates and validates records on the device (arena-core
 `RecordUpdater`) and uploads them to `POST /api/mobile/survey/:surveyId`, which starts
 `ArenaMobileDataImportJob` (`server/modules/mobile/service/arenaMobileDataImport/`). Its
-`RecordsImportJob` inserts new records as uploaded, or updates existing ones with
+`RecordsImportJob` first inserts the single nodes missing from the uploaded record (attributes and entities
+added to the survey after the record was collected with an older survey version), applying their default
+values and validating them and their dependents; then it inserts new records as uploaded, or updates existing ones with
 `Record.replaceUpdatedNodes` / `Record.mergeRecords` (`core/record/_record/recordsCombiner.ts`, which
 rerun dependents and validation), writing nodes and RDB rows in batches.

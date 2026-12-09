@@ -2,6 +2,7 @@ import type { ArenaTaxon, ArenaTaxonomy, ArenaUser, ArenaValidation, ArenaVernac
 
 import * as ActivityLog from '@common/activityLog/activityLog'
 import * as A from '@core/arena'
+import * as ItemImage from '@core/survey/itemImage'
 import * as Taxon from '@core/survey/taxon'
 import * as Taxonomy from '@core/survey/taxonomy'
 import * as TaxonVernacularName from '@core/survey/taxonVernacularName'
@@ -173,6 +174,9 @@ const buildTaxonProps = ({
   [Taxon.propKeys.extra]: cleanExtraProps({
     extra: Taxon.getExtra(taxonInput) as Record<string, unknown>,
     extraPropKeys: Taxonomy.getExtraPropKeys(taxonomy),
+  }),
+  [Taxon.propKeys.images]: ItemImage.cleanupImages(Taxon.getImages(taxonInput), {
+    maxCount: ItemImage.getMaxCount(taxonomy),
   }),
 })
 

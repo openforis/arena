@@ -82,6 +82,15 @@ export class ArenaApi {
     return { status: response.status(), body }
   }
 
+  /**
+   * Downloads a file (e.g. an import template).
+   */
+  async getFile(url: string): Promise<{ contentType: string; body: Buffer }> {
+    const response = await this.requestContext.get(url, { headers: this.headers })
+    expect(response.ok(), `GET ${url} failed: ${response.status()}`).toBeTruthy()
+    return { contentType: response.headers()['content-type'], body: await response.body() }
+  }
+
   private async post(url: string, data: unknown) {
     const response = await this.requestContext.post(url, { headers: this.headers, data })
     expect(response.ok(), `POST ${url} failed: ${response.status()}`).toBeTruthy()

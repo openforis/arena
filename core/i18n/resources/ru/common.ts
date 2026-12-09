@@ -1366,6 +1366,49 @@ $t(common.appNameFull)
       samplingPointData: 'Данные точек выборки',
     },
   },
+  itemImages: {
+    title: 'Изображения',
+    add: 'Добавить изображение',
+    addHint:
+      'Нажмите, перетащите или вставьте изображение (JPEG, PNG или WebP). Перед загрузкой оно автоматически уменьшается.',
+    caption: 'Подпись',
+    credit: 'Автор',
+    creditPlaceholder: 'Фотограф, лицензия...',
+    delete: 'Удалить изображение',
+    deleteConfirm: 'Удалить это изображение?',
+    download: 'Скачать изображение',
+    enlarge: 'Нажмите, чтобы увеличить',
+    errors: {
+      formatNotSupported:
+        'Формат не поддерживается: используйте JPEG, PNG или WebP (фото HEIC нужно сначала преобразовать)',
+      maxCountReached: 'Достигнуто максимальное число изображений ({{maxCount}})',
+      originalTooBig: 'Файл слишком большой ({{size}}): максимум {{maxSize}}',
+      readError: 'Не удалось прочитать изображение',
+    },
+    maxCount: 'Макс. изображений на элемент',
+    moveLeft: 'Переместить влево',
+    moveRight: 'Переместить вправо',
+    pictureType: 'Тип изображения',
+    pictureTypes: {
+      wholePlant: 'Дерево / растение целиком',
+      leaf: 'Лист',
+      bark: 'Кора',
+      flower: 'Цветок',
+      fruit: 'Плод',
+      seed: 'Семя',
+      general: 'Общий вид',
+      detail: 'Деталь',
+      other: 'Другое',
+    },
+    quality: 'Качество изображений',
+    qualities: {
+      standard: 'Стандартное (1280 px, ~200 КБ)',
+      compact: 'Компактное (800 px, ~80 КБ)',
+    },
+    settingsTitle: 'Изображения элементов',
+    uploading: 'Загрузка изображения...',
+    viewerTitle: 'Изображения: {{item}}',
+  },
   categoryEdit: {
     header: 'Категория',
     nameDuplicateNotSaved:
@@ -1451,6 +1494,10 @@ $t(common.cantUndoWarning)`,
     },
 
     importSummary: {
+      columnTypeImage: 'Изображение {{index}}',
+      imagesInfo:
+        'В ZIP-файле найдено файлов изображений: {{count}}. Изображения элементов будут заменены изображениями из файла (у элементов с пустыми столбцами изображений не будет изображений).',
+      imagesInfoNoColumns: 'В ZIP-файле нет столбцов изображений: изображения элементов будут сохранены.',
       columns: 'Столбец',
       columnTypeSummary: 'Уровень {{level}} $t(categoryEdit.importSummary.columnType.{{type}})',
       columnTypeExtra: '$t(extraProp.label)',
