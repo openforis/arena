@@ -248,6 +248,16 @@ export default {
       'Cette taxonomie a déjà été clonée dans ce formulaire (actuellement nommée "{{name}}"). Elle ne peut pas être clonée à nouveau.',
   },
 
+  itemImagesImport: {
+    fileNotFound: 'Fichier image introuvable dans le fichier ZIP : {{fileName}}',
+    fileTooBig: 'Image {{fileName}} trop volumineuse ({{size}}) : la taille maximale est {{maxSize}}',
+    filesSpaceExceeded: "Espace insuffisant pour les fichiers de l'enquête (image {{fileName}})",
+    formatNotSupported: "Format d'image non pris en charge ({{fileName}}) : utilisez JPEG, PNG ou WebP",
+    invalidPictureType: 'Type d\'image "{{pictureType}}" non valide pour l\'image {{fileName}}',
+    tableFileNotFound: 'Aucun fichier CSV ou Excel trouvé dans le dossier racine du fichier ZIP',
+    tooManyImages: "Trop d'images : {{maxCount}} au maximum",
+  },
+
   taxonomyImportJob: {
     duplicateExtraPropsColumns: "Colonnes d'informations supplémentaires en double : {{duplicateColumns}}",
     invalidExtraPropColumn:

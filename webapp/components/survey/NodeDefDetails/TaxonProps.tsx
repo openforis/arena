@@ -24,6 +24,7 @@ import { useI18n } from '@webapp/store/system'
 import { TestId } from '@webapp/utils/testId'
 import { TaxonomySelector } from '../TaxonomySelector'
 
+import { ItemImagesDisplayFormItem } from './ItemImagesDisplayFormItem'
 import { State, useNodeDefEditReadOnly } from './store'
 
 const valueProps = Node.valuePropsTaxon
@@ -126,6 +127,8 @@ const TaxonProps = (props: TaxonPropsProps) => {
           selection={NodeDef.getVisibleFields(nodeDef)}
         />
       </FormItem>
+
+      <ItemImagesDisplayFormItem state={state} Actions={Actions} readOnly={readOnly} />
 
       <LabelsEditor
         formLabelKey="taxonomy.vernacularNameLabel"

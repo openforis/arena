@@ -2,6 +2,8 @@ import type { ArenaTaxon, ArenaVernacularName } from '@openforis/arena-core'
 
 import * as A from '@core/arena'
 import * as ObjectUtils from '@core/objectUtils'
+import type { ItemImage } from '@core/survey/itemImage'
+import * as ItemImageUtils from '@core/survey/itemImage'
 import * as TaxonVernacularName from '@core/survey/taxonVernacularName'
 import { uuidv4 } from '@core/uuid'
 
@@ -25,6 +27,7 @@ export const propKeys = {
   index: 'index', // rank among the taxa of the taxonomy, computed when fetching them
   position: 'position', // row index in the last imported file: it determines the order of the taxa
   extra: ObjectUtils.keysProps.extra,
+  images: 'images', // ItemImage[] (see itemImage.ts)
 } as const
 
 export const unlistedCode = 'UNL'
@@ -71,6 +74,7 @@ export const getScientificName: (taxon: ArenaTaxon) => string = ObjectUtils.getP
 export const getPosition: (taxon: ArenaTaxon) => number | null = ObjectUtils.getProp(propKeys.position)
 // 1 based rank among the taxa of the taxonomy (set when fetching them)
 export const getIndex: (taxon: ArenaTaxon) => number = ObjectUtils.getProp(propKeys.index, 0)
+export const getImages = (taxon: ArenaTaxon): ItemImage[] => ItemImageUtils.getImages(taxon)
 
 export const getVernacularNames = (taxon: ArenaTaxon): VernacularNamesByLang =>
   A.propOr({}, keys.vernacularNames)(taxon)
@@ -146,6 +150,8 @@ export const mergeProps =
         [propKeys.scientificName]: getScientificName(taxonNew),
         [propKeys.extra]: getExtra(taxonNew),
         ...(A.isNil(positionNew) ? {} : { [propKeys.position]: positionNew }),
+        // images only when specified in the new taxon (e.g. imported from a ZIP file), otherwise the existing are kept
+        ...(propKeys.images in getProps(taxonNew) ? { [propKeys.images]: getImages(taxonNew) } : {}),
       },
       [keys.vernacularNames]: vernacularNamesUpdated,
     }

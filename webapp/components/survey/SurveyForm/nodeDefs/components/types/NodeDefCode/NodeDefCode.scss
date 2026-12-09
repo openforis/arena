@@ -46,3 +46,108 @@
     justify-content: center;
   }
 }
+
+// items with images: radio button / checkbox, image and label in the same selectable item (list or tiles)
+.code-item-choices {
+  display: flex;
+  flex-direction: column;
+  gap: 0.3rem;
+  width: 100%;
+  // reset the default fieldset style
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  border: none;
+
+  &.tiles {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(140px, 1fr));
+    gap: 0.5rem;
+  }
+}
+
+.code-item-choice {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  min-width: 0;
+  padding: 0.25rem 0.5rem;
+  border: 1px solid $colorOutline;
+  border-radius: 6px;
+  background-color: $colorSurface;
+  cursor: pointer;
+
+  input {
+    flex-shrink: 0;
+    margin: 0;
+    accent-color: $colorPrimary;
+    cursor: inherit;
+  }
+
+  &__label {
+    min-width: 0;
+    overflow-wrap: anywhere;
+  }
+
+  &.selected {
+    border-color: $colorPrimary;
+    box-shadow: inset 0 0 0 1px $colorPrimary;
+    background-color: $colorPrimaryContainerLow;
+  }
+
+  &.disabled {
+    cursor: default;
+  }
+
+  // tile: image on top, then radio button / checkbox and label
+  .tiles & {
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr);
+    grid-template-areas:
+      'image image'
+      'input label';
+    row-gap: 0.4rem;
+    column-gap: 0.4rem;
+    padding: 0 0 0.4rem;
+    overflow: hidden;
+
+    input {
+      grid-area: input;
+      margin-left: 0.5rem;
+    }
+
+    .code-item-choice__image {
+      grid-area: image;
+      width: 100%;
+      aspect-ratio: 4 / 3;
+      border: none;
+      border-radius: 0;
+
+      > .item-image-thumbnail {
+        width: 100%;
+        height: 100%;
+        border: none;
+        border-radius: 0;
+      }
+    }
+
+    .code-item-choice__label {
+      grid-area: label;
+      padding-right: 0.5rem;
+    }
+  }
+}
+
+.survey-form__node-def-code-option {
+  display: flex;
+  align-items: center;
+  gap: 0.3rem;
+  min-width: 0;
+}
+
+.survey-form__node-def-code-read-only {
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.3rem;
+}

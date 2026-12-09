@@ -5,6 +5,7 @@ import { ExtraPropDef } from '@core/survey/extraPropDef'
 import * as Taxon from '@core/survey/taxon'
 import * as TaxonVernacularName from '@core/survey/taxonVernacularName'
 import { Button, ButtonIconDelete, ButtonIconEditOrView } from '@webapp/components/buttons'
+import { ItemImageThumbnail } from '@webapp/components/survey/ItemImages'
 
 type TaxaTableRowProps = {
   extraPropsDefsArray: any[]
@@ -36,6 +37,7 @@ const TaxaTableRow = (props: TaxaTableRowProps) => {
   const extraPropKeys = extraPropsDefsArray.map(ExtraPropDef.getName)
   const index = idx + offset
   const predefined = Taxon.isUnkOrUnlTaxon(taxon)
+  const images = Taxon.getImages(taxon)
 
   return (
     <>
@@ -43,7 +45,10 @@ const TaxaTableRow = (props: TaxaTableRowProps) => {
       <div>{Taxon.getCode(taxon)}</div>
       <div>{Taxon.getFamily(taxon)}</div>
       <div>{Taxon.getGenus(taxon)}</div>
-      <div>{Taxon.getScientificName(taxon)}</div>
+      <div className="taxonomy__taxon-scientific-name">
+        {images.length > 0 && <ItemImageThumbnail image={images[0]} size={20} />}
+        {Taxon.getScientificName(taxon)}
+      </div>
       {vernacularLanguageCodes.map((lang) => {
         const vernacularNames = Taxon.getVernacularNamesByLang(lang)(taxon)
         return (

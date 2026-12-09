@@ -3,6 +3,8 @@ import { ArenaCategoryItem, CategoryItems, LanguageCode } from '@openforis/arena
 import * as A from '@core/arena'
 import * as ObjectUtils from '@core/objectUtils'
 import * as StringUtils from '@core/stringUtils'
+import type { ItemImage } from '@core/survey/itemImage'
+import * as ItemImageUtils from '@core/survey/itemImage'
 import { uuidv4 } from '@core/uuid'
 
 export const keys = {
@@ -19,6 +21,7 @@ export const keysProps = {
   labels: ObjectUtils.keysProps.labels,
   descriptions: ObjectUtils.keysProps.descriptions,
   index: 'index',
+  images: 'images', // ItemImage[] (see itemImage.ts)
 }
 
 const codeAllowedCharacters = [
@@ -72,6 +75,7 @@ export const getLabelWithCode =
   (item: ArenaCategoryItem): string =>
     CategoryItems.getLabelWithCode(item, language as LanguageCode)
 export const getIndex = CategoryItems.getIndex
+export const getImages = (item: ArenaCategoryItem): ItemImage[] => ItemImageUtils.getImages(item)
 
 // ====== UPDATE
 export const assocProp = ({ key, value }: { key: string; value: unknown }) => ObjectUtils.setProp(key, value)

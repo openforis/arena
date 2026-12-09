@@ -10,6 +10,7 @@ import { ButtonGroup } from '@webapp/components/form'
 import { useOnResize } from '@webapp/components/hooks'
 import PanelRight from '@webapp/components/PanelRight'
 import { Spinner } from '@webapp/components/Spinner'
+import { getSurveyFileObjectUrl } from '@webapp/components/survey/ItemImages'
 import * as API from '@webapp/service/api'
 import { useSurveyCycleKey, useSurveyId, useSurveyPreferredLang } from '@webapp/store/survey'
 import { useI18nT } from '@webapp/store/system'
@@ -71,6 +72,21 @@ export const MobilePreviewPanel = (props: Props) => {
     [previewOrigin]
   )
 
+  const sendItemImage = useCallback(
+    async (fileUuid: string) => {
+      // a Blob is sent (an object URL is bound to the Arena origin); null: the preview shows no image
+      const objectUrl = await getSurveyFileObjectUrl({ surveyId, fileUuid })
+      const file = objectUrl
+        ? await fetch(objectUrl).then(
+            (response) => response.blob(),
+            () => null
+          )
+        : null
+      postToPreview({ type: MobilePreviewMessageType.itemImage, fileUuid, file })
+    },
+    [postToPreview, surveyId]
+  )
+
   useEffect(() => {
     const onMessage = (event: MessageEvent) => {
       if (event.origin !== previewOrigin || event.source !== iframeRef.current?.contentWindow) return
@@ -78,13 +94,15 @@ export const MobilePreviewPanel = (props: Props) => {
       if (!MobilePreviewProtocol.isIncomingMessage(data)) return
       if (data.type === MobilePreviewMessageType.ready) {
         setReadyCount((count) => count + 1)
+      } else if (data.type === MobilePreviewMessageType.itemImageRequest) {
+        void sendItemImage(data.fileUuid)
       } else {
         setError(data.message)
       }
     }
     window.addEventListener('message', onMessage)
     return () => window.removeEventListener('message', onMessage)
-  }, [previewOrigin])
+  }, [previewOrigin, sendItemImage])
 
   useEffect(() => {
     if (readyCount === 0) return undefined
