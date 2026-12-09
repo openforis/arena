@@ -245,6 +245,16 @@ export default {
       'Esta taxonomía ya ha sido clonada en esta encuesta (actualmente llamada "{{name}}"). No se puede clonar de nuevo.',
   },
 
+  itemImagesImport: {
+    fileNotFound: 'Archivo de imagen no encontrado en el archivo ZIP: {{fileName}}',
+    fileTooBig: 'Imagen {{fileName}} demasiado grande ({{size}}): el tamaño máximo es {{maxSize}}',
+    filesSpaceExceeded: 'No hay suficiente espacio disponible para los archivos de la encuesta (imagen {{fileName}})',
+    formatNotSupported: 'Formato de imagen no soportado ({{fileName}}): use JPEG, PNG o WebP',
+    invalidPictureType: 'Tipo de imagen "{{pictureType}}" no válido para la imagen {{fileName}}',
+    tableFileNotFound: 'No se encontró ningún archivo CSV o Excel en la carpeta raíz del archivo ZIP',
+    tooManyImages: 'Demasiadas imágenes: se permiten como máximo {{maxCount}}',
+  },
+
   taxonomyImportJob: {
     duplicateExtraPropsColumns: 'Columnas de información extra duplicadas: {{duplicateColumns}}',
     invalidExtraPropColumn:

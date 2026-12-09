@@ -7,6 +7,12 @@ export default {
   slideCounter: '{{current}} von {{total}}',
   noItems: 'Keine neuen Funktionen vorhanden.',
   items: {
+    itemImages: {
+      title: 'Bilder von Kategorieelementen und Taxa',
+      description: `Kategorieelemente und Taxa können jetzt **Bilder** haben (bis zu 5 pro Element), z. B. Referenzfotos einer Landnutzungsklasse oder einer Baumart: Öffnen Sie ein Element im Kategorie-Editor oder ein Taxon im Taxonomie-Editor und klicken Sie auf **Bild hinzufügen** (oder ziehen Sie ein Bild hinein bzw. fügen Sie es ein). Legen Sie Bildtyp, Beschriftung und Bildnachweis fest; klicken Sie auf ein Bild, um es zu vergrößern oder herunterzuladen.
+
+Im Formular-Designer zeigt die Option **Elementbilder** der Code- und Taxon-Attribute sie bei der Dateneingabe als **Kleine Vorschaubilder** oder **Große Kacheln** an: Klicken Sie auf ein Bild, um den Betrachter mit allen Bildern des Elements zu öffnen. Sie werden auch in Arena Mobile angezeigt.`,
+    },
     signInActivity: {
       title: 'Anmeldeaktivität',
       description: `Unter **Mein Profil > Anmeldeaktivität** sehen Sie, wo und wann Ihr Konto verwendet wird: die **offenen Sitzungen** (Arena im Browser, Arena Mobile auf einem Gerät) und die **Anmeldungen** der letzten 90 Tage, mit App, Uhrzeit, Land und IP-Adresse.

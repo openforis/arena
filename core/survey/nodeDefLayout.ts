@@ -7,6 +7,7 @@ import { ArenaAnyNodeDef, NodeDefs } from '@openforis/arena-core'
 
 import * as A from '@core/arena'
 import * as ObjectUtils from '@core/objectUtils'
+import { displayTypes as itemImagesDisplayTypes } from '@core/survey/itemImage'
 
 // layout of a node def: layout props by cycle key
 type Layout = Record<string, Record<string, any>>
@@ -31,6 +32,8 @@ export const keys = {
   includedInPreviousCycleLink: 'includedInPreviousCycleLink', // Boolean: true if the previous cycle value must be visible for this node
   // Node Def Code
   codeShown: 'codeShown', // Boolean: true if the code of the category item should be shown, false otherwise
+  // Node Def Code and Taxon
+  itemImagesDisplay: 'itemImagesDisplay', // how the images of the category items / taxa are shown (none, thumbnails, tiles)
 } as const
 
 export const commonAttributeKeys: string[] = [
@@ -39,6 +42,8 @@ export const commonAttributeKeys: string[] = [
   keys.includedInMultipleEntitySummary,
   keys.includedInPreviousCycleLink,
 ]
+
+export { itemImagesDisplayTypes }
 
 export const textRenderType = {
   text: 'text',
@@ -80,6 +85,7 @@ export const newLayout = (cycle: string, renderAs: string, pageUuid: string | nu
 
 const layoutPropsDefault: Record<string, unknown> = {
   codeShown: true,
+  itemImagesDisplay: itemImagesDisplayTypes.thumbnails,
   columnsNo: 3,
   columnWidth: `${columnWidthMinPx}px`,
   hiddenInMobile: false,
@@ -276,6 +282,11 @@ export const getColumnWidthValue = (cycle: string) => (nodeDef: ArenaAnyNodeDef)
 export const getColumnWidthUnit = (cycle: string) => (nodeDef: ArenaAnyNodeDef) =>
   _getColumnWidthPart({ cycle, nodeDef, partIndex: 2 })
 
+export const getItemImagesDisplay =
+  (cycle: string) =>
+  (nodeDef: ArenaAnyNodeDef): string =>
+    getPropLayout(cycle, keys.itemImagesDisplay)(nodeDef) ?? itemImagesDisplayTypes.thumbnails
+
 export const isCodeShown: CyclePredicate = (cycle) => (nodeDef) => NodeDefs.isCodeShown(cycle)(nodeDef as any)
 
 // ====== UPDATE
@@ -320,6 +331,9 @@ export const assocColumnWidth = (cycle: string, columnWidth: string) =>
   assocLayoutProp(cycle, keys.columnWidth, columnWidth)
 
 export const assocCodeShown = (cycle: string, codeShown: boolean) => assocLayoutProp(cycle, keys.codeShown, codeShown)
+
+export const assocItemImagesDisplay = (cycle: string, value: string) =>
+  assocLayoutProp(cycle, keys.itemImagesDisplay, value)
 
 export const assocIncludeInMultipleEntitySummary = (cycle: string, value: boolean) =>
   assocLayoutProp(cycle, keys.includedInMultipleEntitySummary, value)

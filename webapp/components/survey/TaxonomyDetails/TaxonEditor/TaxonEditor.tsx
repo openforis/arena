@@ -5,6 +5,8 @@ import { useCallback, useEffect, useRef, useState } from 'react'
 import type { ArenaTaxon, ArenaTaxonomy, ArenaValidation } from '@openforis/arena-core'
 
 import { ExtraPropDef } from '@core/survey/extraPropDef'
+import * as ItemImageUtils from '@core/survey/itemImage'
+import * as SurveyFile from '@core/survey/surveyFile'
 import * as Taxon from '@core/survey/taxon'
 import * as Taxonomy from '@core/survey/taxonomy'
 import * as Validation from '@core/validation/validation'
@@ -15,6 +17,7 @@ import ValidationFieldMessages from '@webapp/components/ValidationFieldMessages'
 import * as API from '@webapp/service/api'
 import { useSurveyId } from '@webapp/store/survey'
 import { useI18n } from '@webapp/store/system'
+import { ItemImagesEditor } from '../../ItemImages'
 import { getVernacularLanguageLabel } from '../vernacularLanguageLabel'
 
 import { extractGenus, formFromTaxon, TaxonEditorForm, taxonFromForm, VernacularNameFormItem } from './taxonEditorForm'
@@ -210,6 +213,18 @@ export const TaxonEditor = (props: TaxonEditorProps) => {
               <ValidationFieldMessages validation={vernacularNamesValidation} />
             )}
           </fieldset>
+        )}
+        {(!readOnly || form.images.length > 0) && (
+          <ItemImagesEditor
+            fileType={SurveyFile.SurveyFileType.taxonImage}
+            images={form.images}
+            itemLabel={form.scientificName}
+            maxCount={ItemImageUtils.getMaxCount(taxonomy)}
+            onChange={(images) => updateForm((formPrev) => ({ ...formPrev, images }))}
+            pictureTypes={ItemImageUtils.pictureTypesForTaxa}
+            quality={ItemImageUtils.getQuality(taxonomy)}
+            readOnly={readOnly}
+          />
         )}
         {extraPropsDefsArray.length > 0 && (
           <fieldset className="taxon-editor__extra-props">

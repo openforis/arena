@@ -3,6 +3,8 @@ import * as SurveyAreaOfInterest from '@core/survey/surveyAreaOfInterest'
 import * as SurveyBranding from '@core/survey/surveyBranding'
 import * as SurveyFile from '@core/survey/surveyFile'
 
+import * as ItemImageUtils from './itemImage'
+
 export type MobilePackageFileSummary = { uuid: string; type: string; name?: string; size?: number }
 
 const getPreloadedMapLayerFileSummaries = (surveyInfo: any): MobilePackageFileSummary[] => {
@@ -34,10 +36,32 @@ const getAreaOfInterestFileSummaries = (surveyInfo: any): MobilePackageFileSumma
     size: props.size,
   }))
 
+const toItemImageFileSummaries = (items: unknown[], type: string): MobilePackageFileSummary[] =>
+  items.flatMap((item) =>
+    ItemImageUtils.getImages(item).map((image) => ({
+      uuid: image.fileUuid,
+      type,
+      name: image.name,
+      size: image.size,
+    }))
+  )
+
+// images of the category items and taxa in the survey ref data
+const getItemImageFileSummaries = (survey: any): MobilePackageFileSummary[] => {
+  const refData = survey?.refData
+  if (!refData) return []
+  return [
+    ...toItemImageFileSummaries(
+      Object.values(refData.categoryItemIndex ?? {}),
+      SurveyFile.SurveyFileType.categoryItemImage
+    ),
+    ...toItemImageFileSummaries(Object.values(refData.taxonIndex ?? {}), SurveyFile.SurveyFileType.taxonImage),
+  ]
+}
+
 /**
  * Returns the survey files to include in the Arena Mobile survey package (the ones referenced by the survey info).
  *
- * @returns {MobilePackageFileSummary[]} - Summaries of the files to include.
  */
 const getFileSummaries = (surveyInfo: any): MobilePackageFileSummary[] => [
   ...getPreloadedMapLayerFileSummaries(surveyInfo),
@@ -45,4 +69,23 @@ const getFileSummaries = (surveyInfo: any): MobilePackageFileSummary[] => [
   ...getAreaOfInterestFileSummaries(surveyInfo),
 ]
 
-export const SurveyMobilePackage = { getFileSummaries }
+/**
+ * Returns the survey files to include in the package: the ones referenced by the survey info and the images of the
+ * category items and taxa (except the ones already on the device, in `excludedFileUuids`).
+ */
+const getAllFileSummaries = (
+  survey: any,
+  { excludedFileUuids = [] }: { excludedFileUuids?: string[] } = {}
+): MobilePackageFileSummary[] => {
+  const excluded = new Set(excludedFileUuids)
+  const surveyInfo = Survey.getSurveyInfo(survey)
+  const itemImageSummaries = getItemImageFileSummaries(survey).filter(({ uuid }) => !excluded.has(uuid))
+  const seen = new Set<string>()
+  return [...getFileSummaries(surveyInfo), ...itemImageSummaries].filter(({ uuid }) => {
+    if (seen.has(uuid)) return false
+    seen.add(uuid)
+    return true
+  })
+}
+
+export const SurveyMobilePackage = { getFileSummaries, getAllFileSummaries, getItemImageFileSummaries }

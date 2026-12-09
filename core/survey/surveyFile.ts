@@ -65,7 +65,11 @@ export const SurveyFileType = {
   brandingSurveyLogo2: 'brandingSurveyLogo2',
   brandingSurveyLogo3: 'brandingSurveyLogo3',
   brandingLandingBackground: 'brandingLandingBackground',
+  categoryItemImage: 'categoryItemImage',
+  taxonImage: 'taxonImage',
 }
+
+export const itemImageFileTypes: string[] = [SurveyFileType.categoryItemImage, SurveyFileType.taxonImage]
 
 export const createFile = ({
   name,

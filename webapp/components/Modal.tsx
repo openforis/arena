@@ -52,7 +52,11 @@ type ModalProps = {
   title?: string
   titleParams?: Record<string, any>
   showCloseButton?: boolean
+  // stops the clicks and keys inside the modal from reaching the parent React components (the modal is in a portal)
+  stopEventsPropagation?: boolean
 }
+
+const stopPropagation = (event: React.SyntheticEvent) => event.stopPropagation()
 
 export const Modal = (props: ModalProps) => {
   const {
@@ -62,6 +66,7 @@ export const Modal = (props: ModalProps) => {
     onClose: onCloseProp,
     onDismiss,
     showCloseButton = false,
+    stopEventsPropagation = false,
     title,
     titleParams,
   } = props
@@ -88,7 +93,14 @@ export const Modal = (props: ModalProps) => {
   )
 
   return (
-    <MuiModal className={`modal ${className}`} data-testid={TestId.modal.modal} onClose={onBackdropOrEscape} open>
+    <MuiModal
+      className={`modal ${className}`}
+      data-testid={TestId.modal.modal}
+      onClick={stopEventsPropagation ? stopPropagation : undefined}
+      onClose={onBackdropOrEscape}
+      onKeyDown={stopEventsPropagation ? stopPropagation : undefined}
+      open
+    >
       <Fade in timeout={500}>
         {/* a native dialog shown open: MUI Modal handles the focus trap, the backdrop and Escape */}
         <dialog className="modal-content" open aria-modal="true" aria-labelledby={title ? titleId : undefined}>

@@ -159,7 +159,9 @@ Redux store (node flagged dirty), then sends it debounced (500 ms per node, imme
 placeholder nodes) as multipart form data, so a file can travel with it. Requests go through
 `enqueueNodeRequest` (`nodeRequestsQueue.js`), which sends them one after the other: otherwise e.g. an
 attribute of a just added entity could reach the server before the entity. Deletions follow the same
-path (`RecordActions.removeNode` → `DELETE .../node/:nodeUuid` → `nodeDelete` message). A "saving"
+path (`RecordActions.removeNode` → `DELETE .../node/:nodeUuid` → `nodeDelete` message); `removeNode` first
+sends the node's pending debounced update, if any (`flushNodeUpdate`), so that a node added and removed
+quickly (e.g. a code item checked twice) is created before being deleted. A "saving"
 indicator stays on until `nodesUpdateCompleted` arrives.
 
 **In the API.** `RecordService.persistNode` stores the uploaded file, if any (checking the survey's

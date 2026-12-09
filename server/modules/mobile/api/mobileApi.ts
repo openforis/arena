@@ -52,15 +52,17 @@ export const init = (app: Router) => {
   })
 
   // ====== READ - survey package (zip with the Arena export layout: info.json, survey.json, surveyfiles/)
-  app.get('/mobile/survey/:surveyId/package', AuthMiddleware.requireSurveyViewPermission, async (req, res, next) => {
+  const sendSurveyPackage = async (req, res, next) => {
     try {
       const { surveyId, cycle, draft = false } = Request.getParams(req)
+      // item images already on the device (POST body): not sent again
+      const excludedFileUuids = Request.getJsonParam(req, 'excludedFileUuids', [])
       const user = Request.getUser(req)
 
       const survey = await fetchSurvey({ surveyId, cycle, draft })
 
       Response.setContentTypeFile({ res, fileName: `survey_${surveyId}.zip`, contentType: Response.contentTypes.zip })
-      await SurveyMobilePackageService.writeSurveyMobilePackage({ user, survey, outputStream: res })
+      await SurveyMobilePackageService.writeSurveyMobilePackage({ user, survey, outputStream: res, excludedFileUuids })
     } catch (e) {
       if (res.headersSent) {
         // the zip is partially sent: the app sees a failed download and keeps the survey it has
@@ -70,7 +72,9 @@ export const init = (app: Router) => {
         next(e)
       }
     }
-  })
+  }
+  app.get('/mobile/survey/:surveyId/package', AuthMiddleware.requireSurveyViewPermission, sendSurveyPackage)
+  app.post('/mobile/survey/:surveyId/package', AuthMiddleware.requireSurveyViewPermission, sendSurveyPackage)
 
   // ====== UPDATE - records and files of the survey
   app.post('/mobile/survey/:surveyId', AuthMiddleware.requireRecordCreatePermission, async (req, res) => {
