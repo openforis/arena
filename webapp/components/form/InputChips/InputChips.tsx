@@ -1,6 +1,7 @@
 import './InputChips.scss'
 
 import classNames from 'classnames'
+import type React from 'react'
 
 import type { ArenaValidation } from '@openforis/arena-core'
 
@@ -25,6 +26,8 @@ type InputChipsProps = {
   onChange?: (...args: any[]) => any
   onItemAdd?: (...args: any[]) => any
   onItemRemove?: (...args: any[]) => any
+  // custom rendering of an item label (chips and dropdown options): receives the item and its label in `data`
+  renderItemLabel?: ({ data }: { data: any }) => React.ReactNode
 }
 
 const InputChips = (props: InputChipsProps) => {
@@ -41,6 +44,7 @@ const InputChips = (props: InputChipsProps) => {
     onItemRemove = null, // Callback to receive removed item
     placeholder = undefined,
     readOnly = false,
+    renderItemLabel = undefined,
     requiredItems = 0,
     selection = [],
     validation,
@@ -54,12 +58,17 @@ const InputChips = (props: InputChipsProps) => {
     onItemRemove,
   })
 
+  const getChipLabel = (item) => {
+    const label = State.getItemLabel(state)(item)
+    return renderItemLabel ? renderItemLabel({ data: { ...item, label } }) : label
+  }
+
   return (
     <div className={classNames('form-input-chip', className)}>
       {selection.map((item) => (
         <Chip
           key={State.getItemKey(state)(item)}
-          label={State.getItemLabel(state)(item)}
+          label={getChipLabel(item)}
           onDelete={() => Actions.removeItem({ selection })(item)}
           readOnly={readOnly || selection.length <= requiredItems}
         />
@@ -78,6 +87,7 @@ const InputChips = (props: InputChipsProps) => {
           disabled={disabled}
           validation={validation}
           placeholder={placeholder}
+          renderOptionLabel={renderItemLabel}
         />
       )}
     </div>
