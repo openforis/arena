@@ -779,6 +779,23 @@ export const deleteUnusedSurveyFiles = async (surveyId: number, client: DbClient
     },
     client
   )
+  // images uploaded and then removed from (or never saved in) a category item or a taxon
+  await deleteUnusedSurveyFilesByType(
+    {
+      surveyId,
+      type: SurveyFile.SurveyFileType.categoryItemImage,
+      usedFileUuids: new Set(await CategoryRepository.fetchItemImageFileUuids({ surveyId }, client)),
+    },
+    client
+  )
+  await deleteUnusedSurveyFilesByType(
+    {
+      surveyId,
+      type: SurveyFile.SurveyFileType.taxonImage,
+      usedFileUuids: new Set(await TaxonomyRepository.fetchTaxonImageFileUuids({ surveyId }, client)),
+    },
+    client
+  )
 }
 
 export const publishSurveyProps = (surveyId: number, langsDeleted: string[], client: DbClient = db) =>

@@ -192,6 +192,16 @@ export const ValidatorErrorKeys = {
     uuidDuplicate: 'validationErrors:taxonomyImport.uuidDuplicate',
   },
 
+  itemImagesImport: {
+    fileNotFound: 'validationErrors:itemImagesImport.fileNotFound',
+    fileTooBig: 'validationErrors:itemImagesImport.fileTooBig',
+    filesSpaceExceeded: 'validationErrors:itemImagesImport.filesSpaceExceeded',
+    formatNotSupported: 'validationErrors:itemImagesImport.formatNotSupported',
+    invalidPictureType: 'validationErrors:itemImagesImport.invalidPictureType',
+    tableFileNotFound: 'validationErrors:itemImagesImport.tableFileNotFound',
+    tooManyImages: 'validationErrors:itemImagesImport.tooManyImages',
+  },
+
   taxonomyImportJob: {
     duplicateExtraPropsColumns: 'validationErrors:taxonomyImportJob.duplicateExtraPropsColumns',
     invalidExtraPropColumn: 'validationErrors:taxonomyImportJob.invalidExtraPropColumn',

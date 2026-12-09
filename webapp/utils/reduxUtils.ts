@@ -1,4 +1,4 @@
-import { cancelDebounce, debounce } from '@core/functionsDefer'
+import { cancelDebounce, debounce, flushDebounce } from '@core/functionsDefer'
 
 type ActionHandler = (state: any, action: any) => any
 
@@ -22,3 +22,8 @@ export const debounceAction = (action, key, time = 500) =>
   debounce((dispatch: (action: unknown) => unknown) => dispatch(action), key, time)
 
 export const cancelDebouncedAction = (key) => cancelDebounce(key)
+
+/**
+ * Dispatches now the debounced action with the specified key, if it is waiting for its timeout.
+ */
+export const flushDebouncedAction = (key) => flushDebounce(key)

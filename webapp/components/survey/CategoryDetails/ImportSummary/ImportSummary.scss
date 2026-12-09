@@ -13,13 +13,22 @@
 
   .modal-body {
     padding-top: 0;
+    display: flex;
+    flex-direction: column;
 
-    .table,
     .table__content {
       height: 100%;
     }
 
+    // ZIP file: images imported with the items
+    .category__import-summary-images-info {
+      padding-top: 1rem;
+    }
+
     .table {
+      flex: 1;
+      min-height: 0;
+
       .table__row-header,
       .table__row {
         grid-template-columns: 50px 1fr 20rem 14rem;

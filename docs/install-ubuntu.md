@@ -54,7 +54,7 @@ TEMP_FOLDER=/opt/arena/upload
 FILE_STORAGE_PATH=/opt/arena/files
 ANALYSIS_OUTPUT_DIR=/opt/arena/analysis
 
-# Email service (sendgrid / office365 / amazonSES): Arena does not start without it
+# Email service (sendgrid / office365 / amazonSES): if not configured, emails are not sent
 EMAIL_SERVICE=sendgrid
 SENDGRID_API_KEY=your_key
 

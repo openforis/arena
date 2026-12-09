@@ -246,6 +246,16 @@ export default {
       'Esta taxonomia já foi clonada neste inventário (atualmente chamada "{{name}}"). Não pode ser clonada novamente.',
   },
 
+  itemImagesImport: {
+    fileNotFound: 'Arquivo de imagem não encontrado no arquivo ZIP: {{fileName}}',
+    fileTooBig: 'Imagem {{fileName}} muito grande ({{size}}): o tamanho máximo é {{maxSize}}',
+    filesSpaceExceeded: 'Espaço insuficiente para os arquivos do levantamento (imagem {{fileName}})',
+    formatNotSupported: 'Formato de imagem não suportado ({{fileName}}): use JPEG, PNG ou WebP',
+    invalidPictureType: 'Tipo de imagem "{{pictureType}}" inválido para a imagem {{fileName}}',
+    tableFileNotFound: 'Nenhum arquivo CSV ou Excel encontrado na pasta raiz do arquivo ZIP',
+    tooManyImages: 'Imagens demais: no máximo {{maxCount}} permitidas',
+  },
+
   taxonomyImportJob: {
     duplicateExtraPropsColumns: 'Colunas de informação extra duplicadas: {{duplicateColumns}}',
     invalidExtraPropColumn:

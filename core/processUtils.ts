@@ -46,7 +46,8 @@ export const ENV = {
   // APP VERSION
   applicationVersion: process.env.APP_VERSION,
   // EMAIL
-  emailService: process.env.EMAIL_SERVICE || 'sendgrid',
+  // not set: sendgrid when its API key is set, otherwise no email service (emails are not sent)
+  emailService: process.env.EMAIL_SERVICE || (process.env.SENDGRID_API_KEY ? 'sendgrid' : null),
   emailFrom: process.env.EMAIL_FROM,
   emailAuthUser: process.env.EMAIL_AUTH_USER,
   emailAuthPassword: process.env.EMAIL_AUTH_PASSWORD,

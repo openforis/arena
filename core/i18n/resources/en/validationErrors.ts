@@ -243,6 +243,16 @@ export default {
       'This taxonomy has already been cloned into this survey (currently named "{{name}}"). It cannot be cloned again.',
   },
 
+  itemImagesImport: {
+    fileNotFound: 'Image file not found in the ZIP file: {{fileName}}',
+    fileTooBig: 'Image {{fileName}} too big ({{size}}): the maximum size is {{maxSize}}',
+    filesSpaceExceeded: 'Not enough space available for the survey files (image {{fileName}})',
+    formatNotSupported: 'Image format not supported ({{fileName}}): use JPEG, PNG or WebP',
+    invalidPictureType: 'Invalid picture type "{{pictureType}}" for image {{fileName}}',
+    tableFileNotFound: 'No CSV or Excel file found in the root folder of the ZIP file',
+    tooManyImages: 'Too many images: maximum {{maxCount}} allowed',
+  },
+
   taxonomyImportJob: {
     duplicateExtraPropsColumns: 'Duplicate Extra Info columns: {{duplicateColumns}}',
     invalidExtraPropColumn: 'Invalid Extra Info column name "{{columnName}}": it cannot be a reserved word',

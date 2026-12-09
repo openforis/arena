@@ -247,6 +247,16 @@ export default {
       'Taksonomi ini sudah pernah dikloning ke survei ini (saat ini bernama "{{name}}"). Taksonomi tidak dapat dikloning lagi.',
   },
 
+  itemImagesImport: {
+    fileNotFound: 'File gambar tidak ditemukan dalam file ZIP: {{fileName}}',
+    fileTooBig: 'Gambar {{fileName}} terlalu besar ({{size}}): ukuran maksimum {{maxSize}}',
+    filesSpaceExceeded: 'Ruang tidak cukup untuk file survei (gambar {{fileName}})',
+    formatNotSupported: 'Format gambar tidak didukung ({{fileName}}): gunakan JPEG, PNG atau WebP',
+    invalidPictureType: 'Jenis gambar "{{pictureType}}" tidak valid untuk gambar {{fileName}}',
+    tableFileNotFound: 'Tidak ada file CSV atau Excel di folder utama file ZIP',
+    tooManyImages: 'Terlalu banyak gambar: maksimum {{maxCount}}',
+  },
+
   taxonomyImportJob: {
     duplicateExtraPropsColumns: 'Kolom Info Tambahan duplikat: {{duplicateColumns}}',
     invalidExtraPropColumn:

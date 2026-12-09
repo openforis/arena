@@ -1,0 +1,217 @@
+@use '~@webapp/style/vars' as *;
+
+.item-image-thumbnail {
+  position: relative;
+  display: inline-flex;
+  flex-shrink: 0;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  border: 1px solid $colorOutline;
+  border-radius: 4px;
+  background-color: $colorSurfaceVariant;
+  padding: 0;
+
+  img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+
+  &.clickable {
+    cursor: zoom-in;
+  }
+
+  &__placeholder {
+    width: 100%;
+    height: 100%;
+  }
+
+  &__count {
+    position: absolute;
+    right: 2px;
+    bottom: 2px;
+    min-width: 16px;
+    padding: 0 4px;
+    border-radius: 8px;
+    background-color: $colorInverseSurface;
+    color: $colorInverseOnSurface;
+    font-size: 0.7rem;
+    line-height: 16px;
+    text-align: center;
+  }
+
+  &.empty {
+    border-style: dashed;
+  }
+}
+
+// image with an "enlarge" button that opens the viewer
+.item-images-preview {
+  position: relative;
+  display: inline-flex;
+
+  &__enlarge {
+    position: absolute;
+    top: 4px;
+    left: 4px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 26px;
+    height: 26px;
+    padding: 0;
+    border: none;
+    border-radius: 50%;
+    background-color: with-alpha($colorInverseSurface, 0.6);
+    color: $colorInverseOnSurface;
+    cursor: zoom-in;
+  }
+}
+
+.item-images-editor {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+  border: 1px solid $colorOutline;
+  border-radius: 6px;
+  padding: 0.5rem 0.75rem 0.75rem;
+
+  // thumbnail and buttons on the first row, properties below: it fits the narrow category level columns too
+  &__image {
+    display: grid;
+    grid-template-columns: auto 1fr;
+    grid-template-areas:
+      'thumbnail buttons'
+      'props props';
+    gap: 0.5rem;
+    align-items: start;
+    padding-bottom: 0.5rem;
+    border-bottom: 1px solid $colorOutline;
+
+    > .item-image-thumbnail {
+      grid-area: thumbnail;
+      cursor: zoom-in;
+    }
+  }
+
+  &__image-props {
+    grid-area: props;
+    display: flex;
+    flex-direction: column;
+    gap: 0.25rem;
+    min-width: 0;
+
+    // same label column for the form items and the captions editor (--item-images-label-width set by the container form)
+    .form-item,
+    .labels-editor.with-label {
+      grid-template-columns: var(--item-images-label-width, 7rem) minmax(0, 1fr);
+    }
+  }
+
+  &__image-buttons {
+    grid-area: buttons;
+    display: flex;
+    justify-content: flex-end;
+  }
+
+  &__drop-area {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.25rem;
+    border: 2px dashed $colorOutline;
+    border-radius: 6px;
+    padding: 0.75rem;
+    background: none;
+    color: $colorOnSurface;
+    cursor: pointer;
+
+    &.drag-over,
+    &:hover {
+      border-color: $colorPrimary;
+      background-color: with-alpha($colorPrimary, 0.06);
+    }
+  }
+
+  &__drop-area-label {
+    font-weight: 600;
+  }
+
+  &__drop-area-hint,
+  &__uploading {
+    font-size: 0.8rem;
+    color: $colorOnSurfaceVariant;
+  }
+}
+
+.item-images-settings-editor {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1rem;
+}
+
+.item-images-viewer {
+  .modal-content {
+    max-width: min(90vw, 1000px);
+  }
+
+  &__image-wrapper {
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 200px;
+
+    img {
+      max-width: 100%;
+      max-height: 70vh;
+      object-fit: contain;
+    }
+  }
+
+  &__nav {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+
+    &.prev {
+      left: 0;
+    }
+
+    &.next {
+      right: 0;
+    }
+  }
+
+  &__loading {
+    width: 300px;
+    height: 200px;
+    background-color: $colorSurfaceVariant;
+  }
+
+  &__info {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+    align-items: baseline;
+    margin-top: 0.5rem;
+  }
+
+  &__type {
+    font-weight: 600;
+  }
+
+  &__credit,
+  &__counter {
+    font-size: 0.8rem;
+    color: $colorOnSurfaceVariant;
+  }
+
+  &__actions {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    margin-left: auto;
+  }
+}

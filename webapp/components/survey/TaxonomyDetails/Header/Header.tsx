@@ -1,6 +1,7 @@
 import { DataImportTemplateTypes } from '@core/dataImport'
 import { FileFormats } from '@core/fileFormats'
 import * as StringUtils from '@core/stringUtils'
+import * as ItemImageUtils from '@core/survey/itemImage'
 import { isMetaItemNameDuplicate } from '@core/survey/metaItemNameValidator'
 import * as Survey from '@core/survey/survey'
 import * as Taxonomy from '@core/survey/taxonomy'
@@ -14,12 +15,18 @@ import { useSurvey, useSurveyId } from '@webapp/store/survey'
 import { useAuthCanEditSurvey } from '@webapp/store/user'
 import { TestId } from '@webapp/utils/testId'
 import { ExtraPropDefsEditorPanel } from '../../ExtraPropDefsEditor'
+import { ItemImagesSettingsEditor } from '../../ItemImages'
 import { metaItemTypes, newNameDuplicateValidation } from '../../MetaItemCreateDialog'
 import { MetaItemEditorHeader } from '../../MetaItemEditorHeader'
 import { State } from '../store'
 import { VernacularLanguagesEditorPanel } from '../VernacularLanguagesEditorPanel'
 
 const templateFileFormats = [FileFormats.csv, FileFormats.xlsx]
+
+const templateVariants = Object.values(DataImportTemplateTypes).flatMap((templateType) => [
+  { templateType, withImages: false },
+  { templateType, withImages: true },
+])
 
 type HeaderProps = {
   state: Record<string, any>
@@ -82,6 +89,13 @@ const Header = (props: HeaderProps) => {
                 Actions.update({ key: Taxonomy.keysProps.descriptions, value: descriptions, state })
               }
             />
+            <FormItem label="itemImages.settingsTitle">
+              <ItemImagesSettingsEditor
+                list={taxonomy}
+                onChange={(value) => Actions.update({ key: ItemImageUtils.settingsPropKey, value, state })}
+                readOnly={!canEdit}
+              />
+            </FormItem>
           </>
         }
         fileActions={
@@ -90,7 +104,7 @@ const Header = (props: HeaderProps) => {
             {canEdit && (
               <>
                 <UploadButton
-                  accept=".csv,.xlsx"
+                  accept=".csv,.xlsx,.zip"
                   inputFieldId="taxonomy-upload-input"
                   label="common.import"
                   onChange={([file]) => Actions.upload({ state, file })}
@@ -101,14 +115,14 @@ const Header = (props: HeaderProps) => {
                   label="dataImportView:templateForImport"
                   iconName="download"
                   iconSize={16}
-                  items={Object.values(DataImportTemplateTypes).flatMap((templateType) =>
+                  items={templateVariants.flatMap(({ templateType, withImages }) =>
                     templateFileFormats.map((fileFormat) => ({
-                      key: `taxonomy-import-template-${templateType}-${fileFormat}`,
+                      key: `taxonomy-import-template-${templateType}${withImages ? '-with-images' : ''}-${fileFormat}`,
                       content: (
                         <ButtonDownload
                           href={`/api/survey/${surveyId}/taxonomies/${taxonomyUuid}/import-template/`}
-                          requestParams={{ draft: canEdit, fileFormat, templateType }}
-                          label={`dataImportView:templateFor_${templateType}DataImport_${fileFormat}`}
+                          requestParams={{ draft: canEdit, fileFormat, templateType, withImages }}
+                          label={`dataImportView:templateFor_${templateType}DataImport${withImages ? '_withImages' : ''}_${fileFormat}`}
                           variant="text"
                         />
                       ),

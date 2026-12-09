@@ -76,6 +76,7 @@ FILE_STORAGE_PATH=
 
 # Email
 # email service; allowed values: sendgrid / office365 / amazonSES
+# if not set, sendgrid is used when SENDGRID_API_KEY is set, otherwise emails are not sent
 # - sendgrid service, only SENDGRID_API_KEY is required
 # - office365 service: EMAIL_AUTH_USER and EMAIL_AUTH_PASSWORD are required
 # - amazonSES service: EMAIL_AMAZON_SES_HOST and optionally EMAIL_AMAZON_SES_PORT are required

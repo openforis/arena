@@ -248,6 +248,16 @@ export default {
       'Diese Taxonomie wurde bereits in diese Erhebung geklont (aktueller Name: „{{name}}“). Sie kann nicht erneut geklont werden.',
   },
 
+  itemImagesImport: {
+    fileNotFound: 'Bilddatei in der ZIP-Datei nicht gefunden: {{fileName}}',
+    fileTooBig: 'Bild {{fileName}} zu groß ({{size}}): die maximale Größe ist {{maxSize}}',
+    filesSpaceExceeded: 'Nicht genügend Speicherplatz für die Dateien der Erhebung (Bild {{fileName}})',
+    formatNotSupported: 'Bildformat nicht unterstützt ({{fileName}}): verwenden Sie JPEG, PNG oder WebP',
+    invalidPictureType: 'Ungültiger Bildtyp "{{pictureType}}" für das Bild {{fileName}}',
+    tableFileNotFound: 'Keine CSV- oder Excel-Datei im Stammordner der ZIP-Datei gefunden',
+    tooManyImages: 'Zu viele Bilder: maximal {{maxCount}} erlaubt',
+  },
+
   taxonomyImportJob: {
     duplicateExtraPropsColumns: 'Doppelte Spalten für Zusatzeigenschaften: {{duplicateColumns}}',
     invalidExtraPropColumn:

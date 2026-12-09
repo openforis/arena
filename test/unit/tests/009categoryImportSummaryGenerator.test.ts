@@ -24,6 +24,18 @@ describe('CategoryImportSummaryGenerator Test', () => {
       error: true,
     },
     {
+      title: 'flat code list with images (ZIP file): image columns are not items',
+      columns: ['region_code', 'image_1', 'image_1_type', 'extra_prop', 'image_1_caption_en'],
+      withImages: true,
+      summary: newSummary({
+        items: [
+          newItem({ key: 'region_code', columns: ['region_code'], type: code, levelName: 'region', levelIndex: 0 }),
+          newItem({ key: 'extra_prop', columns: ['extra_prop'], type: extra, dataType: text }),
+        ],
+      }),
+      imageColumns: ['image_1', 'image_1_type', 'image_1_caption_en'],
+    },
+    {
       title: 'flat code list with label',
       columns: ['region_code', 'label_en'],
       summary: newSummary({
@@ -221,6 +233,8 @@ describe('CategoryImportSummaryGenerator Test', () => {
       columns: columnNames,
       codeColumnPattern,
       ignoreLabelsAndDescriptions,
+      withImages,
+      imageColumns,
       summary: summaryExpected,
       error: errorExpected,
     } = item
@@ -231,6 +245,7 @@ describe('CategoryImportSummaryGenerator Test', () => {
         defaultLang: null,
         codeColumnPattern,
         ignoreLabelsAndDescriptions,
+        withImages,
       })
     if (errorExpected) {
       it(`${title}`, () => {
@@ -238,7 +253,7 @@ describe('CategoryImportSummaryGenerator Test', () => {
       })
     } else {
       it(`${title}`, () => {
-        expect(createSummary()).toStrictEqual(summaryExpected)
+        expect(createSummary()).toStrictEqual(imageColumns ? { ...summaryExpected, imageColumns } : summaryExpected)
       })
     }
   })

@@ -13,6 +13,8 @@ const SURVEY_FILE_TYPES_TO_EXPORT = [
   SurveyFile.SurveyFileType.brandingSurveyLogo3,
   SurveyFile.SurveyFileType.brandingLandingBackground,
   SurveyFile.SurveyFileType.chainMau,
+  SurveyFile.SurveyFileType.categoryItemImage,
+  SurveyFile.SurveyFileType.taxonImage,
 ]
 
 export default class SurveyFilesExportJob extends Job {
@@ -44,6 +46,12 @@ export default class SurveyFilesExportJob extends Job {
       )
       if (chainMauFileSummaries.length > 0) {
         archive.append(JSON.stringify(chainMauFileSummaries, null, 2), { name: ExportFile.chainMauFilesSummaries })
+      }
+      const itemImageFileSummaries = fileSummaries.filter((fileSummary) =>
+        SurveyFile.itemImageFileTypes.includes(SurveyFile.getType(fileSummary))
+      )
+      if (itemImageFileSummaries.length > 0) {
+        archive.append(JSON.stringify(itemImageFileSummaries, null, 2), { name: ExportFile.itemImageFilesSummaries })
       }
 
       // write each file content into a separate binary file
