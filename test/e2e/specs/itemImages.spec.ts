@@ -8,6 +8,7 @@ import { expect, test, TestSurvey } from '../fixtures'
 import { category, sampleRecords, taxonomy } from '../fixtures/seed/sampleSurveyModel'
 import { publishSurvey } from '../helpers/publish'
 import { openRecord, unlockRecord } from '../helpers/records'
+import { saveAreaScreenshot, saveScreenshot, savingWhatsNewScreenshots } from '../helpers/whatsNewScreenshots'
 
 const imagePath = path.resolve(__dirname, '..', 'resources', 'item_image.png')
 
@@ -94,5 +95,99 @@ test.describe('Category item and taxon images', () => {
     await page.getByTestId(TestId.modal.modal).getByRole('button', { name: 'Save' }).click()
     await taxonSaved
     await expect(page.locator('.taxonomy__taxon-scientific-name .item-image-thumbnail img').first()).toBeVisible()
+  })
+})
+
+// sample photos of the import templates
+const examplePhoto = (fileName: string) =>
+  path.resolve(__dirname, '..', '..', '..', 'server/modules/survey/manager/itemImagesTemplateExamples', fileName)
+
+const describeWhatsNewScreenshots = savingWhatsNewScreenshots ? test.describe : () => undefined
+
+describeWhatsNewScreenshots("What's new screenshots", () => {
+  test.use({ viewport: { width: 1366, height: 900 } })
+
+  // dialogs fade in
+  const waitForAnimations = (page: Page) =>
+    page.waitForFunction(() => document.getAnimations().every((animation) => animation.playState !== 'running'))
+
+  const fillImageProps = async (
+    page: Page,
+    image: ReturnType<Page['locator']>,
+    { pictureType, caption, credit }: { pictureType: string; caption: string; credit: string }
+  ) => {
+    await image.locator('.form-item').first().locator('input').click()
+    await page.getByRole('option', { name: pictureType }).click()
+    await image.locator('.labels-editor input').first().fill(caption)
+    await image.getByPlaceholder('Photographer, license...').fill(credit)
+  }
+
+  const uploadItemImages = async (page: Page, levelIndex: number, itemIndex: number, files: string[]) => {
+    const item = page.getByTestId(TestId.categoryDetails.item(levelIndex, itemIndex))
+    await item.locator('.category__item-header').click()
+    for (const file of files) {
+      const saved = page.waitForResponse(
+        (response) =>
+          response.ok() && response.request().method() === 'PUT' && response.request().postDataJSON()?.key === 'images'
+      )
+      await item.locator('.item-images-editor input[type="file"]').setInputFiles(examplePhoto(file))
+      await saved
+    }
+  }
+
+  test('item images: taxon editor, viewer and data entry tiles', async ({ page, sampleSurvey }) => {
+    // taxon editor with two images
+    const taxonomyUuid = await fetchUuidByName(sampleSurvey, 'taxonomy', taxonomy.name)
+    await page.goto(`/app/designer/taxonomy/${taxonomyUuid}/`)
+    await page.locator('.taxonomy__taxon-actions').first().getByRole('button').first().click()
+    const taxonEditor = page.locator('.taxon-editor dialog')
+    for (const file of ['ceiba.jpg', 'leaf.jpg']) {
+      await imagesInput(page).setInputFiles(examplePhoto(file))
+      await expect(taxonEditor.locator('.item-images-editor__image img')).toHaveCount(file === 'ceiba.jpg' ? 1 : 2)
+    }
+    const imagesEditor = taxonEditor.locator('.item-images-editor')
+    const imageEditors = imagesEditor.locator('.item-images-editor__image')
+    await fillImageProps(page, imageEditors.nth(0), {
+      pictureType: 'Whole tree / plant',
+      caption: 'Buttress roots of a mature tree',
+      credit: 'prodewald (CC0)',
+    })
+    await fillImageProps(page, imageEditors.nth(1), {
+      pictureType: 'Leaf',
+      caption: 'Bipinnate leaves',
+      credit: 'JHenryW (CC0)',
+    })
+    // no focused input in the screenshot
+    await imagesEditor.locator('> legend').click()
+    await imagesEditor.scrollIntoViewIfNeeded()
+    await saveScreenshot(imagesEditor, 'itemImagesEditor')
+
+    // viewer
+    await imagesEditor.locator('.item-images-editor__image .item-image-thumbnail').first().click()
+    const viewer = page.locator('.item-images-viewer dialog')
+    await expect(viewer.locator('img')).toBeVisible()
+    await waitForAnimations(page)
+    await saveScreenshot(viewer, 'itemImagesViewer', 'jpeg')
+    await page.keyboard.press('Escape')
+
+    // category items with images, shown as large tiles in data entry
+    const categoryUuid = await fetchUuidByName(sampleSurvey, 'category', category.name)
+    await page.goto(`/app/designer/category/${categoryUuid}/`)
+    await page.getByTestId(TestId.categoryDetails.item(0, 0)).locator('.category__item-header').click()
+    await uploadItemImages(page, 1, 0, ['forest.jpg', 'bark.jpg'])
+    await uploadItemImages(page, 1, 1, ['grassland.jpg'])
+    await DB.none(
+      `UPDATE survey_${sampleSurvey.id}.node_def
+      SET props_draft = props_draft || '{"layout":{"0":{"itemImagesDisplay":"tiles","renderType":"checkbox"}}}'::jsonb
+      WHERE props ->> 'name' = 'cluster_region'`
+    )
+    await page.goto('/app/designer/formDesigner/')
+    await page.getByTestId(TestId.surveyForm.previewOpenBtn).click()
+    const regionWrapper = page.getByTestId(TestId.surveyForm.nodeDefWrapper('cluster_region'))
+    await regionWrapper.getByText('region 00 (00)').click()
+    await expect(regionWrapper.locator('.code-item-choice.selected')).toHaveCount(1)
+    await expect(regionWrapper.locator('.item-image-thumbnail img')).toHaveCount(2)
+    await page.mouse.move(0, 0)
+    await saveAreaScreenshot({ page, locators: [regionWrapper], name: 'itemImagesDataEntry' })
   })
 })

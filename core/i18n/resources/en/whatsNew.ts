@@ -7,6 +7,12 @@ export default {
   slideCounter: '{{current}} of {{total}}',
   noItems: 'No new features to show.',
   items: {
+    itemImages: {
+      title: 'Images of category items and taxa',
+      description: `Category items and taxa can now have **images** (up to 5 each), e.g. reference photos of a land use class or of a tree species: open an item in the category editor, or a taxon in the taxonomy editor, and click **Add image** (or drop or paste an image). Set the picture type, a caption and the credit; click an image to enlarge it or download it.
+
+In the form designer, the **Item images** option of code and taxon attributes shows them in data entry as **Small thumbnails** or **Large tiles**: click an image to open the viewer with all the images of the item. They are shown in Arena Mobile too.`,
+    },
     signInActivity: {
       title: 'Sign-in activity',
       description: `In **My profile > Sign-in activity** you can see where and when your account is used: the **open sessions** (Arena in a browser, Arena Mobile on a device) and the **sign-ins** of the last 90 days, with app, time, country and IP address.
