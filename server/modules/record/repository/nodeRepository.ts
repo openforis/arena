@@ -102,6 +102,15 @@ const _getHierarchySelectField = ({ schema, nodeAlias = 'n' }: { schema: string;
  * @param {!object} params.ancestorLevelsByNodeDefUuid - Number of levels (>= 1) between the nodes and their ancestor, by node def uuid.
  * @returns {{field: string, joins: string[]}} - The select field and the joins.
  */
+const _addToMapArray = <K, V>(map: Map<K, V[]>, key: K, value: V): void => {
+  const values = map.get(key)
+  if (values) {
+    values.push(value)
+  } else {
+    map.set(key, [value])
+  }
+}
+
 const _getAncestorUuidSelect = ({
   schema,
   ancestorLevelsByNodeDefUuid,
@@ -113,7 +122,7 @@ const _getAncestorUuidSelect = ({
   for (const [nodeDefUuid, levels] of Object.entries(ancestorLevelsByNodeDefUuid)) {
     if (!isUuid(nodeDefUuid)) throw new Error(`Invalid node def uuid: ${nodeDefUuid}`)
     if (levels < 1) continue
-    nodeDefUuidsByLevels.set(levels, [...(nodeDefUuidsByLevels.get(levels) ?? []), nodeDefUuid])
+    _addToMapArray(nodeDefUuidsByLevels, levels, nodeDefUuid)
   }
   if (nodeDefUuidsByLevels.size === 0) {
     return { field: 'NULL::uuid', joins: [] }
