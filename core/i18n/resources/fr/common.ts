@@ -1315,8 +1315,6 @@ $t(common.appNameFull)
       readError: "L'image n'a pas pu être lue",
     },
     maxCount: 'Images max. par élément',
-    moveLeft: 'Déplacer à gauche',
-    moveRight: 'Déplacer à droite',
     pictureType: "Type d'image",
     pictureTypes: {
       wholePlant: 'Arbre / plante entière',

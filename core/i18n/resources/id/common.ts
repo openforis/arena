@@ -1293,8 +1293,6 @@ $t(common.appNameFull)
       readError: 'Gambar tidak dapat dibaca',
     },
     maxCount: 'Maks. gambar per item',
-    moveLeft: 'Pindah ke kiri',
-    moveRight: 'Pindah ke kanan',
     pictureType: 'Jenis gambar',
     pictureTypes: {
       wholePlant: 'Pohon / tanaman utuh',

@@ -1343,8 +1343,6 @@ Ažuriranih: {{updatedCategories}}`,
       readError: 'Slika nije mogla da se pročita',
     },
     maxCount: 'Maks. slika po stavci',
-    moveLeft: 'Pomeri levo',
-    moveRight: 'Pomeri desno',
     pictureType: 'Vrsta slike',
     pictureTypes: {
       wholePlant: 'Celo drvo / biljka',
