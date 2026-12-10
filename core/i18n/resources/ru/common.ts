@@ -1386,8 +1386,6 @@ $t(common.appNameFull)
       readError: 'Не удалось прочитать изображение',
     },
     maxCount: 'Макс. изображений на элемент',
-    moveLeft: 'Переместить влево',
-    moveRight: 'Переместить вправо',
     pictureType: 'Тип изображения',
     pictureTypes: {
       wholePlant: 'Дерево / растение целиком',

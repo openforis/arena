@@ -1323,8 +1323,6 @@ $t(common.appNameFull)
       readError: 'Das Bild konnte nicht gelesen werden',
     },
     maxCount: 'Max. Bilder pro Element',
-    moveLeft: 'Nach links',
-    moveRight: 'Nach rechts',
     pictureType: 'Bildtyp',
     pictureTypes: {
       wholePlant: 'Ganzer Baum / ganze Pflanze',
