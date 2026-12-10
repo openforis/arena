@@ -1297,8 +1297,6 @@ $t(common.appNameFull)
       readError: 'Зургийг уншиж чадсангүй',
     },
     maxCount: 'Нэг зүйлд ногдох дээд зураг',
-    moveLeft: 'Зүүн тийш',
-    moveRight: 'Баруун тийш',
     pictureType: 'Зургийн төрөл',
     pictureTypes: {
       wholePlant: 'Мод / ургамал бүтнээр',

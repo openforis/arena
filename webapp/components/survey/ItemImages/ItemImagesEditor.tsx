@@ -92,16 +92,16 @@ const ItemImageEditor = (props: ItemImageEditorProps) => {
           <>
             <Button
               disabled={index === 0}
-              iconName="arrowBack"
+              iconName="arrowUp"
               onClick={() => onMove(-1)}
-              title="itemImages.moveLeft"
+              title="common.moveUp"
               variant="text"
             />
             <Button
               disabled={index === count - 1}
-              iconName="arrowForward"
+              iconName="arrowDown"
               onClick={() => onMove(1)}
-              title="itemImages.moveRight"
+              title="common.moveDown"
               variant="text"
             />
             <ButtonIconDelete onClick={onDelete} title="itemImages.delete" />
