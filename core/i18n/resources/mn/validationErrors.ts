@@ -245,6 +245,16 @@ export default {
       'Энэ таксоном энэ судалгаанд аль хэдийн хуулагдсан байна (одоогийн нэр нь "{{name}}"). Дахин хуулах боломжгүй.',
   },
 
+  itemImagesImport: {
+    fileNotFound: 'ZIP файлд зургийн файл олдсонгүй: {{fileName}}',
+    fileTooBig: '{{fileName}} зураг хэт том байна ({{size}}): хамгийн их хэмжээ {{maxSize}}',
+    filesSpaceExceeded: 'Судалгааны файлуудад хангалттай зай байхгүй байна ({{fileName}} зураг)',
+    formatNotSupported: 'Зургийн формат дэмжигдээгүй ({{fileName}}): JPEG, PNG эсвэл WebP ашиглана уу',
+    invalidPictureType: '{{fileName}} зургийн "{{pictureType}}" төрөл буруу байна',
+    tableFileNotFound: 'ZIP файлын үндсэн хавтаст CSV эсвэл Excel файл олдсонгүй',
+    tooManyImages: 'Хэт олон зураг: хамгийн ихдээ {{maxCount}}',
+  },
+
   taxonomyImportJob: {
     duplicateExtraPropsColumns: 'Нэмэлт мэдээллийн баганууд давхцсан: {{duplicateColumns}}',
     invalidExtraPropColumn:

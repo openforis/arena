@@ -55,6 +55,17 @@ export default {
     info: 'Pengguna per minggu (UTC, mulai Senin), setiap pengguna dihitung dengan versi terakhir yang digunakan dalam minggu tersebut.',
     older: 'Versi lebih lama',
   },
+  rStudio: {
+    recent: '{{days}} hari terakhir · Instance: {{instancesCount}} · Pengguna: {{usersCount}}',
+    title: 'Instance RStudio per bulan',
+    info: 'Instance RStudio yang dimulai dari rantai analisis (dari log aktivitas, kategori "analysis"): instance yang dibuka lagi saat masih berjalan dihitung sekali.',
+    instances: 'Instance',
+    surveysTitle: 'Instance RStudio per survei',
+    survey: 'Survei',
+    users: 'Pengguna',
+    lastCreated: 'Terakhir dimulai',
+    none: 'Belum ada instance RStudio yang dimulai',
+  },
   appUsage: {
     info: 'Penggunaan aplikasi oleh pengguna per hari (UTC), versi aplikasi, dan platform: masuk, pembaruan sesi (Arena Mobile memperbarui sesinya paling banyak sekali per jam saat digunakan), dan koneksi (halaman Arena yang dibuka).',
     searchPlaceholder: 'Filter menurut pengguna, aplikasi, versi, atau platform',

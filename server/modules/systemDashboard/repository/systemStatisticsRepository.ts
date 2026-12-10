@@ -1,9 +1,11 @@
 import { AppInfos, Objects } from '@openforis/arena-core'
 
+import * as ActivityLog from '@common/activityLog/activityLog'
 import { Schemata } from '@common/model/db'
 import type {
   SystemStatisticsActiveUsers,
   SystemStatisticsRegisteredUsers,
+  SystemStatisticsRStudio,
   SystemUserAppUsage,
 } from '@common/systemDashboard/systemStatisticsTypes'
 import * as User from '@core/user/user'
@@ -341,3 +343,92 @@ export const countUserAppUsage = (
     { search: DbUtils.prepareParameterForFilter(search) },
     (row: { count: string }) => Number(row.count)
   )
+
+// RStudio instances created since the date of the "since" CTE, from the activity log of every survey;
+// NOT system and date_created::date: covered by activity_log_user_aggregated_idx
+const rStudioInstancesQuery = (surveyIds: number[]): string =>
+  surveyIds.length === 0
+    ? `SELECT NULL::int AS survey_id, NULL::uuid AS user_uuid, NULL::text AS instance_id, NULL::timestamp AS date_created
+      WHERE FALSE`
+    : surveyIds
+        .map(
+          (surveyId) =>
+            // an instance can be requested again while running: counted once by its id
+            `SELECT ${Number(surveyId)} AS survey_id, user_uuid,
+              COALESCE(content->>'${ActivityLog.keysContent.instanceId}', '${Number(surveyId)}-' || id) AS instance_id,
+              date_created
+            FROM ${Schemata.getSchemaSurvey(surveyId)}.activity_log
+            WHERE NOT system AND type = $/type/ AND date_created::date >= (SELECT since FROM since)`
+        )
+        .join(' UNION ALL ')
+
+/**
+ * Counts the RStudio instances created and their users: in the last daysCount days, per month in the last
+ * monthsCount months and per survey (the most used first).
+ */
+export const fetchRStudioStatistics = (
+  {
+    daysCount,
+    monthsCount,
+    surveysLimit,
+    surveyIds,
+  }: { daysCount: number; monthsCount: number; surveysLimit: number; surveyIds: number[] },
+  client: DbClient = db
+): Promise<SystemStatisticsRStudio> =>
+  withoutJit(client, async (t) => {
+    const withInstances = `WITH since AS (SELECT ${sinceDate('month')} AS since),
+      instances AS (${rStudioInstancesQuery(surveyIds)})`
+    const params = {
+      type: ActivityLog.type.rStudioInstanceCreate,
+      periodsCount: monthsCount,
+      daysCount,
+      surveysLimit,
+    }
+    const recent = await t.one(
+      `${withInstances}
+      SELECT COUNT(DISTINCT instance_id) AS instances_count, COUNT(DISTINCT user_uuid) AS users_count
+      FROM instances
+      WHERE date_created::date > ${todayUtc} - $/daysCount/::int`,
+      params
+    )
+    const monthly = await t.map(
+      `${withInstances}
+      SELECT to_char(m.month, 'YYYY-MM') AS period, COUNT(DISTINCT i.instance_id) AS instances_count
+      FROM generate_series((SELECT since FROM since), ${todayUtc}, INTERVAL '1 month') AS m(month)
+      LEFT JOIN instances i ON date_trunc('month', i.date_created)::date = m.month::date
+      GROUP BY m.month
+      ORDER BY m.month`,
+      params,
+      (row: { period: string; instances_count: string }) => ({
+        period: row.period,
+        instancesCount: Number(row.instances_count),
+      })
+    )
+    const surveys = await t.map(
+      `${withInstances}
+      SELECT i.survey_id,
+        COALESCE(s.props->>'name', s.props_draft->>'name') AS survey_name,
+        COUNT(DISTINCT i.instance_id) AS instances_count,
+        COUNT(DISTINCT i.user_uuid) AS users_count,
+        ${DbUtils.selectDate('MAX(i.date_created)', 'last_created_at')}
+      FROM instances i
+      JOIN survey s ON s.id = i.survey_id
+      GROUP BY i.survey_id, s.props, s.props_draft
+      ORDER BY instances_count DESC, last_created_at DESC
+      LIMIT $/surveysLimit/`,
+      params,
+      (row) => ({
+        surveyId: Number(row.survey_id),
+        surveyName: row.survey_name,
+        instancesCount: Number(row.instances_count),
+        usersCount: Number(row.users_count),
+        lastCreatedAt: row.last_created_at,
+      })
+    )
+    return {
+      instancesCount: Number(recent.instances_count),
+      usersCount: Number(recent.users_count),
+      monthly,
+      surveys,
+    }
+  })

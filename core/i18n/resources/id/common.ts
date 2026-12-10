@@ -1273,6 +1273,47 @@ $t(common.appNameFull)
       samplingPointData: 'Data Titik Sampel',
     },
   },
+  itemImages: {
+    title: 'Gambar',
+    add: 'Tambah gambar',
+    addHint:
+      'Klik, letakkan, atau tempel gambar (JPEG, PNG, atau WebP). Gambar diubah ukurannya secara otomatis sebelum diunggah.',
+    caption: 'Keterangan',
+    credit: 'Kredit',
+    creditPlaceholder: 'Fotografer, lisensi...',
+    delete: 'Hapus gambar',
+    deleteConfirm: 'Hapus gambar ini?',
+    download: 'Unduh gambar',
+    enlarge: 'Klik untuk memperbesar',
+    errors: {
+      formatNotSupported:
+        'Format tidak didukung: gunakan JPEG, PNG, atau WebP (foto HEIC harus dikonversi terlebih dahulu)',
+      maxCountReached: 'Jumlah maksimum gambar tercapai ({{maxCount}})',
+      originalTooBig: 'Berkas terlalu besar ({{size}}): maksimum {{maxSize}}',
+      readError: 'Gambar tidak dapat dibaca',
+    },
+    maxCount: 'Maks. gambar per item',
+    pictureType: 'Jenis gambar',
+    pictureTypes: {
+      wholePlant: 'Pohon / tanaman utuh',
+      leaf: 'Daun',
+      bark: 'Kulit batang',
+      flower: 'Bunga',
+      fruit: 'Buah',
+      seed: 'Biji',
+      general: 'Umum',
+      detail: 'Detail',
+      other: 'Lainnya',
+    },
+    quality: 'Kualitas gambar',
+    qualities: {
+      standard: 'Standar (1280 px, ~200 KB)',
+      compact: 'Ringkas (800 px, ~80 KB)',
+    },
+    settingsTitle: 'Gambar item',
+    uploading: 'Mengunggah gambar...',
+    viewerTitle: 'Gambar {{item}}',
+  },
   categoryEdit: {
     header: 'Kategori',
     nameDuplicateNotSaved:
@@ -1356,6 +1397,10 @@ Properti tambahan '${locationItemExtraDefName}' akan ditambahkan ke item.`,
     },
 
     importSummary: {
+      columnTypeImage: 'Gambar {{index}}',
+      imagesInfo:
+        '{{count}} file gambar ditemukan dalam file ZIP: gambar item akan diganti dengan gambar dari file (item dengan kolom gambar kosong tidak akan memiliki gambar).',
+      imagesInfoNoColumns: 'File ZIP tidak memiliki kolom gambar: gambar item akan dipertahankan.',
       columns: 'Kolom',
       columnTypeSummary: 'Tingkat {{level}} $t(categoryEdit.importSummary.columnType.{{type}})',
       columnTypeExtra: '$t(extraProp.label)',

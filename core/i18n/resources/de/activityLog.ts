@@ -65,5 +65,6 @@ export default {
       'hat {{key}} der berechneten Knotendefinition {{name}} auf {{value}} gesetzt',
     [ActivityLog.type.chainStatusExecSuccess]: 'hat die Verarbeitungskette {{label}} erfolgreich ausgeführt',
     [ActivityLog.type.chainDelete]: 'hat die Verarbeitungskette {{label}} gelöscht',
+    [ActivityLog.type.rStudioInstanceCreate]: 'hat eine RStudio-Instanz gestartet',
   },
 }

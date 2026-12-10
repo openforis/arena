@@ -113,3 +113,9 @@
     background: linear-gradient($tableRowHoverBackground, $tableRowHoverBackground), $colorSurface;
   }
 }
+
+.taxonomy__taxon-scientific-name {
+  display: flex;
+  align-items: center;
+  gap: 0.3rem;
+}

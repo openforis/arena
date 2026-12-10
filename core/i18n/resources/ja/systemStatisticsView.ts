@@ -54,6 +54,17 @@ export default {
     info: '週ごとのユーザー (UTC、月曜日から)。各ユーザーはその週に最後に使用したバージョンで数えられます。',
     older: '旧バージョン',
   },
+  rStudio: {
+    recent: '過去{{days}}日間 · インスタンス: {{instancesCount}} · ユーザー: {{usersCount}}',
+    title: '月別RStudioインスタンス',
+    info: '処理チェーンから起動されたRStudioインスタンス（アクティビティログ、カテゴリ「analysis」から）：実行中に再度開いたインスタンスは1回として数えます。',
+    instances: 'インスタンス',
+    surveysTitle: '調査別RStudioインスタンス',
+    survey: '調査',
+    users: 'ユーザー',
+    lastCreated: '最終起動',
+    none: 'まだRStudioインスタンスは起動されていません',
+  },
   appUsage: {
     info: 'ユーザーの日別 (UTC)、アプリバージョン別、プラットフォーム別のアプリの使用状況: サインイン、セッションの更新 (Arena Mobile は使用中、最大で 1 時間に 1 回セッションを更新します)、接続 (開かれた Arena ページ)。',
     searchPlaceholder: 'ユーザー、アプリ、バージョン、プラットフォームで絞り込み',

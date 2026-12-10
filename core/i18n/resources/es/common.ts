@@ -1191,6 +1191,46 @@ $t(common.appNameFull)
       samplingPointData: 'Datos de puntos de muestreo',
     },
   },
+  itemImages: {
+    title: 'Imágenes',
+    add: 'Añadir imagen',
+    addHint:
+      'Haga clic, arrastre o pegue una imagen (JPEG, PNG o WebP). Se redimensiona automáticamente antes de subirla.',
+    caption: 'Leyenda',
+    credit: 'Créditos',
+    creditPlaceholder: 'Fotógrafo, licencia...',
+    delete: 'Eliminar imagen',
+    deleteConfirm: '¿Eliminar esta imagen?',
+    download: 'Descargar imagen',
+    enlarge: 'Haga clic para ampliar',
+    errors: {
+      formatNotSupported: 'Formato no admitido: use JPEG, PNG o WebP (las fotos HEIC deben convertirse primero)',
+      maxCountReached: 'Número máximo de imágenes alcanzado ({{maxCount}})',
+      originalTooBig: 'El archivo es demasiado grande ({{size}}): el máximo es {{maxSize}}',
+      readError: 'No se pudo leer la imagen',
+    },
+    maxCount: 'Máx. imágenes por elemento',
+    pictureType: 'Tipo de imagen',
+    pictureTypes: {
+      wholePlant: 'Árbol / planta entera',
+      leaf: 'Hoja',
+      bark: 'Corteza',
+      flower: 'Flor',
+      fruit: 'Fruto',
+      seed: 'Semilla',
+      general: 'General',
+      detail: 'Detalle',
+      other: 'Otro',
+    },
+    quality: 'Calidad de imagen',
+    qualities: {
+      standard: 'Estándar (1280 px, ~200 KB)',
+      compact: 'Compacta (800 px, ~80 KB)',
+    },
+    settingsTitle: 'Imágenes de los elementos',
+    uploading: 'Subiendo imagen...',
+    viewerTitle: 'Imágenes de {{item}}',
+  },
   categoryEdit: {
     header: 'Categoría',
     nameDuplicateNotSaved:
@@ -1259,6 +1299,10 @@ $t(common.appNameFull)
       selectItemFromPreviousLevel: 'Seleccione un elemento del nivel anterior',
     },
     importSummary: {
+      columnTypeImage: 'Imagen {{index}}',
+      imagesInfo:
+        '{{count}} archivos de imagen encontrados en el archivo ZIP: las imágenes de los elementos se reemplazarán por las del archivo (los elementos con las columnas de imagen vacías no tendrán imágenes).',
+      imagesInfoNoColumns: 'El archivo ZIP no tiene columnas de imagen: se conservarán las imágenes de los elementos.',
       columns: 'Columna',
       columnTypeSummary: 'Nivel {{level}} $t(categoryEdit.importSummary.columnType.{{type}})',
       columnTypeExtra: '$t(extraProp.label)',

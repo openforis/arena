@@ -1272,6 +1272,47 @@ $t(common.appNameFull)
       samplingPointData: '抽出地点データ',
     },
   },
+  itemImages: {
+    title: '画像',
+    add: '画像を追加',
+    addHint:
+      'クリック、ドロップ、または貼り付けで画像を追加します（JPEG、PNG、WebP）。アップロード前に自動的にリサイズされます。',
+    caption: 'キャプション',
+    credit: 'クレジット',
+    creditPlaceholder: '撮影者、ライセンス...',
+    delete: '画像を削除',
+    deleteConfirm: 'この画像を削除しますか？',
+    download: '画像をダウンロード',
+    enlarge: 'クリックして拡大',
+    errors: {
+      formatNotSupported:
+        'サポートされていない形式です：JPEG、PNG、WebP を使用してください（HEIC 写真は先に変換してください）',
+      maxCountReached: '画像の最大数に達しました（{{maxCount}}）',
+      originalTooBig: 'ファイルが大きすぎます（{{size}}）：最大は {{maxSize}} です',
+      readError: '画像を読み込めませんでした',
+    },
+    maxCount: '項目あたりの最大画像数',
+    pictureType: '画像の種類',
+    pictureTypes: {
+      wholePlant: '樹木 / 植物全体',
+      leaf: '葉',
+      bark: '樹皮',
+      flower: '花',
+      fruit: '果実',
+      seed: '種子',
+      general: '全般',
+      detail: '詳細',
+      other: 'その他',
+    },
+    quality: '画像品質',
+    qualities: {
+      standard: '標準（1280 px、約 200 KB）',
+      compact: 'コンパクト（800 px、約 80 KB）',
+    },
+    settingsTitle: '項目の画像',
+    uploading: '画像をアップロード中...',
+    viewerTitle: '{{item}} の画像',
+  },
   categoryEdit: {
     header: 'カテゴリ',
     nameDuplicateNotSaved:
@@ -1356,6 +1397,10 @@ $t(common.cantUndoWarning)`,
     },
 
     importSummary: {
+      columnTypeImage: '画像 {{index}}',
+      imagesInfo:
+        'ZIPファイルに {{count}} 個の画像ファイルが見つかりました: 項目の画像はファイルの画像に置き換えられます (画像列が空の項目には画像がなくなります)。',
+      imagesInfoNoColumns: 'ZIPファイルに画像列がありません: 項目の画像は保持されます。',
       columns: '列',
       columnTypeSummary: 'レベル{{level}} $t(categoryEdit.importSummary.columnType.{{type}})',
       columnTypeExtra: '$t(extraProp.label)',

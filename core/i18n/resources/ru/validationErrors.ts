@@ -245,6 +245,16 @@ export default {
       'Эта таксономия уже была клонирована в этот опрос (в настоящее время называется "{{name}}"). Её нельзя клонировать снова.',
   },
 
+  itemImagesImport: {
+    fileNotFound: 'Файл изображения не найден в ZIP-файле: {{fileName}}',
+    fileTooBig: 'Изображение {{fileName}} слишком большое ({{size}}): максимальный размер {{maxSize}}',
+    filesSpaceExceeded: 'Недостаточно места для файлов обследования (изображение {{fileName}})',
+    formatNotSupported: 'Формат изображения не поддерживается ({{fileName}}): используйте JPEG, PNG или WebP',
+    invalidPictureType: 'Недопустимый тип изображения "{{pictureType}}" для изображения {{fileName}}',
+    tableFileNotFound: 'В корневой папке ZIP-файла не найден файл CSV или Excel',
+    tooManyImages: 'Слишком много изображений: допускается не более {{maxCount}}',
+  },
+
   taxonomyImportJob: {
     duplicateExtraPropsColumns: 'Дублирующие столбцы дополнительной информации: {{duplicateColumns}}',
     invalidExtraPropColumn:

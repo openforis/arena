@@ -264,6 +264,14 @@ Ovo je idealno za skrivanje cijelih djelova istraživanja u zavisnosti od toga k
       yesNo: '$t(common.yes)/$t(common.no)',
     },
   },
+  itemImagesDisplay: {
+    label: 'Slike stavki',
+    infoCategoryItems: 'Kako se slike stavki kategorije prikazuju pri unosu podataka',
+    infoTaxa: 'Kako se slike taksona prikazuju pri unosu podataka',
+    none: 'Sakrivene',
+    thumbnails: 'Male sličice',
+    tiles: 'Velike pločice',
+  },
   codeProps: {
     category: 'Kategorija',
     codeShown: 'Prikaži šifru',

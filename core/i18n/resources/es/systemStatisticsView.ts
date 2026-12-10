@@ -55,6 +55,17 @@ export default {
     info: 'Usuarios por semana (UTC, desde el lunes), cada usuario contado con la última versión usada en la semana.',
     older: 'Versiones anteriores',
   },
+  rStudio: {
+    recent: 'Últimos {{days}} días · Instancias: {{instancesCount}} · Usuarios: {{usersCount}}',
+    title: 'Instancias de RStudio por mes',
+    info: 'Instancias de RStudio iniciadas desde las cadenas de procesamiento (del registro de actividad, categoría "analysis"): una instancia abierta de nuevo mientras está en ejecución se cuenta una vez.',
+    instances: 'Instancias',
+    surveysTitle: 'Instancias de RStudio por encuesta',
+    survey: 'Encuesta',
+    users: 'Usuarios',
+    lastCreated: 'Último inicio',
+    none: 'Todavía no se ha iniciado ninguna instancia de RStudio',
+  },
   appUsage: {
     info: 'Uso de las aplicaciones por los usuarios por día (UTC), versión de la aplicación y plataforma: inicios de sesión, renovaciones de sesión (Arena Mobile renueva su sesión como máximo una vez por hora mientras se usa) y conexiones (páginas de Arena abiertas).',
     searchPlaceholder: 'Filtrar por usuario, aplicación, versión o plataforma',

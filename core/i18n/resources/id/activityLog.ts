@@ -58,5 +58,6 @@ export default {
       'memperbarui {{key}} menjadi {{value}} dari definisi node terhitung {{name}}',
     [ActivityLog.type.chainStatusExecSuccess]: 'berhasil menjalankan rantai analisis {{label}}',
     [ActivityLog.type.chainDelete]: 'menghapus rantai analisis {{label}}',
+    [ActivityLog.type.rStudioInstanceCreate]: 'memulai instance RStudio',
   },
 }

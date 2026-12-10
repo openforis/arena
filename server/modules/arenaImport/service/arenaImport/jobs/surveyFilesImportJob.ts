@@ -22,6 +22,8 @@ export default class SurveyFilesImportJob extends FileImportBaseJob {
     const areaOfInterestFiles = SurveyAreaOfInterest.getAreaOfInterestFileSummaries(surveyInfo)
     // chain MAU files metadata is not part of the survey definition: read it from its own manifest file
     const chainMauFiles = await ArenaSurveyFileZip.getChainMauFilesSummaries(arenaSurveyFileZip)
+    // category item and taxon images: their metadata is in the items / taxa props
+    const itemImageFiles = await ArenaSurveyFileZip.getItemImageFilesSummaries(arenaSurveyFileZip)
 
     const fileSummaries = [
       ...preloadedMapLayerFiles,
@@ -29,6 +31,7 @@ export default class SurveyFilesImportJob extends FileImportBaseJob {
       ...brandingFiles,
       ...areaOfInterestFiles,
       ...chainMauFiles,
+      ...itemImageFiles,
     ]
 
     this.total = fileSummaries.length

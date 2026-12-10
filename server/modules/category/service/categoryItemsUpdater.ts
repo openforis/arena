@@ -7,10 +7,44 @@ import * as ObjectUtils from '@core/objectUtils'
 import * as Category from '@core/survey/category'
 import * as CategoryItem from '@core/survey/categoryItem'
 import * as CategoryLevel from '@core/survey/categoryLevel'
+import type { ItemImage } from '@core/survey/itemImage'
 import * as Validation from '@core/validation/validation'
 import BatchPersister from '@server/db/batchPersister'
 import type { DbClient } from '@server/db/db'
 import * as CategoryManager from '../manager/categoryManager'
+
+const codesKey = (codes: string[]) => JSON.stringify(codes)
+
+/**
+ * Fetches the images of the existing items of a category indexed by their codes hierarchy, so they can be kept when
+ * the items are imported again (the images are not part of the import file).
+ */
+export const fetchItemImagesByCodes = async ({
+  surveyId,
+  categoryUuid,
+  tx,
+}: {
+  surveyId: number
+  categoryUuid: string
+  tx: DbClient
+}): Promise<Record<string, ItemImage[]>> => {
+  const items = await CategoryManager.fetchItemsByCategoryUuid({ surveyId, categoryUuid, draft: true }, tx)
+  const itemsByUuid: Record<string, ArenaCategoryItem> = Object.fromEntries(
+    items.map((item) => [CategoryItem.getUuid(item), item])
+  )
+  const getCodes = (item: ArenaCategoryItem): string[] => {
+    const parent = itemsByUuid[CategoryItem.getParentUuid(item)]
+    return parent ? [...getCodes(parent), CategoryItem.getCode(item)] : [CategoryItem.getCode(item)]
+  }
+  const imagesByCodes: Record<string, ItemImage[]> = {}
+  for (const item of items) {
+    const images = CategoryItem.getImages(item)
+    if (images.length > 0) {
+      imagesByCodes[codesKey(getCodes(item))] = images
+    }
+  }
+  return imagesByCodes
+}
 
 // placeholder: item created only as parent of other items (its own row has not been processed yet)
 type CategoryItemCached = ArenaCategoryItem & { placeholder?: boolean }
@@ -20,6 +54,8 @@ export default class CategoryItemsUpdater {
   errorHandler: (key: string, params?: { [key: string]: unknown }) => void
   existingItems: ArenaCategoryItem[]
   existingItemsProcessedByUuid: Record<string, boolean>
+  // images of the items before the import (by codes hierarchy): kept on the imported items with the same codes
+  imagesByCodes: Record<string, ItemImage[]>
   itemExtraPropsExtrator: (extra: { [key: string]: unknown }) => { [key: string]: unknown }
   itemsBatchInserter: BatchPersister<ArenaCategoryItem>
   itemsBatchUpdater: BatchPersister<ArenaCategoryItem>
@@ -31,8 +67,9 @@ export default class CategoryItemsUpdater {
   tx: DbClient
   user: ArenaUser
 
-  constructor({ surveyId, category, user, tx, errorHandler, itemExtraPropsExtrator }) {
+  constructor({ surveyId, category, user, tx, errorHandler, itemExtraPropsExtrator, imagesByCodes = {} }) {
     this.surveyId = surveyId
+    this.imagesByCodes = imagesByCodes
     this.category = category
     this.user = user
     /**
@@ -74,7 +111,24 @@ export default class CategoryItemsUpdater {
     }
   }
 
-  async insertOrUpdateItem({ itemCodes, level, placeholder, labelsByLang, descriptionsByLang, extra }) {
+  // images: the ones read from the import file (if any), otherwise the existing ones are kept
+  async insertOrUpdateItem({
+    itemCodes,
+    level,
+    placeholder,
+    labelsByLang,
+    descriptionsByLang,
+    extra,
+    images: imagesFromFile = null,
+  }: {
+    itemCodes: string[]
+    level: unknown
+    placeholder: boolean
+    labelsByLang?: Record<string, string>
+    descriptionsByLang?: Record<string, string>
+    extra?: Record<string, unknown>
+    images?: ItemImage[] | null
+  }) {
     const itemCached = this.getItemCachedByCodes(itemCodes)
     let item = null
     // --- Compute index among siblings using latestIndexByParent ---
@@ -84,7 +138,7 @@ export default class CategoryItemsUpdater {
     }
     const index = this.latestIndexByParent[parentItemUuid]++
 
-    const itemProps = {
+    const itemProps: Record<string, unknown> = {
       [CategoryItem.keysProps.code]: ArrayUtils.last(itemCodes),
       [CategoryItem.keysProps.index]: index,
     }
@@ -92,6 +146,10 @@ export default class CategoryItemsUpdater {
     ObjectUtils.setInPath([CategoryItem.keysProps.descriptions], descriptionsByLang, false)(itemProps)
     if (!placeholder) {
       ObjectUtils.setInPath([CategoryItem.keysProps.extra], this.itemExtraPropsExtrator(extra), false)(itemProps)
+    }
+    const images = imagesFromFile ?? this.imagesByCodes[codesKey(itemCodes)]
+    if (images?.length) {
+      itemProps[CategoryItem.keysProps.images] = images
     }
 
     if (itemCached) {

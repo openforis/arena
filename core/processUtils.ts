@@ -114,6 +114,8 @@ export const ENV = {
   whispApiKey: process.env.WHISP_API_KEY,
   // Activity log
   activityLogDisabled: isTrue(process.env.ACTIVITY_LOG_DISABLED),
+  // categories of activities to log (e.g. survey,record,user); all if not set
+  activityLogCategories: getList(process.env.ACTIVITY_LOG_CATEGORIES),
   // HTTP requests log (always enabled in development)
   logHttpRequests: isTrue(process.env.LOG_HTTP_REQUESTS),
   // Google Analytics tag ID (e.g. G-XXXXXXXXXX): analytics disabled if not set

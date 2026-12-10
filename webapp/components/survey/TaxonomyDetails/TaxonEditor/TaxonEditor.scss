@@ -59,4 +59,13 @@
       padding-top: 0.5rem;
     }
   }
+
+  // image properties labels aligned with the form labels: label column minus the fieldset left margin, border and padding
+  .item-images-editor {
+    --item-images-label-width: calc(12rem - 2px - 1px - 1rem);
+
+    .item-images-editor__image-props .form-item {
+      grid-template-columns: var(--item-images-label-width) minmax(0, 1fr);
+    }
+  }
 }

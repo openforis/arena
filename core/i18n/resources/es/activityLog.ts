@@ -61,5 +61,6 @@ export default {
       'actualizó {{key}} a {{value}} de la definición de nodo calculado {{name}}',
     [ActivityLog.type.chainStatusExecSuccess]: 'ejecutó correctamente la cadena de procesamiento {{label}}',
     [ActivityLog.type.chainDelete]: 'eliminó la cadena de procesamiento {{label}}',
+    [ActivityLog.type.rStudioInstanceCreate]: 'inició una instancia de RStudio',
   },
 }
