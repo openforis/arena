@@ -1292,8 +1292,6 @@ $t(common.appNameFull)
       readError: '画像を読み込めませんでした',
     },
     maxCount: '項目あたりの最大画像数',
-    moveLeft: '左へ移動',
-    moveRight: '右へ移動',
     pictureType: '画像の種類',
     pictureTypes: {
       wholePlant: '樹木 / 植物全体',

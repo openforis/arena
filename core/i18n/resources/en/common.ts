@@ -1296,8 +1296,6 @@ $t(common.appNameFull)
       readError: 'The image could not be read',
     },
     maxCount: 'Max images per item',
-    moveLeft: 'Move left',
-    moveRight: 'Move right',
     pictureType: 'Picture type',
     pictureTypes: {
       wholePlant: 'Whole tree / plant',
