@@ -61,7 +61,9 @@ const dbTransformCallback = (row: Record<string, unknown>): ArenaRecordNode => {
   node.dateModified = _toISOString(node.dateModified)
   const hierarchy = row[hierarchyColumnName]
   if (hierarchy !== undefined) {
-    node.meta = { ...node.meta, [Node.metaKeys.hierarchy]: hierarchy }
+    // meta is parsed from this row only: modified in place
+    node.meta = node.meta ?? {}
+    node.meta[Node.metaKeys.hierarchy] = hierarchy
   }
   return node as ArenaRecordNode
 }
