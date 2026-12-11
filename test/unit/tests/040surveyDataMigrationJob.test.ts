@@ -5,7 +5,7 @@ import { latestSurveyDataMigrationVersion } from '@server/modules/survey/service
 describe('getPendingSurveyDataMigrationSteps', () => {
   it('returns all steps when the survey has no stored app version', () => {
     const steps = getPendingSurveyDataMigrationSteps({ surveyAppVersion: null })
-    expect(steps).toHaveLength(7)
+    expect(steps).toHaveLength(8)
     expect(steps.map((step) => step.version)).toEqual([
       '2.3.20',
       '2.7.2',
@@ -14,12 +14,18 @@ describe('getPendingSurveyDataMigrationSteps', () => {
       '2.9.8',
       '2.10.9',
       latestSurveyDataMigrationVersion,
+      latestSurveyDataMigrationVersion,
     ])
+  })
+
+  it('returns both 3.0.3 steps for a survey stamped with the 3.0.2 release', () => {
+    const steps = getPendingSurveyDataMigrationSteps({ surveyAppVersion: '3.0.2' })
+    expect(steps.map((step) => step.version)).toEqual(['3.0.3', '3.0.3'])
   })
 
   it('returns all steps when the survey app version is older than every step', () => {
     const steps = getPendingSurveyDataMigrationSteps({ surveyAppVersion: '1.0.0' })
-    expect(steps).toHaveLength(7)
+    expect(steps).toHaveLength(8)
   })
 
   it('returns no steps when the survey app version is already at the latest migration version', () => {
