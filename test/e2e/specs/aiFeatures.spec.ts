@@ -78,18 +78,19 @@ test.describe('AI features (mock provider)', () => {
     await expect(assistantPanel(page)).toBeVisible()
   })
 
-  test('hides the AI entry points when the user turns AI off', async ({ page, api }) => {
-    // positive control: with AI on the entry point shows, so the absence below is not just an unrendered page
-    await page.goto(Urls.home)
-    await expect(page.getByTestId(TestId.aiAssistant.openBtn)).toBeVisible()
-
+  test('the assistant links to the AI settings when the user turns AI off', async ({ page, api }) => {
     await api.disableAiFeatures()
-    // the settings load asynchronously: the absence only counts once they have arrived
     await Promise.all([
       page.waitForResponse((response) => response.url().includes('/api/ai/settings') && response.ok()),
-      page.reload(),
+      page.goto(Urls.home),
     ])
-    await expect(page.getByTestId(TestId.aiAssistant.openBtn)).toHaveCount(0)
+    // the button stays: the panel says the features are off and opens the AI features of the profile
+    await openAssistantPanel(page)
+    const notice = assistantPanel(page).getByTestId(TestId.aiAssistant.offNotice)
+    await expect(notice).toContainText('Every assistant feature is turned off in your AI settings.')
+    await notice.getByTestId(TestId.aiAssistant.offOpenSettingsBtn).click()
+    await expect(assistantPanel(page)).toBeHidden()
+    await expect(page.locator('#user-edit-ai-features')).toBeInViewport()
   })
 })
 

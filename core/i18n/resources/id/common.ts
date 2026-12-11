@@ -1713,6 +1713,12 @@ Properti tambahan '${locationItemExtraDefName}' akan ditambahkan ke item.`,
       noSurvey: 'Buka survei untuk menggunakan area ini.',
       policy: 'Kebijakan AI survei tidak mengizinkan penyedia AI yang dikonfigurasi.',
     },
+    off: {
+      message: 'Semua fitur asisten dinonaktifkan di pengaturan AI Anda.',
+      hint: 'Aktifkan fitur yang ingin Anda gunakan di bagian Fitur AI pada profil Anda.',
+      openSettings: 'Buka pengaturan AI',
+      loadFailed: 'Pengaturan AI Anda tidak dapat dimuat. Coba lagi nanti.',
+    },
     menu: {
       label: 'Menu asisten',
       newConversation: 'Percakapan baru',

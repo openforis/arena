@@ -1768,6 +1768,12 @@ Stavkama će biti dodato dodatno svojstvo '${locationItemExtraDefName}'.`,
       noSurvey: 'Otvorite istraživanje da biste koristili ovu oblast.',
       policy: 'AI politika istraživanja ne dozvoljava konfigurisanog AI provajdera.',
     },
+    off: {
+      message: 'Sve funkcije asistenta su isključene u vašim AI podešavanjima.',
+      hint: 'Uključite funkcije koje želite da koristite u odeljku AI funkcije vašeg profila.',
+      openSettings: 'Otvori AI podešavanja',
+      loadFailed: 'Vaša AI podešavanja nisu mogla da se učitaju. Pokušajte ponovo kasnije.',
+    },
     menu: {
       label: 'Meni asistenta',
       newConversation: 'Novi razgovor',

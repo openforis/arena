@@ -1743,6 +1743,12 @@ Une propriété supplémentaire '${locationItemExtraDefName}' sera ajoutée aux 
       noSurvey: 'Ouvrez un formulaire pour utiliser cet espace.',
       policy: "La politique IA du formulaire n'autorise pas le fournisseur IA configuré.",
     },
+    off: {
+      message: "Toutes les fonctionnalités de l'assistant sont désactivées dans vos paramètres IA.",
+      hint: 'Activez les fonctionnalités que vous souhaitez utiliser dans la section Fonctionnalités IA de votre profil.',
+      openSettings: 'Ouvrir les paramètres IA',
+      loadFailed: "Vos paramètres IA n'ont pas pu être chargés. Réessayez plus tard.",
+    },
     menu: {
       label: "Menu de l'assistant",
       newConversation: 'Nouvelle conversation',

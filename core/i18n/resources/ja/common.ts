@@ -1713,6 +1713,12 @@ $t(common.cantUndoWarning)`,
       noSurvey: 'この領域を使うには調査を開いてください。',
       policy: '調査のAIポリシーでは、設定されたAIプロバイダーを利用できません。',
     },
+    off: {
+      message: 'アシスタントのすべての機能が AI 設定でオフになっています。',
+      hint: 'プロフィールの「AI機能」セクションで、使用したい機能をオンにしてください。',
+      openSettings: 'AI 設定を開く',
+      loadFailed: 'AI 設定を読み込めませんでした。後でもう一度お試しください。',
+    },
     menu: {
       label: 'アシスタントメニュー',
       newConversation: '新しい会話',

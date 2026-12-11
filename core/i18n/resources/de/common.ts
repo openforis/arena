@@ -1743,6 +1743,12 @@ Den Elementen wird die Zusatzeigenschaft „${locationItemExtraDefName}“ hinzu
       noSurvey: 'Öffnen Sie eine Erhebung, um diesen Bereich zu verwenden.',
       policy: 'Die KI-Richtlinie der Erhebung erlaubt den konfigurierten KI-Anbieter nicht.',
     },
+    off: {
+      message: 'Alle Funktionen des Assistenten sind in Ihren KI-Einstellungen ausgeschaltet.',
+      hint: 'Schalten Sie die gewünschten Funktionen im Bereich KI-Funktionen Ihres Profils ein.',
+      openSettings: 'KI-Einstellungen öffnen',
+      loadFailed: 'Ihre KI-Einstellungen konnten nicht geladen werden. Versuchen Sie es später erneut.',
+    },
     menu: {
       label: 'Assistentenmenü',
       newConversation: 'Neue Unterhaltung',

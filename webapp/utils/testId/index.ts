@@ -89,6 +89,8 @@ export const TestId = {
     message: (role) => `ai-assistant-message-${role}`,
     newConversationBtn: 'ai-assistant-new-conversation-btn',
     openBtn: 'ai-assistant-open-btn',
+    offNotice: 'ai-assistant-off-notice',
+    offOpenSettingsBtn: 'ai-assistant-off-open-settings-btn',
     panel: 'ai-assistant-panel',
     panelResizeHandle: 'ai-assistant-panel-resize-handle',
     providerChip: 'ai-assistant-provider-chip',
