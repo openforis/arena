@@ -1,4 +1,10 @@
-import type { ArenaAnyNodeDef, ArenaRecordNode, ArenaSurvey } from '@openforis/arena-core'
+import {
+  type ArenaAnyNodeDef,
+  type ArenaRecord,
+  type ArenaRecordNode,
+  type ArenaSurvey,
+  Records,
+} from '@openforis/arena-core'
 
 import * as Node from '@core/record/node'
 import * as NodeDef from '@core/survey/nodeDef'
@@ -32,20 +38,23 @@ const _checkNotEmptyMultiple = ({ node, nodeDef }: { node: ArenaRecordNode; node
 }
 
 const _checkHierarchyValid = ({
+  record,
   nodes,
   node,
   nodeDef,
 }: {
+  record: ArenaRecord
   nodes: { [nodeUuid: string]: ArenaRecordNode }
   node: ArenaRecordNode
   nodeDef: ArenaAnyNodeDef
 }) => {
-  const nodeHierarchy = Node.getHierarchy(node)
+  // ancestors found going up the parent uuids: the walk stops at the first missing one
+  const ancestorUuids = Records.getAncestorUuids(node)(record)
   if (
-    nodeHierarchy.length !== NodeDef.getMetaHierarchy(nodeDef)?.length ||
-    nodeHierarchy.some((ancestorUuid) => !nodes[ancestorUuid])
+    ancestorUuids.length !== NodeDef.getMetaHierarchy(nodeDef)?.length ||
+    ancestorUuids.some((ancestorUuid) => !nodes[ancestorUuid])
   ) {
-    return { warn: 'has an invalid meta hierarchy' }
+    return { warn: 'has an invalid hierarchy' }
   }
   return null
 }
@@ -88,11 +97,13 @@ type NodeCheckResult = { valid: boolean; error?: string; warn?: string }
 
 export const checkNodeIsValid = async ({
   survey,
+  record,
   nodes,
   node,
   nodeDef,
 }: {
   survey: ArenaSurvey
+  record: ArenaRecord
   nodes: { [nodeUuid: string]: ArenaRecordNode }
   node: ArenaRecordNode
   nodeDef: ArenaAnyNodeDef
@@ -107,8 +118,10 @@ export const checkNodeIsValid = async ({
     _checkCategoryItemExists,
     _checkTaxonExists,
   ]
+  // every check reads only the params it needs
+  const params = { survey, record, nodes, node, nodeDef }
   for (const check of checks) {
-    const result = await check({ survey, nodes, node, nodeDef })
+    const result = await check(params)
     if (result) return { valid: false, ...result }
   }
   return { valid: true }

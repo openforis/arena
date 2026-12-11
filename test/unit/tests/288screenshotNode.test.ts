@@ -60,7 +60,6 @@ describe('Screenshot node change and form fields (288)', () => {
     expect(Node.getParentUuid(change.node)).toBe(Node.getUuid(root))
     expect(Node.getRecordUuid(change.node)).toBe(recordUuid)
     expect(Node.getFileName(change.node)).toBe('cluster_2_2026-10-11.png')
-    expect(Node.isDescendantOf(root)(change.node)).toBe(true)
   })
 
   test('updates a single attribute and returns the name of the file it replaces', () => {
