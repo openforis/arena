@@ -320,17 +320,11 @@ export const replaceUpdatedNodes =
     return _afterNodesUpdateExceptPassiveNodes({ ...context, updateResult, passiveNodeUuids, sideEffect })
   }
 
-const _recalculateNodeHierarchy = ({
-  parentEntity,
-  node,
-}: {
-  parentEntity: ArenaRecordNode
-  node: ArenaRecordNode
-}): void => {
-  const parentEntityUuid = Node.getUuid(parentEntity)
-  node[Node.keys.parentUuid] = parentEntityUuid
-  const hierarchyUpdated = [...Node.getHierarchy(parentEntity), parentEntityUuid]
-  Objects.setInPath({ obj: node, path: [Node.keys.meta, Node.metaKeys.hierarchy], value: hierarchyUpdated })
+const _assocParentEntity = ({ parentEntity, node }: { parentEntity: ArenaRecordNode; node: ArenaRecordNode }): void => {
+  node[Node.keys.parentUuid] = Node.getUuid(parentEntity)
+  // a meta hierarchy read from the db would be stale: cleared (not deleted, to keep meta out of the V8 dictionary mode)
+  const meta = node.meta as Record<string, unknown> | undefined
+  if (meta?.[Node.metaKeys.hierarchy]) meta[Node.metaKeys.hierarchy] = undefined
 }
 
 const _addNodeToUpdateResult = ({
@@ -355,7 +349,7 @@ const _addNodeToUpdateResult = ({
   newNodeToAdd[Node.keys.recordUuid] = updateResult.record.uuid
 
   const parentEntity = parentEntityParam ?? RecordReader.getNodeByUuid(Node.getParentUuid(node))(updateResult.record)
-  _recalculateNodeHierarchy({ node: newNodeToAdd, parentEntity })
+  _assocParentEntity({ node: newNodeToAdd, parentEntity })
   updateResult.addNode(newNodeToAdd, { sideEffect })
 }
 
