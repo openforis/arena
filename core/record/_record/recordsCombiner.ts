@@ -322,8 +322,9 @@ export const replaceUpdatedNodes =
 
 const _assocParentEntity = ({ parentEntity, node }: { parentEntity: ArenaRecordNode; node: ArenaRecordNode }): void => {
   node[Node.keys.parentUuid] = Node.getUuid(parentEntity)
-  // the ancestors are found going up the parent uuids: a meta hierarchy read from the db would be stale
-  if (node.meta) delete (node.meta as Record<string, unknown>)[Node.metaKeys.hierarchy]
+  // a meta hierarchy read from the db would be stale: cleared (not deleted, to keep meta out of the V8 dictionary mode)
+  const meta = node.meta as Record<string, unknown> | undefined
+  if (meta?.[Node.metaKeys.hierarchy]) meta[Node.metaKeys.hierarchy] = undefined
 }
 
 const _addNodeToUpdateResult = ({
