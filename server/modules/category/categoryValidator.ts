@@ -258,7 +258,8 @@ const validateItemsAndDescendants = async ({
 
   // Visit the items from the first to the lowest level (DFS)
   // validate first the leaf items, then up to the first level
-  const stack = []
+  // stack entries keep the sibling items next to the item: the (cached) items are not modified
+  const stack: { item: any; itemsByParentAndCode: ItemsByParentAndCode }[] = []
 
   // Keep track of already visited items: if not leaf, they will be validated only when already visited
   const visitedUuids = {}
@@ -270,14 +271,12 @@ const validateItemsAndDescendants = async ({
     // Group sibling items by code to optimize item code uniqueness check
     // do it only one time for every sibling
     const itemsByParentAndCode = groupItemsByParentAndCode(items)
-    items.forEach((item) => {
-      item.itemsByParentAndCode = itemsByParentAndCode
-      stack.push(item)
-    })
+    for (const item of items) {
+      stack.push({ item, itemsByParentAndCode })
+    }
   }
 
-  const popItem = (item) => {
-    delete item['itemsByParentAndCode']
+  const popItem = () => {
     stack.pop()
     processed++
     onProgress?.({ total, processed })
@@ -286,8 +285,7 @@ const validateItemsAndDescendants = async ({
   pushItems(itemsToValidate)
 
   while (!A.isEmpty(stack) && !stopIfFn?.()) {
-    const item = stack.at(-1) // Do not pop item: it can be visited again
-    const { itemsByParentAndCode } = item
+    const { item, itemsByParentAndCode } = stack.at(-1) // Do not pop item: it can be visited again
     const itemUuid = CategoryItem.getUuid(item)
     const isLeaf = Category.isItemLeaf(item)(category)
     const itemChildren = itemsCache.getItemChildren(itemUuid)
@@ -306,7 +304,7 @@ const validateItemsAndDescendants = async ({
       validation = _validateItemExtraProps({ extraDefs, validation, srsIndex })(item)
 
       // It won't be visited again, remove it from stack
-      popItem(item)
+      popItem()
     }
 
     if (childrenCount > 0) {

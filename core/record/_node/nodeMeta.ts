@@ -133,15 +133,7 @@ const mergeMeta = (meta: ArenaRecordNodeMeta): NodeUpdater => _updateMeta((metaO
 const _assocMetaFlag =
   (metaKey: string) =>
   (value: boolean): NodeUpdater =>
-    _updateMeta((metaOld) => {
-      const metaUpdated: Record<string, unknown> = { ...metaOld }
-      if (value) {
-        metaUpdated[metaKey] = true
-      } else {
-        delete metaUpdated[metaKey]
-      }
-      return metaUpdated
-    })
+    _updateMeta((metaOld) => (value ? { ...metaOld, [metaKey]: true } : A.dissoc(metaKey, metaOld)))
 
 const assocIsDefaultValueApplied = _assocMetaFlag(metaKeys.defaultValue)
 
@@ -156,21 +148,14 @@ const assocChildApplicability = ({
 }): NodeUpdater =>
   _updateMeta((metaOld) => {
     const metaKey = metaKeys.childApplicability
-    const childApplicabilityOld = metaOld[metaKey]
-    const childApplicabilityUpdated: Record<string, boolean> = { ...childApplicabilityOld }
-    if (applicable) {
-      // applicable is true by default, remove it from meta object
-      delete childApplicabilityUpdated[nodeDefUuid]
-    } else {
-      childApplicabilityUpdated[nodeDefUuid] = false
-    }
-    const metaUpdated = { ...metaOld }
-    if (A.isEmpty(childApplicabilityUpdated)) {
-      delete metaUpdated[metaKey]
-    } else {
-      metaUpdated[metaKey] = childApplicabilityUpdated
-    }
-    return metaUpdated
+    const childApplicabilityOld: Record<string, boolean> = metaOld[metaKey] ?? {}
+    // applicable is true by default: not kept in the meta object
+    const childApplicabilityUpdated = applicable
+      ? A.dissoc(nodeDefUuid, childApplicabilityOld)
+      : { ...childApplicabilityOld, [nodeDefUuid]: false }
+    return A.isEmpty(childApplicabilityUpdated)
+      ? A.dissoc(metaKey, metaOld)
+      : { ...metaOld, [metaKey]: childApplicabilityUpdated }
   })
 
 export const NodeMeta = {

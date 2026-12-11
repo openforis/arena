@@ -1,11 +1,15 @@
 import camelize from 'camelize'
 
+import * as A from '@core/arena'
 import { db, type DbClient } from '@server/db/db'
 
 // Data access for the users backup export/import: surveys are referenced by name, since their uuids differ between servers.
 
 // survey name is in props_draft only for surveys never published
 const surveyNameField = `COALESCE(s.props ->> 'name', s.props_draft ->> 'name')`
+
+// group membership row: props kept as they are (not camelized)
+const camelizeMembershipRow = A.camelizePartial({ skip: ['props'] })
 
 export type UserBackupRow = {
   uuid: string
@@ -72,7 +76,7 @@ export const fetchAuthGroupMembershipsForBackup = (client: DbClient = db): Promi
       JOIN auth_group g ON g.uuid = gu.group_uuid
       LEFT OUTER JOIN survey s ON s.uuid = g.survey_uuid`,
     [],
-    (row: { props: unknown; [column: string]: unknown }) => ({ ...camelize(row), props: row.props })
+    camelizeMembershipRow
   )
 
 export const fetchUserGroupMembershipsForBackup = (client: DbClient = db): Promise<UserGroupMembershipRow[]> =>

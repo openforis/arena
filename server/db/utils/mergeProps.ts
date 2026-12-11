@@ -4,8 +4,7 @@ export const mergeProps =
     if (!row) {
       return null
     }
-    const { props = {}, props_draft: propsDraft = {} } = row
-    row['props'] = draft ? Object.assign(props, propsDraft) : props
-    delete row['props_draft']
-    return row
+    // new row without props_draft: deleting it would switch the row to the V8 dictionary mode
+    const { props = {}, props_draft: propsDraft = {}, ...otherColumns } = row
+    return { ...otherColumns, props: draft ? Object.assign(props, propsDraft) : props }
   }

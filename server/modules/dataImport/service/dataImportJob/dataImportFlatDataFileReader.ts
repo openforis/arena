@@ -131,6 +131,8 @@ const createReaderFromStream = ({
     onRow: async (row) => {
       // combine several columns into single values for every attribute definition
       const valuesByDefUuidTemp: Record<string, Record<string, any>> = {}
+      // kept apart from the values: removing them from the values later would need a delete
+      const headersByDefUuid: Record<string, string[]> = {}
       for (const column of csvDataExportModel.columns) {
         const { header, nodeDef, valueProp = VALUE_PROP_DEFAULT } = column
 
@@ -141,10 +143,10 @@ const createReaderFromStream = ({
 
         const nodeDefUuid = NodeDef.getUuid(nodeDef)
         const valueTemp = valuesByDefUuidTemp[nodeDefUuid] ?? {}
-        let valueHeaders = valueTemp._headers
+        let valueHeaders = headersByDefUuid[nodeDefUuid]
         if (!valueHeaders) {
           valueHeaders = []
-          valueTemp._headers = valueHeaders
+          headersByDefUuid[nodeDefUuid] = valueHeaders
         }
         valueHeaders.push(header)
         valueTemp[valueProp] = cellValue
@@ -157,8 +159,7 @@ const createReaderFromStream = ({
       const valuesByDefUuid = {}
       const refDataByDefUuid = {}
       for (const [nodeDefUuid, valueTemp] of Object.entries(valuesByDefUuidTemp)) {
-        const headers = valueTemp._headers
-        delete valueTemp._headers
+        const headers = headersByDefUuid[nodeDefUuid]
         const nodeDef = Survey.getNodeDefByUuid(nodeDefUuid)(survey)
         try {
           const { value: nodeValue, refData } = Objects.isEmpty(valueTemp)

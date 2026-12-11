@@ -213,7 +213,7 @@ const query = ({
   }
 }
 
-const _rowToItem = A.camelizePartial({ limitToLevel: 1, sideEffect: true })
+const _rowToItem = A.camelizePartial({ limitToLevel: 1 })
 
 export const fetchValidationReport = (
   {

@@ -1,13 +1,32 @@
 import * as A from '../../../core/arena'
 
-import { mergeProps } from './mergeProps'
+const propsDraftColumnName = 'props_draft'
 
-const _assocPublishedDraft = (row: Record<string, any>): Record<string, any> => {
-  row.published = !A.isEmpty(row.props)
-  row.draft = !A.isEmpty(row.props_draft)
-  return row
+// columns whose name is not camelized
+const columnNamesNotCamelized = new Set(['validation', 'props', propsDraftColumnName])
+
+// cache of camelized column names: "camelize" is too slow when running on thousands of rows
+const keyByColumnName = new Map<string, string>()
+
+const _toKey = (columnName: string): string => {
+  let key = keyByColumnName.get(columnName)
+  if (key === undefined) {
+    key = columnNamesNotCamelized.has(columnName) ? columnName : A.camelize(columnName)
+    keyByColumnName.set(columnName, key)
+  }
+  return key
 }
 
+/**
+ * Transforms a row of a table with props and draft props (survey, category, taxonomy...) into an object:
+ * column names camelized (only at the first level) and draft props merged into the props (unless backup).
+ * A new object is built instead of deleting keys from the row: "delete" would switch it to the (much bigger) V8 dictionary mode.
+ * @param row - The row to transform.
+ * @param draft - If true, the draft props are merged into the props.
+ * @param assocPublishedDraft - If true, published and draft flags are added.
+ * @param backup - If true, the draft props are kept separate (in propsDraft).
+ * @returns The transformed object.
+ */
 export const transformCallback = (
   row: Record<string, any> | null,
   draft = false,
@@ -17,23 +36,22 @@ export const transformCallback = (
   if (A.isNull(row)) {
     return null
   }
-  // Assoc published and draft properties based on props
+  const propsDraft = row[propsDraftColumnName]
+  const result: Record<string, any> = {}
+  for (const [columnName, value] of Object.entries(row)) {
+    if (columnName !== propsDraftColumnName) {
+      result[_toKey(columnName)] = value
+    }
+  }
   if (backup || assocPublishedDraft) {
-    _assocPublishedDraft(row)
+    result.published = !A.isEmpty(row.props)
+    result.draft = !A.isEmpty(propsDraft)
   }
-  A.camelizePartial({
-    skip: ['validation', 'props', 'props_draft'],
-    limitToLevel: 1,
-    sideEffect: true,
-  })(row)
-
-  if (!backup) {
-    return mergeProps({ draft })(row)
+  if (backup) {
+    result.propsDraft = propsDraft
+    return result
   }
-  // backup
-  // keep props_draft and camelize props_draft column into propsDraft
-  row.propsDraft = row.props_draft
-  delete row.props_draft
-
-  return row
+  const props = row.props ?? {}
+  result.props = draft ? Object.assign(props, propsDraft ?? {}) : props
+  return result
 }
