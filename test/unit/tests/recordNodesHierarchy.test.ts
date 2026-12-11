@@ -5,6 +5,9 @@ import { RecordNodesHierarchy } from '@core/record/_record/recordNodesHierarchy'
 const newNode = ({ uuid, parentUuid = undefined, meta = {} }: { uuid: string; parentUuid?: string; meta?: object }) =>
   ({ uuid, parentUuid, recordUuid: 'record-1', nodeDefUuid: `def-${uuid}`, meta }) as unknown as ArenaRecordNode
 
+// the meta hierarchy is no longer in the arena-core node meta type: it's only kept for the clients still reading it
+const getMetaHierarchy = (node: ArenaRecordNode): string[] | undefined => (node.meta as { h?: string[] } | undefined)?.h
+
 describe('RecordNodesHierarchy.assocHierarchies', () => {
   it('rebuilds the hierarchy of every node from the parent uuids (root first)', () => {
     // nodes not sorted by depth
@@ -16,7 +19,7 @@ describe('RecordNodesHierarchy.assocHierarchies', () => {
       newNode({ uuid: 'plot-attr', parentUuid: 'plot' }),
     ]
     RecordNodesHierarchy.assocHierarchies(nodes)
-    const hierarchyByUuid = Object.fromEntries(nodes.map((node) => [node.uuid, node.meta?.h]))
+    const hierarchyByUuid = Object.fromEntries(nodes.map((node) => [node.uuid, getMetaHierarchy(node)]))
     expect(hierarchyByUuid).toEqual({
       root: [],
       plot: ['root'],
@@ -42,7 +45,7 @@ describe('RecordNodesHierarchy.assocHierarchies', () => {
       newNode({ uuid: 'attr-2', parentUuid: 'root' }),
     ]
     RecordNodesHierarchy.assocHierarchies(nodes)
-    expect(nodes[1].meta?.h).toBe(nodes[2].meta?.h)
+    expect(getMetaHierarchy(nodes[1])).toBe(getMetaHierarchy(nodes[2]))
   })
 
   it('keeps the current hierarchy of a node whose ancestors are not all included', () => {
@@ -51,7 +54,7 @@ describe('RecordNodesHierarchy.assocHierarchies', () => {
       newNode({ uuid: 'tree-attr', parentUuid: 'tree' }),
     ]
     RecordNodesHierarchy.assocHierarchies(nodes)
-    expect(nodes[0].meta?.h).toEqual(['root', 'plot'])
-    expect(nodes[1].meta?.h).toBeUndefined()
+    expect(getMetaHierarchy(nodes[0])).toEqual(['root', 'plot'])
+    expect(getMetaHierarchy(nodes[1])).toBeUndefined()
   })
 })

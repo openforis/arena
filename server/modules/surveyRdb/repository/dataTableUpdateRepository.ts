@@ -1,9 +1,10 @@
-import type {
-  ArenaAnyNodeDef,
-  ArenaNodeDefEntity,
-  ArenaRecord,
-  ArenaRecordNode,
-  ArenaSurvey,
+import {
+  type ArenaAnyNodeDef,
+  type ArenaNodeDefEntity,
+  type ArenaRecord,
+  type ArenaRecordNode,
+  type ArenaSurvey,
+  Records,
 } from '@openforis/arena-core'
 
 import { Schemata, TableDataNodeDef } from '@common/model/db'
@@ -132,9 +133,7 @@ export const generateRdbUpdates = ({
   nodes: Record<string, ArenaRecordNode>
 }): RdbUpdates => {
   // visit nodes with BFS algorithm to avoid FK constraints violations (sort nodes by hierarchy depth)
-  const nodesArray: ArenaRecordNode[] = Object.values(nodes).sort(
-    (nodeA, nodeB) => Node.getHierarchy(nodeA).length - Node.getHierarchy(nodeB).length
-  )
+  const nodesArray: ArenaRecordNode[] = Records.sortNodesByDepth(Object.values(nodes))(record)
   return nodesArray.reduce((updatesAcc: RdbUpdates, node) => {
     const nodeDef = Survey.getNodeDefByUuid(Node.getNodeDefUuid(node))(survey)
     // skip single entities

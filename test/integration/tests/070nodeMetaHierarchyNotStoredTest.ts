@@ -1,6 +1,7 @@
 import { Schemata, TableNode } from '@common/model/db'
 import { Query } from '@common/model/query'
 import * as SchemaRdb from '@common/surveyRdb/schemaRdb'
+import { NodeMeta } from '@core/record/_node/nodeMeta'
 import * as Node from '@core/record/node'
 import * as Record from '@core/record/record'
 import * as NodeDef from '@core/survey/nodeDef'
@@ -91,15 +92,15 @@ describe('Node meta hierarchy not stored', () => {
     const nodes = Record.getNodesArray(recordFetched)
     expect(nodes.length).toBe(Record.getNodesArray(record).length)
     for (const node of nodes) {
-      expect(Node.getHierarchy(node)).toEqual(getExpectedHierarchy(node))
+      expect(NodeMeta.getHierarchy(node)).toEqual(getExpectedHierarchy(node))
     }
   })
 
   test('the hierarchy of a node fetched by uuid is computed in the query', async () => {
     const treeNo = findNode('cluster/plot[0]/tree[1]/tree_no')
     const nodeFetched = await NodeRepository.fetchNodeByUuid(getSurveyId(), Node.getUuid(treeNo))
-    expect(Node.getHierarchy(nodeFetched)).toEqual(getExpectedHierarchy(treeNo))
-    expect(Node.getHierarchy(nodeFetched)).toHaveLength(3)
+    expect(NodeMeta.getHierarchy(nodeFetched)).toEqual(getExpectedHierarchy(treeNo))
+    expect(NodeMeta.getHierarchy(nodeFetched)).toHaveLength(3)
   })
 
   test('the RDB node hierarchy view returns the ancestors of the nodes', async () => {

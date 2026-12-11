@@ -1,4 +1,9 @@
+import type { ArenaRecordNodeMeta } from '@openforis/arena-core'
+
 import * as Node from '@core/record/node'
+
+// meta with the hierarchy, no longer in the arena-core meta type but still removed from the stored meta
+const asMeta = (meta: object): ArenaRecordNodeMeta => meta as ArenaRecordNodeMeta
 
 describe('Node.compactMeta', () => {
   it('removes the items having the default value', () => {
@@ -18,7 +23,7 @@ describe('Node.compactMeta', () => {
   })
 
   it('removes a null code hierarchy', () => {
-    expect(Node.compactMeta({ h: [], hCode: null })).toEqual({ h: [] })
+    expect(Node.compactMeta(asMeta({ h: [], hCode: null }))).toEqual({ h: [] })
   })
 
   it('keeps the items not having the default value', () => {
@@ -49,7 +54,7 @@ describe('Node.getMetaKeysWithDefaultValue', () => {
   })
 
   it('returns the key of an emptied child flags dictionary (to remove it from the stored meta)', () => {
-    expect(Node.getMetaKeysWithDefaultValue({ h: [], cReq: {} })).toEqual(['cReq'])
+    expect(Node.getMetaKeysWithDefaultValue(asMeta({ h: [], cReq: {} }))).toEqual(['cReq'])
   })
 
   it('returns an empty array when the meta is missing', () => {
@@ -70,7 +75,7 @@ describe('Node.toStoredMeta', () => {
 
 describe('Node.getStoredMetaKeysToDelete', () => {
   it('returns the keys of the items having the default value and the hierarchy key', () => {
-    expect(Node.getStoredMetaKeysToDelete({ h: ['root-uuid'], cReq: {}, cVis: { 'def-1': false } })).toEqual([
+    expect(Node.getStoredMetaKeysToDelete(asMeta({ h: ['root-uuid'], cReq: {}, cVis: { 'def-1': false } }))).toEqual([
       'cReq',
       'h',
     ])
