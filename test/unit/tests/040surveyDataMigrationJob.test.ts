@@ -13,14 +13,19 @@ describe('getPendingSurveyDataMigrationSteps', () => {
       '2.8.5',
       '2.9.8',
       '2.10.9',
-      latestSurveyDataMigrationVersion,
+      '3.0.3',
       latestSurveyDataMigrationVersion,
     ])
   })
 
-  it('returns both 3.0.3 steps for a survey stamped with the 3.0.2 release', () => {
+  it('returns the 3.0.3 and 3.1.1 steps for a survey stamped with the 3.0.2 release', () => {
     const steps = getPendingSurveyDataMigrationSteps({ surveyAppVersion: '3.0.2' })
-    expect(steps.map((step) => step.version)).toEqual(['3.0.3', '3.0.3'])
+    expect(steps.map((step) => step.version)).toEqual(['3.0.3', '3.1.1'])
+  })
+
+  it('returns the 3.1.1 step for a survey stamped with the 3.1.0 release', () => {
+    const steps = getPendingSurveyDataMigrationSteps({ surveyAppVersion: '3.1.0' })
+    expect(steps.map((step) => step.version)).toEqual(['3.1.1'])
   })
 
   it('returns all steps when the survey app version is older than every step', () => {

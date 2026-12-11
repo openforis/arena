@@ -9,12 +9,12 @@ import {
 } from '@server/modules/survey/service/dataMigration/surveyDataMigrationSteps'
 
 describe('surveyDataMigrationSteps', () => {
-  it('has exactly seven entries', () => {
+  it('has exactly eight entries', () => {
     expect(surveyDataMigrationSteps).toHaveLength(8)
   })
 
-  it('exposes the latest version as 3.0.3, computed via version comparison', () => {
-    expect(latestSurveyDataMigrationVersion).toBe('3.0.3')
+  it('exposes the latest version as 3.1.1, computed via version comparison', () => {
+    expect(latestSurveyDataMigrationVersion).toBe('3.1.1')
   })
 })
 
