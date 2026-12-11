@@ -147,19 +147,12 @@ export const {
   isChildRequired,
   isDefaultValueApplied,
   isQualifierValueApplied,
-  getHierarchy,
   getHierarchyCode,
   getMetaKeysWithDefaultValue,
   compactMeta,
   toStoredMeta,
   getStoredMetaKeysToDelete,
 } = NodeMeta
-
-// Hierarchy
-export const isDescendantOf =
-  (ancestor: Node) =>
-  (node: Node): boolean =>
-    getHierarchy(node).includes(getUuid(ancestor))
 
 //
 // ======
@@ -181,9 +174,7 @@ export const newNode = (
     [keys.recordUuid]: recordUuid,
     [keys.parentUuid]: getUuid(parentNode),
     [keys.value]: value,
-    [keys.meta]: {
-      [metaKeys.hierarchy]: parentNode ? [...getHierarchy(parentNode), getUuid(parentNode)] : [],
-    },
+    [keys.meta]: {},
     [keys.created]: true,
     [keys.dateCreated]: now,
     [keys.dateModified]: now,
