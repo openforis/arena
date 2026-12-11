@@ -1692,6 +1692,7 @@ Properti tambahan '${locationItemExtraDefName}' akan ditambahkan ke item.`,
     open: 'Asisten AI',
     title: 'Asisten AI',
     close: 'Tutup',
+    resize: 'Ubah ukuran panel',
     providerChip: {
       answerWith: 'Jawab dengan',
       makeDefault: 'Jadikan bawaan saya',

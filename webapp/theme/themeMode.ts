@@ -1,3 +1,5 @@
+import { createLocalStorageItem } from '@webapp/service/storage/localStorageItem'
+
 import { type ThemeMode, themeModes } from './tokens'
 
 export const themePreferences = {
@@ -7,28 +9,23 @@ export const themePreferences = {
 
 export type ThemePreference = (typeof themePreferences)[keyof typeof themePreferences]
 
-const storageKey = 'theme'
-
-export const themeChangeEventType = 'theme-change'
-
 const darkColorSchemeQuery = '(prefers-color-scheme: dark)'
 
 const isThemePreference = (value: unknown): value is ThemePreference =>
   Object.values(themePreferences).includes(value as ThemePreference)
 
+// stored as a plain string (defaults to light)
+export const themePreferenceItem = createLocalStorageItem<ThemePreference>({
+  key: 'theme',
+  defaultValue: themePreferences.light,
+  isValid: isThemePreference,
+  format: 'string',
+})
+
 /**
  * Reads the theme preference stored in the browser (defaults to light).
- *
- * @returns {ThemePreference} The stored preference.
  */
-export const getThemePreference = (): ThemePreference => {
-  try {
-    const value = window.localStorage.getItem(storageKey)
-    return isThemePreference(value) ? value : themePreferences.light
-  } catch {
-    return themePreferences.light
-  }
-}
+export const getThemePreference = (): ThemePreference => themePreferenceItem.get()
 
 /**
  * Detects the color scheme preferred by the operating system.
@@ -52,20 +49,6 @@ export const resolveThemeMode = (preference: ThemePreference): ThemeMode =>
  */
 export const applyThemeMode = (mode: ThemeMode): void => {
   document.documentElement.dataset.theme = mode
-}
-
-/**
- * Stores the theme preference and notifies the listeners.
- *
- * @param {ThemePreference} preference - The theme preference.
- */
-export const setThemePreference = (preference: ThemePreference): void => {
-  try {
-    window.localStorage.setItem(storageKey, preference)
-  } catch {
-    // storage not available: the preference will last until page reload
-  }
-  window.dispatchEvent(new CustomEvent(themeChangeEventType, { detail: preference }))
 }
 
 /**

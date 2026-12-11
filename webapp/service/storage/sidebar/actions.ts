@@ -1,8 +1,4 @@
 import * as SidebarStorage from './storage'
 
 // ====== sidebar
-export const toggleSidebar = () => {
-  const opened = SidebarStorage.isSidebarOpened()
-  SidebarStorage.setSidebarOpened(!opened)
-  window.dispatchEvent(new CustomEvent(SidebarStorage.eventTypes.toggle))
-}
+export const toggleSidebar = (): void => SidebarStorage.setSidebarOpened(!SidebarStorage.isSidebarOpened())

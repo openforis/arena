@@ -167,6 +167,15 @@ New components keep their view state in React:
 - To share state with nested subcomponents, use a React context with a `useXxxContext` hook
   (`webapp/views/Dashboard/RecordsSummaryContext.tsx`) instead of passing `state`/`setState` down.
 
+**State remembered in the browser.** Don't call `localStorage` directly: define one item per key with
+`createLocalStorageItem` (`webapp/service/storage/localStorageItem.ts`: type, default value, validation, JSON or
+plain string format) and expose it with a hook built on `useLocalStorageItem`, e.g. `useThemePreference`
+(`webapp/theme/`), `useIsSidebarOpened` (`webapp/service/storage/sidebar/`) or `useAssistantPanelWidths`. The item
+handles a blocked or full storage (the value then lasts for the page session) and notifies every component using the
+key, also of changes made in other browser tabs; code outside React uses its `get` and `set`. The AI stores
+(`webapp/ai/storage/resilientStorage.ts`) keep their own wrapper: their keys are per user and they shrink their
+values when the storage is full.
+
 **Older `store/` folder pattern.** Components written around 2020 (e.g.
 `webapp/components/survey/CategoryDetails/`) keep their state in a `store/` subfolder:
 

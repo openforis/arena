@@ -1722,6 +1722,7 @@ Une propriété supplémentaire '${locationItemExtraDefName}' sera ajoutée aux 
     open: 'Assistant IA',
     title: 'Assistant IA',
     close: 'Fermer',
+    resize: 'Redimensionner le panneau',
     providerChip: {
       answerWith: 'Répondre avec',
       makeDefault: 'En faire mon fournisseur par défaut',

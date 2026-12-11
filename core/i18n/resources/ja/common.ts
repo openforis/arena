@@ -1692,6 +1692,7 @@ $t(common.cantUndoWarning)`,
     open: 'AIアシスタント',
     title: 'AIアシスタント',
     close: '閉じる',
+    resize: 'パネルのサイズを変更',
     providerChip: {
       answerWith: '回答に使用',
       makeDefault: 'デフォルトにする',
