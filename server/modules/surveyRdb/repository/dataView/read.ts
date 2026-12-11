@@ -212,34 +212,43 @@ const _prepareFromClause = ({
   }
 }
 
-const _dbTransformCallbackSelect =
-  ({ viewDataNodeDef, nodeDefCols, editMode }) =>
-  (row) => {
-    if (!editMode) {
-      return row
+const _dbTransformCallbackSelect = ({ viewDataNodeDef, nodeDefCols, editMode }) => {
+  if (!editMode) {
+    return (row) => row
+  }
+  // computed once for all the rows
+  const nodeColumns = nodeDefCols.map((nodeDefCol) => ({
+    nodeDefColUuid: NodeDef.getUuid(nodeDefCol),
+    parentColumnName: _getAncestorMultipleEntityUuidColumnName(viewDataNodeDef, nodeDefCol),
+  }))
+  const nodeDefColUuids = new Set(nodeColumns.map(({ nodeDefColUuid }) => nodeDefColUuid))
+  const recordTransformCallback = TableRecord.transformCallback(viewDataNodeDef.surveyId)
+  const parentColumnName = _getAncestorMultipleEntityUuidColumnName(viewDataNodeDef, viewDataNodeDef.nodeDef)
+
+  return (row) => {
+    // a new object without the node columns, instead of a copy of the row and "delete" (V8 dictionary mode)
+    const rowUpdated: Record<string, any> = {}
+    for (const [columnName, value] of Object.entries(row)) {
+      if (!nodeDefColUuids.has(columnName)) {
+        rowUpdated[columnName] = value
+      }
     }
-    const rowUpdated = { ...row }
     // Node columns (one column for each selected node def)
     rowUpdated.cols = {}
-    nodeDefCols.forEach((nodeDefCol) => {
-      const nodeDefColUuid = NodeDef.getUuid(nodeDefCol)
-      const nodeJson = rowUpdated[nodeDefColUuid]
-      const nodeDefParentColumnUuid = _getAncestorMultipleEntityUuidColumnName(viewDataNodeDef, nodeDefCol)
-      const parentUuid = rowUpdated[nodeDefParentColumnUuid]
+    for (const { nodeDefColUuid, parentColumnName: nodeParentColumnName } of nodeColumns) {
       rowUpdated.cols[nodeDefColUuid] = {
-        node: TableNode.dbTransformCallback(nodeJson),
-        parentUuid,
+        node: TableNode.dbTransformCallback(row[nodeDefColUuid]),
+        parentUuid: row[nodeParentColumnName],
       }
-      delete rowUpdated[nodeDefColUuid]
-    })
+    }
     // Record column
-    rowUpdated.record = TableRecord.transformCallback(viewDataNodeDef.surveyId)(rowUpdated.record)
+    rowUpdated.record = recordTransformCallback(row.record)
     // Parent node uuid column
-    const nodeDefParentColumnUuid = _getAncestorMultipleEntityUuidColumnName(viewDataNodeDef, viewDataNodeDef.nodeDef)
-    rowUpdated.parentUuid = rowUpdated[nodeDefParentColumnUuid]
+    rowUpdated.parentUuid = row[parentColumnName]
 
     return rowUpdated
   }
+}
 
 /**
  * Adds the conditions filtering the records (cycle, record UUIDs, steps, owner and user group) to the query.

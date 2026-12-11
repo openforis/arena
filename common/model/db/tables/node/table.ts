@@ -3,7 +3,6 @@ import camelize from 'camelize'
 import type { ArenaSurvey } from '@openforis/arena-core'
 
 import * as A from '@core/arena'
-import * as Node from '../../../../../core/record/node'
 import * as Survey from '../../../../../core/survey/survey'
 import Table from '../table'
 import TableSurvey from '../tableSurvey'
@@ -22,12 +21,39 @@ const columnSet = {
   dateModified: Table.columnSetCommon.dateModified,
 }
 
+// cache of camelized column names: "camelize" is too slow when running on thousands of rows
+const keyByColumnName = new Map<string, string>()
+
+const _toKey = (columnName: string): string => {
+  let key = keyByColumnName.get(columnName)
+  if (key === undefined) {
+    key = A.camelize(columnName)
+    keyByColumnName.set(columnName, key)
+  }
+  return key
+}
+
+// reference data (category item or taxon) is built in the query with snake case keys
+const refDataColumnName = 'ref_data'
+
 export default class TableNode extends TableSurvey {
   static readonly columnSet = columnSet
 
-  // a node row: meta is kept as is (not camelized)
-  static readonly dbTransformCallback = (node: Record<string, any>): Record<string, any> =>
-    A.pipe(A.dissoc(Node.keys.meta), camelize, A.assoc(Node.keys.meta, A.prop(Node.keys.meta, node)))(node)
+  /**
+   * Transforms a node row into a node in a single object: column names camelized, meta and value kept as they are
+   * (value props are already camel case), reference data camelized.
+   * @param node - The node row (or JSON), null if missing.
+   * @returns The node.
+   */
+  static readonly dbTransformCallback = (node: Record<string, any> | null): Record<string, any> => {
+    const result: Record<string, any> = {}
+    // missing node (e.g. empty data explorer cell): empty object, as before
+    if (!node) return result
+    for (const [columnName, value] of Object.entries(node)) {
+      result[_toKey(columnName)] = columnName === refDataColumnName ? camelize(value) : value
+    }
+    return result
+  }
 
   private readonly _survey: ArenaSurvey
   getSelect: (params: GetSelectParams) => string

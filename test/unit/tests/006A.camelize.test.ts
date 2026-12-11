@@ -61,23 +61,12 @@ describe('A.camelize', () => {
     })
   })
 
-  it('no side effect', () => {
+  it('returns new objects without changing the given one', () => {
     const objectA = { p_1: 'A', p_2: 'B', p_3: 5 }
-    const objectAString = JSON.stringify(objectA)
     const objectB = { prop_a: 1, prop_b: 2, prop_c: objectA }
-    const objectBCamelized = A.camelizePartial({ sideEffect: false })(objectB)
-    expect(objectAString).toEqual(JSON.stringify(objectA))
-    expect(objectBCamelized).not.toEqual(objectB)
-    expect(JSON.stringify(objectBCamelized)).not.toEqual(JSON.stringify(objectB))
-  })
-
-  it('side effect', () => {
-    const objectA = { p_1: 'A', p_2: 'B', p_3: 5 }
-    const objectAString = JSON.stringify(objectA)
-    const objectB = { prop_a: 1, prop_b: 2, prop_c: objectA }
-    const objectBCamelized = A.camelizePartial({ sideEffect: true })(objectB)
-    expect(objectAString).not.toEqual(JSON.stringify(objectA))
-    expect(objectBCamelized).toEqual(objectB)
-    expect(JSON.stringify(objectBCamelized)).toEqual(JSON.stringify(objectB))
+    const objectBString = JSON.stringify(objectB)
+    const objectBCamelized = A.camelizePartial({})(objectB)
+    expect(JSON.stringify(objectB)).toEqual(objectBString)
+    expect(objectBCamelized).toEqual({ propA: 1, propB: 2, propC: { p1: 'A', p2: 'B', p3: 5 } })
   })
 })

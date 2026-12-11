@@ -537,7 +537,8 @@ export const fetchTaxaWithVernacularNames = async (
         path: [Taxon.keys.props, Taxon.propKeys.index],
         value: Number(row.index),
       })
-      delete rowTransformed['index']
+      // cleared, not deleted (it would switch the taxon to the V8 dictionary mode)
+      rowTransformed.index = undefined
       return rowTransformed
     }
   )

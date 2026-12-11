@@ -10,7 +10,11 @@ type AnyRecord = Record<PropertyKey, unknown>
  * @returns {object} - The new object.
  */
 export const dissoc = _curry2((prop: PropertyKey, obj: AnyRecord): AnyRecord => {
-  const objUpdated = { ...obj }
-  delete objUpdated[prop]
+  // copy without the key: a copy followed by delete would switch it to the V8 dictionary mode
+  const propKey = typeof prop === 'number' ? String(prop) : prop
+  const objUpdated: AnyRecord = {}
+  for (const key of Object.keys(obj ?? {})) {
+    if (key !== propKey) objUpdated[key] = obj[key]
+  }
   return objUpdated
 })
