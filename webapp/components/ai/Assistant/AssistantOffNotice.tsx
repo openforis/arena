@@ -41,15 +41,16 @@ export const AssistantOffNotice = () => {
       {!loadFailed && <p>{t('aiAssistant.off.hint')}</p>}
       <Button
         iconName="settings"
-        iconSize={16}
+        iconSize={18}
         label="aiAssistant.off.openSettings"
         onClick={() => {
           closeAssistantPanel()
           openUserAiSettings()
         }}
-        size="small"
+        // filled, in the primary color: the way to turn the assistant on
+        primary
         testId={TestId.aiAssistant.offOpenSettingsBtn}
-        variant="outlined"
+        variant="contained"
       />
     </div>
   )
