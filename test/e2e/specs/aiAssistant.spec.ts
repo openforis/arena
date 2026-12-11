@@ -172,6 +172,39 @@ test.describe('AI assistant (mock provider)', () => {
     await expect(lastAssistantAnswer(page)).toContainText('MOCK help: publish the survey from the survey list')
   })
 
+  test('the panel is resized from its left edge and keeps its width after a reload', async ({ page }) => {
+    await page.goto(Urls.home)
+    await openAssistantPanel(page)
+    const panel = assistantPanel(page)
+    const handle = panel.getByTestId(TestId.aiAssistant.panelResizeHandle)
+    const panelWidth = async (): Promise<number> => (await panel.boundingBox())?.width ?? 0
+    const widthBefore = await panelWidth()
+    const handleBox = await handle.boundingBox()
+    expect(handleBox).not.toBeNull()
+    const x = handleBox!.x + handleBox!.width / 2
+    const y = handleBox!.y + handleBox!.height / 2
+    await page.mouse.move(x, y)
+    await page.mouse.down()
+    await page.mouse.move(x - 150, y, { steps: 5 })
+    await page.mouse.up()
+    await expect.poll(panelWidth).toBeGreaterThan(widthBefore + 130)
+
+    // the arrow keys resize it too (right narrows a panel docked on the right)
+    const widthDragged = await panelWidth()
+    await handle.focus()
+    await page.keyboard.press('ArrowRight')
+    await expect.poll(panelWidth).toBeLessThan(widthDragged)
+    const widthResized = await panelWidth()
+
+    await page.reload()
+    await openAssistantPanel(page)
+    await expect.poll(panelWidth).toBe(widthResized)
+
+    // a double click restores the default width
+    await handle.dblclick()
+    await expect.poll(panelWidth).toBe(widthBefore)
+  })
+
   test('a label changed after the proposal is a disabled conflict, never overwritten', async ({
     page,
     sampleSurvey: _,

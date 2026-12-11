@@ -1695,6 +1695,7 @@ A '${locationItemExtraDefName}' extra property will be added to the items.`,
     open: 'AI assistant',
     title: 'AI assistant',
     close: 'Close',
+    resize: 'Resize panel',
     providerChip: {
       answerWith: 'Answer with',
       makeDefault: 'Make it my default',

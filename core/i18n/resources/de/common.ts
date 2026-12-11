@@ -1722,6 +1722,7 @@ Den Elementen wird die Zusatzeigenschaft „${locationItemExtraDefName}“ hinzu
     open: 'KI-Assistent',
     title: 'KI-Assistent',
     close: 'Schließen',
+    resize: 'Bereichsgröße ändern',
     providerChip: {
       answerWith: 'Antworten mit',
       makeDefault: 'Als meinen Standard festlegen',

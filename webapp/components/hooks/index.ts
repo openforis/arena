@@ -31,6 +31,8 @@ export { useShouldShowFirstTimeHelp } from './useShouldShowFirstTimeHelp'
 export { useQuery } from './useQuery'
 export { useOnWebSocketEvent } from './useOnWebSocketEvent'
 export { useSortable } from './useSortable'
+export { useLocalStorageItem } from './useLocalStorageItem'
+export { clampPanelWidth, isPanelWidths, type PanelWidths, usePanelResize } from './usePanelResize'
 // confirm dialog
 export { useConfirm, useConfirmAsync, useConfirmDelete } from './useConfirm'
 // notification dialogs

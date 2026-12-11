@@ -1711,6 +1711,7 @@ Uma propriedade extra '${locationItemExtraDefName}' será adicionada aos itens.`
     open: 'Assistente de IA',
     title: 'Assistente de IA',
     close: 'Fechar',
+    resize: 'Redimensionar painel',
     providerChip: {
       answerWith: 'Responder com',
       makeDefault: 'Tornar meu padrão',

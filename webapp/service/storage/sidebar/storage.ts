@@ -1,13 +1,14 @@
-const keys = {
-  open: 'sidebar-open',
-}
+import { createLocalStorageItem } from '../localStorageItem'
 
-export const eventTypes = {
-  toggle: 'sidebar-toggle',
-}
+// sidebar expanded or collapsed ('true' or 'false')
+export const sidebarOpenedItem = createLocalStorageItem<boolean>({
+  key: 'sidebar-open',
+  defaultValue: false,
+  isValid: (value): value is boolean => typeof value === 'boolean',
+})
 
 // ====== READ
-export const isSidebarOpened = (): boolean => window.localStorage.getItem(keys.open) === 'true'
+export const isSidebarOpened = (): boolean => sidebarOpenedItem.get()
 
 // ====== UPDATE
-export const setSidebarOpened = (value: boolean): void => window.localStorage.setItem(keys.open, String(value))
+export const setSidebarOpened = (value: boolean): void => sidebarOpenedItem.set(value)

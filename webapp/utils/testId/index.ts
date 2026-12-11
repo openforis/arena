@@ -90,6 +90,7 @@ export const TestId = {
     newConversationBtn: 'ai-assistant-new-conversation-btn',
     openBtn: 'ai-assistant-open-btn',
     panel: 'ai-assistant-panel',
+    panelResizeHandle: 'ai-assistant-panel-resize-handle',
     providerChip: 'ai-assistant-provider-chip',
     providerChoice: (providerId) => `ai-assistant-provider-choice-${providerId}`,
     providerChooser: 'ai-assistant-provider-chooser',
