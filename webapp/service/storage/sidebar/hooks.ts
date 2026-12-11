@@ -1,13 +1,8 @@
-import { useSyncExternalStore } from 'react'
+import { useLocalStorageItem } from '@webapp/components/hooks/useLocalStorageItem'
 
-import * as SidebarStorage from './storage'
-
-const subscribe = (onChange: () => void) => {
-  window.addEventListener(SidebarStorage.eventTypes.toggle, onChange)
-  return () => window.removeEventListener(SidebarStorage.eventTypes.toggle, onChange)
-}
+import { sidebarOpenedItem } from './storage'
 
 /**
- * Returns the sidebar expanded preference, stored in the local storage.
+ * Returns the sidebar expanded preference, stored in the browser.
  */
-export const useIsSidebarOpened = (): boolean => useSyncExternalStore(subscribe, SidebarStorage.isSidebarOpened)
+export const useIsSidebarOpened = (): boolean => useLocalStorageItem(sidebarOpenedItem)[0]

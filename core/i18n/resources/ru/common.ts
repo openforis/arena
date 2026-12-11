@@ -1798,6 +1798,7 @@ $t(common.cantUndoWarning)`,
     open: 'ИИ-помощник',
     title: 'ИИ-помощник',
     close: 'Закрыть',
+    resize: 'Изменить размер панели',
     providerChip: {
       answerWith: 'Отвечать с помощью',
       makeDefault: 'Сделать поставщиком по умолчанию',

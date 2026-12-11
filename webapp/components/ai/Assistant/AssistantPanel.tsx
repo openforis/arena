@@ -9,7 +9,7 @@ import { AiNotAvailable } from '@webapp/components/ai/AiNotAvailable'
 import { useRovingFocus } from '@webapp/components/ai/hooks/useRovingFocus'
 import { AppIcon } from '@webapp/components/AppIcon'
 import { ButtonIconAdd, ButtonIconClose, ButtonMenu } from '@webapp/components/buttons'
-import { useConfirm, useNotifyError } from '@webapp/components/hooks'
+import { useConfirm, useNotifyError, usePanelResize } from '@webapp/components/hooks'
 import { useI18nT } from '@webapp/store/system'
 import { TestId } from '@webapp/utils/testId'
 
@@ -18,12 +18,16 @@ import { AssistantChat } from './AssistantChat'
 import { AssistantHistory } from './AssistantHistory'
 import { closeAssistantPanel } from './assistantPanelActions'
 import { assistantPanelStore, type AssistantPanelView } from './assistantPanelStore'
+import { useAssistantPanelWidths } from './assistantPanelWidths'
 import { AssistantStartScreen } from './AssistantStartScreen'
 import { AssistantSuggestionList } from './AssistantSuggestionList'
 import type { SuggestionsByArea } from './suggestions/suggestionsModel'
 import { useVisibleSuggestions } from './suggestions/useVisibleSuggestions'
 import { type AssistantConversationApi, useAssistantConversation } from './useAssistantConversation'
 import { useAssistantPanel } from './useAssistantPanel'
+
+const PANEL_KEY = 'assistant'
+const PANEL_DEFAULT_WIDTH = 420
 
 // the Record type makes a missing area a type error
 const areaTabLabelKeys: Record<AssistantArea, string> = {
@@ -202,6 +206,13 @@ const AssistantPanel = ({ statuses }: { statuses: AssistantAreaStatus[] }) => {
   const api = useAssistantConversation({ area, conversationId })
   const { byArea } = useVisibleSuggestions()
   const dialogRef = useRef<HTMLDialogElement>(null)
+  // docked on the right: resized from its left edge, the width is remembered in the browser
+  const panelResize = usePanelResize({
+    minWidth: 320,
+    maxWidth: 1000,
+    edge: 'left',
+    widthsState: useAssistantPanelWidths(),
+  })
 
   useEffect(() => {
     const dialog = dialogRef.current
@@ -227,7 +238,14 @@ const AssistantPanel = ({ statuses }: { statuses: AssistantAreaStatus[] }) => {
       data-testid={TestId.aiAssistant.panel}
       onKeyDown={onKeyDown}
       ref={dialogRef}
+      style={{ width: panelResize.getWidth(PANEL_KEY, PANEL_DEFAULT_WIDTH) }}
     >
+      <div
+        {...panelResize.getHandleProps(PANEL_KEY, PANEL_DEFAULT_WIDTH)}
+        aria-label={t('aiAssistant.resize')}
+        className="ai-assistant-panel__resize-handle"
+        data-testid={TestId.aiAssistant.panelResizeHandle}
+      />
       <div className="ai-assistant-panel__header">
         <h2 className="ai-assistant-panel__title">{t('aiAssistant.title')}</h2>
         <ButtonIconAdd
