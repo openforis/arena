@@ -85,3 +85,21 @@ describe('Node.getStoredMetaKeysToDelete', () => {
     expect(Node.getStoredMetaKeysToDelete(null)).toEqual(['h'])
   })
 })
+
+describe('Node meta updaters', () => {
+  const node = { uuid: 'n', meta: { childApplicability: { a: false }, defaultValueApplied: true } } as any
+
+  it('removes the default value applied flag without changing the given node', () => {
+    const nodeUpdated = Node.assocIsDefaultValueApplied(false)(node)
+    expect(nodeUpdated.meta).toEqual({ childApplicability: { a: false } })
+    expect(Node.isDefaultValueApplied(node)).toBe(true)
+  })
+
+  it('keeps only the not applicable children and removes the empty child applicability', () => {
+    const nodeNotApplicableB = Node.assocChildApplicability({ nodeDefUuid: 'b', applicable: false })(node)
+    expect(nodeNotApplicableB.meta.childApplicability).toEqual({ a: false, b: false })
+    const nodeApplicableA = Node.assocChildApplicability({ nodeDefUuid: 'a', applicable: true })(node)
+    expect(nodeApplicableA.meta).toEqual({ defaultValueApplied: true })
+    expect(node.meta.childApplicability).toEqual({ a: false })
+  })
+})
