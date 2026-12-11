@@ -1,11 +1,10 @@
 import './Assistant.scss'
 
 import React, { useCallback, useEffect, useRef } from 'react'
-import { useNavigate } from 'react-router'
 
 import type { AssistantSuggestion } from '@webapp/ai/suggestions/types'
-import { appModuleUri, userModules } from '@webapp/app/appModules'
 import { AiNotAvailable } from '@webapp/components/ai/AiNotAvailable'
+import { useOpenUserAiSettings } from '@webapp/components/ai/hooks/useOpenUserAiSettings'
 import { useRovingFocus } from '@webapp/components/ai/hooks/useRovingFocus'
 import { AppIcon } from '@webapp/components/AppIcon'
 import { ButtonIconAdd, ButtonIconClose, ButtonMenu } from '@webapp/components/buttons'
@@ -13,9 +12,16 @@ import { useConfirm, useNotifyError, usePanelResize } from '@webapp/components/h
 import { useI18nT } from '@webapp/store/system'
 import { TestId } from '@webapp/utils/testId'
 
-import { type AssistantArea, type AssistantAreaStatus, getTabAreas, isTabBarShown } from './assistantAreas'
+import {
+  type AssistantArea,
+  type AssistantAreaStatus,
+  getTabAreas,
+  isAssistantShown,
+  isTabBarShown,
+} from './assistantAreas'
 import { AssistantChat } from './AssistantChat'
 import { AssistantHistory } from './AssistantHistory'
+import { AssistantOffNotice } from './AssistantOffNotice'
 import { closeAssistantPanel } from './assistantPanelActions'
 import { assistantPanelStore, type AssistantPanelView } from './assistantPanelStore'
 import { useAssistantPanelWidths } from './assistantPanelWidths'
@@ -99,7 +105,7 @@ const AssistantTabs = ({
  * @returns {React.ReactElement} The menu.
  */
 const AssistantMenu = ({ api }: { api: AssistantConversationApi }) => {
-  const navigate = useNavigate()
+  const openUserAiSettings = useOpenUserAiSettings()
   const confirm = useConfirm()
   const notifyError = useNotifyError()
   return (
@@ -114,7 +120,7 @@ const AssistantMenu = ({ api }: { api: AssistantConversationApi }) => {
           iconSize: 18,
           label: 'aiAssistant.menu.aiSettings',
           // own profile: the AI settings panel (as the not-available actions do)
-          onClick: () => void navigate(appModuleUri(userModules.user)),
+          onClick: openUserAiSettings,
           testId: TestId.aiAssistant.aiSettingsBtn,
         },
         {
@@ -206,6 +212,7 @@ const AssistantPanel = ({ statuses }: { statuses: AssistantAreaStatus[] }) => {
   const api = useAssistantConversation({ area, conversationId })
   const { byArea } = useVisibleSuggestions()
   const dialogRef = useRef<HTMLDialogElement>(null)
+  const anyAreaShown = isAssistantShown(statuses)
   // docked on the right: resized from its left edge, the width is remembered in the browser
   const panelResize = usePanelResize({
     minWidth: 320,
@@ -248,15 +255,19 @@ const AssistantPanel = ({ statuses }: { statuses: AssistantAreaStatus[] }) => {
       />
       <div className="ai-assistant-panel__header">
         <h2 className="ai-assistant-panel__title">{t('aiAssistant.title')}</h2>
-        <ButtonIconAdd
-          disabled={api.busy}
-          label="aiAssistant.menu.newConversation"
-          onClick={api.newConversation}
-          iconSize={20}
-          size="small"
-          testId={TestId.aiAssistant.newConversationBtn}
-        />
-        <AssistantMenu api={api} />
+        {anyAreaShown && (
+          <>
+            <ButtonIconAdd
+              disabled={api.busy}
+              label="aiAssistant.menu.newConversation"
+              onClick={api.newConversation}
+              iconSize={20}
+              size="small"
+              testId={TestId.aiAssistant.newConversationBtn}
+            />
+            <AssistantMenu api={api} />
+          </>
+        )}
         <ButtonIconClose
           className="close-btn ai-assistant-panel__close"
           iconSize={20}
@@ -265,14 +276,21 @@ const AssistantPanel = ({ statuses }: { statuses: AssistantAreaStatus[] }) => {
           testId={TestId.aiAssistant.closeBtn}
         />
       </div>
-      <AssistantTabs area={area} busy={api.busy} byArea={byArea} statuses={statuses} />
-      <AssistantBody
-        api={api}
-        area={area}
-        status={statuses.find((item) => item.area === area)}
-        suggestions={byArea[area] ?? []}
-        view={view}
-      />
+      {anyAreaShown ? (
+        <>
+          <AssistantTabs area={area} busy={api.busy} byArea={byArea} statuses={statuses} />
+          <AssistantBody
+            api={api}
+            area={area}
+            status={statuses.find((item) => item.area === area)}
+            suggestions={byArea[area] ?? []}
+            view={view}
+          />
+        </>
+      ) : (
+        // every area is turned off in the user's AI settings
+        <AssistantOffNotice />
+      )}
     </dialog>
   )
 }

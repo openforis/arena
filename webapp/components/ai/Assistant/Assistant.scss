@@ -110,6 +110,19 @@
     background-color: var(--color-warning-container);
   }
 
+  &__off {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.5rem;
+    margin: 0.75rem;
+    border-radius: 4px;
+
+    p {
+      margin: 0;
+    }
+  }
+
   &__provider-notice {
     padding: 0 0.75rem 0.5rem;
     font-size: 0.8rem;

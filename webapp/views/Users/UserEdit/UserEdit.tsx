@@ -1,13 +1,14 @@
 import './UserEdit.scss'
 
-import { useCallback, useRef, useState } from 'react'
-import { useParams } from 'react-router'
+import { useCallback, useEffect, useRef, useState } from 'react'
+import { useLocation, useParams } from 'react-router'
 
 import * as A from '@core/arena'
 import * as AuthGroup from '@core/auth/authGroup'
 import * as Survey from '@core/survey/survey'
 import * as User from '@core/user/user'
 import { ButtonInvite } from '@webapp/components'
+import { userAiSettingsSectionId, type UserEditLocationState } from '@webapp/components/ai/hooks/useOpenUserAiSettings'
 import { useAppDispatch } from '@webapp/store'
 import { useSurveyInfo, useSurveyPreferredLang } from '@webapp/store/survey'
 import { useI18n, useSystemConfigAiFeaturesEnabled } from '@webapp/store/system'
@@ -112,6 +113,14 @@ const UserEdit = (props: Props) => {
 
   const layout = useUserEditLayout({ editUser, newUser, userUuid, canUseMap, aiFeaturesEnabled })
 
+  // opened from an AI entry point (e.g. the assistant panel): scroll to the AI features section once it is shown
+  const location = useLocation()
+  const sectionToShow = (location.state as UserEditLocationState | null)?.section
+  useEffect(() => {
+    if (sectionToShow !== userAiSettingsSectionId || !aiFeaturesAvailable) return
+    document.getElementById(sectionToShow)?.scrollIntoView({ behavior: 'smooth', block: 'start' })
+  }, [aiFeaturesAvailable, location.key, sectionToShow])
+
   const onSaveAll = useCallback(async () => {
     const saves = []
     // the AI and notification preferences save on their own: invalid profile fields must not block them
@@ -139,7 +148,7 @@ const UserEdit = (props: Props) => {
     },
     { id: 'user-edit-integrations', label: 'usersView:profile.sections.integrations', visible: visible.integrations },
     {
-      id: 'user-edit-ai-features',
+      id: userAiSettingsSectionId,
       label: 'userAiSettings:section',
       visible: visible.aiFeatures && aiFeaturesAvailable,
     },

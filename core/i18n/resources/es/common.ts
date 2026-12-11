@@ -1609,6 +1609,12 @@ $t(common.appNameFull)
       noSurvey: 'Abra una encuesta para usar esta área.',
       policy: 'La política de IA de la encuesta no permite el proveedor de IA configurado.',
     },
+    off: {
+      message: 'Todas las funciones del asistente están desactivadas en su configuración de IA.',
+      hint: 'Active las funciones que desea usar en la sección Funciones de IA de su perfil.',
+      openSettings: 'Abrir la configuración de IA',
+      loadFailed: 'No se pudo cargar su configuración de IA. Inténtelo de nuevo más tarde.',
+    },
     menu: {
       label: 'Menú del asistente',
       newConversation: 'Nueva conversación',

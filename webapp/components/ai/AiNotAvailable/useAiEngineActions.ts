@@ -3,7 +3,8 @@ import { useNavigate } from 'react-router'
 
 import { refreshAiCapabilities } from '@webapp/ai/engines/capabilitiesStore'
 import type { AiUnavailableAction } from '@webapp/ai/engines/featureAvailability'
-import { appModuleUri, homeModules, userModules } from '@webapp/app/appModules'
+import { appModuleUri, homeModules } from '@webapp/app/appModules'
+import { useOpenUserAiSettings } from '@webapp/components/ai/hooks/useOpenUserAiSettings'
 
 /**
  * Returns the handler of the not-available and engine error actions.
@@ -11,6 +12,7 @@ import { appModuleUri, homeModules, userModules } from '@webapp/app/appModules'
  */
 export const useAiEngineActions = (): ((action: AiUnavailableAction) => Promise<void>) => {
   const navigate = useNavigate()
+  const openUserAiSettings = useOpenUserAiSettings()
   return useCallback(
     async (action: AiUnavailableAction): Promise<void> => {
       if (action === 'retry') {
@@ -19,9 +21,9 @@ export const useAiEngineActions = (): ((action: AiUnavailableAction) => Promise<
         void navigate(appModuleUri(homeModules.surveyInfo), { state: { tab: 'aiPolicy' } })
       } else {
         // openSettings: the provider list in the user's profile
-        void navigate(appModuleUri(userModules.user))
+        openUserAiSettings()
       }
     },
-    [navigate]
+    [navigate, openUserAiSettings]
   )
 }

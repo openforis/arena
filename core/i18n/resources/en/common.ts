@@ -1716,6 +1716,12 @@ A '${locationItemExtraDefName}' extra property will be added to the items.`,
       noSurvey: 'Open a survey to use this area.',
       policy: "The survey's AI policy doesn't allow the configured AI provider.",
     },
+    off: {
+      message: 'Every assistant feature is turned off in your AI settings.',
+      hint: 'Turn on the features you want to use in the AI features section of your profile.',
+      openSettings: 'Open AI settings',
+      loadFailed: 'Your AI settings could not be loaded. Try again later.',
+    },
     menu: {
       label: 'Assistant menu',
       newConversation: 'New conversation',
