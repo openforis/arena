@@ -25,7 +25,8 @@ export const MapRail = ({ tabs }: { tabs: MapRailTab[] }): ReactElement => {
   const baseId = useId()
   const tabRefs = useRef<Array<HTMLButtonElement | null>>([])
   // the widths last for the page session
-  const panelResize = usePanelResize({ ...PANEL_RESIZE_OPTIONS, widthsState: useState<PanelWidths>({}) })
+  const [panelWidths, setPanelWidths] = useState<PanelWidths>({})
+  const panelResize = usePanelResize({ ...PANEL_RESIZE_OPTIONS, widthsState: [panelWidths, setPanelWidths] })
   // roving tab index: the selected tab (or the first one when the rail is collapsed) is the tab stop
   const tabStopIndex = Math.max(
     tabs.findIndex((tab) => tab.key === railTab),
