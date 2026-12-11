@@ -17,7 +17,10 @@ export type PanelResizeOptions = {
 
 type PanelWidths = Record<string, number>
 
+// a focusable separator with its value: the accessible pattern of a resize handle
 export type PanelResizeHandleProps = {
+  role: 'separator'
+  tabIndex: 0
   'aria-orientation': 'vertical'
   'aria-valuemin': number
   'aria-valuemax': number
@@ -100,6 +103,8 @@ export const usePanelResize = ({ minWidth, maxWidth, edge, storageKey }: PanelRe
     const onDoubleClick = (): void => setWidths(({ [panelKey]: _removed, ...others }) => others)
 
     return {
+      role: 'separator',
+      tabIndex: 0,
       'aria-orientation': 'vertical',
       'aria-valuemin': minWidth,
       'aria-valuemax': maxWidth,

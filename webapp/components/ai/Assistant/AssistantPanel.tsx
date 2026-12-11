@@ -239,13 +239,11 @@ const AssistantPanel = ({ statuses }: { statuses: AssistantAreaStatus[] }) => {
       ref={dialogRef}
       style={{ width: panelResize.getWidth(PANEL_KEY, PANEL_DEFAULT_WIDTH) }}
     >
-      <div // NOSONAR: a focusable separator is the accessible pattern for a resize handle
+      <div
         {...panelResize.getHandleProps(PANEL_KEY, PANEL_DEFAULT_WIDTH)}
         aria-label={t('aiAssistant.resize')}
         className="ai-assistant-panel__resize-handle"
         data-testid={TestId.aiAssistant.panelResizeHandle}
-        role="separator"
-        tabIndex={0}
       />
       <div className="ai-assistant-panel__header">
         <h2 className="ai-assistant-panel__title">{t('aiAssistant.title')}</h2>

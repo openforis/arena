@@ -104,11 +104,9 @@ export const MapRail = ({ tabs }: { tabs: MapRailTab[] }): ReactElement => {
             <div className="map-rail__panel-body">
               <WorkspaceLeafletProvider>{tab.content}</WorkspaceLeafletProvider>
             </div>
-            <div // NOSONAR: a focusable separator is the accessible pattern for a resize handle
+            <div
               {...panelResize.getHandleProps(tab.key, defaultWidth)}
               className="map-rail__panel-resize-handle"
-              role="separator"
-              tabIndex={0}
               aria-label={t('mapWorkspace.rail.resize')}
               data-testid={TestId.mapWorkspace.railPanelResizeHandle(tab.key)}
             />
