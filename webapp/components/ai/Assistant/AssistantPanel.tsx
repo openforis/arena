@@ -24,6 +24,11 @@ import type { SuggestionsByArea } from './suggestions/suggestionsModel'
 import { useVisibleSuggestions } from './suggestions/useVisibleSuggestions'
 import { type AssistantConversationApi, useAssistantConversation } from './useAssistantConversation'
 import { useAssistantPanel } from './useAssistantPanel'
+import {
+  ASSISTANT_PANEL_MAX_WIDTH,
+  ASSISTANT_PANEL_MIN_WIDTH,
+  useAssistantPanelResize,
+} from './useAssistantPanelResize'
 
 // the Record type makes a missing area a type error
 const areaTabLabelKeys: Record<AssistantArea, string> = {
@@ -202,6 +207,7 @@ const AssistantPanel = ({ statuses }: { statuses: AssistantAreaStatus[] }) => {
   const api = useAssistantConversation({ area, conversationId })
   const { byArea } = useVisibleSuggestions()
   const dialogRef = useRef<HTMLDialogElement>(null)
+  const resize = useAssistantPanelResize()
 
   useEffect(() => {
     const dialog = dialogRef.current
@@ -227,7 +233,22 @@ const AssistantPanel = ({ statuses }: { statuses: AssistantAreaStatus[] }) => {
       data-testid={TestId.aiAssistant.panel}
       onKeyDown={onKeyDown}
       ref={dialogRef}
+      style={{ width: resize.width }}
     >
+      <div // NOSONAR: a focusable separator is the accessible pattern for a resize handle
+        aria-label={t('aiAssistant.resize')}
+        aria-orientation="vertical"
+        aria-valuemax={ASSISTANT_PANEL_MAX_WIDTH}
+        aria-valuemin={ASSISTANT_PANEL_MIN_WIDTH}
+        aria-valuenow={resize.width}
+        className="ai-assistant-panel__resize-handle"
+        data-testid={TestId.aiAssistant.panelResizeHandle}
+        onDoubleClick={resize.onDoubleClick}
+        onKeyDown={resize.onKeyDown}
+        onPointerDown={resize.onPointerDown}
+        role="separator"
+        tabIndex={0}
+      />
       <div className="ai-assistant-panel__header">
         <h2 className="ai-assistant-panel__title">{t('aiAssistant.title')}</h2>
         <ButtonIconAdd

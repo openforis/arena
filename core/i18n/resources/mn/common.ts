@@ -1703,6 +1703,7 @@ $t(common.cantUndoWarning)`,
     open: 'Хиймэл оюуны туслах',
     title: 'Хиймэл оюуны туслах',
     close: 'Хаах',
+    resize: 'Самбарын хэмжээг өөрчлөх',
     providerChip: {
       answerWith: 'Хариулах үйлчилгээ үзүүлэгч',
       makeDefault: 'Үндсэн болгох',

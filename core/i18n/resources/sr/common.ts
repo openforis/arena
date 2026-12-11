@@ -1747,6 +1747,7 @@ Stavkama će biti dodato dodatno svojstvo '${locationItemExtraDefName}'.`,
     open: 'AI asistent',
     title: 'AI asistent',
     close: 'Zatvori',
+    resize: 'Promeni veličinu panela',
     providerChip: {
       answerWith: 'Odgovori pomoću',
       makeDefault: 'Postavi kao moj podrazumijevani',
