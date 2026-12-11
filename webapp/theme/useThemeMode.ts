@@ -1,15 +1,8 @@
-import { useCallback, useEffect, useState } from 'react'
+import { useEffect, useState } from 'react'
 
-import {
-  getThemePreference,
-  onSystemThemeModeChange,
-  resolveThemeMode,
-  setThemePreference as storeThemePreference,
-  themeChangeEventType,
-  type ThemePreference,
-  themePreferences,
-} from './themeMode'
+import { getSystemThemeMode, onSystemThemeModeChange, type ThemePreference, themePreferences } from './themeMode'
 import type { ThemeMode } from './tokens'
+import { useThemePreference } from './useThemePreference'
 
 type UseThemeModeResult = {
   mode: ThemeMode
@@ -23,25 +16,11 @@ type UseThemeModeResult = {
  * @returns {UseThemeModeResult} Theme preference, mode and setter.
  */
 export const useThemeMode = (): UseThemeModeResult => {
-  const [preference, setPreference] = useState<ThemePreference>(getThemePreference)
-  const [mode, setMode] = useState<ThemeMode>(() => resolveThemeMode(preference))
+  const [preference, setPreference] = useThemePreference()
+  const [systemMode, setSystemMode] = useState<ThemeMode>(getSystemThemeMode)
 
-  useEffect(() => {
-    const onThemeChange = () => {
-      const preferenceNext = getThemePreference()
-      setPreference(preferenceNext)
-      setMode(resolveThemeMode(preferenceNext))
-    }
-    window.addEventListener(themeChangeEventType, onThemeChange)
-    return () => window.removeEventListener(themeChangeEventType, onThemeChange)
-  }, [])
+  useEffect(() => onSystemThemeModeChange(() => setSystemMode(getSystemThemeMode())), [])
 
-  useEffect(() => {
-    if (preference !== themePreferences.system) return undefined
-    return onSystemThemeModeChange(() => setMode(resolveThemeMode(preference)))
-  }, [preference])
-
-  const updatePreference = useCallback((preferenceNext: ThemePreference) => storeThemePreference(preferenceNext), [])
-
-  return { mode, preference, setPreference: updatePreference }
+  const mode = preference === themePreferences.system ? systemMode : preference
+  return { mode, preference, setPreference }
 }

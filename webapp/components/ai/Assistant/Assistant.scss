@@ -21,6 +21,31 @@
     flex-direction: column;
   }
 
+  // drag the left edge to resize the panel (a wider hit area than the visible line)
+  &__resize-handle {
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    left: -4px;
+    width: 8px;
+    cursor: col-resize;
+    touch-action: none;
+    z-index: 1;
+
+    &:hover,
+    &:focus-visible,
+    &:active {
+      outline: none;
+      background: linear-gradient(
+        to right,
+        transparent 3px,
+        var(--color-primary) 3px,
+        var(--color-primary) 5px,
+        transparent 5px
+      );
+    }
+  }
+
   &__header {
     display: flex;
     align-items: center;
@@ -575,7 +600,7 @@
   padding: 0;
   list-style: none;
   display: grid;
-  // minmax(0, ...): the nowrap rows must not widen the panel
+  // minmax(0, ...): long words must not widen the panel
   grid-template-columns: minmax(0, 1fr);
   gap: 0.35rem;
 
@@ -608,14 +633,17 @@
     }
   }
 
+  // two lines on a row (ellipsis after them), the whole text on an open card
   &__text {
     flex: 1;
     min-width: 0;
     // the button's line height clips the descenders and overlaps wrapped lines
     line-height: 1.4;
     overflow: hidden;
-    text-overflow: ellipsis;
-    white-space: nowrap;
+    display: -webkit-box;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 2;
+    line-clamp: 2;
   }
 
   // a CSS chevron: right on a row, up on an open card
@@ -630,7 +658,9 @@
   }
 
   &__card--open &__text {
-    white-space: normal;
+    display: block;
+    -webkit-line-clamp: unset;
+    line-clamp: unset;
   }
 
   &__card--open &__chevron {

@@ -1588,6 +1588,7 @@ $t(common.appNameFull)
     open: 'Asistente de IA',
     title: 'Asistente de IA',
     close: 'Cerrar',
+    resize: 'Redimensionar panel',
     providerChip: {
       answerWith: 'Responder con',
       makeDefault: 'Usarlo como predeterminado',
