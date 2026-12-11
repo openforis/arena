@@ -1,9 +1,9 @@
-import { useId, useRef } from 'react'
+import { useId, useRef, useState } from 'react'
 import classNames from 'classnames'
 import type { KeyboardEvent, ReactElement } from 'react'
 
 import { AppIcon } from '@webapp/components/AppIcon'
-import { usePanelResize } from '@webapp/components/hooks'
+import { type PanelWidths, usePanelResize } from '@webapp/components/hooks'
 import { IconButton } from '@webapp/components/ui'
 import { useI18nT } from '@webapp/store/system'
 import { TestId } from '@webapp/utils/testId'
@@ -24,7 +24,8 @@ export const MapRail = ({ tabs }: { tabs: MapRailTab[] }): ReactElement => {
   const { railTab, dispatch } = useMapWorkspace()
   const baseId = useId()
   const tabRefs = useRef<Array<HTMLButtonElement | null>>([])
-  const panelResize = usePanelResize(PANEL_RESIZE_OPTIONS)
+  // the widths last for the page session
+  const panelResize = usePanelResize({ ...PANEL_RESIZE_OPTIONS, widthsState: useState<PanelWidths>({}) })
   // roving tab index: the selected tab (or the first one when the rail is collapsed) is the tab stop
   const tabStopIndex = Math.max(
     tabs.findIndex((tab) => tab.key === railTab),

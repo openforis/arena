@@ -1,6 +1,4 @@
-import type { KeyboardEvent, PointerEvent } from 'react'
-
-import { useLocalStorageState } from './useLocalStorageState'
+import type { Dispatch, KeyboardEvent, PointerEvent, SetStateAction } from 'react'
 
 const KEY_STEP = 16
 
@@ -11,11 +9,12 @@ export type PanelResizeOptions = {
   minWidth: number
   maxWidth: number
   edge: PanelResizeEdge
-  // localStorage key: the widths are remembered in the browser (otherwise for the page session only)
-  storageKey?: string
+  // where the widths are kept: useState for the page session, or the hook of a localStorage item to remember them
+  widthsState: [PanelWidths, Dispatch<SetStateAction<PanelWidths>>]
 }
 
-type PanelWidths = Record<string, number>
+// width of each panel changed by the user (the panels not in it have their default width)
+export type PanelWidths = Record<string, number>
 
 // a focusable separator with its value: the accessible pattern of a resize handle
 export type PanelResizeHandleProps = {
@@ -48,7 +47,10 @@ export const clampPanelWidth = ({
   maxWidth: number
 }): number => Math.round(Math.min(Math.max(width, minWidth), maxWidth))
 
-const isPanelWidths = (value: unknown): value is PanelWidths =>
+/**
+ * Tells whether a value (e.g. read from the storage) holds panel widths.
+ */
+export const isPanelWidths = (value: unknown): value is PanelWidths =>
   typeof value === 'object' && value !== null && Object.values(value).every((width) => typeof width === 'number')
 
 /**
@@ -56,12 +58,8 @@ const isPanelWidths = (value: unknown): value is PanelWidths =>
  * double click on the handle restores the default width.
  * @returns {PanelResize} The width getter and the props of the resize handle (a focusable separator).
  */
-export const usePanelResize = ({ minWidth, maxWidth, edge, storageKey }: PanelResizeOptions): PanelResize => {
-  const [widths, setWidths] = useLocalStorageState<PanelWidths>({
-    key: storageKey,
-    defaultValue: {},
-    isValid: isPanelWidths,
-  })
+export const usePanelResize = ({ minWidth, maxWidth, edge, widthsState }: PanelResizeOptions): PanelResize => {
+  const [widths, setWidths] = widthsState
   const direction = edge === 'right' ? 1 : -1
 
   const setWidth = (panelKey: string, width: number): void =>

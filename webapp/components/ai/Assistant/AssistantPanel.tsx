@@ -18,6 +18,7 @@ import { AssistantChat } from './AssistantChat'
 import { AssistantHistory } from './AssistantHistory'
 import { closeAssistantPanel } from './assistantPanelActions'
 import { assistantPanelStore, type AssistantPanelView } from './assistantPanelStore'
+import { useAssistantPanelWidths } from './assistantPanelWidths'
 import { AssistantStartScreen } from './AssistantStartScreen'
 import { AssistantSuggestionList } from './AssistantSuggestionList'
 import type { SuggestionsByArea } from './suggestions/suggestionsModel'
@@ -210,7 +211,7 @@ const AssistantPanel = ({ statuses }: { statuses: AssistantAreaStatus[] }) => {
     minWidth: 320,
     maxWidth: 1000,
     edge: 'left',
-    storageKey: 'arena.aiAssistant.panelWidths',
+    widthsState: useAssistantPanelWidths(),
   })
 
   useEffect(() => {
