@@ -1,14 +1,78 @@
 @use '~@webapp/style/vars' as *;
 
+// angle of the gradient border: a registered property, so it can be animated
+@property --ai-assistant-btn-angle {
+  syntax: '<angle>';
+  initial-value: 0deg;
+  inherits: false;
+}
+
+@keyframes ai-assistant-btn-spin {
+  to {
+    --ai-assistant-btn-angle: 360deg;
+  }
+}
+
 .ai-assistant-btn {
+  // the colors of the animated border and of its glow
+  --ai-assistant-btn-gradient: conic-gradient(
+    from var(--ai-assistant-btn-angle),
+    #{$colorPrimary},
+    #{$colorSuccess},
+    #{$colorWarning},
+    #{$colorError},
+    #{$colorPrimary}
+  );
+
   position: relative;
   display: inline-flex;
+  isolation: isolate;
+  padding: 1.5px;
+  border-radius: 9.5px;
+  background: var(--ai-assistant-btn-gradient);
+  animation: ai-assistant-btn-spin 4s linear infinite;
+
+  // soft colored glow under the border
+  &::before {
+    content: '';
+    position: absolute;
+    inset: 2px;
+    border-radius: inherit;
+    background: var(--ai-assistant-btn-gradient);
+    filter: blur(6px);
+    opacity: 0.55;
+    z-index: -1;
+    pointer-events: none;
+  }
+
+  // the button (wrapped by its tooltip) fills the border; open panel: the contained (primary) button
+  // the same size closed (text) and open (contained), so the border keeps its shape
+  .btn {
+    width: 36px;
+    min-width: 0;
+    height: 32px;
+    padding: 0;
+    border-radius: 8px;
+  }
+
+  .btn.MuiButton-text {
+    background-color: $colorSurface;
+
+    &:hover {
+      background-color: $colorSecondaryContainer;
+    }
+  }
+
+  // no motion when the user asks for less: a still gradient border
+  @media (prefers-reduced-motion: reduce) {
+    animation: none;
+  }
 
   // suggestions wait (no animation)
   &__dot {
     position: absolute;
-    top: 4px;
-    right: 4px;
+    top: 2px;
+    right: 2px;
     width: 8px;
     height: 8px;
     border-radius: 50%;
