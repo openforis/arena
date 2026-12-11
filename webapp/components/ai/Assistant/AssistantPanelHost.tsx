@@ -3,10 +3,11 @@ import { useLocation } from 'react-router'
 
 import * as User from '@core/user/user'
 import { useSurveyId } from '@webapp/store/survey'
+import { useSystemConfigAiFeaturesEnabled } from '@webapp/store/system'
 import { useUser } from '@webapp/store/user'
 
 import { isAnalysisRoute } from './analysis/analysisArea'
-import { isAssistantShown, pickArea } from './assistantAreas'
+import { pickArea } from './assistantAreas'
 import { assistantPanelStore } from './assistantPanelStore'
 import { assistantTurnRegistry } from './assistantTurnRegistry'
 import { isCleaningRoute } from './cleaning/cleaningArea'
@@ -27,7 +28,8 @@ export const AssistantPanelHost = () => {
   const { statuses, module } = useAssistantAreas()
   const { open, area, userSelectedArea, view } = useAssistantPanel()
   const [mounted, setMounted] = useState(open)
-  const shown = isAssistantShown(statuses)
+  // as the header button: with every area off the panel shows how to turn them on
+  const shown = useSystemConfigAiFeaturesEnabled()
   const { pathname } = useLocation()
   const explorerEditMode = useExplorerEditMode()
   const user = useUser()

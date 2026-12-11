@@ -1,5 +1,6 @@
 import React from 'react'
 
+import { userAiSettingsSectionId } from '@webapp/components/ai/hooks/useOpenUserAiSettings'
 import UserAiSettingsPanel from '@webapp/components/ai/UserAiSettingsPanel'
 import { UserEditSection } from '../UserEditSection'
 
@@ -21,7 +22,7 @@ export const AiFeaturesSection = (props: Props) => {
     <UserEditSection
       description="usersView:profile.sections.aiFeaturesDescription"
       hidden={!available}
-      id="user-edit-ai-features"
+      id={userAiSettingsSectionId}
       title="userAiSettings:section"
     >
       <UserAiSettingsPanel

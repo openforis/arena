@@ -1732,6 +1732,12 @@ Uma propriedade extra '${locationItemExtraDefName}' será adicionada aos itens.`
       noSurvey: 'Abra um inventário para usar esta área.',
       policy: 'A política de IA do inventário não permite o provedor de IA configurado.',
     },
+    off: {
+      message: 'Todos os recursos do assistente estão desativados nas suas configurações de IA.',
+      hint: 'Ative os recursos que deseja usar na seção Recursos de IA do seu perfil.',
+      openSettings: 'Abrir configurações de IA',
+      loadFailed: 'Não foi possível carregar suas configurações de IA. Tente novamente mais tarde.',
+    },
     menu: {
       label: 'Menu do assistente',
       newConversation: 'Nova conversa',

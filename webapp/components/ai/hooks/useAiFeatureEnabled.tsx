@@ -11,7 +11,7 @@
  * category returns false. Entry points also hide when the server disables every
  * feature of the category (`AI_FEATURE_FLAGS`).
  */
-import { useEffect, useReducer } from 'react'
+import { useEffect, useReducer, useSyncExternalStore } from 'react'
 
 import * as User from '@core/user/user'
 import { isAiCategoryEnabledInSettings } from '@webapp/ai/engines/featureSwitches'
@@ -49,6 +49,12 @@ export const invalidateAiSettingsCache = () => settingsCache.invalidate()
  * consumer fetches the settings of the then logged-in user.
  */
 export const resetAiSettingsCache = () => settingsCache.reset()
+
+/**
+ * Returns the cached AI settings (re-renders when they change), without fetching: useAiFeatureEnabled fetches them.
+ * @returns {object|null} The settings, or null while not loaded.
+ */
+export const useAiSettingsSnapshot = () => useSyncExternalStore(settingsCache.subscribe, settingsCache.getSnapshot)
 
 /**
  * Returns true when the master toggle is on AND the given category toggle
