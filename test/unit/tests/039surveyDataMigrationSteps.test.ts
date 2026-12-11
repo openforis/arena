@@ -10,7 +10,7 @@ import {
 
 describe('surveyDataMigrationSteps', () => {
   it('has exactly seven entries', () => {
-    expect(surveyDataMigrationSteps).toHaveLength(7)
+    expect(surveyDataMigrationSteps).toHaveLength(8)
   })
 
   it('exposes the latest version as 3.0.3, computed via version comparison', () => {
