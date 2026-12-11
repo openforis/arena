@@ -9,7 +9,7 @@ import { AiNotAvailable } from '@webapp/components/ai/AiNotAvailable'
 import { useRovingFocus } from '@webapp/components/ai/hooks/useRovingFocus'
 import { AppIcon } from '@webapp/components/AppIcon'
 import { ButtonIconAdd, ButtonIconClose, ButtonMenu } from '@webapp/components/buttons'
-import { useConfirm, useNotifyError } from '@webapp/components/hooks'
+import { useConfirm, useNotifyError, usePanelResize } from '@webapp/components/hooks'
 import { useI18nT } from '@webapp/store/system'
 import { TestId } from '@webapp/utils/testId'
 
@@ -24,11 +24,9 @@ import type { SuggestionsByArea } from './suggestions/suggestionsModel'
 import { useVisibleSuggestions } from './suggestions/useVisibleSuggestions'
 import { type AssistantConversationApi, useAssistantConversation } from './useAssistantConversation'
 import { useAssistantPanel } from './useAssistantPanel'
-import {
-  ASSISTANT_PANEL_MAX_WIDTH,
-  ASSISTANT_PANEL_MIN_WIDTH,
-  useAssistantPanelResize,
-} from './useAssistantPanelResize'
+
+const PANEL_KEY = 'assistant'
+const PANEL_DEFAULT_WIDTH = 420
 
 // the Record type makes a missing area a type error
 const areaTabLabelKeys: Record<AssistantArea, string> = {
@@ -207,7 +205,13 @@ const AssistantPanel = ({ statuses }: { statuses: AssistantAreaStatus[] }) => {
   const api = useAssistantConversation({ area, conversationId })
   const { byArea } = useVisibleSuggestions()
   const dialogRef = useRef<HTMLDialogElement>(null)
-  const resize = useAssistantPanelResize()
+  // docked on the right: resized from its left edge, the width is remembered in the browser
+  const panelResize = usePanelResize({
+    minWidth: 320,
+    maxWidth: 1000,
+    edge: 'left',
+    storageKey: 'arena.aiAssistant.panelWidths',
+  })
 
   useEffect(() => {
     const dialog = dialogRef.current
@@ -233,19 +237,13 @@ const AssistantPanel = ({ statuses }: { statuses: AssistantAreaStatus[] }) => {
       data-testid={TestId.aiAssistant.panel}
       onKeyDown={onKeyDown}
       ref={dialogRef}
-      style={{ width: resize.width }}
+      style={{ width: panelResize.getWidth(PANEL_KEY, PANEL_DEFAULT_WIDTH) }}
     >
       <div // NOSONAR: a focusable separator is the accessible pattern for a resize handle
+        {...panelResize.getHandleProps(PANEL_KEY, PANEL_DEFAULT_WIDTH)}
         aria-label={t('aiAssistant.resize')}
-        aria-orientation="vertical"
-        aria-valuemax={ASSISTANT_PANEL_MAX_WIDTH}
-        aria-valuemin={ASSISTANT_PANEL_MIN_WIDTH}
-        aria-valuenow={resize.width}
         className="ai-assistant-panel__resize-handle"
         data-testid={TestId.aiAssistant.panelResizeHandle}
-        onDoubleClick={resize.onDoubleClick}
-        onKeyDown={resize.onKeyDown}
-        onPointerDown={resize.onPointerDown}
         role="separator"
         tabIndex={0}
       />

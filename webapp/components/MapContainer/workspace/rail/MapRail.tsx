@@ -3,15 +3,16 @@ import classNames from 'classnames'
 import type { KeyboardEvent, ReactElement } from 'react'
 
 import { AppIcon } from '@webapp/components/AppIcon'
+import { usePanelResize } from '@webapp/components/hooks'
 import { IconButton } from '@webapp/components/ui'
 import { useI18nT } from '@webapp/store/system'
 import { TestId } from '@webapp/utils/testId'
 import { useMapWorkspace, WorkspaceLeafletProvider } from '../MapWorkspaceContext'
 import type { MapRailTab } from '../mapWorkspaceTypes'
 
-import { RAIL_PANEL_MAX_WIDTH, RAIL_PANEL_MIN_WIDTH, useRailPanelResize } from './useRailPanelResize'
-
 const DEFAULT_PANEL_WIDTH = 288
+// a width per tab, resized from the right edge of the panel
+const PANEL_RESIZE_OPTIONS = { minWidth: 200, maxWidth: 720, edge: 'right' } as const
 const KEY_STEPS: Record<string, number> = { ArrowDown: 1, ArrowUp: -1 }
 
 /**
@@ -23,7 +24,7 @@ export const MapRail = ({ tabs }: { tabs: MapRailTab[] }): ReactElement => {
   const { railTab, dispatch } = useMapWorkspace()
   const baseId = useId()
   const tabRefs = useRef<Array<HTMLButtonElement | null>>([])
-  const panelResize = useRailPanelResize()
+  const panelResize = usePanelResize(PANEL_RESIZE_OPTIONS)
   // roving tab index: the selected tab (or the first one when the rail is collapsed) is the tab stop
   const tabStopIndex = Math.max(
     tabs.findIndex((tab) => tab.key === railTab),
@@ -77,7 +78,8 @@ export const MapRail = ({ tabs }: { tabs: MapRailTab[] }): ReactElement => {
         })}
       </div>
       {tabs.map((tab) => {
-        const width = panelResize.getWidth(tab.key, tab.width ?? DEFAULT_PANEL_WIDTH)
+        const defaultWidth = tab.width ?? DEFAULT_PANEL_WIDTH
+        const width = panelResize.getWidth(tab.key, defaultWidth)
         return (
           <section
             key={tab.key}
@@ -103,17 +105,12 @@ export const MapRail = ({ tabs }: { tabs: MapRailTab[] }): ReactElement => {
               <WorkspaceLeafletProvider>{tab.content}</WorkspaceLeafletProvider>
             </div>
             <div // NOSONAR: a focusable separator is the accessible pattern for a resize handle
+              {...panelResize.getHandleProps(tab.key, defaultWidth)}
               className="map-rail__panel-resize-handle"
               role="separator"
               tabIndex={0}
-              aria-orientation="vertical"
               aria-label={t('mapWorkspace.rail.resize')}
-              aria-valuenow={width}
-              aria-valuemin={RAIL_PANEL_MIN_WIDTH}
-              aria-valuemax={RAIL_PANEL_MAX_WIDTH}
               data-testid={TestId.mapWorkspace.railPanelResizeHandle(tab.key)}
-              onPointerDown={panelResize.onPointerDown(tab.key, width)}
-              onKeyDown={panelResize.onKeyDown(tab.key, width)}
             />
           </section>
         )
