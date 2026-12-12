@@ -27,19 +27,23 @@ arena.parseResponse = function(resp) {
   resp <- httr::content(resp, as = "text")
   respJson = jsonlite::fromJSON(resp)
   
+  # data frames are data (their columns, e.g. taxonomy extra props, can be named "status" or "error")
+  if (is.data.frame(respJson)) {
+    return(respJson)
+  }
   # Check whether response contains error
   respNames <- names(respJson)
   error <- NA
   if("error" %in% respNames){
     error <- respJson$error
   }
-  if("status" %in% respNames && respJson$status == 'error'){
+  if("status" %in% respNames && identical(respJson$status, 'error')){
     error <- respJson$params$text
   }
   if (!is.na(error)) {
     stop(error)
   }
-  
+
   return(respJson)
 }
 
