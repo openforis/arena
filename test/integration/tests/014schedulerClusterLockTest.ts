@@ -5,24 +5,39 @@ describe('scheduler cluster lock', () => {
     const lockName = 'test-scheduler-lock-concurrent'
     let runCount = 0
 
-    const results = await Promise.all([
-      runWithClusterLock({
-        lockName,
-        fn: () => {
-          runCount += 1
-          return Promise.resolve()
-        },
-      }),
-      runWithClusterLock({
-        lockName,
-        fn: () => {
-          runCount += 1
-          return Promise.resolve()
-        },
-      }),
-    ])
+    // the first call holds the lock until the second one has tried to get it
+    // (with fn resolving at once, the lock could be released before the second call tries)
+    let notifyLockAcquired: () => void = () => {}
+    const lockAcquired = new Promise<void>((resolve) => {
+      notifyLockAcquired = resolve
+    })
+    let releaseLock: () => void = () => {}
+    const lockReleased = new Promise<void>((resolve) => {
+      releaseLock = resolve
+    })
+
+    const firstCall = runWithClusterLock({
+      lockName,
+      fn: async () => {
+        runCount += 1
+        notifyLockAcquired()
+        await lockReleased
+      },
+    })
+    await lockAcquired
+
+    const secondCallResult = await runWithClusterLock({
+      lockName,
+      fn: () => {
+        runCount += 1
+        return Promise.resolve()
+      },
+    })
+    releaseLock()
+    const firstCallResult = await firstCall
 
     expect(runCount).toBe(1)
-    expect(results.filter(Boolean)).toHaveLength(1)
+    expect(firstCallResult).toBe(true)
+    expect(secondCallResult).toBe(false)
   })
 })
