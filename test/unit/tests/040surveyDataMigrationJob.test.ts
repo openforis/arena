@@ -5,7 +5,7 @@ import { latestSurveyDataMigrationVersion } from '@server/modules/survey/service
 describe('getPendingSurveyDataMigrationSteps', () => {
   it('returns all steps when the survey has no stored app version', () => {
     const steps = getPendingSurveyDataMigrationSteps({ surveyAppVersion: null })
-    expect(steps).toHaveLength(8)
+    expect(steps).toHaveLength(9)
     expect(steps.map((step) => step.version)).toEqual([
       '2.3.20',
       '2.7.2',
@@ -14,23 +14,29 @@ describe('getPendingSurveyDataMigrationSteps', () => {
       '2.9.8',
       '2.10.9',
       '3.0.3',
+      '3.1.1',
       latestSurveyDataMigrationVersion,
     ])
   })
 
-  it('returns the 3.0.3 and 3.1.1 steps for a survey stamped with the 3.0.2 release', () => {
+  it('returns the 3.0.3, 3.1.1 and 3.1.2 steps for a survey stamped with the 3.0.2 release', () => {
     const steps = getPendingSurveyDataMigrationSteps({ surveyAppVersion: '3.0.2' })
-    expect(steps.map((step) => step.version)).toEqual(['3.0.3', '3.1.1'])
+    expect(steps.map((step) => step.version)).toEqual(['3.0.3', '3.1.1', '3.1.2'])
   })
 
-  it('returns the 3.1.1 step for a survey stamped with the 3.1.0 release', () => {
+  it('returns the 3.1.1 and 3.1.2 steps for a survey stamped with the 3.1.0 release', () => {
     const steps = getPendingSurveyDataMigrationSteps({ surveyAppVersion: '3.1.0' })
-    expect(steps.map((step) => step.version)).toEqual(['3.1.1'])
+    expect(steps.map((step) => step.version)).toEqual(['3.1.1', '3.1.2'])
+  })
+
+  it('returns the 3.1.2 step for a survey stamped with the 3.1.1 release', () => {
+    const steps = getPendingSurveyDataMigrationSteps({ surveyAppVersion: '3.1.1' })
+    expect(steps.map((step) => step.version)).toEqual(['3.1.2'])
   })
 
   it('returns all steps when the survey app version is older than every step', () => {
     const steps = getPendingSurveyDataMigrationSteps({ surveyAppVersion: '1.0.0' })
-    expect(steps).toHaveLength(8)
+    expect(steps).toHaveLength(9)
   })
 
   it('returns no steps when the survey app version is already at the latest migration version', () => {

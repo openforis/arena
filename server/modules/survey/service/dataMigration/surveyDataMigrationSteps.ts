@@ -73,6 +73,15 @@ export const surveyDataMigrationSteps: SurveyDataMigrationStep[] = [
       await replaceNodeHierarchyDisaggregatedViewIfExists({ surveyId }, client)
     },
   },
+  {
+    // node meta hierarchy (h) removal (arena-server schema migration): reclaim the space of the updated rows.
+    // The release with this version must include the arena-server version with that migration.
+    version: '3.1.2',
+    migrate: async () => {},
+    migrateAfterCommit: async ({ surveyId }) => {
+      await NodeRepository.vacuumFullNodeTable({ surveyId })
+    },
+  },
   // future per-survey migration steps are appended here, each with its own version threshold
 ]
 
