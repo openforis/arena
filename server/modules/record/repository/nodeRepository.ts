@@ -9,7 +9,7 @@ import * as NodeRefData from '@core/record/nodeRefData'
 import * as CategoryItem from '@core/survey/categoryItem'
 import * as NodeDef from '@core/survey/nodeDef'
 import * as Taxon from '@core/survey/taxon'
-import { isUuid } from '@core/uuid'
+import { isUuid, uuidPattern } from '@core/uuid'
 import { db, DbClient } from '@server/db/db'
 import * as DbUtils from '@server/db/dbUtils'
 
@@ -727,7 +727,7 @@ export const migrateNodeMetaDictionariesToNodeDefIds = ({ surveyId }: { surveyId
       SELECT jsonb_object_agg(nd.id::text, e.value)
       FROM jsonb_each(n.meta -> '${metaKey}') e
       -- the key is cast only when it is a uuid, so that the join uses the node_def uuid index
-      JOIN ${schema}.node_def nd ON nd.uuid = (CASE WHEN e.key ~* '^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$' THEN e.key::uuid END)
+      JOIN ${schema}.node_def nd ON nd.uuid = (CASE WHEN e.key ~* '${uuidPattern}' THEN e.key::uuid END)
       WHERE ${storedDictionaryValueConditionByMetaKey[metaKey]}
     )`
   )
