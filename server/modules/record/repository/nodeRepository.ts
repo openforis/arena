@@ -9,7 +9,7 @@ import * as NodeRefData from '@core/record/nodeRefData'
 import * as CategoryItem from '@core/survey/categoryItem'
 import * as NodeDef from '@core/survey/nodeDef'
 import * as Taxon from '@core/survey/taxon'
-import { isUuid } from '@core/uuid'
+import { isUuid, uuidPattern } from '@core/uuid'
 import { db, DbClient } from '@server/db/db'
 import * as DbUtils from '@server/db/dbUtils'
 
@@ -651,7 +651,7 @@ export const updateCodeAttributesHierarchyCode = (
               CASE WHEN jsonb_typeof(n.meta -> '${hierarchyCodeKey}') = 'array' THEN n.meta -> '${hierarchyCodeKey}' ELSE '[]'::jsonb END
             ) h(item)
             WHERE CASE
-              WHEN h.item ~* '^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$'
+              WHEN h.item ~* '${uuidPattern}'
               THEN NOT EXISTS (
                 SELECT 1 FROM ${schema}.node a WHERE a.uuid = h.item::uuid AND a.record_uuid = n.record_uuid
               )
