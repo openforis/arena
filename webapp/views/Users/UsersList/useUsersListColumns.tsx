@@ -37,7 +37,7 @@ export const useUsersListColumns = ({ isRowOpenable, onRowOpen, selectable = fal
       },
       {
         key: 'status',
-        header: 'usersView:accepted',
+        header: 'usersView:registered',
         width: '7rem',
         renderItem: ({ item }) => User.hasAccepted(item) && <AppIcon name="check" />,
         sortable: true,

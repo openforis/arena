@@ -1,5 +1,4 @@
 export default {
-  accepted: '承認済み',
   accessRequestDate: 'アクセス申請日',
   confirmUserWillBeSystemAdmin: 'このユーザーはシステム管理者になります。続けますか？',
   copyInvitationLink: '招待リンクをクリップボードにコピー',
@@ -23,6 +22,7 @@ export default {
   notAcceptedYet: '招待はまだ承認されていません',
   passwordResetLinkCopiedToClipboard: 'パスワード再設定リンクをクリップボードにコピーしました',
   passwordResetLink: 'パスワード再設定リンク',
+  registered: '登録済み',
   signInMethods: {
     title: 'サインイン方法',
     password: 'パスワード',

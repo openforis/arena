@@ -2,12 +2,15 @@ import * as A from '@core/arena'
 import * as ObjectUtils from '@core/objectUtils'
 import { normalizeName } from '@core/stringUtils'
 
+import { userStatus } from './_user/userStatus'
+
 export const keys = {
   acceptedByEmail: 'acceptedByEmail',
   acceptedByName: 'acceptedByName',
   email: 'email',
   props: ObjectUtils.keys.props,
   status: 'status',
+  userStatus: 'userStatus',
 } as const
 
 export const keysProps = {
@@ -62,6 +65,8 @@ export type UserAccessRequest = {
   acceptedByEmail?: string | null
   templateName?: string | null
   createdSurveyName?: string | null
+  // status of the user with the request email (null if no user has been created yet)
+  userStatus?: string | null
 }
 
 // access request submitted by a user (with the reCaptcha token)
@@ -94,6 +99,12 @@ export const pickEditableProps = (props: UserAccessRequestProps = {}): UserAcces
 export const getStatus = (userAccessRequest: UserAccessRequest): UserAccessRequestStatus => userAccessRequest.status
 export const getAcceptedByName = (userAccessRequest: UserAccessRequest) => userAccessRequest.acceptedByName ?? null
 export const getAcceptedByEmail = (userAccessRequest: UserAccessRequest) => userAccessRequest.acceptedByEmail ?? null
+export const getUserStatus = (userAccessRequest: UserAccessRequest) => userAccessRequest.userStatus ?? null
+/**
+ * Returns true if the user completed the registration (accepted the invitation and set the password).
+ */
+export const isUserRegistered = (userAccessRequest: UserAccessRequest): boolean =>
+  getUserStatus(userAccessRequest) === userStatus.ACCEPTED
 export const getCreatedSurveyName = (userAccessRequest: UserAccessRequest) =>
   userAccessRequest.createdSurveyName ?? null
 

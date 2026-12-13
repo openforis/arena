@@ -1,5 +1,4 @@
 export default {
-  accepted: 'Diterima',
   accessRequestDate: 'Tanggal permintaan akses',
   confirmUserWillBeSystemAdmin: 'Pengguna akan menjadi administrator sistem. Lanjutkan?',
   copyInvitationLink: 'Salin tautan undangan ke papan klip',
@@ -23,6 +22,7 @@ Salin tautan pengaturan ulang kata sandi ke papan klip?`,
   notAcceptedYet: 'Undangan belum diterima',
   passwordResetLinkCopiedToClipboard: 'Tautan pengaturan ulang kata sandi disalin ke papan klip Anda',
   passwordResetLink: 'Tautan pengaturan ulang kata sandi',
+  registered: 'Terdaftar',
   signInMethods: {
     title: 'Metode masuk',
     password: 'Kata sandi',

@@ -1,5 +1,4 @@
 export default {
-  accepted: 'Хүлээн авсан',
   accessRequestDate: 'Нэвтрэх хүсэлт гаргасан огноо',
   confirmUserWillBeSystemAdmin: 'Хэрэглэгч систем администратор болно. Үргэлжлүүлэх үү?',
   copyInvitationLink: 'Урилгын холбоосыг санах ойд хуулах',
@@ -23,6 +22,7 @@ export default {
   lastLogin: 'Сүүлийн нэвтрэлт',
   moreThan30DaysAgo: '30 гаруй хоногийн өмнө',
   notAcceptedYet: 'Урилгыг хараахан хүлээн аваагүй байна',
+  registered: 'Бүртгүүлсэн',
   signInMethods: {
     title: 'Нэвтрэх аргууд',
     password: 'Нууц үг',

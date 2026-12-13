@@ -1,5 +1,4 @@
 export default {
-  accepted: 'Принято',
   accessRequestDate: 'Дата запроса доступа',
   confirmUserWillBeSystemAdmin: 'Пользователь станет системным администратором. Продолжить?',
   copyInvitationLink: 'Скопировать ссылку-приглашение в буфер обмена',
@@ -24,6 +23,7 @@ export default {
   notAcceptedYet: 'Приглашение еще не принято',
   passwordResetLinkCopiedToClipboard: 'Ссылка для сброса пароля скопирована в буфер обмена',
   passwordResetLink: 'Ссылка для сброса пароля',
+  registered: 'Зарегистрирован',
   signInMethods: {
     title: 'Способы входа',
     password: 'Пароль',

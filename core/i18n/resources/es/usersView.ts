@@ -1,5 +1,4 @@
 export default {
-  accepted: 'Aceptado',
   accessRequestDate: 'Fecha de solicitud de acceso',
   confirmUserWillBeSystemAdmin: 'El usuario será un administrador del sistema. ¿Continuar?',
   copyInvitationLink: 'Copiar enlace de invitación al portapapeles',
@@ -20,6 +19,7 @@ export default {
   notAcceptedYet: 'Invitación aún no aceptada',
   passwordResetLinkCopiedToClipboard: 'Enlace de restablecimiento de contraseña copiado en el portapapeles',
   passwordResetLink: 'Enlace de restablecimiento de contraseña',
+  registered: 'Registrado',
   signInMethods: {
     title: 'Métodos de inicio de sesión',
     password: 'Contraseña',
