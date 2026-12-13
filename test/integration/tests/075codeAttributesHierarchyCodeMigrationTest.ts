@@ -59,6 +59,14 @@ const setHierarchyCode = (nodeUuid: string, hierarchyCode: unknown[]) =>
     [nodeUuid, JSON.stringify(hierarchyCode)]
   )
 
+const clearHierarchyCode = (nodeUuid: string) =>
+  db.none(
+    `UPDATE ${Schemata.getSchemaSurvey(Survey.getId(survey))}.node
+    SET meta = meta - '${Node.metaKeys.hierarchyCode}'
+    WHERE uuid = $1`,
+    [nodeUuid]
+  )
+
 describe('Code attributes hierarchy code (meta.hCode) data migration', () => {
   beforeAll(async () => {
     const user = getContextUser()
@@ -123,21 +131,27 @@ describe('Code attributes hierarchy code (meta.hCode) data migration', () => {
     const [regionNode] = getNodes('region')
     const plots = getNodes('plot')
     const [districtNode1, villageNode1] = [getChild(plots[0], 'district'), getChild(plots[0], 'village')]
+    const [districtNode2, villageNode2] = [getChild(plots[1], 'district'), getChild(plots[1], 'village')]
+    const regionUuid = Node.getUuid(regionNode)
+    const districtUuid1 = Node.getUuid(districtNode1)
+    const districtUuid2 = Node.getUuid(districtNode2)
 
-    // as stored by the Collect import: the parent item uuids (or codes); the other nodes have no hCode
-    await setHierarchyCode(Node.getUuid(districtNode1), [getItemUuid(['1'])])
+    // as stored by the Collect import: the parent item uuids (or codes)
+    await setHierarchyCode(districtUuid1, [getItemUuid(['1'])])
     await setHierarchyCode(Node.getUuid(villageNode1), ['1', '11'])
     await setHierarchyCode(Node.getUuid(regionNode), [getItemUuid(['2'])])
+    // made of node uuids of the same record: not broken, left as it is (even if it is not the computed one)
+    await setHierarchyCode(Node.getUuid(villageNode2), [districtUuid2])
+    // no hCode: not broken (rebuilt when loading the record), left as it is
+    await clearHierarchyCode(districtUuid2)
 
     await migrateCodeAttributesHierarchyCode({ surveyId: Survey.getId(survey) })
 
     const hierarchyCodeByUuid = await fetchHierarchyCodeByUuid()
-    const regionUuid = Node.getUuid(regionNode)
-    for (const plot of plots) {
-      const districtUuid = Node.getUuid(getChild(plot, 'district'))
-      expect(hierarchyCodeByUuid[districtUuid]).toEqual([regionUuid])
-      expect(hierarchyCodeByUuid[Node.getUuid(getChild(plot, 'village'))]).toEqual([regionUuid, districtUuid])
-    }
+    expect(hierarchyCodeByUuid[districtUuid1]).toEqual([regionUuid])
+    expect(hierarchyCodeByUuid[Node.getUuid(villageNode1)]).toEqual([regionUuid, districtUuid1])
+    expect(hierarchyCodeByUuid[districtUuid2]).toBeNull()
+    expect(hierarchyCodeByUuid[Node.getUuid(villageNode2)]).toEqual([districtUuid2])
     // not a dependent code attribute: left as it is
     expect(hierarchyCodeByUuid[regionUuid]).toEqual([getItemUuid(['2'])])
   })

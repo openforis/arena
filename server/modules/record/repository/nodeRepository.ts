@@ -608,7 +608,8 @@ export const vacuumFullNodeTable = ({ surveyId }: { surveyId: number }, client: 
 /**
  * Sets meta.hCode (the uuids of the ancestor code attribute nodes) of the non-preview record nodes of a dependent code
  * attribute def, as arena-core computes it: the parent code attribute is the only child of the parent code def found in
- * the nearest ancestor (or self) of the node parent. Only the nodes whose meta.hCode differs are updated.
+ * the nearest ancestor (or self) of the node parent. Only the nodes with a broken meta.hCode (not an array, or with items
+ * that are not uuids of nodes of the same record) are updated.
  * @param {!object} params - The parameters.
  * @param {!number} params.surveyId - The survey id.
  * @param {!string} params.nodeDefUuid - The uuid of the dependent code attribute def.
@@ -635,10 +636,29 @@ export const updateCodeAttributesHierarchyCode = (
   return client.result(
     `
     WITH RECURSIVE dependent AS (
+      -- only the nodes with a broken hCode: not an array, or with an item that is not the uuid of a node of the same record
+      -- (the Collect import stored category item uuids or codes in it); a missing hCode is rebuilt when loading the record
       SELECT n.uuid
       FROM ${schema}.node n
       JOIN ${schema}.record r ON r.uuid = n.record_uuid AND NOT r.preview
       WHERE n.node_def_uuid = $/nodeDefUuid/
+        AND n.meta ? '${hierarchyCodeKey}'
+        AND (
+          jsonb_typeof(n.meta -> '${hierarchyCodeKey}') <> 'array'
+          OR EXISTS (
+            SELECT 1
+            FROM jsonb_array_elements_text(
+              CASE WHEN jsonb_typeof(n.meta -> '${hierarchyCodeKey}') = 'array' THEN n.meta -> '${hierarchyCodeKey}' ELSE '[]'::jsonb END
+            ) h(item)
+            WHERE CASE
+              WHEN h.item ~* '^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$'
+              THEN NOT EXISTS (
+                SELECT 1 FROM ${schema}.node a WHERE a.uuid = h.item::uuid AND a.record_uuid = n.record_uuid
+              )
+              ELSE TRUE
+            END
+          )
+        )
     ),
     ancestor AS (
       -- the ancestors (or self) of the node parents, from the nearest one (level 0)
@@ -675,7 +695,6 @@ export const updateCodeAttributesHierarchyCode = (
     END
     FROM hierarchy_code hc
     WHERE n.uuid = hc.uuid
-      AND n.meta -> '${hierarchyCodeKey}' IS DISTINCT FROM hc.h_code
     `,
     { nodeDefUuid, parentCodeDefUuid },
     A.prop('rowCount')

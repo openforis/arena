@@ -34,7 +34,7 @@ const sortParentsFirst = (defs: DependentCodeDef[]): DependentCodeDef[] => {
 }
 
 /**
- * Recomputes the meta.hCode (ancestor code attribute node uuids) of the dependent code attributes:
+ * Recomputes the broken meta.hCode (ancestor code attribute node uuids) of the dependent code attributes:
  * the Collect import stored category item uuids or codes in it.
  */
 export const migrateCodeAttributesHierarchyCode = async (
