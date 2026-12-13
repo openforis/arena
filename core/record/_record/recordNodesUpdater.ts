@@ -120,7 +120,7 @@ const _findCategoryItemUuidByAttribute = async ({
   if (Objects.isEmpty(code)) {
     return null
   }
-  const { itemUuid } = Survey.getCategoryItemUuidAndCodeHierarchy({
+  const itemUuid = Survey.getCategoryItemUuidByCode({
     nodeDef: attributeDef,
     code,
     record,

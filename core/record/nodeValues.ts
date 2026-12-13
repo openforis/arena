@@ -48,7 +48,7 @@ const extractCategoryItemUuidFromValue = ({
   // find itemUuid by code
   const code = getValueCode(value)
   if (!Objects.isEmpty(code) && record) {
-    const { itemUuid: itemUuidFound } = Survey.getCategoryItemUuidAndCodeHierarchy({
+    const itemUuidFound = Survey.getCategoryItemUuidByCode({
       nodeDef,
       code,
       record,
