@@ -9,7 +9,7 @@ import * as NodeRefData from '@core/record/nodeRefData'
 import * as CategoryItem from '@core/survey/categoryItem'
 import * as NodeDef from '@core/survey/nodeDef'
 import * as Taxon from '@core/survey/taxon'
-import { isUuid } from '@core/uuid'
+import { isUuid, uuidPattern } from '@core/uuid'
 import { db, DbClient } from '@server/db/db'
 import * as DbUtils from '@server/db/dbUtils'
 
@@ -604,3 +604,99 @@ export const deleteNodesByUuids = (surveyId: number, nodeUuids: string[], client
  */
 export const vacuumFullNodeTable = ({ surveyId }: { surveyId: number }, client: DbClient = db) =>
   DbUtils.vacuumTable({ schema: Schemata.getSchemaSurvey(surveyId), table: 'node', full: true, analyze: true }, client)
+
+/**
+ * Sets meta.hCode (the uuids of the ancestor code attribute nodes) of the non-preview record nodes of a dependent code
+ * attribute def, as arena-core computes it: the parent code attribute is the only child of the parent code def found in
+ * the nearest ancestor (or self) of the node parent. Only the nodes with a broken meta.hCode (not an array, or with items
+ * that are not uuids of nodes of the same record) are updated.
+ * @param {!object} params - The parameters.
+ * @param {!number} params.surveyId - The survey id.
+ * @param {!string} params.nodeDefUuid - The uuid of the dependent code attribute def.
+ * @param {!string} params.parentCodeDefUuid - The uuid of its parent code attribute def.
+ * @param {!boolean} params.parentCodeDefHasParent - Whether the parent code def depends on another code def: then its
+ * nodes meta.hCode (already fixed) is the beginning of the hierarchy, otherwise the hierarchy starts with them.
+ * @param {DbClient} [client] - The database client.
+ * @returns {Promise<number>} - The number of updated nodes.
+ */
+export const updateCodeAttributesHierarchyCode = (
+  {
+    surveyId,
+    nodeDefUuid,
+    parentCodeDefUuid,
+    parentCodeDefHasParent,
+  }: { surveyId: number; nodeDefUuid: string; parentCodeDefUuid: string; parentCodeDefHasParent: boolean },
+  client: DbClient = db
+): Promise<number> => {
+  const schema = Schemata.getSchemaSurvey(surveyId)
+  const hierarchyCodeKey = Node.metaKeys.hierarchyCode
+  const parentHierarchyCode = parentCodeDefHasParent
+    ? `coalesce(p.meta -> '${hierarchyCodeKey}', '[]'::jsonb)`
+    : `'[]'::jsonb`
+  return client.result(
+    `
+    WITH RECURSIVE dependent AS (
+      -- only the nodes with a broken hCode: not an array, or with an item that is not the uuid of a node of the same record
+      -- (the Collect import stored category item uuids or codes in it); a missing hCode is rebuilt when loading the record
+      SELECT n.uuid
+      FROM ${schema}.node n
+      JOIN ${schema}.record r ON r.uuid = n.record_uuid AND NOT r.preview
+      WHERE n.node_def_uuid = $/nodeDefUuid/
+        AND n.meta ? '${hierarchyCodeKey}'
+        AND (
+          jsonb_typeof(n.meta -> '${hierarchyCodeKey}') <> 'array'
+          OR EXISTS (
+            SELECT 1
+            FROM jsonb_array_elements_text(
+              CASE WHEN jsonb_typeof(n.meta -> '${hierarchyCodeKey}') = 'array' THEN n.meta -> '${hierarchyCodeKey}' ELSE '[]'::jsonb END
+            ) h(item)
+            WHERE CASE
+              WHEN h.item ~* '${uuidPattern}'
+              THEN NOT EXISTS (
+                SELECT 1 FROM ${schema}.node a WHERE a.uuid = h.item::uuid AND a.record_uuid = n.record_uuid
+              )
+              ELSE TRUE
+            END
+          )
+        )
+    ),
+    ancestor AS (
+      -- the ancestors (or self) of the node parents, from the nearest one (level 0)
+      SELECT d.uuid, n.parent_uuid AS ancestor_uuid, 0 AS level
+      FROM dependent d JOIN ${schema}.node n ON n.uuid = d.uuid
+      WHERE n.parent_uuid IS NOT NULL
+      UNION ALL
+      SELECT ancestor.uuid, a.parent_uuid, ancestor.level + 1
+      FROM ancestor JOIN ${schema}.node a ON a.uuid = ancestor.ancestor_uuid
+      WHERE a.parent_uuid IS NOT NULL
+    ),
+    parent_code_candidate AS (
+      SELECT ancestor.uuid, ancestor.level, (array_agg(p.uuid))[1] AS parent_code_uuid
+      FROM ancestor
+      JOIN ${schema}.node p ON p.parent_uuid = ancestor.ancestor_uuid AND p.node_def_uuid = $/parentCodeDefUuid/
+      GROUP BY ancestor.uuid, ancestor.level
+      HAVING count(*) = 1
+    ),
+    parent_code AS (
+      SELECT DISTINCT ON (uuid) uuid, parent_code_uuid
+      FROM parent_code_candidate
+      ORDER BY uuid, level
+    ),
+    hierarchy_code AS (
+      SELECT d.uuid, CASE WHEN p.uuid IS NOT NULL THEN ${parentHierarchyCode} || jsonb_build_array(p.uuid) END AS h_code
+      FROM dependent d
+      LEFT JOIN parent_code pc ON pc.uuid = d.uuid
+      LEFT JOIN ${schema}.node p ON p.uuid = pc.parent_code_uuid
+    )
+    UPDATE ${schema}.node n
+    SET meta = CASE
+      WHEN hc.h_code IS NULL THEN n.meta - '${hierarchyCodeKey}'
+      ELSE n.meta || jsonb_build_object('${hierarchyCodeKey}', hc.h_code)
+    END
+    FROM hierarchy_code hc
+    WHERE n.uuid = hc.uuid
+    `,
+    { nodeDefUuid, parentCodeDefUuid },
+    A.prop('rowCount')
+  )
+}

@@ -39,7 +39,10 @@ const getCategoryItemUuid =
   (survey: ArenaSurvey): string | undefined =>
     Surveys.getCategoryItemUuidByCode({ survey, categoryUuid, parentItemUuid, code })
 
-export const getCategoryItemUuidAndCodeHierarchy =
+/**
+ * Returns the uuid of the category item with the given code, child of the item selected in the parent code attribute (if any).
+ */
+export const getCategoryItemUuidByCode =
   ({
     nodeDef,
     code,
@@ -51,24 +54,16 @@ export const getCategoryItemUuidAndCodeHierarchy =
     record?: ArenaRecord | null
     parentNode?: ArenaRecordNode | null
   }) =>
-  (survey: ArenaSurvey): { itemUuid: string | undefined; hierarchyCode: string[] } => {
+  (survey: ArenaSurvey): string | undefined => {
     const categoryUuid = NodeDef.getCategoryUuid(nodeDef)
     const levelIndex = SurveyNodeDefs.getNodeDefCategoryLevelIndex(nodeDef)(survey)
     let parentItemUuid = categoryItemNullParentUuid
-    let hierarchyCode: string[] = []
 
     if (levelIndex > 0) {
       const parentCodeAttribute = RecordReader.getParentCodeAttribute(survey, parentNode, nodeDef)(record)
       parentItemUuid = Node.getCategoryItemUuid(parentCodeAttribute)
-      hierarchyCode = [...Node.getHierarchyCode(parentCodeAttribute), parentItemUuid]
     }
-
-    const itemUuid = getCategoryItemUuid({ categoryUuid, parentItemUuid, code })(survey)
-
-    return {
-      itemUuid,
-      hierarchyCode,
-    }
+    return getCategoryItemUuid({ categoryUuid, parentItemUuid, code })(survey)
   }
 
 export const getCategoryItemByHierarchicalCodes =
