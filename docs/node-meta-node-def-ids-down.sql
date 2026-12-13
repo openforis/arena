@@ -19,11 +19,10 @@ BEGIN
   LOOP
     SELECT string_agg(
       format(
-        '%L, CASE WHEN n.meta ? %L THEN NULL ELSE (
-          SELECT jsonb_object_agg(nd.uuid::text, e.value)
-          FROM jsonb_each(n.meta -> %L) e
-          JOIN %I.node_def nd ON nd.id = (CASE WHEN e.key ~ ''^\d+$'' THEN e.key::bigint END)
-        ) END',
+        '%L, CASE WHEN n.meta ? %L THEN NULL ELSE ('
+          || 'SELECT jsonb_object_agg(nd.uuid::text, e.value) FROM jsonb_each(n.meta -> %L) e '
+          || 'JOIN %I.node_def nd ON nd.id = (CASE WHEN e.key ~ ''^\d+$'' THEN e.key::bigint END)'
+          || ') END',
         legacy_keys[i], legacy_keys[i], stored_keys[i], survey_schema
       ),
       ', '
@@ -32,9 +31,7 @@ BEGIN
     FROM generate_subscripts(stored_keys, 1) i;
 
     EXECUTE format(
-      'UPDATE %I.node n
-      SET meta = (n.meta - $1) || jsonb_strip_nulls(jsonb_build_object(%s))
-      WHERE n.meta ?| $1',
+      'UPDATE %I.node n SET meta = (n.meta - $1) || jsonb_strip_nulls(jsonb_build_object(%s)) WHERE n.meta ?| $1',
       survey_schema, legacy_dictionaries
     ) USING stored_keys;
 
