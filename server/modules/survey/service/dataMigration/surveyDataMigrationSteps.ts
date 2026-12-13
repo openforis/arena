@@ -4,6 +4,7 @@ import * as ProcessUtils from '@core/processUtils'
 import type { DbClient } from '@server/db/db'
 import * as ChainManager from '@server/modules/analysis/manager'
 import * as CategoryManager from '@server/modules/category/manager/categoryManager'
+import { migrateCodeAttributesHierarchyCode } from '@server/modules/record/manager/codeAttributesHierarchyCodeMigration'
 import * as NodeRepository from '@server/modules/record/repository/nodeRepository'
 import * as SurveyFileManager from '@server/modules/survey/manager/surveyFileManager'
 import { replaceNodeHierarchyDisaggregatedViewIfExists } from '@server/modules/surveyRdb/repository/nodeHierarchyDisaggregatedViewRepository'
@@ -80,6 +81,13 @@ export const surveyDataMigrationSteps: SurveyDataMigrationStep[] = [
     migrate: async () => {},
     migrateAfterCommit: async ({ surveyId }) => {
       await NodeRepository.vacuumFullNodeTable({ surveyId })
+    },
+  },
+  {
+    // dependent code attributes meta.hCode: the Collect import stored category item uuids or codes instead of node uuids
+    version: '3.1.3',
+    migrate: async ({ surveyId, client }) => {
+      await migrateCodeAttributesHierarchyCode({ surveyId }, client)
     },
   },
   // future per-survey migration steps are appended here, each with its own version threshold

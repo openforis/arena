@@ -165,7 +165,7 @@ const findCategoryItem = async ({
 }) => {
   const categoryUuid = NodeDef.getCategoryUuid(nodeDef)
   const codePaths = [code] // only first level items are supported at this stage
-  const { itemUuid } = Survey.getCategoryItemUuidAndCodeHierarchy({ nodeDef, code })(survey)
+  const itemUuid = Survey.getCategoryItemUuidByCode({ nodeDef, code })(survey)
   if (itemUuid) {
     return Survey.getCategoryItemByUuid(itemUuid)(survey) ?? { uuid: itemUuid }
   }
@@ -618,7 +618,7 @@ const parseCodeInput: InputParser = async (params) => {
   const ancestorCodes = getAncestorCodes(params)
   if (!code || ancestorCodes === null) throw invalidCode()
 
-  const { itemUuid } = Survey.getCategoryItemUuidAndCodeHierarchy({ nodeDef, code, record, parentNode })(survey)
+  const itemUuid = Survey.getCategoryItemUuidByCode({ nodeDef, code, record, parentNode })(survey)
   const item = itemUuid
     ? (Survey.getCategoryItemByUuid(itemUuid)(survey) ?? { uuid: itemUuid })
     : await categoryItemProvider.getItemByCodePaths({
