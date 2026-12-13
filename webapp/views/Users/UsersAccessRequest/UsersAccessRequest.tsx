@@ -124,7 +124,9 @@ export const UsersAccessRequest = () => {
       header: 'usersAccessRequestView.registrationComplete',
       hidden: isMobile,
       renderItem: ({ item }: { item: UserAccessRequestItem }) =>
-        UserAccessRequest.isUserRegistered(item) ? <AppIcon name="check" /> : null,
+        UserAccessRequest.isUserRegistered(item) ? (
+          <AppIcon name="check" title={i18n.t('usersView:registrationCompleted')} />
+        ) : null,
       width: '11rem',
     },
     {

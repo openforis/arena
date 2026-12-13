@@ -23,6 +23,7 @@ Copiar o link de redefinição de senha para a área de transferência?`,
   passwordResetLinkCopiedToClipboard: 'Link de redefinição de senha copiado para a área de transferência',
   passwordResetLink: 'Link de redefinição de senha',
   registered: 'Registrado',
+  registrationCompleted: 'Registro concluído',
   signInMethods: {
     title: 'Métodos de início de sessão',
     password: 'Palavra-passe',

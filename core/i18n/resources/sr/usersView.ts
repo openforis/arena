@@ -23,6 +23,7 @@ Kopirati link za ponovno postavljanje lozinke u međuspremnik?`,
   passwordResetLinkCopiedToClipboard: 'Link za ponovno postavljanje lozinke je kopiran u međuspremnik',
   passwordResetLink: 'Link za ponovno postavljanje lozinke',
   registered: 'Registrovan',
+  registrationCompleted: 'Registracija završena',
   signInMethods: {
     title: 'Načini prijave',
     password: 'Lozinka',

@@ -23,6 +23,7 @@ export default {
   moreThan30DaysAgo: '30 гаруй хоногийн өмнө',
   notAcceptedYet: 'Урилгыг хараахан хүлээн аваагүй байна',
   registered: 'Бүртгүүлсэн',
+  registrationCompleted: 'Бүртгэл дууссан',
   signInMethods: {
     title: 'Нэвтрэх аргууд',
     password: 'Нууц үг',

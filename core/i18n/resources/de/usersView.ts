@@ -23,6 +23,7 @@ Link zum Zurücksetzen des Passworts in die Zwischenablage kopieren?`,
   passwordResetLinkCopiedToClipboard: 'Link zum Zurücksetzen des Passworts in die Zwischenablage kopiert',
   passwordResetLink: 'Link zum Zurücksetzen des Passworts',
   registered: 'Registriert',
+  registrationCompleted: 'Registrierung abgeschlossen',
   signInMethods: {
     title: 'Anmeldemethoden',
     password: 'Passwort',

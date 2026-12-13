@@ -20,6 +20,7 @@ export default {
   passwordResetLinkCopiedToClipboard: 'Enlace de restablecimiento de contraseña copiado en el portapapeles',
   passwordResetLink: 'Enlace de restablecimiento de contraseña',
   registered: 'Registrado',
+  registrationCompleted: 'Registro completado',
   signInMethods: {
     title: 'Métodos de inicio de sesión',
     password: 'Contraseña',

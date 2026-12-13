@@ -23,6 +23,7 @@ Copy the reset password link to the clipboard?`,
   passwordResetLinkCopiedToClipboard: 'Password reset link copied to your clipboard',
   passwordResetLink: 'Password reset link',
   registered: 'Registered',
+  registrationCompleted: 'Registration completed',
   signInMethods: {
     title: 'Sign-in methods',
     password: 'Password',

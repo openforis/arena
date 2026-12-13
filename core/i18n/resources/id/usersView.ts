@@ -23,6 +23,7 @@ Salin tautan pengaturan ulang kata sandi ke papan klip?`,
   passwordResetLinkCopiedToClipboard: 'Tautan pengaturan ulang kata sandi disalin ke papan klip Anda',
   passwordResetLink: 'Tautan pengaturan ulang kata sandi',
   registered: 'Terdaftar',
+  registrationCompleted: 'Pendaftaran selesai',
   signInMethods: {
     title: 'Metode masuk',
     password: 'Kata sandi',

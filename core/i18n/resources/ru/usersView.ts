@@ -24,6 +24,7 @@ export default {
   passwordResetLinkCopiedToClipboard: 'Ссылка для сброса пароля скопирована в буфер обмена',
   passwordResetLink: 'Ссылка для сброса пароля',
   registered: 'Зарегистрирован',
+  registrationCompleted: 'Регистрация завершена',
   signInMethods: {
     title: 'Способы входа',
     password: 'Пароль',

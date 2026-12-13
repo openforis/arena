@@ -23,6 +23,7 @@ export default {
   passwordResetLinkCopiedToClipboard: 'パスワード再設定リンクをクリップボードにコピーしました',
   passwordResetLink: 'パスワード再設定リンク',
   registered: '登録済み',
+  registrationCompleted: '登録完了',
   signInMethods: {
     title: 'サインイン方法',
     password: 'パスワード',
