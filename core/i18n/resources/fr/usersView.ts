@@ -1,5 +1,4 @@
 export default {
-  accepted: 'Accepté',
   accessRequestDate: "Date de la demande d'accès",
   confirmUserWillBeSystemAdmin: "L'utilisateur sera administrateur système. Continuer ?",
   copyInvitationLink: "Copier le lien d'invitation dans le presse-papiers",
@@ -24,6 +23,8 @@ Copier le lien de réinitialisation du mot de passe dans le presse-papiers ?`,
   notAcceptedYet: 'Invitation non encore acceptée',
   passwordResetLinkCopiedToClipboard: 'Lien de réinitialisation du mot de passe copié dans votre presse-papiers',
   passwordResetLink: 'Lien de réinitialisation du mot de passe',
+  registered: 'Inscrit',
+  registrationCompleted: 'Inscription terminée',
   signInMethods: {
     title: 'Méthodes de connexion',
     password: 'Mot de passe',
