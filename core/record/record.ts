@@ -101,7 +101,12 @@ export const {
 export const { isNodeApplicable, isNodeFilledByUser, isNodeEmpty, isEmpty } = RecordReader
 
 // ==== dependency
-export const { getDependentNodePointers, getParentCodeAttribute, getDependentCodeAttributes } = RecordReader
+export const {
+  getDependentNodePointers,
+  getParentCodeAttribute,
+  getAncestorCodeAttributes,
+  getDependentCodeAttributes,
+} = RecordReader
 
 // ====== Keys
 export const { getEntityKeyNodes, getEntityKeyValues, findDescendantByKeyValues, findChildByKeyValues } = RecordReader
