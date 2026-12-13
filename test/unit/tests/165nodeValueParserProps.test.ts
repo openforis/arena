@@ -75,11 +75,11 @@ describe('nodeValueParser: parseNodeValueProps (the import layer)', () => {
   test('codes of a flat category are found in the survey index, with the item as ref data', async () => {
     const { value, refData } = await parse('cluster_status', { code: 'B' })
     const nodeDef = Survey.getNodeDefByName('cluster_status')(survey)
-    const expectedItemUuid = Survey.getCategoryItemUuidAndCodeHierarchy({ nodeDef, code: 'B' })(survey).itemUuid
+    const expectedItemUuid = Survey.getCategoryItemUuidByCode({ nodeDef, code: 'B' })(survey)
     expect(expectedItemUuid).toBeTruthy()
     expect(Node.getCategoryItemUuid({ value } as any)).toBe(expectedItemUuid)
     expect(Node.getCategoryItemUuid({ value } as any)).not.toBe(
-      Survey.getCategoryItemUuidAndCodeHierarchy({ nodeDef, code: 'A' })(survey).itemUuid
+      Survey.getCategoryItemUuidByCode({ nodeDef, code: 'A' })(survey)
     )
     expect((refData[NodeRefData.keys.categoryItem] as any).uuid).toBe(expectedItemUuid)
     await expect(parse('cluster_status', { code: 'Z' })).rejects.toMatchObject({
