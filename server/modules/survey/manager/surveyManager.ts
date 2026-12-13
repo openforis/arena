@@ -26,6 +26,7 @@ import * as CategoryRepository from '@server/modules/category/repository/categor
 import * as SrsRepository from '@server/modules/geo/repository/srsRepository'
 import * as NodeDefManager from '@server/modules/nodeDef/manager/nodeDefManager'
 import * as NodeDefRepository from '@server/modules/nodeDef/repository/nodeDefRepository'
+import * as NodeDefIdsCache from '@server/modules/record/repository/nodeDefIdsCache'
 import * as NodeRepository from '@server/modules/record/repository/nodeRepository'
 import * as RecordRepository from '@server/modules/record/repository/recordRepository'
 import * as SurveyFileManager from '@server/modules/survey/manager/surveyFileManager'
@@ -876,6 +877,7 @@ export const deleteSurvey = async (
       await UserRepository.deleteUsersPrefsSurvey(surveyId, t)
     }
   })
+  NodeDefIdsCache.clearNodeDefIds({ surveyId })
   if (filesToDelete.length > 0) {
     await SurveyFileManager.deleteFilesContentByUuids({ surveyId, fileSummaries: filesToDelete })
   }

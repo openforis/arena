@@ -19,6 +19,7 @@ import { uuidv4 } from '@core/uuid'
 import * as Validation from '@core/validation/validation'
 
 import { NodeMeta } from './_node/nodeMeta'
+import { NodeMetaStorage } from './_node/nodeMetaStorage'
 
 type Node = ArenaRecordNode
 type NodeUpdater = (node: Node) => Node
@@ -150,9 +151,16 @@ export const {
   getHierarchyCode,
   getMetaKeysWithDefaultValue,
   compactMeta,
-  toStoredMeta,
-  getStoredMetaKeysToDelete,
 } = NodeMeta
+
+export const {
+  storedDictionaries: storedMetaDictionaries,
+  getMetaNodeDefUuidsToStore,
+  toStoredMetaUpdate,
+  toStoredMeta,
+  getStoredMetaNodeDefIds,
+  fromStoredMeta,
+} = NodeMetaStorage
 
 //
 // ======

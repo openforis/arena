@@ -82,6 +82,16 @@ export const surveyDataMigrationSteps: SurveyDataMigrationStep[] = [
       await NodeRepository.vacuumFullNodeTable({ surveyId })
     },
   },
+  {
+    // node meta dictionaries indexed by child def id under short keys (cA, cE, cV...): reclaim the space of the updated rows
+    version: '3.1.3',
+    migrate: async ({ surveyId, client }) => {
+      await NodeRepository.migrateNodeMetaDictionariesToNodeDefIds({ surveyId }, client)
+    },
+    migrateAfterCommit: async ({ surveyId }) => {
+      await NodeRepository.vacuumFullNodeTable({ surveyId })
+    },
+  },
   // future per-survey migration steps are appended here, each with its own version threshold
 ]
 

@@ -184,7 +184,11 @@ HTTP response only means "queued": results and errors come back over the WebSock
      attributes and replaces old files) or `NodeCreationManager.insertNode` (new node; for an entity,
      arena-core `RecordNodesUpdater.addDescendants` creates its descendants in memory). Written to the
      `node` table with an activity log entry. Then a first `nodesUpdate`. The node `meta` is stored
-     without default value items and without the ancestors hierarchy (`meta.h`), which is rebuilt from the
+     without default value items, with the dictionaries indexed by child def (`childApplicability`, `cEdit`,
+     `cVis`, `cReq`, `childrenMinCount`, `childrenMaxCount`) under short keys (`cA`, `cE`, `cV`, `cR`, `cMin`,
+     `cMax`) indexed by child def **id** instead of uuid (`NodeMetaStorage`, converted both ways by
+     `NodeRepository` with the per-survey `nodeDefIdsCache`; rows still having the legacy keys are read as they
+     are), and without the ancestors hierarchy (`meta.h`), which is rebuilt from the
      parent uuids when reading the nodes (`RecordNodesHierarchy` for a whole record, a recursive subquery
      in `NodeRepository` for single nodes) only for the clients still reading it (older Arena Mobile
      versions, exported records): Arena itself finds the ancestors going up the parent uuids

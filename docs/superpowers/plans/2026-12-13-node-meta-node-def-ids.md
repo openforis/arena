@@ -88,33 +88,33 @@ new key before the downgrade. This is why the down script is required, not optio
 
 #### 1.1 Node def id/uuid lookup (server)
 
-- [ ] `server/modules/nodeDef/repository/nodeDefRepository.ts`: `fetchNodeDefIdsAndUuids({ surveyId })` (`SELECT id, uuid FROM node_def`, draft and published rows alike: they share the id).
-- [ ] `server/modules/record/repository/nodeDefIdsCache.ts`: per survey `{ idByUuid, uuidById }`, loaded lazily. Node def ids never change and are never reused, so a cache entry is never wrong, only incomplete: on a uuid or id not found, reload the survey entry once; if still not found, keep the entry under the legacy key on write (uuid) and drop it on read. This works across server processes and threads without invalidation messages. Drop the survey entry when the survey is deleted.
+- [x] `server/modules/nodeDef/repository/nodeDefRepository.ts`: `fetchNodeDefIdsAndUuids({ surveyId })` (`SELECT id, uuid FROM node_def`, draft and published rows alike: they share the id).
+- [x] `server/modules/record/repository/nodeDefIdsCache.ts`: per survey `{ idByUuid, uuidById }`, loaded lazily. Node def ids never change and are never reused, so a cache entry is never wrong, only incomplete: on a uuid or id not found, reload the survey entry once; if still not found, keep the entry under the legacy key on write (uuid) and drop it on read. This works across server processes and threads without invalidation messages. Drop the survey entry when the survey is deleted.
 
 #### 1.2 Conversion functions (core, pure)
 
-- [ ] `core/record/_node/nodeMeta.ts`: `storedMetaKeyByMetaKey` (the table above), `toStoredMetaWithIds(meta, idByUuid)` (applies `toStoredMeta`, then moves every dictionary to its stored key with id keys) and `fromStoredMeta(meta, uuidById)` (the reverse, with the rules above). Return the same object when there is no dictionary, to keep reading all the nodes of a big record cheap.
-- [ ] `getStoredMetaKeysToDelete`: add the legacy dictionary keys, and the new keys of the dictionaries left empty.
-- [ ] Unit tests: conversion both ways, rows with legacy keys only, new keys only, both (legacy wins), unknown id, uuid not in the map, meta without dictionaries returned as is.
+- [x] `core/record/_node/nodeMeta.ts`: `storedMetaKeyByMetaKey` (the table above), `toStoredMetaWithIds(meta, idByUuid)` (applies `toStoredMeta`, then moves every dictionary to its stored key with id keys) and `fromStoredMeta(meta, uuidById)` (the reverse, with the rules above). Return the same object when there is no dictionary, to keep reading all the nodes of a big record cheap.
+- [x] `getStoredMetaKeysToDelete`: add the legacy dictionary keys, and the new keys of the dictionaries left empty.
+- [x] Unit tests: conversion both ways, rows with legacy keys only, new keys only, both (legacy wins), unknown id, uuid not in the map, meta without dictionaries returned as is.
 
 #### 1.3 Node repository writes
 
 All writes already go through `Node.toStoredMeta`: replace it with `toStoredMetaWithIds` in
 `server/modules/record/repository/nodeRepository.ts`:
 
-- [ ] `insertNode`, `insertNodesInBatch`, `updateNode` (merge `(meta - keysToDelete) || meta`), `updateNodes` (replaces the meta as a whole).
-- [ ] `insertNodesFromValues`: the values are built in `nodeCreationManager.insertNodesInBulk` with `Node.toStoredMeta`; move the meta conversion into the repository (it receives the nodes' meta, not the stored one).
-- [ ] Check with a grep that `toStoredMeta` is no longer called outside the repository.
+- [x] `insertNode`, `insertNodesInBatch`, `updateNode` (merge `(meta - keysToDelete) || meta`), `updateNodes` (replaces the meta as a whole).
+- [x] `insertNodesFromValues`: the values are built in `nodeCreationManager.insertNodesInBulk` with `Node.toStoredMeta`; move the meta conversion into the repository (it receives the nodes' meta, not the stored one).
+- [x] Check with a grep that `toStoredMeta` is no longer called outside the repository.
 
 #### 1.4 Node repository reads
 
-- [ ] `dbTransformCallback` / `createDbTransformCallbackCompacting`: take the survey's `uuidById` and convert `meta` with `fromStoredMeta`. Every fetch function already has `surveyId`: load the cache entry before running the query.
-- [ ] `RETURNING n.*` of the delete functions: same transform.
-- [ ] Raw selects that don't use `meta` (RDB `getNodeSelectQuery`, data views, validation report): no change; check that none reads the dictionaries.
+- [x] `dbTransformCallback` / `createDbTransformCallbackCompacting`: take the survey's `uuidById` and convert `meta` with `fromStoredMeta`. Every fetch function already has `surveyId`: load the cache entry before running the query.
+- [x] `RETURNING n.*` of the delete functions: same transform.
+- [x] Raw selects that don't use `meta` (RDB `getNodeSelectQuery`, data views, validation report): no change; check that none reads the dictionaries.
 
 #### 1.5 Data migration step (arena, survey data migration)
 
-- [ ] `server/modules/survey/service/dataMigration/surveyDataMigrationSteps.ts`: new step (next release version), `migrate` converting the stored dictionaries with one SQL `UPDATE` per survey, `migrateAfterCommit` running `NodeRepository.vacuumFullNodeTable` (as in 3.1.2). Sketch, for every legacy key / stored key pair:
+- [x] `server/modules/survey/service/dataMigration/surveyDataMigrationSteps.ts`: new step (next release version), `migrate` converting the stored dictionaries with one SQL `UPDATE` per survey, `migrateAfterCommit` running `NodeRepository.vacuumFullNodeTable` (as in 3.1.2). Sketch, for every legacy key / stored key pair:
 
   ```sql
   UPDATE node n
@@ -129,29 +129,48 @@ All writes already go through `Node.toStoredMeta`: replace it with `toStoredMeta
   (one statement converting the 6 dictionaries at once in the implementation), then remove the stored dictionaries
   left empty. About 4M rows on production (the entities with at least one dictionary), far fewer than the `h` removal.
 
-- [ ] Only rows with legacy keys are touched: the step can run again after a failure, and it converts the legacy keys written by an older server after a downgrade.
-- [ ] Update the migration steps unit tests (`039surveyDataMigrationSteps`, `040surveyDataMigrationJob`).
+- [x] Only rows with legacy keys are touched: the step can run again after a failure, and it converts the legacy keys written by an older server after a downgrade.
+- [x] Update the migration steps unit tests (`039surveyDataMigrationSteps`, `040surveyDataMigrationJob`).
 
 The step must ship in the **same release** as steps 1.1-1.4.
 
 #### 1.6 Down script (downgrade only)
 
-- [ ] `docs/node-meta-node-def-ids-down.sql`, linked from the release notes: the reverse `UPDATE` (stored keys back to legacy keys, ids to uuids joining `node_def` on `id`), to run on every survey schema before starting an older Arena version. Not run automatically.
+- [x] `docs/node-meta-node-def-ids-down.sql`, linked from the release notes: the reverse `UPDATE` (stored keys back to legacy keys, ids to uuids joining `node_def` on `id`), to run on every survey schema before starting an older Arena version. Not run automatically.
 
 #### 1.7 Tests
 
-- [ ] Integration: create a record with non-applicable / non-editable / non-visible / required children and children counts; check the raw `meta` in the db has only the new keys with ids, and the fetched nodes have the legacy keys with uuids.
-- [ ] Integration: rows with legacy keys (as before the migration) are read correctly, and converted (legacy keys removed) on the next update.
-- [ ] Integration: a row with both keys of a dictionary reads the legacy one.
-- [ ] Integration: the migration step converts the legacy keys, drops the entries of deleted node defs and removes the empty dictionaries; running it twice changes nothing.
+- [x] Integration: create a record with non-applicable / non-editable / non-visible / required children and children counts; check the raw `meta` in the db has only the new keys with ids, and the fetched nodes have the legacy keys with uuids.
+- [x] Integration: rows with legacy keys (as before the migration) are read correctly, and converted (legacy keys removed) on the next update.
+- [x] Integration: a row with both keys of a dictionary reads the legacy one.
+- [x] Integration: the migration step converts the legacy keys, drops the entries of deleted node defs and removes the empty dictionaries; running it twice changes nothing.
 - [ ] Integration: survey backup export then import into a new survey (different node def ids): the imported records have the same applicability.
 - [ ] Integration: Arena Mobile records import (legacy keys) is stored with the new keys.
-- [ ] Integration: the down script restores the legacy format.
+- [x] Integration: the down script restores the legacy format.
 - [ ] Manual: download a record to Arena Mobile, edit it there, upload it back; check relevance and the "required if" state in the web form.
 
 #### 1.8 Docs
 
-- [ ] `docs/record-editing.md` (or `architecture.md`): the stored meta format (new keys, node def ids), converted by the node repository.
+- [x] `docs/record-editing.md` (or `architecture.md`): the stored meta format (new keys, node def ids), converted by the node repository.
+
+### Implementation notes (part 1)
+
+Differences from the steps above, decided while implementing:
+
+- The conversion functions are in `core/record/_node/nodeMetaStorage.ts` (`toStoredMeta`, `toStoredMetaUpdate`
+  returning the stored meta and the keys to delete, `fromStoredMeta`), re-exported by `core/record/node.ts`.
+- On write, an entry whose node def uuid is still unknown after reloading the cache is dropped, not kept under the
+  legacy key: its node def is not in the survey any more, so the entry is ignored anyway. Uuids and ids still
+  unknown after a reload are remembered, so they don't cause a reload on every write.
+- On write, the entries having the default value (`true` for applicability, editability and visibility, `false` for
+  "required") are dropped too; the migration step drops them as well.
+- The conversion on read runs after the query (not inside the row transform), so that the cache can be reloaded
+  when an id is missing.
+- The migration step uses version 3.1.3, like the `hCode` repair step of PR #4931: whichever is merged second keeps
+  both steps under 3.1.3 if they ship in the same release.
+- The down script also stamps the converted surveys with version 3.1.2, so that upgrading again runs the step again.
+- Not covered by a dedicated integration test: survey backup export/import and Arena Mobile records import. Both
+  write through the same repository functions as the tested paths.
 
 ### Out of scope
 

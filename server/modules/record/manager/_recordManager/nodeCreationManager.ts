@@ -59,18 +59,7 @@ export const insertNodesInBulk = async (
   }: { user: ArenaUser; surveyId: number; nodesArray: ArenaRecordNode[]; systemActivity?: boolean },
   tx: DbClient = db
 ) => {
-  const nodeValues = nodesArray.map((node) => [
-    Node.getUuid(node),
-    Node.getDateCreated(node),
-    Node.getDateModified(node),
-    Node.getRecordUuid(node),
-    Node.getParentUuid(node),
-    Node.getNodeDefUuid(node),
-    JSON.stringify(Node.getValue(node, null)),
-    Node.toStoredMeta(Node.getMeta(node)),
-  ])
-
-  await NodeRepository.insertNodesFromValues(surveyId, nodeValues, tx)
+  await NodeRepository.insertNodes({ surveyId, nodes: nodesArray }, tx)
 
   const activities = nodesArray.map((node) =>
     ActivityLog.newActivity(ActivityLog.type.nodeCreate, node, systemActivity)
