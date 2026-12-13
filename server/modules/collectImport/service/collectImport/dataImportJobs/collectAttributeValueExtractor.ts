@@ -26,7 +26,7 @@ const extractTextValueAndMeta = (collectNode: CollectRecord.CollectNode, collect
   return value ? { value } : null
 }
 
-const findCategoryItemUuidAndCodeHierarchy = async ({
+const findCategoryItemUuid = async ({
   survey,
   categoryItemProvider,
   nodeDef,
@@ -42,15 +42,10 @@ const findCategoryItemUuidAndCodeHierarchy = async ({
   record: ArenaRecord
   parentNode: ArenaRecordNode
   client?: DbClient
-}) => {
-  const { itemUuid, hierarchyCode } = Survey.getCategoryItemUuidAndCodeHierarchy({
-    nodeDef,
-    code,
-    record,
-    parentNode,
-  })(survey)
+}): Promise<string | null> => {
+  const itemUuid = Survey.getCategoryItemUuidByCode({ nodeDef, code, record, parentNode })(survey)
   if (itemUuid) {
-    return { itemUuid, hierarchyCode }
+    return itemUuid
   }
   const parentCodeAttribute = Record.getParentCodeAttribute(survey, parentNode, nodeDef)(record)
   const parentItemUuid = parentCodeAttribute ? Node.getCategoryItemUuid(parentCodeAttribute) : null
@@ -63,9 +58,7 @@ const findCategoryItemUuidAndCodeHierarchy = async ({
     draft: true,
     client,
   })
-  return item
-    ? { itemUuid: item.uuid, hierarchyCode: CategoryItem.getCodesHierarchy(item) }
-    : { itemUuid: null, hierarchyCode: null }
+  return item ? CategoryItem.getUuid(item) : null
 }
 
 const extractCodeValueAndMeta =
@@ -76,7 +69,7 @@ const extractCodeValueAndMeta =
       return null
     }
     const parentNode = Record.getParentNode(node)(record)
-    const { itemUuid, hierarchyCode } = await findCategoryItemUuidAndCodeHierarchy({
+    const itemUuid = await findCategoryItemUuid({
       survey,
       categoryItemProvider,
       nodeDef,
@@ -88,6 +81,8 @@ const extractCodeValueAndMeta =
     if (!itemUuid) {
       return null
     }
+    // hCode holds the ancestor code attribute node uuids: used to find (and clear) the dependent codes
+    const hierarchyCode = Record.getAncestorCodeAttributes({ survey, parentNode, nodeDef })(record).map(Node.getUuid)
     return {
       value: Node.newNodeValueCode({ itemUuid }),
       meta: {

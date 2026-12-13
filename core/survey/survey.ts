@@ -338,7 +338,7 @@ export const { getTaxonomiesArray, getTaxonomyByName, getTaxonomyByUuid, assocTa
 // ====== Survey Reference data index
 // Category index
 export const {
-  getCategoryItemUuidAndCodeHierarchy,
+  getCategoryItemUuidByCode,
   getCategoryItemByUuid,
   getCategoryItemByHierarchicalCodes,
   getCategoryItemsInLevel,
