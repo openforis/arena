@@ -17,6 +17,7 @@ export const countUserAccessRequests = (client: DbClient = db): Promise<number> 
 const userAccessRequestsSelect = `
     SELECT 
       ar.*,
+      u.status AS user_status,
       acc.name AS accepted_by_name,
       acc.email AS accepted_by_email,
       t.props ->> 'name' AS template_name,

@@ -61,7 +61,9 @@ const Row = (props: RowProps) => {
         {invitedDateFormatted}
       </div>
       <div className="accepted-cell">
-        {User.hasAccepted(userListItem) && <AppIcon name="userCheck" size={16} />}
+        {User.hasAccepted(userListItem) && (
+          <AppIcon name="userCheck" size={16} title={i18n.t('usersView:registrationCompleted')} />
+        )}
         {User.isInvited(userListItem) && User.isInvitationExpired(userListItem) && (
           <Button
             className="icon-invitation-expired"

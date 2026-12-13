@@ -860,6 +860,7 @@ Pokušati ponovo?`,
     acceptedBy: 'Prihvatio',
     dateAccepted: 'Datum prihvatanja',
     createdSurvey: 'Kreirano istraživanje',
+    registrationComplete: 'Registracija završena',
     acceptRequest: {
       accept: 'Prihvati',
       acceptRequestAndCreateSurvey: 'Prihvati zahtjev i kreiraj istraživanje',

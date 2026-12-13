@@ -1,5 +1,4 @@
 export default {
-  accepted: 'Aceito',
   accessRequestDate: 'Data da solicitação de acesso',
   confirmUserWillBeSystemAdmin: 'O usuário será administrador do sistema. Continuar?',
   copyInvitationLink: 'Copiar link de convite para a área de transferência',
@@ -23,6 +22,8 @@ Copiar o link de redefinição de senha para a área de transferência?`,
   notAcceptedYet: 'Convite ainda não aceito',
   passwordResetLinkCopiedToClipboard: 'Link de redefinição de senha copiado para a área de transferência',
   passwordResetLink: 'Link de redefinição de senha',
+  registered: 'Registrado',
+  registrationCompleted: 'Registro concluído',
   signInMethods: {
     title: 'Métodos de início de sessão',
     password: 'Palavra-passe',

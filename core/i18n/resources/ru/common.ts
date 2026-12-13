@@ -900,6 +900,7 @@ export default {
     acceptedBy: 'Принято',
     dateAccepted: 'Дата принятия',
     createdSurvey: 'Созданный опрос',
+    registrationComplete: 'Регистрация завершена',
     acceptRequest: {
       accept: 'Принять',
       acceptRequestAndCreateSurvey: 'Принять запрос и создать опрос',

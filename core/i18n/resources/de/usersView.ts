@@ -1,5 +1,4 @@
 export default {
-  accepted: 'Akzeptiert',
   accessRequestDate: 'Datum der Zugriffsanfrage',
   confirmUserWillBeSystemAdmin: 'Der Benutzer wird Systemadministrator. Fortfahren?',
   copyInvitationLink: 'Einladungslink in die Zwischenablage kopieren',
@@ -23,6 +22,8 @@ Link zum Zurücksetzen des Passworts in die Zwischenablage kopieren?`,
   notAcceptedYet: 'Einladung noch nicht angenommen',
   passwordResetLinkCopiedToClipboard: 'Link zum Zurücksetzen des Passworts in die Zwischenablage kopiert',
   passwordResetLink: 'Link zum Zurücksetzen des Passworts',
+  registered: 'Registriert',
+  registrationCompleted: 'Registrierung abgeschlossen',
   signInMethods: {
     title: 'Anmeldemethoden',
     password: 'Passwort',

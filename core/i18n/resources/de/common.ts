@@ -831,6 +831,7 @@ Erneut versuchen?`,
     acceptedBy: 'Angenommen von',
     dateAccepted: 'Angenommen am',
     createdSurvey: 'Erstellte Erhebung',
+    registrationComplete: 'Registrierung abgeschlossen',
     acceptRequest: {
       accept: 'Annehmen',
       acceptRequestAndCreateSurvey: 'Anfrage annehmen und Erhebung erstellen',

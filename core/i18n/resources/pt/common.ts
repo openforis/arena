@@ -825,6 +825,7 @@ Para publicar sem atualizar os dados existentes, marque "Pular atualização de 
     acceptedBy: 'Aceito por',
     dateAccepted: 'Data de aceitação',
     createdSurvey: 'Inventário criado',
+    registrationComplete: 'Registro concluído',
     acceptRequest: {
       accept: 'Aceitar',
       acceptRequestAndCreateSurvey: 'Aceitar solicitação e criar inventário',

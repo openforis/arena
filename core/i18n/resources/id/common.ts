@@ -814,6 +814,7 @@ Coba lagi?`,
     acceptedBy: 'Diterima oleh',
     dateAccepted: 'Tanggal diterima',
     createdSurvey: 'Survei yang dibuat',
+    registrationComplete: 'Pendaftaran selesai',
     acceptRequest: {
       accept: 'Terima',
       acceptRequestAndCreateSurvey: 'Terima permintaan dan buat survei',

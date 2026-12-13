@@ -1,5 +1,4 @@
 export default {
-  accepted: 'Accepted',
   accessRequestDate: 'Access request date',
   confirmUserWillBeSystemAdmin: 'User will be a system administrator. Continue?',
   copyInvitationLink: 'Copy invitation link to clipboard',
@@ -23,6 +22,8 @@ Copy the reset password link to the clipboard?`,
   notAcceptedYet: 'Invitation not accepted yet',
   passwordResetLinkCopiedToClipboard: 'Password reset link copied to your clipboard',
   passwordResetLink: 'Password reset link',
+  registered: 'Registered',
+  registrationCompleted: 'Registration completed',
   signInMethods: {
     title: 'Sign-in methods',
     password: 'Password',
