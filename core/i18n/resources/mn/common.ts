@@ -827,6 +827,7 @@ export default {
     acceptedBy: 'Зөвшөөрсөн',
     dateAccepted: 'Зөвшөөрсөн огноо',
     createdSurvey: 'Үүсгэсэн судалгаа',
+    registrationComplete: 'Бүртгэл дууссан',
     acceptRequest: {
       accept: 'Хүлээн авах',
       acceptRequestAndCreateSurvey: 'Хүсэлтийг хүлээн авч судалгаа үүсгэх',

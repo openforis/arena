@@ -405,7 +405,7 @@ export const exportUserAccessRequestsIntoStream = async ({
     'template_name',
     'status',
     'date_created',
-    'user_registered',
+    'registration_complete',
     'accepted_by_name',
     'accepted_by_email',
     'date_accepted',
@@ -429,7 +429,7 @@ export const exportUserAccessRequestsIntoStream = async ({
     // format date_created
     date_created: DateUtils.formatDateTimeDefault(obj.date_created),
     status: obj.props?.[UserAccessRequest.keysPropsSystem.selfRegistered] ? selfRegisteredStatusExport : obj.status,
-    user_registered: obj.user_status === User.userStatus.ACCEPTED,
+    registration_complete: obj.user_status === User.userStatus.ACCEPTED,
     date_accepted:
       obj.status === UserAccessRequest.status.ACCEPTED && obj.date_modified
         ? DateUtils.formatDateTimeDefault(obj.date_modified)

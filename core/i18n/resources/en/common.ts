@@ -821,6 +821,7 @@ Try again?`,
     acceptedBy: 'Accepted by',
     dateAccepted: 'Date accepted',
     createdSurvey: 'Created survey',
+    registrationComplete: 'Registration complete',
     acceptRequest: {
       accept: 'Accept',
       acceptRequestAndCreateSurvey: 'Accept request and create survey',
