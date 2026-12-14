@@ -13,7 +13,7 @@ const RowHeader = () => {
       <div>{i18n.t('common.group')}</div>
       <div>{i18n.t('usersView:invitedBy')}</div>
       <div>{i18n.t('usersView:invitedDate')}</div>
-      <div>{i18n.t('usersView:accepted')}</div>
+      <div>{i18n.t('usersView:registered')}</div>
       <div>{i18n.t('usersView:lastLogin')}</div>
     </>
   )

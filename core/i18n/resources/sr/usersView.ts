@@ -1,5 +1,4 @@
 export default {
-  accepted: 'Prihvaćeno',
   accessRequestDate: 'Datum zahtjeva za pristup',
   confirmUserWillBeSystemAdmin: 'Korisnik će biti sistemski administrator. Nastaviti?',
   copyInvitationLink: 'Kopiraj link pozivnice u međuspremnik',
@@ -23,6 +22,8 @@ Kopirati link za ponovno postavljanje lozinke u međuspremnik?`,
   notAcceptedYet: 'Pozivnica još nije prihvaćena',
   passwordResetLinkCopiedToClipboard: 'Link za ponovno postavljanje lozinke je kopiran u međuspremnik',
   passwordResetLink: 'Link za ponovno postavljanje lozinke',
+  registered: 'Registrovan',
+  registrationCompleted: 'Registracija završena',
   signInMethods: {
     title: 'Načini prijave',
     password: 'Lozinka',
