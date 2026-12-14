@@ -155,6 +155,7 @@ export const TestId = {
   categoryDetails: {
     addLevelBtn: 'add-level-btn',
     categoryName: 'category-name',
+    importTemplateBtn: 'category-import-template-btn',
     level: (idx) => `level-${idx}`,
     levelAddItemBtn: (idx) => `level-${idx}-add-item-btn`,
     levelDeleteBtn: (idx) => `level-${idx}-delete-btn`,
@@ -492,7 +493,6 @@ export const TestId = {
     taxonomyName: 'taxonomy-name',
     taxonomyDescription: _withLang('taxonomy-description'),
     importTemplateBtn: 'taxonomy-import-template-btn',
-    importTemplateDownloadBtn: 'taxonomy-import-template-download-btn',
     taxaFilter: 'taxonomy-taxa-filter',
     uploadInput: 'taxonomy-upload-input',
   },

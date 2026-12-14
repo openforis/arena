@@ -1186,6 +1186,19 @@ $t(common.appNameFull)
   languagesEditor: {
     languages: 'Bahasa',
   },
+  importTemplate: {
+    download: 'Unduh',
+    fileFormat: 'Format file',
+    fileFormatInfo: 'Format tabel templat: CSV (file teks, nilai dipisahkan koma) atau Excel (.xlsx).',
+    fileFormats: {
+      csv: 'CSV',
+      xlsx: 'Excel',
+    },
+    templateType: 'Templat',
+    withImages: 'Sertakan gambar',
+    withImagesInfo:
+      'Mengunduh file ZIP berisi tabel dan folder gambar: tabel memiliki kolom gambar (nama file, jenis gambar, keterangan dan kredit), dengan gambar contoh.',
+  },
   taxonomy: {
     header: 'Taksonomi',
     createTaxonomy: {
@@ -1222,23 +1235,12 @@ $t(common.appNameFull)
         'Hanya menampilkan takson yang kode, famili, genus, nama ilmiah atau nama lokalnya berisi teks yang diketik (tidak peka huruf besar/kecil). Selama takson difilter, takson tidak dapat dipindahkan ke atas atau ke bawah: gunakan Posisi di formulir takson.',
       noTaxaMatchingFilter: 'Tidak ada takson yang cocok dengan filter',
       importTemplate: {
-        download: 'Unduh',
-        fileFormat: 'Format file',
-        fileFormatInfo: 'Format tabel templat: CSV (file teks, nilai dipisahkan koma) atau Excel (.xlsx).',
-        fileFormats: {
-          csv: 'CSV',
-          xlsx: 'Excel',
-        },
-        templateType: 'Templat',
         templateTypeInfo:
           'Spesifik: kolom taksonomi ini (bahasa lokal dan properti tambahannya). Generik: kolom contoh (sinonim, beberapa bahasa lokal dan properti tambahan) untuk disesuaikan dengan taksonomi apa pun.',
         templateTypes: {
           generic: 'Generik',
           specific: 'Spesifik untuk taksonomi ini',
         },
-        withImages: 'Sertakan gambar',
-        withImagesInfo:
-          'Mengunduh file ZIP berisi tabel dan folder gambar: tabel memiliki kolom gambar takson (nama file, jenis gambar, keterangan dan kredit), dengan gambar contoh.',
       },
       sortTaxa: 'Urutkan',
       sortTaxaBy: {
@@ -1339,6 +1341,15 @@ $t(common.appNameFull)
     viewerTitle: 'Gambar {{item}}',
   },
   categoryEdit: {
+    importTemplate: {
+      templateTypeInfo:
+        'Spesifik: kolom kategori ini (level, bahasa survei dan properti tambahannya). Generik: kolom contoh (tiga level dan beberapa properti tambahan) untuk disesuaikan dengan kategori apa pun. Data titik sampel: kolom contoh data titik sampel (tiga level dan koordinat lokasi), tanpa gambar.',
+      templateTypes: {
+        generic: 'Generik',
+        samplingPointData: 'Data titik sampel',
+        specific: 'Spesifik untuk kategori ini',
+      },
+    },
     header: 'Kategori',
     nameDuplicateNotSaved:
       'Nama "{{name}}" sudah digunakan oleh kategori lain, sehingga belum disimpan: ubah sebelum keluar dari editor.',
@@ -1451,8 +1462,6 @@ Properti tambahan '${locationItemExtraDefName}' akan ditambahkan ke item.`,
 - jika kategori '${samplingPointDataWhispCategoryName}' sudah ada, isinya akan diganti
 - analisis berjalan di latar belakang dan dapat memakan waktu beberapa menit, tergantung jumlah titik sampel`,
     },
-    templateFor_samplingPointDataImport_csv: 'Templat untuk impor Data Titik Sampel (CSV)',
-    templateFor_samplingPointDataImport_xlsx: 'Templat untuk impor Data Titik Sampel (Excel)',
   },
   extraProp: {
     label: 'Properti tambahan',

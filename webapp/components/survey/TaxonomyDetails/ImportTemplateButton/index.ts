@@ -1,1 +1,0 @@
-export { TaxonomyImportTemplateButton } from './TaxonomyImportTemplateButton'

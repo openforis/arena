@@ -1237,6 +1237,19 @@ $t(common.appNameFull)
   languagesEditor: {
     languages: 'Jezik(ci)',
   },
+  importTemplate: {
+    download: 'Preuzmi',
+    fileFormat: 'Format datoteke',
+    fileFormatInfo: 'Format tabele šablona: CSV (tekstualna datoteka, vrednosti odvojene zarezima) ili Excel (.xlsx).',
+    fileFormats: {
+      csv: 'CSV',
+      xlsx: 'Excel',
+    },
+    templateType: 'Šablon',
+    withImages: 'Uključi slike',
+    withImagesInfo:
+      'Preuzima ZIP datoteku sa tabelom i folderom slika: tabela dobija kolone slika (naziv datoteke, tip slike, opis i autor), sa primerima slika.',
+  },
   taxonomy: {
     header: 'Taksonomija',
     createTaxonomy: {
@@ -1273,24 +1286,12 @@ $t(common.appNameFull)
         'Prikazuje samo taksone čiji kod, familija, rod, naučni ili narodni naziv sadrži uneti tekst (bez razlikovanja velikih i malih slova). Dok su taksoni filtrirani ne mogu se pomerati gore ili dole: koristite Poziciju u obrascu taksona.',
       noTaxaMatchingFilter: 'Nema taksona koji odgovaraju filteru',
       importTemplate: {
-        download: 'Preuzmi',
-        fileFormat: 'Format datoteke',
-        fileFormatInfo:
-          'Format tabele šablona: CSV (tekstualna datoteka, vrednosti odvojene zarezima) ili Excel (.xlsx).',
-        fileFormats: {
-          csv: 'CSV',
-          xlsx: 'Excel',
-        },
-        templateType: 'Šablon',
         templateTypeInfo:
           'Specifičan: kolone ove taksonomije (njeni jezici narodnih naziva i dodatna svojstva). Generički: primeri kolona (sinonim, neki jezici narodnih naziva i dodatna svojstva) za prilagođavanje bilo kojoj taksonomiji.',
         templateTypes: {
           generic: 'Generički',
           specific: 'Specifičan za ovu taksonomiju',
         },
-        withImages: 'Uključi slike',
-        withImagesInfo:
-          'Preuzima ZIP datoteku sa tabelom i folderom slika: tabela dobija kolone slika taksona (naziv datoteke, tip slike, opis i autor), sa primerima slika.',
       },
       sortTaxa: 'Sortiraj',
       sortTaxaBy: {
@@ -1390,6 +1391,15 @@ Ažuriranih: {{updatedCategories}}`,
     viewerTitle: 'Slike: {{item}}',
   },
   categoryEdit: {
+    importTemplate: {
+      templateTypeInfo:
+        'Specifičan: kolone ove kategorije (njeni nivoi, jezici istraživanja i dodatna svojstva). Generički: primeri kolona (tri nivoa i neka dodatna svojstva) za prilagođavanje bilo kojoj kategoriji. Podaci tačaka uzorkovanja: primeri kolona podataka tačaka uzorkovanja (tri nivoa i koordinate lokacije), bez slika.',
+      templateTypes: {
+        generic: 'Generički',
+        samplingPointData: 'Podaci tačaka uzorkovanja',
+        specific: 'Specifičan za ovu kategoriju',
+      },
+    },
     header: 'Kategorija',
     nameDuplicateNotSaved:
       'Naziv "{{name}}" već koristi druga kategorija, pa nije sačuvan: promenite ga pre izlaska iz uređivača.',
@@ -1502,8 +1512,6 @@ Stavkama će biti dodato dodatno svojstvo '${locationItemExtraDefName}'.`,
 - ako kategorija '${samplingPointDataWhispCategoryName}' već postoji, njen sadržaj biće zamijenjen
 - analiza se izvršava u pozadini i može trajati nekoliko minuta, u zavisnosti od broja tačaka uzorka`,
     },
-    templateFor_samplingPointDataImport_csv: 'Šablon za uvoz podataka o tačkama uzorka (CSV)',
-    templateFor_samplingPointDataImport_xlsx: 'Šablon za uvoz podataka o tačkama uzorka (Excel)',
   },
   extraProp: {
     label: 'Dodatno svojstvo',

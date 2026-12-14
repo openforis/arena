@@ -1208,6 +1208,20 @@ $t(common.appNameFull)
   languagesEditor: {
     languages: 'Langue(s)',
   },
+  importTemplate: {
+    download: 'Télécharger',
+    fileFormat: 'Format de fichier',
+    fileFormatInfo:
+      'Format du tableau du modèle : CSV (fichier texte, valeurs séparées par des virgules) ou Excel (.xlsx).',
+    fileFormats: {
+      csv: 'CSV',
+      xlsx: 'Excel',
+    },
+    templateType: 'Modèle',
+    withImages: 'Inclure les images',
+    withImagesInfo:
+      'Télécharge un fichier ZIP avec le tableau et un dossier d’images : le tableau contient les colonnes des images (nom de fichier, type d’image, légende et crédit), avec des images d’exemple.',
+  },
   taxonomy: {
     header: 'Taxonomie',
     createTaxonomy: {
@@ -1244,24 +1258,12 @@ $t(common.appNameFull)
         'N’affiche que les taxons dont le code, la famille, le genre, le nom scientifique ou un nom vernaculaire contient le texte saisi (sans tenir compte des majuscules). Tant que les taxons sont filtrés, ils ne peuvent pas être déplacés vers le haut ou le bas : utilisez Position dans le formulaire du taxon.',
       noTaxaMatchingFilter: 'Aucun taxon ne correspond au filtre',
       importTemplate: {
-        download: 'Télécharger',
-        fileFormat: 'Format de fichier',
-        fileFormatInfo:
-          'Format du tableau du modèle : CSV (fichier texte, valeurs séparées par des virgules) ou Excel (.xlsx).',
-        fileFormats: {
-          csv: 'CSV',
-          xlsx: 'Excel',
-        },
-        templateType: 'Modèle',
         templateTypeInfo:
           'Spécifique : les colonnes de cette taxonomie (ses langues vernaculaires et propriétés supplémentaires). Générique : des colonnes d’exemple (synonyme, quelques langues vernaculaires et propriétés supplémentaires) à adapter à n’importe quelle taxonomie.',
         templateTypes: {
           generic: 'Générique',
           specific: 'Spécifique à cette taxonomie',
         },
-        withImages: 'Inclure les images',
-        withImagesInfo:
-          'Télécharge un fichier ZIP avec le tableau et un dossier d’images : le tableau contient les colonnes des images des taxons (nom de fichier, type d’image, légende et crédit), avec des images d’exemple.',
       },
       sortTaxa: 'Trier',
       sortTaxaBy: {
@@ -1362,6 +1364,15 @@ $t(common.appNameFull)
     viewerTitle: 'Images de {{item}}',
   },
   categoryEdit: {
+    importTemplate: {
+      templateTypeInfo:
+        'Spécifique : les colonnes de cette catégorie (ses niveaux, les langues de l’enquête et ses propriétés supplémentaires). Générique : des colonnes d’exemple (trois niveaux et quelques propriétés supplémentaires) à adapter à n’importe quelle catégorie. Données des points d’échantillonnage : des colonnes d’exemple des données des points d’échantillonnage (trois niveaux et les coordonnées de localisation), sans images.',
+      templateTypes: {
+        generic: 'Générique',
+        samplingPointData: 'Données des points d’échantillonnage',
+        specific: 'Spécifique à cette catégorie',
+      },
+    },
     header: 'Catégorie',
     nameDuplicateNotSaved:
       "Le nom « {{name}} » est déjà utilisé par une autre catégorie, il n'a donc pas été enregistré : modifiez-le avant de quitter l'éditeur.",
@@ -1476,9 +1487,6 @@ Une propriété supplémentaire '${locationItemExtraDefName}' sera ajoutée aux 
 - si la catégorie '${samplingPointDataWhispCategoryName}' existe déjà, son contenu sera remplacé
 - l'analyse s'exécute en arrière-plan et peut prendre plusieurs minutes, selon le nombre de points d'échantillonnage`,
     },
-    templateFor_samplingPointDataImport_csv: "Modèle pour l'importation de données de points d'échantillonnage (CSV)",
-    templateFor_samplingPointDataImport_xlsx:
-      "Modèle pour l'importation de données de points d'échantillonnage (Excel)",
   },
   extraProp: {
     label: 'Propriété supplémentaire',

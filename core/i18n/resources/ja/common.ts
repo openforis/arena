@@ -1186,6 +1186,19 @@ $t(common.appNameFull)
   languagesEditor: {
     languages: '言語',
   },
+  importTemplate: {
+    download: 'ダウンロード',
+    fileFormat: 'ファイル形式',
+    fileFormatInfo: 'テンプレートの表の形式：CSV（カンマ区切りのテキストファイル）または Excel（.xlsx）。',
+    fileFormats: {
+      csv: 'CSV',
+      xlsx: 'Excel',
+    },
+    templateType: 'テンプレート',
+    withImages: '画像を含める',
+    withImagesInfo:
+      '表と画像フォルダーを含む ZIP ファイルをダウンロードします：表には画像の列（ファイル名、画像の種類、キャプション、クレジット）と例の画像が含まれます。',
+  },
   taxonomy: {
     header: '分類体系',
     createTaxonomy: {
@@ -1222,23 +1235,12 @@ $t(common.appNameFull)
         'コード、科、属、学名または一般名に入力したテキストを含む分類群のみを表示します（大文字と小文字は区別しません）。フィルター中は分類群を上下に移動できません。分類群フォームの位置を使用してください。',
       noTaxaMatchingFilter: 'フィルターに一致する分類群はありません',
       importTemplate: {
-        download: 'ダウンロード',
-        fileFormat: 'ファイル形式',
-        fileFormatInfo: 'テンプレートの表の形式：CSV（カンマ区切りのテキストファイル）または Excel（.xlsx）。',
-        fileFormats: {
-          csv: 'CSV',
-          xlsx: 'Excel',
-        },
-        templateType: 'テンプレート',
         templateTypeInfo:
           '固有：この分類体系の列（一般名の言語と追加プロパティ）。汎用：任意の分類体系に合わせて調整できる例の列（シノニム、いくつかの一般名の言語と追加プロパティ）。',
         templateTypes: {
           generic: '汎用',
           specific: 'この分類体系に固有',
         },
-        withImages: '画像を含める',
-        withImagesInfo:
-          '表と画像フォルダーを含む ZIP ファイルをダウンロードします：表には分類群の画像の列（ファイル名、画像の種類、キャプション、クレジット）と例の画像が含まれます。',
       },
       sortTaxa: '並べ替え',
       sortTaxaBy: {
@@ -1338,6 +1340,15 @@ $t(common.appNameFull)
     viewerTitle: '{{item}} の画像',
   },
   categoryEdit: {
+    importTemplate: {
+      templateTypeInfo:
+        '固有：このカテゴリの列（レベル、調査の言語、追加プロパティ）。汎用：任意のカテゴリに合わせて調整できる例の列（3つのレベルといくつかの追加プロパティ）。サンプリングポイントデータ：サンプリングポイントデータの例の列（3つのレベルと位置座標）、画像なし。',
+      templateTypes: {
+        generic: '汎用',
+        samplingPointData: 'サンプリングポイントデータ',
+        specific: 'このカテゴリに固有',
+      },
+    },
     header: 'カテゴリ',
     nameDuplicateNotSaved:
       '名前「{{name}}」は別のカテゴリですでに使用されているため、保存されていません。エディターを閉じる前に変更してください。',
@@ -1451,8 +1462,6 @@ $t(common.cantUndoWarning)`,
 - カテゴリ'${samplingPointDataWhispCategoryName}'がすでに存在する場合、その内容は置き換えられます
 - 分析はバックグラウンドで実行され、抽出地点の数によっては数分かかる場合があります`,
     },
-    templateFor_samplingPointDataImport_csv: '抽出地点データインポート用テンプレート（CSV）',
-    templateFor_samplingPointDataImport_xlsx: '抽出地点データインポート用テンプレート（Excel）',
   },
   extraProp: {
     label: '追加プロパティ',

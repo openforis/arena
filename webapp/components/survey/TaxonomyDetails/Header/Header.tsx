@@ -1,3 +1,4 @@
+import { DataImportTemplateTypes } from '@core/dataImport'
 import * as StringUtils from '@core/stringUtils'
 import * as ItemImageUtils from '@core/survey/itemImage'
 import { isMetaItemNameDuplicate } from '@core/survey/metaItemNameValidator'
@@ -13,12 +14,21 @@ import { useSurvey, useSurveyId } from '@webapp/store/survey'
 import { useAuthCanEditSurvey } from '@webapp/store/user'
 import { TestId } from '@webapp/utils/testId'
 import { ExtraPropDefsEditorPanel } from '../../ExtraPropDefsEditor'
+import { ImportTemplateButton, ImportTemplateType } from '../../ImportTemplateButton'
 import { ItemImagesSettingsEditor } from '../../ItemImages'
 import { metaItemTypes, newNameDuplicateValidation } from '../../MetaItemCreateDialog'
 import { MetaItemEditorHeader } from '../../MetaItemEditorHeader'
-import { TaxonomyImportTemplateButton } from '../ImportTemplateButton'
 import { State } from '../store'
 import { VernacularLanguagesEditorPanel } from '../VernacularLanguagesEditorPanel'
+
+const importTemplateTypes: ImportTemplateType[] = [
+  DataImportTemplateTypes.specific,
+  DataImportTemplateTypes.generic,
+].map((templateType) => ({
+  key: templateType,
+  label: `taxonomy.edit.importTemplate.templateTypes.${templateType}`,
+  withImagesAvailable: true,
+}))
 
 type HeaderProps = {
   state: Record<string, any>
@@ -102,7 +112,18 @@ const Header = (props: HeaderProps) => {
                   onChange={([file]) => Actions.upload({ state, file })}
                   title="common.importFromExcelOrCSVFile"
                 />
-                <TaxonomyImportTemplateButton draft={canEdit} taxonomyUuid={taxonomyUuid} />
+                <ImportTemplateButton
+                  getRequestParams={({ fileFormat, templateType, withImages }) => ({
+                    draft: canEdit,
+                    fileFormat,
+                    templateType,
+                    withImages,
+                  })}
+                  href={`/api/survey/${surveyId}/taxonomies/${taxonomyUuid}/import-template/`}
+                  templateTypeInfo="taxonomy.edit.importTemplate.templateTypeInfo"
+                  templateTypes={importTemplateTypes}
+                  testId={TestId.taxonomyDetails.importTemplateBtn}
+                />
               </>
             )}
             <ButtonMenuExport
