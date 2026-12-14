@@ -1,6 +1,6 @@
 ############################################################
 
-ARG node_version=24.22.3
+ARG node_version=24.24.0
 
 FROM node:${node_version} AS base
 RUN apt-get update \
