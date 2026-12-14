@@ -121,7 +121,9 @@
 }
 
 .taxonomy__taxa-filter {
-  width: 22rem;
+  // wide enough for the placeholder (which lists the searched fields)
+  width: 45rem;
+  max-width: 100%;
 }
 
 .taxonomy .highlighted-text__match {
