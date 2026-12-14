@@ -1,18 +1,4 @@
 export default {
-  // Common
-  invalidEmail: 'Nevažeća e-mail adresa',
-  invalidField: '"{{field}}" nije važeće',
-  invalidNumber: 'Nevažeći broj',
-  invalidDate: 'Nevažeći datum',
-  minLengthNotRespected: 'Nije ispoštovana minimalna dužina od {{minLength}} karaktera',
-  nameDuplicate: 'Naziv je dupliran',
-  nameCannotBeKeyword: `Naziv "{{value}}" se ne može koristiti: to je rezervisana riječ`,
-  nameInvalid:
-    'Naziv "{{name}}" nije važeći: može imati najviše 40 karaktera, sadržati samo mala slova, brojeve i simbole "-" i "_", i mora počinjati slovom',
-  nameRequired: 'Naziv je obavezan',
-  requiredField: '{{field}} je obavezno',
-  rowsDuplicate: 'red: {{row}} duplirani red: {{duplicateRow}}',
-
   aggregateFunction: {
     expressionFunctionNotAllowed: `Funkcija "{{name}}" nije dozvoljena`,
     expressionInvalid: `"{{text}}" nije dozvoljeno u izrazu`,
@@ -21,13 +7,15 @@ export default {
     expressionUnknownColumn: `"{{name}}" nije kolona entiteta`,
     expressionUnterminatedQuote: 'Tekst pod navodnicima nije zatvoren',
   },
-
   analysis: {
     labelDefaultLangRequired: 'Oznaka na podrazumijevanom jeziku istraživanja je obavezna',
     analysisNodeDefsRequired: 'Obavezan je najmanje jedan izračunati atribut',
     nameDuplicate: 'Lanac obrade sa istim nazivom već postoji: {{name}}',
   },
-
+  category: {
+    samplingPointDataCategoryAlreadyExists:
+      'Kategorija podataka o tačkama uzorka već postoji u ovom istraživanju; može postojati samo jedna.',
+  },
   categoryEdit: {
     childrenEmpty: '$t(common.childrenEmpty)',
     childrenInvalid: 'Najmanje jedna podređena stavka nije važeća',
@@ -44,12 +32,6 @@ export default {
     levelsInvalid: 'Najmanje jedan nivo nije važeći',
     nameNotSpecified: 'Naziv kategorije nije naveden',
   },
-
-  category: {
-    samplingPointDataCategoryAlreadyExists:
-      'Kategorija podataka o tačkama uzorka već postoji u ovom istraživanju; može postojati samo jedna.',
-  },
-
   categoryImport: {
     cannotDeleteItemsOfPublishedCategory:
       'Nije moguće obrisati stavke objavljene kategorije. Stavke koje nedostaju u uvezenom fajlu: {{deletedItemCodes}}',
@@ -69,7 +51,6 @@ export default {
     uuidDuplicate:
       'Ova kategorija je već klonirana u ovo istraživanje (trenutni naziv: "{{name}}"). Ne može se ponovo klonirati.',
   },
-
   dataImport: {
     emptyFile: 'Fajl koji pokušavate da uvezete je prazan',
     emptyFileName: 'Prazan naziv fajla u koloni {{headers}}',
@@ -93,7 +74,6 @@ export default {
     recordNotEditable: 'Zapis sa ključevima "{{keyValues}}" nije moguće ažurirati: nemate dozvolu da ga uređujete',
     recordNotFound: 'Zapis sa ključevima "{{keyValues}}" nije pronađen',
   },
-
   expressions: {
     cannotGetChildOfAttribute: 'nije moguće dobiti podređeni čvor {{childName}} atributa {{parentName}}',
     cannotUseCurrentNode: 'nije moguće koristiti trenutni čvor {{name}} u ovom izrazu',
@@ -104,25 +84,37 @@ export default {
     unableToFindNodeParent: 'nije moguće pronaći nadređeni čvor: {{name}}',
     unableToFindNodeSibling: 'nije moguće pronaći srodni čvor: {{name}}',
   },
-
   extraPropEdit: {
     nameInvalid: 'Nevažeći naziv',
     nameRequired: 'Naziv je obavezan',
     dataTypeRequired: 'Tip podataka je obavezan',
     valueRequired: 'Vrijednost je obavezna',
   },
-
+  invalidDate: 'Nevažeći datum',
+  invalidEmail: 'Nevažeća e-mail adresa',
+  invalidField: '"{{field}}" nije važeće',
+  invalidNumber: 'Nevažeći broj',
+  itemImagesImport: {
+    fileNotFound: 'Datoteka slike nije pronađena u ZIP datoteci: {{fileName}}',
+    fileTooBig: 'Slika {{fileName}} je prevelika ({{size}}): najveća veličina je {{maxSize}}',
+    filesSpaceExceeded: 'Nema dovoljno prostora za datoteke istraživanja (slika {{fileName}})',
+    formatNotSupported: 'Format slike nije podržan ({{fileName}}): koristite JPEG, PNG ili WebP',
+    invalidPictureType: 'Nevažeći tip slike "{{pictureType}}" za sliku {{fileName}}',
+    tableFileNotFound: 'U korenskoj fascikli ZIP datoteke nije pronađena CSV ili Excel datoteka',
+    tooManyImages: 'Previše slika: dozvoljeno je najviše {{maxCount}}',
+  },
   message: {
     bodyRequired: 'Tekst poruke je obavezan',
     subjectRequired: 'Naslov je obavezan',
     notificationTypeRequired: 'Tip obavještenja je obavezan',
     targetsRequired: 'Obavezan je najmanje jedan primalac',
   },
-
-  nodeValueParser: {
-    attributeNotEditable: '"{{attributeName}}" se ne može uređivati (samo za čitanje ili izračunato).',
-    unsupportedType: '"{{attributeName}}": vrijednosti tipa {{type}} ne mogu se ovdje postaviti.',
-  },
+  minLengthNotRespected: 'Nije ispoštovana minimalna dužina od {{minLength}} karaktera',
+  nameCannotBeKeyword: `Naziv "{{value}}" se ne može koristiti: to je rezervisana riječ`,
+  nameDuplicate: 'Naziv je dupliran',
+  nameInvalid:
+    'Naziv "{{name}}" nije važeći: može imati najviše 40 karaktera, sadržati samo mala slova, brojeve i simbole "-" i "_", i mora počinjati slovom',
+  nameRequired: 'Naziv je obavezan',
   nodeDefEdit: {
     analysisParentEntityRequired: 'Entitet je obavezan',
     applyIfDuplicate: 'Uslov "$t(nodeDefEdit:expressionsProp.applyIf)" je dupliran',
@@ -163,7 +155,10 @@ export default {
     nameCannotBeRootKeyReservedWord:
       'Naziv "{{value}}" ne može se koristiti za ključni atribut ili atribut kvalifikatora korenskog entiteta: to je rezervisana reč',
   },
-
+  nodeValueParser: {
+    attributeNotEditable: '"{{attributeName}}" se ne može uređivati (samo za čitanje ili izračunato).',
+    unsupportedType: '"{{attributeName}}": vrijednosti tipa {{type}} ne mogu se ovdje postaviti.',
+  },
   record: {
     keyDuplicate: 'Duplirani ključ zapisa',
     entityKeyDuplicate: 'Duplirani ključ',
@@ -174,11 +169,22 @@ export default {
     valueInvalid: 'Nevažeća vrijednost',
     valueRequired: 'Obavezna vrijednost',
   },
-
   recordClone: {
     differentKeyAttributes: 'Ključni atributi se razlikuju u ciklusu {{cycleFrom}} i ciklusu {{cycleTo}}',
   },
-
+  requiredField: '{{field}} je obavezno',
+  rowsDuplicate: 'red: {{row}} duplirani red: {{duplicateRow}}',
+  surveyAreaOfInterest: {
+    fileRequired: 'Fajl je obavezan',
+    nameDuplicate: 'Već postoji drugo područje od interesa sa istim nazivom',
+    nameRequired: 'Naziv je obavezan',
+  },
+  surveyDocImage: {
+    documentPlaceRequired: 'Mjesto u dokumentu je obavezno',
+    fileRequired: 'Fajl je obavezan',
+    fileNameDuplicate: 'Već postoji drugi fajl sa istim nazivom',
+    labelsRequired: 'Obavezna je najmanje jedna oznaka',
+  },
   surveyInfoEdit: {
     langRequired: 'Jezik je obavezan',
     langInvalid: 'Kod jezika nije važeći: {{lang}}',
@@ -197,31 +203,15 @@ export default {
     fieldManualLinksInvalid: 'Link ka terenskom priručniku nije važeći',
     areaOfInterestInvalid: 'Područje od interesa mora biti poligon u GeoJSON formatu sa WGS84 koordinatama',
   },
-
-  surveyAreaOfInterest: {
-    fileRequired: 'Fajl je obavezan',
-    nameDuplicate: 'Već postoji drugo područje od interesa sa istim nazivom',
-    nameRequired: 'Naziv je obavezan',
+  surveyLabelsImport: {
+    invalidHeaders: 'Nevažeće kolone: {{invalidHeaders}}',
+    cannotFindNodeDef: "Nije moguće pronaći definiciju atributa ili entiteta sa nazivom '{{name}}'",
   },
-
   surveyPreloadedMapLayer: {
     fileRequired: 'Fajl je obavezan',
     fileNameDuplicate: 'Već postoji drugi fajl sa istim nazivom',
     labelsRequired: 'Obavezna je najmanje jedna oznaka',
   },
-
-  surveyDocImage: {
-    documentPlaceRequired: 'Mjesto u dokumentu je obavezno',
-    fileRequired: 'Fajl je obavezan',
-    fileNameDuplicate: 'Već postoji drugi fajl sa istim nazivom',
-    labelsRequired: 'Obavezna je najmanje jedna oznaka',
-  },
-
-  surveyLabelsImport: {
-    invalidHeaders: 'Nevažeće kolone: {{invalidHeaders}}',
-    cannotFindNodeDef: "Nije moguće pronaći definiciju atributa ili entiteta sa nazivom '{{name}}'",
-  },
-
   taxonomyEdit: {
     codeInUse: 'Šifru {{value}} već koristi drugi takson',
     codeReserved: 'Šifra {{value}} je rezervisana za unapred definisane taksone',
@@ -237,23 +227,11 @@ export default {
     taxaEmpty: 'Nema taksona',
     vernacularNamesDuplicate: `Duplirani narodni naziv '{{name}}' za jezik '{{lang}}'`,
   },
-
   taxonomyImport: {
     nameDuplicate: 'Taksonomija sa istim nazivom već postoji: {{name}}',
     uuidDuplicate:
       'Ova taksonomija je već klonirana u ovo istraživanje (trenutni naziv: "{{name}}"). Ne može se ponovo klonirati.',
   },
-
-  itemImagesImport: {
-    fileNotFound: 'Datoteka slike nije pronađena u ZIP datoteci: {{fileName}}',
-    fileTooBig: 'Slika {{fileName}} je prevelika ({{size}}): najveća veličina je {{maxSize}}',
-    filesSpaceExceeded: 'Nema dovoljno prostora za datoteke istraživanja (slika {{fileName}})',
-    formatNotSupported: 'Format slike nije podržan ({{fileName}}): koristite JPEG, PNG ili WebP',
-    invalidPictureType: 'Nevažeći tip slike "{{pictureType}}" za sliku {{fileName}}',
-    tableFileNotFound: 'U korenskoj fascikli ZIP datoteke nije pronađena CSV ili Excel datoteka',
-    tooManyImages: 'Previše slika: dozvoljeno je najviše {{maxCount}}',
-  },
-
   taxonomyImportJob: {
     duplicateExtraPropsColumns: 'Duplirane kolone dodatnih informacija: {{duplicateColumns}}',
     invalidExtraPropColumn:
@@ -262,7 +240,6 @@ export default {
     reservedScientificName:
       'Naučni naziv "{{scientificName}}" je rezervisan i ne može se koristiti; biće automatski dodat u taksonomiju.',
   },
-
   user: {
     emailDuplicate: 'Korisnik sa istom e-mail adresom već postoji',
     emailRequired: 'E-mail adresa je obavezna',
@@ -282,7 +259,10 @@ export default {
     passwordResetNotAllowedWithPendingInvitation: `Ponovno postavljanje lozinke nije dozvoljeno: korisnik je pozvan u istraživanje, ali pozivnica još nije prihvaćena`,
     twoFactorTokenRequired: 'Verifikacioni kod je obavezan',
   },
-
+  user2FADevice: {
+    nameDuplicate: 'Uređaj sa istim nazivom već postoji',
+    nameRequired: 'Naziv uređaja je obavezan',
+  },
   userAccessRequest: {
     countryRequired: 'Država je obavezna',
     emailRequired: '$t(validationErrors:user.emailRequired)',
@@ -300,7 +280,6 @@ export default {
     surveyNameAlreadyUsed: 'Istraživanje sa imenom {{surveyName}} već postoji: predložite drugo ime istraživanja',
     registrationNotAvailable: 'Registracija trenutno nije dostupna; pokušajte ponovo kasnije',
   },
-
   userAccessRequestAccept: {
     accessRequestAlreadyProcessed: 'Zahtjev za pristup korisnika je već obrađen',
     accessRequestNotFound: 'Zahtjev za pristup korisnika nije pronađen',
@@ -309,7 +288,6 @@ export default {
     roleRequired: 'Uloga je obavezna',
     surveyNameRequired: 'Naziv istraživanja je obavezan',
   },
-
   userGroupEdit: {
     nameDuplicate: 'Grupa sa istim nazivom već postoji: {{name}}',
     qualifiersInvalid: 'Jedan ili više kvalifikatora imaju nevažeći ili duplirani ključ',
@@ -317,22 +295,15 @@ export default {
     qualifierNameInvalid: 'Nevažeći naziv kvalifikatora',
     qualifierNameRequired: 'Naziv kvalifikatora je obavezan',
   },
-
+  userInvite: {
+    messageContainsLinks: 'Poruka pozivnice ne smije sadržati linkove',
+    messageTooLong: 'Poruka pozivnice je preduga (najviše {{maxLength}} karaktera)',
+  },
   userPasswordChange: {
     oldPasswordRequired: 'Stara lozinka je obavezna',
     oldPasswordWrong: 'Stara lozinka nije ispravna',
     newPasswordRequired: 'Nova lozinka je obavezna',
     confirmPasswordRequired: 'Potvrda lozinke je obavezna',
     confirmedPasswordNotMatching: 'Nova lozinka i potvrda lozinke se ne podudaraju',
-  },
-
-  userInvite: {
-    messageContainsLinks: 'Poruka pozivnice ne smije sadržati linkove',
-    messageTooLong: 'Poruka pozivnice je preduga (najviše {{maxLength}} karaktera)',
-  },
-
-  user2FADevice: {
-    nameDuplicate: 'Uređaj sa istim nazivom već postoji',
-    nameRequired: 'Naziv uređaja je obavezan',
   },
 }

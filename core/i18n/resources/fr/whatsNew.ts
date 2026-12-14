@@ -1,11 +1,6 @@
 export default {
-  title: 'Nouveautés dans Arena',
-  since: 'Depuis la version {{version}}',
-  experimental: 'Expérimental',
   dontShowAgain: 'Ne plus afficher',
-  showChangelog: 'Toutes les modifications et corrections (journal des modifications)',
-  slideCounter: '{{current}} sur {{total}}',
-  noItems: 'Aucune nouveauté à afficher.',
+  experimental: 'Expérimental',
   items: {
     itemImages: {
       title: 'Images des éléments de catégorie et des taxons',
@@ -214,4 +209,9 @@ Le trajet ne peut pas être modifié manuellement. L'option s'applique uniquemen
       description: `Utilisez une **expression** pour choisir les éléments de catégorie qui génèrent les lignes d'une entité multiple énumérée : par ex. \`unique(plot.land_use)\` crée une ligne uniquement pour les utilisations des terres présentes dans les parcelles.`,
     },
   },
+  noItems: 'Aucune nouveauté à afficher.',
+  showChangelog: 'Toutes les modifications et corrections (journal des modifications)',
+  since: 'Depuis la version {{version}}',
+  slideCounter: '{{current}} sur {{total}}',
+  title: 'Nouveautés dans Arena',
 }

@@ -17,10 +17,10 @@ export const RemoveFromSurveySection = (props: Props) => {
       description="usersView:profile.removeFromSurveyDescription"
       descriptionParams={{ survey: surveyName }}
       id="user-edit-remove"
-      title="userView.removeFromSurvey"
+      title="usersView:userView.removeFromSurvey"
     >
       <div className="user-edit-section__actions">
-        <ButtonDelete className="btn-remove-user" label="userView.removeFromSurvey" onClick={onRemove} />
+        <ButtonDelete className="btn-remove-user" label="usersView:userView.removeFromSurvey" onClick={onRemove} />
       </div>
     </UserEditSection>
   )

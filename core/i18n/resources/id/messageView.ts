@@ -23,15 +23,15 @@ Beberapa variabel placeholder juga tersedia:
     push_notification: 'Notifikasi Dalam Aplikasi',
   },
   preview: 'Pratinjau',
+  sendMessage: {
+    label: 'Kirim Pesan',
+    confirmTitle: 'Apakah Anda yakin ingin mengirim pesan ini?',
+  },
   severity: {
     label: 'Tingkat keparahan',
     info: 'Informasi',
     warning: 'Peringatan',
     critical: 'Kritis',
-  },
-  sendMessage: {
-    label: 'Kirim Pesan',
-    confirmTitle: 'Apakah Anda yakin ingin mengirim pesan ini?',
   },
   status: {
     label: 'Status',

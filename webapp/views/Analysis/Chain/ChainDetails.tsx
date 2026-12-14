@@ -92,7 +92,7 @@ const ChainDetails = () => {
   // prevent page unload if label is not specified or name is a duplicate (not saved) and chain is not deleted
   useOnPageUnload({
     active: labelMissing || (nameDuplicate && !chain?.isDeleted),
-    confirmMessageKey: 'chainView.errorNoLabel',
+    confirmMessageKey: 'analysis:chainView.errorNoLabel',
   })
 
   // chain has no description, no sampling design and no analysis attribute defined yet
@@ -134,12 +134,12 @@ const ChainDetails = () => {
         <TabBar
           tabs={[
             {
-              label: 'chainView.basic',
+              label: 'analysis:chainView.basic',
               component: ChainBasicProps,
               props: { updateChain, nameDuplicate },
             },
             {
-              label: 'chainView.samplingDesign',
+              label: 'analysis:chainView.samplingDesign',
               component: ChainSamplingDesignProps,
               props: { updateChain },
             },

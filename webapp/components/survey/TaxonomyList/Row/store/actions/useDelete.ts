@@ -22,12 +22,12 @@ export const useDelete = () => {
       const taxonomyUuid = Taxonomy.getUuid(taxonomy)
 
       if (!A.isEmpty(Survey.getNodeDefsByTaxonomyUuid(taxonomyUuid)(survey))) {
-        dispatch(NotificationActions.notifyInfo({ key: 'taxonomy.cantBeDeleted' }))
+        dispatch(NotificationActions.notifyInfo({ key: 'taxonomy:cantBeDeleted' }))
       } else {
         const taxonomyName = Taxonomy.getName(taxonomy) || i18n.t('common.undefinedName')
         dispatch(
           DialogConfirmActions.showDialogConfirm({
-            key: 'taxonomy.confirmDelete',
+            key: 'taxonomy:confirmDelete',
             params: { taxonomyName },
             onOk: async () => {
               await axios.delete(`/api/survey/${surveyId}/taxonomies/${taxonomyUuid}`)

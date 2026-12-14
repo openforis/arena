@@ -122,7 +122,7 @@ export type PlainConflictReason =
   | 'refMissing'
   | 'itemMissing'
 
-// a full i18n key (e.g. "aiAssistant.issues.refEditDisabled", "validationErrors:nodeDefEdit.defaultValuesInvalid"):
+// a full i18n key (e.g. "aiAssistant:issues.refEditDisabled", "validationErrors:nodeDefEdit.defaultValuesInvalid"):
 // the designer's rules no longer allow the operation; its interpolation values are in `params`
 export type I18nKeyConflictReason = `${string}.${string}` | `${string}:${string}`
 
@@ -130,7 +130,7 @@ export type ConflictReason = PlainConflictReason | I18nKeyConflictReason
 
 // the namespaces of the keys that conflicts and results carry: the assistant's own sentences, the designer's
 // validation messages and the server's errors
-const I18N_KEY_REASON_PATTERN = /^(aiAssistant\.|validationErrors:|appErrors:)/
+const I18N_KEY_REASON_PATTERN = /^(aiAssistant:|validationErrors:|appErrors:)/
 
 /**
  * Tells whether a conflict reason or result message is an i18n key to translate with its params. The plain reasons

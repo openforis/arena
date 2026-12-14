@@ -102,7 +102,7 @@ const BinaryOperand = (props: BinaryOperandProps) => {
         onChange={onOperandTypeChange}
         items={applicableOperandExpressionTypes.map((expressionType) => {
           const acronym = expressionTypeAcronymByType[expressionType]
-          const label = `expressionEditor.${acronym}`
+          const label = `expressionEditor:${acronym}`
           return { key: expressionType, label }
         })}
       />

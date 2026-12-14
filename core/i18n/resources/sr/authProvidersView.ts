@@ -1,48 +1,4 @@
 export default {
-  title: 'Provajderi za prijavu',
-  subtitle:
-    'Spoljne opcije prijave prikazane na stranici za prijavu, ovim redoslijedom. Korisnici se mogu prijaviti i e-mail adresom i lozinkom.',
-  addProvider: 'Dodaj provajdera',
-  continue: 'Nastavi',
-  encryptionKeyMissing:
-    'Ključ za šifrovanje tajni klijenata nije konfigurisan: postavite AUTH_PROVIDER_SECRET_ENCRYPTION_KEY (64 heksadecimalna znaka) na serveru i ponovo pokrenite Arenu da biste dodali provajdere.',
-  empty: {
-    title: 'Još nema provajdera za prijavu',
-    description:
-      'Omogućite korisnicima da se prijave putem Google, Microsoft ili jedinstvene prijave (SSO) vaše organizacije, pored e-mail adrese i lozinke.',
-  },
-  columns: {
-    provider: 'Provajder',
-    type: 'Tip',
-    status: 'Status',
-    loginPage: 'Stranica za prijavu',
-    linkedUsers: 'Povezani korisnici',
-    actions: 'Radnje',
-  },
-  passwordAlwaysAvailable:
-    'Prijava e-mail adresom i lozinkom je uvijek dostupna. Izmjene stižu do svake instance servera u roku od jednog minuta.',
-  status: {
-    enabled: 'Omogućen',
-    disabled: 'Onemogućen',
-  },
-  source: {
-    env: 'konfiguracija servera',
-  },
-  types: {
-    google: 'Google',
-    microsoft: 'Microsoft',
-    oidc: 'OpenID Connect',
-  },
-  loginPage: {
-    shown: 'Prikazan',
-    directLinkOnly: 'Samo direktan link',
-  },
-  moveUp: 'Pomjeri gore',
-  moveDown: 'Pomjeri dolje',
-  enable: 'Omogući',
-  disable: 'Onemogući',
-  deleteConfirm:
-    'Obrisati provajdera za prijavu "{{provider}}"? Veze njegovih {{linkedUsersCount}} korisnika biće uklonjene (da biste zaustavili prijave, a zadržali veze, onemogućite ga).\n\nKorisnici koji ostaju bez ijednog načina prijave (dobiće e-poruku sa objašnjenjem kako da postave lozinku): {{usersWithoutOtherMethod}}',
   addDialog: {
     description: 'Izaberite vrstu provajdera. Oznaku i ikonu možete promijeniti kasnije.',
     typeDescription: {
@@ -52,6 +8,27 @@ export default {
     },
     notSupportedYet: 'Facebook, GitHub i Apple još nisu podržani.',
   },
+  addProvider: 'Dodaj provajdera',
+  columns: {
+    provider: 'Provajder',
+    type: 'Tip',
+    status: 'Status',
+    loginPage: 'Stranica za prijavu',
+    linkedUsers: 'Povezani korisnici',
+    actions: 'Radnje',
+  },
+  continue: 'Nastavi',
+  deleteConfirm:
+    'Obrisati provajdera za prijavu "{{provider}}"? Veze njegovih {{linkedUsersCount}} korisnika biće uklonjene (da biste zaustavili prijave, a zadržali veze, onemogućite ga).\n\nKorisnici koji ostaju bez ijednog načina prijave (dobiće e-poruku sa objašnjenjem kako da postave lozinku): {{usersWithoutOtherMethod}}',
+  disable: 'Onemogući',
+  empty: {
+    title: 'Još nema provajdera za prijavu',
+    description:
+      'Omogućite korisnicima da se prijave putem Google, Microsoft ili jedinstvene prijave (SSO) vaše organizacije, pored e-mail adrese i lozinke.',
+  },
+  enable: 'Omogući',
+  encryptionKeyMissing:
+    'Ključ za šifrovanje tajni klijenata nije konfigurisan: postavite AUTH_PROVIDER_SECRET_ENCRYPTION_KEY (64 heksadecimalna znaka) na serveru i ponovo pokrenite Arenu da biste dodali provajdere.',
   form: {
     errors: 'Nije moguće sačuvati provajdera: {{errors}}',
     newTitle: 'Novi {{type}} provajder',
@@ -129,6 +106,23 @@ export default {
     testConnectionOk: 'Veza je u redu: učitano {{keysCount}} ključeva za potpisivanje za {{durationMs}} ms.',
     testConnectionFailed: 'Veza nije uspjela: {{error}}',
   },
+  loginPage: {
+    shown: 'Prikazan',
+    directLinkOnly: 'Samo direktan link',
+  },
+  moveDown: 'Pomjeri dolje',
+  moveUp: 'Pomjeri gore',
+  passwordAlwaysAvailable:
+    'Prijava e-mail adresom i lozinkom je uvijek dostupna. Izmjene stižu do svake instance servera u roku od jednog minuta.',
+  source: {
+    env: 'konfiguracija servera',
+  },
+  status: {
+    enabled: 'Omogućen',
+    disabled: 'Onemogućen',
+  },
+  subtitle:
+    'Spoljne opcije prijave prikazane na stranici za prijavu, ovim redoslijedom. Korisnici se mogu prijaviti i e-mail adresom i lozinkom.',
   testResult: {
     title: 'Rezultat testa prijave',
     success: 'Prijava je uspjela: ID token je validiran. Niko nije prijavljen i ništa nije izmijenjeno.',
@@ -142,5 +136,11 @@ export default {
     outcome: 'Pri prijavi',
     alreadyLinked: 'Već povezan: korisnik bi bio prijavljen.',
     wouldLink: 'Nalog bi bio povezan sa korisnikom po e-mail adresi.',
+  },
+  title: 'Provajderi za prijavu',
+  types: {
+    google: 'Google',
+    microsoft: 'Microsoft',
+    oidc: 'OpenID Connect',
   },
 }

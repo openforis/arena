@@ -44,21 +44,21 @@ export const VernacularNamesEditor = (props: VernacularNamesEditorProps) => {
           />
           {!readOnly && item.published && (
             // disabled buttons get no mouse events: the tooltip is on a wrapper
-            <TooltipNew title="taxonomy.edit.taxonEditor.vernacularNamePublished">
+            <TooltipNew title="taxonomy:edit.taxonEditor.vernacularNamePublished">
               <span className="taxon-editor__vernacular-name-delete-disabled">
                 <ButtonIconDelete disabled />
               </span>
             </TooltipNew>
           )}
           {!readOnly && !item.published && (
-            <ButtonIconDelete onClick={onDelete(item.key)} title="taxonomy.edit.taxonEditor.deleteVernacularName" />
+            <ButtonIconDelete onClick={onDelete(item.key)} title="taxonomy:edit.taxonEditor.deleteVernacularName" />
           )}
         </div>
       ))}
       {!readOnly && (
         <ButtonIconAdd
           className="taxon-editor__vernacular-name-add"
-          label="taxonomy.edit.taxonEditor.addVernacularName"
+          label="taxonomy:edit.taxonEditor.addVernacularName"
           onClick={onAdd}
           showLabel
           size="small"

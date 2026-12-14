@@ -39,7 +39,7 @@ export const isHiddenToolPart = (part: ConversationToolPart): boolean => part.to
  * @param {AiTranslate} t - Translator (returns the key when missing).
  */
 export const getToolRowLabel = (part: ConversationToolPart, t: AiTranslate): string => {
-  const key = `aiAssistant.tools.${part.toolName}`
+  const key = `aiAssistant:tools.${part.toolName}`
   // the output completes the input: a batch tool of the model gives the language name in its result
   const params = { ...toLabelParams(part.output), ...toLabelParams(part.input) }
   // a long tool says what it is doing while it runs ("Translating…"), when it has such a label
@@ -47,7 +47,7 @@ export const getToolRowLabel = (part: ConversationToolPart, t: AiTranslate): str
   const runningLabel = part.state === 'running' ? t(runningKey, params) : runningKey
   if (runningLabel !== runningKey) return runningLabel
   const label = t(key, params)
-  return label === key ? t('aiAssistant.tools.default') : label
+  return label === key ? t('aiAssistant:tools.default') : label
 }
 
 /**

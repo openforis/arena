@@ -12,7 +12,7 @@ import {
 import { pickArea } from '@webapp/components/ai/Assistant/assistantAreas'
 
 const available = { status: 'available' } as any
-const noEngine = { status: 'noEngine', reasonKeys: ['aiEngine.unavailable.notAvailable'] } as any
+const noEngine = { status: 'noEngine', reasonKeys: ['ai:engine.unavailable.notAvailable'] } as any
 
 describe('analysis routes', () => {
   test('explorer and dashboard', () => {
@@ -43,7 +43,7 @@ describe('area status', () => {
     expect(getAnalysisAreaStatus({ surveyOpen: true, canUseExplorer: true, availability: noEngine })).toEqual({
       area: 'analysis',
       status: 'unavailable',
-      reasonKeys: ['aiEngine.unavailable.notAvailable'],
+      reasonKeys: ['ai:engine.unavailable.notAvailable'],
     })
     expect(
       getAnalysisAreaStatus({
@@ -51,7 +51,7 @@ describe('area status', () => {
         canUseExplorer: true,
         availability: { status: 'policyBlocked' } as any,
       })
-    ).toEqual({ area: 'analysis', status: 'unavailable', reasonKeys: ['aiAssistant.unavailable.policy'] })
+    ).toEqual({ area: 'analysis', status: 'unavailable', reasonKeys: ['aiAssistant:unavailable.policy'] })
   })
 
   test('pickArea prefers analysis on analysis routes only where the preferred area applies', () => {
@@ -189,7 +189,7 @@ describe('analysis status keeps the engine availability (F5)', () => {
   test('an unavailable engine status carries engineAvailability for the panel actions', () => {
     const availability = {
       status: 'noEngine',
-      reasonKeys: ['aiEngine.unavailable.notAvailable'],
+      reasonKeys: ['ai:engine.unavailable.notAvailable'],
       reasons: [],
     } as any
     const status = getAnalysisAreaStatus({ surveyOpen: true, canUseExplorer: true, availability })

@@ -2,11 +2,11 @@ import { diffWithDefaultLanguage, flattenTexts, getPath, LANGUAGES, RESOURCES } 
 
 // every AI text group (namespace first): each language has the keys and the placeholders of en
 const GROUPS = [
-  'common.aiAssistant',
-  'common.aiBatch',
-  'common.aiCleaning',
-  'common.aiPolicy',
-  'common.aiDataLocation',
+  'aiAssistant',
+  'ai.batch',
+  'ai.cleaning',
+  'ai.policy',
+  'ai.dataLocation',
   'homeView.surveyInfo.aiPolicy',
   'userAiSettings',
   'aiSuggestions',

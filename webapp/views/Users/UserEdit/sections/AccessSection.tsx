@@ -95,7 +95,7 @@ export const AccessSection = (props: Props) => {
           </UserEditSectionRow>
         )}
         {visibility.maxSurveys && (
-          <UserEditSectionRow title="userView.maxSurveysUserCanCreate">
+          <UserEditSectionRow title="usersView:userView.maxSurveysUserCanCreate">
             <Input
               className="max-surveys-input"
               numberFormat={NumberFormats.integer({ allowNegative: false, allowZero: false, maxLength: 3 })}

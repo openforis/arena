@@ -1,10 +1,10 @@
-import en from '@core/i18n/resources/en/common'
-import es from '@core/i18n/resources/es/common'
-import fr from '@core/i18n/resources/fr/common'
-import ja from '@core/i18n/resources/ja/common'
-import mn from '@core/i18n/resources/mn/common'
-import pt from '@core/i18n/resources/pt/common'
-import ru from '@core/i18n/resources/ru/common'
+import en from '@core/i18n/resources/en/map'
+import es from '@core/i18n/resources/es/map'
+import fr from '@core/i18n/resources/fr/map'
+import ja from '@core/i18n/resources/ja/map'
+import mn from '@core/i18n/resources/mn/map'
+import pt from '@core/i18n/resources/pt/map'
+import ru from '@core/i18n/resources/ru/map'
 
 type Resources = { mapWorkspace: { measure: Record<string, any> } }
 

@@ -28,12 +28,12 @@ export const useUploadMapFile = (): ((file: File) => Promise<void>) => {
       if (!kind) {
         // app notifications render outside the workspace: invisible in full screen
         exitFullScreen()
-        notifyWarning({ key: 'mapWorkspace.upload.unsupported' })
+        notifyWarning({ key: 'map:mapWorkspace.upload.unsupported' })
         return
       }
       if (isUploadTooLarge(file.size)) {
         exitFullScreen()
-        notifyWarning({ key: 'mapWorkspace.upload.tooLarge', params: { maxSize: MAX_UPLOAD_SIZE_MB } })
+        notifyWarning({ key: 'map:mapWorkspace.upload.tooLarge', params: { maxSize: MAX_UPLOAD_SIZE_MB } })
         return
       }
       try {
@@ -54,7 +54,7 @@ export const useUploadMapFile = (): ((file: File) => Promise<void>) => {
       } catch (error) {
         const details = getReadErrorDetails(error)
         exitFullScreen()
-        notifyError({ key: 'mapWorkspace.upload.error', params: { details } })
+        notifyError({ key: 'map:mapWorkspace.upload.error', params: { details } })
       }
     },
     [addOverlay, map, notifyError, notifyWarning]

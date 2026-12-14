@@ -168,7 +168,7 @@ describe('getAiEngineFeatureAvailability', () => {
     const result = availability({ capabilities: capabilities('local:gone') })
     expect(result.status).toBe('noEngine')
     expect(result.reasons).toEqual(['missingOnThisBrowser'])
-    expect(result.reasonKeys).toEqual(['aiEngine.unavailable.missingOnThisBrowser'])
+    expect(result.reasonKeys).toEqual(['ai:engine.unavailable.missingOnThisBrowser'])
     expect(result.location).toEqual(NO_DATA_LOCATION)
   })
 
@@ -177,16 +177,16 @@ describe('getAiEngineFeatureAvailability', () => {
     const result = availability({ effective: off })
     expect(result.status).toBe('policyBlocked')
     expect(result.reasons).toEqual(['policyForbids'])
-    expect(result.reasonKeys).toEqual(['aiPolicy.blocked.schema.off'])
+    expect(result.reasonKeys).toEqual(['ai:policy.blocked.schema.off'])
     const help = availability({ effective: off, surveyScoped: false })
-    expect(help.reasonKeys).toEqual(['aiPolicy.blockedByInstance.schema'])
+    expect(help.reasonKeys).toEqual(['ai:policy.blockedByInstance.schema'])
     expect(help.surveyScoped).toBe(false)
   })
 })
 
 describe('helpers', () => {
   test('reason keys and actions', () => {
-    expect(getAiUnavailableReasonKey('notAvailable')).toBe('aiEngine.unavailable.notAvailable')
+    expect(getAiUnavailableReasonKey('notAvailable')).toBe('ai:engine.unavailable.notAvailable')
     expect(REASONS.map(getAiUnavailableReasonActions)).toEqual([
       ['changePolicy'],
       ['retry', 'openSettings'],
@@ -210,9 +210,9 @@ describe('helpers', () => {
   test("the location text names the organisation server's host", () => {
     const location = { hostingClass: 'orgHosted', provider: null, model: null } as const
     expect(getAiDataLocationText({ location: { ...location, engine: '10.0.0.5:8000' }, t })).toBe(
-      'aiDataLocation.orgHostedWithEngine{"engine":"10.0.0.5:8000"}'
+      'ai:dataLocation.orgHostedWithEngine{"engine":"10.0.0.5:8000"}'
     )
-    expect(getAiDataLocationText({ location, t })).toBe('aiDataLocation.orgHosted')
+    expect(getAiDataLocationText({ location, t })).toBe('ai:dataLocation.orgHosted')
   })
 })
 
@@ -220,17 +220,17 @@ const resources = RESOURCES
 
 describe('engine strings', () => {
   test.each(LANGUAGES)('%s has every aiEngine key of en, and orgHostedWithEngine', (lang) => {
-    const { common } = resources[lang]
-    expect(leafPaths(common.aiEngine)).toEqual(leafPaths(resources.en.common.aiEngine))
-    expect(common.aiDataLocation.orgHostedWithEngine).toContain('{{engine}}')
+    const { ai } = resources[lang]
+    expect(leafPaths(ai.engine)).toEqual(leafPaths(resources.en.ai.engine))
+    expect(ai.dataLocation.orgHostedWithEngine).toContain('{{engine}}')
   })
 
   test.each(CYRILLIC_LANGUAGES)('%s texts are in Cyrillic', (lang) => {
-    expect(resources[lang].common.aiEngine.unavailable.missingOnThisBrowser).toMatch(CYRILLIC)
+    expect(resources[lang].ai.engine.unavailable.missingOnThisBrowser).toMatch(CYRILLIC)
   })
 
   test('every reason and action has an English text', () => {
-    const { aiEngine } = resources.en.common
+    const aiEngine = resources.en.ai.engine
     for (const reason of REASONS) {
       expect(typeof aiEngine.unavailable[reason]).toBe('string')
       for (const action of getAiUnavailableReasonActions(reason)) {

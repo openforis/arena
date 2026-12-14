@@ -22,6 +22,55 @@ export default {
       scatter: '散布図',
     },
   },
+  dataExplorerView: {
+    customAggregateFunction: {
+      confirmDelete: 'このカスタム集計関数を削除しますか？',
+      sqlExpression: 'SQL式',
+    },
+    editRecord: '記録を編集',
+  },
+  dataExport: {
+    source: {
+      label: 'ソース',
+      allRecords: 'すべての記録',
+      filteredRecords: '絞り込んだ記録のみ',
+      selectedRecord: '選択した記録のみ',
+      selectedRecord_other: '選択した{{count}}件の記録のみ',
+    },
+    title: 'データをエクスポート',
+  },
+  dataMatrixExport: {
+    intro: `**{{entity}}** のデータを次のような表としてエクスポートします：
+
+- 行属性の異なる値ごとに1つの**行**（例：種と階層の組み合わせごと）
+- レコードごとに1つの**列**（キー（{{keys}}）で名前付け）
+- セルには値属性の値（例：被度）
+
+これは Turboveg、Juice、Synbiosys などの植生解析ツールで使用される形式です。`,
+    layout: {
+      dataMatrix: 'データマトリクス',
+      info: '表：データエクスプローラーに表示される行と列。データマトリクス：種（または他の属性）ごとに1行、レコードごとに1列。Turboveg などの植生解析ツールで必要な形式です。',
+      label: 'エクスポート形式',
+      table: '表',
+    },
+    preview: 'プレビュー',
+    previewRecord: 'レコード {{number}} の{{keys}}',
+    recordKeys: 'レコード列の名前に使用するキー属性',
+    recordKeysInfo:
+      '各レコードが1つの列になり、列名は選択したキー属性の値から作られます（例：プロット番号のみ）。既定では、データエクスプローラーで選択したキー属性が使用され、選択されていない場合はすべてのキー属性が使用されます。少なくとも1つ必要です。',
+    recordsAll:
+      'すべてのレコードのデータがエクスポートされます。一部のみをエクスポートするには、データエクスプローラーでフィルターを設定してください。',
+    recordsFiltered: 'データエクスプローラーの現在のフィルターに一致するデータのみがエクスポートされます。',
+    rowAttribute: '行（分類群属性の名前、例：種）',
+    rowAttributeInfo:
+      'この属性の異なる値ごとに表の1行になります。未掲載の分類群はすべて同じコードを持つため、分類群属性は学名でエクスポートされます。',
+    secondRowAttribute: '2番目の行属性、任意（例：階層）',
+    secondRowAttributeInfo:
+      '同じ種が1つのレコードに複数回現れる場合（例：異なる階層）に使用します。組み合わせごとに別の行になります。',
+    valueAttribute: '値（例：被度）',
+    valueAttributeInfo:
+      'セルに表示される値です。コード属性はラベルではなくコードでエクスポートされます。1つのレコードで同じ行が異なる値で複数回現れる場合、セルにはすべての値が含まれます。',
+  },
   dataQuery: {
     aggregateFunctionsOf: '{{name}} の集計関数',
     ai: {
@@ -57,10 +106,33 @@ export default {
     total: '合計',
     viewOptions: '表示',
   },
+  dataVis: {
+    errorLoadingData: 'データの読み込み中にエラーが発生しました',
+    noData: 'このクエリではデータが見つかりませんでした',
+    noSelection: '左側のパネルから選択するか、「クエリを管理」から既存のクエリを選択してください',
+  },
   editSelectedRecord: '選択した記録を編集',
-  filterAttributeTypes: '属性の種類で絞り込み',
   filterAttributes: '属性を絞り込み',
+  filterAttributeTypes: '属性の種類で絞り込み',
   filterMessages: 'メッセージを絞り込み',
+  filterRecords: {
+    buttonTitle: '記録を絞り込み',
+    expressionEditorHeader: '記録を絞り込む式',
+  },
+  invalidRecord: '無効な記録',
+  mapView: {
+    layersControl: {
+      areasOfInterest: '関心領域',
+      baseLayers: 'ベースレイヤー',
+      inputData: '入力データ',
+      preloadedLayers: 'プリロード済みレイヤー',
+      samplingPointData: '抽出地点データ',
+    },
+    layersPanel: {
+      markers: '{{count}}件のマーカー',
+      markers_other: '{{count}}件のマーカー',
+    },
+  },
   messageTypeFilter: {
     valueRequired: '値が必須',
     valueInvalid: '値が無効',
@@ -70,17 +142,13 @@ export default {
     recordKeyDuplicate: '記録キーの重複',
     nodesCount: 'ノード数',
   },
-  filterRecords: {
-    buttonTitle: '記録を絞り込み',
-    expressionEditorHeader: '記録を絞り込む式',
-  },
-  invalidRecord: '無効な記録',
   nodeDefsSelector: {
     hide: 'ノード定義セレクターを隠す',
     show: 'ノード定義セレクターを表示',
     nodeDefFrequency: `{{nodeDefLabel}}（頻度）`,
     searchPlaceholder: '変数名で検索',
   },
+  recordDeleted_other: `{{count}}件の記録を削除しました！`,
   records: {
     clone: '複製',
     confirmDeleteRecord: `記録「{{keyValues}}」を削除しますか？`,
@@ -150,7 +218,6 @@ export default {
       selectedRecords: '選択した{{selectedRecordsCount}}件の記録のみ',
     },
   },
-  recordDeleted_other: `{{count}}件の記録を削除しました！`,
   recordsSource: {
     label: 'ソース',
   },
@@ -159,68 +226,8 @@ export default {
   selectedAttributes: '選択中の属性：',
   selectedDimensions: '選択中のディメンション',
   selectedMeasures: '選択中のメジャー',
-  sortableItemsInfo: 'ドラッグ＆ドロップで並べ替え',
   showValidationReport: '検証レポートを表示',
   sort: '並べ替え',
-  dataExport: {
-    source: {
-      label: 'ソース',
-      allRecords: 'すべての記録',
-      filteredRecords: '絞り込んだ記録のみ',
-      selectedRecord: '選択した記録のみ',
-      selectedRecord_other: '選択した{{count}}件の記録のみ',
-    },
-    title: 'データをエクスポート',
-  },
-  dataMatrixExport: {
-    intro: `**{{entity}}** のデータを次のような表としてエクスポートします：
-
-- 行属性の異なる値ごとに1つの**行**（例：種と階層の組み合わせごと）
-- レコードごとに1つの**列**（キー（{{keys}}）で名前付け）
-- セルには値属性の値（例：被度）
-
-これは Turboveg、Juice、Synbiosys などの植生解析ツールで使用される形式です。`,
-    layout: {
-      dataMatrix: 'データマトリクス',
-      info: '表：データエクスプローラーに表示される行と列。データマトリクス：種（または他の属性）ごとに1行、レコードごとに1列。Turboveg などの植生解析ツールで必要な形式です。',
-      label: 'エクスポート形式',
-      table: '表',
-    },
-    preview: 'プレビュー',
-    previewRecord: 'レコード {{number}} の{{keys}}',
-    recordKeys: 'レコード列の名前に使用するキー属性',
-    recordKeysInfo:
-      '各レコードが1つの列になり、列名は選択したキー属性の値から作られます（例：プロット番号のみ）。既定では、データエクスプローラーで選択したキー属性が使用され、選択されていない場合はすべてのキー属性が使用されます。少なくとも1つ必要です。',
-    recordsAll:
-      'すべてのレコードのデータがエクスポートされます。一部のみをエクスポートするには、データエクスプローラーでフィルターを設定してください。',
-    recordsFiltered: 'データエクスプローラーの現在のフィルターに一致するデータのみがエクスポートされます。',
-    rowAttribute: '行（分類群属性の名前、例：種）',
-    rowAttributeInfo:
-      'この属性の異なる値ごとに表の1行になります。未掲載の分類群はすべて同じコードを持つため、分類群属性は学名でエクスポートされます。',
-    secondRowAttribute: '2番目の行属性、任意（例：階層）',
-    secondRowAttributeInfo:
-      '同じ種が1つのレコードに複数回現れる場合（例：異なる階層）に使用します。組み合わせごとに別の行になります。',
-    valueAttribute: '値（例：被度）',
-    valueAttributeInfo:
-      'セルに表示される値です。コード属性はラベルではなくコードでエクスポートされます。1つのレコードで同じ行が異なる値で複数回現れる場合、セルにはすべての値が含まれます。',
-  },
-  dataVis: {
-    errorLoadingData: 'データの読み込み中にエラーが発生しました',
-    noData: 'このクエリではデータが見つかりませんでした',
-    noSelection: '左側のパネルから選択するか、「クエリを管理」から既存のクエリを選択してください',
-  },
+  sortableItemsInfo: 'ドラッグ＆ドロップで並べ替え',
   viewSelectedRecord: '選択した記録を表示',
-  mapView: {
-    layersControl: {
-      areasOfInterest: '関心領域',
-      baseLayers: 'ベースレイヤー',
-      inputData: '入力データ',
-      preloadedLayers: 'プリロード済みレイヤー',
-      samplingPointData: '抽出地点データ',
-    },
-    layersPanel: {
-      markers: '{{count}}件のマーカー',
-      markers_other: '{{count}}件のマーカー',
-    },
-  },
 }

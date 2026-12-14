@@ -3,7 +3,7 @@ import { FormItem } from '@webapp/components/form/Input'
 
 const buttonGroupItems = ['true', 'false'].map((value) => ({
   key: value,
-  label: `samplingPolygonOptions.${value === 'true' ? 'circle' : 'rectangle'}`,
+  label: `map:samplingPolygonOptions.${value === 'true' ? 'circle' : 'rectangle'}`,
 }))
 
 type SamplingPolygonShapeEditorProps = {
@@ -16,7 +16,7 @@ const SamplingPolygonShapeEditor = (props: SamplingPolygonShapeEditorProps) => {
   const { readOnly, isCircle, onChange } = props
 
   return (
-    <FormItem label="samplingPolygonOptions.shape">
+    <FormItem label="map:samplingPolygonOptions.shape">
       <ButtonGroup
         disabled={readOnly}
         items={buttonGroupItems}

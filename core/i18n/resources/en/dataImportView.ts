@@ -22,10 +22,8 @@ export default {
     label: 'File upload chunk size',
   },
   forceImportFromAnotherSurvey: 'Force import from another survey',
-
   importFromArena: 'Arena/Arena Mobile',
   importFromCollect: 'Collect / Collect Mobile',
-  importFromOdk: 'ODK / ODK Collect',
   importFromCsvExcel: 'CSV/Excel',
   importFromCsvStepsInfo: `### Importing steps
 1. Select the target entity
@@ -36,6 +34,7 @@ export default {
 6. Validate the file
 7. Start import
 `,
+  importFromOdk: 'ODK / ODK Collect',
   importIntoCycle: 'Import into cycle',
   importIntoMultipleEntityOrAttribute: 'Import into multiple entity or attribute',
   importPreview: {

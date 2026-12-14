@@ -76,7 +76,7 @@ describe('Clone chain from another survey - missing entities', () => {
         sourceSurveyId,
         sourceChainUuid,
       })
-    ).rejects.toThrow('chainView.cloneFromAnotherSurveyDialog.missingEntities')
+    ).rejects.toThrow('analysis:chainView.cloneFromAnotherSurveyDialog.missingEntities')
   })
 
   test('Cloning with skipMissingEntityAttributes clones only attributes whose entity exists in the target survey', async () => {

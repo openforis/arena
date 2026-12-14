@@ -46,7 +46,7 @@ export const useLayerColorPicker = ({
   initialColor?: string
 }) => {
   const i18n = useI18n()
-  const changeMarkerColorTitle = i18n.t('mapView.changeMarkerColor')
+  const changeMarkerColorTitle = i18n.t('map:mapView.changeMarkerColor')
 
   // the color also goes into HTML strings (layer name, cluster icons): keep only #rrggbb values
   const validInitialColor = isHexColor(initialColor) ? initialColor : undefined

@@ -25,15 +25,15 @@ Dostupne su i neke zamjenske promjenljive:
     push_notification: 'Obavještenje u aplikaciji',
   },
   preview: 'Pregled',
+  sendMessage: {
+    label: 'Pošalji poruku',
+    confirmTitle: 'Da li ste sigurni da želite da pošaljete ovu poruku?',
+  },
   severity: {
     label: 'Ozbiljnost',
     info: 'Informacija',
     warning: 'Upozorenje',
     critical: 'Kritično',
-  },
-  sendMessage: {
-    label: 'Pošalji poruku',
-    confirmTitle: 'Da li ste sigurni da želite da pošaljete ovu poruku?',
   },
   status: {
     label: 'Status',

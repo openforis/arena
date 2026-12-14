@@ -5,10 +5,16 @@ export default {
   },
   createSurvey: 'Судалгаа үүсгэх',
   createTemplate: 'Загвар үүсгэх',
+  error: 'Шинэ судалгаа үүсгэхэд алдаа гарлаа',
+  errorMaxSurveysCountExceeded:
+    'Судалгаа үүсгэхэд алдаа гарлаа; та үүсгэх боломжтой судалгааны хамгийн их тоо ({{maxSurveysCount}})-д хүрлээ.',
   newSurvey: 'Шинэ судалгаа',
   newSurveyFromScratch: 'Шинэ судалгааг хоосноос эхлүүлэх',
   newTemplate: 'Шинэ загвар',
   newTemplateFromScratch: 'Шинэ загварыг хоосноос эхлүүлэх',
+  options: {
+    includeData: 'Өгөгдөл оруулах',
+  },
   source: {
     label: 'Эх сурвалж',
     arena: 'Arena (.zip)',
@@ -20,10 +26,4 @@ export default {
   survey_other: 'Судалгаанууд',
   template: 'Загвар',
   template_other: 'Загварууд',
-  error: 'Шинэ судалгаа үүсгэхэд алдаа гарлаа',
-  errorMaxSurveysCountExceeded:
-    'Судалгаа үүсгэхэд алдаа гарлаа; та үүсгэх боломжтой судалгааны хамгийн их тоо ({{maxSurveysCount}})-д хүрлээ.',
-  options: {
-    includeData: 'Өгөгдөл оруулах',
-  },
 }

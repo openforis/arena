@@ -12,33 +12,21 @@ možete kopirati link za ponovno postavljanje lozinke u međuspremnik i podijeli
 
 Kopirati link za ponovno postavljanje lozinke u međuspremnik?`,
   editSurveyUserExtraPropsForUser: 'Uredi dodatna svojstva korisnika istraživanja za korisnika "{{userName}}"',
-  inviteUser: 'Pozovi',
+  filterPlaceholder: 'Filtriraj po imenu ili e-mail adresi',
   invitationExpiredClickToSendAgainTheInvitation: 'Pozivnica je istekla: kliknite da ponovo pošaljete pozivnicu',
   invitationLinkCopiedToClipboard: 'Link pozivnice je kopiran u međuspremnik',
   invitedBy: 'Pozvao/la',
   invitedDate: 'Datum poziva',
+  inviteUser: 'Pozovi',
   lastLogin: 'Posljednja prijava',
   moreThan30DaysAgo: 'Prije više od 30 dana',
   notAcceptedYet: 'Pozivnica još nije prihvaćena',
-  passwordResetLinkCopiedToClipboard: 'Link za ponovno postavljanje lozinke je kopiran u međuspremnik',
   passwordResetLink: 'Link za ponovno postavljanje lozinke',
-  registered: 'Registrovan',
-  registrationCompleted: 'Registracija završena',
-  signInMethods: {
-    title: 'Načini prijave',
-    password: 'Lozinka',
-    passwordSet: 'Postavljena',
-    passwordNotSet: 'Nije postavljena: prijava putem spoljnog provajdera',
-    setPassword: 'Postavi lozinku',
-    linkWith: 'Poveži {{provider}}',
-    unlink: 'Ukloni vezu',
-    lastUsed: 'poslednja upotreba {{date}}',
-    lastMethodHint: 'Postavite lozinku ili povežite drugog provajdera pre uklanjanja poslednjeg načina prijave.',
-    unlinkConfirm: 'Ukloniti vezu sa {{provider}}? Više neće moći da se koristi za prijavu na ovaj nalog.',
-    unlinkLastMethodConfirm:
-      'Ukloniti vezu sa {{provider}}? To je poslednji način prijave ovog korisnika: moći će ponovo da pristupi samo putem "Zaboravili ste lozinku?".',
-    linked: 'Provajder je povezan sa vašim nalogom.',
-    unlinked: 'Veza sa provajderom je uklonjena.',
+  passwordResetLinkCopiedToClipboard: 'Link za ponovno postavljanje lozinke je kopiran u međuspremnik',
+  prefs: {
+    title: 'Postavke obavještenja',
+    notifyOnUserAccessRequest: 'Novi zahtjevi korisnika za pristup',
+    notifyOnUserSelfRegistration: 'Nove samostalne registracije korisnika',
   },
   profile: {
     sectionsNav: 'Odjeljci profila',
@@ -71,6 +59,10 @@ Kopirati link za ponovno postavljanje lozinke u međuspremnik?`,
       activityDescription: 'Gde i kada se vaš nalog koristi: otvorene sesije i prijave u poslednjih 90 dana.',
     },
   },
+  registered: 'Registrovan',
+  registrationCompleted: 'Registracija završena',
+  roleInCurrentSurvey: 'Uloga u trenutnom istraživanju',
+  roleInSurvey: 'Uloga u istraživanju',
   signInActivity: {
     sessions: 'Otvorene sesije ({{count}})',
     signIns: 'Poslednje prijave ({{count}})',
@@ -86,26 +78,47 @@ Kopirati link za ponovno postavljanje lozinke u međuspremnik?`,
     retentionInfo: 'Prijave se čuvaju 90 dana. Zemlja je procenjena na osnovu IP adrese.',
     ipGeolocationCredit: 'IP geolokacija: DB-IP',
   },
-  prefs: {
-    title: 'Postavke obavještenja',
-    notifyOnUserAccessRequest: 'Novi zahtjevi korisnika za pristup',
-    notifyOnUserSelfRegistration: 'Nove samostalne registracije korisnika',
+  signInMethods: {
+    title: 'Načini prijave',
+    password: 'Lozinka',
+    passwordSet: 'Postavljena',
+    passwordNotSet: 'Nije postavljena: prijava putem spoljnog provajdera',
+    setPassword: 'Postavi lozinku',
+    linkWith: 'Poveži {{provider}}',
+    unlink: 'Ukloni vezu',
+    lastUsed: 'poslednja upotreba {{date}}',
+    lastMethodHint: 'Postavite lozinku ili povežite drugog provajdera pre uklanjanja poslednjeg načina prijave.',
+    unlinkConfirm: 'Ukloniti vezu sa {{provider}}? Više neće moći da se koristi za prijavu na ovaj nalog.',
+    unlinkLastMethodConfirm:
+      'Ukloniti vezu sa {{provider}}? To je poslednji način prijave ovog korisnika: moći će ponovo da pristupi samo putem "Zaboravili ste lozinku?".',
+    linked: 'Provajder je povezan sa vašim nalogom.',
+    unlinked: 'Veza sa provajderom je uklonjena.',
   },
-  roleInCurrentSurvey: 'Uloga u trenutnom istraživanju',
-  roleInSurvey: 'Uloga u istraživanju',
-  filterPlaceholder: 'Filtriraj po imenu ili e-mail adresi',
-  surveyName: 'Naziv istraživanja',
   surveyExtraProp: {
     label: 'Dodatno svojstvo istraživanja',
     label_few: 'Dodatna svojstva istraživanja',
     label_other: 'Dodatna svojstva istraživanja',
   },
+  surveyName: 'Naziv istraživanja',
   surveysDraft: 'Istraživanja (nacrt)',
   surveysPublished: 'Istraživanja (objavljena)',
-  userRemovedFromSurveyGoToSurveysRequired: `Uklonjeni ste iz ovog istraživanja.
-Pritisnite Idi na istraživanja da otvorite listu istraživanja.`,
-  userRoleUpdatedRefreshRequired: `Vaša uloga u ovom istraživanju je ažurirana.
-$t(common.pressRefreshToReloadPage)`,
+  updateUserConfirmation: 'Korisnik {{name}} je ažuriran',
+  user: {
+    mapApiKeys: {
+      title: 'API ključevi za mape',
+      mapProviders: {
+        planet: 'Planet',
+      },
+      keyIsCorrect: 'Ovaj API ključ je važeći',
+      keyIsNotCorrect: 'Ovaj API ključ NIJE važeći',
+    },
+    title: 'Titula',
+    titleValues: {
+      mr: 'G.',
+      ms: 'Gđa',
+      preferNotToSay: 'Ne želim da se izjasnim',
+    },
+  },
   userGroup: {
     new: 'Nova grupa',
     edit: 'Uredi grupu',
@@ -145,9 +158,141 @@ $t(common.pressRefreshToReloadPage)`,
     readableGroupsInfo:
       'Članovi ove grupe mogu da pregledaju, izvoze i preuzimaju (i u Arena Mobile) zapise izabranih grupa, ali ne mogu da ih mijenjaju',
   },
-  updateUserConfirmation: 'Korisnik {{name}} je ažuriran',
+  userInviteView: {
+    confirmInviteSystemAdmin: 'Pozvati korisnika {{email}} kao administratora sistema?',
+    confirmInviteSystemAdmin_few: 'Pozvati korisnike {{email}} kao administratore sistema?',
+    confirmInviteSystemAdmin_other: 'Pozvati korisnike {{email}} kao administratore sistema?',
+    emailSentConfirmationWithSkippedEmails: `$t(common.emailSentConfirmation)
+
+    $t(usersView:userInviteView.skippedEmailsNotice)`,
+    skippedEmailsNotice: `Broj preskočenih adresa: {{skppedEmailsCount}} (već su ranije pozvane u ovo istraživanje): {{skippedEmails}}`,
+    invalidEmailsWarning: `E-adresa {{emails}} nije dostupna i možda ne postoji. Zadržana je na listi ispod: ispravite je ili uklonite i pokušajte ponovo da pošaljete pozivnicu.`,
+    invalidEmailsWarning_few: `E-adrese {{emails}} nisu dostupne i možda ne postoje. Zadržane su na listi ispod: ispravite ih ili uklonite i pokušajte ponovo da pošaljete pozivnice.`,
+    invalidEmailsWarning_other: `E-adrese {{emails}} nisu dostupne i možda ne postoje. Zadržane su na listi ispod: ispravite ih ili uklonite i pokušajte ponovo da pošaljete pozivnice.`,
+    groupPermissions: {
+      label: 'Dozvole',
+      systemAdmin: `
+        <li>Puna prava pristupa sistemu</li>`,
+      surveyManager: `
+        <li>Istraživanja:
+          <ul>
+            <li>kreiranje</li>
+            <li>kloniranje</li>
+            <li>uređivanje sopstvenih istraživanja</li>
+            <li>brisanje sopstvenih istraživanja</li>
+          </ul>
+        </li>
+        <li>Korisnici:
+          <ul>
+            <li>pozivanje korisnika u sopstvena istraživanja</li>
+          </ul>
+        </li>
+        $t(usersView:userInviteView.groupPermissions.dataAnalyst)`,
+      surveyAdmin: `
+        <li>Istraživanja:
+          <ul>
+            <li>kloniranje</li>
+            <li>uređivanje sopstvenih istraživanja</li>
+            <li>brisanje sopstvenih istraživanja</li>
+          </ul>
+        </li>
+        <li>Korisnici:
+          <ul>
+            <li>pozivanje korisnika u sopstvena istraživanja</li>
+          </ul>
+        </li>
+        $t(usersView:userInviteView.groupPermissions.dataAnalyst)`,
+      surveyEditor: `
+        <li>Istraživanja:
+          <ul>
+            <li>uređivanje sopstvenih istraživanja</li>
+          </ul>
+        </li>
+        $t(usersView:userInviteView.groupPermissions.dataAnalyst)`,
+      dataAnalyst: `
+        <li>Podaci:
+          <ul>
+            $t(usersView:userInviteView.groupPermissions.dataCleanserData)
+            <li>pristup alatu Mapa</li>
+          </ul>
+        </li>
+        <li>Analiza:
+          <ul>
+            <li>puna prava pristupa svim alatima</li>
+          </ul>
+        </li>`,
+      dataCleanser: `
+        <li>Podaci:
+          <ul>
+            $t(usersView:userInviteView.groupPermissions.dataCleanserData)
+          </ul>
+        </li>`,
+      dataCleanserData: `
+        $t(usersView:userInviteView.groupPermissions.dataEditorData)
+        <li>pristup alatima za validaciju podataka</li>
+        <li>slanje zapisa u fazu „Analiza“</li>`,
+      dataEditor: `
+        <li>Podaci:
+          <ul>$t(usersView:userInviteView.groupPermissions.dataEditorData)</ul>
+        </li>`,
+      dataEditorData: `
+        <li>dodavanje novih zapisa (sopstvena istraživanja)</li>
+        <li>uređivanje postojećih zapisa (sopstvena istraživanja)</li>
+        <li>slanje zapisa u fazu „Čišćenje“</li>`,
+      surveyGuest: `
+        <li>Podaci:
+          <ul>
+            <li>pregled zapisa (sopstvena istraživanja), bez njihovog uređivanja</li>
+          </ul>
+        </li>`,
+    },
+    messageOptional: 'Poruka (opciono)',
+    messageInfo: `Poruka će se pojaviti u e-poruci poslatoj korisniku.
+Može biti običan tekst ili Markdown jezik (https://www.markdownguide.org).`,
+    sendInvitation: 'Pošalji pozivnicu',
+    surveyNotPublishedWarning: `**Upozorenje**: istraživanje nije objavljeno.
+      Korisnici se mogu pozvati samo sa ulogama ***$t(auth:authGroups.systemAdmin.label)*** i ***$t(auth:authGroups.surveyAdmin.label)***.
+      Ako želite da pozovete korisnike sa drugim ulogama, prvo morate objaviti istraživanje.`,
+    typeEmail: 'Unesite e-adresu, zatim pritisnite dugme Dodaj',
+  },
   userNotInvitedToAnySurvey: `Korisnik nije pozvan ni u jedno istraživanje`,
-  userSurveys: 'Istraživanja korisnika',
+  userPasswordChangeView: {
+    changingPasswordForUser: 'Promjena lozinke za korisnika: {{user}}',
+    oldPassword: 'Stara lozinka',
+    newPassword: 'Nova lozinka',
+    confirmPassword: 'Potvrdite novu lozinku',
+    changePassword: 'Promijeni lozinku',
+    passwordChangedSuccessfully: 'Lozinka je uspješno promijenjena!',
+    notAuthorizedToChangePasswordOfAnotherUser: 'Niste ovlašćeni da mijenjate lozinku drugog korisnika',
+  },
+  userRemovedFromSurveyGoToSurveysRequired: `Uklonjeni ste iz ovog istraživanja.
+Pritisnite Idi na istraživanja da otvorite listu istraživanja.`,
+  userRoleUpdatedRefreshRequired: `Vaša uloga u ovom istraživanju je ažurirana.
+$t(common.pressRefreshToReloadPage)`,
+  usersAccessRequestView: {
+    status: {
+      ACCEPTED: 'Prihvaćeno',
+      CREATED: 'Na čekanju',
+      SELF_REGISTERED: 'Samostalno registrovan',
+    },
+    acceptedBy: 'Prihvatio',
+    dateAccepted: 'Datum prihvatanja',
+    createdSurvey: 'Kreirano istraživanje',
+    registrationComplete: 'Registracija završena',
+    acceptRequest: {
+      accept: 'Prihvati',
+      acceptRequestAndCreateSurvey: 'Prihvati zahtjev i kreiraj istraživanje',
+      confirmAcceptRequestAndCreateSurvey:
+        'Prihvatiti zahtjev za pristup za **{{email}}** sa ulogom **{{role}}** i kreirati novo istraživanje **{{surveyName}}**?',
+      error: 'Greška pri prihvatanju zahtjeva za pristup: {{error}}',
+      requestAcceptedSuccessfully: 'Zahtjev za pristup je uspješno prihvaćen. $t(common.emailSentConfirmation)',
+      surveyLabelInitial: '(Po potrebi izmijenite naziv i oznaku istraživanja)',
+      surveyName: 'Naziv istraživanja',
+      newSurvey: 'Novo istraživanje',
+      requestDetails: 'Detalji zahteva',
+      template: 'Šablon',
+    },
+  },
   usersBackup: {
     menu: 'Rezervna kopija / Vraćanje',
     backup: 'Napravi rezervnu kopiju korisnika',
@@ -214,5 +359,28 @@ $t(common.pressRefreshToReloadPage)`,
     },
     surveysNotFound: 'Istraživanja nisu pronađena (uloge zanemarene): {{names}}',
     userGroupsNotFound: 'Korisničke grupe nisu pronađene (članstva zanemarena): {{names}}',
+  },
+  userSurveys: 'Istraživanja korisnika',
+  userView: {
+    scale: 'Razmjera',
+    rotate: 'Rotiraj',
+    dragAndDrop: 'Otpustite sliku iznad ili',
+    upload: 'Otpremi',
+    remove: 'Ukloniti profilnu sliku?',
+    sendNewInvitation: 'Pošalji novu pozivnicu',
+    removeFromSurvey: 'Ukloni iz istraživanja',
+    confirmRemove: 'Da li ste sigurni da želite da korisniku {{user}} oduzmete pristup istraživanju {{survey}}?',
+    removeUserConfirmation: 'Korisnik {{user}} je uklonjen iz istraživanja {{survey}}',
+    maxSurveysUserCanCreate: 'Maksimalan broj istraživanja koje korisnik može kreirati',
+    preferredUILanguage: {
+      label: 'Željeni jezik interfejsa',
+      auto: 'Automatski otkriven ({{detectedLanguage}})',
+    },
+    newPassword: 'Lozinka',
+    confirmPassword: 'Potvrdite lozinku',
+    manageTwoFactorDevices: {
+      label: 'Upravljaj 2FA',
+      title: 'Upravljanje uređajima za dvofaktorsku autentifikaciju',
+    },
   },
 }

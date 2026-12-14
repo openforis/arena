@@ -57,12 +57,12 @@ describe('cleaning area', () => {
       status: 'available',
       reasonKeys: [],
     })
-    const noEngine = { status: 'noEngine', reasonKeys: ['aiEngine.unavailable.notAvailable'] } as any
+    const noEngine = { status: 'noEngine', reasonKeys: ['ai:engine.unavailable.notAvailable'] } as any
     // built with fromAvailability: it carries the engine availability when the engine reasons are present
     expect(getCleaningAreaStatus({ surveyOpen: true, canCleanseRecords: true, availability: noEngine })).toMatchObject({
       area: 'cleaning',
       status: 'unavailable',
-      reasonKeys: ['aiEngine.unavailable.notAvailable'],
+      reasonKeys: ['ai:engine.unavailable.notAvailable'],
     })
     const withReasons = { status: 'noEngine', reasonKeys: ['x'], reasons: [{ key: 'x' }] } as any
     expect(
@@ -278,7 +278,7 @@ describe('cleaning mock script', () => {
     messages: ['tree_dec_2 > 10'],
   }
   // the message sent by the e2e spec: the en row-action question with the row context
-  const e2eMessage = buildRowContextDraft({ question: en.common.aiCleaning.rowAction.question, context: rowContext })
+  const e2eMessage = buildRowContextDraft({ question: en.ai.cleaning.rowAction.question, context: rowContext })
 
   const findScripts = (message: string) => assistantCleaningMockScripts.filter((script) => script.pattern.test(message))
 

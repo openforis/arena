@@ -1,7 +1,5 @@
 export default {
-  title: 'Ажлын хяналт',
   activeOnly: 'Зөвхөн идэвхтэй ажлууд',
-  noSurvey: '—',
   columns: {
     type: 'Төрөл',
     status: 'Төлөв',
@@ -10,6 +8,9 @@ export default {
     progress: 'Явц',
     startedAt: 'Эхэлсэн огноо',
   },
+  confirmCancelJob: 'Та энэ ажлыг цуцлахдаа итгэлтэй байна уу?',
+  jobCanceledByAdmin: 'Энэ ажлыг администратор цуцалсан байна.',
+  noSurvey: '—',
   status: {
     pending: 'Хүлээгдэж байна',
     running: 'Ажиллаж байна',
@@ -17,6 +18,5 @@ export default {
     failed: 'Амжилтгүй',
     canceled: 'Цуцлагдсан',
   },
-  confirmCancelJob: 'Та энэ ажлыг цуцлахдаа итгэлтэй байна уу?',
-  jobCanceledByAdmin: 'Энэ ажлыг администратор цуцалсан байна.',
+  title: 'Ажлын хяналт',
 }

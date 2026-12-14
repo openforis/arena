@@ -1,7 +1,5 @@
 export default {
-  title: 'Pemantau Tugas',
   activeOnly: 'Hanya tugas aktif',
-  noSurvey: '—',
   columns: {
     type: 'Jenis',
     status: 'Status',
@@ -10,6 +8,9 @@ export default {
     progress: 'Kemajuan',
     startedAt: 'Dimulai Pada',
   },
+  confirmCancelJob: 'Apakah Anda yakin ingin membatalkan tugas ini?',
+  jobCanceledByAdmin: 'Tugas ini dibatalkan oleh administrator.',
+  noSurvey: '—',
   status: {
     pending: 'Menunggu',
     running: 'Berjalan',
@@ -17,6 +18,5 @@ export default {
     failed: 'Gagal',
     canceled: 'Dibatalkan',
   },
-  confirmCancelJob: 'Apakah Anda yakin ingin membatalkan tugas ini?',
-  jobCanceledByAdmin: 'Tugas ini dibatalkan oleh administrator.',
+  title: 'Pemantau Tugas',
 }

@@ -1,4 +1,100 @@
 export default {
+  accessRequestView: {
+    whatHappensNext: 'O que acontece depois?',
+    alreadyHaveAnAccount: 'Já tem uma conta?',
+    steps: {
+      sendRequest: {
+        title: 'Envie a solicitação',
+        description:
+          'Sugira um nome para sua primeira pesquisa: comece com uma pesquisa em branco ou a partir de um modelo.',
+      },
+      review: {
+        title: 'Nós a analisamos',
+        description: 'Por favor, aguarde alguns dias para processarmos sua solicitação.',
+      },
+      invitation: {
+        title: 'Receba seu convite',
+        description:
+          'Você receberá um e-mail de **{{senderEmail}}** com o link para acessar o $t(common.appName). Não está na sua caixa de entrada? Verifique a pasta de spam/lixo eletrônico e adicione o remetente aos seus contatos ou marque o e-mail como não spam.',
+        descriptionWithoutSender:
+          'Você receberá um e-mail com o link para acessar o $t(common.appName). Não está na sua caixa de entrada? Verifique a pasta de spam/lixo eletrônico e adicione o remetente aos seus contatos ou marque o e-mail como não spam.',
+      },
+      startWorking: {
+        title: 'Comece a trabalhar',
+        description: 'Você será Administrador da nova pesquisa e poderá criar até 5 pesquisas.',
+      },
+    },
+    error: 'Erro ao solicitar acesso: {{error}}',
+    fields: {
+      email: '$t(common.email)',
+      props: {
+        title: '$t(usersView:user.title)',
+        firstName: 'Primeiro nome',
+        lastName: 'Sobrenome',
+        institution: 'Instituição',
+        country: 'País',
+        purpose: 'Para que você precisa?',
+        surveyName: 'Proponha um nome para o inventário',
+        templateUuid: 'Começar com um modelo?',
+      },
+    },
+    introduction:
+      'Nossos recursos são limitados, por isso o acesso é concedido mediante solicitação. Conte-nos o que você quer fazer com o $t(common.appName)!',
+    reCaptchaNotAnswered: 'ReCaptcha não respondido',
+    requestSent: 'Solicitação de acesso enviada com sucesso',
+    requestSentMessage: `$t(common.emailSentToSelfConfirmation)
+$t(guest:accessRequestView.whitelistSenderSuggestion)
+
+Por favor, dê-nos alguns dias para processar sua solicitação.
+Assim que ela for aceita, enviaremos outro email para **{{email}}** com as instruções de como acessar $t(common.appName).
+Obrigado e aproveite **$t(common.appNameFull)**!`,
+    surveyNameHint:
+      'O nome identifica o inquérito em toda a plataforma $t(common.appName) e deve ser **único**: escolha um nome específico, por ex., combinando a sua organização ou país, o projeto e o ano, não um nome genérico como "survey" ou "test". Apenas letras minúsculas, números e sublinhados.',
+    sendRequest: 'Enviar solicitação',
+    sendRequestConfirm: 'Solicitar acesso ao $t(common.appNameFull)?',
+    templateNotSelected: 'Não selecionado (começar do zero)',
+    title: 'Solicitar acesso',
+    whitelistSenderSuggestion:
+      'Se você o encontrar na pasta de Spam/Lixo eletrônico, adicione **{{senderEmail}}** aos seus contatos (catálogo de endereços) ou marque-o como seguro/não é spam, para que nossos próximos emails cheguem diretamente à sua caixa de entrada.',
+  },
+  externalLogin: {
+    signInWith: 'Entrar com {{provider}}',
+    continueWith: 'Continuar com {{provider}}',
+    registeredUsersOnly: 'Somente usuários registrados',
+    errors: {
+      providerNotAvailable:
+        'Esta opção de início de sessão não está disponível. Tente mais tarde ou entre com o seu e-mail e palavra-passe.',
+      flowInvalid: 'O início de sessão expirou ou foi iniciado noutro navegador. Tente novamente.',
+      providerError: 'O início de sessão com o fornecedor externo falhou. Tente novamente.',
+      emailNotVerified:
+        'O fornecedor não confirmou o seu endereço de e-mail, por isso não pode ser associado a uma conta. Entre com a sua palavra-passe e associe o fornecedor a partir do seu perfil.',
+      emailDomainNotAllowed: 'As contas com este domínio de e-mail não podem usar esta opção de início de sessão.',
+      userNotFound:
+        'Não existe nenhuma conta com este endereço de e-mail. Peça um convite a um administrador do inquérito ou solicite acesso.',
+      userNotFoundCreateAccount:
+        'Não existe nenhuma conta com este endereço de e-mail. Crie primeiro uma conta ou peça um convite a um administrador do inquérito.',
+      ambiguousEmail:
+        'Mais de uma conta corresponde a este endereço de e-mail. Entre com a sua palavra-passe e associe o fornecedor a partir do seu perfil.',
+      identityAlreadyLinked: 'Esta conta do fornecedor já está associada a outro utilizador.',
+      providerAlreadyLinked:
+        'Outra conta deste fornecedor já está associada ao seu utilizador: desassocie-a primeiro a partir do seu perfil.',
+      invitationInvalid: 'O convite não é válido ou expirou. Peça um novo ao administrador do inquérito.',
+      invalidTwoFactorCode: 'Código de verificação inválido.',
+    },
+  },
+  footer: {
+    website: 'Sobre o $t(common.appName)',
+    userManual: 'Manual do usuário',
+    supportForum: 'Fórum de suporte',
+    version: 'Versão {{version}}',
+  },
+  forgotPasswordView: {
+    title: 'Redefinir sua senha',
+    description: 'Insira o e-mail da sua conta e enviaremos um link para escolher uma nova senha.',
+    emailSent: `Se existir uma conta para {{email}}, você receberá um email com um link para redefinir sua senha.
+
+Verifique também a pasta de Spam/Lixo eletrônico.`,
+  },
   loginView: {
     title: 'Entrar',
     subtitle: 'Bem-vindo! Insira suas credenciais para acessar o $t(common.appNameFull).',
@@ -30,88 +126,21 @@ export default {
 
 Insira o código gerado pelo seu aplicativo autenticador.`,
   },
-  externalLogin: {
-    signInWith: 'Entrar com {{provider}}',
-    continueWith: 'Continuar com {{provider}}',
-    registeredUsersOnly: 'Somente usuários registrados',
-    errors: {
-      providerNotAvailable:
-        'Esta opção de início de sessão não está disponível. Tente mais tarde ou entre com o seu e-mail e palavra-passe.',
-      flowInvalid: 'O início de sessão expirou ou foi iniciado noutro navegador. Tente novamente.',
-      providerError: 'O início de sessão com o fornecedor externo falhou. Tente novamente.',
-      emailNotVerified:
-        'O fornecedor não confirmou o seu endereço de e-mail, por isso não pode ser associado a uma conta. Entre com a sua palavra-passe e associe o fornecedor a partir do seu perfil.',
-      emailDomainNotAllowed: 'As contas com este domínio de e-mail não podem usar esta opção de início de sessão.',
-      userNotFound:
-        'Não existe nenhuma conta com este endereço de e-mail. Peça um convite a um administrador do inquérito ou solicite acesso.',
-      userNotFoundCreateAccount:
-        'Não existe nenhuma conta com este endereço de e-mail. Crie primeiro uma conta ou peça um convite a um administrador do inquérito.',
-      ambiguousEmail:
-        'Mais de uma conta corresponde a este endereço de e-mail. Entre com a sua palavra-passe e associe o fornecedor a partir do seu perfil.',
-      identityAlreadyLinked: 'Esta conta do fornecedor já está associada a outro utilizador.',
-      providerAlreadyLinked:
-        'Outra conta deste fornecedor já está associada ao seu utilizador: desassocie-a primeiro a partir do seu perfil.',
-      invitationInvalid: 'O convite não é válido ou expirou. Peça um novo ao administrador do inquérito.',
-      invalidTwoFactorCode: 'Código de verificação inválido.',
+  pitch: {
+    default: {
+      title: 'Dados de campo, da coleta à análise.',
+      description:
+        'Crie formulários multilíngues, gerencie inventários de vários ciclos, valide a qualidade dos dados e analise os resultados com o RStudio integrado.',
     },
-  },
-  accessRequestView: {
-    whatHappensNext: 'O que acontece depois?',
-    alreadyHaveAnAccount: 'Já tem uma conta?',
-    steps: {
-      sendRequest: {
-        title: 'Envie a solicitação',
-        description:
-          'Sugira um nome para sua primeira pesquisa: comece com uma pesquisa em branco ou a partir de um modelo.',
-      },
-      review: {
-        title: 'Nós a analisamos',
-        description: 'Por favor, aguarde alguns dias para processarmos sua solicitação.',
-      },
-      invitation: {
-        title: 'Receba seu convite',
-        description:
-          'Você receberá um e-mail de **{{senderEmail}}** com o link para acessar o $t(common.appName). Não está na sua caixa de entrada? Verifique a pasta de spam/lixo eletrônico e adicione o remetente aos seus contatos ou marque o e-mail como não spam.',
-        descriptionWithoutSender:
-          'Você receberá um e-mail com o link para acessar o $t(common.appName). Não está na sua caixa de entrada? Verifique a pasta de spam/lixo eletrônico e adicione o remetente aos seus contatos ou marque o e-mail como não spam.',
-      },
-      startWorking: {
-        title: 'Comece a trabalhar',
-        description: 'Você será Administrador da nova pesquisa e poderá criar até 5 pesquisas.',
-      },
+    accessRequest: {
+      title: 'Comece sua primeira pesquisa no $t(common.appName).',
     },
-    error: 'Erro ao solicitar acesso: {{error}}',
-    fields: {
-      email: '$t(common.email)',
-      props: {
-        title: '$t(user.title)',
-        firstName: 'Primeiro nome',
-        lastName: 'Sobrenome',
-        institution: 'Instituição',
-        country: 'País',
-        purpose: 'Para que você precisa?',
-        surveyName: 'Proponha um nome para o inventário',
-        templateUuid: 'Começar com um modelo?',
-      },
+    tags: {
+      forestInventories: 'Inventários florestais',
+      questionnaires: 'Questionários',
+      multiCycle: 'Vários ciclos',
+      statisticalAnalysis: 'Análise estatística',
     },
-    introduction:
-      'Nossos recursos são limitados, por isso o acesso é concedido mediante solicitação. Conte-nos o que você quer fazer com o $t(common.appName)!',
-    reCaptchaNotAnswered: 'ReCaptcha não respondido',
-    requestSent: 'Solicitação de acesso enviada com sucesso',
-    requestSentMessage: `$t(common.emailSentToSelfConfirmation)
-$t(guest:accessRequestView.whitelistSenderSuggestion)
-
-Por favor, dê-nos alguns dias para processar sua solicitação.
-Assim que ela for aceita, enviaremos outro email para **{{email}}** com as instruções de como acessar $t(common.appName).
-Obrigado e aproveite **$t(common.appNameFull)**!`,
-    surveyNameHint:
-      'O nome identifica o inquérito em toda a plataforma $t(common.appName) e deve ser **único**: escolha um nome específico, por ex., combinando a sua organização ou país, o projeto e o ano, não um nome genérico como "survey" ou "test". Apenas letras minúsculas, números e sublinhados.',
-    sendRequest: 'Enviar solicitação',
-    sendRequestConfirm: 'Solicitar acesso ao $t(common.appNameFull)?',
-    templateNotSelected: 'Não selecionado (começar do zero)',
-    title: 'Solicitar acesso',
-    whitelistSenderSuggestion:
-      'Se você o encontrar na pasta de Spam/Lixo eletrônico, adicione **{{senderEmail}}** aos seus contatos (catálogo de endereços) ou marque-o como seguro/não é spam, para que nossos próximos emails cheguem diretamente à sua caixa de entrada.',
   },
   registrationView: {
     title: 'Criar uma conta',
@@ -168,34 +197,5 @@ Obrigado e aproveite o **$t(common.appNameFull)**!`,
     completeRegistration: 'Concluir cadastro',
     completeRegistrationWith: 'Concluir o registro com {{provider}}',
     definePassword: 'Definir uma senha',
-  },
-  forgotPasswordView: {
-    title: 'Redefinir sua senha',
-    description: 'Insira o e-mail da sua conta e enviaremos um link para escolher uma nova senha.',
-    emailSent: `Se existir uma conta para {{email}}, você receberá um email com um link para redefinir sua senha.
-
-Verifique também a pasta de Spam/Lixo eletrônico.`,
-  },
-  pitch: {
-    default: {
-      title: 'Dados de campo, da coleta à análise.',
-      description:
-        'Crie formulários multilíngues, gerencie inventários de vários ciclos, valide a qualidade dos dados e analise os resultados com o RStudio integrado.',
-    },
-    accessRequest: {
-      title: 'Comece sua primeira pesquisa no $t(common.appName).',
-    },
-    tags: {
-      forestInventories: 'Inventários florestais',
-      questionnaires: 'Questionários',
-      multiCycle: 'Vários ciclos',
-      statisticalAnalysis: 'Análise estatística',
-    },
-  },
-  footer: {
-    website: 'Sobre o $t(common.appName)',
-    userManual: 'Manual do usuário',
-    supportForum: 'Fórum de suporte',
-    version: 'Versão {{version}}',
   },
 }

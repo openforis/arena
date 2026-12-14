@@ -60,7 +60,7 @@ const UserInviteComponent = () => {
           idInput={TestId.userInvite.email}
           isInputFieldValueValid={Validator.isEmailValueValid}
           onChange={(value) => onUpdate({ name: UserInvite.keys.emails, value })}
-          placeholder="userInviteView.typeEmail"
+          placeholder="usersView:userInviteView.typeEmail"
           selection={emails}
           validation={Validation.getFieldValidation(UserInvite.keys.emails)(validation)}
           textTransformFunction={(value) => value.trim().toLowerCase()}
@@ -84,19 +84,23 @@ const UserInviteComponent = () => {
       {!Survey.isPublished(surveyInfo) && (
         <Markdown
           className="user-invite__warning-message"
-          source={i18n.t('userInviteView.surveyNotPublishedWarning')}
+          source={i18n.t('usersView:userInviteView.surveyNotPublishedWarning')}
         />
       )}
 
       {selectedGroupName && (
-        <FormItem label="userInviteView.groupPermissions.label">
-          <ul dangerouslySetInnerHTML={{ __html: i18n.t(`userInviteView.groupPermissions.${selectedGroupName}`) }} />
+        <FormItem label="usersView:userInviteView.groupPermissions.label">
+          <ul
+            dangerouslySetInnerHTML={{
+              __html: i18n.t(`usersView:userInviteView.groupPermissions.${selectedGroupName}`),
+            }}
+          />
         </FormItem>
       )}
 
       <FormItem
-        info="userInviteView.messageInfo"
-        label="userInviteView.messageOptional"
+        info="usersView:userInviteView.messageInfo"
+        label="usersView:userInviteView.messageOptional"
         onInfoClick={() => window.open('https://www.markdownguide.org/basic-syntax', 'markdown-guide', 'noopener')}
       >
         <Input
@@ -115,7 +119,7 @@ const UserInviteComponent = () => {
           onClick={onInvite}
           iconName="mail"
           iconSize={14}
-          label="userInviteView.sendInvitation"
+          label="usersView:userInviteView.sendInvitation"
         />
       </div>
     </div>

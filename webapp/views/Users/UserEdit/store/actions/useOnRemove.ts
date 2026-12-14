@@ -25,7 +25,7 @@ export const useOnRemove = ({ userToUpdate }) => {
 
       dispatch(
         NotificationActions.notifyInfo({
-          key: 'userView.removeUserConfirmation',
+          key: 'usersView:userView.removeUserConfirmation',
           params: {
             user: User.getName(userToUpdate),
             survey: Survey.getLabel(surveyInfo, lang),
@@ -40,7 +40,7 @@ export const useOnRemove = ({ userToUpdate }) => {
 
   return () => {
     confirm({
-      key: 'userView.confirmRemove',
+      key: 'usersView:userView.confirmRemove',
       params: {
         user: User.getName(userToUpdate),
         survey: Survey.getLabel(surveyInfo, lang),

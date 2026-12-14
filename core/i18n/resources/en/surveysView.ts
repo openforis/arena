@@ -1,0 +1,21 @@
+export default {
+  chains: 'Chains',
+  confirmUpdateSurveyOwner: `Change the owner of the survey "{{surveyName}}" into "{{ownerName}}"?`,
+  cycles: 'Cycles',
+  datePublished: 'Date published',
+  editUserExtraProps: 'Edit user extra properties',
+  editUserExtraPropsForSurvey: 'Edit user extra properties for survey "{{surveyName}}"',
+  filter: 'Filter',
+  filterPlaceholder: 'Filter by name, label or owner',
+  languages: 'Languages',
+  nodes: 'Nodes',
+  noSurveysMatchingFilter: 'No surveys matching the specified filter',
+  onlyOwn: 'Only own surveys',
+  records: 'Records',
+  recordsCreatedWithMoreApps: 'Records created with more apps:',
+  status: {
+    published: 'Published',
+    draft: 'Draft',
+    'published-draft': 'Published/Draft',
+  },
+}

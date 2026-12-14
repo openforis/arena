@@ -65,9 +65,9 @@ const AnalysisNodeDef = ({ nodeDefUuid, dataCount = undefined }: AnalysisNodeDef
         <span className="entity-label" title={parentEntityName}>
           {parentEntityName}
         </span>
-        {noData && <WarningBadge title="chain.entityWithoutData" titleParams={{ name: parentEntityName }} />}
+        {noData && <WarningBadge title="analysis:chain.entityWithoutData" titleParams={{ name: parentEntityName }} />}
         {!noData && parentEntityNotInCurrentCycle && (
-          <WarningBadge title="chain.entityNotInCurrentCycle" titleParams={{ name: parentEntityName }} />
+          <WarningBadge title="analysis:chain.entityNotInCurrentCycle" titleParams={{ name: parentEntityName }} />
         )}
       </div>
       <div>{NodeDef.getName(nodeDef)}</div>
@@ -76,7 +76,9 @@ const AnalysisNodeDef = ({ nodeDefUuid, dataCount = undefined }: AnalysisNodeDef
         {NodeDef.isDecimal(nodeDef) && NodeDef.hasAreaBasedEstimated(nodeDef) && <AppIcon name="check" />}
       </div>
       <div className="analysis-node-def__type">
-        {i18n.t(nodeDefType === NodeDef.nodeDefType.decimal ? 'chain.quantitative' : 'chain.categorical')}
+        {i18n.t(
+          nodeDefType === NodeDef.nodeDefType.decimal ? 'analysis:chain.quantitative' : 'analysis:chain.categorical'
+        )}
       </div>
       <div>
         <InputSwitch

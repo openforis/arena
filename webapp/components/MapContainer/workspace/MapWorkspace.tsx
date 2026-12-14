@@ -67,7 +67,7 @@ export const MapWorkspace = ({ hint = null, railTabs, records, mapElement }: Map
       <div
         className="map-workspace__toolbar"
         role="toolbar"
-        aria-label={t('mapWorkspace.toolbarLabel')}
+        aria-label={t('map:mapWorkspace.toolbarLabel')}
         data-testid={TestId.mapWorkspace.toolbar}
       >
         <WorkspaceLeafletProvider>

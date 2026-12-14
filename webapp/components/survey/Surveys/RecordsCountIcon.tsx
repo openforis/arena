@@ -22,7 +22,7 @@ export const RecordsCountIcon = (props: RecordsCountIconProps) => {
   const multipleApps = sortedAppCountsEntries.length > 1
 
   const countSummary = multipleApps
-    ? `${i18n.t('surveysView.recordsCreatedWithMoreApps')} 
+    ? `${i18n.t('surveysView:recordsCreatedWithMoreApps')} 
 ${sortedAppCountsEntries
   .map(([appId, count]) => {
     const appName = AppInfo.getAppNameById(appId)

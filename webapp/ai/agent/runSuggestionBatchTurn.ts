@@ -26,7 +26,7 @@ import { TRANSLATION_BATCH_SIZE } from '@webapp/ai/workflows/translateAllLabels'
 import { getThrownMessage, PROVIDER_ERROR_KEY, type RunAssistantTurnParams } from './runAssistantTurn'
 import { createTurnState, type TurnState } from './turnState'
 
-const KEYS = 'aiAssistant.missingTextsBatch'
+const KEYS = 'aiAssistant:missingTextsBatch'
 
 /**
  * Proposes the texts on one card under the tool row.

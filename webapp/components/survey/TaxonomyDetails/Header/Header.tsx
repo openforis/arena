@@ -26,7 +26,7 @@ const importTemplateTypes: ImportTemplateType[] = [
   DataImportTemplateTypes.generic,
 ].map((templateType) => ({
   key: templateType,
-  label: `taxonomy.edit.importTemplate.templateTypes.${templateType}`,
+  label: `taxonomy:edit.importTemplate.templateTypes.${templateType}`,
   withImagesAvailable: true,
 }))
 
@@ -68,7 +68,7 @@ const Header = (props: HeaderProps) => {
       <MetaItemEditorHeader
         fields={
           <>
-            <FormItem label="taxonomy.edit.taxonomyListName">
+            <FormItem label="taxonomy:edit.taxonomyListName">
               <Input
                 autoFocus
                 id={TestId.taxonomyDetails.taxonomyName}
@@ -120,7 +120,7 @@ const Header = (props: HeaderProps) => {
                     withImages,
                   })}
                   href={`/api/survey/${surveyId}/taxonomies/${taxonomyUuid}/import-template/`}
-                  templateTypeInfo="taxonomy.edit.importTemplate.templateTypeInfo"
+                  templateTypeInfo="taxonomy:edit.importTemplate.templateTypeInfo"
                   templateTypes={importTemplateTypes}
                   testId={TestId.taxonomyDetails.importTemplateBtn}
                 />
@@ -145,7 +145,7 @@ const Header = (props: HeaderProps) => {
               <Button
                 iconName="translate"
                 iconSize={16}
-                label="taxonomy.edit.vernacularLanguages.title"
+                label="taxonomy:edit.vernacularLanguages.title"
                 onClick={Actions.toggleEditVernacularLanguagesPanel}
                 variant="outlined"
               />

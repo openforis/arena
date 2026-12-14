@@ -31,7 +31,7 @@ export const MapLayerCard = ({ proposed }: { proposed: ProposedMapLayer }) => {
   )
 
   if (model.status === 'missing') {
-    return <div className="ai-query-card ai-query-card--missing">{i18n.t('aiAnalysis.mapLayerCard.missing')}</div>
+    return <div className="ai-query-card ai-query-card--missing">{i18n.t('ai:analysis.mapLayerCard.missing')}</div>
   }
   const { uuid, search } = model
   const key = uuid ?? 'location'
@@ -39,24 +39,24 @@ export const MapLayerCard = ({ proposed }: { proposed: ProposedMapLayer }) => {
     <div className="ai-query-card" data-testid={TestId.aiMapLayerCard.root(key)}>
       <div className="ai-query-card__title">
         {model.label === null
-          ? i18n.t('aiAnalysis.mapLayerCard.titleLocation')
-          : i18n.t('aiAnalysis.mapLayerCard.title', { label: model.label, interpolation: { escapeValue: false } })}
+          ? i18n.t('ai:analysis.mapLayerCard.titleLocation')
+          : i18n.t('ai:analysis.mapLayerCard.title', { label: model.label, interpolation: { escapeValue: false } })}
       </div>
       {search && (
         <p className="ai-query-card__explanation">
-          {i18n.t('aiAnalysis.mapLayerCard.search', { text: search, interpolation: { escapeValue: false } })}
+          {i18n.t('ai:analysis.mapLayerCard.search', { text: search, interpolation: { escapeValue: false } })}
         </p>
       )}
       <p className="ai-query-card__explanation">{model.explanation}</p>
       {model.status === 'noPermission' ? (
-        <div className="ai-query-card--missing">{i18n.t('aiAnalysis.mapLayerCard.noPermission')}</div>
+        <div className="ai-query-card--missing">{i18n.t('ai:analysis.mapLayerCard.noPermission')}</div>
       ) : (
         <div className="ai-query-card__buttons">
           <Button
             className="btn-s"
             iconName="map"
             iconSize={18}
-            label="aiAnalysis.mapLayerCard.showOnMap"
+            label="ai:analysis.mapLayerCard.showOnMap"
             onClick={() => void navigate(appModuleUri(dataModules.map), { state: { aiMapLayer: { uuid, search } } })}
             testId={TestId.aiMapLayerCard.showOnMap(key)}
             variant="outlined"

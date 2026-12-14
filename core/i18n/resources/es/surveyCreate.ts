@@ -5,10 +5,16 @@ export default {
   },
   createSurvey: 'Crear encuesta',
   createTemplate: 'Crear plantilla',
+  error: 'Error al crear nueva encuesta',
+  errorMaxSurveysCountExceeded:
+    'Error al crear la encuesta; ha alcanzado el número máximo de encuestas que puede crear ({{maxSurveysCount}}).',
   newSurvey: 'Nueva encuesta',
   newSurveyFromScratch: 'Nueva encuesta desde cero',
   newTemplate: 'Nueva plantilla',
   newTemplateFromScratch: 'Nueva plantilla desde cero',
+  options: {
+    includeData: 'Incluir datos',
+  },
   source: {
     label: 'Fuente',
     arena: 'Arena (.zip)',
@@ -20,10 +26,4 @@ export default {
   survey_other: 'Encuestas',
   template: 'Plantilla',
   template_other: 'Plantillas',
-  error: 'Error al crear nueva encuesta',
-  errorMaxSurveysCountExceeded:
-    'Error al crear la encuesta; ha alcanzado el número máximo de encuestas que puede crear ({{maxSurveysCount}}).',
-  options: {
-    includeData: 'Incluir datos',
-  },
 }

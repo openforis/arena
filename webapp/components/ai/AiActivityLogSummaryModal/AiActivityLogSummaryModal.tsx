@@ -42,13 +42,13 @@ const AiActivityLogSummaryModal = ({ onClose }: AiActivityLogSummaryModalProps) 
     if (text) {
       return <AssistantMarkdown text={text} />
     } else if (!done) {
-      return i18n.t('aiActivityLog.thinking')
+      return i18n.t('ai:activityLog.thinking')
     }
     return null
   }, [text, done, i18n])
 
   return (
-    <Modal className="ai-activity-log-summary-modal" title="aiActivityLog.title" showCloseButton onClose={onCancel}>
+    <Modal className="ai-activity-log-summary-modal" title="ai:activityLog.title" showCloseButton onClose={onCancel}>
       <ModalBody>
         <AiFeatureDataLocationBadge feature="activityLogSummary" />
         <div className={`ai-activity-log-summary-modal__body${done ? '' : ' ai-activity-log-summary-modal__cursor'}`}>
@@ -57,7 +57,7 @@ const AiActivityLogSummaryModal = ({ onClose }: AiActivityLogSummaryModalProps) 
 
         {error ? (
           <div className="ai-activity-log-summary-modal__error" role="alert">
-            {tUnescaped('aiActivityLog.error', { message: getAiErrorMessage({ error, i18n }) })}
+            {tUnescaped('ai:activityLog.error', { message: getAiErrorMessage({ error, i18n }) })}
             <AiEngineErrorActions error={error} onRetry={onRetry} />
           </div>
         ) : null}

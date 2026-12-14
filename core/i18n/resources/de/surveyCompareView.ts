@@ -1,23 +1,33 @@
 export default {
-  introSteps: {
-    exportFile:
-      'Exportieren Sie die Erhebung ohne Daten vom anderen Arena-Server (z. B. Entwicklung oder Qualitätssicherung)',
-    selectFile:
-      'Wählen Sie die exportierte Datei (.zip): Sie wird mit dieser Erhebung verglichen und die Unterschiede werden angezeigt',
-    applyChanges:
-      'Prüfen Sie die Unterschiede und wenden Sie die ausgewählten Änderungen auf diese Erhebung an (Löschungen sind standardmäßig nie ausgewählt)',
-    publish:
-      'Änderungen werden als Entwurf gespeichert. Testen Sie das Formular und veröffentlichen Sie die Erhebung, damit sie wirksam werden.',
-  },
+  apply: 'Ausgewählte Änderungen anwenden ({{count}})',
+  applyCompleted:
+    'Änderungen angewendet: {{applied}}, übersprungen: {{skipped}}. Veröffentlichen Sie die Erhebung, damit sie wirksam werden.',
+  applyConfirm: `{{count}} ausgewählte Änderungen auf diese Erhebung anwenden?
+Änderungen werden als Entwurf gespeichert und wirken sich erst nach Veröffentlichung auf Datensätze aus.`,
+  applyConfirmWithDeletions:
+    '{{count}} ausgewählte Änderungen auf diese Erhebung anwenden?\n\n**{{deletionsCount}} davon löschen Elemente dieser Erhebung** (Elemente, die in der verglichenen Erhebung fehlen):\n\n{{- deletions}}\n\n$t(common.cantUndoWarning)',
+  applyConfirmWithDeletionsHeader: 'Löschungen bestätigen',
+  applyWithDeletions: 'Anwenden und löschen',
+  categoryRemoval: 'Elemente (und Ebenen) löschen, die nur in dieser Erhebung vorhanden sind',
+  changes: 'Änderungen',
+  compareWithSurvey: 'Oder mit einer anderen Erhebung auf diesem Server vergleichen:',
+  confirmSurveyName: 'Geben Sie zur Bestätigung den Namen dieser Erhebung ein:',
+  counts: '{{added}} nur in der verglichenen Erhebung, {{changed}} geändert, {{removed}} nur in dieser Erhebung',
+  cycle: 'Zyklus {{cycle}}',
+  deletionOfItemsOf: 'Elemente von **{{name}}**, die nur in dieser Erhebung vorhanden sind',
+  dependsOn: 'Wird gemeinsam angewendet mit:',
+  emptyValue: '(leer)',
   fileTooLarge:
     'Die ausgewählte Datei ist zu groß (max. {{maxSize}} MB). Exportieren Sie die Erhebung ohne Daten; Datensätze und Dateien werden für den Vergleich nicht benötigt.',
-  selectNewSource: 'Neue Quelle auswählen',
-  selectNewSourceInfo: 'Diesen Vergleich verwerfen und eine andere Erhebungsdatei oder Erhebung auswählen',
-  refreshComparison: 'Vergleich aktualisieren',
-  refreshComparisonInfo:
-    'Dieselbe Datei erneut mit der aktuellen Version dieser Erhebung vergleichen (z. B. nach einer Bearbeitung)',
-  sourceSurvey: 'Verglichene Erhebung: {{name}}',
-  compareWithSurvey: 'Oder mit einer anderen Erhebung auf diesem Server vergleichen:',
+  fileTypes: {
+    preloadedMapLayer: 'Vorgeladene Kartenebene',
+    surveyDocImage: 'Bild der Erhebungsdokumentation',
+    brandingSurveyLogo1: 'Erhebungslogo 1',
+    brandingSurveyLogo2: 'Erhebungslogo 2',
+    brandingSurveyLogo3: 'Erhebungslogo 3',
+    brandingLandingBackground: 'Hintergrund der Startseite',
+    areaOfInterest: 'Interessengebiet',
+  },
   fingerprint: {
     thisSurvey: 'Diese Erhebung',
     comparedSurvey: 'Verglichene Erhebung',
@@ -29,50 +39,34 @@ export default {
     copy: 'Vollständigen Fingerabdruck kopieren: {{value}}',
     copied: 'Fingerabdruck in die Zwischenablage kopiert',
   },
-  identical: 'Die Erhebungen sind identisch',
-  counts: '{{added}} nur in der verglichenen Erhebung, {{changed}} geändert, {{removed}} nur in dieser Erhebung',
-  surveyInfoChanged:
-    'Erhebungsinformationen (Sprachen, Zyklen, Bezeichnungen) unterscheiden sich: siehe Registerkarte „Erhebungsinformationen“',
-  onlyDifferences: 'Nur Unterschiede anzeigen',
   hideLayoutOnly: 'Reine Layoutunterschiede ausblenden',
-  apply: 'Ausgewählte Änderungen anwenden ({{count}})',
-  applyConfirm: `{{count}} ausgewählte Änderungen auf diese Erhebung anwenden?
-Änderungen werden als Entwurf gespeichert und wirken sich erst nach Veröffentlichung auf Datensätze aus.`,
-  willBeDeleted: 'wird gelöscht',
-  removedNodeDefInfo:
-    'Diese Knotendefinition ist nur in dieser Erhebung vorhanden. Durch Anwenden der Änderung wird sie zusammen mit ihren untergeordneten Elementen gelöscht.',
-  removedItemInfo: 'Nur in dieser Erhebung vorhanden: Durch Anwenden der Änderung wird das Element gelöscht.',
-  applyConfirmWithDeletionsHeader: 'Löschungen bestätigen',
-  applyConfirmWithDeletions:
-    '{{count}} ausgewählte Änderungen auf diese Erhebung anwenden?\n\n**{{deletionsCount}} davon löschen Elemente dieser Erhebung** (Elemente, die in der verglichenen Erhebung fehlen):\n\n{{- deletions}}\n\n$t(common.cantUndoWarning)',
-  applyWithDeletions: 'Anwenden und löschen',
-  confirmSurveyName: 'Geben Sie zur Bestätigung den Namen dieser Erhebung ein:',
-  deletionOfItemsOf: 'Elemente von **{{name}}**, die nur in dieser Erhebung vorhanden sind',
-  moreDeletions: '... und {{count}} weitere',
-  applyCompleted:
-    'Änderungen angewendet: {{applied}}, übersprungen: {{skipped}}. Veröffentlichen Sie die Erhebung, damit sie wirksam werden.',
-  tabs: {
-    nodeDefs: 'Knotendefinitionen',
-    categories: 'Kategorien',
-    taxonomies: 'Taxonomien',
-    surveyInfo: 'Erhebungsinformationen',
-    surveyFiles: 'Dateien',
+  identical: 'Die Erhebungen sind identisch',
+  identicalItem: 'Keine Unterschiede',
+  introSteps: {
+    exportFile:
+      'Exportieren Sie die Erhebung ohne Daten vom anderen Arena-Server (z. B. Entwicklung oder Qualitätssicherung)',
+    selectFile:
+      'Wählen Sie die exportierte Datei (.zip): Sie wird mit dieser Erhebung verglichen und die Unterschiede werden angezeigt',
+    applyChanges:
+      'Prüfen Sie die Unterschiede und wenden Sie die ausgewählten Änderungen auf diese Erhebung an (Löschungen sind standardmäßig nie ausgewählt)',
+    publish:
+      'Änderungen werden als Entwurf gespeichert. Testen Sie das Formular und veröffentlichen Sie die Erhebung, damit sie wirksam werden.',
   },
-  status: {
-    added: 'Nur in der verglichenen Erhebung',
-    changed: 'Geändert',
-    removed: 'Nur in dieser Erhebung',
-  },
-  statusLabel: 'Status',
+  itemCode: 'Code',
+  itemsCount: 'Elemente: {{added}} hinzugefügt, {{changed}} geändert, {{removed}} nur in dieser Erhebung',
+  layoutOnly: 'nur Layout',
+  matchAsRename: 'Als umbenannt zuordnen',
   matchedBy: {
     uuid: 'Anhand der internen ID zugeordnet',
     name: 'Anhand des Namens zugeordnet (interne IDs unterscheiden sich)',
     manual: 'Manuell zugeordnet: wird als Umbenennung angewendet',
   },
-  renameCandidate: 'Könnte das umbenannte Element „{{name}}“ dieser Erhebung sein',
+  moreDeletions: '... und {{count}} weitere',
+  moreItems: '... und {{count}} weitere Elemente',
+  noDifferences: 'Keine Unterschiede',
+  onlyDifferences: 'Nur Unterschiede anzeigen',
   possibleRename: 'mögliche Umbenennung',
-  matchAsRename: 'Als umbenannt zuordnen',
-  unmatch: 'Zuordnung aufheben',
+  property: 'Eigenschaft',
   props: {
     branding: 'Erscheinungsbild',
     columnsNo: 'Spalten',
@@ -108,34 +102,6 @@ export default {
     vernacularLanguageCodes: 'Sprachen der Trivialnamen',
     vernacularNames: 'Trivialnamen',
   },
-  fileTypes: {
-    preloadedMapLayer: 'Vorgeladene Kartenebene',
-    surveyDocImage: 'Bild der Erhebungsdokumentation',
-    brandingSurveyLogo1: 'Erhebungslogo 1',
-    brandingSurveyLogo2: 'Erhebungslogo 2',
-    brandingSurveyLogo3: 'Erhebungslogo 3',
-    brandingLandingBackground: 'Hintergrund der Startseite',
-    areaOfInterest: 'Interessengebiet',
-  },
-  cycle: 'Zyklus {{cycle}}',
-  property: 'Eigenschaft',
-  sourceValue: 'Verglichene Erhebung',
-  targetValue: 'Diese Erhebung',
-  emptyValue: '(leer)',
-  layoutOnly: 'nur Layout',
-  selectItem: 'Wählen Sie ein Element aus, um Details anzuzeigen',
-  noDifferences: 'Keine Unterschiede',
-  identicalItem: 'Keine Unterschiede',
-  dependsOn: 'Wird gemeinsam angewendet mit:',
-  itemsCount: 'Elemente: {{added}} hinzugefügt, {{changed}} geändert, {{removed}} nur in dieser Erhebung',
-  itemCode: 'Code',
-  taxaCount: 'Taxa: {{added}} hinzugefügt, {{changed}} geändert, {{removed}} nur in dieser Erhebung',
-  taxonCode: 'Code',
-  changes: 'Änderungen',
-  moreItems: '... und {{count}} weitere Elemente',
-  categoryRemoval: 'Elemente (und Ebenen) löschen, die nur in dieser Erhebung vorhanden sind',
-  taxonomyRemoval: 'Taxa und Trivialnamen löschen, die nur in dieser Erhebung vorhanden sind',
-  removalSelected: 'Löschung ausgewählt',
   publishedKept: '(veröffentlicht: beibehalten)',
   reasons: {
     categoryInUse: 'Die Kategorie wird von Knotendefinitionen verwendet, die nicht gelöscht werden',
@@ -169,4 +135,38 @@ export default {
     publishedTaxaKept: 'Veröffentlichte Taxa können nicht gelöscht werden und bleiben erhalten',
     publishedVernacularNamesKept: 'Veröffentlichte Trivialnamen können nicht gelöscht werden und bleiben erhalten',
   },
+  refreshComparison: 'Vergleich aktualisieren',
+  refreshComparisonInfo:
+    'Dieselbe Datei erneut mit der aktuellen Version dieser Erhebung vergleichen (z. B. nach einer Bearbeitung)',
+  removalSelected: 'Löschung ausgewählt',
+  removedItemInfo: 'Nur in dieser Erhebung vorhanden: Durch Anwenden der Änderung wird das Element gelöscht.',
+  removedNodeDefInfo:
+    'Diese Knotendefinition ist nur in dieser Erhebung vorhanden. Durch Anwenden der Änderung wird sie zusammen mit ihren untergeordneten Elementen gelöscht.',
+  renameCandidate: 'Könnte das umbenannte Element „{{name}}“ dieser Erhebung sein',
+  selectItem: 'Wählen Sie ein Element aus, um Details anzuzeigen',
+  selectNewSource: 'Neue Quelle auswählen',
+  selectNewSourceInfo: 'Diesen Vergleich verwerfen und eine andere Erhebungsdatei oder Erhebung auswählen',
+  sourceSurvey: 'Verglichene Erhebung: {{name}}',
+  sourceValue: 'Verglichene Erhebung',
+  status: {
+    added: 'Nur in der verglichenen Erhebung',
+    changed: 'Geändert',
+    removed: 'Nur in dieser Erhebung',
+  },
+  statusLabel: 'Status',
+  surveyInfoChanged:
+    'Erhebungsinformationen (Sprachen, Zyklen, Bezeichnungen) unterscheiden sich: siehe Registerkarte „Erhebungsinformationen“',
+  tabs: {
+    nodeDefs: 'Knotendefinitionen',
+    categories: 'Kategorien',
+    taxonomies: 'Taxonomien',
+    surveyInfo: 'Erhebungsinformationen',
+    surveyFiles: 'Dateien',
+  },
+  targetValue: 'Diese Erhebung',
+  taxaCount: 'Taxa: {{added}} hinzugefügt, {{changed}} geändert, {{removed}} nur in dieser Erhebung',
+  taxonCode: 'Code',
+  taxonomyRemoval: 'Taxa und Trivialnamen löschen, die nur in dieser Erhebung vorhanden sind',
+  unmatch: 'Zuordnung aufheben',
+  willBeDeleted: 'wird gelöscht',
 }

@@ -5,10 +5,15 @@ export default {
   },
   createSurvey: 'Create Survey',
   createTemplate: 'Create Template',
+  error: 'Error creating new survey',
+  errorMaxSurveysCountExceeded: `Error creating survey; you have reached the maximum number of surveys you can create ({{maxSurveysCount}}).`,
   newSurvey: 'New Survey',
   newSurveyFromScratch: 'New Survey From Scratch',
   newTemplate: 'New Template',
   newTemplateFromScratch: 'New Template From Scratch',
+  options: {
+    includeData: 'Include data',
+  },
   source: {
     label: 'Source',
     arena: 'Arena (.zip)',
@@ -20,9 +25,4 @@ export default {
   survey_other: 'Surveys',
   template: 'Template',
   template_other: 'Templates',
-  error: 'Error creating new survey',
-  errorMaxSurveysCountExceeded: `Error creating survey; you have reached the maximum number of surveys you can create ({{maxSurveysCount}}).`,
-  options: {
-    includeData: 'Include data',
-  },
 }

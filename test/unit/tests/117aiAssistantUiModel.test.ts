@@ -27,7 +27,7 @@ import { TreeSelectViewMode } from '@webapp/model'
 
 const location = { hostingClass: 'cloud', provider: 'openai', model: null } as any
 const available = { status: 'available', location } as any
-const blocked = { status: 'policyBlocked', location, reasonKeys: ['aiPolicy.blocked.schema'] } as any
+const blocked = { status: 'policyBlocked', location, reasonKeys: ['ai:policy.blocked.schema'] } as any
 const disabled = { status: 'disabled', location } as any
 
 let survey: any
@@ -91,7 +91,7 @@ describe('assistant areas', () => {
     const noEngine = {
       status: 'noEngine',
       location,
-      reasonKeys: ['aiEngine.unavailable.notAvailable'],
+      reasonKeys: ['ai:engine.unavailable.notAvailable'],
       reasons: ['notAvailable'],
       engine: null,
       surveyScoped: false,
@@ -113,7 +113,7 @@ describe('assistant areas', () => {
     expect(getHelpAreaStatus({ categoryEnabled: true, availability: blocked })).toEqual({
       area: 'help',
       status: 'unavailable',
-      reasonKeys: ['aiPolicy.blocked.schema'],
+      reasonKeys: ['ai:policy.blocked.schema'],
     })
   })
 
@@ -127,7 +127,7 @@ describe('assistant areas', () => {
     }
     expect(getDesignAreaStatus({ ...base, categoryEnabled: false }).status).toBe('hidden')
     const noSurvey = { ...base, surveyOpen: false, canEditSurvey: false, hasDraftSurvey: false, availability: disabled }
-    expect(getDesignAreaStatus(noSurvey).reasonKeys).toEqual(['aiAssistant.unavailable.noSurvey'])
+    expect(getDesignAreaStatus(noSurvey).reasonKeys).toEqual(['aiAssistant:unavailable.noSurvey'])
     // a user who cannot edit the survey (e.g. a data editor): hidden, like Analysis and Cleaning
     expect(getDesignAreaStatus({ ...base, canEditSurvey: false, hasDraftSurvey: false })).toEqual({
       area: 'design',
@@ -135,11 +135,11 @@ describe('assistant areas', () => {
       reasonKeys: [],
     })
     expect(getDesignAreaStatus({ ...base, hasDraftSurvey: false }).reasonKeys).toEqual([
-      'aiAssistant.unavailable.noSurvey',
+      'aiAssistant:unavailable.noSurvey',
     ])
     expect(
       getDesignAreaStatus({ ...base, availability: { status: 'policyBlocked', location } as any }).reasonKeys
-    ).toEqual(['aiAssistant.unavailable.policy'])
+    ).toEqual(['aiAssistant:unavailable.policy'])
     expect(getDesignAreaStatus(base).status).toBe('available')
   })
 
@@ -156,7 +156,7 @@ describe('assistant areas', () => {
       'help'
     )
     const withDesign: AssistantAreaStatus[] = [
-      { area: 'design', status: 'unavailable', reasonKeys: ['aiAssistant.unavailable.noSurvey'] },
+      { area: 'design', status: 'unavailable', reasonKeys: ['aiAssistant:unavailable.noSurvey'] },
       ...statuses.slice(1),
     ]
     expect(getTabAreas(withDesign)).toEqual(['design', 'help'])
@@ -165,7 +165,7 @@ describe('assistant areas', () => {
 
   test('pickArea: an area picked on its home page gives way to Design once the designer has loaded', () => {
     const loading: AssistantAreaStatus[] = [
-      { area: 'design', status: 'unavailable', reasonKeys: ['aiAssistant.unavailable.noSurvey'] },
+      { area: 'design', status: 'unavailable', reasonKeys: ['aiAssistant:unavailable.noSurvey'] },
       { area: 'analysis', status: 'available', reasonKeys: [] },
       { area: 'help', status: 'available', reasonKeys: [] },
     ]
@@ -198,7 +198,7 @@ describe('assistant areas', () => {
       pickArea({ statuses: designOnly, panelOpen: true, current: 'help', userSelectedArea: null, module: 'data' })
     ).toBe('design')
     const designBlocked: AssistantAreaStatus[] = [
-      { area: 'design', status: 'unavailable', reasonKeys: ['aiAssistant.unavailable.policy'] },
+      { area: 'design', status: 'unavailable', reasonKeys: ['aiAssistant:unavailable.policy'] },
       statuses[1],
     ]
     // a click on an unavailable tab shows its reasons; the automatic choice skips it
@@ -215,7 +215,7 @@ describe('assistant areas', () => {
       pickArea({ statuses: designBlocked, panelOpen: true, current: null, userSelectedArea: null, module: 'designer' })
     ).toBe('help')
     const noneUsable: AssistantAreaStatus[] = [
-      { area: 'design', status: 'unavailable', reasonKeys: ['aiAssistant.unavailable.noSurvey'] },
+      { area: 'design', status: 'unavailable', reasonKeys: ['aiAssistant:unavailable.noSurvey'] },
       { area: 'help', status: 'hidden', reasonKeys: [] },
     ]
     expect(
@@ -266,11 +266,11 @@ describe('change set card model', () => {
   test('rows: one per operation, with the names and the values to show', () => {
     const rows = buildCardRows({ cardState: { changeSet }, survey, lang: 'en' })
     expect(rows.map((row) => [row.nodeDefName, row.titleKey, row.titleParams])).toEqual([
-      ['cluster_remarks', 'aiAssistant.card.newItem', { type: 'text' }],
-      ['cluster_remarks', 'aiAssistant.card.label', { lang: 'fr' }],
-      ['cluster_id', 'aiAssistant.card.label', { lang: 'fr' }],
-      ['cluster_notes', 'aiAssistant.card.props.readOnly', {}],
-      ['tree_dec_1', 'aiAssistant.card.expressionProps.validations', {}],
+      ['cluster_remarks', 'aiAssistant:card.newItem', { type: 'text' }],
+      ['cluster_remarks', 'aiAssistant:card.label', { lang: 'fr' }],
+      ['cluster_id', 'aiAssistant:card.label', { lang: 'fr' }],
+      ['cluster_notes', 'aiAssistant:card.props.readOnly', {}],
+      ['tree_dec_1', 'aiAssistant:card.expressionProps.validations', {}],
     ])
     expect(rows[0]).toMatchObject({ from: null, to: { kind: 'text', text: 'Remarks' } })
     expect(rows[3]).toMatchObject({ from: { kind: 'boolean', value: false }, to: { kind: 'boolean', value: true } })

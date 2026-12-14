@@ -11,18 +11,18 @@ import { ToolbarMenu } from './ToolbarMenu'
 export const ToolsMenu = (): ReactElement => {
   const { dispatch } = useMapWorkspace()
   return (
-    <ToolbarMenu menuKey="tools" labelKey="mapWorkspace.menus.tools" iconName="tools">
+    <ToolbarMenu menuKey="tools" labelKey="map:mapWorkspace.menus.tools" iconName="tools">
       {(close) => [
         <MenuActionItem
           key="measureDistance"
           itemKey="measureDistance"
-          labelKey="mapWorkspace.tools.measureDistance"
+          labelKey="map:mapWorkspace.tools.measureDistance"
           onClick={() => close(() => dispatch({ type: 'startTool', tool: 'measureDistance' }))}
         />,
         <MenuActionItem
           key="measureArea"
           itemKey="measureArea"
-          labelKey="mapWorkspace.measure.measureArea"
+          labelKey="map:mapWorkspace.measure.measureArea"
           onClick={() => close(() => dispatch({ type: 'startTool', tool: 'measureArea' }))}
         />,
       ]}

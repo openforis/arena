@@ -42,7 +42,7 @@ const Logical = (props: ExpressionNodeComponentProps) => {
             <Button
               key={logicalOperatorKey}
               active={operator === logicalOperator.value}
-              label={`expressionEditor.${logicalOperatorKey}`}
+              label={`expressionEditor:${logicalOperatorKey}`}
               onClick={() => onChange(A.assoc('operator', logicalOperator.value, node))}
               size="small"
               variant="outlined"
@@ -51,7 +51,7 @@ const Logical = (props: ExpressionNodeComponentProps) => {
         </div>
 
         <Button
-          label="expressionEditor.group"
+          label="expressionEditor:group"
           onClick={() =>
             onChange({
               type: Expression.types.SequenceExpression,

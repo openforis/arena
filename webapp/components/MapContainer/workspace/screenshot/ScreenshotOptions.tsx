@@ -9,7 +9,7 @@ import type {
 import { useI18n } from '@webapp/store/system'
 import { TestId } from '@webapp/utils/testId'
 
-const PREFIX = 'mapWorkspace.screenshot'
+const PREFIX = 'map:mapWorkspace.screenshot'
 
 const CAPTURE_MODES: Array<{ mode: ScreenshotCaptureMode; labelKey: string }> = [
   { mode: 'view', labelKey: `${PREFIX}.captureView` },

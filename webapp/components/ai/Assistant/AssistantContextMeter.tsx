@@ -36,7 +36,7 @@ const AssistantContextRing = ({ meter }: { meter: ContextMeter | null }) => {
   if (!meter) return null
   const text = getContextMeterText({ meter, t })
   const dashArray = getContextRingDashArray(meter.ratio)
-  const label = `${t('aiAssistant.context.label')}: ${text}`
+  const label = `${t('aiAssistant:context.label')}: ${text}`
   // a meter when the window is known; otherwise only the tokens used
   const roleProps =
     meter.windowTokens !== null && dashArray !== null
@@ -109,10 +109,10 @@ export const AssistantContextNotice = ({
     >
       {meter.level !== 'normal' && (
         <span className="ai-assistant-panel__context-warning">
-          {t('aiAssistant.context.nearLimit')}
+          {t('aiAssistant:context.nearLimit')}
           <Button
             disabled={busy}
-            label="aiAssistant.menu.newConversation"
+            label="aiAssistant:menu.newConversation"
             onClick={onNewConversation}
             size="small"
             testId={TestId.aiAssistant.contextMeterNewConversationBtn}
@@ -121,7 +121,7 @@ export const AssistantContextNotice = ({
         </span>
       )}
       {meter.historyTrimmed && (
-        <p className="ai-assistant-panel__context-trimmed">{t('aiAssistant.context.trimmed')}</p>
+        <p className="ai-assistant-panel__context-trimmed">{t('aiAssistant:context.trimmed')}</p>
       )}
     </div>
   )

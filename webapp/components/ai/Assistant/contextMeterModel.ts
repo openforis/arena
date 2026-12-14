@@ -104,9 +104,9 @@ export const buildContextMeter = ({
 export const getContextMeterText = ({ meter, t }: { meter: ContextMeter; t: Translate }): string => {
   const base =
     meter.windowText === null
-      ? t('aiAssistant.context.tokens', { used: meter.usedText })
-      : t('aiAssistant.context.tokensOfWindow', { used: meter.usedText, window: meter.windowText })
-  const withAssumed = meter.windowAssumed ? `${base} ${t('aiAssistant.context.assumed')}` : base
+      ? t('aiAssistant:context.tokens', { used: meter.usedText })
+      : t('aiAssistant:context.tokensOfWindow', { used: meter.usedText, window: meter.windowText })
+  const withAssumed = meter.windowAssumed ? `${base} ${t('aiAssistant:context.assumed')}` : base
   return meter.estimated ? `≈ ${withAssumed}` : withAssumed
 }
 

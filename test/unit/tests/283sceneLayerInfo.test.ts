@@ -75,15 +75,15 @@ describe('Sentinel-2 layer info and panel status (283)', () => {
 
   test('maps statuses to messages', () => {
     expect(getScenePanelMessage('tooLarge', 0)).toEqual({
-      key: 'mapWorkspace.scenes.messages.tooLarge',
+      key: 'map:mapWorkspace.scenes.messages.tooLarge',
       params: { max: 16 },
     })
     expect(getScenePanelMessage('searching', 3)).toEqual({
-      key: 'mapWorkspace.scenes.messages.searching',
+      key: 'map:mapWorkspace.scenes.messages.searching',
       params: { count: 3 },
     })
-    expect(getScenePanelMessage('empty', 3)).toEqual({ key: 'mapWorkspace.scenes.messages.empty' })
-    expect(getScenePanelMessage('drawing', 0)).toEqual({ key: 'mapWorkspace.scenes.messages.drawing' })
+    expect(getScenePanelMessage('empty', 3)).toEqual({ key: 'map:mapWorkspace.scenes.messages.empty' })
+    expect(getScenePanelMessage('drawing', 0)).toEqual({ key: 'map:mapWorkspace.scenes.messages.drawing' })
     expect(getScenePanelMessage('results', 3)).toBeNull()
     expect(getScenePanelMessage('idle', 0)).toBeNull()
   })

@@ -144,11 +144,11 @@ describe('Screenshot save (293)', () => {
     deps.canEditRecord = jest.fn(() => false)
     await expect(saveScreenshotToRecord(deps, input)).resolves.toEqual({
       status: 'error',
-      key: 'mapWorkspace.screenshot.errors.cannotEditRecord',
+      key: 'map:mapWorkspace.screenshot.errors.cannotEditRecord',
     })
     deps.fetchRecord = jest.fn(async () => null)
     await expect(saveScreenshotToRecord(deps, input)).resolves.toMatchObject({
-      key: 'mapWorkspace.screenshot.errors.cannotEditRecord',
+      key: 'map:mapWorkspace.screenshot.errors.cannotEditRecord',
     })
     expect(deps.postNode).not.toHaveBeenCalled()
   })
@@ -158,7 +158,7 @@ describe('Screenshot save (293)', () => {
     const bigBlob = { size: 11 * 1024 * 1024 } as Blob
     await expect(saveScreenshotToRecord(deps, { ...input, blob: bigBlob })).resolves.toEqual({
       status: 'error',
-      key: 'mapWorkspace.screenshot.errors.fileTooLarge',
+      key: 'map:mapWorkspace.screenshot.errors.fileTooLarge',
       params: { size: '11.0', limit: '10.0' },
     })
     expect(deps.fetchRecord).not.toHaveBeenCalled()
@@ -168,7 +168,7 @@ describe('Screenshot save (293)', () => {
     const { deps } = setup()
     await expect(saveScreenshotToRecord(deps, { ...input, availableSpaceBytes: 5 })).resolves.toEqual({
       status: 'error',
-      key: 'mapWorkspace.screenshot.errors.quotaExceeded',
+      key: 'map:mapWorkspace.screenshot.errors.quotaExceeded',
     })
   })
 
@@ -177,7 +177,7 @@ describe('Screenshot save (293)', () => {
     deps.buildChange = jest.fn(() => ({ ok: false, errorKey: 'plotNotFound' as const }))
     await expect(saveScreenshotToRecord(deps, input)).resolves.toEqual({
       status: 'error',
-      key: 'mapWorkspace.screenshot.errors.plotNotFound',
+      key: 'map:mapWorkspace.screenshot.errors.plotNotFound',
     })
   })
 
@@ -186,7 +186,7 @@ describe('Screenshot save (293)', () => {
     deps.postNode = jest.fn(async () => socket.error({ recordUuid, key: 'appErrors:generic' }))
     await expect(saveScreenshotToRecord(deps, input)).resolves.toEqual({
       status: 'error',
-      key: 'mapWorkspace.screenshot.errors.saveFailed',
+      key: 'map:mapWorkspace.screenshot.errors.saveFailed',
       params: { details: 'appErrors:generic' },
     })
   })
@@ -198,7 +198,7 @@ describe('Screenshot save (293)', () => {
     })
     await expect(saveScreenshotToRecord(deps, input)).resolves.toEqual({
       status: 'error',
-      key: 'mapWorkspace.screenshot.errors.saveFailed',
+      key: 'map:mapWorkspace.screenshot.errors.saveFailed',
       params: { details: 'Network Error' },
     })
     expect(socket.unsubscribe).toHaveBeenCalledTimes(1)
@@ -212,7 +212,7 @@ describe('Screenshot save (293)', () => {
     })
     await expect(saveScreenshotToRecord(deps, input)).resolves.toEqual({
       status: 'error',
-      key: 'mapWorkspace.screenshot.errors.quotaExceeded',
+      key: 'map:mapWorkspace.screenshot.errors.quotaExceeded',
     })
   })
 
@@ -295,7 +295,7 @@ describe('Screenshot save (293)', () => {
     jest.runOnlyPendingTimers()
     await expect(promise).resolves.toEqual({
       status: 'error',
-      key: 'mapWorkspace.screenshot.errors.rowNotConfirmed',
+      key: 'map:mapWorkspace.screenshot.errors.rowNotConfirmed',
     })
     expect(deps.postNode).toHaveBeenCalledTimes(1)
     expect(deps.buildRowAttribute).not.toHaveBeenCalled()
@@ -359,7 +359,7 @@ describe('Screenshot save (293)', () => {
     deps.postNode = jest.fn(async () => socket.clearConfirm({ recordUuid }))
     await expect(saveScreenshotToRecord(deps, input)).resolves.toEqual({
       status: 'error',
-      key: 'mapWorkspace.screenshot.errors.clearsOtherValues',
+      key: 'map:mapWorkspace.screenshot.errors.clearsOtherValues',
     })
   })
 })

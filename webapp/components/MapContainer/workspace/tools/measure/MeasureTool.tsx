@@ -63,7 +63,7 @@ export const MeasureTool = ({ mode }: MeasureToolProps): ReactElement => {
    * Translates the symbol of a unit.
    * @returns {string} The localized symbol.
    */
-  const unitLabel = useCallback((unit: MeasureUnit): string => t(`mapWorkspace.measure.unitSymbols.${unit}`), [t])
+  const unitLabel = useCallback((unit: MeasureUnit): string => t(`map:mapWorkspace.measure.unitSymbols.${unit}`), [t])
   const summary = getMeasureSummary(mode, state)
   const { total, perimeter } = formatMeasureTexts({ mode, summary, distanceUnit, areaUnit, unitLabel })
 

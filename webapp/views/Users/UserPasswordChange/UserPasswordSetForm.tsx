@@ -30,7 +30,7 @@ export const UserPasswordSetForm = (props) => {
     [onFieldChangeProp]
   )
 
-  const labelKeyPrefix = passwordChange ? 'userPasswordChangeView' : 'userView'
+  const labelKeyPrefix = passwordChange ? 'usersView:userPasswordChangeView' : 'usersView:userView'
 
   return availableFormKeys.map((key) => (
     <div key={key}>

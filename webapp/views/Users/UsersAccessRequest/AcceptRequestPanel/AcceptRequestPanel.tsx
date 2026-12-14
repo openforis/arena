@@ -36,7 +36,7 @@ export const AcceptRequestPanel = ({ userAccessRequest, onRequestAccepted }: Acc
 
   return (
     <div className={classNames('user-access-request-accept form', { mobile: isMobile })}>
-      <div className="section-title">{i18n.t('usersAccessRequestView.acceptRequest.requestDetails')}</div>
+      <div className="section-title">{i18n.t('usersView:usersAccessRequestView.acceptRequest.requestDetails')}</div>
       <FormItem label="common.email">
         <Input value={email} disabled />
       </FormItem>
@@ -59,8 +59,8 @@ export const AcceptRequestPanel = ({ userAccessRequest, onRequestAccepted }: Acc
         <Input value={DateUtils.formatDateTimeDisplay(UserAccessRequest.getDateCreated(userAccessRequest))} disabled />
       </FormItem>
 
-      <div className="section-title">{i18n.t('usersAccessRequestView.acceptRequest.newSurvey')}</div>
-      <FormItem label="usersAccessRequestView.acceptRequest.surveyName">
+      <div className="section-title">{i18n.t('usersView:usersAccessRequestView.acceptRequest.newSurvey')}</div>
+      <FormItem label="usersView:usersAccessRequestView.acceptRequest.surveyName">
         <Input
           value={surveyName}
           validation={Validation.getFieldValidation(UserAccessRequestAccept.keys.surveyName)(validation)}
@@ -69,14 +69,14 @@ export const AcceptRequestPanel = ({ userAccessRequest, onRequestAccepted }: Acc
           }
         />
       </FormItem>
-      <FormItem label="usersAccessRequestView.acceptRequest.template">
+      <FormItem label="usersView:usersAccessRequestView.acceptRequest.template">
         <Input value={templateLabel} disabled />
       </FormItem>
 
       <div className="button-bar">
         <Button
           className="btn-primary"
-          label="usersAccessRequestView.acceptRequest.acceptRequestAndCreateSurvey"
+          label="usersView:usersAccessRequestView.acceptRequest.acceptRequestAndCreateSurvey"
           onClick={onSubmit}
         />
       </div>

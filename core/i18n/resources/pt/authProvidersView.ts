@@ -1,48 +1,4 @@
 export default {
-  title: 'Fornecedores de início de sessão',
-  subtitle:
-    'Opções externas de início de sessão exibidas na página de login, nesta ordem. Os usuários também podem entrar com email e senha.',
-  addProvider: 'Adicionar fornecedor',
-  continue: 'Continuar',
-  encryptionKeyMissing:
-    'A chave de criptografia dos segredos de cliente não está configurada: defina AUTH_PROVIDER_SECRET_ENCRYPTION_KEY (64 caracteres hexadecimais) no servidor e reinicie o Arena para adicionar fornecedores.',
-  empty: {
-    title: 'Ainda não há fornecedores de início de sessão',
-    description:
-      'Permita que os usuários entrem com Google, Microsoft ou o login único (SSO) da sua organização, além de email e senha.',
-  },
-  columns: {
-    provider: 'Fornecedor',
-    type: 'Tipo',
-    status: 'Estado',
-    loginPage: 'Página de login',
-    linkedUsers: 'Usuários associados',
-    actions: 'Ações',
-  },
-  passwordAlwaysAvailable:
-    'O início de sessão com email e senha está sempre disponível. As alterações chegam a todas as instâncias do servidor em até um minuto.',
-  status: {
-    enabled: 'Ativado',
-    disabled: 'Desativado',
-  },
-  source: {
-    env: 'configuração do servidor',
-  },
-  types: {
-    google: 'Google',
-    microsoft: 'Microsoft',
-    oidc: 'OpenID Connect',
-  },
-  loginPage: {
-    shown: 'Exibido',
-    directLinkOnly: 'Apenas link direto',
-  },
-  moveUp: 'Mover para cima',
-  moveDown: 'Mover para baixo',
-  enable: 'Ativar',
-  disable: 'Desativar',
-  deleteConfirm:
-    'Excluir o fornecedor de início de sessão "{{provider}}"? As associações dos seus {{linkedUsersCount}} usuários serão removidas (para bloquear os inícios de sessão mas manter as associações, desative-o).\n\nUsuários que ficarão sem nenhum método de início de sessão (receberão um email explicando como definir uma senha): {{usersWithoutOtherMethod}}',
   addDialog: {
     description: 'Escolha o tipo de fornecedor. Pode alterar o rótulo e o ícone depois.',
     typeDescription: {
@@ -52,6 +8,27 @@ export default {
     },
     notSupportedYet: 'Facebook, GitHub e Apple ainda não são suportados.',
   },
+  addProvider: 'Adicionar fornecedor',
+  columns: {
+    provider: 'Fornecedor',
+    type: 'Tipo',
+    status: 'Estado',
+    loginPage: 'Página de login',
+    linkedUsers: 'Usuários associados',
+    actions: 'Ações',
+  },
+  continue: 'Continuar',
+  deleteConfirm:
+    'Excluir o fornecedor de início de sessão "{{provider}}"? As associações dos seus {{linkedUsersCount}} usuários serão removidas (para bloquear os inícios de sessão mas manter as associações, desative-o).\n\nUsuários que ficarão sem nenhum método de início de sessão (receberão um email explicando como definir uma senha): {{usersWithoutOtherMethod}}',
+  disable: 'Desativar',
+  empty: {
+    title: 'Ainda não há fornecedores de início de sessão',
+    description:
+      'Permita que os usuários entrem com Google, Microsoft ou o login único (SSO) da sua organização, além de email e senha.',
+  },
+  enable: 'Ativar',
+  encryptionKeyMissing:
+    'A chave de criptografia dos segredos de cliente não está configurada: defina AUTH_PROVIDER_SECRET_ENCRYPTION_KEY (64 caracteres hexadecimais) no servidor e reinicie o Arena para adicionar fornecedores.',
   form: {
     errors: 'Não é possível salvar o fornecedor: {{errors}}',
     newTitle: 'Novo fornecedor {{type}}',
@@ -129,6 +106,23 @@ export default {
     testConnectionOk: 'Conexão OK: {{keysCount}} chaves de assinatura carregadas em {{durationMs}} ms.',
     testConnectionFailed: 'Falha na conexão: {{error}}',
   },
+  loginPage: {
+    shown: 'Exibido',
+    directLinkOnly: 'Apenas link direto',
+  },
+  moveDown: 'Mover para baixo',
+  moveUp: 'Mover para cima',
+  passwordAlwaysAvailable:
+    'O início de sessão com email e senha está sempre disponível. As alterações chegam a todas as instâncias do servidor em até um minuto.',
+  source: {
+    env: 'configuração do servidor',
+  },
+  status: {
+    enabled: 'Ativado',
+    disabled: 'Desativado',
+  },
+  subtitle:
+    'Opções externas de início de sessão exibidas na página de login, nesta ordem. Os usuários também podem entrar com email e senha.',
   testResult: {
     title: 'Resultado do teste de início de sessão',
     success: 'Início de sessão bem-sucedido: o ID token foi validado. Ninguém entrou na sessão e nada foi alterado.',
@@ -142,5 +136,11 @@ export default {
     outcome: 'No início de sessão',
     alreadyLinked: 'Já associado: o usuário entraria na sessão.',
     wouldLink: 'A conta seria associada ao usuário pelo email.',
+  },
+  title: 'Fornecedores de início de sessão',
+  types: {
+    google: 'Google',
+    microsoft: 'Microsoft',
+    oidc: 'OpenID Connect',
   },
 }

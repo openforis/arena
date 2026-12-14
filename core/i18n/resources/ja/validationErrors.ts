@@ -1,18 +1,4 @@
 export default {
-  // Common
-  invalidEmail: '無効なメールアドレスです',
-  invalidField: '「{{field}}」が無効です',
-  invalidNumber: '無効な数値です',
-  invalidDate: '無効な日付です',
-  minLengthNotRespected: '最小文字数（{{minLength}}文字）を満たしていません',
-  nameDuplicate: '名前が重複しています',
-  nameCannotBeKeyword: `名前「{{value}}」は予約語のため使用できません`,
-  nameInvalid:
-    '名前「{{name}}」が無効です：40文字以内で、半角小文字・数字・「-」「_」記号のみを使用し、先頭は文字である必要があります',
-  nameRequired: '名前は必須です',
-  requiredField: '{{field}}は必須です',
-  rowsDuplicate: '行：{{row}} 重複する行：{{duplicateRow}}',
-
   aggregateFunction: {
     expressionFunctionNotAllowed: '関数「{{name}}」は使用できません',
     expressionInvalid: '「{{text}}」は式で使用できません',
@@ -21,13 +7,15 @@ export default {
     expressionUnknownColumn: '「{{name}}」は項目の列ではありません',
     expressionUnterminatedQuote: '引用符が閉じられていません',
   },
-
   analysis: {
     labelDefaultLangRequired: '調査のデフォルト言語でのラベルは必須です',
     analysisNodeDefsRequired: '少なくとも1つの計算属性が必要です',
     nameDuplicate: '同じ名前の処理チェーンが既に存在します: {{name}}',
   },
-
+  category: {
+    samplingPointDataCategoryAlreadyExists:
+      'この調査には既に抽出地点データのカテゴリが存在します。作成できるのは1つのみです。',
+  },
   categoryEdit: {
     childrenEmpty: '$t(common.childrenEmpty)',
     childrenInvalid: '無効な子要素が少なくとも1つあります',
@@ -44,12 +32,6 @@ export default {
     levelsInvalid: '無効なレベルが少なくとも1つあります',
     nameNotSpecified: 'カテゴリ名が指定されていません',
   },
-
-  category: {
-    samplingPointDataCategoryAlreadyExists:
-      'この調査には既に抽出地点データのカテゴリが存在します。作成できるのは1つのみです。',
-  },
-
   categoryImport: {
     cannotDeleteItemsOfPublishedCategory:
       '公開済みカテゴリの項目は削除できません。インポートファイルに存在しない項目：{{deletedItemCodes}}',
@@ -69,7 +51,6 @@ export default {
     uuidDuplicate:
       'このカテゴリは既にこの調査に複製されています（現在の名前：「{{name}}」）。再度複製することはできません。',
   },
-
   dataImport: {
     emptyFile: 'インポートしようとしているファイルが空です',
     emptyFileName: '列 {{headers}} のファイル名が空です',
@@ -91,7 +72,6 @@ export default {
     recordNotEditable: 'キー「{{keyValues}}」の記録は更新できません：編集する権限がありません',
     recordNotFound: 'キー「{{keyValues}}」の記録が見つかりません',
   },
-
   expressions: {
     cannotGetChildOfAttribute: '属性{{parentName}}の子ノード{{childName}}を取得できません',
     cannotUseCurrentNode: 'この式では現在のノード{{name}}を使用できません',
@@ -102,25 +82,37 @@ export default {
     unableToFindNodeParent: '親ノードが見つかりません：{{name}}',
     unableToFindNodeSibling: '兄弟ノードが見つかりません：{{name}}',
   },
-
   extraPropEdit: {
     nameInvalid: '無効な名前です',
     nameRequired: '名前は必須です',
     dataTypeRequired: 'データ型は必須です',
     valueRequired: '値は必須です',
   },
-
+  invalidDate: '無効な日付です',
+  invalidEmail: '無効なメールアドレスです',
+  invalidField: '「{{field}}」が無効です',
+  invalidNumber: '無効な数値です',
+  itemImagesImport: {
+    fileNotFound: 'ZIPファイル内に画像ファイルが見つかりません: {{fileName}}',
+    fileTooBig: '画像 {{fileName}} が大きすぎます ({{size}}): 最大サイズは {{maxSize}} です',
+    filesSpaceExceeded: '調査ファイル用の空き容量が不足しています (画像 {{fileName}})',
+    formatNotSupported: 'サポートされていない画像形式です ({{fileName}}): JPEG、PNG、WebP を使用してください',
+    invalidPictureType: '画像 {{fileName}} の画像の種類 "{{pictureType}}" が無効です',
+    tableFileNotFound: 'ZIPファイルのルートフォルダにCSVまたはExcelファイルが見つかりません',
+    tooManyImages: '画像が多すぎます: 最大 {{maxCount}} 枚まで',
+  },
   message: {
     bodyRequired: '本文は必須です',
     subjectRequired: '件名は必須です',
     notificationTypeRequired: '通知タイプは必須です',
     targetsRequired: '少なくとも1つの対象が必要です',
   },
-
-  nodeValueParser: {
-    attributeNotEditable: '「{{attributeName}}」は編集できません（読み取り専用または計算属性）。',
-    unsupportedType: '「{{attributeName}}」: {{type}} 型の値はここでは設定できません。',
-  },
+  minLengthNotRespected: '最小文字数（{{minLength}}文字）を満たしていません',
+  nameCannotBeKeyword: `名前「{{value}}」は予約語のため使用できません`,
+  nameDuplicate: '名前が重複しています',
+  nameInvalid:
+    '名前「{{name}}」が無効です：40文字以内で、半角小文字・数字・「-」「_」記号のみを使用し、先頭は文字である必要があります',
+  nameRequired: '名前は必須です',
   nodeDefEdit: {
     analysisParentEntityRequired: '項目は必須です',
     applyIfDuplicate: '「$t(nodeDefEdit:expressionsProp.applyIf)」条件が重複しています',
@@ -160,7 +152,10 @@ export default {
     nameCannotBeRootKeyReservedWord:
       '名前「{{value}}」はルートエンティティのキー属性またはグループ識別属性には使用できません: 予約語です',
   },
-
+  nodeValueParser: {
+    attributeNotEditable: '「{{attributeName}}」は編集できません（読み取り専用または計算属性）。',
+    unsupportedType: '「{{attributeName}}」: {{type}} 型の値はここでは設定できません。',
+  },
   record: {
     keyDuplicate: '記録キーが重複しています',
     entityKeyDuplicate: 'キーが重複しています',
@@ -171,11 +166,22 @@ export default {
     valueInvalid: '無効な値です',
     valueRequired: '値は必須です',
   },
-
   recordClone: {
     differentKeyAttributes: 'サイクル{{cycleFrom}}とサイクル{{cycleTo}}でキー属性が異なります',
   },
-
+  requiredField: '{{field}}は必須です',
+  rowsDuplicate: '行：{{row}} 重複する行：{{duplicateRow}}',
+  surveyAreaOfInterest: {
+    fileRequired: 'ファイルは必須です',
+    nameDuplicate: '同じ名前の別の関心領域が既に存在します',
+    nameRequired: '名前は必須です',
+  },
+  surveyDocImage: {
+    documentPlaceRequired: 'ドキュメントの配置は必須です',
+    fileRequired: 'ファイルは必須です',
+    fileNameDuplicate: '同じ名前の別のファイルが既に存在します',
+    labelsRequired: '少なくとも1つのラベルが必要です',
+  },
   surveyInfoEdit: {
     langRequired: '言語は必須です',
     langInvalid: '言語コードが無効です：{{lang}}',
@@ -194,31 +200,15 @@ export default {
     fieldManualLinksInvalid: 'フィールドマニュアルへのリンクが無効です',
     areaOfInterestInvalid: '関心領域はWGS84座標のGeoJSON形式のポリゴンである必要があります',
   },
-
-  surveyAreaOfInterest: {
-    fileRequired: 'ファイルは必須です',
-    nameDuplicate: '同じ名前の別の関心領域が既に存在します',
-    nameRequired: '名前は必須です',
+  surveyLabelsImport: {
+    invalidHeaders: '無効な列：{{invalidHeaders}}',
+    cannotFindNodeDef: '名前が「{{name}}」の属性または項目定義が見つかりません',
   },
-
   surveyPreloadedMapLayer: {
     fileRequired: 'ファイルは必須です',
     fileNameDuplicate: '同じ名前の別のファイルが既に存在します',
     labelsRequired: '少なくとも1つのラベルが必要です',
   },
-
-  surveyDocImage: {
-    documentPlaceRequired: 'ドキュメントの配置は必須です',
-    fileRequired: 'ファイルは必須です',
-    fileNameDuplicate: '同じ名前の別のファイルが既に存在します',
-    labelsRequired: '少なくとも1つのラベルが必要です',
-  },
-
-  surveyLabelsImport: {
-    invalidHeaders: '無効な列：{{invalidHeaders}}',
-    cannotFindNodeDef: '名前が「{{name}}」の属性または項目定義が見つかりません',
-  },
-
   taxonomyEdit: {
     codeInUse: 'コード{{value}}は別の分類群で使用されています',
     codeReserved: 'コード{{value}}は既定の分類群用に予約されています',
@@ -234,23 +224,11 @@ export default {
     taxaEmpty: '分類群が空です',
     vernacularNamesDuplicate: `言語「{{lang}}」の通称名「{{name}}」が重複しています`,
   },
-
   taxonomyImport: {
     nameDuplicate: '同じ名前の分類体系が既に存在します：{{name}}',
     uuidDuplicate:
       'この分類体系は既にこの調査に複製されています（現在の名前：「{{name}}」）。再度複製することはできません。',
   },
-
-  itemImagesImport: {
-    fileNotFound: 'ZIPファイル内に画像ファイルが見つかりません: {{fileName}}',
-    fileTooBig: '画像 {{fileName}} が大きすぎます ({{size}}): 最大サイズは {{maxSize}} です',
-    filesSpaceExceeded: '調査ファイル用の空き容量が不足しています (画像 {{fileName}})',
-    formatNotSupported: 'サポートされていない画像形式です ({{fileName}}): JPEG、PNG、WebP を使用してください',
-    invalidPictureType: '画像 {{fileName}} の画像の種類 "{{pictureType}}" が無効です',
-    tableFileNotFound: 'ZIPファイルのルートフォルダにCSVまたはExcelファイルが見つかりません',
-    tooManyImages: '画像が多すぎます: 最大 {{maxCount}} 枚まで',
-  },
-
   taxonomyImportJob: {
     duplicateExtraPropsColumns: '追加情報列が重複しています：{{duplicateColumns}}',
     invalidExtraPropColumn: '追加情報列名「{{columnName}}」が無効です：予約語は使用できません',
@@ -258,7 +236,6 @@ export default {
     reservedScientificName:
       '学名「{{scientificName}}」は予約語のため使用できません。この名前は自動的に分類体系に追加されます。',
   },
-
   user: {
     emailDuplicate: '同じメールアドレスのユーザーが既に存在します',
     emailRequired: 'メールアドレスは必須です',
@@ -278,7 +255,10 @@ export default {
     passwordResetNotAllowedWithPendingInvitation: `パスワードの再設定はできません：このユーザーは調査に招待されていますが、まだ招待が承認されていません`,
     twoFactorTokenRequired: '確認コードは必須です',
   },
-
+  user2FADevice: {
+    nameDuplicate: '同じ名前のデバイスが既に存在します',
+    nameRequired: 'デバイス名は必須です',
+  },
   userAccessRequest: {
     countryRequired: '国は必須です',
     emailRequired: '$t(validationErrors:user.emailRequired)',
@@ -296,7 +276,6 @@ export default {
     surveyNameAlreadyUsed: '{{surveyName}} という名前の調査は既に存在します。別の調査名を提案してください',
     registrationNotAvailable: '現在、登録を利用できません。後でもう一度お試しください',
   },
-
   userAccessRequestAccept: {
     accessRequestAlreadyProcessed: 'ユーザーアクセス申請は既に処理済みです',
     accessRequestNotFound: 'ユーザーアクセス申請が見つかりません',
@@ -305,7 +284,6 @@ export default {
     roleRequired: '役割は必須です',
     surveyNameRequired: '調査名は必須です',
   },
-
   userGroupEdit: {
     nameDuplicate: '同じ名前のグループが既に存在します：{{name}}',
     qualifiersInvalid: '1つ以上のグループ識別属性のキーが無効または重複しています',
@@ -313,22 +291,15 @@ export default {
     qualifierNameInvalid: 'グループ識別属性名が無効です',
     qualifierNameRequired: 'グループ識別属性名は必須です',
   },
-
+  userInvite: {
+    messageContainsLinks: '招待メッセージにリンクを含めることはできません',
+    messageTooLong: '招待メッセージが長すぎます（最大{{maxLength}}文字）',
+  },
   userPasswordChange: {
     oldPasswordRequired: '現在のパスワードは必須です',
     oldPasswordWrong: '現在のパスワードが間違っています',
     newPasswordRequired: '新しいパスワードは必須です',
     confirmPasswordRequired: 'パスワードの確認は必須です',
     confirmedPasswordNotMatching: '新しいパスワードと確認用パスワードが一致しません',
-  },
-
-  userInvite: {
-    messageContainsLinks: '招待メッセージにリンクを含めることはできません',
-    messageTooLong: '招待メッセージが長すぎます（最大{{maxLength}}文字）',
-  },
-
-  user2FADevice: {
-    nameDuplicate: '同じ名前のデバイスが既に存在します',
-    nameRequired: 'デバイス名は必須です',
   },
 }

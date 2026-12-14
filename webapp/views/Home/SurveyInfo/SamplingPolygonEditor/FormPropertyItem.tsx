@@ -21,7 +21,7 @@ export const FormPropertyItem = (props: FormPropertyItemProps) => {
     value,
   } = props
   return (
-    <FormItem label={`samplingPolygonOptions.${objectKey}`}>
+    <FormItem label={`map:samplingPolygonOptions.${objectKey}`}>
       <Input
         id={`sampling-polygon-${objectKey}`}
         numberFormat={NumberFormats.integer({ allowNegative })}

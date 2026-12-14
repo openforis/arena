@@ -1,18 +1,4 @@
 export default {
-  // Common
-  invalidEmail: 'Invalid email',
-  invalidField: '"{{field}}" is invalid',
-  invalidNumber: 'Invalid number',
-  invalidDate: 'Invalid date',
-  minLengthNotRespected: 'Minimum length of {{minLength}} characters not respected',
-  nameDuplicate: 'Name is duplicate',
-  nameCannotBeKeyword: `Name "{{value}}" cannot be used: it's a reserved word`,
-  nameInvalid:
-    'Name "{{name}}" is invalid: it must be maximum 40 characters long and contain only lowercase letters, numbers and only "-" and "_" symbols, starting with a letter',
-  nameRequired: 'Name is required',
-  requiredField: '{{field}} is required',
-  rowsDuplicate: 'row: {{row}} duplicate row: {{duplicateRow}}',
-
   aggregateFunction: {
     expressionFunctionNotAllowed: `Function "{{name}}" is not allowed`,
     expressionInvalid: `"{{text}}" is not allowed in the expression`,
@@ -21,13 +7,15 @@ export default {
     expressionUnknownColumn: `"{{name}}" is not a column of the entity`,
     expressionUnterminatedQuote: 'Unterminated quoted text',
   },
-
   analysis: {
     labelDefaultLangRequired: 'Label in survey default language is required',
     analysisNodeDefsRequired: 'At least one calculated attribute is required',
     nameDuplicate: 'A processing chain with the same name already exists: {{name}}',
   },
-
+  category: {
+    samplingPointDataCategoryAlreadyExists:
+      'A Sampling Point Data category already exists in this survey; there can be only one.',
+  },
   categoryEdit: {
     childrenEmpty: '$t(common.childrenEmpty)',
     childrenInvalid: 'At least one invalid child',
@@ -44,12 +32,6 @@ export default {
     levelsInvalid: 'At least one invalid level',
     nameNotSpecified: 'Category name not specified',
   },
-
-  category: {
-    samplingPointDataCategoryAlreadyExists:
-      'A Sampling Point Data category already exists in this survey; there can be only one.',
-  },
-
   categoryImport: {
     cannotDeleteItemsOfPublishedCategory:
       'Cannot delete published category items. Items missing in imported file: {{deletedItemCodes}}',
@@ -69,7 +51,6 @@ export default {
     uuidDuplicate:
       'This category has already been cloned into this survey (currently named "{{name}}"). It cannot be cloned again.',
   },
-
   dataImport: {
     emptyFile: 'The file you are trying to import is empty',
     emptyFileName: 'Empty file name in column {{headers}}',
@@ -92,7 +73,6 @@ export default {
     recordNotEditable: 'Record with keys "{{keyValues}}" cannot be updated: you are not allowed to edit it',
     recordNotFound: 'Record with keys "{{keyValues}}" not found',
   },
-
   expressions: {
     cannotGetChildOfAttribute: 'cannot get child node {{childName}} of attribute {{parentName}}',
     cannotUseCurrentNode: 'cannot use current node {{name}} in this expression',
@@ -103,25 +83,37 @@ export default {
     unableToFindNodeParent: 'unable to find parent node: {{name}}',
     unableToFindNodeSibling: 'unable to find sibling node: {{name}}',
   },
-
   extraPropEdit: {
     nameInvalid: 'Invalid name',
     nameRequired: 'Name required',
     dataTypeRequired: 'Data type required',
     valueRequired: 'Value required',
   },
-
+  invalidDate: 'Invalid date',
+  invalidEmail: 'Invalid email',
+  invalidField: '"{{field}}" is invalid',
+  invalidNumber: 'Invalid number',
+  itemImagesImport: {
+    fileNotFound: 'Image file not found in the ZIP file: {{fileName}}',
+    fileTooBig: 'Image {{fileName}} too big ({{size}}): the maximum size is {{maxSize}}',
+    filesSpaceExceeded: 'Not enough space available for the survey files (image {{fileName}})',
+    formatNotSupported: 'Image format not supported ({{fileName}}): use JPEG, PNG or WebP',
+    invalidPictureType: 'Invalid picture type "{{pictureType}}" for image {{fileName}}',
+    tableFileNotFound: 'No CSV or Excel file found in the root folder of the ZIP file',
+    tooManyImages: 'Too many images: maximum {{maxCount}} allowed',
+  },
   message: {
     bodyRequired: 'Body is required',
     subjectRequired: 'Subject is required',
     notificationTypeRequired: 'Notification type is required',
     targetsRequired: 'At least one target is required',
   },
-
-  nodeValueParser: {
-    attributeNotEditable: '"{{attributeName}}" cannot be edited (read-only or calculated).',
-    unsupportedType: '"{{attributeName}}": values of type {{type}} cannot be set here.',
-  },
+  minLengthNotRespected: 'Minimum length of {{minLength}} characters not respected',
+  nameCannotBeKeyword: `Name "{{value}}" cannot be used: it's a reserved word`,
+  nameDuplicate: 'Name is duplicate',
+  nameInvalid:
+    'Name "{{name}}" is invalid: it must be maximum 40 characters long and contain only lowercase letters, numbers and only "-" and "_" symbols, starting with a letter',
+  nameRequired: 'Name is required',
   nodeDefEdit: {
     analysisParentEntityRequired: 'Entity is required',
     applyIfDuplicate: '"$t(nodeDefEdit:expressionsProp.applyIf)" condition is duplicate',
@@ -162,7 +154,10 @@ export default {
     nameCannotBeRootKeyReservedWord:
       'Name "{{value}}" cannot be used for a key or qualifier attribute of the root entity: it\'s a reserved word',
   },
-
+  nodeValueParser: {
+    attributeNotEditable: '"{{attributeName}}" cannot be edited (read-only or calculated).',
+    unsupportedType: '"{{attributeName}}": values of type {{type}} cannot be set here.',
+  },
   record: {
     keyDuplicate: 'Duplicate record key',
     entityKeyDuplicate: 'Duplicate key',
@@ -173,11 +168,22 @@ export default {
     valueInvalid: 'Invalid value',
     valueRequired: 'Required value',
   },
-
   recordClone: {
     differentKeyAttributes: 'Key attributes are different in Cycle {{cycleFrom}} and Cycle {{cycleTo}}',
   },
-
+  requiredField: '{{field}} is required',
+  rowsDuplicate: 'row: {{row}} duplicate row: {{duplicateRow}}',
+  surveyAreaOfInterest: {
+    fileRequired: 'File is required',
+    nameDuplicate: 'Another area of interest with the same name already exists',
+    nameRequired: 'Name is required',
+  },
+  surveyDocImage: {
+    documentPlaceRequired: 'Document place is required',
+    fileRequired: 'File is required',
+    fileNameDuplicate: 'Another file with the same name already exists',
+    labelsRequired: 'At least one label is required',
+  },
   surveyInfoEdit: {
     langRequired: 'Language is required',
     langInvalid: 'Language code is not valid: {{lang}}',
@@ -196,31 +202,15 @@ export default {
     fieldManualLinksInvalid: 'Field manual link is invalid',
     areaOfInterestInvalid: 'Area of interest must be a polygon in GeoJSON format with WGS84 coordinates',
   },
-
-  surveyAreaOfInterest: {
-    fileRequired: 'File is required',
-    nameDuplicate: 'Another area of interest with the same name already exists',
-    nameRequired: 'Name is required',
+  surveyLabelsImport: {
+    invalidHeaders: 'Invalid columns: {{invalidHeaders}}',
+    cannotFindNodeDef: "Cannot find attribute or entity definition with name '{{name}}'",
   },
-
   surveyPreloadedMapLayer: {
     fileRequired: 'File is required',
     fileNameDuplicate: 'Another file with the same name already exists',
     labelsRequired: 'At least one label is required',
   },
-
-  surveyDocImage: {
-    documentPlaceRequired: 'Document place is required',
-    fileRequired: 'File is required',
-    fileNameDuplicate: 'Another file with the same name already exists',
-    labelsRequired: 'At least one label is required',
-  },
-
-  surveyLabelsImport: {
-    invalidHeaders: 'Invalid columns: {{invalidHeaders}}',
-    cannotFindNodeDef: "Cannot find attribute or entity definition with name '{{name}}'",
-  },
-
   taxonomyEdit: {
     codeInUse: 'Code {{value}} is already used by another taxon',
     codeReserved: 'Code {{value}} is reserved for the predefined taxa',
@@ -236,23 +226,11 @@ export default {
     taxaEmpty: 'Empty taxa',
     vernacularNamesDuplicate: `Duplicate vernacular name '{{name}}' for language '{{lang}}'`,
   },
-
   taxonomyImport: {
     nameDuplicate: 'A taxonomy with the same name already exists: {{name}}',
     uuidDuplicate:
       'This taxonomy has already been cloned into this survey (currently named "{{name}}"). It cannot be cloned again.',
   },
-
-  itemImagesImport: {
-    fileNotFound: 'Image file not found in the ZIP file: {{fileName}}',
-    fileTooBig: 'Image {{fileName}} too big ({{size}}): the maximum size is {{maxSize}}',
-    filesSpaceExceeded: 'Not enough space available for the survey files (image {{fileName}})',
-    formatNotSupported: 'Image format not supported ({{fileName}}): use JPEG, PNG or WebP',
-    invalidPictureType: 'Invalid picture type "{{pictureType}}" for image {{fileName}}',
-    tableFileNotFound: 'No CSV or Excel file found in the root folder of the ZIP file',
-    tooManyImages: 'Too many images: maximum {{maxCount}} allowed',
-  },
-
   taxonomyImportJob: {
     duplicateExtraPropsColumns: 'Duplicate Extra Info columns: {{duplicateColumns}}',
     invalidExtraPropColumn: 'Invalid Extra Info column name "{{columnName}}": it cannot be a reserved word',
@@ -260,7 +238,6 @@ export default {
     reservedScientificName:
       'Scientific name "{{scientificName}}" is reserved and cannot be used; it will be inserted automatically into the taxonomy.',
   },
-
   user: {
     emailDuplicate: 'User with same email already exists',
     emailRequired: 'Email is required',
@@ -281,7 +258,10 @@ export default {
     passwordResetNotAllowedWithPendingInvitation: `Password reset not allowed: user has been invited to a survey but the invitation hasn't been accepted yet`,
     twoFactorTokenRequired: 'Verification code is required',
   },
-
+  user2FADevice: {
+    nameDuplicate: 'Device with same name already exists',
+    nameRequired: 'Device name is required',
+  },
   userAccessRequest: {
     countryRequired: 'Country is required',
     emailRequired: '$t(validationErrors:user.emailRequired)',
@@ -300,7 +280,6 @@ export default {
     surveyNameAlreadyUsed: 'A survey named {{surveyName}} already exists: please propose another survey name',
     registrationNotAvailable: 'The registration is not available at the moment; please try again later',
   },
-
   userAccessRequestAccept: {
     accessRequestAlreadyProcessed: 'User access request already processed',
     accessRequestNotFound: 'User access request not found',
@@ -309,7 +288,6 @@ export default {
     roleRequired: 'Role is required',
     surveyNameRequired: 'Survey name is required',
   },
-
   userGroupEdit: {
     nameDuplicate: 'A group with the same name already exists: {{name}}',
     qualifiersInvalid: 'One or more qualifiers have an invalid or duplicate key',
@@ -317,22 +295,15 @@ export default {
     qualifierNameInvalid: 'Invalid qualifier name',
     qualifierNameRequired: 'Qualifier name is required',
   },
-
+  userInvite: {
+    messageContainsLinks: 'Invitation message cannot contain links',
+    messageTooLong: 'Invitation message is too long (maximum {{maxLength}} characters)',
+  },
   userPasswordChange: {
     oldPasswordRequired: 'Old password is required',
     oldPasswordWrong: 'Old password is wrong',
     newPasswordRequired: 'New password is required',
     confirmPasswordRequired: 'Confirm password is required',
     confirmedPasswordNotMatching: 'New password and confirm password do not match',
-  },
-
-  userInvite: {
-    messageContainsLinks: 'Invitation message cannot contain links',
-    messageTooLong: 'Invitation message is too long (maximum {{maxLength}} characters)',
-  },
-
-  user2FADevice: {
-    nameDuplicate: 'Device with same name already exists',
-    nameRequired: 'Device name is required',
   },
 }

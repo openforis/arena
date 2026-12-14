@@ -24,15 +24,15 @@ Algunas variables de marcador de posición también están disponibles:
     push_notification: 'Notificación en la aplicación',
   },
   preview: 'Vista previa',
+  sendMessage: {
+    label: 'Enviar mensaje',
+    confirmTitle: '¿Está seguro de que desea enviar este mensaje?',
+  },
   severity: {
     label: 'Gravedad',
     info: 'Información',
     warning: 'Advertencia',
     critical: 'Crítico',
-  },
-  sendMessage: {
-    label: 'Enviar mensaje',
-    confirmTitle: '¿Está seguro de que desea enviar este mensaje?',
   },
   status: {
     label: 'Estado',

@@ -47,7 +47,10 @@ const importTemplateTypes: ImportTemplateType[] = [
   { key: templateTypes.specific, withImagesAvailable: true },
   { key: templateTypes.generic, withImagesAvailable: true },
   { key: templateTypes.samplingPointData, withImagesAvailable: false },
-].map((templateType) => ({ ...templateType, label: `categoryEdit.importTemplate.templateTypes.${templateType.key}` }))
+].map((templateType) => ({
+  ...templateType,
+  label: `category:categoryEdit.importTemplate.templateTypes.${templateType.key}`,
+}))
 
 const getImportTemplateRequestParams = ({ fileFormat, templateType, withImages }: ImportTemplateOptions) => ({
   fileFormat,
@@ -134,8 +137,8 @@ const CategoryDetails = (props: CategoryDetailsProps) => {
       DialogConfirmActions.showDialogConfirm({
         key:
           templateType === 'samplingPointData'
-            ? 'categoryEdit.convertToSamplingPointDataCategory.confirmMessage'
-            : 'categoryEdit.convertToGeoPackageCategory.confirmMessage',
+            ? 'category:categoryEdit.convertToSamplingPointDataCategory.confirmMessage'
+            : 'category:categoryEdit.convertToGeoPackageCategory.confirmMessage',
         onOk: () => action({ categoryUuid, onCategoryUpdate }),
       })
     )
@@ -145,14 +148,14 @@ const CategoryDetails = (props: CategoryDetailsProps) => {
     if (isSamplingPointData) {
       return {
         key: 'convert-sampling-point-data-category-to-simple',
-        label: 'categoryEdit.convertSamplingPointDataCategoryToSimple.buttonLabel',
+        label: 'category:categoryEdit.convertSamplingPointDataCategoryToSimple.buttonLabel',
         onClick: () => Actions.convertSamplingPointDataCategoryToSimple(categoryUuid),
       }
     }
     if (isLocationExtraPropLocked) {
       return {
         key: 'convert-geopackage-category-to-simple',
-        label: 'categoryEdit.convertGeoPackageCategoryToSimple.buttonLabel',
+        label: 'category:categoryEdit.convertGeoPackageCategoryToSimple.buttonLabel',
         onClick: () => Actions.convertGeoPackageCategoryToSimple(categoryUuid),
       }
     }
@@ -167,7 +170,7 @@ const CategoryDetails = (props: CategoryDetailsProps) => {
       : [
           {
             key: 'convert-to-report-data-category',
-            label: 'categoryEdit.convertToReportingDataCategory.buttonLabel',
+            label: 'category:categoryEdit.convertToReportingDataCategory.buttonLabel',
             onClick: () => Actions.convertToReportingDataCategory({ categoryUuid, onCategoryUpdate }),
           },
         ]),
@@ -176,7 +179,7 @@ const CategoryDetails = (props: CategoryDetailsProps) => {
       : [
           {
             key: 'convert-to-sampling-point-data-category',
-            label: 'categoryEdit.convertToSamplingPointDataCategory.buttonLabel',
+            label: 'category:categoryEdit.convertToSamplingPointDataCategory.buttonLabel',
             onClick: () => confirmConvertCategory('samplingPointData'),
           },
         ]),
@@ -185,7 +188,7 @@ const CategoryDetails = (props: CategoryDetailsProps) => {
       : [
           {
             key: 'convert-to-geopackage-category',
-            label: 'categoryEdit.convertToGeoPackageCategory.buttonLabel',
+            label: 'category:categoryEdit.convertToGeoPackageCategory.buttonLabel',
             onClick: () => confirmConvertCategory('geoPackage'),
           },
         ]),
@@ -199,7 +202,7 @@ const CategoryDetails = (props: CategoryDetailsProps) => {
           className="category__header"
           fields={
             <>
-              <FormItem label="categoryEdit.categoryName">
+              <FormItem label="category:categoryEdit.categoryName">
                 <Input
                   autoFocus
                   id={TestId.categoryDetails.categoryName}
@@ -256,7 +259,7 @@ const CategoryDetails = (props: CategoryDetailsProps) => {
                   <ImportTemplateButton
                     getRequestParams={getImportTemplateRequestParams}
                     href={`/api/survey/${surveyId}/categories/${categoryUuid}/import-template/`}
-                    templateTypeInfo="categoryEdit.importTemplate.templateTypeInfo"
+                    templateTypeInfo="category:categoryEdit.importTemplate.templateTypeInfo"
                     templateTypes={importTemplateTypes}
                     testId={TestId.categoryDetails.importTemplateBtn}
                   />
@@ -276,7 +279,7 @@ const CategoryDetails = (props: CategoryDetailsProps) => {
                   className="export-geopackage-btn"
                   iconName="download"
                   iconSize={16}
-                  label="categoryEdit.exportToGeoPackage"
+                  label="category:categoryEdit.exportToGeoPackage"
                   onClick={() => Actions.exportToGeoPackage({ categoryUuid })}
                   variant="outlined"
                 />
@@ -341,7 +344,7 @@ const CategoryDetails = (props: CategoryDetailsProps) => {
                   onClick={() => Actions.createLevel({ category })}
                   iconName="add"
                   iconSize={16}
-                  label="categoryEdit.addLevel"
+                  label="category:categoryEdit.addLevel"
                 />
               </div>
             )}

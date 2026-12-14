@@ -44,7 +44,7 @@ export const MapFileLayers = (props: Props): null => {
         groups.push(group)
       } catch (error) {
         if (!unmounted)
-          notifyError({ key: 'mapWorkspace.upload.error', params: { details: getReadErrorDetails(error) } })
+          notifyError({ key: 'map:mapWorkspace.upload.error', params: { details: getReadErrorDetails(error) } })
       }
     }
 

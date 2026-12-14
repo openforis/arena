@@ -22,7 +22,7 @@ export const PValueSelector = () => {
   }
 
   return (
-    <FormItem label="chainView.pValue">
+    <FormItem label="analysis:chainView.pValue">
       <Dropdown
         className="p-value-dropdown"
         clearable={false}

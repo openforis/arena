@@ -13,7 +13,7 @@ describe('AI policy i18n', () => {
 
   test.each(CYRILLIC_LANGUAGES)('%s texts are in Cyrillic', (lang) => {
     expect(resources[lang].homeView.surveyInfo.aiPolicy.title).toMatch(CYRILLIC)
-    expect(resources[lang].common.aiPolicy.level.cloud).toMatch(CYRILLIC)
+    expect(resources[lang].ai.policy.level.cloud).toMatch(CYRILLIC)
   })
 
   test.each(languages)('%s has the activity log message', (lang) => {
@@ -38,7 +38,7 @@ describe('AI policy i18n', () => {
       t('appErrors:aiPolicyDataAboveSchema', { schema: 'onDevice', data: 'cloud' }),
     ]
     for (const message of messages) {
-      expect(message).not.toMatch(/\$t\(|\{\{|aiPolicy\.|common:/)
+      expect(message).not.toMatch(/\$t\(|\{\{|ai:policy\.|common:/)
     }
   })
 })

@@ -1,4 +1,17 @@
 export default {
+  collectImportReport: {
+    excludeResolvedItems: 'Шийдэгдсэн элементүүдийг хасах',
+    expression: 'Илэрхийлэл',
+    resolved: 'Шийдэгдсэн',
+    exprType: {
+      applicable: '$t(nodeDefEdit:advancedProps.relevantIf)',
+      codeParent: 'Эх код',
+      defaultValue: 'Үндсэн утга',
+      requiredIf: 'Заавал бөглөх нөхцөл',
+      validationRule: 'Баталгаажуулалтын дүрэм',
+    },
+    title: 'Цуглуулгын импортын тайлан',
+  },
   dashboard: {
     activeSurveyNotSelected: `<title>Идэвхтэй судалгаа сонгогдоогүй</title>
       <p><label>Судалгааны жагсаалтаас</label><linkToSurveys>Сонгох</linkToSurveys> эсвэл <linkToNewSurvey>Шинэ судалгаа үүсгэх</linkToNewSurvey></p>`,
@@ -80,10 +93,32 @@ export default {
     selectUsers: 'Хэрэглэгч сонгох...',
     noRecordsAddedInSelectedPeriod: 'Сонгогдсон хугацаанд бичлэг нэмэгдээгүй',
   },
-  surveyDeleted: 'Судалгаа {{surveyName}} устгагдсан',
+  deleteSurveyDialog: {
+    confirmDelete: 'Та энэ судалгааг устгахдаа итгэлтэй байна уу?',
+    deleteWarning: `**{{surveyName}}** судалгааг устгаснаар бүх өгөгдөл нь устгагдана.\n\n
+
+$t(common.cantUndoWarning)`,
+    confirmName: 'Баталгаажуулахын тулд энэ судалгааны нэрийг оруулна уу:',
+  },
   landing: {
     openDashboard: 'Хяналтын самбар нээх',
   },
+  languagesEditor: {
+    languages: 'Хэл(нүүд)',
+  },
+  recordsSummary: {
+    recordsAddedInTheLast: 'Сүүлийн хугацаанд нэмэгдсэн бичлэгүүд:',
+    fromToPeriod: '{{from}}-аас {{to}} хүртэл',
+    record: '{{count}} Бичлэг',
+    record_other: '{{count}} Бичлэг',
+    week: '{{count}} Долоо хоног',
+    week_other: '{{count}} Долоо хоног',
+    month: '{{count}} Сар',
+    month_other: '{{count}} Сар',
+    year: '{{count}} Жил',
+    year_other: '{{count}} Жил',
+  },
+  surveyDeleted: 'Судалгаа {{surveyName}} устгагдсан',
   surveyInfo: {
     basic: 'Үндсэн мэдээлэл',
     branding: {
@@ -245,40 +280,8 @@ export default {
 Жишээ нь: *userProp('property_name') == 'some_value'*`,
     },
   },
-  deleteSurveyDialog: {
-    confirmDelete: 'Та энэ судалгааг устгахдаа итгэлтэй байна уу?',
-    deleteWarning: `**{{surveyName}}** судалгааг устгаснаар бүх өгөгдөл нь устгагдана.\n\n
-
-$t(common.cantUndoWarning)`,
-    confirmName: 'Баталгаажуулахын тулд энэ судалгааны нэрийг оруулна уу:',
-  },
   surveyList: {
     active: '$t(common.active)',
     activate: 'Идэвхжүүлэх',
-  },
-  collectImportReport: {
-    excludeResolvedItems: 'Шийдэгдсэн элементүүдийг хасах',
-    expression: 'Илэрхийлэл',
-    resolved: 'Шийдэгдсэн',
-    exprType: {
-      applicable: '$t(nodeDefEdit:advancedProps.relevantIf)',
-      codeParent: 'Эх код',
-      defaultValue: 'Үндсэн утга',
-      requiredIf: 'Заавал бөглөх нөхцөл',
-      validationRule: 'Баталгаажуулалтын дүрэм',
-    },
-    title: 'Цуглуулгын импортын тайлан',
-  },
-  recordsSummary: {
-    recordsAddedInTheLast: 'Сүүлийн хугацаанд нэмэгдсэн бичлэгүүд:',
-    fromToPeriod: '{{from}}-аас {{to}} хүртэл',
-    record: '{{count}} Бичлэг',
-    record_other: '{{count}} Бичлэг',
-    week: '{{count}} Долоо хоног',
-    week_other: '{{count}} Долоо хоног',
-    month: '{{count}} Сар',
-    month_other: '{{count}} Сар',
-    year: '{{count}} Жил',
-    year_other: '{{count}} Жил',
   },
 }

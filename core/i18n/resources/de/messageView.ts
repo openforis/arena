@@ -24,15 +24,15 @@ Folgende Platzhaltervariablen sind verfügbar:
     push_notification: 'In-App-Benachrichtigung',
   },
   preview: 'Vorschau',
+  sendMessage: {
+    label: 'Nachricht senden',
+    confirmTitle: 'Möchten Sie diese Nachricht wirklich senden?',
+  },
   severity: {
     label: 'Schweregrad',
     info: 'Information',
     warning: 'Warnung',
     critical: 'Kritisch',
-  },
-  sendMessage: {
-    label: 'Nachricht senden',
-    confirmTitle: 'Möchten Sie diese Nachricht wirklich senden?',
   },
   status: {
     label: 'Status',

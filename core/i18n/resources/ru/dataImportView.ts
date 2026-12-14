@@ -22,10 +22,8 @@ export default {
     label: 'Размер фрагмента при загрузке файла',
   },
   forceImportFromAnotherSurvey: 'Принудительный импорт из другого опроса',
-
   importFromArena: 'Arena/Arena Mobile',
   importFromCollect: 'Collect / Collect Mobile',
-  importFromOdk: 'ODK / ODK Collect',
   importFromCsvExcel: 'CSV/Excel',
   importFromCsvStepsInfo: `### Шаги импорта
 1. Выберите целевую сущность
@@ -36,6 +34,7 @@ export default {
 6. Проверьте файл
 7. Начать импорт
 `,
+  importFromOdk: 'ODK / ODK Collect',
   importIntoCycle: 'Импортировать в цикл',
   importIntoMultipleEntityOrAttribute: 'Импортировать в множественную сущность или атрибут',
   importPreview: {

@@ -52,7 +52,7 @@ export const MapRail = ({ tabs }: { tabs: MapRailTab[] }): ReactElement => {
         role="tablist"
         tabIndex={-1}
         aria-orientation="vertical"
-        aria-label={t('mapWorkspace.rail.label')}
+        aria-label={t('map:mapWorkspace.rail.label')}
         onKeyDown={onTabsKeyDown}
       >
         {tabs.map((tab, index) => {
@@ -97,7 +97,7 @@ export const MapRail = ({ tabs }: { tabs: MapRailTab[] }): ReactElement => {
               <h2 className="map-rail__panel-title">{t(tab.titleKey ?? tab.labelKey)}</h2>
               <IconButton
                 size="small"
-                aria-label={t('mapWorkspace.rail.close')}
+                aria-label={t('map:mapWorkspace.rail.close')}
                 onClick={() => dispatch({ type: 'closeRail' })}
               >
                 <AppIcon name="arrowBack" size={14} aria-hidden="true" />
@@ -109,7 +109,7 @@ export const MapRail = ({ tabs }: { tabs: MapRailTab[] }): ReactElement => {
             <div
               {...panelResize.getHandleProps(tab.key, defaultWidth)}
               className="map-rail__panel-resize-handle"
-              aria-label={t('mapWorkspace.rail.resize')}
+              aria-label={t('map:mapWorkspace.rail.resize')}
               data-testid={TestId.mapWorkspace.railPanelResizeHandle(tab.key)}
             />
           </section>

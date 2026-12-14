@@ -17,7 +17,7 @@ export const useConvertSamplingPointDataCategoryToSimple = ({ setState }) => {
     (categoryUuid) => {
       dispatch(
         DialogConfirmActions.showDialogConfirm({
-          key: 'categoryEdit.convertSamplingPointDataCategoryToSimple.confirmMessage',
+          key: 'category:categoryEdit.convertSamplingPointDataCategoryToSimple.confirmMessage',
           onOk: async () => {
             // unlock the 'location' extra prop rather than deleting it, to avoid losing the location
             // value stored on every item; the user can delete it manually afterwards if they want to

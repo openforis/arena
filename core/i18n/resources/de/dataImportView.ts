@@ -22,10 +22,8 @@ export default {
     label: 'Blockgröße beim Datei-Upload',
   },
   forceImportFromAnotherSurvey: 'Import aus einer anderen Erhebung erzwingen',
-
   importFromArena: 'Arena/Arena Mobile',
   importFromCollect: 'Collect / Collect Mobile',
-  importFromOdk: 'ODK / ODK Collect',
   importFromCsvExcel: 'CSV/Excel',
   importFromCsvStepsInfo: `### Importschritte
 1. Zielentität auswählen
@@ -36,6 +34,7 @@ export default {
 6. Datei validieren
 7. Import starten
 `,
+  importFromOdk: 'ODK / ODK Collect',
   importIntoCycle: 'In Zyklus importieren',
   importIntoMultipleEntityOrAttribute: 'In Mehrfachentität oder -attribut importieren',
   importPreview: {

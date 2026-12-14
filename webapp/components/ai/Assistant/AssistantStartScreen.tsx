@@ -13,10 +13,10 @@ import { AssistantSuggestions } from './suggestions/AssistantSuggestions'
 import type { AssistantConversationApi } from './useAssistantConversation'
 
 const areaIntroKeys: Record<AssistantArea, string> = {
-  design: 'aiAssistant.emptyDesign',
-  analysis: 'aiAnalysis.empty',
-  cleaning: 'aiCleaning.empty',
-  help: 'aiAssistant.emptyHelp',
+  design: 'aiAssistant:emptyDesign',
+  analysis: 'ai:analysis.empty',
+  cleaning: 'ai:cleaning.empty',
+  help: 'aiAssistant:emptyHelp',
 }
 
 /**
@@ -52,13 +52,13 @@ export const AssistantStartScreen = ({
       <div className="ai-assistant-panel__start">
         <AssistantSuggestions
           api={api}
-          heading={t('aiAssistant.start.suggestions')}
+          heading={t('aiAssistant:start.suggestions')}
           startScreen
           suggestions={suggestions}
         />
         {recent.length > 0 && (
           <section>
-            <h3 className="ai-assistant-panel__section-title">{t('aiAssistant.start.recent')}</h3>
+            <h3 className="ai-assistant-panel__section-title">{t('aiAssistant:start.recent')}</h3>
             <ul className="ai-assistant-panel__recent">
               {recent.map((item) => (
                 <li key={item.id}>
@@ -66,12 +66,12 @@ export const AssistantStartScreen = ({
                     className="ai-assistant-panel__recent-item"
                     data-testid={TestId.aiAssistant.recentItem}
                     onClick={() => openConversation(item.id)}
-                    title={item.title || t('aiAssistant.newConversationTitle')}
+                    title={item.title || t('aiAssistant:newConversationTitle')}
                     type="button"
                   >
                     <AppIcon name="chat" size={16} />
                     <span className="ai-assistant-panel__history-title">
-                      {item.title || t('aiAssistant.newConversationTitle')}
+                      {item.title || t('aiAssistant:newConversationTitle')}
                     </span>
                     <time dateTime={item.updatedAt}>
                       {formatConversationTime({ updatedAt: item.updatedAt, now, lang })}
@@ -83,7 +83,7 @@ export const AssistantStartScreen = ({
             {/* always: the list is where a conversation is searched or deleted */}
             {history.length > 0 && (
               <Button
-                label="aiAssistant.start.seeAll"
+                label="aiAssistant:start.seeAll"
                 labelParams={{ count: history.length }}
                 onClick={assistantPanelStore.showHistory}
                 size="small"
@@ -103,7 +103,7 @@ export const AssistantStartScreen = ({
           disabled={api.busy}
           iconName="add"
           iconSize={18}
-          label="aiAssistant.menu.newConversation"
+          label="aiAssistant:menu.newConversation"
           onClick={api.newConversation}
           primary
           testId={TestId.aiAssistant.homeNewConversationBtn}

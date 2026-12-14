@@ -1,48 +1,4 @@
 export default {
-  title: 'Penyedia login',
-  subtitle:
-    'Opsi masuk eksternal yang ditampilkan di halaman masuk, dalam urutan ini. Pengguna juga dapat masuk dengan email dan kata sandi.',
-  addProvider: 'Tambah penyedia',
-  continue: 'Lanjutkan',
-  encryptionKeyMissing:
-    'Kunci enkripsi rahasia klien belum dikonfigurasi: tetapkan AUTH_PROVIDER_SECRET_ENCRYPTION_KEY (64 karakter heksadesimal) di server dan mulai ulang Arena untuk menambahkan penyedia.',
-  empty: {
-    title: 'Belum ada penyedia login',
-    description:
-      'Izinkan pengguna masuk dengan Google, Microsoft, atau sistem masuk tunggal (SSO) organisasi Anda, selain dengan email dan kata sandi.',
-  },
-  columns: {
-    provider: 'Penyedia',
-    type: 'Jenis',
-    status: 'Status',
-    loginPage: 'Halaman masuk',
-    linkedUsers: 'Pengguna tertaut',
-    actions: 'Tindakan',
-  },
-  passwordAlwaysAvailable:
-    'Masuk dengan email dan kata sandi selalu tersedia. Perubahan mencapai setiap instans server dalam satu menit.',
-  status: {
-    enabled: 'Aktif',
-    disabled: 'Nonaktif',
-  },
-  source: {
-    env: 'konfigurasi server',
-  },
-  types: {
-    google: 'Google',
-    microsoft: 'Microsoft',
-    oidc: 'OpenID Connect',
-  },
-  loginPage: {
-    shown: 'Ditampilkan',
-    directLinkOnly: 'Hanya tautan langsung',
-  },
-  moveUp: 'Pindah ke atas',
-  moveDown: 'Pindah ke bawah',
-  enable: 'Aktifkan',
-  disable: 'Nonaktifkan',
-  deleteConfirm:
-    'Hapus penyedia login "{{provider}}"? Tautan dari {{linkedUsersCount}} penggunanya akan dihapus (untuk menghentikan proses masuk tetapi mempertahankan tautan, nonaktifkan penyedia ini).\n\nPengguna yang tidak memiliki metode masuk lain (mereka akan menerima email yang menjelaskan cara menetapkan kata sandi): {{usersWithoutOtherMethod}}',
   addDialog: {
     description: 'Pilih jenis penyedia. Anda dapat mengubah label dan ikon setelahnya.',
     typeDescription: {
@@ -52,6 +8,27 @@ export default {
     },
     notSupportedYet: 'Facebook, GitHub, dan Apple belum didukung.',
   },
+  addProvider: 'Tambah penyedia',
+  columns: {
+    provider: 'Penyedia',
+    type: 'Jenis',
+    status: 'Status',
+    loginPage: 'Halaman masuk',
+    linkedUsers: 'Pengguna tertaut',
+    actions: 'Tindakan',
+  },
+  continue: 'Lanjutkan',
+  deleteConfirm:
+    'Hapus penyedia login "{{provider}}"? Tautan dari {{linkedUsersCount}} penggunanya akan dihapus (untuk menghentikan proses masuk tetapi mempertahankan tautan, nonaktifkan penyedia ini).\n\nPengguna yang tidak memiliki metode masuk lain (mereka akan menerima email yang menjelaskan cara menetapkan kata sandi): {{usersWithoutOtherMethod}}',
+  disable: 'Nonaktifkan',
+  empty: {
+    title: 'Belum ada penyedia login',
+    description:
+      'Izinkan pengguna masuk dengan Google, Microsoft, atau sistem masuk tunggal (SSO) organisasi Anda, selain dengan email dan kata sandi.',
+  },
+  enable: 'Aktifkan',
+  encryptionKeyMissing:
+    'Kunci enkripsi rahasia klien belum dikonfigurasi: tetapkan AUTH_PROVIDER_SECRET_ENCRYPTION_KEY (64 karakter heksadesimal) di server dan mulai ulang Arena untuk menambahkan penyedia.',
   form: {
     errors: 'Tidak dapat menyimpan penyedia: {{errors}}',
     newTitle: 'Penyedia {{type}} baru',
@@ -129,6 +106,23 @@ export default {
     testConnectionOk: 'Koneksi berhasil: {{keysCount}} kunci penandatanganan dimuat dalam {{durationMs}} ms.',
     testConnectionFailed: 'Koneksi gagal: {{error}}',
   },
+  loginPage: {
+    shown: 'Ditampilkan',
+    directLinkOnly: 'Hanya tautan langsung',
+  },
+  moveDown: 'Pindah ke bawah',
+  moveUp: 'Pindah ke atas',
+  passwordAlwaysAvailable:
+    'Masuk dengan email dan kata sandi selalu tersedia. Perubahan mencapai setiap instans server dalam satu menit.',
+  source: {
+    env: 'konfigurasi server',
+  },
+  status: {
+    enabled: 'Aktif',
+    disabled: 'Nonaktif',
+  },
+  subtitle:
+    'Opsi masuk eksternal yang ditampilkan di halaman masuk, dalam urutan ini. Pengguna juga dapat masuk dengan email dan kata sandi.',
   testResult: {
     title: 'Hasil uji masuk',
     success: 'Masuk berhasil: token ID telah divalidasi. Tidak ada yang masuk dan tidak ada yang diubah.',
@@ -142,5 +136,11 @@ export default {
     outcome: 'Saat masuk',
     alreadyLinked: 'Sudah tertaut: pengguna akan langsung masuk.',
     wouldLink: 'Akun akan ditautkan ke pengguna berdasarkan email.',
+  },
+  title: 'Penyedia login',
+  types: {
+    google: 'Google',
+    microsoft: 'Microsoft',
+    oidc: 'OpenID Connect',
   },
 }

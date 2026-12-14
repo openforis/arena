@@ -26,8 +26,8 @@ type Props = {
 const useTitleColumnWidth = (): string => {
   const i18n = useI18n()
   const maxLength = Math.max(
-    i18n.t('user.title').length,
-    ...User.titleKeysArray.map((key) => i18n.t(`user.titleValues.${key}`).length)
+    i18n.t('usersView:user.title').length,
+    ...User.titleKeysArray.map((key) => i18n.t(`usersView:user.titleValues.${key}`).length)
   )
   // 1.2: the app font has letter spacing, wider than the `ch` unit
   return `calc(${Math.ceil(maxLength * 1.2)}ch + 5rem)`
@@ -86,7 +86,7 @@ export const PersonalInfoSection = (props: Props) => {
         className="user-edit-fields user-edit-fields--personal"
         style={{ '--title-column-width': titleColumnWidth } as React.CSSProperties}
       >
-        <FormItem label="user.title">
+        <FormItem label="usersView:user.title">
           <DropdownUserTitle
             disabled={!canEdit}
             onChange={onUpdate}

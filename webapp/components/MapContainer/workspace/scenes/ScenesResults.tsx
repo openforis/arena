@@ -22,8 +22,8 @@ import { getSceneCogUrls, getSceneDirectoryUrl } from './sceneUrls'
  * @returns {string} Full i18n key.
  */
 const getActionLabelKey = (pending: boolean, added: boolean, actionKey: string): string => {
-  if (pending) return 'mapWorkspace.scenes.loadingScene'
-  return `mapWorkspace.scenes.${added ? 'alreadyOnMap' : actionKey}`
+  if (pending) return 'map:mapWorkspace.scenes.loadingScene'
+  return `map:mapWorkspace.scenes.${added ? 'alreadyOnMap' : actionKey}`
 }
 
 type SceneRowProps = {
@@ -72,8 +72,8 @@ const SceneRow = ({
    */
   const formatPercent = (value: number | null): string =>
     value === null
-      ? t('mapWorkspace.scenes.unknownValue')
-      : t('mapWorkspace.scenes.percent', { value: Math.round(value) })
+      ? t('map:mapWorkspace.scenes.unknownValue')
+      : t('map:mapWorkspace.scenes.percent', { value: Math.round(value) })
 
   return (
     <li
@@ -90,7 +90,7 @@ const SceneRow = ({
           <img
             className="scenes-panel__thumbnail"
             src={`${directoryUrl}L2A_PVI.jpg`}
-            alt={t('mapWorkspace.scenes.thumbnailAlt', { date })}
+            alt={t('map:mapWorkspace.scenes.thumbnailAlt', { date })}
             loading="lazy"
             width={44}
             height={44}
@@ -101,7 +101,7 @@ const SceneRow = ({
         <span className="scenes-panel__row-text">
           <span className="scenes-panel__row-date">{date}</span>
           <span className="scenes-panel__row-details">
-            {t('mapWorkspace.scenes.rowDetails', {
+            {t('map:mapWorkspace.scenes.rowDetails', {
               tile: scene.tile,
               cloud: formatPercent(scene.cloud),
               coverage: formatPercent(scene.coverage),
@@ -167,9 +167,9 @@ export const ScenesResults = ({
   const lang = useLang()
   const count = scenes.length
   const countText = monthKey
-    ? t('mapWorkspace.scenes.countInMonth', { count, month: formatMonthLabel(monthKey, lang, true) })
-    : t('mapWorkspace.scenes.count', { count })
-  const sortItems = SCENE_SORTS.map((option) => ({ value: option, label: t(`mapWorkspace.scenes.sort.${option}`) }))
+    ? t('map:mapWorkspace.scenes.countInMonth', { count, month: formatMonthLabel(monthKey, lang, true) })
+    : t('map:mapWorkspace.scenes.count', { count })
+  const sortItems = SCENE_SORTS.map((option) => ({ value: option, label: t(`map:mapWorkspace.scenes.sort.${option}`) }))
 
   return (
     <div className={classNames('scenes-panel__results', { 'scenes-panel__results--stale': stale })}>
@@ -178,7 +178,7 @@ export const ScenesResults = ({
           {countText}
         </span>
         <div className="scenes-panel__sort">
-          <span>{t('mapWorkspace.scenes.sort.label')}</span>
+          <span>{t('map:mapWorkspace.scenes.sort.label')}</span>
           <Dropdown
             className="scenes-panel__select"
             clearable={false}

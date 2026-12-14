@@ -22,10 +22,8 @@ export default {
     label: 'ファイルアップロードのチャンクサイズ',
   },
   forceImportFromAnotherSurvey: '別の調査からのインポートを強制する',
-
   importFromArena: 'Arena / Arena Mobile',
   importFromCollect: 'Collect / Collect Mobile',
-  importFromOdk: 'ODK / ODK Collect',
   importFromCsvExcel: 'CSV/Excel',
   importFromCsvStepsInfo: `### インポートの手順
 1. 対象の項目を選択
@@ -36,6 +34,7 @@ export default {
 6. ファイルを検証
 7. インポートを開始
 `,
+  importFromOdk: 'ODK / ODK Collect',
   importIntoCycle: 'インポート先のサイクル',
   importIntoMultipleEntityOrAttribute: '複数項目または属性へのインポート',
   importPreview: {

@@ -23,6 +23,55 @@ Veuillez affiner votre requête (par ex. en ajoutant un filtre) pour réduire le
       scatter: 'Graphique en nuage de points',
     },
   },
+  dataExplorerView: {
+    customAggregateFunction: {
+      confirmDelete: "Supprimer cette fonction d'agrégation personnalisée ?",
+      sqlExpression: 'Expression SQL',
+    },
+    editRecord: "Modifier l'enregistrement",
+  },
+  dataExport: {
+    source: {
+      label: 'Source',
+      allRecords: 'Tous les enregistrements',
+      filteredRecords: 'Uniquement les enregistrements filtrés',
+      selectedRecord: "Uniquement l'enregistrement sélectionné",
+      selectedRecord_other: 'Uniquement les {{count}} enregistrements sélectionnés',
+    },
+    title: 'Exporter les données',
+  },
+  dataMatrixExport: {
+    intro: `Exportez les données de **{{entity}}** sous forme de tableau avec :
+
+- une **ligne** pour chaque valeur différente des attributs de ligne (p. ex. chaque espèce et strate) ;
+- une **colonne** pour chaque enregistrement, nommée d'après sa clé ({{keys}}) ;
+- dans les cellules, la valeur de l'attribut de valeur (p. ex. le recouvrement).
+
+C'est le format utilisé par les outils d'analyse de la végétation comme Turboveg, Juice et Synbiosys.`,
+    layout: {
+      dataMatrix: 'Matrice de données',
+      info: "Tableau : lignes et colonnes telles qu'affichées dans l'Explorateur de données. Matrice de données : une ligne par espèce (ou autre attribut) et une colonne par enregistrement, comme requis par les outils d'analyse de la végétation tels que Turboveg.",
+      label: 'Exporter en tant que',
+      table: 'Tableau',
+    },
+    preview: 'Aperçu',
+    previewRecord: "{{keys}} de l'enregistrement {{number}}",
+    recordKeys: 'Attributs clés utilisés pour nommer les colonnes des enregistrements',
+    recordKeysInfo:
+      "Chaque enregistrement devient une colonne, nommée d'après les valeurs des attributs clés sélectionnés (p. ex. uniquement le numéro de placette). Par défaut, les attributs clés sélectionnés dans l'Explorateur de données sont utilisés, ou tous si aucun n'est sélectionné. Au moins un est requis.",
+    recordsAll:
+      "Les données de tous les enregistrements sont exportées : définissez un filtre dans l'Explorateur de données pour n'en exporter que certains.",
+    recordsFiltered: "Seules les données correspondant au filtre actuel de l'Explorateur de données sont exportées.",
+    rowAttribute: "Lignes (nom de l'attribut taxon, p. ex. espèce)",
+    rowAttributeInfo:
+      'Chaque valeur différente de cet attribut devient une ligne du tableau. Les attributs taxon sont exportés avec leur nom scientifique, car tous les taxons non répertoriés ont le même code.',
+    secondRowAttribute: 'Second attribut de ligne, facultatif (p. ex. strate)',
+    secondRowAttributeInfo:
+      'À utiliser lorsque la même espèce peut apparaître plusieurs fois dans un enregistrement (p. ex. dans différentes strates) : chaque combinaison devient une ligne distincte.',
+    valueAttribute: 'Valeurs (p. ex. recouvrement)',
+    valueAttributeInfo:
+      'La valeur affichée dans les cellules. Les attributs code sont exportés avec leur code, pas avec le libellé. Si une ligne apparaît plusieurs fois dans un enregistrement avec des valeurs différentes, la cellule les contient toutes.',
+  },
   dataQuery: {
     aggregateFunctionsOf: "Fonctions d'agrégation de {{name}}",
     ai: {
@@ -59,10 +108,35 @@ Veuillez affiner votre requête (par ex. en ajoutant un filtre) pour réduire le
     total: 'Total',
     viewOptions: 'Affichage',
   },
+  dataVis: {
+    errorLoadingData: 'Erreur lors du chargement des données',
+    noData: "Cette requête n'a retourné aucune donnée",
+    noSelection:
+      'Veuillez faire votre sélection dans le panneau de gauche ou sélectionner une requête existante depuis "Gérer les requêtes"',
+  },
   editSelectedRecord: "Modifier l'enregistrement sélectionné",
-  filterAttributeTypes: "Filtrer les types d'attributs",
   filterAttributes: 'Filtrer les attributs',
+  filterAttributeTypes: "Filtrer les types d'attributs",
   filterMessages: 'Filtrer les messages',
+  filterRecords: {
+    buttonTitle: 'Filtrer les enregistrements',
+    expressionEditorHeader: 'Expression pour filtrer les enregistrements',
+  },
+  invalidRecord: 'Enregistrement invalide',
+  mapView: {
+    layersControl: {
+      areasOfInterest: "Zones d'intérêt",
+      baseLayers: 'Couches de base',
+      inputData: "Données d'entrée",
+      preloadedLayers: 'Couches préchargées',
+      samplingPointData: "Données de points d'échantillonnage",
+    },
+    layersPanel: {
+      markers: '{{count}} marqueurs',
+      markers_one: '{{count}} marqueur',
+      markers_other: '{{count}} marqueurs',
+    },
+  },
   messageTypeFilter: {
     valueRequired: 'Valeur requise',
     valueInvalid: 'Valeur invalide',
@@ -72,17 +146,14 @@ Veuillez affiner votre requête (par ex. en ajoutant un filtre) pour réduire le
     recordKeyDuplicate: "Clé d'enregistrement dupliquée",
     nodesCount: 'Nombre de nœuds',
   },
-  filterRecords: {
-    buttonTitle: 'Filtrer les enregistrements',
-    expressionEditorHeader: 'Expression pour filtrer les enregistrements',
-  },
-  invalidRecord: 'Enregistrement invalide',
   nodeDefsSelector: {
     hide: 'Masquer le sélecteur de définitions de nœud',
     show: 'Afficher le sélecteur de définitions de nœud',
     nodeDefFrequency: `{{nodeDefLabel}} (fréquence)`,
     searchPlaceholder: 'Rechercher une variable par nom',
   },
+  recordDeleted_one: `Enregistrement supprimé avec succès !`,
+  recordDeleted_other: `{{count}} enregistrements supprimés avec succès !`,
   records: {
     clone: 'Cloner',
     confirmDeleteRecord: `Supprimer l'enregistrement "{{keyValues}}" ?`,
@@ -154,8 +225,6 @@ La fusion ne peut pas être effectuée.`,
       selectedRecords: 'Uniquement les {{selectedRecordsCount}} enregistrements sélectionnés',
     },
   },
-  recordDeleted_one: `Enregistrement supprimé avec succès !`,
-  recordDeleted_other: `{{count}} enregistrements supprimés avec succès !`,
   recordsSource: {
     label: 'Source',
   },
@@ -164,70 +233,8 @@ La fusion ne peut pas être effectuée.`,
   selectedAttributes: 'Attributs sélectionnés :',
   selectedDimensions: 'Dimensions sélectionnées',
   selectedMeasures: 'Mesures sélectionnées',
-  sortableItemsInfo: 'Faites glisser et déposez pour les trier',
   showValidationReport: 'Afficher le rapport de validation',
   sort: 'Trier',
-  dataExport: {
-    source: {
-      label: 'Source',
-      allRecords: 'Tous les enregistrements',
-      filteredRecords: 'Uniquement les enregistrements filtrés',
-      selectedRecord: "Uniquement l'enregistrement sélectionné",
-      selectedRecord_other: 'Uniquement les {{count}} enregistrements sélectionnés',
-    },
-    title: 'Exporter les données',
-  },
-  dataMatrixExport: {
-    intro: `Exportez les données de **{{entity}}** sous forme de tableau avec :
-
-- une **ligne** pour chaque valeur différente des attributs de ligne (p. ex. chaque espèce et strate) ;
-- une **colonne** pour chaque enregistrement, nommée d'après sa clé ({{keys}}) ;
-- dans les cellules, la valeur de l'attribut de valeur (p. ex. le recouvrement).
-
-C'est le format utilisé par les outils d'analyse de la végétation comme Turboveg, Juice et Synbiosys.`,
-    layout: {
-      dataMatrix: 'Matrice de données',
-      info: "Tableau : lignes et colonnes telles qu'affichées dans l'Explorateur de données. Matrice de données : une ligne par espèce (ou autre attribut) et une colonne par enregistrement, comme requis par les outils d'analyse de la végétation tels que Turboveg.",
-      label: 'Exporter en tant que',
-      table: 'Tableau',
-    },
-    preview: 'Aperçu',
-    previewRecord: "{{keys}} de l'enregistrement {{number}}",
-    recordKeys: 'Attributs clés utilisés pour nommer les colonnes des enregistrements',
-    recordKeysInfo:
-      "Chaque enregistrement devient une colonne, nommée d'après les valeurs des attributs clés sélectionnés (p. ex. uniquement le numéro de placette). Par défaut, les attributs clés sélectionnés dans l'Explorateur de données sont utilisés, ou tous si aucun n'est sélectionné. Au moins un est requis.",
-    recordsAll:
-      "Les données de tous les enregistrements sont exportées : définissez un filtre dans l'Explorateur de données pour n'en exporter que certains.",
-    recordsFiltered: "Seules les données correspondant au filtre actuel de l'Explorateur de données sont exportées.",
-    rowAttribute: "Lignes (nom de l'attribut taxon, p. ex. espèce)",
-    rowAttributeInfo:
-      'Chaque valeur différente de cet attribut devient une ligne du tableau. Les attributs taxon sont exportés avec leur nom scientifique, car tous les taxons non répertoriés ont le même code.',
-    secondRowAttribute: 'Second attribut de ligne, facultatif (p. ex. strate)',
-    secondRowAttributeInfo:
-      'À utiliser lorsque la même espèce peut apparaître plusieurs fois dans un enregistrement (p. ex. dans différentes strates) : chaque combinaison devient une ligne distincte.',
-    valueAttribute: 'Valeurs (p. ex. recouvrement)',
-    valueAttributeInfo:
-      'La valeur affichée dans les cellules. Les attributs code sont exportés avec leur code, pas avec le libellé. Si une ligne apparaît plusieurs fois dans un enregistrement avec des valeurs différentes, la cellule les contient toutes.',
-  },
-  dataVis: {
-    errorLoadingData: 'Erreur lors du chargement des données',
-    noData: "Cette requête n'a retourné aucune donnée",
-    noSelection:
-      'Veuillez faire votre sélection dans le panneau de gauche ou sélectionner une requête existante depuis "Gérer les requêtes"',
-  },
+  sortableItemsInfo: 'Faites glisser et déposez pour les trier',
   viewSelectedRecord: "Voir l'enregistrement sélectionné",
-  mapView: {
-    layersControl: {
-      areasOfInterest: "Zones d'intérêt",
-      baseLayers: 'Couches de base',
-      inputData: "Données d'entrée",
-      preloadedLayers: 'Couches préchargées',
-      samplingPointData: "Données de points d'échantillonnage",
-    },
-    layersPanel: {
-      markers: '{{count}} marqueurs',
-      markers_one: '{{count}} marqueur',
-      markers_other: '{{count}} marqueurs',
-    },
-  },
 }

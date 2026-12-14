@@ -5,10 +5,15 @@ export default {
   },
   createSurvey: 'Kreiraj istraživanje',
   createTemplate: 'Kreiraj šablon',
+  error: 'Greška pri kreiranju novog istraživanja',
+  errorMaxSurveysCountExceeded: `Greška pri kreiranju istraživanja; dostigli ste maksimalan broj istraživanja koja možete kreirati ({{maxSurveysCount}}).`,
   newSurvey: 'Novo istraživanje',
   newSurveyFromScratch: 'Novo istraživanje od početka',
   newTemplate: 'Novi šablon',
   newTemplateFromScratch: 'Novi šablon od početka',
+  options: {
+    includeData: 'Uključi podatke',
+  },
   source: {
     label: 'Izvor',
     arena: 'Arena (.zip)',
@@ -22,9 +27,4 @@ export default {
   template: 'Šablon',
   template_few: 'Šabloni',
   template_other: 'Šabloni',
-  error: 'Greška pri kreiranju novog istraživanja',
-  errorMaxSurveysCountExceeded: `Greška pri kreiranju istraživanja; dostigli ste maksimalan broj istraživanja koja možete kreirati ({{maxSurveysCount}}).`,
-  options: {
-    includeData: 'Uključi podatke',
-  },
 }

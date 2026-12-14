@@ -36,7 +36,7 @@ export const getPolicyLevelOptions = ({
   const locked = new Set([...getLevelsAbove(ceiling), ...(limit ? getLevelsAbove(limit) : [])])
   return aiPolicyLevels.map((level) => ({
     key: level,
-    label: `aiPolicy.level.${level}`,
+    label: `ai:policy.level.${level}`,
     title: `homeView:surveyInfo.aiPolicy.levelHint.${level}`,
     disabled: readOnly || locked.has(level),
   }))

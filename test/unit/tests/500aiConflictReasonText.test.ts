@@ -21,13 +21,13 @@ const PLAIN_REASONS = [
 describe('conflict reason text (500)', () => {
   test('a plain reason has its own sentence key', () => {
     for (const reason of PLAIN_REASONS) {
-      expect(getConflictReasonText(t, reason)).toBe(`aiAssistant.card.reason.${reason}`)
+      expect(getConflictReasonText(t, reason)).toBe(`aiAssistant:card.reason.${reason}`)
     }
   })
 
   test('an i18n key reason is translated with its params', () => {
-    expect(getConflictReasonText(t, 'aiAssistant.issues.refEditDisabled', { name: 'region' })).toBe(
-      'aiAssistant.issues.refEditDisabled{"name":"region"}'
+    expect(getConflictReasonText(t, 'aiAssistant:issues.refEditDisabled', { name: 'region' })).toBe(
+      'aiAssistant:issues.refEditDisabled{"name":"region"}'
     )
     expect(getConflictReasonText(t, 'validationErrors:nameInvalid')).toBe('validationErrors:nameInvalid')
   })
@@ -43,21 +43,21 @@ describe('conflict reason text (500)', () => {
       count: 2,
       issues: [
         { key: 'validationErrors:nameInvalid', params: {} },
-        { key: 'aiAssistant.issues.expressionInvalid', params: { text: 'a +' } },
+        { key: 'aiAssistant:issues.expressionInvalid', params: { text: 'a +' } },
       ],
     }
-    expect(getConflictReasonText(t, 'aiAssistant.issues.nodeDefInvalid', params)).toBe(
-      `aiAssistant.issues.nodeDefInvalid${JSON.stringify(params)} validationErrors:nameInvalid{}; ` +
-        'aiAssistant.issues.expressionInvalid{"text":"a +"}'
+    expect(getConflictReasonText(t, 'aiAssistant:issues.nodeDefInvalid', params)).toBe(
+      `aiAssistant:issues.nodeDefInvalid${JSON.stringify(params)} validationErrors:nameInvalid{}; ` +
+        'aiAssistant:issues.expressionInvalid{"text":"a +"}'
     )
     expect(
-      getResultTitle({ id: 'a', status: 'conflict', message: 'aiAssistant.issues.nodeDefInvalid', params }, t)
+      getResultTitle({ id: 'a', status: 'conflict', message: 'aiAssistant:issues.nodeDefInvalid', params }, t)
     ).toContain('validationErrors:nameInvalid{}; ')
   })
 
   test('a conflict without issues has no trailing space', () => {
-    expect(getConflictReasonText(t, 'aiAssistant.issues.nodeDefInvalid', { name: 'plot', issues: [] })).toBe(
-      'aiAssistant.issues.nodeDefInvalid{"name":"plot","issues":[]}'
+    expect(getConflictReasonText(t, 'aiAssistant:issues.nodeDefInvalid', { name: 'plot', issues: [] })).toBe(
+      'aiAssistant:issues.nodeDefInvalid{"name":"plot","issues":[]}'
     )
   })
 
@@ -69,7 +69,7 @@ describe('conflict reason text (500)', () => {
 
   test('isI18nKeyReason accepts the namespaces in use, not free text', () => {
     for (const key of [
-      'aiAssistant.issues.refEditDisabled',
+      'aiAssistant:issues.refEditDisabled',
       'validationErrors:nodeDefEdit.nameInvalid',
       'appErrors:aiApplyTimeout',
     ]) {
@@ -85,9 +85,9 @@ describe('conflict reason text (500)', () => {
       const i18n = await createI18nAsync(lang)
       for (const reason of PLAIN_REASONS) {
         const text = getConflictReasonText(i18n.t as any, reason)
-        expect([lang, reason, text.startsWith('aiAssistant.')]).toEqual([lang, reason, false])
+        expect([lang, reason, text.startsWith('aiAssistant:')]).toEqual([lang, reason, false])
       }
-      expect(i18n.exists('aiAssistant.card.discardFailed')).toBe(true)
+      expect(i18n.exists('aiAssistant:card.discardFailed')).toBe(true)
     }
   })
 })

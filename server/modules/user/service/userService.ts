@@ -204,7 +204,7 @@ const _registerUser = async ({
         accessRequestUuid: requestInserted.uuid,
         email,
         surveyName: props.surveyName,
-        surveyLabel: i18n.t('usersAccessRequestView.acceptRequest.surveyLabelInitial'),
+        surveyLabel: i18n.t('usersView:usersAccessRequestView.acceptRequest.surveyLabelInitial'),
         role: AuthGroup.groupNames.surveyManager,
         templateUuid: props.templateUuid ?? null,
       },

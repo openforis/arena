@@ -20,9 +20,9 @@ const TaxaTableRowHeader = (props: TaxaTableRowHeaderProps) => {
     <>
       <div>{i18n.t('#')}</div>
       <div>{i18n.t('common.code')}</div>
-      <div>{i18n.t('taxonomy.edit.family')}</div>
-      <div>{i18n.t('taxonomy.edit.genus')}</div>
-      <div>{i18n.t('taxonomy.edit.scientificName')}</div>
+      <div>{i18n.t('taxonomy:edit.family')}</div>
+      <div>{i18n.t('taxonomy:edit.genus')}</div>
+      <div>{i18n.t('taxonomy:edit.scientificName')}</div>
       {vernacularLanguageCodes.map((lang) => {
         const header = getVernacularLanguageLabel({ lang, i18n })
         return <LabelWithTooltip key={`vernacular_name_header_${taxonomyUuid}_${lang}`} label={header} />

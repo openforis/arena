@@ -64,7 +64,7 @@ const CallNodeDateEditor = (props: CallNodeDateEditorProps) => {
   const items = useMemo(() => {
     if (!nodeDefCurrent) return []
     const ancestorEntitiesGroup = {
-      label: i18n.t('expressionEditor.ancestorEntities'),
+      label: i18n.t('expressionEditor:ancestorEntities'),
       options: getAncestorEntityDefs({ survey, nodeDefCurrent }).map((nodeDef) => toItem({ nodeDef, lang })),
     }
     return [
@@ -87,7 +87,7 @@ const CallNodeDateEditor = (props: CallNodeDateEditorProps) => {
   )
 
   return (
-    <FormItem label="expressionEditor.node">
+    <FormItem label="expressionEditor:node">
       <Dropdown className="identifier" items={items} onChange={onChange} selection={selection} />
     </FormItem>
   )

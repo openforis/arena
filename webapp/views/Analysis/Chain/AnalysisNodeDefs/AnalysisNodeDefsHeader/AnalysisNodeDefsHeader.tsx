@@ -29,7 +29,7 @@ const AnalysisNodeDefsHeader = ({ toggleShowSamplingNodeDefs, showSamplingNodeDe
         {Chain.hasSamplingDesign(chain) && (
           <Checkbox
             checked={showSamplingNodeDefs}
-            label="chainView.showSamplingAttributes"
+            label="analysis:chainView.showSamplingAttributes"
             onChange={toggleShowSamplingNodeDefs}
           />
         )}
@@ -37,14 +37,14 @@ const AnalysisNodeDefsHeader = ({ toggleShowSamplingNodeDefs, showSamplingNodeDe
           <Button
             iconName="add"
             iconEnd={NodeDefUIProps.getIconByType(NodeDef.nodeDefType.decimal)}
-            label="common:chain.addQuantitative"
+            label="analysis:chain.addQuantitative"
             onClick={() => createNodeDef(NodeDef.nodeDefType.decimal)}
             disabled={!editable}
           />
           <Button
             iconName="add"
             iconEnd={NodeDefUIProps.getIconByType(NodeDef.nodeDefType.code)}
-            label="common:chain.addCategorical"
+            label="analysis:chain.addCategorical"
             onClick={() => createNodeDef(NodeDef.nodeDefType.code)}
             disabled={!editable}
           />

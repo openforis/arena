@@ -12,10 +12,10 @@ import {
 // the card text (aiSuggestions) and the texts of Tasks 1, 3, 6, 7 and 8 (test 102 checks only the keys of common)
 const CARD_KEYS = { plural: ['categoryItemTranslations.card'], single: [] as string[] }
 const OTHER_KEYS: [string, string][] = [
-  ['common', 'aiAssistant.tools.categoryItems_listMissingLabels'],
-  ['common', 'aiAssistant.tools.categoryItemLabels_proposeSet'],
-  ['common', 'aiAssistant.card.categoryItem'],
-  ['common', 'aiAssistant.issues.categoryNotFound'],
+  ['aiAssistant', 'tools.categoryItems_listMissingLabels'],
+  ['aiAssistant', 'tools.categoryItemLabels_proposeSet'],
+  ['aiAssistant', 'card.categoryItem'],
+  ['aiAssistant', 'issues.categoryNotFound'],
   ['appErrors', 'categoryItemLabelsInvalid'],
 ]
 

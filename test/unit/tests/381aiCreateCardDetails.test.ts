@@ -53,10 +53,10 @@ describe('the card of a new node definition lists what it sets (381)', () => {
     // the label in the preferred language stays the row's value
     expect(row.to).toEqual({ kind: 'text', text: 'Code' })
     expect(detailsOf(row)).toEqual([
-      ['aiAssistant.card.props.key', {}, { kind: 'boolean', value: true }],
-      ['aiAssistant.card.label', { lang: 'fr' }, { kind: 'text', text: 'Code FR' }],
-      ['aiAssistant.card.description', { lang: 'en' }, { kind: 'text', text: 'The code' }],
-      ['aiAssistant.card.description', { lang: 'fr' }, { kind: 'text', text: 'Le code' }],
+      ['aiAssistant:card.props.key', {}, { kind: 'boolean', value: true }],
+      ['aiAssistant:card.label', { lang: 'fr' }, { kind: 'text', text: 'Code FR' }],
+      ['aiAssistant:card.description', { lang: 'en' }, { kind: 'text', text: 'The code' }],
+      ['aiAssistant:card.description', { lang: 'fr' }, { kind: 'text', text: 'Le code' }],
     ])
   })
 
@@ -70,8 +70,8 @@ describe('the card of a new node definition lists what it sets (381)', () => {
     })
     expect(rows.map((row) => detailsOf(row))).toEqual([
       [],
-      [['aiAssistant.card.props.multiple', {}, { kind: 'boolean', value: false }]],
-      [['aiAssistant.card.props.multiple', {}, { kind: 'boolean', value: true }]],
+      [['aiAssistant:card.props.multiple', {}, { kind: 'boolean', value: false }]],
+      [['aiAssistant:card.props.multiple', {}, { kind: 'boolean', value: true }]],
     ])
   })
 
@@ -92,7 +92,7 @@ describe('the card of a new node definition lists what it sets (381)', () => {
       summary: 's',
     })
     const [row] = buildCardRows({ cardState: { changeSet }, survey, lang: 'en' })
-    expect(detailsOf(row)).toEqual([['aiAssistant.card.props.readOnly', {}, { kind: 'boolean', value: true }]])
+    expect(detailsOf(row)).toEqual([['aiAssistant:card.props.readOnly', {}, { kind: 'boolean', value: true }]])
   })
 
   test('the review items carry the details', () => {
@@ -109,7 +109,7 @@ describe('the card of a new node definition lists what it sets (381)', () => {
     const changeSet = buildChangeSet({ drafts, survey, summary: 's' })
     const [item] = buildReviewItems({ cardState: { changeSet }, survey, lang: 'en' })
     expect(item.details).toEqual([
-      { titleKey: 'aiAssistant.card.props.key', titleParams: {}, value: { kind: 'boolean', value: true } },
+      { titleKey: 'aiAssistant:card.props.key', titleParams: {}, value: { kind: 'boolean', value: true } },
     ])
   })
 

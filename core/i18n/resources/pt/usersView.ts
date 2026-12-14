@@ -12,34 +12,21 @@ você pode copiar o link de redefinição de senha para a área de transferênci
 
 Copiar o link de redefinição de senha para a área de transferência?`,
   editSurveyUserExtraPropsForUser: 'Editar propriedades extras do usuário no inventário para "{{userName}}"',
-  inviteUser: 'Convidar',
+  filterPlaceholder: 'Filtrar por nome ou email',
   invitationExpiredClickToSendAgainTheInvitation: 'Convite expirado: clique para enviar o convite novamente',
   invitationLinkCopiedToClipboard: 'Link de convite copiado para a área de transferência',
   invitedBy: 'Convidado por',
   invitedDate: 'Data do convite',
+  inviteUser: 'Convidar',
   lastLogin: 'Último login',
   moreThan30DaysAgo: 'Há mais de 30 dias',
   notAcceptedYet: 'Convite ainda não aceito',
-  passwordResetLinkCopiedToClipboard: 'Link de redefinição de senha copiado para a área de transferência',
   passwordResetLink: 'Link de redefinição de senha',
-  registered: 'Registrado',
-  registrationCompleted: 'Registro concluído',
-  signInMethods: {
-    title: 'Métodos de início de sessão',
-    password: 'Palavra-passe',
-    passwordSet: 'Definida',
-    passwordNotSet: 'Não definida: entra com um fornecedor externo',
-    setPassword: 'Definir uma palavra-passe',
-    linkWith: 'Associar {{provider}}',
-    unlink: 'Desassociar',
-    lastUsed: 'última utilização {{date}}',
-    lastMethodHint:
-      'Defina uma palavra-passe ou associe outro fornecedor antes de desassociar o último método de início de sessão.',
-    unlinkConfirm: 'Desassociar {{provider}}? Deixará de poder ser usado para entrar nesta conta.',
-    unlinkLastMethodConfirm:
-      'Desassociar {{provider}}? É o último método de início de sessão deste utilizador: só poderá voltar a entrar com "Esqueceu a palavra-passe?".',
-    linked: 'Fornecedor associado à sua conta.',
-    unlinked: 'Fornecedor desassociado.',
+  passwordResetLinkCopiedToClipboard: 'Link de redefinição de senha copiado para a área de transferência',
+  prefs: {
+    title: 'Preferências de notificação',
+    notifyOnUserAccessRequest: 'Novas solicitações de acesso de usuários',
+    notifyOnUserSelfRegistration: 'Novos autorregistos de utilizadores',
   },
   profile: {
     sectionsNav: 'Seções do perfil',
@@ -73,6 +60,10 @@ Copiar o link de redefinição de senha para a área de transferência?`,
         'Onde e quando a sua conta é usada: sessões abertas e inícios de sessão dos últimos 90 dias.',
     },
   },
+  registered: 'Registrado',
+  registrationCompleted: 'Registro concluído',
+  roleInCurrentSurvey: 'Função no inventário atual',
+  roleInSurvey: 'Função no inventário',
   signInActivity: {
     sessions: 'Sessões abertas ({{count}})',
     signIns: 'Últimos inícios de sessão ({{count}})',
@@ -88,25 +79,47 @@ Copiar o link de redefinição de senha para a área de transferência?`,
     retentionInfo: 'Os inícios de sessão são mantidos por 90 dias. País estimado a partir do endereço IP.',
     ipGeolocationCredit: 'Geolocalização IP por DB-IP',
   },
-  prefs: {
-    title: 'Preferências de notificação',
-    notifyOnUserAccessRequest: 'Novas solicitações de acesso de usuários',
-    notifyOnUserSelfRegistration: 'Novos autorregistos de utilizadores',
+  signInMethods: {
+    title: 'Métodos de início de sessão',
+    password: 'Palavra-passe',
+    passwordSet: 'Definida',
+    passwordNotSet: 'Não definida: entra com um fornecedor externo',
+    setPassword: 'Definir uma palavra-passe',
+    linkWith: 'Associar {{provider}}',
+    unlink: 'Desassociar',
+    lastUsed: 'última utilização {{date}}',
+    lastMethodHint:
+      'Defina uma palavra-passe ou associe outro fornecedor antes de desassociar o último método de início de sessão.',
+    unlinkConfirm: 'Desassociar {{provider}}? Deixará de poder ser usado para entrar nesta conta.',
+    unlinkLastMethodConfirm:
+      'Desassociar {{provider}}? É o último método de início de sessão deste utilizador: só poderá voltar a entrar com "Esqueceu a palavra-passe?".',
+    linked: 'Fornecedor associado à sua conta.',
+    unlinked: 'Fornecedor desassociado.',
   },
-  roleInCurrentSurvey: 'Função no inventário atual',
-  roleInSurvey: 'Função no inventário',
-  filterPlaceholder: 'Filtrar por nome ou email',
-  surveyName: 'Nome do inventário',
   surveyExtraProp: {
     label: 'Propriedade extra do inventário',
     label_other: 'Propriedades extras do inventário',
   },
+  surveyName: 'Nome do inventário',
   surveysDraft: 'Inventários (rascunho)',
   surveysPublished: 'Inventários (publicados)',
-  userRemovedFromSurveyGoToSurveysRequired: `Você foi removido deste inventário.  
-Pressione Ir para inventários para abrir a lista de inventários.`,
-  userRoleUpdatedRefreshRequired: `Sua função neste inventário foi atualizada.  
-$t(common.pressRefreshToReloadPage)`,
+  updateUserConfirmation: 'Usuário {{name}} foi atualizado',
+  user: {
+    mapApiKeys: {
+      title: 'Chaves de API de mapa',
+      mapProviders: {
+        planet: 'Planet',
+      },
+      keyIsCorrect: 'Esta chave de API é válida',
+      keyIsNotCorrect: 'Esta chave de API NÃO é válida',
+    },
+    title: 'Título',
+    titleValues: {
+      mr: 'Mr',
+      ms: 'Ms',
+      preferNotToSay: 'Prefiro não informar',
+    },
+  },
   userGroup: {
     new: 'Novo grupo',
     edit: 'Editar grupo',
@@ -145,9 +158,141 @@ $t(common.pressRefreshToReloadPage)`,
     readableGroupsInfo:
       'Os membros deste grupo podem ver, exportar e baixar (também no Arena Mobile) os registros dos grupos selecionados, mas não podem editá-los',
   },
-  updateUserConfirmation: 'Usuário {{name}} foi atualizado',
+  userInviteView: {
+    confirmInviteSystemAdmin: 'Convidar o usuário {{email}} como Administrador do Sistema?',
+    confirmInviteSystemAdmin_other: 'Convidar os usuários {{email}} como Administradores do Sistema?',
+    emailSentConfirmationWithSkippedEmails: `$t(common.emailSentConfirmation)
+
+    $t(usersView:userInviteView.skippedEmailsNotice)`,
+    skippedEmailsNotice: `{{skppedEmailsCount}} endereços foram ignorados (já haviam sido convidados para este inventário anteriormente): {{skippedEmails}}`,
+    invalidEmailsWarning:
+      'O endereço de email {{emails}} não pôde ser alcançado e pode não existir. Ele foi mantido na lista abaixo: corrija-o ou remova-o e tente convidar novamente.',
+    invalidEmailsWarning_other:
+      'Os endereços de email {{emails}} não puderam ser alcançados e podem não existir. Eles foram mantidos na lista abaixo: corrija-os ou remova-os e tente convidar novamente.',
+    groupPermissions: {
+      label: 'Permissões',
+      systemAdmin: `
+        <li>Acesso completo ao sistema</li>`,
+      surveyManager: `
+        <li>Inventários: 
+          <ul>
+            <li>criar</li>
+            <li>clonar</li>
+            <li>editar inventários próprios</li>
+            <li>excluir inventários próprios</li>
+          </ul>
+        </li>
+        <li>Usuários:
+          <ul>
+            <li>convidar usuários para inventários próprios</li>
+          </ul>
+        </li>
+        $t(usersView:userInviteView.groupPermissions.dataAnalyst)`,
+      surveyAdmin: `
+        <li>Inventários: 
+          <ul>
+            <li>clonar</li>
+            <li>editar inventários próprios</li>
+            <li>excluir inventários próprios</li>
+          </ul>
+        </li>
+        <li>Usuários:
+          <ul>
+            <li>convidar usuários para inventários próprios</li>
+          </ul>
+        </li>
+        $t(usersView:userInviteView.groupPermissions.dataAnalyst)`,
+      surveyEditor: `
+        <li>Inventários: 
+          <ul>
+            <li>editar inventários próprios</li>
+          </ul>
+        </li>
+        $t(usersView:userInviteView.groupPermissions.dataAnalyst)`,
+      dataAnalyst: `
+        <li>Dados: 
+          <ul>
+            $t(usersView:userInviteView.groupPermissions.dataCleanserData)
+            <li>acessar ferramenta de mapa</li>
+          </ul>
+        </li>
+        <li>Análise:
+          <ul>
+            <li>acesso completo a todas as ferramentas</li>
+          </ul>
+        </li>`,
+      dataCleanser: `
+        <li>Dados: 
+          <ul>
+            $t(usersView:userInviteView.groupPermissions.dataCleanserData)
+          </ul>
+        </li>`,
+      dataCleanserData: `
+        $t(usersView:userInviteView.groupPermissions.dataEditorData)
+        <li>acessar ferramentas de validação de dados</li>
+        <li>enviar registros para a fase “Análise”</li>`,
+      dataEditor: `
+        <li>Dados: 
+          <ul>$t(usersView:userInviteView.groupPermissions.dataEditorData)</ul>
+        </li>`,
+      dataEditorData: `
+        <li>adicionar novos registros (inventários próprios)</li>
+        <li>editar registros existentes (inventários próprios)</li>
+        <li>enviar registros para a fase “Limpeza”</li>`,
+      surveyGuest: `
+        <li>Dados: 
+          <ul>
+            <li>visualizar os registros (inventários próprios), sem editá-los</li>
+          </ul>
+        </li>`,
+    },
+    messageOptional: 'Mensagem (opcional)',
+    messageInfo: `A mensagem aparecerá no email enviado ao usuário. 
+  Pode ser texto simples ou linguagem Markdown (https://www.markdownguide.org).`,
+    sendInvitation: 'Enviar convite',
+    surveyNotPublishedWarning: `**Aviso**: o inventário não está publicado.
+      Usuários podem ser convidados apenas com os papéis ***$t(auth:authGroups.systemAdmin.label)*** e ***$t(auth:authGroups.surveyAdmin.label)***.
+      Se você quiser convidar usuários com outros papéis, publique o inventário primeiro.`,
+    typeEmail: 'Digite um endereço de email e pressione o botão Adicionar',
+  },
   userNotInvitedToAnySurvey: `Usuário não foi convidado para nenhum inventário`,
-  userSurveys: 'Inventários do usuário',
+  userPasswordChangeView: {
+    changingPasswordForUser: 'Alterando senha do usuário: {{user}}',
+    oldPassword: 'Senha antiga',
+    newPassword: 'Nova senha',
+    confirmPassword: 'Confirmar nova senha',
+    changePassword: 'Alterar senha',
+    passwordChangedSuccessfully: 'Senha alterada com sucesso!',
+    notAuthorizedToChangePasswordOfAnotherUser: 'Você não tem autorização para alterar a senha de outro usuário',
+  },
+  userRemovedFromSurveyGoToSurveysRequired: `Você foi removido deste inventário.  
+Pressione Ir para inventários para abrir a lista de inventários.`,
+  userRoleUpdatedRefreshRequired: `Sua função neste inventário foi atualizada.  
+$t(common.pressRefreshToReloadPage)`,
+  usersAccessRequestView: {
+    status: {
+      ACCEPTED: 'Aceito',
+      CREATED: 'Pendente',
+      SELF_REGISTERED: 'Autorregistado',
+    },
+    acceptedBy: 'Aceito por',
+    dateAccepted: 'Data de aceitação',
+    createdSurvey: 'Inventário criado',
+    registrationComplete: 'Registro concluído',
+    acceptRequest: {
+      accept: 'Aceitar',
+      acceptRequestAndCreateSurvey: 'Aceitar solicitação e criar inventário',
+      confirmAcceptRequestAndCreateSurvey:
+        'Aceitar a solicitação de acesso de **{{email}}** como **{{role}}** e criar um novo inventário **{{surveyName}}**?',
+      error: 'Erro ao aceitar a solicitação de acesso: {{error}}',
+      requestAcceptedSuccessfully: 'Solicitação de acesso aceita com sucesso. $t(common.emailSentConfirmation)',
+      surveyLabelInitial: '(Altere nome e rótulo do inventário conforme necessário)',
+      surveyName: 'Nome do inventário',
+      newSurvey: 'Novo inventário',
+      requestDetails: 'Detalhes do pedido',
+      template: 'Modelo',
+    },
+  },
   usersBackup: {
     menu: 'Backup / Restaurar',
     backup: 'Backup de usuários',
@@ -213,5 +358,28 @@ $t(common.pressRefreshToReloadPage)`,
     },
     surveysNotFound: 'Inventários não encontrados (papéis ignorados): {{names}}',
     userGroupsNotFound: 'Grupos de usuários não encontrados (associações ignoradas): {{names}}',
+  },
+  userSurveys: 'Inventários do usuário',
+  userView: {
+    scale: 'Escala',
+    rotate: 'Rotacionar',
+    dragAndDrop: 'Solte uma imagem acima ou',
+    upload: 'Enviar',
+    remove: 'Remover foto de perfil?',
+    sendNewInvitation: 'Enviar novo convite',
+    removeFromSurvey: 'Remover do inventário',
+    confirmRemove: 'Tem certeza de que deseja revogar o acesso de {{user}} ao inventário {{survey}}?',
+    removeUserConfirmation: 'Usuário {{user}} foi removido do inventário {{survey}}',
+    maxSurveysUserCanCreate: 'Máximo de inventários que o usuário pode criar',
+    preferredUILanguage: {
+      label: 'Idioma preferido da interface',
+      auto: 'Detectado automaticamente ({{detectedLanguage}})',
+    },
+    newPassword: 'Senha',
+    confirmPassword: 'Confirmar senha',
+    manageTwoFactorDevices: {
+      label: 'Gerenciar 2FA',
+      title: 'Gerenciar dispositivos de autenticação em dois fatores',
+    },
   },
 }

@@ -106,9 +106,9 @@ export const useEditUser = ({ userUuid }) => {
     async ({ provider, apiKey }) => {
       const success = await API.testMapApiKey({ provider, apiKey })
       if (success) {
-        dispatch(NotificationActions.notifyInfo({ key: 'user.mapApiKeys.keyIsCorrect' }))
+        dispatch(NotificationActions.notifyInfo({ key: 'usersView:user.mapApiKeys.keyIsCorrect' }))
       } else {
-        dispatch(NotificationActions.notifyError({ key: 'user.mapApiKeys.keyIsNotCorrect' }))
+        dispatch(NotificationActions.notifyError({ key: 'usersView:user.mapApiKeys.keyIsNotCorrect' }))
       }
     },
     [dispatch]

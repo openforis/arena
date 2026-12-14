@@ -49,7 +49,7 @@ describe('i18n parity helper (461)', () => {
 
   test('every language has the keys and placeholders of English in a real group', () => {
     for (const lang of LANGUAGES) {
-      expect([lang, diffWithDefaultLanguage(lang, 'common.aiBatch')]).toEqual([
+      expect([lang, diffWithDefaultLanguage(lang, 'ai.batch')]).toEqual([
         lang,
         { missing: [], extra: [], placeholders: [] },
       ])
@@ -57,16 +57,16 @@ describe('i18n parity helper (461)', () => {
   })
 
   test('the diff names a missing key, an extra key and a changed placeholder', () => {
-    const group = RESOURCES.es.common.aiBatch
-    const [firstKey, secondKey] = Object.keys(RESOURCES.en.common.aiBatch).filter(
-      (key) => typeof RESOURCES.en.common.aiBatch[key] === 'string'
+    const group = RESOURCES.es.ai.batch
+    const [firstKey, secondKey] = Object.keys(RESOURCES.en.ai.batch).filter(
+      (key) => typeof RESOURCES.en.ai.batch[key] === 'string'
     )
     const saved = { first: group[firstKey], second: group[secondKey] }
     try {
       delete group[firstKey]
       group.extraKey = 'extra'
       group[secondKey] = `${saved.second} {{notInEnglish}}`
-      expect(diffWithDefaultLanguage('es', 'common.aiBatch')).toEqual({
+      expect(diffWithDefaultLanguage('es', 'ai.batch')).toEqual({
         missing: [firstKey],
         extra: ['extraKey'],
         placeholders: [secondKey],
@@ -76,6 +76,6 @@ describe('i18n parity helper (461)', () => {
       group[secondKey] = saved.second
       delete group.extraKey
     }
-    expect(diffWithDefaultLanguage('es', 'common.aiBatch')).toEqual({ missing: [], extra: [], placeholders: [] })
+    expect(diffWithDefaultLanguage('es', 'ai.batch')).toEqual({ missing: [], extra: [], placeholders: [] })
   })
 })

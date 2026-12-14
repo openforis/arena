@@ -31,7 +31,7 @@ describe('policy blocked reason keys', () => {
       for (const allowed of ['off', 'onDevice', 'orgHosted'] as const) {
         for (const surveyScoped of [true, false]) {
           for (const key of getPolicyBlockedReasonKeys({ dataClass, allowed, surveyScoped })) {
-            expect(typeof getPath(en.common, key)).toBe('string')
+            expect(typeof getPath(en, key.replace(':', '.'))).toBe('string')
           }
         }
       }
@@ -41,15 +41,15 @@ describe('policy blocked reason keys', () => {
 
 describe('getAiDataLocationText', () => {
   test.each([
-    [cloud, 'aiDataLocation.cloudWithProvider{"provider":"OpenAI"}'],
-    [{ hostingClass: 'cloud', provider: 'acme', model: null }, 'aiDataLocation.cloudWithProvider{"provider":"acme"}'],
-    [{ hostingClass: 'cloud', provider: null, model: null }, 'aiDataLocation.cloud'],
-    [orgHosted, 'aiDataLocation.orgHosted'],
-    [{ ...orgHosted, engine: '10.0.0.5:8000' }, 'aiDataLocation.orgHostedWithEngine{"engine":"10.0.0.5:8000"}'],
-    [{ hostingClass: 'onDevice', provider: null, model: null }, 'aiDataLocation.onDevice'],
+    [cloud, 'ai:dataLocation.cloudWithProvider{"provider":"OpenAI"}'],
+    [{ hostingClass: 'cloud', provider: 'acme', model: null }, 'ai:dataLocation.cloudWithProvider{"provider":"acme"}'],
+    [{ hostingClass: 'cloud', provider: null, model: null }, 'ai:dataLocation.cloud'],
+    [orgHosted, 'ai:dataLocation.orgHosted'],
+    [{ ...orgHosted, engine: '10.0.0.5:8000' }, 'ai:dataLocation.orgHostedWithEngine{"engine":"10.0.0.5:8000"}'],
+    [{ hostingClass: 'onDevice', provider: null, model: null }, 'ai:dataLocation.onDevice'],
     [
       { hostingClass: 'onDevice', provider: null, model: null, engine: 'LM Studio' },
-      'aiDataLocation.onDeviceWithEngine{"engine":"LM Studio"}',
+      'ai:dataLocation.onDeviceWithEngine{"engine":"LM Studio"}',
     ],
     [notConfigured, null],
   ])('%j → %s', (location, expected) => {

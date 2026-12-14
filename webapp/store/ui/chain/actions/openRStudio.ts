@@ -92,12 +92,12 @@ const checkCanOpenRStudio = ({ dispatch, state }) => {
   const chain = ChainState.getChain(state)
 
   if (Survey.isDraft(surveyInfo)) {
-    dispatch(NotificationActions.notifyWarning({ key: 'chainView.cannotStartRStudio.surveyNotPublished' }))
+    dispatch(NotificationActions.notifyWarning({ key: 'analysis:chainView.cannotStartRStudio.surveyNotPublished' }))
     return false
   }
 
   if (!Chain.isIncludeEntitiesWithoutData(chain) && !ChainState.hasRecordsToProcess(state)) {
-    dispatch(NotificationActions.notifyWarning({ key: 'chainView.cannotStartRStudio.noRecords' }))
+    dispatch(NotificationActions.notifyWarning({ key: 'analysis:chainView.cannotStartRStudio.noRecords' }))
     return false
   }
 
@@ -136,7 +136,7 @@ export const openRStudio =
     dispatch(LoaderActions.hideLoader())
     dispatch(
       DialogConfirmActions.showDialogConfirm({
-        key: isLocal ? 'chainView.copyRStudioCodeLocal' : 'chainView.copyRStudioCode',
+        key: isLocal ? 'analysis:chainView.copyRStudioCodeLocal' : 'analysis:chainView.copyRStudioCode',
         params: { rStudioCode },
         onOk: async () => {
           await _copyRStudioCode({ rStudioCode })

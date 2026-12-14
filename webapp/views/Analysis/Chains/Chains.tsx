@@ -52,7 +52,7 @@ const ChainsView = () => {
         },
         {
           key: 'samplingDesign',
-          header: 'chainView.samplingDesign',
+          header: 'analysis:chainView.samplingDesign',
           renderItem: ({ item }) => Chain.hasSamplingDesign(item) && <AppIcon name="check" />,
           width: '10rem',
         },
@@ -70,7 +70,7 @@ const ChainsView = () => {
         },
         {
           key: Chain.keys.dateExecuted,
-          header: 'chainView.dateExecuted',
+          header: 'analysis:chainView.dateExecuted',
           renderItem: ({ item }) => DateUtils.formatDateTimeDisplay(Chain.getDateExecuted(item)),
           width: '12rem',
         },

@@ -39,7 +39,7 @@ export const ScenesAreaControl = ({
   return (
     <div className="scenes-panel__field">
       <span className="scenes-panel__label" id="scenes-panel-area-label">
-        {t('mapWorkspace.scenes.area.label')}
+        {t('map:mapWorkspace.scenes.area.label')}
       </span>
       <ToggleButtonGroup
         aria-labelledby="scenes-panel-area-label"
@@ -59,7 +59,7 @@ export const ScenesAreaControl = ({
             disabled={key === 'plot' && !plotAvailable}
             data-testid={TestId.mapWorkspace.scenesArea(key)}
           >
-            {t(`mapWorkspace.scenes.area.${key}`)}
+            {t(`map:mapWorkspace.scenes.area.${key}`)}
           </ToggleButton>
         ))}
       </ToggleButtonGroup>
@@ -71,7 +71,7 @@ export const ScenesAreaControl = ({
           onClick={onDrawAgain}
           data-testid={TestId.mapWorkspace.scenesDrawAgain}
         >
-          {t('mapWorkspace.scenes.area.drawAgain')}
+          {t('map:mapWorkspace.scenes.area.drawAgain')}
         </Button>
       )}
     </div>
@@ -99,9 +99,9 @@ export const ScenesPeriodControl = ({ months, period, onChange }: ScenesPeriodCo
     <div className="scenes-panel__field">
       <div className="scenes-panel__label-row">
         <span className="scenes-panel__label" id="scenes-panel-period-label">
-          {t('mapWorkspace.scenes.period.label')}
+          {t('map:mapWorkspace.scenes.period.label')}
         </span>
-        <span className="scenes-panel__hint">{t('mapWorkspace.scenes.period.hint')}</span>
+        <span className="scenes-panel__hint">{t('map:mapWorkspace.scenes.period.hint')}</span>
       </div>
       <ToggleButtonGroup
         aria-labelledby="scenes-panel-period-label"
@@ -115,7 +115,7 @@ export const ScenesPeriodControl = ({ months, period, onChange }: ScenesPeriodCo
       >
         {SCENE_PERIOD_OPTIONS.map((option) => (
           <ToggleButton key={option} value={option} data-testid={TestId.mapWorkspace.scenesPeriod(option)}>
-            {t('mapWorkspace.scenes.period.months', { count: option })}
+            {t('map:mapWorkspace.scenes.period.months', { count: option })}
           </ToggleButton>
         ))}
       </ToggleButtonGroup>
@@ -147,16 +147,16 @@ const SLIDER_TEST_IDS: Record<ScenesPercentSliderProps['sliderKey'], string> = {
  */
 export const ScenesPercentSlider = ({ sliderKey, value, onChange }: ScenesPercentSliderProps): React.ReactElement => {
   const t = useI18nT()
-  const label = t(`mapWorkspace.scenes.${sliderKey}`)
+  const label = t(`map:mapWorkspace.scenes.${sliderKey}`)
   return (
     <div className="scenes-panel__field">
       <div className="scenes-panel__label-row">
         <span className="scenes-panel__label">{label}</span>
-        <span className="scenes-panel__value">{t('mapWorkspace.scenes.percent', { value })}</span>
+        <span className="scenes-panel__value">{t('map:mapWorkspace.scenes.percent', { value })}</span>
       </div>
       <SliderBase
         aria-label={label}
-        getAriaValueText={(sliderValue: number) => t('mapWorkspace.scenes.percent', { value: sliderValue })}
+        getAriaValueText={(sliderValue: number) => t('map:mapWorkspace.scenes.percent', { value: sliderValue })}
         max={100}
         min={0}
         size="small"

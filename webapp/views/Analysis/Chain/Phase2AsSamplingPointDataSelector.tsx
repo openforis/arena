@@ -26,8 +26,8 @@ export const Phase2AsSamplingPointDataSelector = () => {
   return (
     <FormItem
       className="phase2-as-sampling-point-data"
-      label="chainView.phase2AsSamplingPointData.label"
-      info="chainView.phase2AsSamplingPointData.info"
+      label="analysis:chainView.phase2AsSamplingPointData.label"
+      info="analysis:chainView.phase2AsSamplingPointData.info"
     >
       <Checkbox
         checked={ChainSamplingDesign.isPhase2AsSamplingPointData(samplingDesign)}

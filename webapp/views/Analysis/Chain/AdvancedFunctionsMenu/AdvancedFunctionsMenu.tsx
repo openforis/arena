@@ -62,20 +62,20 @@ const AdvancedFunctionsMenu = () => {
       if (!file) return
 
       if (!isZipFile(file)) {
-        dispatch(NotificationActions.notifyWarning({ key: 'chainView.mauFile.invalidFileExtension' }))
+        dispatch(NotificationActions.notifyWarning({ key: 'analysis:chainView.mauFile.invalidFileExtension' }))
         return
       }
 
       if (cycleKeys.length > 1) {
         const confirmed = await confirmAsync({
-          key: 'chainView.mauFile.confirmCycleAssociation',
+          key: 'analysis:chainView.mauFile.confirmCycleAssociation',
           params: { cycle: Number(cycle) + 1 },
         })
         if (!confirmed) return
       }
 
       if (mauFile) {
-        const confirmed = await confirmAsync({ key: 'chainView.mauFile.confirmReplace' })
+        const confirmed = await confirmAsync({ key: 'analysis:chainView.mauFile.confirmReplace' })
         if (!confirmed) return
       }
 
@@ -83,7 +83,7 @@ const AdvancedFunctionsMenu = () => {
       try {
         const uploadedFile = await API.uploadChainMauFile({ surveyId, chainUuid, cycle, file })
         setMauFile(uploadedFile)
-        dispatch(NotificationActions.notifyInfo({ key: 'chainView.mauFile.uploadComplete' }))
+        dispatch(NotificationActions.notifyInfo({ key: 'analysis:chainView.mauFile.uploadComplete' }))
       } catch (error) {
         dispatch(
           NotificationActions.notifyError({
@@ -99,14 +99,14 @@ const AdvancedFunctionsMenu = () => {
   )
 
   const onDeleteMauFileClick = useCallback(async () => {
-    const confirmed = await confirmAsync({ key: 'chainView.mauFile.confirmDelete' })
+    const confirmed = await confirmAsync({ key: 'analysis:chainView.mauFile.confirmDelete' })
     if (!confirmed) return
 
     setDeletingMauFile(true)
     try {
       await API.deleteChainMauFile({ surveyId, chainUuid, cycle })
       setMauFile(null)
-      dispatch(NotificationActions.notifyInfo({ key: 'chainView.mauFile.deleteComplete' }))
+      dispatch(NotificationActions.notifyInfo({ key: 'analysis:chainView.mauFile.deleteComplete' }))
     } catch (error) {
       dispatch(
         NotificationActions.notifyError({
@@ -130,7 +130,7 @@ const AdvancedFunctionsMenu = () => {
             className="chain-summary-download-btn"
             fileName="chain_summary.json"
             href={API.getChainSummaryExportUrl({ surveyId, chainUuid })}
-            label="chainView.downloadSummaryJSON"
+            label="analysis:chainView.downloadSummaryJSON"
             requestParams={{ cycle, lang }}
             variant="text"
           />
@@ -145,7 +145,7 @@ const AdvancedFunctionsMenu = () => {
             disabled={uploadingMauFile}
             iconName="upload"
             iconSize={14}
-            label="chainView.mauFile.upload"
+            label="analysis:chainView.mauFile.upload"
             onClick={onUploadButtonClick}
             variant="text"
           />
@@ -159,7 +159,7 @@ const AdvancedFunctionsMenu = () => {
           <ButtonDownload
             fileName={SurveyFile.getName(mauFile)}
             href={API.getChainMauFileDownloadUrl({ surveyId, chainUuid })}
-            label="chainView.mauFile.download"
+            label="analysis:chainView.mauFile.download"
             requestParams={{ cycle }}
             variant="text"
           />
@@ -170,14 +170,18 @@ const AdvancedFunctionsMenu = () => {
       menuItems.push({
         key: 'chain-mau-delete',
         content: (
-          <ButtonDelete disabled={deletingMauFile} label="chainView.mauFile.delete" onClick={onDeleteMauFileClick} />
+          <ButtonDelete
+            disabled={deletingMauFile}
+            label="analysis:chainView.mauFile.delete"
+            onClick={onDeleteMauFileClick}
+          />
         ),
       })
     }
     if (canEditChainNow) {
       menuItems.push({
         key: 'chain-delete',
-        content: <ButtonDelete label="chainView.deleteChain" onClick={deleteChain} />,
+        content: <ButtonDelete label="analysis:chainView.deleteChain" onClick={deleteChain} />,
       })
     }
     return menuItems

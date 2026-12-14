@@ -1,4 +1,17 @@
 export default {
+  collectImportReport: {
+    excludeResolvedItems: '解決済み項目を除外',
+    expression: '式',
+    resolved: '解決済み',
+    exprType: {
+      applicable: '$t(nodeDefEdit:advancedProps.relevantIf)',
+      codeParent: '親コード',
+      defaultValue: 'デフォルト値',
+      requiredIf: '必須条件',
+      validationRule: '検証ルール',
+    },
+    title: 'Collectインポートレポート',
+  },
   dashboard: {
     activeSurveyNotSelected: `<title>アクティブな調査が選択されていません</title>
       <p><label>以下から選択してください：</label><linkToSurveys>調査一覧</linkToSurveys>、または<linkToNewSurvey>新しい調査を作成</linkToNewSurvey></p>`,
@@ -80,10 +93,32 @@ export default {
     selectUsers: 'ユーザーを選択...',
     noRecordsAddedInSelectedPeriod: '選択した期間に追加された記録はありません',
   },
-  surveyDeleted: '調査{{surveyName}}を削除しました',
+  deleteSurveyDialog: {
+    confirmDelete: 'この調査を削除しますか？',
+    deleteWarning: `調査**{{surveyName}}**を削除すると、そのすべてのデータが削除されます。\n\n
+
+$t(common.cantUndoWarning)`,
+    confirmName: '確認のため、この調査の名前を入力してください：',
+  },
   landing: {
     openDashboard: 'ダッシュボードを開く',
   },
+  languagesEditor: {
+    languages: '言語',
+  },
+  recordsSummary: {
+    recordsAddedInTheLast: '直近の追加記録数：',
+    fromToPeriod: '{{from}}から{{to}}まで',
+    record: '{{count}}件の記録',
+    record_other: '{{count}}件の記録',
+    week: '{{count}}週間',
+    week_other: '{{count}}週間',
+    month: '{{count}}か月',
+    month_other: '{{count}}か月',
+    year: '{{count}}年',
+    year_other: '{{count}}年',
+  },
+  surveyDeleted: '調査{{surveyName}}を削除しました',
   surveyInfo: {
     basic: '基本情報',
     branding: {
@@ -242,40 +277,8 @@ export default {
 例：*userProp('property_name') == 'some_value'*`,
     },
   },
-  deleteSurveyDialog: {
-    confirmDelete: 'この調査を削除しますか？',
-    deleteWarning: `調査**{{surveyName}}**を削除すると、そのすべてのデータが削除されます。\n\n
-
-$t(common.cantUndoWarning)`,
-    confirmName: '確認のため、この調査の名前を入力してください：',
-  },
   surveyList: {
     active: '$t(common.active)',
     activate: '有効化',
-  },
-  collectImportReport: {
-    excludeResolvedItems: '解決済み項目を除外',
-    expression: '式',
-    resolved: '解決済み',
-    exprType: {
-      applicable: '$t(nodeDefEdit:advancedProps.relevantIf)',
-      codeParent: '親コード',
-      defaultValue: 'デフォルト値',
-      requiredIf: '必須条件',
-      validationRule: '検証ルール',
-    },
-    title: 'Collectインポートレポート',
-  },
-  recordsSummary: {
-    recordsAddedInTheLast: '直近の追加記録数：',
-    fromToPeriod: '{{from}}から{{to}}まで',
-    record: '{{count}}件の記録',
-    record_other: '{{count}}件の記録',
-    week: '{{count}}週間',
-    week_other: '{{count}}週間',
-    month: '{{count}}か月',
-    month_other: '{{count}}か月',
-    year: '{{count}}年',
-    year_other: '{{count}}年',
   },
 }

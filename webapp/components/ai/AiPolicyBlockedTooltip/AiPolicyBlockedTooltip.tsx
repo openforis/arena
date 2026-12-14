@@ -61,7 +61,7 @@ export const AiPolicyBlockedTooltip = (props: Props) => {
 
   const reasonKeys = useMemo(() => availability.reasonKeys ?? [], [availability.reasonKeys])
   // the chat is blocked by the instance ceilings: the survey tab cannot change that
-  const showPolicyLink = canEditPolicy && reasonKeys.some((key) => key.startsWith('aiPolicy.blocked.'))
+  const showPolicyLink = canEditPolicy && reasonKeys.some((key) => key.startsWith('ai:policy.blocked.'))
 
   const openPolicyTab = useCallback(() => {
     void runAction('changePolicy')
@@ -84,7 +84,7 @@ export const AiPolicyBlockedTooltip = (props: Props) => {
             onClick={openPolicyTab}
             data-testid={TestId.ai.openPolicyTabBtn}
           >
-            {i18n.t('aiPolicy.openPolicyTab')}
+            {i18n.t('ai:policy.openPolicyTab')}
           </button>
         )}
       </div>

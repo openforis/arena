@@ -24,7 +24,7 @@ export const useExportToGeoPackage = () => {
             return (
               <>
                 {skippedItems > 0 && (
-                  <p>{i18n.t('categoryEdit.exportToGeoPackageSkippedItems', { count: skippedItems })}</p>
+                  <p>{i18n.t('category:categoryEdit.exportToGeoPackageSkippedItems', { count: skippedItems })}</p>
                 )}
                 <ButtonDownload
                   href={`/api/survey/${surveyId}/categories/${categoryUuid}/export/geopackage/download`}

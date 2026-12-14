@@ -57,7 +57,7 @@ export const CallIncludesEditor = (props: CallEditorProps) => {
 
   return (
     <div className="function-editor">
-      <FormItem label="expressionEditor.var">
+      <FormItem label="expressionEditor:var">
         <Identifier
           node={identifierParam}
           onChange={onIdentifierParamChange}

@@ -22,10 +22,8 @@ export default {
     label: 'Файл байршуулах хэсгийн хэмжээ',
   },
   forceImportFromAnotherSurvey: 'Өөр судалгаанаас албадан импортлох',
-
   importFromArena: 'Арена/Арена Мобайл',
   importFromCollect: 'Цуглуулах / Цуглуулах Мобайл',
-  importFromOdk: 'ODK / ODK Collect',
   importFromCsvExcel: 'CSV/Excel',
   importFromCsvStepsInfo: `### Импортлох алхамууд
 1. Зорилтот объектыг сонгох
@@ -36,6 +34,7 @@ export default {
 6. Файлыг баталгаажуулах
 7. Импортлохыг эхлүүлэх
 `,
+  importFromOdk: 'ODK / ODK Collect',
   importIntoCycle: 'Мөчлөгт импортлох',
   importIntoMultipleEntityOrAttribute: 'Олон объектод эсвэл шинж чанарт импортлох',
   importPreview: {

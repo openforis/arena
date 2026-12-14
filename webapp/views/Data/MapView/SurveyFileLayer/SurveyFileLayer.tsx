@@ -54,7 +54,7 @@ export const SurveyFileLayer = (props: Props) => {
         map.fitBounds(bounds)
       }
     } catch (error) {
-      notifyError({ key: 'mapWorkspace.upload.error', params: { details: getReadErrorDetails(error) } })
+      notifyError({ key: 'map:mapWorkspace.upload.error', params: { details: getReadErrorDetails(error) } })
     }
   }, [fileUuid, fileName, surveyId, removePreviousLayer, map, notifyError])
 

@@ -43,14 +43,14 @@ describe('change set selection model (402)', () => {
 
   test('the summary of a selection counts the selected changes by kind, in order of first appearance', () => {
     const items = [
-      item('a', 'aiAssistant.card.label', { lang: 'fr' }),
-      item('b', 'aiAssistant.card.expressionProps.visibleIf'),
-      item('d', 'aiAssistant.card.label', { lang: 'fr' }),
-      item('e', 'aiAssistant.card.label', { lang: 'es' }),
+      item('a', 'aiAssistant:card.label', { lang: 'fr' }),
+      item('b', 'aiAssistant:card.expressionProps.visibleIf'),
+      item('d', 'aiAssistant:card.label', { lang: 'fr' }),
+      item('e', 'aiAssistant:card.label', { lang: 'es' }),
     ]
     expect(summarizeSelection(items, ['a', 'd', 'e'])).toEqual([
-      { label: { key: 'aiAssistant.card.label', params: { lang: 'fr' } }, count: 2 },
-      { label: { key: 'aiAssistant.card.label', params: { lang: 'es' } }, count: 1 },
+      { label: { key: 'aiAssistant:card.label', params: { lang: 'fr' } }, count: 2 },
+      { label: { key: 'aiAssistant:card.label', params: { lang: 'es' } }, count: 1 },
     ])
     expect(summarizeSelection(items, [])).toEqual([])
   })

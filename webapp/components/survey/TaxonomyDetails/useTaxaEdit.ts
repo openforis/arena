@@ -112,7 +112,7 @@ export const useTaxaEdit = ({
 
   const onSort = useCallback(
     async ({ sortBy }: { sortBy: string }) => {
-      const confirmed = await confirmAsync({ key: `taxonomy.edit.sortTaxaConfirm.${sortBy}` })
+      const confirmed = await confirmAsync({ key: `taxonomy:edit.sortTaxaConfirm.${sortBy}` })
       if (!confirmed) return
       if (await runTaxaChange(() => API.sortTaxa({ surveyId, taxonomyUuid, sortBy }))) {
         await onTaxaChanged()
@@ -124,7 +124,7 @@ export const useTaxaEdit = ({
   const onDelete = useCallback(
     ({ taxon }: { taxon: ArenaTaxon }) =>
       confirmDelete({
-        key: 'taxonomy.edit.deleteTaxonConfirm',
+        key: 'taxonomy:edit.deleteTaxonConfirm',
         params: { code: Taxon.getCode(taxon), scientificName: Taxon.getScientificName(taxon) },
         onOk: async () => {
           const deleted = await runTaxaChange(() =>

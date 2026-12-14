@@ -29,7 +29,7 @@ export const ClusteringEntitySelector = () => {
   }
 
   return (
-    <FormItem label="chainView.clusteringEntity" info="chainView.clusteringEntityInfo">
+    <FormItem label="analysis:chainView.clusteringEntity" info="analysis:chainView.clusteringEntityInfo">
       <EntitySelector
         hierarchy={hierarchy}
         filterFn={isAncestorOfBaseUnit}

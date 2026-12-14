@@ -47,7 +47,7 @@ export const AiEngineErrorActions = (props: Props) => {
       {view.retry && (
         <Button
           disabled={retrying || disabled}
-          label="aiEngine.action.retry"
+          label="ai:engine.action.retry"
           onClick={() => void retry()}
           size="small"
           testId={TestId.ai.engineErrorRetry}
@@ -56,7 +56,7 @@ export const AiEngineErrorActions = (props: Props) => {
       )}
       {view.openSettings && (
         <Button
-          label="aiEngine.action.openSettings"
+          label="ai:engine.action.openSettings"
           onClick={() => void runAction('openSettings')}
           size="small"
           testId={TestId.ai.engineErrorOpenSettings}

@@ -5,10 +5,16 @@ export default {
   },
   createSurvey: 'Создать опрос',
   createTemplate: 'Создать шаблон',
+  error: 'Ошибка создания нового опроса',
+  errorMaxSurveysCountExceeded:
+    'Ошибка при создании опроса; вы достигли максимального количества опросов, которые можно создать ({{maxSurveysCount}}).',
   newSurvey: 'Новый опрос',
   newSurveyFromScratch: 'Новый опрос с нуля',
   newTemplate: 'Новый шаблон',
   newTemplateFromScratch: 'Новый шаблон с нуля',
+  options: {
+    includeData: 'Включить данные',
+  },
   source: {
     label: 'Источник',
     arena: 'Arena (.zip)',
@@ -24,10 +30,4 @@ export default {
   template_few: 'Шаблоны',
   template_many: 'Шаблоны',
   template_other: 'Шаблоны',
-  error: 'Ошибка создания нового опроса',
-  errorMaxSurveysCountExceeded:
-    'Ошибка при создании опроса; вы достигли максимального количества опросов, которые можно создать ({{maxSurveysCount}}).',
-  options: {
-    includeData: 'Включить данные',
-  },
 }
