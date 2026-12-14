@@ -3,11 +3,10 @@ import './ImportTemplateButton.scss'
 import { useState } from 'react'
 
 import { FileFormats } from '@core/fileFormats'
-import { AppIcon } from '@webapp/components/AppIcon'
-import { Button, ButtonDownload } from '@webapp/components/buttons'
+import { Button, ButtonCancel, ButtonDownload } from '@webapp/components/buttons'
 import { ButtonGroup, Checkbox } from '@webapp/components/form'
 import { FormItem } from '@webapp/components/form/Input'
-import { Popover } from '@webapp/components/ui'
+import { Modal, ModalBody, ModalFooter } from '@webapp/components/Modal'
 
 const i18nPrefix = 'importTemplate'
 
@@ -35,12 +34,12 @@ type ImportTemplateButtonProps = {
 }
 
 /**
- * Button opening the options of an import template (file format, template type, images) and downloading it.
+ * Button opening a dialog with the options of an import template (file format, template type, images) to download it.
  */
 export const ImportTemplateButton = (props: ImportTemplateButtonProps) => {
   const { getRequestParams, href, templateTypeInfo, templateTypes, testId } = props
 
-  const [anchorEl, setAnchorEl] = useState<HTMLElement | null>(null)
+  const [open, setOpen] = useState(false)
   const [fileFormat, setFileFormat] = useState<string>(FileFormats.xlsx)
   const [templateTypeKey, setTemplateTypeKey] = useState(templateTypes[0].key)
   const [withImagesSelected, setWithImagesSelected] = useState(false)
@@ -49,48 +48,42 @@ export const ImportTemplateButton = (props: ImportTemplateButtonProps) => {
   const withImagesAvailable = templateType?.withImagesAvailable ?? false
   const withImages = withImagesAvailable && withImagesSelected
 
-  const close = () => setAnchorEl(null)
+  const close = () => setOpen(false)
 
   return (
     <>
       <Button
-        className="button-menu__button"
         iconName="download"
         iconSize={16}
         label="dataImportView:templateForImport"
-        onClick={(event) => setAnchorEl(event.currentTarget)}
+        onClick={() => setOpen(true)}
         testId={testId}
         variant="outlined"
-      >
-        <AppIcon name="dropDown" />
-      </Button>
-      <Popover
-        anchorEl={anchorEl}
-        anchorOrigin={{ vertical: 'bottom', horizontal: 'left' }}
-        onClose={close}
-        open={Boolean(anchorEl)}
-      >
-        <div className="import-template">
-          <FormItem info={`${i18nPrefix}.fileFormatInfo`} label={`${i18nPrefix}.fileFormat`}>
-            <ButtonGroup
-              groupName="import-template-file-format"
-              items={fileFormatItems}
-              onChange={setFileFormat}
-              selectedItemKey={fileFormat}
-            />
-          </FormItem>
-          <FormItem info={templateTypeInfo} label={`${i18nPrefix}.templateType`}>
-            <ButtonGroup
-              groupName="import-template-type"
-              items={templateTypes}
-              onChange={setTemplateTypeKey}
-              selectedItemKey={templateTypeKey}
-            />
-          </FormItem>
-          <FormItem info={`${i18nPrefix}.withImagesInfo`} label={`${i18nPrefix}.withImages`}>
-            <Checkbox checked={withImages} disabled={!withImagesAvailable} onChange={setWithImagesSelected} />
-          </FormItem>
-          <div className="import-template__buttons">
+      />
+      {open && (
+        <Modal className="import-template" onClose={close} showCloseButton title="dataImportView:templateForImport">
+          <ModalBody>
+            <FormItem info={`${i18nPrefix}.fileFormatInfo`} label={`${i18nPrefix}.fileFormat`}>
+              <ButtonGroup
+                groupName="import-template-file-format"
+                items={fileFormatItems}
+                onChange={setFileFormat}
+                selectedItemKey={fileFormat}
+              />
+            </FormItem>
+            <FormItem info={templateTypeInfo} label={`${i18nPrefix}.templateType`}>
+              <ButtonGroup
+                groupName="import-template-type"
+                items={templateTypes}
+                onChange={setTemplateTypeKey}
+                selectedItemKey={templateTypeKey}
+              />
+            </FormItem>
+            <FormItem info={`${i18nPrefix}.withImagesInfo`} label={`${i18nPrefix}.withImages`}>
+              <Checkbox checked={withImages} disabled={!withImagesAvailable} onChange={setWithImagesSelected} />
+            </FormItem>
+          </ModalBody>
+          <ModalFooter>
             <ButtonDownload
               href={href}
               label={`${i18nPrefix}.download`}
@@ -99,9 +92,10 @@ export const ImportTemplateButton = (props: ImportTemplateButtonProps) => {
               testId={testId ? `${testId}-download` : undefined}
               variant="contained"
             />
-          </div>
-        </div>
-      </Popover>
+            <ButtonCancel onClick={close} />
+          </ModalFooter>
+        </Modal>
+      )}
     </>
   )
 }
