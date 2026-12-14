@@ -61,7 +61,12 @@ export const ImportTemplateButton = (props: ImportTemplateButtonProps) => {
         variant="outlined"
       />
       {open && (
-        <Modal className="import-template" onClose={close} showCloseButton title="dataImportView:templateForImport">
+        <Modal
+          className="import-template modal--centered"
+          onClose={close}
+          showCloseButton
+          title="dataImportView:templateForImport"
+        >
           <ModalBody>
             <FormItem info={`${i18nPrefix}.fileFormatInfo`} label={`${i18nPrefix}.fileFormat`}>
               <ButtonGroup
