@@ -103,6 +103,9 @@ $t(common.cantUndoWarning)`,
   landing: {
     openDashboard: 'ダッシュボードを開く',
   },
+  languagesEditor: {
+    languages: '言語',
+  },
   recordsSummary: {
     recordsAddedInTheLast: '直近の追加記録数：',
     fromToPeriod: '{{from}}から{{to}}まで',

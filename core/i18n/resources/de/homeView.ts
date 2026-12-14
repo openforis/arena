@@ -103,6 +103,9 @@ $t(common.cantUndoWarning)`,
   landing: {
     openDashboard: 'Dashboard öffnen',
   },
+  languagesEditor: {
+    languages: 'Sprache(n)',
+  },
   recordsSummary: {
     recordsAddedInTheLast: 'Hinzugefügte Datensätze in den letzten:',
     fromToPeriod: 'von {{from}} bis {{to}}',

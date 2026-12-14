@@ -344,9 +344,6 @@ export default {
   confirm: {
     strongConfirmInputLabel: '確認のため、次のテキストを入力してください：**{{strongConfirmRequiredText}}**',
   },
-  designerView: {
-    formPreview: 'フォームプレビュー',
-  },
   dropzone: {
     acceptedFilesMessage: '（受け付けるのは{{acceptedExtensions}}ファイルのみ、最大サイズは{{maxSize}}です）',
     error: {
@@ -435,29 +432,6 @@ export default {
       error: 'QRコードの生成中にエラーが発生しました：{{error}}',
     },
   },
-  helpView: {
-    about: {
-      text: `
-このアプリについて
-========
-
-$t(common.appNameFull)
---------
-
- * 開発元：$t(links.openforis)
- * バージョン：{{version}}
- * ウェブサイト：$t(links.openforisArenaWebsite)
- * FAO elearning AcademyのArena動画チュートリアル：$t(links.arenaVideoTutorialsInFaoElearningAcademy)
- * YouTubeのArena動画チュートリアル：$t(links.arenaVideoTutorialsInYouTube)
- * サポートフォーラム：$t(links.supportForum)
- * GitHub上のArena：$t(links.arenaInGitHub)
- * GitHub上のArena Rスクリプト：$t(links.arenaRScriptsInGitHub)
-`,
-    },
-    changelog: {
-      title: '$t(appModules.changelog)',
-    },
-  },
   importTemplate: {
     download: 'ダウンロード',
     fileFormat: 'ファイル形式',
@@ -517,9 +491,6 @@ $t(common.appNameFull)
     noItemsAdded: '項目が追加されていません',
     selectedItemsCount: '{{count}}件の項目を選択中',
     selectedItemsCount_other: '{{count}}件の項目を選択中',
-  },
-  languagesEditor: {
-    languages: '言語',
   },
   links: {
     openforis: `<a href="$t(urls.openforisWebsite)" target="_blank" rel="noopener noreferrer">$t(common.openForis)</a>`,

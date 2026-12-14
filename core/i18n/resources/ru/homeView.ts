@@ -103,6 +103,9 @@ $t(common.cantUndoWarning)`,
   landing: {
     openDashboard: 'Открыть панель',
   },
+  languagesEditor: {
+    languages: 'Язык(и)',
+  },
   recordsSummary: {
     recordsAddedInTheLast: 'Записи, добавленные за последние:',
     fromToPeriod: 'с {{from}} по {{to}}',

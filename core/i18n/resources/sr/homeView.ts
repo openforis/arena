@@ -103,6 +103,9 @@ $t(common.cantUndoWarning)`,
   landing: {
     openDashboard: 'Otvori kontrolnu tablu',
   },
+  languagesEditor: {
+    languages: 'Jezik(ci)',
+  },
   recordsSummary: {
     recordsAddedInTheLast: 'Zapisi dodati u posljednjih:',
     fromToPeriod: 'od {{from}} do {{to}}',

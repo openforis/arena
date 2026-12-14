@@ -103,6 +103,9 @@ $t(common.cantUndoWarning)`,
   landing: {
     openDashboard: 'Open dashboard',
   },
+  languagesEditor: {
+    languages: 'Language(s)',
+  },
   recordsSummary: {
     recordsAddedInTheLast: 'Records added in the last:',
     fromToPeriod: 'from {{from}} to {{to}}',

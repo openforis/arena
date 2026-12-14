@@ -375,9 +375,6 @@ Pokušati ponovo?`,
   confirm: {
     strongConfirmInputLabel: 'Da potvrdite, unesite sljedeći tekst: **{{strongConfirmRequiredText}}**',
   },
-  designerView: {
-    formPreview: 'Pregled obrasca',
-  },
   dropzone: {
     acceptedFilesMessage: '(Biće prihvaćeni samo {{acceptedExtensions}} fajlovi maksimalne veličine {{maxSize}})',
     error: {
@@ -469,29 +466,6 @@ Pokušati ponovo?`,
       error: 'Greška pri generisanju QR koda: {{error}}',
     },
   },
-  helpView: {
-    about: {
-      text: `
-O aplikaciji
-========
-
-$t(common.appNameFull)
---------
-
- * Razvio: $t(links.openforis)
- * Verzija: {{version}}
- * Veb-sajt: $t(links.openforisArenaWebsite)
- * Video uputstva za Arena na FAO elearning Academy: $t(links.arenaVideoTutorialsInFaoElearningAcademy)
- * Video uputstva za Arena na YouTube-u: $t(links.arenaVideoTutorialsInYouTube)
- * Forum za podršku: $t(links.supportForum)
- * Arena na GitHub-u: $t(links.arenaInGitHub)
- * Arena R skripte na GitHub-u: $t(links.arenaRScriptsInGitHub)
-`,
-    },
-    changelog: {
-      title: '$t(appModules.changelog)',
-    },
-  },
   importTemplate: {
     download: 'Preuzmi',
     fileFormat: 'Format datoteke',
@@ -551,9 +525,6 @@ $t(common.appNameFull)
     selectedItemsCount: '{{count}} stavka izabrana',
     selectedItemsCount_few: '{{count}} stavke izabrane',
     selectedItemsCount_other: '{{count}} stavki izabrano',
-  },
-  languagesEditor: {
-    languages: 'Jezik(ci)',
   },
   links: {
     openforis: `<a href="$t(urls.openforisWebsite)" target="_blank" rel="noopener noreferrer">$t(common.openForis)</a>`,

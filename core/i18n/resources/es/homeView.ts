@@ -89,6 +89,9 @@ export default {
   landing: {
     openDashboard: 'Abrir panel',
   },
+  languagesEditor: {
+    languages: 'Idioma(s)',
+  },
   recordsSummary: {
     recordsAddedInTheLast: 'Registros añadidos en los últimos:',
     fromToPeriod: 'de {{from}} a {{to}}',

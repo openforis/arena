@@ -347,9 +347,6 @@ Coba lagi?`,
   confirm: {
     strongConfirmInputLabel: 'Untuk mengonfirmasi, ketik teks berikut: **{{strongConfirmRequiredText}}**',
   },
-  designerView: {
-    formPreview: 'Pratinjau formulir',
-  },
   dropzone: {
     acceptedFilesMessage: '(Hanya file {{acceptedExtensions}} dengan ukuran maksimum {{maxSize}} yang akan diterima)',
     error: {
@@ -437,29 +434,6 @@ Coba lagi?`,
       error: 'Kesalahan saat membuat kode QR: {{error}}',
     },
   },
-  helpView: {
-    about: {
-      text: `
-Tentang
-========
-
-$t(common.appNameFull)
---------
-
- * Dikembangkan oleh: $t(links.openforis)
- * Versi: {{version}}
- * Situs web: $t(links.openforisArenaWebsite)
- * Video tutorial Arena di FAO elearning Academy: $t(links.arenaVideoTutorialsInFaoElearningAcademy)
- * Video tutorial Arena di YouTube: $t(links.arenaVideoTutorialsInYouTube)
- * Forum Dukungan: $t(links.supportForum)
- * Arena di GitHub: $t(links.arenaInGitHub)
- * Skrip R Arena di GitHub: $t(links.arenaRScriptsInGitHub)
-`,
-    },
-    changelog: {
-      title: '$t(appModules.changelog)',
-    },
-  },
   importTemplate: {
     download: 'Unduh',
     fileFormat: 'Format file',
@@ -519,9 +493,6 @@ $t(common.appNameFull)
     noItemsAdded: 'Belum ada item yang ditambahkan',
     selectedItemsCount: '{{count}} item dipilih',
     selectedItemsCount_other: '{{count}} item dipilih',
-  },
-  languagesEditor: {
-    languages: 'Bahasa',
   },
   links: {
     openforis: `<a href="$t(urls.openforisWebsite)" target="_blank" rel="noopener noreferrer">$t(common.openForis)</a>`,

@@ -103,6 +103,9 @@ $t(common.cantUndoWarning)`,
   landing: {
     openDashboard: 'Buka dasbor',
   },
+  languagesEditor: {
+    languages: 'Bahasa',
+  },
   recordsSummary: {
     recordsAddedInTheLast: 'Catatan yang ditambahkan dalam:',
     fromToPeriod: 'dari {{from}} hingga {{to}}',

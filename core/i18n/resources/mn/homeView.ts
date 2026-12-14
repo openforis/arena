@@ -103,6 +103,9 @@ $t(common.cantUndoWarning)`,
   landing: {
     openDashboard: 'Хяналтын самбар нээх',
   },
+  languagesEditor: {
+    languages: 'Хэл(нүүд)',
+  },
   recordsSummary: {
     recordsAddedInTheLast: 'Сүүлийн хугацаанд нэмэгдсэн бичлэгүүд:',
     fromToPeriod: '{{from}}-аас {{to}} хүртэл',

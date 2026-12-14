@@ -14,6 +14,7 @@ import dataView from './dataView'
 import emails from './emails'
 import expressionEditor from './expressionEditor'
 import guest from './guest'
+import helpView from './helpView'
 import homeView from './homeView'
 import jobMonitorView from './jobMonitorView'
 import jobs from './jobs'
@@ -53,6 +54,7 @@ export default {
   emails,
   expressionEditor,
   guest,
+  helpView,
   homeView,
   jobMonitorView,
   jobs,

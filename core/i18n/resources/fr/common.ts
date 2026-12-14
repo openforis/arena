@@ -349,9 +349,6 @@ Réessayer ?`,
   confirm: {
     strongConfirmInputLabel: 'Pour confirmer, saisissez le texte suivant : **{{strongConfirmRequiredText}}**',
   },
-  designerView: {
-    formPreview: 'Aperçu du formulaire',
-  },
   dropzone: {
     acceptedFilesMessage:
       "(Seuls les fichiers {{acceptedExtensions}} d'une taille maximale de {{maxSize}} seront acceptés)",
@@ -442,29 +439,6 @@ Réessayer ?`,
       error: 'Erreur lors de la génération du QR code : {{error}}',
     },
   },
-  helpView: {
-    about: {
-      text: `
-À propos
-========
-
-$t(common.appNameFull)
---------
- 
- * Développé par $t(links.openforis)
- * Version: {{version}}
- * Site web: $t(links.openforisArenaWebsite)
- * Tutoriels vidéo Arena dans l'Académie FAO elearning: $t(links.arenaVideoTutorialsInFaoElearningAcademy)
- * Tutoriels vidéo Arena sur YouTube: $t(links.arenaVideoTutorialsInYouTube)
- * Forum de support: $t(links.supportForum)
- * Arena sur GitHub: $t(links.arenaInGitHub)
- * Scripts R Arena sur GitHub: $t(links.arenaRScriptsInGitHub)
-`,
-    },
-    changelog: {
-      title: '$t(appModules.changelog)',
-    },
-  },
   importTemplate: {
     download: 'Télécharger',
     fileFormat: 'Format de fichier',
@@ -525,9 +499,6 @@ $t(common.appNameFull)
     noItemsAdded: 'Aucun élément ajouté',
     selectedItemsCount: '{{count}} élément sélectionné',
     selectedItemsCount_other: '{{count}} éléments sélectionnés',
-  },
-  languagesEditor: {
-    languages: 'Langue(s)',
   },
   links: {
     openforis: `<a href="$t(urls.openforisWebsite)" target="_blank">$t(common.openForis)</a>`,

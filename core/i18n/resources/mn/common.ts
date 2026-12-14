@@ -347,9 +347,6 @@ export default {
   confirm: {
     strongConfirmInputLabel: 'Батлахын тулд дараах текстийг бичнэ үү: **{{strongConfirmRequiredText}}**',
   },
-  designerView: {
-    formPreview: 'Маягтын урьдчилан харах',
-  },
   dropzone: {
     acceptedFilesMessage:
       '(Зөвхөн {{acceptedExtensions}} өргөтгөлтэй, хамгийн ихдээ {{maxSize}} хэмжээтэй файлуудыг хүлээн авна)',
@@ -440,29 +437,6 @@ export default {
       error: 'QR код үүсгэхэд алдаа гарлаа: {{error}}',
     },
   },
-  helpView: {
-    about: {
-      text: `
-Тухай
-========
-
-$t(common.appNameFull)
---------
- 
- * Хөгжүүлсэн: $t(links.openforis)
- * Хувилбар: {{version}}
- * Вэбсайт: $t(links.openforisArenaWebsite)
- * Arena видео хичээлүүд FAO elearning Академид: $t(links.arenaVideoTutorialsInFaoElearningAcademy)
- * Arena видео хичээлүүд YouTube-д: $t(links.arenaVideoTutorialsInYouTube)
- * Дэмжлэгийн форум: $t(links.supportForum)
- * Arena GitHub-д: $t(links.arenaInGitHub)
- * Arena R Скриптүүд GitHub-д: $t(links.arenaRScriptsInGitHub)
-`,
-    },
-    changelog: {
-      title: '$t(appModules.changelog)',
-    },
-  },
   importTemplate: {
     download: 'Татах',
     fileFormat: 'Файлын формат',
@@ -520,9 +494,6 @@ $t(common.appNameFull)
     noItemsAdded: 'Элемент нэмэгдээгүй',
     selectedItemsCount: '{{count}} элемент сонгогдсон',
     selectedItemsCount_other: '{{count}} элемент сонгогдсон',
-  },
-  languagesEditor: {
-    languages: 'Хэл(нүүд)',
   },
   links: {
     openforis: '<a href="$t(urls.openforisWebsite)" target="_blank" rel="noopener noreferrer">$t(common.openForis)</a>',

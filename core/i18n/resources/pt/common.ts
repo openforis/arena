@@ -349,9 +349,6 @@ Para publicar sem atualizar os dados existentes, marque "Pular atualização de 
   confirm: {
     strongConfirmInputLabel: 'Para confirmar, digite o seguinte texto: **{{strongConfirmRequiredText}}**',
   },
-  designerView: {
-    formPreview: 'Pré-visualização do formulário',
-  },
   dropzone: {
     acceptedFilesMessage: '(Somente arquivos {{acceptedExtensions}} com tamanho máximo de {{maxSize}} serão aceitos)',
     error: {
@@ -441,29 +438,6 @@ Para publicar sem atualizar os dados existentes, marque "Pular atualização de 
       error: 'Erro ao gerar o código QR: {{error}}',
     },
   },
-  helpView: {
-    about: {
-      text: `
-Sobre
-========
-
-$t(common.appNameFull)
---------
- 
- * Desenvolvido por: $t(links.openforis)
- * Versão: {{version}}
- * Website: $t(links.openforisArenaWebsite)
- * Tutoriais em vídeo do Arena na Academia de Aprendizagem Online da FAO: $t(links.arenaVideoTutorialsInFaoElearningAcademy)
- * Tutoriais em vídeo do Arena no YouTube: $t(links.arenaVideoTutorialsInYouTube)
- * Fórum de suporte: $t(links.supportForum)
- * Arena no GitHub: $t(links.arenaInGitHub)
- * Scripts R do Arena no GitHub: $t(links.arenaRScriptsInGitHub)
-`,
-    },
-    changelog: {
-      title: '$t(appModules.changelog)',
-    },
-  },
   importTemplate: {
     download: 'Baixar',
     fileFormat: 'Formato de arquivo',
@@ -523,9 +497,6 @@ $t(common.appNameFull)
     noItemsAdded: 'Nenhum item adicionado',
     selectedItemsCount: '{{count}} item selecionado',
     selectedItemsCount_other: '{{count}} itens selecionados',
-  },
-  languagesEditor: {
-    languages: 'Idioma(s)',
   },
   links: {
     openforis: `<a href="$t(urls.openforisWebsite)" target="_blank">$t(common.openForis)</a>`,

@@ -404,9 +404,6 @@ export default {
   confirm: {
     strongConfirmInputLabel: 'Для подтверждения введите следующий текст: **{{strongConfirmRequiredText}}**',
   },
-  designerView: {
-    formPreview: 'Предварительный просмотр формы',
-  },
   dropzone: {
     acceptedFilesMessage: '(Будут приняты только файлы {{acceptedExtensions}} с максимальным размером {{maxSize}})',
     error: {
@@ -499,29 +496,6 @@ export default {
       error: 'Ошибка при генерации QR-кода: {{error}}',
     },
   },
-  helpView: {
-    about: {
-      text: `
-О программе
-========
-
-$t(common.appNameFull)
---------
- 
- * Разработано: $t(links.openforis)
- * Версия: {{version}}
- * Веб-сайт: $t(links.openforisArenaWebsite)
- * Видеоуроки Arena в Академии онлайн-обучения ФАО: $t(links.arenaVideoTutorialsInFaoElearningAcademy)
- * Видеоуроки Arena на YouTube: $t(links.arenaVideoTutorialsInYouTube)
- * Форум поддержки: $t(links.supportForum)
- * Arena на GitHub: $t(links.arenaInGitHub)
- * Скрипты Arena R на GitHub: $t(links.arenaRScriptsInGitHub)
-`,
-    },
-    changelog: {
-      title: '$t(appModules.changelog)',
-    },
-  },
   importTemplate: {
     download: 'Скачать',
     fileFormat: 'Формат файла',
@@ -583,9 +557,6 @@ $t(common.appNameFull)
     selectedItemsCount_few: '{{count}} элемента выбрано',
     selectedItemsCount_many: '{{count}} элементов выбрано',
     selectedItemsCount_other: '{{count}} элемента выбрано',
-  },
-  languagesEditor: {
-    languages: 'Язык(и)',
   },
   links: {
     openforis: '<a href="$t(urls.openforisWebsite)" target="_blank" rel="noopener noreferrer">$t(common.openForis)</a>',
