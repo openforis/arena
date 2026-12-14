@@ -42,28 +42,28 @@ export const LocalServerConsentHost = () => {
     location: { hostingClass: request.hostingClass, provider: null, model: null, engine: null },
     t,
   })
-  const destinationKey = request.surveyId ? 'aiEngine.consent.destination' : 'aiEngine.consent.destinationNoSurvey'
+  const destinationKey = request.surveyId ? 'ai:engine.consent.destination' : 'ai:engine.consent.destinationNoSurvey'
 
   return (
     <Modal
       className="local-server-consent modal--centered"
       onClose={onCancel}
       showCloseButton
-      title="aiEngine.consent.title"
+      title="ai:engine.consent.title"
     >
       <ModalBody>
         <div data-testid={TestId.ai.consentDialog}>
           <p>{t(destinationKey, { baseUrl: request.baseUrl, location })}</p>
-          <p>{t('aiEngine.consent.sends', { what: t(`aiPolicy.dataClass.${request.dataClass}`) })}</p>
+          <p>{t('ai:engine.consent.sends', { what: t(`ai:policy.dataClass.${request.dataClass}`) })}</p>
           {request.modelId && (
-            <p className="local-server-consent__model">{t('aiEngine.consent.model', { modelId: request.modelId })}</p>
+            <p className="local-server-consent__model">{t('ai:engine.consent.model', { modelId: request.modelId })}</p>
           )}
         </div>
       </ModalBody>
       <ModalFooter>
-        <Button label="aiEngine.consent.continue" onClick={onContinue} testId={TestId.ai.consentContinue} />
+        <Button label="ai:engine.consent.continue" onClick={onContinue} testId={TestId.ai.consentContinue} />
         <Button
-          label="aiEngine.consent.chooseOther"
+          label="ai:engine.consent.chooseOther"
           onClick={onChooseOther}
           testId={TestId.ai.consentChooseOther}
           variant="outlined"

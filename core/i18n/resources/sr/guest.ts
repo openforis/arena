@@ -82,7 +82,7 @@ Unesite kod generisan u vašoj aplikaciji za autentifikaciju.`,
     fields: {
       email: '$t(common.email)',
       props: {
-        title: '$t(user.title)',
+        title: '$t(usersView:user.title)',
         firstName: 'Ime',
         lastName: 'Prezime',
         institution: 'Institucija',

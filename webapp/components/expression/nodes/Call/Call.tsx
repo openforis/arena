@@ -97,7 +97,7 @@ const Call = (props: CallProps) => {
         className="function-dropdown"
         items={dropdownItems}
         onChange={onFunctionChange}
-        placeholder={i18n.t('expressionEditor.selectAFunction')}
+        placeholder={i18n.t('expressionEditor:selectAFunction')}
         selection={selectedItem}
       />
       {selectedItem && selectedFunctionComponent && <ButtonIconEdit onClick={openEditDialog} />}

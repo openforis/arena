@@ -85,7 +85,7 @@ Masukkan kode yang dibuat oleh aplikasi autentikator Anda.`,
     fields: {
       email: '$t(common.email)',
       props: {
-        title: '$t(user.title)',
+        title: '$t(usersView:user.title)',
         firstName: 'Nama Depan',
         lastName: 'Nama Belakang',
         institution: 'Institusi',

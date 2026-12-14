@@ -43,17 +43,17 @@ export const LocalConsentRevoke = ({ baseUrl }: Props) => {
   const revoked = state === 'revoked'
   return (
     <div className="provider-dialog__row">
-      <span className="provider-dialog__hint">{t('aiEngine.consent.revokeHint')}</span>
+      <span className="provider-dialog__hint">{t('ai:engine.consent.revokeHint')}</span>
       <Button
         aria-disabled={revoked}
         className={revoked ? 'Mui-disabled' : undefined}
-        label="aiEngine.consent.revoke"
+        label="ai:engine.consent.revoke"
         onClick={onRevoke}
         size="small"
         testId={TestId.ai.consentRevoke}
         variant="outlined"
       />
-      <output className="provider-dialog__hint">{revoked ? t('aiEngine.consent.revoked') : ''}</output>
+      <output className="provider-dialog__hint">{revoked ? t('ai:engine.consent.revoked') : ''}</output>
     </div>
   )
 }

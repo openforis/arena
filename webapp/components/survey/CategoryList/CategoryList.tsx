@@ -67,7 +67,7 @@ const CategoryList = (props: CategoryListProps) => {
       header: 'common.type',
       renderItem: ({ item: category }) => {
         const kind = getKind({ category })
-        return kind ? i18n.t(`categoryList.types.${kind}`) : null
+        return kind ? i18n.t(`categories:categoryList.types.${kind}`) : null
       },
       width: '12rem',
     },
@@ -82,14 +82,14 @@ const CategoryList = (props: CategoryListProps) => {
     // STRUCTURE (flat / hierarchical)
     {
       key: 'structure',
-      header: 'categoryList.structure',
-      renderItem: ({ item: category }) => i18n.t(`categoryList.types.${getStructure({ category })}`),
+      header: 'categories:categoryList.structure',
+      renderItem: ({ item: category }) => i18n.t(`categories:categoryList.types.${getStructure({ category })}`),
       width: '10rem',
     },
     // Items count
     {
       key: 'itemsCount',
-      header: 'categoryList.itemsCount',
+      header: 'categories:categoryList.itemsCount',
       renderItem: ({ item: category }) => {
         const levels = Category.getLevelsArray(category)
         return levels.map((level) => CategoryLevel.getItemsCount(level)).join(' / ')

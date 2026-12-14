@@ -1,6 +1,6 @@
-import enCommon from '@core/i18n/resources/en/common'
-import esCommon from '@core/i18n/resources/es/common'
-import frCommon from '@core/i18n/resources/fr/common'
+import enUsersView from '@core/i18n/resources/en/usersView'
+import esUsersView from '@core/i18n/resources/es/usersView'
+import frUsersView from '@core/i18n/resources/fr/usersView'
 import { TestId } from '@webapp/utils/testId'
 import { expect, test } from '../fixtures'
 import { resetTestUserLanguagePref } from '../fixtures/testUsers'
@@ -8,9 +8,9 @@ import { Urls } from '../helpers/urls'
 
 // the title of the language button, in the UI language
 const languageButtonTitleByLang: Record<string, string> = {
-  en: enCommon.userView.preferredUILanguage.label,
-  es: esCommon.userView.preferredUILanguage.label,
-  fr: frCommon.userView.preferredUILanguage.label,
+  en: enUsersView.userView.preferredUILanguage.label,
+  es: esUsersView.userView.preferredUILanguage.label,
+  fr: frUsersView.userView.preferredUILanguage.label,
 }
 
 test.describe('UI language (header)', () => {

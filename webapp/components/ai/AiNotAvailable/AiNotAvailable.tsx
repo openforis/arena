@@ -29,7 +29,7 @@ export const AiNotAvailable = (props: Props) => {
 
   return (
     <div className="ai-not-available" data-testid={TestId.ai.notAvailable}>
-      <strong>{i18n.t('aiEngine.unavailableTitle')}</strong>
+      <strong>{i18n.t('ai:engine.unavailableTitle')}</strong>
       <ul className="ai-not-available__reasons">
         {(availability.reasonKeys ?? []).map((key) => (
           <li key={key}>{i18n.t(key)}</li>
@@ -40,7 +40,7 @@ export const AiNotAvailable = (props: Props) => {
           {actions.map((action) => (
             <Button
               key={action}
-              label={`aiEngine.action.${action}`}
+              label={`ai:engine.action.${action}`}
               onClick={() => void runAction(action)}
               size="small"
               testId={TestId.ai.notAvailableAction(action)}

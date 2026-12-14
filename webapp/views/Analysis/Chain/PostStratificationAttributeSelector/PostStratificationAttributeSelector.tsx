@@ -62,7 +62,7 @@ export const PostStratificationAttributeSelector = () => {
   }
 
   return (
-    <FormItem label="chainView.postStratificationAttribute">
+    <FormItem label="analysis:chainView.postStratificationAttribute">
       <Dropdown items={items} selection={selectedItem} onChange={onChange} />
     </FormItem>
   )

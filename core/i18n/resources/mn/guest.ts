@@ -79,7 +79,7 @@ export default {
     fields: {
       email: '$t(common.email)',
       props: {
-        title: '$t(user.title)',
+        title: '$t(usersView:user.title)',
         firstName: 'Нэр',
         lastName: 'Овог',
         institution: 'Байгууллага',

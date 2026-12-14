@@ -84,7 +84,7 @@ Entrez le code généré par votre application d'authentification.`,
     fields: {
       email: '$t(common.email)',
       props: {
-        title: '$t(user.title)',
+        title: '$t(usersView:user.title)',
         firstName: 'Prénom',
         lastName: 'Nom de famille',
         institution: 'Institution',

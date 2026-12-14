@@ -59,7 +59,7 @@ export const canDoIt = ({ ready, busy, applying }: { ready: boolean; busy: boole
  * @param {Function} params.t - Translates.
  */
 export const getAssistantButtonLabel = ({ count, t }: { count: number; t: SuggestionDescribeContext['t'] }): string =>
-  count > 0 ? t('aiSuggestions:buttonLabel', { count }) : t('aiAssistant.open')
+  count > 0 ? t('aiSuggestions:buttonLabel', { count }) : t('aiAssistant:open')
 
 /**
  * Returns the text of a card, or null when the suggestion cannot be described (its card throws).

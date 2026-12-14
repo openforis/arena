@@ -47,7 +47,7 @@ export const CategoryEditActions = (props: CategoryEditActionsProps): React.Reac
           iconHeight={20}
           iconSrc="/img/of_whisp_icon.png"
           iconWidth={20}
-          label="categoryEdit.generateSamplingPointDataWhisp.buttonLabel"
+          label="categories:categoryEdit.generateSamplingPointDataWhisp.buttonLabel"
           onClick={Actions.generateSamplingPointDataWhisp}
           variant="outlined"
         />

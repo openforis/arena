@@ -12,10 +12,10 @@ export const RecordDataNotice = ({ onNewConversation }: Props) => {
   const i18n = useI18n()
   return (
     <div className="ai-record-data-notice" data-testid={TestId.aiAssistant.recordDataNotice}>
-      <output className="ai-record-data-notice__message">{i18n.t('aiAnalysis.recordDataNotice.message')}</output>
+      <output className="ai-record-data-notice__message">{i18n.t('ai:analysis.recordDataNotice.message')}</output>
       <Button
         className="btn-s"
-        label="aiAnalysis.recordDataNotice.newConversation"
+        label="ai:analysis.recordDataNotice.newConversation"
         onClick={onNewConversation}
         variant="outlined"
       />

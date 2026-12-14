@@ -47,8 +47,8 @@ type MapViewContentProps = {
 const RECORDS_RAIL_TABS: MapRailTab[] = [
   {
     key: 'records',
-    labelKey: 'mapWorkspace.rail.tabs.records',
-    titleKey: 'mapWorkspace.rail.titles.records',
+    labelKey: 'map:mapWorkspace.rail.tabs.records',
+    titleKey: 'map:mapWorkspace.rail.titles.records',
     iconName: 'list',
     content: <MapLayersPanel />,
   },

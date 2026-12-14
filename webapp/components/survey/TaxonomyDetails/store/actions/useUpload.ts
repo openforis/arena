@@ -40,7 +40,7 @@ export const useUpload = ({ setState }) => {
         const codes = missingPublishedTaxaCodes.join(', ')
         const extra = missingPublishedTaxaCodesTotal - missingPublishedTaxaCodes.length
         const key =
-          extra > 0 ? 'taxonomy.edit.importMissingPublishedTaxaTruncated' : 'taxonomy.edit.importMissingPublishedTaxa'
+          extra > 0 ? 'taxonomy:edit.importMissingPublishedTaxaTruncated' : 'taxonomy:edit.importMissingPublishedTaxa'
 
         dispatch(
           NotificationActions.notifyWarning({

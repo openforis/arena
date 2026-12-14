@@ -114,7 +114,7 @@ export const useSamplingPointDataLayer = (props) => {
   const surveyId = Survey.getId(survey)
 
   const overlayInnerName = i18n.t(
-    loading ? 'mapView.samplingPointDataLayerNameLoading' : 'mapView.samplingPointDataLayerName',
+    loading ? 'map:mapView.samplingPointDataLayerNameLoading' : 'map:mapView.samplingPointDataLayerName',
     { level: levelIndex + 1 }
   )
 

@@ -84,7 +84,7 @@ Insira o código gerado pelo seu aplicativo autenticador.`,
     fields: {
       email: '$t(common.email)',
       props: {
-        title: '$t(user.title)',
+        title: '$t(usersView:user.title)',
         firstName: 'Primeiro nome',
         lastName: 'Sobrenome',
         institution: 'Instituição',

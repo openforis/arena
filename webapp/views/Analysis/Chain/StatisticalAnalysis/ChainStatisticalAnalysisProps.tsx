@@ -53,7 +53,7 @@ export const ChainStatisticalAnalysisProps = (props: ChainStatisticalAnalysisPro
 
   const reportingMethodItems = Object.entries(ChainStatisticalAnalysis.reportingMethods).map(([key, name]) => ({
     key,
-    label: i18n.t(`chainView.statisticalAnalysis.reportingMethods.${name}`),
+    label: i18n.t(`analysis:chainView.statisticalAnalysis.reportingMethods.${name}`),
   }))
 
   const updateStatisticalAnalysis = useCallback(
@@ -92,7 +92,7 @@ export const ChainStatisticalAnalysisProps = (props: ChainStatisticalAnalysisPro
 
   return (
     <div className="statistical-analysis">
-      <FormItem label="chainView.statisticalAnalysis.entityToReport">
+      <FormItem label="analysis:chainView.statisticalAnalysis.entityToReport">
         <div className="entity-selector-wrapper">
           <EntitySelector
             hierarchy={Survey.getHierarchy()(survey)}
@@ -105,7 +105,7 @@ export const ChainStatisticalAnalysisProps = (props: ChainStatisticalAnalysisPro
           />
           {entityDataCount === 0 && (
             <WarningBadge
-              title="chainView.statisticalAnalysis.entityWithoutData"
+              title="analysis:chainView.statisticalAnalysis.entityWithoutData"
               titleParams={{ name: NodeDef.getName(entityDef) }}
             />
           )}
@@ -123,7 +123,7 @@ export const ChainStatisticalAnalysisProps = (props: ChainStatisticalAnalysisPro
         />
       </FormItem>
 
-      <FormItem label="chainView.statisticalAnalysis.filter">
+      <FormItem label="analysis:chainView.statisticalAnalysis.filter">
         <Input
           className="filter"
           inputType="textarea"
@@ -132,7 +132,7 @@ export const ChainStatisticalAnalysisProps = (props: ChainStatisticalAnalysisPro
         />
       </FormItem>
 
-      <FormItem label="chainView.statisticalAnalysis.reportingMethod">
+      <FormItem label="analysis:chainView.statisticalAnalysis.reportingMethod">
         <ButtonGroup
           selectedItemKey={ChainStatisticalAnalysis.getReportingMethod(chainStatisticalAnalysis)}
           onChange={onReportingMethodChange}

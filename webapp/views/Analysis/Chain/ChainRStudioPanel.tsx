@@ -44,7 +44,7 @@ export const ChainRStudioPanel = (props: ChainRStudioPanelProps) => {
             <div className="content">
               <div>
                 <Checkbox
-                  label="chainView.submitOnlyAnalysisStepDataIntoR"
+                  label="analysis:chainView.submitOnlyAnalysisStepDataIntoR"
                   checked={Chain.isSubmitOnlyAnalysisStepDataIntoR(chain)}
                   validation={Validation.getFieldValidation(Chain.keysProps.submitOnlyAnalysisStepDataIntoR)(
                     validation
@@ -53,7 +53,7 @@ export const ChainRStudioPanel = (props: ChainRStudioPanelProps) => {
                   disabled={!editable}
                 />
                 <Checkbox
-                  label="chainView.submitOnlySelectedRecordsIntoR"
+                  label="analysis:chainView.submitOnlySelectedRecordsIntoR"
                   checked={Chain.isSubmitOnlySelectedRecordsIntoR(chain)}
                   validation={Validation.getFieldValidation(Chain.keysProps.submitOnlySelectedRecordsIntoR)(validation)}
                   onChange={(value) => updateChain(Chain.assocSubmitOnlySelectedRecordsIntoR(value)(chain))}
@@ -69,8 +69,8 @@ export const ChainRStudioPanel = (props: ChainRStudioPanelProps) => {
                   />
                 )}
                 <Checkbox
-                  info="chainView.resultsBackFromRStudioInfo"
-                  label="chainView.resultsBackFromRStudio"
+                  info="analysis:chainView.resultsBackFromRStudioInfo"
+                  label="analysis:chainView.resultsBackFromRStudio"
                   checked={Chain.isResultsBackFromRStudio(chain)}
                   validation={Validation.getFieldValidation(Chain.keysProps.resultsBackFromRStudio)(validation)}
                   onChange={(value) => updateChain(Chain.assocResultsBackFromRStudio(value)(chain))}

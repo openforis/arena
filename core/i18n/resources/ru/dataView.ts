@@ -235,4 +235,11 @@ export default {
       markers_other: '{{count}} маркеров',
     },
   },
+  dataExplorerView: {
+    customAggregateFunction: {
+      confirmDelete: 'Удалить эту пользовательскую агрегатную функцию?',
+      sqlExpression: 'SQL выражение',
+    },
+    editRecord: 'Редактировать запись',
+  },
 }

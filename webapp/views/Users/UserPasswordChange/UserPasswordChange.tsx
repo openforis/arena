@@ -59,7 +59,7 @@ const UserPasswordChange = () => {
   const onChangePasswordClick = async () => {
     const { validation: validationUpdated } = await API.changeUserPassword({ form, userUuid })
     if (!validationUpdated) {
-      notifyInfo({ key: 'userPasswordChangeView.passwordChangedSuccessfully' })
+      notifyInfo({ key: 'usersView:userPasswordChangeView.passwordChangedSuccessfully' })
       resetState()
     } else {
       setState((statePrev) => ({ ...statePrev, validation: validationUpdated }))
@@ -69,7 +69,7 @@ const UserPasswordChange = () => {
   if (!canEdit) {
     return (
       <div className="user-change-password">
-        {i18n.t('userPasswordChangeView.notAuthorizedToChangePasswordOfAnotherUser')}
+        {i18n.t('usersView:userPasswordChangeView.notAuthorizedToChangePasswordOfAnotherUser')}
       </div>
     )
   }
@@ -79,7 +79,7 @@ const UserPasswordChange = () => {
       {userUuid && userToUpdate && (
         <LabelWithTooltip
           className={classNames('title', { mobile: isMobile })}
-          label={i18n.t('userPasswordChangeView.changingPasswordForUser', {
+          label={i18n.t('usersView:userPasswordChangeView.changingPasswordForUser', {
             user: `${User.getName(userToUpdate)} (${User.getEmail(userToUpdate)})`,
           })}
         />
@@ -97,7 +97,7 @@ const UserPasswordChange = () => {
         <Button
           className="btn-primary"
           disabled={Validation.isNotValid(validation) || empty}
-          label="userPasswordChangeView.changePassword"
+          label="usersView:userPasswordChangeView.changePassword"
           onClick={onChangePasswordClick}
         />
       </div>

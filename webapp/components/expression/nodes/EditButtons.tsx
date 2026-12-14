@@ -27,7 +27,7 @@ const EditButtons = (props) => {
             key={logicalOperatorKey}
             iconName="add"
             iconSize={10}
-            label={`expressionEditor.${logicalOperatorKey}`}
+            label={`expressionEditor:${logicalOperatorKey}`}
             onClick={() => addLogicalExpr(logicalOperator.value)}
             size="small"
             variant="outlined"

@@ -1,0 +1,591 @@
+import {
+  locationItemExtraDefName,
+  samplingPointDataCategoryName,
+  samplingPointDataWhispCategoryName,
+} from '@core/survey/category'
+
+export default {
+  itemImages: {
+    title: 'Images',
+    add: 'Add image',
+    addHint: 'Click, drop or paste an image (JPEG, PNG or WebP). It is resized automatically before upload.',
+    caption: 'Caption',
+    credit: 'Credit',
+    creditPlaceholder: 'Photographer, license...',
+    delete: 'Delete image',
+    deleteConfirm: 'Delete this image?',
+    download: 'Download image',
+    enlarge: 'Click to enlarge',
+    errors: {
+      formatNotSupported: 'Format not supported: use JPEG, PNG or WebP (HEIC photos must be converted first)',
+      maxCountReached: 'Maximum number of images reached ({{maxCount}})',
+      originalTooBig: 'The file is too big ({{size}}): the maximum is {{maxSize}}',
+      readError: 'The image could not be read',
+    },
+    maxCount: 'Max images per item',
+    pictureType: 'Picture type',
+    pictureTypes: {
+      wholePlant: 'Whole tree / plant',
+      leaf: 'Leaf',
+      bark: 'Bark',
+      flower: 'Flower',
+      fruit: 'Fruit',
+      seed: 'Seed',
+      general: 'General',
+      detail: 'Detail',
+      other: 'Other',
+    },
+    quality: 'Image quality',
+    qualities: {
+      standard: 'Standard (1280 px, ~200 KB)',
+      compact: 'Compact (800 px, ~80 KB)',
+    },
+    settingsTitle: 'Item images',
+    uploading: 'Uploading image...',
+    viewerTitle: 'Images of {{item}}',
+  },
+  common: {
+    active: 'Active',
+    add: 'Add',
+    advancedFunctions: 'Advanced functions',
+    and: 'and',
+    appName: 'Arena',
+    appNameFull: '$t(common.openForis) Arena',
+    apply: 'Apply',
+    aggregateFunction: 'Aggregate function',
+    aggregateFunction_other: 'Aggregate functions',
+    attribute: 'Attribute',
+    attribute_other: 'Attributes',
+    avg: 'Average',
+    ascending: 'Ascending',
+    areaBased: 'area-based',
+    back: 'Back',
+    baseUnit: 'Base unit',
+    cancel: 'Cancel',
+    cancelConfirm: `**There are unsaved changes**.
+
+Do you want to ignore them?`,
+    cantUndoWarning: 'This operation cannot be undone',
+    cantBeDeletedUsedItem: 'This {{item}} is used by some node definitions and cannot be deleted',
+    chain: 'Chain',
+    chain_other: 'Chains',
+    childrenEmpty: 'Define at least one child item',
+    clear: 'Clear',
+    clone: 'Clone',
+    close: 'Close',
+    cloneFrom: 'Clone from',
+    cnt: 'Count',
+    code: 'Code',
+    collapse: 'Collapse',
+    confirm: 'Confirm',
+    convert: 'Convert',
+    copy: 'Copy',
+    createdWith: 'Created with',
+    createdWithApp: `$t(common.createdWith) {{app}}`,
+    cycle: 'Cycle',
+    cycle_other: 'Cycles',
+    dateCreated: 'Date created',
+    dateLastModified: 'Date last modified',
+    delete: 'Delete',
+    deleted: 'Deleted!',
+    descending: 'Descending',
+    description: 'Description',
+    description_other: 'Descriptions',
+    designerNotes: 'Designer notes',
+    designerNotesInfo: `Designer notes will be visible only in the survey form designer and won't be visible in the data entry form.`,
+    details: 'Details',
+    dimension: 'Dimension',
+    dimension_other: 'Dimensions',
+    done: 'Done',
+    download: 'Download',
+    draft: 'Draft',
+    edit: 'Edit',
+    elapsed: 'Elapsed',
+    email: 'Email',
+    email_other: 'Emails',
+    emailSentConfirmation: `An email to {{email}} has been sent.
+
+    Please inform the person to check also the Spam/Junk mail folder.`,
+    logoutServerNotReached:
+      'The server could not be reached, so your session on the server may still be active. If this is a shared computer, close the browser.',
+    emailSentToSelfConfirmation: `You should have received an email to {{email}}.
+
+Please check also the Spam/Junk mail folder.`,
+    empty: 'Empty',
+    entity: 'Entity',
+    error: 'Error',
+    error_other: 'Errors',
+    errorFound: '1 error found',
+    errorFound_other: '{{count}} errors found',
+    errorMessage: 'Error message',
+    errorMessage_other: 'Error messages',
+    expand: 'Expand',
+    expandCollapse: '$t(common.expand) / $t(common.collapse)',
+    export: 'Export',
+    exportAll: 'Export all',
+    exportToCSV: 'Export to CSV',
+    exportToExcel: 'Export to Excel',
+    exportToExcelTooManyItems: 'Too many items to export in Excel; please use CSV export.',
+    expression: 'Expression',
+    false: 'False',
+    fetchError: 'Could not load the data: {{message}}',
+    file: 'File',
+    file_other: 'Files',
+    formContainsErrors: 'Form contains errors',
+    formContainsErrorsCannotContinue: 'The form contains errors. Please, fix them before continuing.',
+    formContainsErrorsCannotSave: 'The form contains errors. Please, fix them before saving.',
+    from: 'From',
+    function: 'Function',
+    goToHomePage: 'Go to Home Page',
+    goToSurveys: 'Go to surveys',
+    group: 'Group',
+    help: 'Help',
+    hide: 'Hide',
+    hideValue: 'Hide value',
+    id: 'id',
+    import: 'Import',
+    importFromExcelOrCSVFile: 'Import from Excel (.xlsx) or CSV file',
+    info: 'Info',
+    invalid: 'INVALID',
+    item: 'Item',
+    item_other: 'Items',
+    itemAlreadyAdded: 'Item already added',
+    label: 'Label',
+    label_other: 'Labels',
+    language: 'Language',
+    language_other: 'Languages',
+    leavePageConfirmMessage: `There are unsaved changes in the form. 
+
+By confirming, all changes will be lost.
+Do you want to proceed?`,
+    local: 'Local',
+    loading: 'Loading...',
+    lock: 'Lock',
+    showValue: 'Show value',
+    unlock: 'Unlock',
+    max: 'Maximum',
+    med: 'Median',
+    manage: 'Manage',
+    messages: 'Messages',
+    measure: 'Measure',
+    measure_other: 'Measures',
+    measurePrevSteps: 'Measure Previous Steps',
+    measurePrevSteps_other: 'Measures Previous Steps',
+    min: 'Minimum',
+    moveUp: 'Move up',
+    moveDown: 'Move down',
+    name: 'Name',
+    new: 'New',
+    next: 'Next',
+    no: 'No',
+    noItems: `$t(common.no) $t(common.item_other)`,
+    notification: 'Notification',
+    notification_other: 'Notifications',
+    notSpecified: '---Not specified---',
+    orderBy: 'Order by',
+    of: 'of',
+    ok: 'Ok',
+    openForis: 'Open Foris',
+    openForisShort: 'OF',
+    openInNewWindow: 'Open in a new window',
+    options: 'Options',
+    owner: 'Owner',
+    path: 'Path',
+    pause: 'Pause',
+    preview: 'Preview Mode',
+    previous: 'Previous',
+    publish: 'Publish',
+    publishConfirm: `#### You are about to publish the survey {{survey}} ####
+
+###### The publishing process will *permanently delete* the following information ###### 
+- Labels associated with deleted languages.
+- Records associated with deleted cycles.
+- Data associated with deleted form fields.
+
+###### After publishing: ###### 
+- Form fields cannot be changed from single to multiple and vice versa.
+- Category items' codes cannot be changed.
+- Category items cannot be deleted.
+- Taxonomy codes cannot be changed.
+- Taxa cannot be deleted.
+
+**Are you sure you want to continue?**`,
+    publishRecordValuesUpdateConfirm: `#### Publishing {{survey}} will update data already recorded ####
+
+{{reasons}}
+
+This operation can permanently change or clear data already entered.
+
+To publish without updating the existing data instead, check "Skip data update" below (not recommended).`,
+    publishRecordValuesUpdateConfirmHeader: 'Existing record data will be updated',
+    publishRecordValuesUpdateConfirmOk: 'Publish and update data',
+    publishRecordValuesUpdateConfirmInputLabel: 'Type the survey name "{{strongConfirmRequiredText}}" to confirm',
+    publishRecordValuesUpdateReasonAttributeChanged:
+      'The following attributes will be modified, and their values in existing records will be automatically recalculated: **{{attributeNames}}**.',
+    publishRecordValuesUpdateReasonCategoryOrTaxonomyExtraPropChanged:
+      'The following attributes use an extra property of a category or taxonomy that changed, which will recalculate their value in existing records: **{{attributeNames}}**.',
+    publishSkipDataUpdate: 'Skip data update',
+    publishSkipDataUpdateConfirmOk: 'Skip data update and publish',
+    publishSkipDataUpdateImplications: 'Skipping the data update means:\n\n{{implications}}',
+    publishSkipDataUpdateImplicationInconsistentData:
+      'Existing records may no longer match with the new survey definition',
+    publishSkipDataUpdateImplicationStaleValues: "Affected values won't be recalculated until re-entered manually",
+    publishSkipDataUpdateImplicationChains: 'Processing chains using these attributes may produce outdated results',
+    raiseTicketInSupportForum: `In case of problems please raise a ticket with a tag 'arena' in our <b>Support Forum</b>: $t(links.supportForum)`,
+    record: 'Record',
+    record_other: 'Records',
+    remaining: 'Remaining',
+    remote: 'Remote',
+    required: 'Required',
+    requiredField: 'required field',
+    reset: 'Reset',
+    refresh: 'Refresh',
+    pressRefreshToReloadPage: 'Press Refresh to reload the page.',
+    resume: 'Resume',
+    retry: 'Retry',
+    role: 'Role',
+    save: 'Save',
+    saveAndBack: 'Save & Back',
+    saved: 'Saved!',
+    samplingPolygon: 'Sampling Polygon',
+    show: 'Show',
+    select: 'Select',
+    selectOne: 'Select one...',
+    selectAll: 'Select all',
+    selected: 'Selected',
+    showLabels: 'Show labels',
+    showLabelsAndNames: 'Show labels and names',
+    showNames: 'Show names',
+    sort: 'Sort',
+    sortAsc: 'Sort ascending',
+    sortDesc: 'Sort descending',
+    sortNone: 'Remove sort',
+    srs: 'SRS',
+    status: 'Status',
+    sum: 'Sum',
+    test: 'Test',
+    to: 'To',
+    totalItems: 'Total items',
+    true: 'True',
+    trySplittingFileIntoSmallerChunks: 'Try splitting the file into smaller chunks.',
+    type: 'Type',
+    undefinedName: 'Undefined name',
+    unique: 'Unique',
+    upload: 'Upload',
+    uploadErrorConfirm: {
+      message: `Error during file upload: {{error}}.\n
+Try again?`,
+    },
+    uploadFileChangedError:
+      'The selected file appears to have been modified since it was selected. Please select it again.',
+    uploadingFile: 'Uploading file ({{progressPercent}}%)',
+    value: 'Value',
+    view: 'View',
+    warning: 'Warning',
+    warning_other: 'Warnings',
+    yes: 'Yes',
+    date: {
+      aMomentAgo: 'A moment ago',
+      hour: 'hour',
+      hour_other: 'hours',
+      day: 'day',
+      day_other: 'days',
+      minute: 'minute',
+      minute_other: 'minutes',
+      week: 'week',
+      week_other: 'weeks',
+      timeDiff: `{{count}} $t(common.date.{{unit}}, { 'count': {{count}} }) ago`,
+    },
+    paginator: {
+      firstPage: 'First page',
+      goToPage: 'Go to page',
+      itemsPerPage: 'Items per page',
+      lastPage: 'Last page',
+      nextPage: 'Next page',
+      page: 'Page',
+      previousPage: 'Previous page',
+    },
+    table: {
+      visibleColumns: 'Visible columns',
+    },
+  },
+  confirm: {
+    strongConfirmInputLabel: 'To confirm type the following text: **{{strongConfirmRequiredText}}**',
+  },
+  dropzone: {
+    acceptedFilesMessage: '(Only {{acceptedExtensions}} files with a max size of {{maxSize}} will be accepted)',
+    error: {
+      fileNotValid: 'Selected file is not valid',
+      fileTooBig: 'Selected file is too big',
+      invalidFileExtension: 'Invalid file extension: {{extension}}',
+    },
+    message: 'Drag and drop a file here, or click to select it',
+    selectedFile: 'Selected file',
+    selectedFile_other: 'Selected files',
+  },
+  error: {
+    pageNotFound: 'Page not found',
+  },
+  geo: {
+    area: 'Area',
+    vertices: 'Vertices',
+    perimeter: 'Perimeter',
+  },
+  files: {
+    header: 'Files',
+    missing: ' Missing files: {{count}}',
+    totalSize: 'Total size: {{size}}',
+    fileName: 'File name',
+    fileSize: 'File size',
+  },
+  sidebar: {
+    collapse: 'Collapse menu',
+    expand: 'Expand menu',
+    logout: 'Logout',
+    navigation: 'Main navigation',
+  },
+  header: {
+    theme: {
+      label: 'Theme',
+      light: 'Light',
+      dark: 'Dark',
+      system: 'System default',
+    },
+    myProfile: 'My profile',
+    qrCodeLoginDialog: {
+      title: 'Login to Arena Mobile using QR code',
+      instructions: `1. Start **Arena Mobile** app on your mobile device
+2. Go to the **Settings** menu
+3. Select  **Connection to server**
+4. Press **Login using QR code**
+5. Scan the QR code displayed on this screen`,
+      success: 'Login successful!',
+      error: 'Error generating QR code: {{error}}',
+    },
+  },
+  nodeDefsTypes: {
+    integer: 'Integer',
+    decimal: 'Decimal',
+    text: 'Text',
+    date: 'Date',
+    time: 'Time',
+    boolean: 'Boolean',
+    code: 'Code',
+    coordinate: 'Coordinate',
+    geo: 'Geospatial',
+    taxon: 'Taxon',
+    file: 'File',
+    entity: 'Entity',
+  },
+  // ====== App modules and views
+  appModules: {
+    home: 'Home',
+    landing: 'Landing',
+    dashboard: 'Dashboard',
+    surveyNew: 'New Survey',
+    surveys: 'Surveys',
+    templateNew: 'New Template',
+    templates: 'Templates',
+    usersAccessRequest: 'Users Access Requests',
+    collectImportReport: 'Collect Import Report',
+
+    surveyInfo: 'Survey Info',
+    designer: 'Survey',
+    formDesigner: 'Form Designer',
+    surveyHierarchy: 'Hierarchy',
+    surveyDependencyTree: 'Dependency tree',
+    surveyCompare: 'Compare / update from file',
+    category: 'Category',
+    categories: 'Categories',
+    nodeDef: 'Node Definition',
+    taxonomy: 'Taxonomy',
+    taxonomies: 'Taxonomies',
+
+    data: 'Data',
+    record: '$t(common.record)',
+    records: '$t(common.record_other)',
+    recordValidationReport: 'Record validation report',
+    explorer: 'Explorer',
+    map: 'Map',
+    charts: 'Charts',
+    export: 'Data Export',
+    import: 'Data Import',
+    validationReport: 'Validation report',
+    formPreview: 'Form preview',
+
+    users: 'Users',
+    user: 'User Profile',
+    userPasswordChange: 'Change password',
+    userInvite: 'Invite user',
+    userNew: 'New User',
+    usersSurvey: 'Users list',
+    userGroup: 'User Group',
+    userGroup_other: 'User Groups',
+    userGroupNew: 'New User Group',
+    usersList: 'Users list (all)',
+    user2FADevice: '2FA device',
+    user2FADevice_other: '2FA devices',
+    user2FADeviceDetails: '$t(appModules.user2FADevice)',
+    user2FADeviceList: '$t(appModules.user2FADevice_other)',
+
+    analysis: 'Analysis',
+    chain: 'Chain',
+    chain_other: 'Chains',
+    virtualEntity: 'Virtual Entity',
+    entities: 'Virtual entities',
+    virtualEntity_other: '$t(appModules.entities)',
+    instances: 'RStudio sessions',
+
+    message: 'Message',
+    message_other: '$t(common.messages)',
+
+    systemAdmin: 'System Administration',
+    systemDashboard: 'Dashboard',
+    systemStatistics: 'Statistics',
+    appUsage: 'App Usage',
+    jobMonitor: 'Job Monitor',
+    systemLogs: 'System Logs',
+    authProviders: 'Login Providers',
+    authProvider: 'Login Provider',
+
+    help: 'Help',
+    about: 'About',
+    changelog: 'Changelog',
+    whatsNew: "What's new",
+    messageNotifications: 'Notifications',
+    termsOfService: 'Terms of Service',
+    privacyPolicy: 'Privacy Policy',
+    userManual: 'User Manual',
+  },
+  itemsTable: {
+    unused: 'Unused',
+    noItemsAdded: 'No items added',
+    selectedItemsCount: '{{count}} item selected',
+    selectedItemsCount_other: '{{count}} items selected',
+  },
+  helpView: {
+    about: {
+      text: `
+About
+========
+
+$t(common.appNameFull)
+--------
+
+ * Developed by: $t(links.openforis)
+ * Version: {{version}}
+ * Website: $t(links.openforisArenaWebsite)
+ * Arena video tutorials in FAO elearning Academy: $t(links.arenaVideoTutorialsInFaoElearningAcademy)
+ * Arena video tutorials in YouTube: $t(links.arenaVideoTutorialsInYouTube)
+ * Support Forum: $t(links.supportForum)
+ * Arena in GitHub: $t(links.arenaInGitHub)
+ * Arena R Scripts in GitHub: $t(links.arenaRScriptsInGitHub)
+`,
+    },
+    changelog: {
+      title: '$t(appModules.changelog)',
+    },
+  },
+  // ====== Survey views
+  languagesEditor: {
+    languages: 'Language(s)',
+  },
+  importTemplate: {
+    download: 'Download',
+    fileFormat: 'File format',
+    fileFormatInfo: 'Format of the table of the template: CSV (text file, comma separated values) or Excel (.xlsx).',
+    fileFormats: {
+      csv: 'CSV',
+      xlsx: 'Excel',
+    },
+    templateType: 'Template',
+    withImages: 'Include images',
+    withImagesInfo:
+      'Downloads a ZIP file with the table and an images folder: the table gets the columns of the images (file name, picture type, caption and credit), with example images.',
+  },
+  urls: {
+    openforisWebsite: 'https://www.openforis.org',
+    openforisArenaWebsite: '$t(urls.openforisWebsite)/arena',
+    supportForum: 'https://openforis.support',
+  },
+  links: {
+    openforis: `<a href="$t(urls.openforisWebsite)" target="_blank" rel="noopener noreferrer">$t(common.openForis)</a>`,
+    openforisArenaWebsite: `<a href="$t(urls.openforisArenaWebsite)" target="_blank" rel="noopener noreferrer">$t(urls.openforisArenaWebsite)</a>`,
+    supportForum: `<a href="$t(urls.supportForum)" target="_blank" rel="noopener noreferrer">$t(urls.supportForum)</a>`,
+    arenaVideoTutorialsInFaoElearningAcademy: `<a href="https://elearning.fao.org/course/view.php?id=1455" target="_blank" rel="noopener noreferrer">FAO elearning Academy</a>`,
+    arenaVideoTutorialsInYouTube: `<a href="https://www.youtube.com/playlist?list=PL0Rrgop7D4QAWSJMtRQojzKuhF4vPS6Rs" target="_blank" rel="noopener noreferrer">YouTube</a>`,
+    arenaInGitHub: `<a href="https://github.com/openforis/arena" target="_blank" rel="noopener noreferrer">https://github.com/openforis/arena</a>`,
+    arenaRScriptsInGitHub: `<a href="https://github.com/openforis/arena-r" target="_blank" rel="noopener noreferrer">https://github.com/openforis/arena-r</a>`,
+  },
+  surveyDefsLoader: {
+    requireSurveyPublish: 'This section is available only when survey is published',
+  },
+  designerView: {
+    formPreview: 'Form preview',
+  },
+  expression: {
+    areaOfInterestNotFound: 'Area of interest "{{name}}" not found: define it in Survey info → Map',
+    functionHasTooFewArguments: 'Function {{fnName}} requires at least {{minArity}} arguments (got {{numArgs}})',
+    functionHasTooManyArguments: 'Function {{fnName}} only accepts at most {{maxArity}} arguments (got {{numArgs}})',
+    identifierNotFound: 'Attribute or entity "{{name}}" not found',
+    invalid: 'Invalid expression: {{details}}',
+    invalidAttributeValuePropertyName: 'Invalid attribute value property name: {{attributeName}}.{{propName}}',
+    invalidCategoryExtraProp: 'Invalid extra property name: {{propName}}',
+    invalidCategotyName: 'Invalid category name: {{name}}',
+    invalidTaxonomyExtraProp: 'Invalid taxonomy extra property name: {{propName}}',
+    invalidTaxonomyName: 'Invalid taxonomy name: {{name}}',
+    invalidTaxonVernacularNameLanguageCode: 'Invalid taxon vernacular name language code: {{vernacularLangCode}}',
+    missingFunctionParameters: 'Missing function parameters',
+    notSupported: 'Expression not supported: check its syntax (e.g. a missing operator between two values)',
+    undefinedFunction: 'Undefined function: {{name}}',
+  },
+  // ====== Help views
+  extraProp: {
+    label: 'Extra property',
+    label_other: 'Extra properties',
+    addExtraProp: 'Add extra property',
+    dataTypes: {
+      geometryPoint: 'Geometry Point',
+      number: 'Number',
+      text: 'Text',
+    },
+    editor: {
+      title: 'Edit $t(extraProp.label_other)',
+      confirmDelete: 'Delete the extra property "{{name}}"?',
+      confirmSave: `Save the changes to the extra properties definitions?
+
+  **Warnings**:
+
+  {{warnings}}`,
+      warnings: {
+        nameChanged: 'Name changed from {{nameOld}} to {{nameNew}}',
+        dataTypeChanged: 'Data type changed from {{dataTypeOld}} to {{dataTypeNew}}',
+      },
+    },
+    name: 'Property {{position}} name',
+    value: 'Value',
+  },
+  record: {
+    ancestorNotFound: 'Ancestor node not found in record',
+    keyDuplicate: 'Duplicate record key',
+    oneOrMoreInvalidValues: 'One or more values are invalid',
+    uniqueAttributeDuplicate: 'Duplicate value',
+
+    attribute: {
+      customValidation: 'Invalid value',
+      uniqueDuplicate: 'Duplicate value',
+      valueInvalid: 'Invalid value',
+      valueRequired: 'Required value',
+    },
+    entity: {
+      keyDuplicate: 'Duplicate entity key',
+    },
+    nodes: {
+      count: {
+        invalid: '{{nodeDefName}} nodes must be exactly {{count}}',
+        maxExceeded: '{{nodeDefName}} nodes must be less than or equal to {{maxCount}}',
+        minNotReached: '{{nodeDefName}} nodes must be more than or equal to {{minCount}}',
+      },
+    },
+  },
+}

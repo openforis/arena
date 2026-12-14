@@ -226,4 +226,11 @@ export default {
       markers_other: '{{count}} маркер',
     },
   },
+  dataExplorerView: {
+    customAggregateFunction: {
+      confirmDelete: 'Энэ өөрчлөн нэгтгэсэн функцийг устгах уу?',
+      sqlExpression: 'SQL илэрхийлэл',
+    },
+    editRecord: 'Бичлэгийг засах',
+  },
 }

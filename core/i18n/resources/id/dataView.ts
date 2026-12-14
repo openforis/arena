@@ -222,4 +222,11 @@ Ini adalah format yang digunakan oleh alat analisis vegetasi seperti Turboveg, J
       markers_other: '{{count}} penanda',
     },
   },
+  dataExplorerView: {
+    customAggregateFunction: {
+      confirmDelete: 'Hapus fungsi agregat kustom ini?',
+      sqlExpression: 'Ekspresi SQL',
+    },
+    editRecord: 'Sunting catatan',
+  },
 }

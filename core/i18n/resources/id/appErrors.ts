@@ -153,12 +153,12 @@ Coba muat ulang halaman.`,
   aiNotConfigured:
     'AI belum dikonfigurasi. Tetapkan penyedia pribadi di Pengaturan AI atau minta administrator Anda untuk mengonfigurasi penyedia default.',
   aiPolicyRefused:
-    'Kebijakan AI survei ini tidak mengizinkan pengiriman $t(common:aiPolicy.dataClass.{{dataClass}}) ke $t(common:aiPolicy.hostingClass.{{hostingClass}}).',
+    'Kebijakan AI survei ini tidak mengizinkan pengiriman $t(ai:policy.dataClass.{{dataClass}}) ke $t(ai:policy.hostingClass.{{hostingClass}}).',
   aiPolicyDataAboveSchema:
-    "Data catatan tidak boleh lebih longgar daripada desain survei (desain: '$t(common:aiPolicy.level.{{schema}})', data catatan: '$t(common:aiPolicy.level.{{data}})').",
+    "Data catatan tidak boleh lebih longgar daripada desain survei (desain: '$t(ai:policy.level.{{schema}})', data catatan: '$t(ai:policy.level.{{data}})').",
   aiPolicyInvalid: 'Kebijakan AI tidak valid: pilih satu tingkat untuk desain survei dan satu untuk data catatan.',
   aiPolicyAboveCeiling:
-    "'$t(common:aiPolicy.level.{{level}})' tidak diizinkan untuk $t(common:aiPolicy.dataClass.{{dataClass}}) pada instans Arena ini (maksimum: '$t(common:aiPolicy.level.{{ceiling}})').",
+    "'$t(ai:policy.level.{{level}})' tidak diizinkan untuk $t(ai:policy.dataClass.{{dataClass}}) pada instans Arena ini (maksimum: '$t(ai:policy.level.{{ceiling}})').",
   aiFeaturesDisabled: 'Fitur AI dinonaktifkan pada instalasi ini.',
   aiFeatureDisabled: 'Fitur AI "{{feature}}" dinonaktifkan.',
   aiPromptTooLarge: 'Prompt AI terlalu besar ({{size}} karakter; batas {{limit}}).',

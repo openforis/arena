@@ -35,21 +35,21 @@ export const TaxaTableHeaderLeft = (props: TaxaTableHeaderLeftProps) => {
     <MetaItemEditorToolbar className="taxonomy__taxa-header-left">
       {!readOnly && (
         <>
-          <ButtonAdd label="taxonomy.edit.addTaxon" onClick={onTaxonAdd} variant="contained" />
+          <ButtonAdd label="taxonomy:edit.addTaxon" onClick={onTaxonAdd} variant="contained" />
           <ButtonMenu
             iconName="sortAsc"
             iconSize={16}
-            label="taxonomy.edit.sortTaxa"
+            label="taxonomy:edit.sortTaxa"
             items={taxaSortByKeys.map((sortBy) => ({
               key: `taxa-sort-${sortBy}`,
-              label: `taxonomy.edit.sortTaxaBy.${sortBy}`,
+              label: `taxonomy:edit.sortTaxaBy.${sortBy}`,
               onClick: () => onTaxaSort({ sortBy }),
             }))}
             variant="outlined"
           />
         </>
       )}
-      <FormItem className="taxonomy__taxa-filter" info="taxonomy.edit.filterTaxaInfo" label="taxonomy.edit.filterTaxa">
+      <FormItem className="taxonomy__taxa-filter" info="taxonomy:edit.filterTaxaInfo" label="taxonomy:edit.filterTaxa">
         <TextInput
           defaultValue={search}
           onChange={onSearchChange}

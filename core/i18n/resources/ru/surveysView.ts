@@ -1,0 +1,21 @@
+export default {
+  chains: 'Цепочки',
+  confirmUpdateSurveyOwner: `Изменить владельца опроса "{{surveyName}}" на "{{ownerName}}"?`,
+  cycles: 'Циклы',
+  datePublished: 'Дата публикации',
+  editUserExtraProps: 'Редактировать дополнительные свойства пользователя',
+  editUserExtraPropsForSurvey: 'Редактировать дополнительные свойства пользователя для опроса "{{surveyName}}"',
+  filter: 'Фильтр',
+  filterPlaceholder: 'Фильтровать по имени, метке или владельцу',
+  languages: 'Языки',
+  nodes: 'Узлы',
+  noSurveysMatchingFilter: 'Нет опросов, соответствующих указанному фильтру',
+  onlyOwn: 'Только собственные опросы',
+  records: 'Записи',
+  recordsCreatedWithMoreApps: 'Записи, созданные с использованием нескольких приложений:',
+  status: {
+    published: 'Опубликован',
+    draft: 'Черновик',
+    'published-draft': 'Опубликован/Черновик',
+  },
+}

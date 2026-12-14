@@ -228,4 +228,11 @@ Este é o formato usado por ferramentas de análise de vegetação como Turboveg
       markers_other: '{{count}} marcadores',
     },
   },
+  dataExplorerView: {
+    customAggregateFunction: {
+      confirmDelete: 'Excluir esta função agregada personalizada?',
+      sqlExpression: 'Expressão SQL',
+    },
+    editRecord: 'Editar registro',
+  },
 }

@@ -119,7 +119,7 @@ const ResetPassword = () => {
             {emailInput}
             <DropdownUserTitle
               disabled={Boolean(registrationInfo?.title)}
-              label="user.title"
+              label="usersView:user.title"
               user={user}
               onChange={onChangeUserTitle}
             />

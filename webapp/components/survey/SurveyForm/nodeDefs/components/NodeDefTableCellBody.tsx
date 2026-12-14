@@ -108,7 +108,7 @@ const NodeDefTableCellBody = (props: NodeDefTableCellBodyProps) => {
               locked={qualifierFieldLocked}
               onClick={onQualifierFieldLockToggle}
               testId={TestId.surveyForm.qualifierLockToggle(NodeDef.getName(nodeDef))}
-              titleKeyPrefix="recordView.qualifierAttributeEditing"
+              titleKeyPrefix="recordView:qualifierAttributeEditing"
             />
           )}
           <NodeDefErrorBadge

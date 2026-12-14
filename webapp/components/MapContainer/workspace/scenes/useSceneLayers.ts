@@ -61,23 +61,23 @@ export const useSceneLayers = (map: L.Map): SceneLayersState => {
         const layer = await createSceneLayer({ map, scene, bandMix, asBase, attribution })
         if (isSuperseded()) return // a newer base request replaced this one while it loaded
         if (asBase) removeBaseSceneOverlays(overlaysRef.current, removeOverlay)
-        const name = t('mapWorkspace.scenes.layerName', {
+        const name = t('map:mapWorkspace.scenes.layerName', {
           date: formatSceneDate(scene.datetime, lang),
           tile: scene.tile,
-          bands: t(`mapWorkspace.scenes.bandsShort.${bandMix}`),
+          bands: t(`map:mapWorkspace.scenes.bandsShort.${bandMix}`),
           ...PLAIN_TEXT,
         })
         addOverlay({
           id,
           group: 'scenes',
-          name: asBase ? t('mapWorkspace.scenes.baseLayerName', { name, ...PLAIN_TEXT }) : name,
+          name: asBase ? t('map:mapWorkspace.scenes.baseLayerName', { name, ...PLAIN_TEXT }) : name,
           layer,
           opacity: 1,
           attribution,
           setOpacity: setGridLayerOpacity,
         })
       } catch {
-        if (!isSuperseded()) notifyError({ key: 'mapWorkspace.scenes.messages.layerError' })
+        if (!isSuperseded()) notifyError({ key: 'map:mapWorkspace.scenes.messages.layerError' })
       } finally {
         setPending(id, false)
       }

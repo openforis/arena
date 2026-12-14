@@ -33,7 +33,7 @@ export const useMapRailTabs = ({
     return [
       {
         key: 'layers',
-        labelKey: 'mapWorkspace.rail.tabs.layers',
+        labelKey: 'map:mapWorkspace.rail.tabs.layers',
         iconName: 'layers',
         content: <LayersPanel dataLayersCount={dataLayersCount} />,
       },
@@ -41,7 +41,7 @@ export const useMapRailTabs = ({
       ...(experimentalFeatures ? [scenesRailTab] : []),
       {
         key: 'legend',
-        labelKey: 'mapWorkspace.rail.tabs.legend',
+        labelKey: 'map:mapWorkspace.rail.tabs.legend',
         iconName: 'info',
         content: <LegendPanel />,
       },

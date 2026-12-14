@@ -217,4 +217,11 @@ Es el formato utilizado por herramientas de análisis de vegetación como Turbov
       markers_other: '{{count}} marcadores',
     },
   },
+  dataExplorerView: {
+    customAggregateFunction: {
+      confirmDelete: '¿Eliminar esta función de agregación personalizada?',
+      sqlExpression: 'Expresión SQL',
+    },
+    editRecord: 'Editar registro',
+  },
 }

@@ -54,9 +54,9 @@ describe('category item label operations in the change set paths (230)', () => {
     const { validation } = await previewChangeSet(changeSet, survey, { t: fakeT })
     expect(validation.valid).toBe(false)
     expect(validation.issues).toEqual([
-      { operation: 0, field: 'categoryUuid', message: 'aiAssistant.issues.categoryNotFound {"name":"gone"}' },
-      { operation: 1, field: 'labels.de', message: 'aiAssistant.issues.languageNotInSurvey {"lang":"de"}' },
-      { operation: 3, field: 'labels.fr', message: 'aiAssistant.issues.duplicateOperation {"name":"1.2"}' },
+      { operation: 0, field: 'categoryUuid', message: 'aiAssistant:issues.categoryNotFound {"name":"gone"}' },
+      { operation: 1, field: 'labels.de', message: 'aiAssistant:issues.languageNotInSurvey {"lang":"de"}' },
+      { operation: 3, field: 'labels.fr', message: 'aiAssistant:issues.duplicateOperation {"name":"1.2"}' },
     ])
   })
 

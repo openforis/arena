@@ -53,7 +53,7 @@ export const AssistantButton = () => {
         iconSize={16}
         onClick={toggleAssistantPanel}
         testId={TestId.aiAssistant.openBtn}
-        title="aiAssistant.open"
+        title="aiAssistant:open"
         variant="text"
       />
       {suggestions.length > 0 && (

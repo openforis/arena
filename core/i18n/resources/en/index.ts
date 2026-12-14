@@ -1,25 +1,35 @@
 import activityLog from './activityLog'
+import ai from './ai'
+import aiAssistant from './aiAssistant'
 import aiSuggestions from './aiSuggestions'
+import analysis from './analysis'
 import appErrors from './appErrors'
 import auth from './auth'
 import authProvidersView from './authProvidersView'
+import categories from './categories'
 import common from './common'
 import dataExportView from './dataExportView'
 import dataImportView from './dataImportView'
 import dataView from './dataView'
 import emails from './emails'
+import expressionEditor from './expressionEditor'
 import guest from './guest'
 import homeView from './homeView'
 import jobMonitorView from './jobMonitorView'
 import jobs from './jobs'
+import map from './map'
 import messageView from './messageView'
 import nodeDefEdit from './nodeDefEdit'
+import recordView from './recordView'
 import surveyCompareView from './surveyCompareView'
 import surveyCreate from './surveyCreate'
+import surveyDependencyTreeView from './surveyDependencyTreeView'
 import surveyForm from './surveyForm'
+import surveysView from './surveysView'
 import systemDashboardView from './systemDashboardView'
 import systemLogsView from './systemLogsView'
 import systemStatisticsView from './systemStatisticsView'
+import taxonomy from './taxonomy'
 import user2FADevice from './user2FADevice'
 import userAiSettings from './userAiSettings'
 import usersView from './usersView'
@@ -28,29 +38,39 @@ import whatsNew from './whatsNew'
 
 export default {
   activityLog,
+  ai,
+  aiAssistant,
   aiSuggestions,
+  analysis,
   appErrors,
   auth,
   authProvidersView,
+  categories,
   common,
   dataExportView,
   dataImportView,
   dataView,
   emails,
+  expressionEditor,
   guest,
   homeView,
-  jobs,
   jobMonitorView,
+  jobs,
+  map,
   messageView,
   nodeDefEdit,
-  surveyCreate,
+  recordView,
   surveyCompareView,
+  surveyCreate,
+  surveyDependencyTreeView,
   surveyForm,
+  surveysView,
   systemDashboardView,
-  systemStatisticsView,
   systemLogsView,
-  userAiSettings,
+  systemStatisticsView,
+  taxonomy,
   user2FADevice,
+  userAiSettings,
   usersView,
   validationErrors,
   whatsNew,

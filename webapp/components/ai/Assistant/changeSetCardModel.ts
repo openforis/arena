@@ -141,7 +141,7 @@ const textDetail = (titleKey: string, lang: string, text: string): CardDetail =>
 })
 
 const flagDetail = (prop: string, value: boolean): CardDetail => ({
-  titleKey: `aiAssistant.card.props.${prop}`,
+  titleKey: `aiAssistant:card.props.${prop}`,
   titleParams: {},
   value: { kind: 'boolean', value },
 })
@@ -164,10 +164,10 @@ const toCreateDetails = (nodeDef: any, shownLang: string | null): CardDetail[] =
   }
   if (NodeDef.isReadOnly(nodeDef)) details.push(flagDetail('readOnly', true))
   for (const [lang, text] of Object.entries(labels)) {
-    if (lang !== shownLang) details.push(textDetail('aiAssistant.card.label', lang, text))
+    if (lang !== shownLang) details.push(textDetail('aiAssistant:card.label', lang, text))
   }
   for (const [lang, text] of Object.entries(descriptions)) {
-    details.push(textDetail('aiAssistant.card.description', lang, text))
+    details.push(textDetail('aiAssistant:card.description', lang, text))
   }
   return details
 }
@@ -185,7 +185,7 @@ const toCreateRow = (op: Extract<ChangeOperation, { type: 'nodeDef.create' }>, l
   return {
     nodeDefUuid: NodeDef.getUuid(op.nodeDef),
     nodeDefName: NodeDef.getName(op.nodeDef),
-    titleKey: 'aiAssistant.card.newItem',
+    titleKey: 'aiAssistant:card.newItem',
     titleParams: { type: NodeDef.getType(op.nodeDef) },
     from: null,
     to: { kind: 'text', text: shownLang ? labels[shownLang] : null } as CardValue,
@@ -207,7 +207,7 @@ const toChangeRow = (
 ) => {
   if (op.type === 'label.set') {
     return {
-      titleKey: op.kind === 'labels' ? 'aiAssistant.card.label' : 'aiAssistant.card.description',
+      titleKey: op.kind === 'labels' ? 'aiAssistant:card.label' : 'aiAssistant:card.description',
       titleParams: { lang: op.lang },
       from: toBasicValue(op.from),
       to: toBasicValue(op.to),
@@ -216,14 +216,14 @@ const toChangeRow = (
   }
   if (op.type === 'nodeDef.update') {
     return {
-      titleKey: `aiAssistant.card.props.${op.prop}`,
+      titleKey: `aiAssistant:card.props.${op.prop}`,
       titleParams: {},
       from: toUpdateValue(survey, op, op.from),
       to: toUpdateValue(survey, op, op.to),
     }
   }
   return {
-    titleKey: `aiAssistant.card.expressionProps.${expressionPropTitleKeys[op.prop]}`,
+    titleKey: `aiAssistant:card.expressionProps.${expressionPropTitleKeys[op.prop]}`,
     titleParams: {},
     from: toExpressionsValue(op.from),
     to: toExpressionsValue(op.to),

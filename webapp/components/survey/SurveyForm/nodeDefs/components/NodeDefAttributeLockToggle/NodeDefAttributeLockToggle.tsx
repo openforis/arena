@@ -18,7 +18,7 @@ const NodeDefAttributeLockToggle = (props: NodeDefAttributeLockToggleProps) => {
     locked = false,
     onClick = undefined,
     testId = undefined,
-    titleKeyPrefix = 'recordView.keyAttributeEditing',
+    titleKeyPrefix = 'recordView:keyAttributeEditing',
   } = props
 
   const classNameButton = classNames('survey-form__node-def-attribute-lock-toggle', className)

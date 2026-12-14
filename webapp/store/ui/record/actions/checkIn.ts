@@ -29,7 +29,7 @@ export const checkInRecord =
     })
 
     if (!record) {
-      dispatch({ type: ActionTypes.recordLoadError, error: 'recordView.recordNotFound' })
+      dispatch({ type: ActionTypes.recordLoadError, error: 'recordView:recordNotFound' })
       dispatch(LoaderActions.hideLoader())
       return
     }

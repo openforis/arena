@@ -183,13 +183,13 @@ Tente atualizar a página.`,
   aiNotConfigured:
     'A IA não está configurada. Defina um provedor pessoal nas Configurações de IA ou peça ao seu administrador para configurar um padrão.',
   aiPolicyRefused:
-    'A política de IA deste inventário não permite enviar $t(common:aiPolicy.dataClass.{{dataClass}}) para $t(common:aiPolicy.hostingClass.{{hostingClass}}).',
+    'A política de IA deste inventário não permite enviar $t(ai:policy.dataClass.{{dataClass}}) para $t(ai:policy.hostingClass.{{hostingClass}}).',
   aiPolicyDataAboveSchema:
-    'Os dados dos registros não podem ser mais permissivos do que a estrutura do inventário (estrutura: "$t(common:aiPolicy.level.{{schema}})", dados: "$t(common:aiPolicy.level.{{data}})").',
+    'Os dados dos registros não podem ser mais permissivos do que a estrutura do inventário (estrutura: "$t(ai:policy.level.{{schema}})", dados: "$t(ai:policy.level.{{data}})").',
   aiPolicyInvalid:
     'A política de IA não é válida: escolha um nível para a estrutura do inventário e outro para os dados dos registros.',
   aiPolicyAboveCeiling:
-    '"$t(common:aiPolicy.level.{{level}})" não é permitido para $t(common:aiPolicy.dataClass.{{dataClass}}) nesta instância do Arena (máximo: "$t(common:aiPolicy.level.{{ceiling}})").',
+    '"$t(ai:policy.level.{{level}})" não é permitido para $t(ai:policy.dataClass.{{dataClass}}) nesta instância do Arena (máximo: "$t(ai:policy.level.{{ceiling}})").',
   aiFeaturesDisabled: 'Os recursos de IA estão desativados nesta implantação.',
   aiFeatureDisabled: 'O recurso de IA "{{feature}}" está desativado.',
   aiPromptTooLarge: 'O prompt de IA é muito grande ({{size}} caracteres; limite {{limit}}).',

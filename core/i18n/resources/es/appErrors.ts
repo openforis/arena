@@ -187,13 +187,13 @@ export default {
   aiNotConfigured:
     'La IA no está configurada. Configure un proveedor personal en la Configuración de IA o pida a su administrador que configure uno predeterminado.',
   aiPolicyRefused:
-    'La política de IA de esta encuesta no permite enviar $t(common:aiPolicy.dataClass.{{dataClass}}) a $t(common:aiPolicy.hostingClass.{{hostingClass}}).',
+    'La política de IA de esta encuesta no permite enviar $t(ai:policy.dataClass.{{dataClass}}) a $t(ai:policy.hostingClass.{{hostingClass}}).',
   aiPolicyDataAboveSchema:
-    'Los datos de los registros no pueden ser más permisivos que el diseño de la encuesta (diseño: «$t(common:aiPolicy.level.{{schema}})», datos: «$t(common:aiPolicy.level.{{data}})»).',
+    'Los datos de los registros no pueden ser más permisivos que el diseño de la encuesta (diseño: «$t(ai:policy.level.{{schema}})», datos: «$t(ai:policy.level.{{data}})»).',
   aiPolicyInvalid:
     'La política de IA no es válida: elija un nivel para el diseño de la encuesta y otro para los datos de los registros.',
   aiPolicyAboveCeiling:
-    '«$t(common:aiPolicy.level.{{level}})» no está permitido para $t(common:aiPolicy.dataClass.{{dataClass}}) en esta instancia de Arena (máximo: «$t(common:aiPolicy.level.{{ceiling}})»).',
+    '«$t(ai:policy.level.{{level}})» no está permitido para $t(ai:policy.dataClass.{{dataClass}}) en esta instancia de Arena (máximo: «$t(ai:policy.level.{{ceiling}})»).',
   aiFeaturesDisabled: 'Las funciones de IA están deshabilitadas en este despliegue.',
   aiFeatureDisabled: 'La función de IA "{{feature}}" está deshabilitada.',
   aiPromptTooLarge: 'El prompt de IA es demasiado grande ({{size}} caracteres; límite {{limit}}).',

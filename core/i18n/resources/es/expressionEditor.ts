@@ -1,0 +1,51 @@
+export default {
+  and: 'Y',
+  or: 'O',
+  group: 'Grupo ()',
+  var: 'Variable',
+  ancestorEntities: 'Entidades antecesoras',
+  node: 'Nodo (atributo o entidad)',
+  const: 'Valor constante',
+  call: 'Función',
+  operator: 'Operador',
+  geoCoordinateAtDistanceEditor: {
+    coordinateAttributeOrigin: 'Atributo de coordenada de origen',
+    distanceAttribute: 'Atributo de distancia',
+    bearingAttribute: 'Atributo de rumbo',
+  },
+  areaOfInterestEditor: {
+    areaOfInterest: 'Área de interés',
+    areasOfInterestNotDefined: 'Aún no hay áreas de interés definidas: defínalas en Información de la encuesta → Mapa',
+  },
+  coordinateAttribute: 'Atributo de coordenadas',
+  coordinateAttributeWithPosition: 'Atributo de coordenada {{position}}',
+  dateTimeDiffEditor: {
+    firstDateAttribute: 'Primer atributo de fecha',
+    firstTimeAttribute: 'Primer atributo de hora',
+    secondDateAttribute: 'Segundo atributo de fecha',
+    secondTimeAttribute: 'Segundo atributo de hora',
+  },
+  error: {
+    selectOneVariable: 'Por favor, seleccione una variable',
+  },
+  header: {
+    editingExpressionForNodeDefinition: 'Editando expresión {{qualifier}} para "{{nodeDef}}"',
+    editingFunctionForNodeDefinition: 'Editando función "{{functionName}}" para "{{nodeDef}}"',
+  },
+  qualifier: {
+    'default-values': 'valor predeterminado',
+    'default-values-apply-if': 'aplicar si el valor predeterminado',
+    'editable-if': 'editable si',
+    'max-count': 'recuento máximo',
+    'min-count': 'recuento mínimo',
+    'relevant-if': 'relevante si',
+    validations: 'regla de validación',
+    'validations-apply-if': 'aplicar si la regla de validación',
+    'visible-if': 'visible si',
+  },
+  selectAFunction: 'Seleccionar una función',
+  valueType: {
+    constant: 'Constante',
+    expression: 'Expresión',
+  },
+}

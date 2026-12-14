@@ -1,0 +1,21 @@
+export default {
+  chains: 'Verarbeitungsketten',
+  confirmUpdateSurveyOwner: 'Eigentümer der Erhebung „{{surveyName}}“ in „{{ownerName}}“ ändern?',
+  cycles: 'Zyklen',
+  datePublished: 'Veröffentlicht am',
+  editUserExtraProps: 'Zusätzliche Benutzereigenschaften bearbeiten',
+  editUserExtraPropsForSurvey: 'Zusätzliche Benutzereigenschaften für die Erhebung „{{surveyName}}“ bearbeiten',
+  filter: 'Filter',
+  filterPlaceholder: 'Nach Name, Bezeichnung oder Eigentümer filtern',
+  languages: 'Sprachen',
+  nodes: 'Knoten',
+  noSurveysMatchingFilter: 'Keine Erhebungen entsprechen dem angegebenen Filter',
+  onlyOwn: 'Nur eigene Erhebungen',
+  records: 'Datensätze',
+  recordsCreatedWithMoreApps: 'Mit mehreren Apps erstellte Datensätze:',
+  status: {
+    published: 'Veröffentlicht',
+    draft: 'Entwurf',
+    'published-draft': 'Veröffentlicht/Entwurf',
+  },
+}

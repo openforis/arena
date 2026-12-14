@@ -211,8 +211,8 @@ export const getProviderChipLabel = ({ entry, t }: { entry: AiProviderEntry; t: 
  * @param {ProviderChipView} params.view - What the chip shows.
  */
 export const getProviderChipFullLabel = ({ view, t }: { view: ProviderChipView; t: TFunction }): string => {
-  if (view.kind === 'none') return t('aiAssistant.providerChip.none')
-  if (view.kind === 'missing') return t('aiAssistant.providerChip.missing')
+  if (view.kind === 'none') return t('aiAssistant:providerChip.none')
+  if (view.kind === 'missing') return t('aiAssistant:providerChip.missing')
   const whereKey = getProviderWhereKey(view.entry)
   return [
     getProviderChipLabel({ entry: view.entry, t }),

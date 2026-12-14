@@ -14,7 +14,7 @@ const nodeDefItem = (id: string, nodeDefUuid = `uuid-${id}`): ReviewItem => ({
   name: id,
   detail: null,
   nodeDefUuid,
-  field: { key: 'aiAssistant.card.label', params: { lang: 'en' } },
+  field: { key: 'aiAssistant:card.label', params: { lang: 'en' } },
   from: null,
   to: { kind: 'text', text: 'x' },
   result: null,
@@ -27,7 +27,7 @@ const categoryItem = (id: string, categoryUuid: string, categoryName: string, la
   name: `ref-${id}`,
   detail: 'level 1',
   nodeDefUuid: null,
-  field: { key: 'aiAssistant.card.label', params: { lang } },
+  field: { key: 'aiAssistant:card.label', params: { lang } },
   from: { kind: 'text', text: null },
   to: { kind: 'text', text: 'y' },
   result: null,
@@ -95,7 +95,7 @@ describe('change item model (404)', () => {
       'dependencyNotApplied',
     ]) {
       expect(getResultTitle({ id: 'a', status: 'conflict', message: reason }, t)).toBe(
-        `aiAssistant.card.reason.${reason}`
+        `aiAssistant:card.reason.${reason}`
       )
     }
   })
@@ -103,10 +103,10 @@ describe('change item model (404)', () => {
   test('a conflict whose message is an i18n key is translated with its params', () => {
     expect(
       getResultTitle(
-        { id: 'a', status: 'conflict', message: 'aiAssistant.issues.refEditDisabled', params: { name: 'tree' } },
+        { id: 'a', status: 'conflict', message: 'aiAssistant:issues.refEditDisabled', params: { name: 'tree' } },
         t
       )
-    ).toBe('aiAssistant.issues.refEditDisabled{"name":"tree"}')
+    ).toBe('aiAssistant:issues.refEditDisabled{"name":"tree"}')
     expect(
       getResultTitle({ id: 'a', status: 'conflict', message: 'validationErrors:nodeDefEdit.nameInvalid' }, t)
     ).toBe('validationErrors:nodeDefEdit.nameInvalid')
@@ -116,19 +116,19 @@ describe('change item model (404)', () => {
     const item: ReviewItem = {
       ...nodeDefItem('tree_height'),
       details: [
-        { titleKey: 'aiAssistant.card.props.key', titleParams: {}, value: { kind: 'boolean', value: true } },
-        { titleKey: 'aiAssistant.card.label', titleParams: { lang: 'fr' }, value: { kind: 'text', text: 'Hauteur' } },
+        { titleKey: 'aiAssistant:card.props.key', titleParams: {}, value: { kind: 'boolean', value: true } },
+        { titleKey: 'aiAssistant:card.label', titleParams: { lang: 'fr' }, value: { kind: 'text', text: 'Hauteur' } },
       ],
     }
     expect(getItemDetailLines(item, t)).toEqual([
       {
-        key: '0-aiAssistant.card.props.key-',
-        title: 'aiAssistant.card.props.key{}',
+        key: '0-aiAssistant:card.props.key-',
+        title: 'aiAssistant:card.props.key{}',
         value: { kind: 'boolean', value: true },
       },
       {
-        key: '1-aiAssistant.card.label-fr',
-        title: 'aiAssistant.card.label{"lang":"fr"}',
+        key: '1-aiAssistant:card.label-fr',
+        title: 'aiAssistant:card.label{"lang":"fr"}',
         value: { kind: 'text', text: 'Hauteur' },
       },
     ])

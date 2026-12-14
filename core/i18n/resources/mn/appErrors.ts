@@ -178,12 +178,12 @@ export default {
   aiNotConfigured:
     'AI тохируулагдаагүй байна. AI тохиргоонд хувийн үйлчилгээ үзүүлэгчийг тохируулах эсвэл администратороос анхдагч тохиргоо хийлгэнэ үү.',
   aiPolicyRefused:
-    'Энэ судалгааны AI бодлого $t(common:aiPolicy.dataClass.{{dataClass}}) $t(common:aiPolicy.hostingClass.{{hostingClass}}) илгээхийг зөвшөөрөхгүй байна.',
+    'Энэ судалгааны AI бодлого $t(ai:policy.dataClass.{{dataClass}}) $t(ai:policy.hostingClass.{{hostingClass}}) илгээхийг зөвшөөрөхгүй байна.',
   aiPolicyDataAboveSchema:
-    'Бичлэгийн өгөгдөл судалгааны бүтцээс илүү зөвшөөрөмтгий байж болохгүй (бүтэц: «$t(common:aiPolicy.level.{{schema}})», бичлэгийн өгөгдөл: «$t(common:aiPolicy.level.{{data}})»).',
+    'Бичлэгийн өгөгдөл судалгааны бүтцээс илүү зөвшөөрөмтгий байж болохгүй (бүтэц: «$t(ai:policy.level.{{schema}})», бичлэгийн өгөгдөл: «$t(ai:policy.level.{{data}})»).',
   aiPolicyInvalid: 'AI бодлого буруу байна: судалгааны бүтэц болон бичлэгийн өгөгдөл тус бүрд түвшин сонгоно уу.',
   aiPolicyAboveCeiling:
-    'Энэ Arena суулгац $t(common:aiPolicy.dataClass.{{dataClass}}) «$t(common:aiPolicy.level.{{level}})» түвшинд илгээхийг зөвшөөрөхгүй (дээд хязгаар: «$t(common:aiPolicy.level.{{ceiling}})»).',
+    'Энэ Arena суулгац $t(ai:policy.dataClass.{{dataClass}}) «$t(ai:policy.level.{{level}})» түвшинд илгээхийг зөвшөөрөхгүй (дээд хязгаар: «$t(ai:policy.level.{{ceiling}})»).',
   aiFeaturesDisabled: 'Энэ суулгацад AI функцууд идэвхгүй байна.',
   aiFeatureDisabled: 'AI функц "{{feature}}" идэвхгүй байна.',
   aiPromptTooLarge: 'AI хүсэлт хэт том байна ({{size}} тэмдэгт; хязгаар {{limit}}).',

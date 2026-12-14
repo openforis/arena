@@ -98,7 +98,7 @@ const TableHeaderLeft = (props: TableHeaderLeftProps) => {
   const confirmCreateSamplingPointDataCategory = () => {
     dispatch(
       DialogConfirmActions.showDialogConfirm({
-        key: 'categoryEdit.createSamplingPointDataCategory.message',
+        key: 'categories:categoryEdit.createSamplingPointDataCategory.message',
         onOk: createSamplingPointDataCategory,
       })
     )
@@ -123,13 +123,13 @@ const TableHeaderLeft = (props: TableHeaderLeftProps) => {
           className="btn-add-category"
           iconName="add"
           iconSize={16}
-          label="categoryEdit.createCategory.menuLabel"
+          label="categories:categoryEdit.createCategory.menuLabel"
           onClick={() => setCreateDialogType(categoryCreateTypes.simple)}
           size="small"
         />
         <ButtonMenu
           testId="btn-add-category-type-menu"
-          title="categoryEdit.createCategory.otherTypes"
+          title="categories:categoryEdit.createCategory.otherTypes"
           items={[
             ...(samplingPointDataCategory
               ? []
@@ -137,8 +137,8 @@ const TableHeaderLeft = (props: TableHeaderLeftProps) => {
                   {
                     key: 'sampling-point-data',
                     content: categoryTypeMenuItemContent({
-                      labelKey: 'categoryEdit.createSamplingPointDataCategory.buttonLabel',
-                      descriptionKey: 'categoryEdit.createSamplingPointDataCategory.description',
+                      labelKey: 'categories:categoryEdit.createSamplingPointDataCategory.buttonLabel',
+                      descriptionKey: 'categories:categoryEdit.createSamplingPointDataCategory.description',
                     }),
                     onClick: confirmCreateSamplingPointDataCategory,
                   },
@@ -146,8 +146,8 @@ const TableHeaderLeft = (props: TableHeaderLeftProps) => {
             {
               key: 'geopackage',
               content: categoryTypeMenuItemContent({
-                labelKey: 'categoryEdit.createGeoPackageCategory.buttonLabel',
-                descriptionKey: 'categoryEdit.createGeoPackageCategory.description',
+                labelKey: 'categories:categoryEdit.createGeoPackageCategory.buttonLabel',
+                descriptionKey: 'categories:categoryEdit.createGeoPackageCategory.description',
               }),
               onClick: () => setCreateDialogType(categoryCreateTypes.geoPackage),
             },
@@ -158,7 +158,7 @@ const TableHeaderLeft = (props: TableHeaderLeftProps) => {
 
       <Button
         iconName="copy"
-        label="categoryList.cloneFromAnotherSurvey.title"
+        label="categories:categoryList.cloneFromAnotherSurvey.title"
         onClick={openCloneFromSurveyDialog}
         size="small"
         variant="text"
@@ -168,7 +168,7 @@ const TableHeaderLeft = (props: TableHeaderLeftProps) => {
 
       <UploadButton
         inputFieldId="taxonomy-upload-input"
-        label="categoryList.batchImport"
+        label="categories:categoryList.batchImport"
         accept=".zip"
         onChange={([file]) => Actions.startBatchImport({ file })}
       />
@@ -177,7 +177,7 @@ const TableHeaderLeft = (props: TableHeaderLeftProps) => {
         <MetaItemCreateDialog
           messageKey={
             createDialogType === categoryCreateTypes.geoPackage
-              ? 'categoryEdit.createGeoPackageCategory.description'
+              ? 'categories:categoryEdit.createGeoPackageCategory.description'
               : undefined
           }
           metaItemType={metaItemTypes.category}

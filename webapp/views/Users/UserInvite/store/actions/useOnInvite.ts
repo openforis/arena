@@ -31,7 +31,7 @@ const _notifyInvitationResult = ({ dispatch, i18n, invitedEmails, skippedEmails,
   }
   if (hasSkippedEmails) {
     messageParts.push(
-      i18n.t('userInviteView.skippedEmailsNotice', {
+      i18n.t('usersView:userInviteView.skippedEmailsNotice', {
         skppedEmailsCount: skippedEmails.length,
         skippedEmails: skippedEmails.join(', '),
       })
@@ -39,7 +39,7 @@ const _notifyInvitationResult = ({ dispatch, i18n, invitedEmails, skippedEmails,
   }
   if (hasInvalidEmails) {
     messageParts.push(
-      i18n.t('userInviteView.invalidEmailsWarning', {
+      i18n.t('usersView:userInviteView.invalidEmailsWarning', {
         count: invalidEmails.length,
         emails: invalidEmails.join(', '),
       })
@@ -132,7 +132,7 @@ export const useOnInvite = ({ userInvite, setUserInvite, repeatInvitation = fals
         const emails = UserInvite.getEmails(userInvite)
         dispatch(
           DialogConfirmActions.showDialogConfirm({
-            key: 'userInviteView.confirmInviteSystemAdmin',
+            key: 'usersView:userInviteView.confirmInviteSystemAdmin',
             params: { email: UserInvite.getEmailsJoint(userInvite), count: emails.length },
             onOk: invite,
           })

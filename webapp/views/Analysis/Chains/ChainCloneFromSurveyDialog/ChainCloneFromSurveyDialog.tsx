@@ -205,10 +205,10 @@ export const ChainCloneFromSurveyDialog = ({ onClose }: ChainCloneFromSurveyDial
       className="chain-clone-from-survey-dialog"
       onClose={onClose}
       showCloseButton
-      title={i18n.t('chainView.cloneFromAnotherSurveyDialog.title')}
+      title={i18n.t('analysis:chainView.cloneFromAnotherSurveyDialog.title')}
     >
       <ModalBody>
-        <FormItem label={i18n.t('chainView.cloneFromAnotherSurveyDialog.sourceSurvey')}>
+        <FormItem label={i18n.t('analysis:chainView.cloneFromAnotherSurveyDialog.sourceSurvey')}>
           <Dropdown
             disabled={loadingSurveys}
             items={surveyItems}
@@ -218,7 +218,7 @@ export const ChainCloneFromSurveyDialog = ({ onClose }: ChainCloneFromSurveyDial
           />
         </FormItem>
 
-        <FormItem label={i18n.t('chainView.cloneFromAnotherSurveyDialog.sourceChain')}>
+        <FormItem label={i18n.t('analysis:chainView.cloneFromAnotherSurveyDialog.sourceChain')}>
           <Dropdown
             disabled={!selectedSurveyItem || loadingChains}
             items={chainItems}
@@ -229,7 +229,7 @@ export const ChainCloneFromSurveyDialog = ({ onClose }: ChainCloneFromSurveyDial
         </FormItem>
 
         {selectedChainItem && !loadingEntityCheck && entityCheckItems.length > 0 && (
-          <FormItem label={i18n.t('chainView.cloneFromAnotherSurveyDialog.entityCheck')}>
+          <FormItem label={i18n.t('analysis:chainView.cloneFromAnotherSurveyDialog.entityCheck')}>
             <div className="chain-clone-from-survey-dialog__entity-check-content">
               <div className="chain-clone-from-survey-dialog__entity-check-list">
                 {entityCheckItems.map(({ entityName, found }) => (
@@ -243,7 +243,7 @@ export const ChainCloneFromSurveyDialog = ({ onClose }: ChainCloneFromSurveyDial
                     {!found && (
                       <span className="chain-clone-from-survey-dialog__entity-missing-label">
                         {' '}
-                        ({i18n.t('chainView.cloneFromAnotherSurveyDialog.entityMissing')})
+                        ({i18n.t('analysis:chainView.cloneFromAnotherSurveyDialog.entityMissing')})
                       </span>
                     )}
                   </div>
@@ -253,7 +253,7 @@ export const ChainCloneFromSurveyDialog = ({ onClose }: ChainCloneFromSurveyDial
                 <div className="chain-clone-from-survey-dialog__skip-missing-checkbox-wrapper">
                   <Checkbox
                     checked={skipMissingEntities}
-                    label="chainView.cloneFromAnotherSurveyDialog.skipMissingEntities"
+                    label="analysis:chainView.cloneFromAnotherSurveyDialog.skipMissingEntities"
                     onChange={setSkipMissingEntities}
                   />
                 </div>
@@ -264,7 +264,7 @@ export const ChainCloneFromSurveyDialog = ({ onClose }: ChainCloneFromSurveyDial
 
         {selectedChainItem && !loadingEntityCheck && entityCheckItems.length === 0 && (
           <div className="chain-clone-from-survey-dialog__no-analysis-attrs">
-            {i18n.t('chainView.cloneFromAnotherSurveyDialog.noAnalysisAttributes')}
+            {i18n.t('analysis:chainView.cloneFromAnotherSurveyDialog.noAnalysisAttributes')}
           </div>
         )}
       </ModalBody>

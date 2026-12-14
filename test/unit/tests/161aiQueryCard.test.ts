@@ -67,7 +67,7 @@ describe('query card model', () => {
 
 describe('translations', () => {
   test('every language has the same aiAnalysis keys, all non-empty', () => {
-    const enKeys = leafPaths(RESOURCES.en.common.aiAnalysis)
+    const enKeys = leafPaths(RESOURCES.en.ai.analysis)
     expect(enKeys).toEqual(
       [
         'area',
@@ -89,7 +89,7 @@ describe('translations', () => {
       ].sort((a, b) => a.localeCompare(b))
     )
     for (const lang of OTHER_LANGUAGES) {
-      const section = RESOURCES[lang].common.aiAnalysis
+      const section = RESOURCES[lang].ai.analysis
       expect(leafPaths(section)).toEqual(enKeys)
       for (const path of enKeys) {
         const value = path.split('.').reduce((acc, key) => acc[key], section)
@@ -101,7 +101,7 @@ describe('translations', () => {
   test('the Cyrillic languages are written in Cyrillic', () => {
     expect(CYRILLIC_LANGUAGES.length).toBeGreaterThan(0)
     for (const lang of CYRILLIC_LANGUAGES) {
-      expect(RESOURCES[lang].common.aiAnalysis.recordDataNotice.message).toMatch(CYRILLIC)
+      expect(RESOURCES[lang].ai.analysis.recordDataNotice.message).toMatch(CYRILLIC)
     }
   })
 })

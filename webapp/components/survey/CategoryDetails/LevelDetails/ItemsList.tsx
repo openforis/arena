@@ -57,7 +57,7 @@ export const ItemsList = (props: ItemsListProps) => {
   )
 
   if (items.length === 0) {
-    return <div className="category__level-items-message">{i18n.t('categoryEdit.level.noItemsDefined')}</div>
+    return <div className="category__level-items-message">{i18n.t('categories:categoryEdit.level.noItemsDefined')}</div>
   }
 
   return (

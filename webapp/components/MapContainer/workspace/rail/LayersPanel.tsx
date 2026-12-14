@@ -20,14 +20,14 @@ export const LayersPanel = ({ dataLayersCount }: { dataLayersCount: number }): R
   const empty = dataLayersCount === 0
   return (
     <div className="map-layers-panel">
-      {empty && <p className="map-layers-panel__empty">{t('mapWorkspace.layers.noSurveyData')}</p>}
+      {empty && <p className="map-layers-panel__empty">{t('map:mapWorkspace.layers.noSurveyData')}</p>}
       <div
         ref={setLayersControlTarget}
         className={classNames('map-layers-panel__control', { 'map-layers-panel__control--empty': empty })}
       />
       {groupOverlays(overlays).map(({ group, overlays: groupItems }) => (
         <section key={group} className="map-layers-panel__group">
-          <h3 className="map-layers-panel__section-title">{t(`mapWorkspace.layers.groups.${group}`)}</h3>
+          <h3 className="map-layers-panel__section-title">{t(`map:mapWorkspace.layers.groups.${group}`)}</h3>
           {groupItems.map((overlay) => (
             <CustomOverlayRow key={overlay.id} overlay={overlay} />
           ))}

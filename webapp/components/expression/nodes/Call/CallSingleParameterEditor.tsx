@@ -15,7 +15,7 @@ export const CallSingleParameterEditor = (props: CallSingleParameterEditorProps)
   const {
     callee,
     expressionNode,
-    label = 'expressionEditor.var',
+    label = 'expressionEditor:var',
     onConfirm: onConfirmProp,
     variables,
     variablesFilterFn,

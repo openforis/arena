@@ -31,27 +31,27 @@ type MetaItemConfig = {
 
 export const metaItemConfigByType: Record<MetaItemType, MetaItemConfig> = {
   [metaItemTypes.category]: {
-    createDialogTitle: 'categoryEdit.createCategory.dialogTitle',
-    nameLabel: 'categoryEdit.categoryName',
+    createDialogTitle: 'categories:categoryEdit.createCategory.dialogTitle',
+    nameLabel: 'categories:categoryEdit.categoryName',
     getItems: Survey.getCategoriesArray,
     getName: Category.getName,
     duplicateErrorKey: Validation.messageKeys.categoryImport.nameDuplicate,
-    nameDuplicateNotSavedKey: 'categoryEdit.nameDuplicateNotSaved',
+    nameDuplicateNotSavedKey: 'categories:categoryEdit.nameDuplicateNotSaved',
   },
   [metaItemTypes.taxonomy]: {
-    createDialogTitle: 'taxonomy.createTaxonomy.dialogTitle',
-    nameLabel: 'taxonomy.edit.taxonomyListName',
+    createDialogTitle: 'taxonomy:createTaxonomy.dialogTitle',
+    nameLabel: 'taxonomy:edit.taxonomyListName',
     getItems: Survey.getTaxonomiesArray,
     getName: Taxonomy.getName,
     duplicateErrorKey: Validation.messageKeys.taxonomyImport.nameDuplicate,
-    nameDuplicateNotSavedKey: 'taxonomy.edit.nameDuplicateNotSaved',
+    nameDuplicateNotSavedKey: 'taxonomy:edit.nameDuplicateNotSaved',
   },
   [metaItemTypes.chain]: {
-    createDialogTitle: 'chainView.createChain.dialogTitle',
-    nameLabel: 'chainView.formName',
+    createDialogTitle: 'analysis:chainView.createChain.dialogTitle',
+    nameLabel: 'analysis:chainView.formName',
     getName: Chain.getName,
     duplicateErrorKey: Validation.messageKeys.analysis.nameDuplicate,
-    nameDuplicateNotSavedKey: 'chainView.nameDuplicateNotSaved',
+    nameDuplicateNotSavedKey: 'analysis:chainView.nameDuplicateNotSaved',
   },
 }
 

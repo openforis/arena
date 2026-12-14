@@ -230,4 +230,11 @@ Ovo je format koji koriste alati za analizu vegetacije kao što su Turboveg, Jui
       markers_other: '{{count}} markera',
     },
   },
+  dataExplorerView: {
+    customAggregateFunction: {
+      confirmDelete: 'Obrisati ovu prilagođenu agregatnu funkciju?',
+      sqlExpression: 'SQL izraz',
+    },
+    editRecord: 'Uredi zapis',
+  },
 }

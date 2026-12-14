@@ -31,9 +31,9 @@ export const IntegrationsSection = (props: Props) => {
       title="usersView:profile.sections.integrations"
     >
       <div className="user-edit-map-api-keys">
-        <h3 className="user-edit-section__subtitle">{i18n.t('user.mapApiKeys.title')}</h3>
+        <h3 className="user-edit-section__subtitle">{i18n.t('usersView:user.mapApiKeys.title')}</h3>
         <div className="user-edit-map-api-keys__row">
-          <label htmlFor={planetInputId}>{i18n.t('user.mapApiKeys.mapProviders.planet')}</label>
+          <label htmlFor={planetInputId}>{i18n.t('usersView:user.mapApiKeys.mapProviders.planet')}</label>
           <Input
             disabled={!canEditMapApiKeys}
             id={planetInputId}

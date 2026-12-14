@@ -1,5 +1,5 @@
+import enAi from '@core/i18n/resources/en/ai'
 import enAppErrorsModule from '@core/i18n/resources/en/appErrors'
-import enCommon from '@core/i18n/resources/en/common'
 import SystemError from '@core/systemError'
 import { getBatchStopText } from '@webapp/components/ai/AiBatchProgressDialog/batchStopText'
 
@@ -7,8 +7,8 @@ const enAppErrors = enAppErrorsModule as unknown as Record<string, string>
 
 // the real texts, with the {{param}} interpolation i18next does
 const texts: Record<string, string> = {
-  'aiBatch.stoppedCancelled': enCommon.aiBatch.stoppedCancelled,
-  'aiBatch.stoppedError': enCommon.aiBatch.stoppedError,
+  'ai:batch.stoppedCancelled': enAi.batch.stoppedCancelled,
+  'ai:batch.stoppedError': enAi.batch.stoppedError,
   'appErrors:aiProviderAuth': enAppErrors.aiProviderAuth,
   'appErrors:aiProviderUnavailable': enAppErrors.aiProviderUnavailable,
 }

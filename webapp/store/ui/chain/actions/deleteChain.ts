@@ -41,7 +41,7 @@ export const deleteChain =
         dispatch(ChainActions.updateChain({ chain: { ...chain, isDeleted: true } }))
 
         if (!silent) {
-          dispatch(NotificationActions.notifyInfo({ key: 'chainView.deleteComplete' }))
+          dispatch(NotificationActions.notifyInfo({ key: 'analysis:chainView.deleteComplete' }))
           navigate(appModuleUri(analysisModules.chains))
         }
       } finally {
@@ -54,7 +54,7 @@ export const deleteChain =
     } else {
       dispatch(
         DialogConfirmActions.showDialogConfirm({
-          key: 'chainView.deleteConfirm',
+          key: 'analysis:chainView.deleteConfirm',
           onOk: action,
         })
       )

@@ -62,10 +62,10 @@ const HeaderLeft = (props: HeaderLeftProps) => {
           onChange={(val) => {
             handleSearch(val)
           }}
-          placeholder="surveysView.filterPlaceholder"
+          placeholder="surveysView:filterPlaceholder"
         />
         {isSystemAdmin && setOnlyOwn && (
-          <Checkbox checked={onlyOwn} label="surveysView.onlyOwn" onChange={() => setOnlyOwn(!onlyOwn)} />
+          <Checkbox checked={onlyOwn} label="surveysView:onlyOwn" onChange={() => setOnlyOwn(!onlyOwn)} />
         )}
       </div>
       {canExportSurveys && count > 0 && <ButtonDownload onClick={onExportClick} label="common.exportToExcel" />}

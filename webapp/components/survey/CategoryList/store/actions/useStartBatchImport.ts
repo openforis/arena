@@ -17,7 +17,7 @@ export const useStartBatchImport = ({ setState }) => {
       setState({ categoriesRequestedAt: Date.now() })
       dispatch(
         NotificationActions.notifyInfo({
-          key: 'categoryList.batchImportCompleteSuccessfully',
+          key: 'categories:categoryList.batchImportCompleteSuccessfully',
           params: { importedCategories, insertedCategories, updatedCategories },
         })
       )

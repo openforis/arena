@@ -140,7 +140,7 @@ export const useScreenshotSave = (): {
         })
       } catch (error) {
         const details = describeSaveError(error)
-        return { status: 'error', key: 'mapWorkspace.screenshot.errors.saveFailed', params: { details } }
+        return { status: 'error', key: 'map:mapWorkspace.screenshot.errors.saveFailed', params: { details } }
       } finally {
         setSaving(false)
       }

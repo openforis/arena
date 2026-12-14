@@ -223,4 +223,11 @@ export default {
       markers_other: '{{count}}件のマーカー',
     },
   },
+  dataExplorerView: {
+    customAggregateFunction: {
+      confirmDelete: 'このカスタム集計関数を削除しますか？',
+      sqlExpression: 'SQL式',
+    },
+    editRecord: '記録を編集',
+  },
 }

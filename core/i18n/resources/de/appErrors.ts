@@ -158,13 +158,13 @@ Versuchen Sie, die Seite zu aktualisieren.`,
   aiNotConfigured:
     'KI ist nicht konfiguriert. Legen Sie in den KI-Einstellungen einen persönlichen Anbieter fest oder bitten Sie Ihren Administrator, einen Standard zu konfigurieren.',
   aiPolicyRefused:
-    'Die KI-Richtlinie dieser Erhebung erlaubt nicht, $t(common:aiPolicy.dataClass.{{dataClass}}) an $t(common:aiPolicy.hostingClass.{{hostingClass}}) zu senden.',
+    'Die KI-Richtlinie dieser Erhebung erlaubt nicht, $t(ai:policy.dataClass.{{dataClass}}) an $t(ai:policy.hostingClass.{{hostingClass}}) zu senden.',
   aiPolicyDataAboveSchema:
-    'Erfasste Daten dürfen nicht freizügiger geteilt werden als das Erhebungsdesign (Design: „$t(common:aiPolicy.level.{{schema}})“, erfasste Daten: „$t(common:aiPolicy.level.{{data}})“).',
+    'Erfasste Daten dürfen nicht freizügiger geteilt werden als das Erhebungsdesign (Design: „$t(ai:policy.level.{{schema}})“, erfasste Daten: „$t(ai:policy.level.{{data}})“).',
   aiPolicyInvalid:
     'Die KI-Richtlinie ist ungültig: Wählen Sie eine Stufe für das Erhebungsdesign und eine für die erfassten Daten.',
   aiPolicyAboveCeiling:
-    '„$t(common:aiPolicy.level.{{level}})“ ist für $t(common:aiPolicy.dataClass.{{dataClass}}) auf dieser Arena-Instanz nicht zulässig (Maximum: „$t(common:aiPolicy.level.{{ceiling}})“).',
+    '„$t(ai:policy.level.{{level}})“ ist für $t(ai:policy.dataClass.{{dataClass}}) auf dieser Arena-Instanz nicht zulässig (Maximum: „$t(ai:policy.level.{{ceiling}})“).',
   aiFeaturesDisabled: 'KI-Funktionen sind in dieser Bereitstellung deaktiviert.',
   aiFeatureDisabled: 'Die KI-Funktion „{{feature}}“ ist deaktiviert.',
   aiPromptTooLarge: 'Die KI-Eingabe ist zu groß ({{size}} Zeichen; Grenzwert: {{limit}}).',

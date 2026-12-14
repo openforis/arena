@@ -179,12 +179,12 @@ export default {
   aiNotConfigured:
     'ИИ не настроен. Укажите личного провайдера в настройках ИИ или попросите администратора настроить провайдера по умолчанию.',
   aiPolicyRefused:
-    'Политика ИИ этого опроса не разрешает отправлять $t(common:aiPolicy.dataClass.{{dataClass}}) $t(common:aiPolicy.hostingClass.{{hostingClass}}).',
+    'Политика ИИ этого опроса не разрешает отправлять $t(ai:policy.dataClass.{{dataClass}}) $t(ai:policy.hostingClass.{{hostingClass}}).',
   aiPolicyDataAboveSchema:
-    'Данные записей не могут быть менее строгими, чем структура опроса (структура: «$t(common:aiPolicy.level.{{schema}})», данные записей: «$t(common:aiPolicy.level.{{data}})»).',
+    'Данные записей не могут быть менее строгими, чем структура опроса (структура: «$t(ai:policy.level.{{schema}})», данные записей: «$t(ai:policy.level.{{data}})»).',
   aiPolicyInvalid: 'Недопустимая политика ИИ: выберите уровень для структуры опроса и для данных записей.',
   aiPolicyAboveCeiling:
-    'Уровень «$t(common:aiPolicy.level.{{level}})» не разрешён на этом экземпляре Arena: нельзя передавать ИИ $t(common:aiPolicy.dataClass.{{dataClass}}) (максимум: «$t(common:aiPolicy.level.{{ceiling}})»).',
+    'Уровень «$t(ai:policy.level.{{level}})» не разрешён на этом экземпляре Arena: нельзя передавать ИИ $t(ai:policy.dataClass.{{dataClass}}) (максимум: «$t(ai:policy.level.{{ceiling}})»).',
   aiFeaturesDisabled: 'Функции ИИ отключены в этом развертывании.',
   aiFeatureDisabled: 'Функция ИИ "{{feature}}" отключена.',
   aiPromptTooLarge: 'Запрос к ИИ слишком большой ({{size}} символов; лимит {{limit}}).',

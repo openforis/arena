@@ -85,8 +85,8 @@ const TaxonomyDetails = (props: TaxonomyDetailsProps) => {
             }}
             rowHeaderComponent={TaxaTableRowHeader}
             rowComponent={TaxaTableRow}
-            noItemsLabelKey="taxonomy.edit.taxaNotImported"
-            noItemsLabelForSearchKey="taxonomy.edit.noTaxaMatchingFilter"
+            noItemsLabelKey="taxonomy:edit.taxaNotImported"
+            noItemsLabelForSearchKey="taxonomy:edit.noTaxaMatchingFilter"
             onRowOpen={(taxon) => onEdit({ taxon, index: Taxon.getIndex(taxon) - 1 })}
             rowProps={{
               surveyId,

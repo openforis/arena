@@ -76,7 +76,7 @@ export const CustomAggregateFunctionEditor = (props: CustomAggregateFunctionEdit
         />
       </FormItem>
       <FormItemWithValidation
-        label="dataExplorerView.customAggregateFunction.sqlExpression"
+        label="dataView:dataExplorerView.customAggregateFunction.sqlExpression"
         validation={Validation.getFieldValidation(AggregateFunction.keys.expression)(validation)}
       >
         <AggregateFunctionExpressionEditor

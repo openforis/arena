@@ -26,7 +26,7 @@ const _getPrettyFormatUserName = ({ user, i18n }: { user: ArenaUser; i18n: Arena
   const parts = []
   const titleKey = User.getTitle(user)
   if (titleKey && titleKey !== User.titleKeys.preferNotToSay) {
-    parts.push(i18n.t(`user.titleValues.${titleKey}`))
+    parts.push(i18n.t(`usersView:user.titleValues.${titleKey}`))
   }
   parts.push(User.getName(user))
   return parts.join(' ')

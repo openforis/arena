@@ -28,12 +28,12 @@ export const AssistantSentDataChip = ({
 }) => {
   const t = useI18nT({ unescapeHtml: true })
   const level = getSentDataLevel({ area, conversation })
-  const label = t(`aiAssistant.sentData.${level}.label`)
+  const label = t(`aiAssistant:sentData.${level}.label`)
   return (
-    <TooltipNew title={`aiAssistant.sentData.${level}.tooltip`}>
+    <TooltipNew title={`aiAssistant:sentData.${level}.tooltip`}>
       {/* a button (toggletip): focusable, so the tooltip opens from the keyboard too */}
       <button
-        aria-label={t('aiAssistant.sentData.ariaLabel', { label })}
+        aria-label={t('aiAssistant:sentData.ariaLabel', { label })}
         className={`ai-assistant-panel__sent-data ai-assistant-panel__sent-data--${level}`}
         data-level={level}
         data-testid={TestId.aiAssistant.sentDataChip}

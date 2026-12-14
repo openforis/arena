@@ -230,4 +230,11 @@ C'est le format utilisé par les outils d'analyse de la végétation comme Turbo
       markers_other: '{{count}} marqueurs',
     },
   },
+  dataExplorerView: {
+    customAggregateFunction: {
+      confirmDelete: "Supprimer cette fonction d'agrégation personnalisée ?",
+      sqlExpression: 'Expression SQL',
+    },
+    editRecord: "Modifier l'enregistrement",
+  },
 }

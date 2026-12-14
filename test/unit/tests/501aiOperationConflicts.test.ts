@@ -31,7 +31,7 @@ describe('operation conflicts of a card (501)', () => {
     const [operation] = changeSet.operations
     expect(getOperationConflicts({ cardState: { changeSet }, survey })).toEqual([])
     expect(getOperationConflicts({ cardState: { changeSet }, survey: publish(survey) })).toEqual([
-      { id: operation.id, reason: 'aiAssistant.issues.refEditDisabled', params: { name: 'region' } },
+      { id: operation.id, reason: 'aiAssistant:issues.refEditDisabled', params: { name: 'region' } },
     ])
   })
 

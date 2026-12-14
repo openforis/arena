@@ -16,7 +16,7 @@ const ImageColumnsRow = (props: ImageColumnsRowProps) => {
     <div className="table__row">
       <div>{idx + 1}</div>
       <div title={columns.join(', ')}>{columns.join(', ')}</div>
-      <div>{i18n.t('categoryEdit.importSummary.columnTypeImage', { index })}</div>
+      <div>{i18n.t('categories:categoryEdit.importSummary.columnTypeImage', { index })}</div>
       <div />
     </div>
   )

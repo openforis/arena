@@ -114,9 +114,11 @@ export const JobsHeader = ({ onRefresh, highlighted = false }: Props) => {
 - Every UI text goes through i18next. The texts are in `core/i18n/resources/<lang>/<namespace>.ts`, and
   each namespace is registered in `core/i18n/resources/<lang>/index.ts`. Missing texts fall back to English.
   Recent PRs add new keys to every language, and big features get their own namespace (e.g. `systemLogsView.ts`).
-- The default `common` namespace is split by area in `core/i18n/resources/<lang>/common/` (`general.ts`, `survey.ts`,
-  `map.ts`, `users.ts`, `analysis.ts`, `categoriesTaxonomies.ts`, `ai.ts`, `aiAssistant.ts`), merged in its
-  `index.ts`: the keys stay the same (e.g. `mapView.location`), add a new group to the file of its area.
+- The default `common` namespace (`common.ts`) holds only generic texts: shared labels (`common.*`), app menus
+  (`appModules.*`, `header.*`, `sidebar.*`), shared components (`dropzone`, `itemsTable`, `itemImages`,
+  `importTemplate`, `extraProp`...) and the expression and record messages of `core`. Texts of a single area go in
+  that area's namespace: e.g. `analysis` (chain view), `map` (map view and workspace), `categories`, `taxonomy`,
+  `ai` (AI features), `aiAssistant`, `expressionEditor`, `surveysView`, `recordView`.
 - Only English is always loaded: the other languages are separate chunks, loaded the first time they are used, in
   the webapp (`webapp/store/system/i18n/i18nInstance.ts`, downloaded by the browser) and in the server
   (`createI18nAsync(lang)` in `core/i18n/i18nFactory.ts`, so the job threads load only the languages they use).
@@ -218,7 +220,7 @@ the action to its `store/actions/` and register it in `useActions`, as was done 
   areas.
 - A new page needs the module in `appModules.js` and a route in the parent `ModuleSwitch`. If it appears in the
   side bar, it also needs an entry in `webapp/layouts/AppLayout/SideBar/Modules/utils.ts` and a label
-  `appModules.<key>` in `core/i18n/resources/<lang>/common/general.ts`.
+  `appModules.<key>` in `core/i18n/resources/<lang>/common.ts`.
 
 ## House components
 

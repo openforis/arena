@@ -30,14 +30,14 @@ const checkOperation = ({
   t: Translate
 }): FieldIssue[] => {
   if (!Survey.getCategoryByUuid(op.categoryUuid)(survey)) {
-    return [{ field: 'categoryUuid', message: t('aiAssistant.issues.categoryNotFound', { name: op.categoryUuid }) }]
+    return [{ field: 'categoryUuid', message: t('aiAssistant:issues.categoryNotFound', { name: op.categoryUuid }) }]
   }
   const field = `labels.${op.lang}`
   if (!languages.includes(op.lang)) {
-    return [{ field, message: t('aiAssistant.issues.languageNotInSurvey', { lang: op.lang }) }]
+    return [{ field, message: t('aiAssistant:issues.languageNotInSurvey', { lang: op.lang }) }]
   }
   const key = getCategoryItemLabelKey(op)
-  if (seenKeys.has(key)) return [{ field, message: t('aiAssistant.issues.duplicateOperation', { name: op.ref }) }]
+  if (seenKeys.has(key)) return [{ field, message: t('aiAssistant:issues.duplicateOperation', { name: op.ref }) }]
   seenKeys.add(key)
   return []
 }

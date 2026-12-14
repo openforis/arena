@@ -43,7 +43,7 @@ type CheckParams<T> = { survey: any; op: T; t: Translate }
 const PROPS_CHECKED_BY_VALIDATOR = new Set(['defaultValues', 'applicable', 'validations.expressions'])
 
 const issue = (t: Translate, field: string, key: string, params: Record<string, unknown> = {}): FieldIssue[] => [
-  { field, message: t(`aiAssistant.issues.${key}`, params) },
+  { field, message: t(`aiAssistant:issues.${key}`, params) },
 ]
 
 const nodeDefNotFound = (t: Translate, uuid: string) => issue(t, 'nodeDefUuid', 'nodeDefNotFound', { name: uuid })

@@ -34,7 +34,7 @@ export const useFormHeaderAiJobs = () => {
   const startTranslation = useCallback(
     () =>
       start<NodeDefsTranslationResult>({
-        titleKey: 'aiBatch.translateTitle',
+        titleKey: 'ai:batch.translateTitle',
         run: ({ signal, onProgress }) => AiWorkflows.translateAllLabels({ survey, surveyId, signal, onProgress }),
         onDone: setTranslationResult,
       }),
@@ -49,7 +49,7 @@ export const useFormHeaderAiJobs = () => {
   const startDataDictionaryExport = useCallback(
     (fileFormat: string) =>
       start({
-        titleKey: 'aiBatch.dataDictionaryTitle',
+        titleKey: 'ai:batch.dataDictionaryTitle',
         run: async ({ signal, abandonSignal, onProgress }) => {
           const { aiDescriptions, failedCount, notDoneCount, stop } = await AiWorkflows.generateDataDictionary({
             surveyId,

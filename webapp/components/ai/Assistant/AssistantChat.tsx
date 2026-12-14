@@ -113,7 +113,7 @@ export const AssistantChat = ({ area, api }: { area: AssistantArea; api: Assista
     <>
       {!api.persistent && (
         <div className="ai-assistant-panel__notice" data-testid={TestId.aiAssistant.inMemoryOnly}>
-          {t('aiAssistant.inMemoryOnly')}
+          {t('aiAssistant:inMemoryOnly')}
         </div>
       )}
       <AssistantConversationBar busy={busy} title={barTitle} />
@@ -132,7 +132,7 @@ export const AssistantChat = ({ area, api }: { area: AssistantArea; api: Assista
       </div>
       {providerRemoved && (
         <div className="ai-assistant-panel__provider-notice" data-testid={TestId.aiAssistant.providerRemovedNotice}>
-          {t('aiAssistant.providerChip.removedNotice')}
+          {t('aiAssistant:providerChip.removedNotice')}
         </div>
       )}
       <AssistantContextNotice busy={busy} meter={contextMeter} onNewConversation={api.newConversation} />
@@ -141,12 +141,12 @@ export const AssistantChat = ({ area, api }: { area: AssistantArea; api: Assista
           <RecordDataNotice onNewConversation={api.newConversation} />
         ) : (
           <textarea
-            aria-label={t('aiAssistant.placeholder')}
+            aria-label={t('aiAssistant:placeholder')}
             data-testid={TestId.aiAssistant.input}
             maxLength={AiLimits.assistantMessageMaxChars}
             onChange={(event) => setInput(event.target.value)}
             onKeyDown={onKeyDown}
-            placeholder={t('aiAssistant.placeholder')}
+            placeholder={t('aiAssistant:placeholder')}
             rows={2}
             value={input}
           />
@@ -154,7 +154,7 @@ export const AssistantChat = ({ area, api }: { area: AssistantArea; api: Assista
         <AssistantComposerFooter api={api} area={area} contextMeter={contextMeter}>
           {!recordDataNotice && busy && (
             <Button
-              label="aiAssistant.stop"
+              label="aiAssistant:stop"
               onClick={api.stop}
               size="small"
               testId={TestId.aiAssistant.stopBtn}
@@ -167,7 +167,7 @@ export const AssistantChat = ({ area, api }: { area: AssistantArea; api: Assista
               disabled={!input.trim() || applying}
               iconName="arrowUp"
               iconSize={20}
-              label="aiAssistant.send"
+              label="aiAssistant:send"
               onClick={onSend}
               primary
               showLabel={false}

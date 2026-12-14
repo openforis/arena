@@ -65,7 +65,7 @@ const ProviderChoiceRow = ({
   const { entry, selected, isDefault, disabled, reasonKey, whereKey } = choice
   const details = [
     whereKey ? t(`userAiSettings:where.${whereKey}`) : null,
-    isDefault ? t('aiAssistant.providerChip.isDefault') : null,
+    isDefault ? t('aiAssistant:providerChip.isDefault') : null,
   ]
     .filter(Boolean)
     .join(' · ')
@@ -131,14 +131,14 @@ const ProviderChooser = ({
   return (
     // rendered open in the popover, which handles the focus and Escape
     <dialog
-      aria-label={t('aiAssistant.providerChip.answerWith')}
+      aria-label={t('aiAssistant:providerChip.answerWith')}
       className="ai-provider-chooser"
       data-testid={TestId.aiAssistant.providerChooser}
       open
     >
-      <span className="ai-provider-chooser__title">{t('aiAssistant.providerChip.answerWith')}</span>
+      <span className="ai-provider-chooser__title">{t('aiAssistant:providerChip.answerWith')}</span>
       <div
-        aria-label={t('aiAssistant.providerChip.answerWith')}
+        aria-label={t('aiAssistant:providerChip.answerWith')}
         className="ai-provider-chooser__rows"
         onKeyDown={onKeyDown}
         role="radiogroup"
@@ -163,7 +163,7 @@ const ProviderChooser = ({
             onChange={(event) => setMakeDefault(event.target.checked)}
             type="checkbox"
           />
-          {t('aiAssistant.providerChip.makeDefault')}
+          {t('aiAssistant:providerChip.makeDefault')}
         </label>
         <button
           className="ai-provider-chooser__manage"
@@ -171,7 +171,7 @@ const ProviderChooser = ({
           onClick={onManage}
           type="button"
         >
-          {t('aiAssistant.providerChip.manage')}
+          {t('aiAssistant:providerChip.manage')}
         </button>
       </div>
     </dialog>
@@ -236,7 +236,7 @@ export const AssistantProviderChip = (props: Props) => {
         await refreshAiCapabilities()
       } catch (error) {
         notifyError({
-          key: 'aiAssistant.providerChip.defaultFailed',
+          key: 'aiAssistant:providerChip.defaultFailed',
           params: { message: getApiErrorMessage({ error, t }) },
         })
       }
@@ -264,7 +264,7 @@ export const AssistantProviderChip = (props: Props) => {
         title={getProviderChipFullLabel({ view, t })}
         type="button"
       >
-        <span className="ai-provider-chip__text">{t('aiAssistant.providerChip.none')}</span>
+        <span className="ai-provider-chip__text">{t('aiAssistant:providerChip.none')}</span>
       </button>
     )
   }
@@ -279,7 +279,7 @@ export const AssistantProviderChip = (props: Props) => {
       <button
         aria-expanded={open}
         aria-haspopup="dialog"
-        aria-label={t('aiAssistant.providerChip.title', { name: fullLabel })}
+        aria-label={t('aiAssistant:providerChip.title', { name: fullLabel })}
         className={`ai-provider-chip ai-provider-chip--${tone}`}
         data-testid={TestId.aiAssistant.providerChip}
         disabled={disabled}

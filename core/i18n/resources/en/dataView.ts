@@ -226,4 +226,11 @@ This is the format used by vegetation analysis tools such as Turboveg, Juice and
       markers_other: '{{count}} markers',
     },
   },
+  dataExplorerView: {
+    customAggregateFunction: {
+      confirmDelete: 'Delete this custom aggregate function?',
+      sqlExpression: 'SQL Expression',
+    },
+    editRecord: 'Edit record',
+  },
 }

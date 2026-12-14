@@ -35,13 +35,13 @@ export const useDelete = () => {
       if (unused) {
         dispatch(
           DialogConfirmActions.showDialogConfirm({
-            key: 'categoryEdit.confirmDelete',
+            key: 'categories:categoryEdit.confirmDelete',
             params: { categoryName: Category.getName(category) || i18n.t('common.undefinedName') },
             onOk: () => dispatch(_delete({ survey, category, callback: initData })),
           })
         )
       } else {
-        dispatch(NotificationActions.notifyInfo({ key: 'categoryEdit.cantBeDeleted' }))
+        dispatch(NotificationActions.notifyInfo({ key: 'categories:categoryEdit.cantBeDeleted' }))
       }
     },
     [dispatch, i18n, survey]

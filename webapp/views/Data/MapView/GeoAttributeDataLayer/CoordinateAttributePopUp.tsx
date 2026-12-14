@@ -153,7 +153,7 @@ export const CoordinateAttributePopUp = (props: CoordinateAttributePopUpProps) =
             <ButtonPrevious className="prev-btn" onClick={onClickPrevious} showLabel={false} />
 
             <ButtonIconEdit
-              label="mapView.editRecord"
+              label="map:mapView.editRecord"
               showLabel
               onClick={() => onRecordEditClick({ recordUuid, parentUuid })}
               variant="contained"

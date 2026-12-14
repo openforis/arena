@@ -79,13 +79,13 @@ export const MapSearchBox = ({ records }: { records?: MapWorkspaceRecords }): Re
   const getLabel = (result: MapSearchResult): string => {
     switch (result.type) {
       case 'coordinates':
-        return t('mapWorkspace.search.goTo', { coordinates: formatCoordinates(result.lat, result.lng, 'latLon') })
+        return t('map:mapWorkspace.search.goTo', { coordinates: formatCoordinates(result.lat, result.lng, 'latLon') })
       case 'invalidCoordinates':
-        return t('mapWorkspace.search.invalidCoordinates')
+        return t('map:mapWorkspace.search.invalidCoordinates')
       case 'record':
         return result.candidate.label
       case 'noMatch':
-        return records ? t('mapWorkspace.search.noMatch') : t('mapWorkspace.search.coordinatesHint')
+        return records ? t('map:mapWorkspace.search.noMatch') : t('map:mapWorkspace.search.coordinatesHint')
     }
   }
 
@@ -213,12 +213,14 @@ export const MapSearchBox = ({ records }: { records?: MapWorkspaceRecords }): Re
         type="search"
         role="combobox"
         className="map-search__input"
-        aria-label={t('mapWorkspace.search.label')}
+        aria-label={t('map:mapWorkspace.search.label')}
         aria-autocomplete="list"
         aria-expanded={expanded}
         aria-controls={listId}
         aria-activedescendant={expanded && activeIndex >= 0 ? optionId(activeIndex) : undefined}
-        placeholder={t(records ? 'mapWorkspace.search.placeholderFull' : 'mapWorkspace.search.placeholderCompact')}
+        placeholder={t(
+          records ? 'map:mapWorkspace.search.placeholderFull' : 'map:mapWorkspace.search.placeholderCompact'
+        )}
         value={input}
         data-testid={TestId.mapWorkspace.searchInput}
         onChange={(event) => {

@@ -82,7 +82,7 @@ const ProfilePictureEditor = (props: ProfilePictureEditorProps) => {
   }, [onPictureUpdate])
 
   const onDeleteClick = useCallback(() => {
-    confirm({ key: 'userView.remove', onOk: onImageDeleted })
+    confirm({ key: 'usersView:userView.remove', onOk: onImageDeleted })
   }, [confirm, onImageDeleted])
 
   return (
@@ -112,9 +112,9 @@ const ProfilePictureEditor = (props: ProfilePictureEditorProps) => {
       )}
 
       <div>
-        {i18n.t('userView.dragAndDrop')}{' '}
+        {i18n.t('usersView:userView.dragAndDrop')}{' '}
         <UploadButton
-          label="userView.upload"
+          label="usersView:userView.upload"
           showLabel
           showIcon={false}
           className="btn btn-transparent btn-upload"
@@ -126,7 +126,7 @@ const ProfilePictureEditor = (props: ProfilePictureEditorProps) => {
       <div className="form profile-picture-editor__sliders">
         <div className="form-item">
           <label className="form-label" htmlFor="profile-picture-editor-scale">
-            {i18n.t('userView.scale')}
+            {i18n.t('usersView:userView.scale')}
           </label>
           <div>
             <input
@@ -145,7 +145,7 @@ const ProfilePictureEditor = (props: ProfilePictureEditorProps) => {
 
         <div className="form-item">
           <label className="form-label" htmlFor="profile-picture-editor-rotate">
-            {i18n.t('userView.rotate')}
+            {i18n.t('usersView:userView.rotate')}
           </label>
           <div>
             <input

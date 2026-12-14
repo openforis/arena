@@ -9,7 +9,7 @@ import ProgressBar from '@webapp/components/ProgressBar'
 import { useI18nT } from '@webapp/store/system'
 import { TestId } from '@webapp/utils/testId'
 
-const KEYS = 'aiAssistant.missingTextsBatch'
+const KEYS = 'aiAssistant:missingTextsBatch'
 
 const TITLE_KEYS: Record<SuggestionBatchKind, string> = {
   missingTranslations: `${KEYS}.progressTitle`,
@@ -33,8 +33,8 @@ const getRemainingText = (remainingMs: number, t: ReturnType<typeof useI18nT>): 
  * @returns {string} The line.
  */
 const getStatusText = (progress: SuggestionBatchProgress | undefined, t: ReturnType<typeof useI18nT>): string => {
-  if (!progress?.total) return t('aiBatch.preparing')
-  const requests = t('aiBatch.progress', { done: progress.done, total: progress.total })
+  if (!progress?.total) return t('ai:batch.preparing')
+  const requests = t('ai:batch.progress', { done: progress.done, total: progress.total })
   return progress.remainingMs === undefined ? requests : `${requests} · ${getRemainingText(progress.remainingMs, t)}`
 }
 
@@ -69,11 +69,11 @@ export const SuggestionBatchProgressCard = ({
       <div className="ai-batch-card__row">
         {/* announced at the start only, not at every request */}
         <span aria-live="off" className="ai-batch-card__status">
-          {stopping ? t('aiBatch.stopping') : getStatusText(progress, t)}
+          {stopping ? t('ai:batch.stopping') : getStatusText(progress, t)}
         </span>
         <Button
           disabled={stopping}
-          label="aiBatch.stop"
+          label="ai:batch.stop"
           onClick={() => {
             setStopping(true)
             onStop()

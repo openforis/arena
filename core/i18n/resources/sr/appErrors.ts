@@ -151,12 +151,12 @@ Pokušajte da osvježite stranicu.`,
   aiNotConfigured:
     'AI nije konfigurisan. Podesite lični provajder u AI podešavanjima ili zamolite administratora da konfiguriše podrazumijevani.',
   aiPolicyRefused:
-    'AI politika ovog istraživanja ne dozvoljava da šaljete $t(common:aiPolicy.dataClass.{{dataClass}}) $t(common:aiPolicy.hostingClass.{{hostingClass}}).',
+    'AI politika ovog istraživanja ne dozvoljava da šaljete $t(ai:policy.dataClass.{{dataClass}}) $t(ai:policy.hostingClass.{{hostingClass}}).',
   aiPolicyDataAboveSchema:
-    "Podaci zapisa ne mogu imati slobodniju politiku od dizajna istraživanja (dizajn: '$t(common:aiPolicy.level.{{schema}})', podaci zapisa: '$t(common:aiPolicy.level.{{data}})').",
+    "Podaci zapisa ne mogu imati slobodniju politiku od dizajna istraživanja (dizajn: '$t(ai:policy.level.{{schema}})', podaci zapisa: '$t(ai:policy.level.{{data}})').",
   aiPolicyInvalid: 'AI politika nije važeća: izaberite nivo za dizajn istraživanja i nivo za podatke zapisa.',
   aiPolicyAboveCeiling:
-    "Nivo '$t(common:aiPolicy.level.{{level}})' nije dozvoljen za $t(common:aiPolicy.dataClass.{{dataClass}}) na ovoj Arena instanci (maksimum: '$t(common:aiPolicy.level.{{ceiling}})').",
+    "Nivo '$t(ai:policy.level.{{level}})' nije dozvoljen za $t(ai:policy.dataClass.{{dataClass}}) na ovoj Arena instanci (maksimum: '$t(ai:policy.level.{{ceiling}})').",
   aiFeaturesDisabled: 'AI funkcije su onemogućene na ovoj instalaciji.',
   aiFeatureDisabled: 'AI funkcija "{{feature}}" je onemogućena.',
   aiPromptTooLarge: 'AI upit je prevelik ({{size}} znakova; ograničenje {{limit}}).',

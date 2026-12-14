@@ -96,7 +96,7 @@ export const useChangeSetSelection = ({
       return runWithFailureNotice({
         action: () => onApply(selectedIds, (done, total) => setProgress({ done, total })),
         notifyError,
-        key: 'aiAssistant.card.applyFailed',
+        key: 'aiAssistant:card.applyFailed',
       })
         .finally(() => setProgress(null))
         .then(focusStatusOnSuccess)
@@ -104,12 +104,12 @@ export const useChangeSetSelection = ({
     // onCancel is required by useConfirm's inferred (untyped) parameter
     discard: () =>
       confirm({
-        key: 'aiAssistant.discardConfirm',
+        key: 'aiAssistant:discardConfirm',
         onOk: () =>
           void runWithFailureNotice({
             action: onDiscard,
             notifyError,
-            key: 'aiAssistant.card.discardFailed',
+            key: 'aiAssistant:card.discardFailed',
           }).then(focusStatusOnSuccess),
         onCancel: undefined,
       }),

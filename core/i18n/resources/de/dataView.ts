@@ -229,4 +229,11 @@ Dieses Format wird von Vegetationsanalysewerkzeugen wie Turboveg, Juice und Synb
       markers_other: '{{count}} Markierungen',
     },
   },
+  dataExplorerView: {
+    customAggregateFunction: {
+      confirmDelete: 'Diese benutzerdefinierte Aggregatfunktion löschen?',
+      sqlExpression: 'SQL-Ausdruck',
+    },
+    editRecord: 'Datensatz bearbeiten',
+  },
 }

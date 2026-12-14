@@ -5,7 +5,7 @@ import { isI18nKeyReason } from './types'
 
 export type RequestFailure = { message: string; params: Record<string, unknown> }
 
-const GENERIC_FAILURE_KEY = 'aiAssistant.card.applyFailed'
+const GENERIC_FAILURE_KEY = 'aiAssistant:card.applyFailed'
 
 /**
  * Returns the message and params of a failed request: the server's error key with its params (the shape of the

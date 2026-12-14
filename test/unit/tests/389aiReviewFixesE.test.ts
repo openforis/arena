@@ -14,9 +14,9 @@ import { nodeDefProposeUpdateTool } from '@webapp/ai/tools/design/nodeDefPropose
 import { runTool } from '@webapp/ai/tools/registry'
 import { namespaceByLanguage } from '../utils/i18nParity'
 
-const commonByLang = namespaceByLanguage('common')
+const assistantByLang = namespaceByLanguage('aiAssistant')
 const errorsByLang = namespaceByLanguage('appErrors')
-const en = commonByLang.en
+const en = assistantByLang.en
 
 describe('a tool call never reads another survey than the turn was authorised for (389)', () => {
   test('a different survey id is a surveyChanged failure and the tool does not run', async () => {
@@ -81,7 +81,7 @@ describe('designer-rule conflicts carry an i18n key and its params (389)', () =>
     const [conflict] = findStructuralConflicts({ changeSet, survey: publish(survey) })
     expect(conflict).toEqual({
       id: changeSet.operations[0].id,
-      reason: 'aiAssistant.issues.refEditDisabled',
+      reason: 'aiAssistant:issues.refEditDisabled',
       params: { name: 'region' },
     })
     expect(isI18nKeyReason(conflict.reason)).toBe(true)
@@ -91,11 +91,11 @@ describe('designer-rule conflicts carry an i18n key and its params (389)', () =>
   })
 
   test('every aiAssistant.issues key and the new keys exist in every language', () => {
-    const keys = Object.keys(en.aiAssistant.issues)
+    const keys = Object.keys(en.issues)
     expect(keys).toEqual(expect.arrayContaining(['refEditDisabled', 'nodeDefInvalid', 'expressionInvalid']))
-    for (const [lang, common] of Object.entries(commonByLang)) {
+    for (const [lang, assistant] of Object.entries(assistantByLang)) {
       for (const key of keys) {
-        expect([lang, key, typeof common.aiAssistant.issues[key]]).toEqual([lang, key, 'string'])
+        expect([lang, key, typeof assistant.issues[key]]).toEqual([lang, key, 'string'])
       }
     }
   })
@@ -114,7 +114,7 @@ describe('designer-rule conflicts carry an i18n key and its params (389)', () =>
       operationIds: changeSet.operations.map((op) => op.id),
     })
     expect(conflicts).toHaveLength(1)
-    expect(conflicts[0].reason).toBe('aiAssistant.issues.nodeDefInvalid')
+    expect(conflicts[0].reason).toBe('aiAssistant:issues.nodeDefInvalid')
     expect(conflicts[0].params).toMatchObject({ name: 'country' })
     const issues = conflicts[0].params!.issues as { key: string }[]
     expect(conflicts[0].params!.count).toBe(issues.length)
@@ -126,7 +126,7 @@ describe('designer-rule conflicts carry an i18n key and its params (389)', () =>
   })
 
   test('the reason says that the whole node definition is held back', () => {
-    expect(en.aiAssistant.issues.nodeDefInvalid).toMatch(/none of its changes|all its changes/i)
+    expect(en.issues.nodeDefInvalid).toMatch(/none of its changes|all its changes/i)
   })
 })
 

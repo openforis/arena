@@ -202,7 +202,7 @@ const SurveyInfo = (props: SurveyInfoProps) => {
           </Button>
 
           <div className="survey-status" data-testid={TestId.dashboard.surveyStatus}>
-            ({i18n.t(`surveysView.status.${Survey.getStatus(surveyInfo)}`)})
+            ({i18n.t(`surveysView:status.${Survey.getStatus(surveyInfo)}`)})
           </div>
         </div>
         {hasLabel && (

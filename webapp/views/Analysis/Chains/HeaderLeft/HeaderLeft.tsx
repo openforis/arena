@@ -40,7 +40,7 @@ const HeaderLeft = () => {
       </button>
       <button className="btn btn-s" onClick={() => setCloneDialogOpen(true)} type="button">
         <AppIcon name="copy" size={14} className="icon-left" />
-        {i18n.t('chainView.cloneFromAnotherSurvey')}
+        {i18n.t('analysis:chainView.cloneFromAnotherSurvey')}
       </button>
       {createDialogOpen && (
         <MetaItemCreateDialog

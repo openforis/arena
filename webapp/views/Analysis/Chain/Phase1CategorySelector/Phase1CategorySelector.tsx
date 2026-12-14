@@ -20,7 +20,7 @@ export const Phase1CategorySelector = () => {
   }
 
   return (
-    <FormItem label="chainView.phase1Category" info="chainView.phase1CategoryInfo">
+    <FormItem label="analysis:chainView.phase1Category" info="analysis:chainView.phase1CategoryInfo">
       <CategorySelector
         categoryUuid={ChainSamplingDesign.getPhase1CategoryUuid(samplingDesign)}
         onChange={onChange}

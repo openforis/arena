@@ -7,15 +7,15 @@ import { useI18n } from '@webapp/store/system'
 
 const _getColumnSummaryKey = ({ item }) => {
   if (CategoryImportSummary.isItemLabel(item)) {
-    return 'categoryEdit.importSummary.columnTypeLabel'
+    return 'categories:categoryEdit.importSummary.columnTypeLabel'
   }
   if (CategoryImportSummary.isItemDescription(item)) {
-    return 'categoryEdit.importSummary.columnTypeDescription'
+    return 'categories:categoryEdit.importSummary.columnTypeDescription'
   }
   if (CategoryImportSummary.isItemExtra(item)) {
-    return 'categoryEdit.importSummary.columnTypeExtra'
+    return 'categories:categoryEdit.importSummary.columnTypeExtra'
   }
-  return 'categoryEdit.importSummary.columnTypeSummary'
+  return 'categories:categoryEdit.importSummary.columnTypeSummary'
 }
 
 type TableRowProps = {

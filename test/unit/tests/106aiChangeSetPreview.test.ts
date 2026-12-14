@@ -144,40 +144,40 @@ describe('previewChangeSet', () => {
 
   test('structural issues', async () => {
     const fr = await preview([labelDraft('cluster_id', 'fr', 'Identifiant')])
-    expect(messages(fr)).toEqual(['aiAssistant.issues.languageNotInSurvey {"lang":"fr"}'])
+    expect(messages(fr)).toEqual(['aiAssistant:issues.languageNotInSurvey {"lang":"fr"}'])
 
     const twoApplicable = await preview([
       expressionDraft('cluster_notes', 'applicable', ['cluster_id > 1', 'cluster_id > 2']),
     ])
-    expect(messages(twoApplicable)).toEqual(['aiAssistant.issues.singleExpressionOnly'])
+    expect(messages(twoApplicable)).toEqual(['aiAssistant:issues.singleExpressionOnly'])
 
     const empty = await preview([expressionDraft('cluster_notes', 'defaultValues', ['  '])])
-    expect(messages(empty)).toEqual(['aiAssistant.issues.expressionEmpty'])
+    expect(messages(empty)).toEqual(['aiAssistant:issues.expressionEmpty'])
 
     const underTable = await preview([createDraft({ parentName: 'tree', type: 'entity', name: 'branch' })])
-    expect(messages(underTable)).toEqual(['aiAssistant.issues.entityUnderTable {"name":"tree"}'])
+    expect(messages(underTable)).toEqual(['aiAssistant:issues.entityUnderTable {"name":"tree"}'])
 
     const underAttribute = await preview([createDraft({ parentName: 'cluster_id', type: 'text', name: 'x_text' })])
-    expect(messages(underAttribute)).toEqual(['aiAssistant.issues.parentNotEntity {"name":"cluster_id"}'])
+    expect(messages(underAttribute)).toEqual(['aiAssistant:issues.parentNotEntity {"name":"cluster_id"}'])
 
     const code = await preview([createDraft({ parentName: 'cluster', type: 'code', name: 'x_code' })])
-    expect(messages(code)).toEqual(['aiAssistant.issues.typeNotAllowed {"type":"code"}'])
+    expect(messages(code)).toEqual(['aiAssistant:issues.typeNotAllowed {"type":"code"}'])
   })
 
   test('entity multiple, root entity and duplicate operations are refused', async () => {
     const multiple = await preview([
       { type: 'nodeDef.update', nodeDefUuid: uuidOf('plot'), prop: 'multiple', from: true, to: false },
     ])
-    expect(messages(multiple)).toEqual(['aiAssistant.issues.entityMultipleChange'])
+    expect(messages(multiple)).toEqual(['aiAssistant:issues.entityMultipleChange'])
 
     const root = await preview([
       { type: 'nodeDef.update', nodeDefUuid: uuidOf('cluster'), prop: 'name', from: 'cluster', to: 'cluster_x' },
     ])
-    expect(messages(root)).toEqual(['aiAssistant.issues.rootEntity'])
+    expect(messages(root)).toEqual(['aiAssistant:issues.rootEntity'])
 
     const twice = await preview([labelDraft('cluster_id', 'en', 'A'), labelDraft('cluster_id', 'en', 'B')])
     expect(twice.validation.issues).toEqual([
-      { operation: 1, field: 'labels.en', message: 'aiAssistant.issues.duplicateOperation {"name":"cluster_id"}' },
+      { operation: 1, field: 'labels.en', message: 'aiAssistant:issues.duplicateOperation {"name":"cluster_id"}' },
     ])
   })
 
@@ -200,13 +200,13 @@ describe('previewChangeSet', () => {
       const refused = await previewChangeSet(build([update('cluster_notes', 'multiple', true, published)]), published, {
         t: fakeT,
       })
-      expect(messages(refused)).toEqual(['aiAssistant.issues.multipleEditDisabled {"name":"cluster_notes"}'])
+      expect(messages(refused)).toEqual(['aiAssistant:issues.multipleEditDisabled {"name":"cluster_notes"}'])
       expect((await preview([update('cluster_notes', 'multiple', true)])).validation.valid).toBe(true)
     })
 
     test('multiple on a key attribute or on a type that cannot be multiple is refused', async () => {
       const key = await preview([update('cluster_id', 'multiple', true)])
-      expect(messages(key)).toEqual(['aiAssistant.issues.multipleEditDisabled {"name":"cluster_id"}'])
+      expect(messages(key)).toEqual(['aiAssistant:issues.multipleEditDisabled {"name":"cluster_id"}'])
       const boolean = createDraft({ parentName: 'cluster', type: 'boolean', name: 'flag' })
       const withBoolean = await preview([boolean])
       const flagUuid = NodeDef.getUuid((boolean as any).nodeDef)
@@ -220,7 +220,7 @@ describe('previewChangeSet', () => {
       const changeSet = build([boolean, toMultiple])
       const result = await previewChangeSet(changeSet, survey, { t: fakeT })
       expect(withBoolean.validation.valid).toBe(true)
-      expect(messages(result)).toEqual(['aiAssistant.issues.multipleNotAllowed {"name":"flag"}'])
+      expect(messages(result)).toEqual(['aiAssistant:issues.multipleNotAllowed {"name":"flag"}'])
     })
 
     test('a new boolean cannot be created multiple', async () => {
@@ -229,7 +229,7 @@ describe('previewChangeSet', () => {
       const result = await preview([
         { type: 'nodeDef.create', nodeDef, parentUuid: NodeDef.getUuid(parent) } as ChangeOperationDraft,
       ])
-      expect(messages(result)).toEqual(['aiAssistant.issues.multipleNotAllowed {"name":"flag"}'])
+      expect(messages(result)).toEqual(['aiAssistant:issues.multipleNotAllowed {"name":"flag"}'])
     })
 
     test('key on a multiple attribute, on an entity or on a boolean is refused', async () => {
@@ -237,10 +237,10 @@ describe('previewChangeSet', () => {
         update('cluster_notes', 'multiple', true),
         update('cluster_notes', 'key', true),
       ])
-      expect(messages(multipleText)).toEqual(['aiAssistant.issues.keyEditDisabled {"name":"cluster_notes"}'])
+      expect(messages(multipleText)).toEqual(['aiAssistant:issues.keyEditDisabled {"name":"cluster_notes"}'])
 
       const entity = await preview([update('plot', 'key', true)])
-      expect(messages(entity)).toEqual(['aiAssistant.issues.keyNotAllowed {"name":"plot"}'])
+      expect(messages(entity)).toEqual(['aiAssistant:issues.keyNotAllowed {"name":"plot"}'])
 
       const parent = getDefByName(survey, 'cluster')
       const newKey = (type: string, multiple = false) =>
@@ -250,10 +250,10 @@ describe('previewChangeSet', () => {
           parentUuid: NodeDef.getUuid(parent),
         }) as ChangeOperationDraft
       expect(messages(await preview([newKey('boolean')]))).toEqual([
-        'aiAssistant.issues.keyNotAllowed {"name":"k_new"}',
+        'aiAssistant:issues.keyNotAllowed {"name":"k_new"}',
       ])
       expect(messages(await preview([newKey('text', true)]))).toEqual([
-        'aiAssistant.issues.keyEditDisabled {"name":"k_new"}',
+        'aiAssistant:issues.keyEditDisabled {"name":"k_new"}',
       ])
       expect((await preview([newKey('text')])).validation.valid).toBe(true)
     })
@@ -273,8 +273,8 @@ describe('previewChangeSet', () => {
       { type: 'nodeDef.create', nodeDef, parentUuid: NodeDef.getUuid(parent) } as ChangeOperationDraft,
     ])
     expect(result.validation.issues).toEqual([
-      { operation: 0, field: 'labels.fr', message: 'aiAssistant.issues.languageNotInSurvey {"lang":"fr"}' },
-      { operation: 0, field: 'descriptions.de', message: 'aiAssistant.issues.languageNotInSurvey {"lang":"de"}' },
+      { operation: 0, field: 'labels.fr', message: 'aiAssistant:issues.languageNotInSurvey {"lang":"fr"}' },
+      { operation: 0, field: 'descriptions.de', message: 'aiAssistant:issues.languageNotInSurvey {"lang":"de"}' },
     ])
   })
 
