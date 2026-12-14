@@ -1,9 +1,3 @@
-import {
-  locationItemExtraDefName,
-  samplingPointDataCategoryName,
-  samplingPointDataWhispCategoryName,
-} from '@core/survey/category'
-
 export default {
   itemImages: {
     title: 'Imágenes',
