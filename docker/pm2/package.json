@@ -3,6 +3,6 @@
   "private": true,
   "description": "pm2 runtime for the Arena Docker image",
   "dependencies": {
-    "pm2": "7.1.2"
+    "pm2": "7.1.4"
   }
 }
