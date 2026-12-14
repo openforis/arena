@@ -1,10 +1,5 @@
 export default {
-  header: 'Taksonomi',
-  createTaxonomy: {
-    dialogTitle: 'Taksonomi baru',
-  },
   cantBeDeleted: `$t(common.cantBeDeletedUsedItem, {'item': 'Taksonomi'})`,
-  confirmDelete: 'Hapus taksonomi {{taxonomyName}}?\n$t(common.cantUndoWarning)',
   cloneFromAnotherSurvey: {
     title: 'Klon Taksonomi dari Survei Lain',
     sourceSurvey: 'Survei sumber',
@@ -14,6 +9,10 @@ export default {
     selectSurveyFirst: 'Pilih survei terlebih dahulu',
     loadingTaxonomies: 'Memuat taksonomi...',
     noTaxonomiesAvailable: 'Tidak ada taksonomi yang tersedia di survei yang dipilih',
+  },
+  confirmDelete: 'Hapus taksonomi {{taxonomyName}}?\n$t(common.cantUndoWarning)',
+  createTaxonomy: {
+    dialogTitle: 'Taksonomi baru',
   },
   edit: {
     nameDuplicateNotSaved:
@@ -70,6 +69,7 @@ export default {
       vernacularNames: 'Nama lokal',
     },
   },
+  header: 'Taksonomi',
   taxaCount: 'Jumlah takson',
   vernacularNameLabel: 'Label nama lokal',
 }

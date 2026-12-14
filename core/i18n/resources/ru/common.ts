@@ -1,45 +1,4 @@
 export default {
-  itemImages: {
-    title: 'Изображения',
-    add: 'Добавить изображение',
-    addHint:
-      'Нажмите, перетащите или вставьте изображение (JPEG, PNG или WebP). Перед загрузкой оно автоматически уменьшается.',
-    caption: 'Подпись',
-    credit: 'Автор',
-    creditPlaceholder: 'Фотограф, лицензия...',
-    delete: 'Удалить изображение',
-    deleteConfirm: 'Удалить это изображение?',
-    download: 'Скачать изображение',
-    enlarge: 'Нажмите, чтобы увеличить',
-    errors: {
-      formatNotSupported:
-        'Формат не поддерживается: используйте JPEG, PNG или WebP (фото HEIC нужно сначала преобразовать)',
-      maxCountReached: 'Достигнуто максимальное число изображений ({{maxCount}})',
-      originalTooBig: 'Файл слишком большой ({{size}}): максимум {{maxSize}}',
-      readError: 'Не удалось прочитать изображение',
-    },
-    maxCount: 'Макс. изображений на элемент',
-    pictureType: 'Тип изображения',
-    pictureTypes: {
-      wholePlant: 'Дерево / растение целиком',
-      leaf: 'Лист',
-      bark: 'Кора',
-      flower: 'Цветок',
-      fruit: 'Плод',
-      seed: 'Семя',
-      general: 'Общий вид',
-      detail: 'Деталь',
-      other: 'Другое',
-    },
-    quality: 'Качество изображений',
-    qualities: {
-      standard: 'Стандартное (1280 px, ~200 КБ)',
-      compact: 'Компактное (800 px, ~80 КБ)',
-    },
-    settingsTitle: 'Изображения элементов',
-    uploading: 'Загрузка изображения...',
-    viewerTitle: 'Изображения: {{item}}',
-  },
   common: {
     active: 'Активно',
     add: 'Добавить',
@@ -354,77 +313,6 @@ export default {
       visibleColumns: 'Видимые столбцы',
     },
   },
-  confirm: {
-    strongConfirmInputLabel: 'Для подтверждения введите следующий текст: **{{strongConfirmRequiredText}}**',
-  },
-  dropzone: {
-    acceptedFilesMessage: '(Будут приняты только файлы {{acceptedExtensions}} с максимальным размером {{maxSize}})',
-    error: {
-      fileNotValid: 'Выбранный файл недействителен',
-      fileTooBig: 'Выбранный файл слишком большой',
-      invalidFileExtension: 'Недопустимое расширение файла: {{extension}}',
-    },
-    message: 'Перетащите файл сюда или нажмите, чтобы выбрать его',
-    selectedFile: 'Выбранный файл',
-    selectedFile_few: 'Выбранные файлы',
-    selectedFile_many: 'Выбранные файлы',
-    selectedFile_other: 'Выбранные файлы',
-  },
-  error: {
-    pageNotFound: 'Страница не найдена',
-  },
-  geo: {
-    area: 'Площадь',
-    vertices: 'Вершины',
-    perimeter: 'Периметр',
-  },
-  files: {
-    header: 'Файлы',
-    missing: ' Отсутствующие файлы: {{count}}',
-    totalSize: 'Общий размер: {{size}}',
-    fileName: 'Имя файла',
-    fileSize: 'Размер файла',
-  },
-  sidebar: {
-    collapse: 'Свернуть меню',
-    expand: 'Развернуть меню',
-    logout: 'Выйти',
-    navigation: 'Основная навигация',
-  },
-  header: {
-    theme: {
-      label: 'Тема',
-      light: 'Светлая',
-      dark: 'Тёмная',
-      system: 'Системная',
-    },
-    myProfile: 'Мой профиль',
-    qrCodeLoginDialog: {
-      title: 'Вход в Arena Mobile с помощью QR-кода',
-      instructions: `1. Откройте приложение **Arena Mobile** на вашем мобильном устройстве
-2. Перейдите в меню **Настройки**
-3. Выберите **Подключение к серверу**
-4. Нажмите **Войти с помощью QR-кода**
-5. Отсканируйте QR-код, отображаемый на этом экране`,
-      success: 'Вход выполнен успешно!',
-      error: 'Ошибка при генерации QR-кода: {{error}}',
-    },
-  },
-  nodeDefsTypes: {
-    integer: 'Целое число',
-    decimal: 'Десятичное число',
-    text: 'Текст',
-    date: 'Дата',
-    time: 'Время',
-    boolean: 'Логическое',
-    code: 'Код',
-    coordinate: 'Координата',
-    geo: 'Геопространственные данные',
-    taxon: 'Таксон',
-    file: 'Файл',
-    entity: 'Сущность',
-  },
-  // ====== App modules and views
   appModules: {
     home: 'Главная',
     landing: 'Приветствие',
@@ -513,78 +401,27 @@ export default {
     privacyPolicy: 'Политика конфиденциальности',
     userManual: 'Руководство пользователя',
   },
-  itemsTable: {
-    unused: 'Неиспользуемые',
-    noItemsAdded: 'Нет добавленных элементов',
-    selectedItemsCount: '{{count}} элемент выбран',
-    selectedItemsCount_few: '{{count}} элемента выбрано',
-    selectedItemsCount_many: '{{count}} элементов выбрано',
-    selectedItemsCount_other: '{{count}} элемента выбрано',
-  },
-  helpView: {
-    about: {
-      text: `
-О программе
-========
-
-$t(common.appNameFull)
---------
- 
- * Разработано: $t(links.openforis)
- * Версия: {{version}}
- * Веб-сайт: $t(links.openforisArenaWebsite)
- * Видеоуроки Arena в Академии онлайн-обучения ФАО: $t(links.arenaVideoTutorialsInFaoElearningAcademy)
- * Видеоуроки Arena на YouTube: $t(links.arenaVideoTutorialsInYouTube)
- * Форум поддержки: $t(links.supportForum)
- * Arena на GitHub: $t(links.arenaInGitHub)
- * Скрипты Arena R на GitHub: $t(links.arenaRScriptsInGitHub)
-`,
-    },
-    changelog: {
-      title: '$t(appModules.changelog)',
-    },
-  },
-  // ====== Survey views
-  languagesEditor: {
-    languages: 'Язык(и)',
-  },
-  importTemplate: {
-    download: 'Скачать',
-    fileFormat: 'Формат файла',
-    fileFormatInfo: 'Формат таблицы шаблона: CSV (текстовый файл, значения через запятую) или Excel (.xlsx).',
-    fileFormats: {
-      csv: 'CSV',
-      xlsx: 'Excel',
-    },
-    templateType: 'Шаблон',
-    withImages: 'Включить изображения',
-    withImagesInfo:
-      'Скачивает ZIP-файл с таблицей и папкой изображений: в таблице есть столбцы изображений (имя файла, тип изображения, подпись и автор), с примерами изображений.',
-  },
-  urls: {
-    openforisWebsite: 'https://www.openforis.org',
-    openforisArenaWebsite: '$t(urls.openforisWebsite)/arena',
-    supportForum: 'https://openforis.support',
-  },
-  links: {
-    openforis: '<a href="$t(urls.openforisWebsite)" target="_blank" rel="noopener noreferrer">$t(common.openForis)</a>',
-    openforisArenaWebsite:
-      '<a href="$t(urls.openforisArenaWebsite)" target="_blank" rel="noopener noreferrer">$t(urls.openforisArenaWebsite)</a>',
-    supportForum: '<a href="$t(urls.supportForum)" target="_blank" rel="noopener noreferrer">$t(urls.supportForum)</a>',
-    arenaVideoTutorialsInFaoElearningAcademy:
-      '<a href="https://elearning.fao.org/course/view.php?id=1455" target="_blank" rel="noopener noreferrer">FAO elearning Academy</a>',
-    arenaVideoTutorialsInYouTube:
-      '<a href="https://www.youtube.com/playlist?list=PL0Rrgop7D4QAWSJMtRQojzKuhF4vPS6Rs" target="_blank" rel="noopener noreferrer">YouTube</a>',
-    arenaInGitHub:
-      '<a href="https://github.com/openforis/arena" target="_blank" rel="noopener noreferrer">https://github.com/openforis/arena</a>',
-    arenaRScriptsInGitHub:
-      '<a href="https://github.com/openforis/arena-r" target="_blank" rel="noopener noreferrer">https://github.com/openforis/arena-r</a>',
-  },
-  surveyDefsLoader: {
-    requireSurveyPublish: 'Этот раздел доступен только после публикации опроса',
+  confirm: {
+    strongConfirmInputLabel: 'Для подтверждения введите следующий текст: **{{strongConfirmRequiredText}}**',
   },
   designerView: {
     formPreview: 'Предварительный просмотр формы',
+  },
+  dropzone: {
+    acceptedFilesMessage: '(Будут приняты только файлы {{acceptedExtensions}} с максимальным размером {{maxSize}})',
+    error: {
+      fileNotValid: 'Выбранный файл недействителен',
+      fileTooBig: 'Выбранный файл слишком большой',
+      invalidFileExtension: 'Недопустимое расширение файла: {{extension}}',
+    },
+    message: 'Перетащите файл сюда или нажмите, чтобы выбрать его',
+    selectedFile: 'Выбранный файл',
+    selectedFile_few: 'Выбранные файлы',
+    selectedFile_many: 'Выбранные файлы',
+    selectedFile_other: 'Выбранные файлы',
+  },
+  error: {
+    pageNotFound: 'Страница не найдена',
   },
   expression: {
     areaOfInterestNotFound:
@@ -604,7 +441,6 @@ $t(common.appNameFull)
       'Выражение не поддерживается: проверьте его синтаксис (например, отсутствует оператор между двумя значениями)',
     undefinedFunction: 'Неопределенная функция: {{name}}',
   },
-  // ====== Help views
   extraProp: {
     label: 'Дополнительное свойство',
     label_few: 'Дополнительные свойства',
@@ -632,6 +468,153 @@ $t(common.appNameFull)
     name: 'Название свойства {{position}}',
     value: 'Значение',
   },
+  files: {
+    header: 'Файлы',
+    missing: ' Отсутствующие файлы: {{count}}',
+    totalSize: 'Общий размер: {{size}}',
+    fileName: 'Имя файла',
+    fileSize: 'Размер файла',
+  },
+  geo: {
+    area: 'Площадь',
+    vertices: 'Вершины',
+    perimeter: 'Периметр',
+  },
+  header: {
+    theme: {
+      label: 'Тема',
+      light: 'Светлая',
+      dark: 'Тёмная',
+      system: 'Системная',
+    },
+    myProfile: 'Мой профиль',
+    qrCodeLoginDialog: {
+      title: 'Вход в Arena Mobile с помощью QR-кода',
+      instructions: `1. Откройте приложение **Arena Mobile** на вашем мобильном устройстве
+2. Перейдите в меню **Настройки**
+3. Выберите **Подключение к серверу**
+4. Нажмите **Войти с помощью QR-кода**
+5. Отсканируйте QR-код, отображаемый на этом экране`,
+      success: 'Вход выполнен успешно!',
+      error: 'Ошибка при генерации QR-кода: {{error}}',
+    },
+  },
+  helpView: {
+    about: {
+      text: `
+О программе
+========
+
+$t(common.appNameFull)
+--------
+ 
+ * Разработано: $t(links.openforis)
+ * Версия: {{version}}
+ * Веб-сайт: $t(links.openforisArenaWebsite)
+ * Видеоуроки Arena в Академии онлайн-обучения ФАО: $t(links.arenaVideoTutorialsInFaoElearningAcademy)
+ * Видеоуроки Arena на YouTube: $t(links.arenaVideoTutorialsInYouTube)
+ * Форум поддержки: $t(links.supportForum)
+ * Arena на GitHub: $t(links.arenaInGitHub)
+ * Скрипты Arena R на GitHub: $t(links.arenaRScriptsInGitHub)
+`,
+    },
+    changelog: {
+      title: '$t(appModules.changelog)',
+    },
+  },
+  importTemplate: {
+    download: 'Скачать',
+    fileFormat: 'Формат файла',
+    fileFormatInfo: 'Формат таблицы шаблона: CSV (текстовый файл, значения через запятую) или Excel (.xlsx).',
+    fileFormats: {
+      csv: 'CSV',
+      xlsx: 'Excel',
+    },
+    templateType: 'Шаблон',
+    withImages: 'Включить изображения',
+    withImagesInfo:
+      'Скачивает ZIP-файл с таблицей и папкой изображений: в таблице есть столбцы изображений (имя файла, тип изображения, подпись и автор), с примерами изображений.',
+  },
+  itemImages: {
+    title: 'Изображения',
+    add: 'Добавить изображение',
+    addHint:
+      'Нажмите, перетащите или вставьте изображение (JPEG, PNG или WebP). Перед загрузкой оно автоматически уменьшается.',
+    caption: 'Подпись',
+    credit: 'Автор',
+    creditPlaceholder: 'Фотограф, лицензия...',
+    delete: 'Удалить изображение',
+    deleteConfirm: 'Удалить это изображение?',
+    download: 'Скачать изображение',
+    enlarge: 'Нажмите, чтобы увеличить',
+    errors: {
+      formatNotSupported:
+        'Формат не поддерживается: используйте JPEG, PNG или WebP (фото HEIC нужно сначала преобразовать)',
+      maxCountReached: 'Достигнуто максимальное число изображений ({{maxCount}})',
+      originalTooBig: 'Файл слишком большой ({{size}}): максимум {{maxSize}}',
+      readError: 'Не удалось прочитать изображение',
+    },
+    maxCount: 'Макс. изображений на элемент',
+    pictureType: 'Тип изображения',
+    pictureTypes: {
+      wholePlant: 'Дерево / растение целиком',
+      leaf: 'Лист',
+      bark: 'Кора',
+      flower: 'Цветок',
+      fruit: 'Плод',
+      seed: 'Семя',
+      general: 'Общий вид',
+      detail: 'Деталь',
+      other: 'Другое',
+    },
+    quality: 'Качество изображений',
+    qualities: {
+      standard: 'Стандартное (1280 px, ~200 КБ)',
+      compact: 'Компактное (800 px, ~80 КБ)',
+    },
+    settingsTitle: 'Изображения элементов',
+    uploading: 'Загрузка изображения...',
+    viewerTitle: 'Изображения: {{item}}',
+  },
+  itemsTable: {
+    unused: 'Неиспользуемые',
+    noItemsAdded: 'Нет добавленных элементов',
+    selectedItemsCount: '{{count}} элемент выбран',
+    selectedItemsCount_few: '{{count}} элемента выбрано',
+    selectedItemsCount_many: '{{count}} элементов выбрано',
+    selectedItemsCount_other: '{{count}} элемента выбрано',
+  },
+  languagesEditor: {
+    languages: 'Язык(и)',
+  },
+  links: {
+    openforis: '<a href="$t(urls.openforisWebsite)" target="_blank" rel="noopener noreferrer">$t(common.openForis)</a>',
+    openforisArenaWebsite:
+      '<a href="$t(urls.openforisArenaWebsite)" target="_blank" rel="noopener noreferrer">$t(urls.openforisArenaWebsite)</a>',
+    supportForum: '<a href="$t(urls.supportForum)" target="_blank" rel="noopener noreferrer">$t(urls.supportForum)</a>',
+    arenaVideoTutorialsInFaoElearningAcademy:
+      '<a href="https://elearning.fao.org/course/view.php?id=1455" target="_blank" rel="noopener noreferrer">FAO elearning Academy</a>',
+    arenaVideoTutorialsInYouTube:
+      '<a href="https://www.youtube.com/playlist?list=PL0Rrgop7D4QAWSJMtRQojzKuhF4vPS6Rs" target="_blank" rel="noopener noreferrer">YouTube</a>',
+    arenaInGitHub:
+      '<a href="https://github.com/openforis/arena" target="_blank" rel="noopener noreferrer">https://github.com/openforis/arena</a>',
+    arenaRScriptsInGitHub:
+      '<a href="https://github.com/openforis/arena-r" target="_blank" rel="noopener noreferrer">https://github.com/openforis/arena-r</a>',
+  },
+  nodeDefsTypes: {
+    integer: 'Целое число',
+    decimal: 'Десятичное число',
+    text: 'Текст',
+    date: 'Дата',
+    time: 'Время',
+    boolean: 'Логическое',
+    code: 'Код',
+    coordinate: 'Координата',
+    geo: 'Геопространственные данные',
+    taxon: 'Таксон',
+    file: 'Файл',
+    entity: 'Сущность',
+  },
   record: {
     ancestorNotFound: 'Родительский узел не найден в записи',
     keyDuplicate: 'Дубликат ключа записи',
@@ -654,5 +637,19 @@ $t(common.appNameFull)
         minNotReached: 'Узлов {{nodeDefName}} должно быть не менее {{minCount}}',
       },
     },
+  },
+  sidebar: {
+    collapse: 'Свернуть меню',
+    expand: 'Развернуть меню',
+    logout: 'Выйти',
+    navigation: 'Основная навигация',
+  },
+  surveyDefsLoader: {
+    requireSurveyPublish: 'Этот раздел доступен только после публикации опроса',
+  },
+  urls: {
+    openforisWebsite: 'https://www.openforis.org',
+    openforisArenaWebsite: '$t(urls.openforisWebsite)/arena',
+    supportForum: 'https://openforis.support',
   },
 }

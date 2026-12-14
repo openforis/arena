@@ -1,22 +1,12 @@
 export default {
-  and: 'Y',
-  or: 'O',
-  group: 'Grupo ()',
-  var: 'Variable',
   ancestorEntities: 'Entidades antecesoras',
-  node: 'Nodo (atributo o entidad)',
-  const: 'Valor constante',
-  call: 'Función',
-  operator: 'Operador',
-  geoCoordinateAtDistanceEditor: {
-    coordinateAttributeOrigin: 'Atributo de coordenada de origen',
-    distanceAttribute: 'Atributo de distancia',
-    bearingAttribute: 'Atributo de rumbo',
-  },
+  and: 'Y',
   areaOfInterestEditor: {
     areaOfInterest: 'Área de interés',
     areasOfInterestNotDefined: 'Aún no hay áreas de interés definidas: defínalas en Información de la encuesta → Mapa',
   },
+  call: 'Función',
+  const: 'Valor constante',
   coordinateAttribute: 'Atributo de coordenadas',
   coordinateAttributeWithPosition: 'Atributo de coordenada {{position}}',
   dateTimeDiffEditor: {
@@ -28,10 +18,19 @@ export default {
   error: {
     selectOneVariable: 'Por favor, seleccione una variable',
   },
+  geoCoordinateAtDistanceEditor: {
+    coordinateAttributeOrigin: 'Atributo de coordenada de origen',
+    distanceAttribute: 'Atributo de distancia',
+    bearingAttribute: 'Atributo de rumbo',
+  },
+  group: 'Grupo ()',
   header: {
     editingExpressionForNodeDefinition: 'Editando expresión {{qualifier}} para "{{nodeDef}}"',
     editingFunctionForNodeDefinition: 'Editando función "{{functionName}}" para "{{nodeDef}}"',
   },
+  node: 'Nodo (atributo o entidad)',
+  operator: 'Operador',
+  or: 'O',
   qualifier: {
     'default-values': 'valor predeterminado',
     'default-values-apply-if': 'aplicar si el valor predeterminado',
@@ -48,4 +47,5 @@ export default {
     constant: 'Constante',
     expression: 'Expresión',
   },
+  var: 'Variable',
 }

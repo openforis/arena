@@ -5,31 +5,6 @@ import {
 } from '@core/survey/category'
 
 export default {
-  categoryList: {
-    batchImport: 'Impor kategori secara massal (dari ZIP)',
-    batchImportCompleteSuccessfully: `{{importedCategories}} kategori berhasil diimpor!
-{{insertedCategories}} baru
-{{updatedCategories}} diperbarui`,
-    cloneFromAnotherSurvey: {
-      title: 'Klon Kategori dari Survei Lain',
-      sourceSurvey: 'Survei sumber',
-      sourceCategory: 'Kategori sumber',
-      loadingSurveys: 'Memuat survei...',
-      noSurveysAvailable: 'Tidak ada survei yang tersedia',
-      selectSurveyFirst: 'Pilih survei terlebih dahulu',
-      loadingCategories: 'Memuat kategori...',
-      noCategoriesAvailable: 'Tidak ada kategori yang tersedia di survei yang dipilih',
-    },
-    itemsCount: 'Jumlah item',
-    structure: 'Struktur',
-    types: {
-      flat: 'Datar',
-      hierarchical: 'Hierarkis',
-      reportingData: 'Data Pelaporan',
-      geoPackage: 'GeoPackage',
-      samplingPointData: 'Data Titik Sampel',
-    },
-  },
   categoryEdit: {
     importTemplate: {
       templateTypeInfo:
@@ -151,6 +126,31 @@ Properti tambahan '${locationItemExtraDefName}' akan ditambahkan ke item.`,
 - hasilnya akan digabungkan dengan data titik sampel dan disimpan di kategori '${samplingPointDataWhispCategoryName}'
 - jika kategori '${samplingPointDataWhispCategoryName}' sudah ada, isinya akan diganti
 - analisis berjalan di latar belakang dan dapat memakan waktu beberapa menit, tergantung jumlah titik sampel`,
+    },
+  },
+  categoryList: {
+    batchImport: 'Impor kategori secara massal (dari ZIP)',
+    batchImportCompleteSuccessfully: `{{importedCategories}} kategori berhasil diimpor!
+{{insertedCategories}} baru
+{{updatedCategories}} diperbarui`,
+    cloneFromAnotherSurvey: {
+      title: 'Klon Kategori dari Survei Lain',
+      sourceSurvey: 'Survei sumber',
+      sourceCategory: 'Kategori sumber',
+      loadingSurveys: 'Memuat survei...',
+      noSurveysAvailable: 'Tidak ada survei yang tersedia',
+      selectSurveyFirst: 'Pilih survei terlebih dahulu',
+      loadingCategories: 'Memuat kategori...',
+      noCategoriesAvailable: 'Tidak ada kategori yang tersedia di survei yang dipilih',
+    },
+    itemsCount: 'Jumlah item',
+    structure: 'Struktur',
+    types: {
+      flat: 'Datar',
+      hierarchical: 'Hierarkis',
+      reportingData: 'Data Pelaporan',
+      geoPackage: 'GeoPackage',
+      samplingPointData: 'Data Titik Sampel',
     },
   },
 }

@@ -23,15 +23,15 @@ export default {
     push_notification: 'アプリ内通知',
   },
   preview: 'プレビュー',
+  sendMessage: {
+    label: 'メッセージを送信',
+    confirmTitle: 'このメッセージを送信しますか？',
+  },
   severity: {
     label: '重要度',
     info: '情報',
     warning: '警告',
     critical: '重大',
-  },
-  sendMessage: {
-    label: 'メッセージを送信',
-    confirmTitle: 'このメッセージを送信しますか？',
   },
   status: {
     label: '状態',

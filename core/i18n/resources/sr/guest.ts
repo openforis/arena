@@ -1,59 +1,4 @@
 export default {
-  loginView: {
-    title: 'Prijava',
-    subtitle: 'Dobrodošli! Unesite svoje podatke za nastavak u aplikaciji $t(common.appNameFull).',
-    backToLogin: 'Nazad na prijavu',
-    noAccountYet: 'Još nemate nalog?',
-    createAccount: 'Napravite nalog',
-    invitedToSurvey:
-      'Pozvani ste u istraživanje? Ne morate da pravite nalog: otvorite link iz imejla sa pozivnicom i pratite korake.',
-    or: 'ili',
-    twoFactorTitle: 'Verifikacija u dva koraka',
-    verify: 'Potvrdi',
-    lostYourDevice: 'Ne možete koristiti aplikaciju za autentifikaciju?',
-    yourName: 'Vaše ime',
-    yourEmail: 'Vaša e-adresa',
-    email: '$t(common.email)',
-    password: 'Lozinka',
-    repeatPassword: 'Ponovite lozinku',
-    yourNewPassword: 'Vaša nova lozinka',
-    repeatYourNewPassword: 'Ponovite novu lozinku',
-    requestAccess: 'Zatražite pristup',
-    resetPassword: 'Resetuj lozinku',
-    login: 'Prijavi se',
-    loginUsingBackupCode: 'Koristi rezervni kod',
-    forgotPassword: 'Zaboravljena lozinka?',
-    sendPasswordResetEmail: 'Pošalji e-poruku za resetovanje lozinke',
-    twoFactorBackupCode: '2FA rezervni kod',
-    twoFactorToken: 'Verifikacioni kod',
-    twoFactorTokenDescription: `Da bismo zaštitili vaš nalog, provjeravamo vaš identitet.
-
-Unesite kod generisan u vašoj aplikaciji za autentifikaciju.`,
-  },
-  externalLogin: {
-    signInWith: 'Prijavite se putem {{provider}}',
-    continueWith: 'Nastavite putem {{provider}}',
-    registeredUsersOnly: 'Samo za registrovane korisnike',
-    errors: {
-      providerNotAvailable: 'Ova opcija prijave nije dostupna. Pokušajte kasnije ili se prijavite e-poštom i lozinkom.',
-      flowInvalid: 'Prijava je istekla ili je započeta u drugom pregledaču. Pokušajte ponovo.',
-      providerError: 'Prijava putem spoljnog provajdera nije uspela. Pokušajte ponovo.',
-      emailNotVerified:
-        'Provajder nije potvrdio vašu adresu e-pošte, pa se ne može povezati sa nalogom. Prijavite se lozinkom i povežite provajdera iz svog profila.',
-      emailDomainNotAllowed: 'Nalozi sa ovim domenom e-pošte ne mogu da koriste ovu opciju prijave.',
-      userNotFound:
-        'Ne postoji nalog sa ovom adresom e-pošte. Zatražite pozivnicu od administratora istraživanja ili zatražite pristup.',
-      userNotFoundCreateAccount:
-        'Ne postoji nalog sa ovom imejl adresom. Prvo napravite nalog ili zatražite pozivnicu od administratora istraživanja.',
-      ambiguousEmail:
-        'Ovoj adresi e-pošte odgovara više naloga. Prijavite se lozinkom i povežite provajdera iz svog profila.',
-      identityAlreadyLinked: 'Ovaj nalog provajdera je već povezan sa drugim korisnikom.',
-      providerAlreadyLinked:
-        'Drugi nalog ovog provajdera je već povezan sa vašim korisnikom: prvo ga uklonite iz svog profila.',
-      invitationInvalid: 'Pozivnica nije važeća ili je istekla. Zatražite novu od administratora istraživanja.',
-      invalidTwoFactorCode: 'Neispravan verifikacioni kod.',
-    },
-  },
   accessRequestView: {
     whatHappensNext: 'Šta se dešava dalje?',
     alreadyHaveAnAccount: 'Već imate nalog?',
@@ -110,6 +55,90 @@ Hvala vam i uživajte u **$t(common.appNameFull)**!`,
     title: 'Zatražite pristup',
     whitelistSenderSuggestion: `Ako je pronađete u fascikli Spam/Neželjena pošta, dodajte **{{senderEmail}}** u svoje kontakte (adresar) ili je označite kao bezbjednu/nije spam, kako bi naše buduće e-poruke stizale direktno u vaše prijemno sanduče.`,
   },
+  externalLogin: {
+    signInWith: 'Prijavite se putem {{provider}}',
+    continueWith: 'Nastavite putem {{provider}}',
+    registeredUsersOnly: 'Samo za registrovane korisnike',
+    errors: {
+      providerNotAvailable: 'Ova opcija prijave nije dostupna. Pokušajte kasnije ili se prijavite e-poštom i lozinkom.',
+      flowInvalid: 'Prijava je istekla ili je započeta u drugom pregledaču. Pokušajte ponovo.',
+      providerError: 'Prijava putem spoljnog provajdera nije uspela. Pokušajte ponovo.',
+      emailNotVerified:
+        'Provajder nije potvrdio vašu adresu e-pošte, pa se ne može povezati sa nalogom. Prijavite se lozinkom i povežite provajdera iz svog profila.',
+      emailDomainNotAllowed: 'Nalozi sa ovim domenom e-pošte ne mogu da koriste ovu opciju prijave.',
+      userNotFound:
+        'Ne postoji nalog sa ovom adresom e-pošte. Zatražite pozivnicu od administratora istraživanja ili zatražite pristup.',
+      userNotFoundCreateAccount:
+        'Ne postoji nalog sa ovom imejl adresom. Prvo napravite nalog ili zatražite pozivnicu od administratora istraživanja.',
+      ambiguousEmail:
+        'Ovoj adresi e-pošte odgovara više naloga. Prijavite se lozinkom i povežite provajdera iz svog profila.',
+      identityAlreadyLinked: 'Ovaj nalog provajdera je već povezan sa drugim korisnikom.',
+      providerAlreadyLinked:
+        'Drugi nalog ovog provajdera je već povezan sa vašim korisnikom: prvo ga uklonite iz svog profila.',
+      invitationInvalid: 'Pozivnica nije važeća ili je istekla. Zatražite novu od administratora istraživanja.',
+      invalidTwoFactorCode: 'Neispravan verifikacioni kod.',
+    },
+  },
+  footer: {
+    website: 'O aplikaciji $t(common.appName)',
+    userManual: 'Korisničko uputstvo',
+    supportForum: 'Forum podrške',
+    version: 'Verzija {{version}}',
+  },
+  forgotPasswordView: {
+    title: 'Resetujte lozinku',
+    description: 'Unesite adresu e-pošte svog naloga i poslaćemo vam link za izbor nove lozinke.',
+    emailSent: `Ako postoji nalog za {{email}}, primićete poruku e-pošte sa linkom za resetovanje lozinke.
+
+Molimo provjerite i fasciklu Spam/Neželjena pošta.`,
+  },
+  loginView: {
+    title: 'Prijava',
+    subtitle: 'Dobrodošli! Unesite svoje podatke za nastavak u aplikaciji $t(common.appNameFull).',
+    backToLogin: 'Nazad na prijavu',
+    noAccountYet: 'Još nemate nalog?',
+    createAccount: 'Napravite nalog',
+    invitedToSurvey:
+      'Pozvani ste u istraživanje? Ne morate da pravite nalog: otvorite link iz imejla sa pozivnicom i pratite korake.',
+    or: 'ili',
+    twoFactorTitle: 'Verifikacija u dva koraka',
+    verify: 'Potvrdi',
+    lostYourDevice: 'Ne možete koristiti aplikaciju za autentifikaciju?',
+    yourName: 'Vaše ime',
+    yourEmail: 'Vaša e-adresa',
+    email: '$t(common.email)',
+    password: 'Lozinka',
+    repeatPassword: 'Ponovite lozinku',
+    yourNewPassword: 'Vaša nova lozinka',
+    repeatYourNewPassword: 'Ponovite novu lozinku',
+    requestAccess: 'Zatražite pristup',
+    resetPassword: 'Resetuj lozinku',
+    login: 'Prijavi se',
+    loginUsingBackupCode: 'Koristi rezervni kod',
+    forgotPassword: 'Zaboravljena lozinka?',
+    sendPasswordResetEmail: 'Pošalji e-poruku za resetovanje lozinke',
+    twoFactorBackupCode: '2FA rezervni kod',
+    twoFactorToken: 'Verifikacioni kod',
+    twoFactorTokenDescription: `Da bismo zaštitili vaš nalog, provjeravamo vaš identitet.
+
+Unesite kod generisan u vašoj aplikaciji za autentifikaciju.`,
+  },
+  pitch: {
+    default: {
+      title: 'Terenski podaci, od prikupljanja do analize.',
+      description:
+        'Kreirajte višejezične obrasce, upravljajte višeciklusnim inventurama, provjerite kvalitet podataka i analizirajte rezultate pomoću integrisanog RStudija.',
+    },
+    accessRequest: {
+      title: 'Započnite svoje prvo istraživanje u aplikaciji $t(common.appName).',
+    },
+    tags: {
+      forestInventories: 'Inventure šuma',
+      questionnaires: 'Upitnici',
+      multiCycle: 'Više ciklusa',
+      statisticalAnalysis: 'Statistička analiza',
+    },
+  },
   registrationView: {
     title: 'Napravite nalog',
     introduction:
@@ -165,34 +194,5 @@ Hvala i uživajte u **$t(common.appNameFull)**!`,
     completeRegistration: 'Završi registraciju',
     completeRegistrationWith: 'Završite registraciju preko {{provider}}',
     definePassword: 'Postavite lozinku',
-  },
-  forgotPasswordView: {
-    title: 'Resetujte lozinku',
-    description: 'Unesite adresu e-pošte svog naloga i poslaćemo vam link za izbor nove lozinke.',
-    emailSent: `Ako postoji nalog za {{email}}, primićete poruku e-pošte sa linkom za resetovanje lozinke.
-
-Molimo provjerite i fasciklu Spam/Neželjena pošta.`,
-  },
-  pitch: {
-    default: {
-      title: 'Terenski podaci, od prikupljanja do analize.',
-      description:
-        'Kreirajte višejezične obrasce, upravljajte višeciklusnim inventurama, provjerite kvalitet podataka i analizirajte rezultate pomoću integrisanog RStudija.',
-    },
-    accessRequest: {
-      title: 'Započnite svoje prvo istraživanje u aplikaciji $t(common.appName).',
-    },
-    tags: {
-      forestInventories: 'Inventure šuma',
-      questionnaires: 'Upitnici',
-      multiCycle: 'Više ciklusa',
-      statisticalAnalysis: 'Statistička analiza',
-    },
-  },
-  footer: {
-    website: 'O aplikaciji $t(common.appName)',
-    userManual: 'Korisničko uputstvo',
-    supportForum: 'Forum podrške',
-    version: 'Verzija {{version}}',
   },
 }

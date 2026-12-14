@@ -1,10 +1,5 @@
 export default {
-  header: 'Taxonomie',
-  createTaxonomy: {
-    dialogTitle: 'Nouvelle taxonomie',
-  },
   cantBeDeleted: `$t(common.cantBeDeletedUsedItem, {'item': 'taxonomie'})`,
-  confirmDelete: 'Supprimer la taxonomie {{taxonomyName}} ?\n$t(common.cantUndoWarning)',
   cloneFromAnotherSurvey: {
     title: 'Cloner une taxonomie depuis une autre enquête',
     sourceSurvey: 'Enquête source',
@@ -14,6 +9,10 @@ export default {
     selectSurveyFirst: "Sélectionnez d'abord une enquête",
     loadingTaxonomies: 'Chargement des taxonomies...',
     noTaxonomiesAvailable: "Aucune taxonomie disponible dans l'enquête sélectionnée",
+  },
+  confirmDelete: 'Supprimer la taxonomie {{taxonomyName}} ?\n$t(common.cantUndoWarning)',
+  createTaxonomy: {
+    dialogTitle: 'Nouvelle taxonomie',
   },
   edit: {
     nameDuplicateNotSaved:
@@ -70,6 +69,7 @@ export default {
       vernacularNames: 'Noms vernaculaires',
     },
   },
+  header: 'Taxonomie',
   taxaCount: 'Nombre de taxons',
   vernacularNameLabel: 'Étiquette du nom vernaculaire',
 }

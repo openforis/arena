@@ -1,28 +1,15 @@
 export default {
-  and: 'БА',
-  or: 'ЭСВЭЛ',
-  group: 'Бүлэг ()',
-  var: 'Хувьсагч',
   ancestorEntities: 'Өвөг объектууд',
-  node: 'Зангилаа (шинж чанар эсвэл объект)',
-  const: 'Тогтмол утга',
-  call: 'Функц',
-  operator: 'Оператор',
-
-  geoCoordinateAtDistanceEditor: {
-    coordinateAttributeOrigin: 'Эх координатын шинж чанар',
-    distanceAttribute: 'Зайны шинж чанар',
-    bearingAttribute: 'Азимутын шинж чанар',
-  },
-
+  and: 'БА',
   areaOfInterestEditor: {
     areaOfInterest: 'Сонирхсон бүс',
     areasOfInterestNotDefined:
       'Сонирхсон бүс хараахан тодорхойлогдоогүй байна: Судалгааны мэдээлэл → Газрын зураг хэсэгт тодорхойлно уу',
   },
+  call: 'Функц',
+  const: 'Тогтмол утга',
   coordinateAttribute: 'Координатын атрибут',
   coordinateAttributeWithPosition: 'Координат шинж чанар {{position}}',
-
   dateTimeDiffEditor: {
     firstDateAttribute: 'Эхний огнооны шинж чанар',
     firstTimeAttribute: 'Эхний цагийн шинж чанар',
@@ -32,12 +19,19 @@ export default {
   error: {
     selectOneVariable: 'Нэг хувьсагч сонгоно уу',
   },
-
+  geoCoordinateAtDistanceEditor: {
+    coordinateAttributeOrigin: 'Эх координатын шинж чанар',
+    distanceAttribute: 'Зайны шинж чанар',
+    bearingAttribute: 'Азимутын шинж чанар',
+  },
+  group: 'Бүлэг ()',
   header: {
     editingExpressionForNodeDefinition: '"{{nodeDef}}"-ийн {{qualifier}} илэрхийллийг засах',
     editingFunctionForNodeDefinition: '"{{nodeDef}}"-ийн "{{functionName}}" функцийг засах',
   },
-
+  node: 'Зангилаа (шинж чанар эсвэл объект)',
+  operator: 'Оператор',
+  or: 'ЭСВЭЛ',
   qualifier: {
     'default-values': 'үндсэн утга',
     'default-values-apply-if': 'үндсэн утга хэрэглэх бол',
@@ -49,11 +43,10 @@ export default {
     'validations-apply-if': 'баталгаажуулалтын дүрэм хэрэглэх бол',
     'visible-if': 'хэрэв харагдах бол',
   },
-
   selectAFunction: 'Функц сонгох',
-
   valueType: {
     constant: 'Тогтмол',
     expression: 'Илэрхийлэл',
   },
+  var: 'Хувьсагч',
 }

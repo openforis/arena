@@ -5,31 +5,6 @@ import {
 } from '@core/survey/category'
 
 export default {
-  categoryList: {
-    batchImport: 'Пакетный импорт категорий (из ZIP)',
-    batchImportCompleteSuccessfully: `{{importedCategories}} категорий успешно импортировано!
-{{insertedCategories}} новых
-{{updatedCategories}} обновленных`,
-    cloneFromAnotherSurvey: {
-      title: 'Клонировать категорию из другого опроса',
-      sourceSurvey: 'Исходный опрос',
-      sourceCategory: 'Исходная категория',
-      loadingSurveys: 'Загрузка опросов...',
-      noSurveysAvailable: 'Нет доступных опросов',
-      selectSurveyFirst: 'Сначала выберите опрос',
-      loadingCategories: 'Загрузка категорий...',
-      noCategoriesAvailable: 'В выбранном опросе нет доступных категорий',
-    },
-    itemsCount: 'Количество элементов',
-    structure: 'Структура',
-    types: {
-      flat: 'Плоская',
-      hierarchical: 'Иерархическая',
-      reportingData: 'Отчетные данные',
-      geoPackage: 'GeoPackage',
-      samplingPointData: 'Данные точек выборки',
-    },
-  },
   categoryEdit: {
     importTemplate: {
       templateTypeInfo:
@@ -153,6 +128,31 @@ $t(common.cantUndoWarning)`,
 - результаты будут объединены с данными точек выборки и сохранены в категории '${samplingPointDataWhispCategoryName}'
 - если категория '${samplingPointDataWhispCategoryName}' уже существует, её содержимое будет заменено
 - анализ выполняется в фоновом режиме и может занять несколько минут в зависимости от количества точек выборки`,
+    },
+  },
+  categoryList: {
+    batchImport: 'Пакетный импорт категорий (из ZIP)',
+    batchImportCompleteSuccessfully: `{{importedCategories}} категорий успешно импортировано!
+{{insertedCategories}} новых
+{{updatedCategories}} обновленных`,
+    cloneFromAnotherSurvey: {
+      title: 'Клонировать категорию из другого опроса',
+      sourceSurvey: 'Исходный опрос',
+      sourceCategory: 'Исходная категория',
+      loadingSurveys: 'Загрузка опросов...',
+      noSurveysAvailable: 'Нет доступных опросов',
+      selectSurveyFirst: 'Сначала выберите опрос',
+      loadingCategories: 'Загрузка категорий...',
+      noCategoriesAvailable: 'В выбранном опросе нет доступных категорий',
+    },
+    itemsCount: 'Количество элементов',
+    structure: 'Структура',
+    types: {
+      flat: 'Плоская',
+      hierarchical: 'Иерархическая',
+      reportingData: 'Отчетные данные',
+      geoPackage: 'GeoPackage',
+      samplingPointData: 'Данные точек выборки',
     },
   },
 }

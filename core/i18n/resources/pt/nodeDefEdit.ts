@@ -1,30 +1,180 @@
 export default {
   additionalFields: 'Campos adicionais',
-  basic: 'Básico',
   advanced: 'Avançado',
-  mobileApp: 'Aplicativo móvel',
-  print: 'Impressão',
-  printProps: {
-    printOrientation: {
-      label: 'Orientação da página',
-      info: 'Orientação usada quando esta entidade inicia sua própria seção imprimível. Por padrão, herda a orientação do documento escolhida na exportação.',
+  advancedProps: {
+    defaultValuesNotSpecified: 'Valores padrão não especificados',
+    defaultValuesSpecified: 'Valores padrão especificados',
+    editableAlways: 'Sempre editável',
+    editableIfConditionIsMet: 'Editável quando a condição é atendida',
+    relevantIfRadioNone: 'Sempre relevante',
+    relevantIfRadioDefined: 'Relevante quando a condição é atendida',
+    visibleAlways: 'Sempre visível',
+    visibleIfConditionIsMet: 'Visível quando a condição é atendida',
+    areaBasedEstimate: 'Estimativa baseada em área',
+    defaultValues: 'Valores padrão',
+    defaultValuesInfo: `Isto permite preencher automaticamente uma resposta com base em regras específicas.
+    Se você configurar várias regras, o sistema irá verificá-las em ordem, de cima para baixo.
+    Ele aplicará a primeira regra que atender às condições e usará esse resultado como resposta.`,
+    defaultValueEvaluatedOneTime: 'Valor padrão avaliado apenas uma vez',
+    defaultValueEvaluatedOneTimeInfo: `O valor padrão será avaliado apenas uma vez, quando o atributo for criado.
+    Se não estiver marcado, o valor padrão será reavaliado toda vez que o registro for atualizado.
+    Deve ser marcado ao usar expressões como now() ou uuid(), que devem ser avaliadas apenas uma vez, quando o valor do atributo for gerado pela primeira vez.`,
+    defaultValuesNotEditableForAutoIncrementalKey:
+      'Valores padrão não editáveis porque a chave auto incremental está definida',
+    editableIf: 'Editável se',
+    editableIfInfo: `Por padrão, um usuário sempre pode acessar um campo relevante.
+Aqui podemos definir uma regra para indicar se o usuário pode digitar ou alterar este campo.
+Isto define se um usuário pode digitar ou alterar este campo.
+Se as condições definidas forem atendidas, o campo pode ser editado. Caso contrário, ele fica somente leitura (bloqueado).`,
+    hidden: 'Sempre oculto',
+    hiddenInReport: 'Ocultar no Painel Analítico',
+    hiddenInReportInfo: `Se marcado, o atributo não ficará visível no Painel Analítico`,
+    hiddenWhenNotRelevant: 'Oculto quando não relevante',
+    itemsFilter: 'Filtro de itens',
+    itemsFilterInfo: `Expressão usada para filtrar itens selecionáveis.
+    Na expressão, a palavra "this" se referirá ao próprio item. 
+    Ex.: this.region = region_attribute_name 
+    (onde "region" é o nome de uma propriedade extra definida para o item e region_attribute_name é o nome de um atributo no inventário)`,
+    readOnly: 'Somente leitura',
+    relevantIf: 'Relevante se',
+    relevantIfInfo: `Por padrão, todos os campos ficam ativos.
+    Se você definir uma regra de relevância e ela não for atendida, o campo ficará cinza ou será ocultado por completo,
+    e respostas automáticas serão ignoradas.
+    Use isso para mostrar ou ocultar partes do formulário dinamicamente; por exemplo, mostrar "Especifique" apenas quando o usuário selecionar "Outro".`,
+    script: 'Script',
+    visibleIf: 'Visível se',
+    visibleIfInfo: `Por padrão, um campo é sempre visível.
+    Se você definir uma regra, ele só será visível quando essa regra for atendida; caso contrário, ficará oculto.
+    Observação: diferente de ocultar um campo "não relevante", um campo oculto ainda pode salvar uma resposta automática.
+    Isso é útil para ocultar seções inteiras do formulário com base em quem está logado (por exemplo, por função).`,
+  },
+  basic: 'Básico',
+  basicProps: {
+    analysis: 'Análise',
+    autoIncrementalKey: {
+      label: 'Auto incremental',
+      info: 'O valor será gerado automaticamente',
     },
-    orientations: {
-      default: 'Padrão (documento)',
-      portrait: 'Retrato',
-      landscape: 'Paisagem',
+    autoCreateMinCountItems: {
+      label: 'Criar mínimo de itens automaticamente',
+      info: 'Quando a entidade se torna relevante ou sua entidade pai é criada, um número de entidades igual ao mínimo será gerado automaticamente.',
+    },
+    displayAs: 'Exibir como',
+    displayIn: 'Exibir em',
+    entitySource: 'Origem da entidade',
+    enumerate: {
+      label: 'Enumerar',
+      info: `As linhas serão geradas automaticamente usando os itens de categoria associados a um atributo de código marcado como Chave definido dentro da entidade; as linhas não podem ser adicionadas nem excluídas e o atributo de código-chave não será editável`,
+    },
+    enumeratingItemsExpression: {
+      label: 'Expressão dos itens de enumeração',
+      info: 'Expressão opcional que filtra quais itens da categoria são enumerados (ex.: unique(table_source.source_type)). Quando vazia, todos os itens da categoria são usados.',
+    },
+    enumerator: {
+      label: 'Enumerador',
+      info: 'Os itens da categoria serão usados para gerar as linhas da entidade pai',
+    },
+    form: 'Formulário',
+    formula: 'Fórmula',
+    includedInClonedData: 'Incluído nos dados clonados',
+    includedInMultipleEntitySummary: {
+      label: 'Incluir no resumo da entidade múltipla',
+      info: `Se marcado, o valor do atributo ficará visível no seletor de entidades e na tela de resumo da entidade`,
+    },
+    includedInRecordsList: {
+      label: 'Incluir na lista de registros',
+      info: `Se marcado, o atributo ficará visível na lista de registros`,
+    },
+    key: 'Chave',
+    maxKeysCountReached: 'Número máximo de chaves atingido ({{maxKeysCount}})',
+    multiple: 'Múltiplo',
+    ownPage: 'Página própria',
+    parentPage: 'Página pai ({{parentPage}})',
+    qualifier: {
+      label: 'Qualificador',
+      info: `Quando um novo registro é criado por um usuário pertencente a um grupo, este atributo será automaticamente preenchido com o valor especificado para ele nos qualificadores do grupo do usuário. Os usuários só poderão ver e modificar registros pertencentes ao seu próprio grupo, se pertencerem a um.`,
+    },
+    table: 'Tabela',
+  },
+  booleanProps: {
+    labelValue: 'Valor do rótulo',
+    labelValues: {
+      trueFalse: '$t(common.true)/$t(common.false)',
+      yesNo: '$t(common.yes)/$t(common.no)',
     },
   },
-  validations: 'Validações',
-  function: 'Função',
+  cannotChangeIntoMultipleWithDefaultValues:
+    'Este nó não pode ser convertido para múltiplo porque possui valores padrão.',
+  cannotDeleteNodeDefReferenced: `Não é possível excluir "{{nodeDef}}": ele é referenciado por estas definições de nó: {{nodeDefDependents}}`,
+  categoriesClonedFromSurvey: 'As seguintes categorias também foram clonadas do inventário de origem: {{names}}',
+  cloneDialog: {
+    confirmButtonLabel: 'Clonar',
+    title: 'Clonando definição de nó "{{nodeDefName}}"',
+    entitySelectLabel: 'Entidade para clonar:',
+  },
+  codeProps: {
+    category: 'Categoria',
+    codeShown: 'Mostrar código',
+    displayAsTypes: {
+      checkbox: 'Caixa de seleção',
+      dropdown: 'Lista suspensa',
+    },
+    parentCode: 'Código pai',
+  },
+  conversion: {
+    dialogTitle: 'Converter {{nodeDefName}} para outro tipo',
+    fromType: 'Do tipo',
+    toType: 'Para o tipo',
+  },
+  coordinateProps: {
+    allowOnlyDeviceCoordinate: 'Permitir apenas coordenada do dispositivo',
+    allowOnlyDeviceCoordinateInfo: `Aplica-se apenas ao Arena Mobile: se marcado, o usuário não poderá modificar os valores X/Y, e somente o GPS do dispositivo poderá ser usado para obtê-los`,
+    mapMarkerColor: 'Cor do marcador no mapa',
+  },
+  decimalProps: {
+    maxNumberDecimalDigits: 'Número máximo de casas decimais',
+  },
   editingFunction: 'Editando função {{functionName}}',
+  editorCompletionHelp: '- Mostrar as variáveis e funções disponíveis que podem ser usadas',
   editorHelp: {
     json: 'Expressões válidas são um subconjunto de Javascript.',
     sql: 'Somente expressões SQL válidas são permitidas.',
   },
-  editorCompletionHelp: '- Mostrar as variáveis e funções disponíveis que podem ser usadas',
   editorTextSearchHelp:
     "Pesquise valores de texto com text_attr.includes('abc'), text_attr.startsWith('abc') ou text_attr.endsWith('abc'); adicione .toLowerCase() antes deles para ignorar maiúsculas e minúsculas, por exemplo, text_attr.toLowerCase().includes('abc')",
+  expressionsProp: {
+    expression: 'Expressão',
+    applyIf: 'Aplicar se',
+    confirmDelete: 'Excluir esta expressão?',
+    severity: 'Severidade',
+  },
+  fileProps: {
+    fileNameExpression: 'Expressão do nome do arquivo',
+    fileType: 'Tipo de arquivo',
+    fileTypes: {
+      image: 'Imagem',
+      video: 'Vídeo',
+      audio: 'Áudio',
+      other: 'Outro',
+    },
+    maxFileSize: 'Tamanho máx. do arquivo (Mb)',
+    numberOfFiles: 'Vá para Validações para alterar o número mín. e máx. de arquivos.',
+    showGeotagInformation: 'Mostrar informações de geotag',
+    allowScreenCaptureInMap: 'Permitir salvar captura de tela na visualização do mapa',
+  },
+  filterVariable: 'Variável para filtrar itens',
+  filterVariableForLevel: 'Variável para {{levelName}}',
+  formHeaderProps: {
+    headerColorLabel: 'Cor do cabeçalho',
+    headerColor: {
+      blue: 'Azul',
+      green: 'Verde',
+      orange: 'Laranja',
+      red: 'Vermelho',
+      yellow: 'Amarelo',
+    },
+  },
+  function: 'Função',
   functionDescriptions: {
     appId:
       'Retorna o identificador do aplicativo que edita o registro: "arena" (Arena) ou "am" (Arena Mobile). $t(nodeDefEdit:functionDescriptions.appInfoNote)',
@@ -97,100 +247,20 @@ export default {
   functionName: {
     rowIndex: 'Índice da linha',
   },
-  basicProps: {
-    analysis: 'Análise',
-    autoIncrementalKey: {
-      label: 'Auto incremental',
-      info: 'O valor será gerado automaticamente',
-    },
-    autoCreateMinCountItems: {
-      label: 'Criar mínimo de itens automaticamente',
-      info: 'Quando a entidade se torna relevante ou sua entidade pai é criada, um número de entidades igual ao mínimo será gerado automaticamente.',
-    },
-    displayAs: 'Exibir como',
-    displayIn: 'Exibir em',
-    entitySource: 'Origem da entidade',
-    enumerate: {
-      label: 'Enumerar',
-      info: `As linhas serão geradas automaticamente usando os itens de categoria associados a um atributo de código marcado como Chave definido dentro da entidade; as linhas não podem ser adicionadas nem excluídas e o atributo de código-chave não será editável`,
-    },
-    enumeratingItemsExpression: {
-      label: 'Expressão dos itens de enumeração',
-      info: 'Expressão opcional que filtra quais itens da categoria são enumerados (ex.: unique(table_source.source_type)). Quando vazia, todos os itens da categoria são usados.',
-    },
-    enumerator: {
-      label: 'Enumerador',
-      info: 'Os itens da categoria serão usados para gerar as linhas da entidade pai',
-    },
-    form: 'Formulário',
-    formula: 'Fórmula',
-    includedInClonedData: 'Incluído nos dados clonados',
-    includedInMultipleEntitySummary: {
-      label: 'Incluir no resumo da entidade múltipla',
-      info: `Se marcado, o valor do atributo ficará visível no seletor de entidades e na tela de resumo da entidade`,
-    },
-    includedInRecordsList: {
-      label: 'Incluir na lista de registros',
-      info: `Se marcado, o atributo ficará visível na lista de registros`,
-    },
-    key: 'Chave',
-    maxKeysCountReached: 'Número máximo de chaves atingido ({{maxKeysCount}})',
-    multiple: 'Múltiplo',
-    ownPage: 'Página própria',
-    parentPage: 'Página pai ({{parentPage}})',
-    qualifier: {
-      label: 'Qualificador',
-      info: `Quando um novo registro é criado por um usuário pertencente a um grupo, este atributo será automaticamente preenchido com o valor especificado para ele nos qualificadores do grupo do usuário. Os usuários só poderão ver e modificar registros pertencentes ao seu próprio grupo, se pertencerem a um.`,
-    },
-    table: 'Tabela',
+  geoProps: {
+    positionTracking: 'Rastreamento de posição',
+    positionTrackingInfo:
+      'Aplica-se apenas ao Arena Mobile: se marcado, o valor é o trajeto percorrido pelo usuário durante o preenchimento do registro (gravado rastreando a posição do dispositivo) e não pode ser editado manualmente',
   },
-  advancedProps: {
-    defaultValuesNotSpecified: 'Valores padrão não especificados',
-    defaultValuesSpecified: 'Valores padrão especificados',
-    editableAlways: 'Sempre editável',
-    editableIfConditionIsMet: 'Editável quando a condição é atendida',
-    relevantIfRadioNone: 'Sempre relevante',
-    relevantIfRadioDefined: 'Relevante quando a condição é atendida',
-    visibleAlways: 'Sempre visível',
-    visibleIfConditionIsMet: 'Visível quando a condição é atendida',
-    areaBasedEstimate: 'Estimativa baseada em área',
-    defaultValues: 'Valores padrão',
-    defaultValuesInfo: `Isto permite preencher automaticamente uma resposta com base em regras específicas.
-    Se você configurar várias regras, o sistema irá verificá-las em ordem, de cima para baixo.
-    Ele aplicará a primeira regra que atender às condições e usará esse resultado como resposta.`,
-    defaultValueEvaluatedOneTime: 'Valor padrão avaliado apenas uma vez',
-    defaultValueEvaluatedOneTimeInfo: `O valor padrão será avaliado apenas uma vez, quando o atributo for criado.
-    Se não estiver marcado, o valor padrão será reavaliado toda vez que o registro for atualizado.
-    Deve ser marcado ao usar expressões como now() ou uuid(), que devem ser avaliadas apenas uma vez, quando o valor do atributo for gerado pela primeira vez.`,
-    defaultValuesNotEditableForAutoIncrementalKey:
-      'Valores padrão não editáveis porque a chave auto incremental está definida',
-    editableIf: 'Editável se',
-    editableIfInfo: `Por padrão, um usuário sempre pode acessar um campo relevante.
-Aqui podemos definir uma regra para indicar se o usuário pode digitar ou alterar este campo.
-Isto define se um usuário pode digitar ou alterar este campo.
-Se as condições definidas forem atendidas, o campo pode ser editado. Caso contrário, ele fica somente leitura (bloqueado).`,
-    hidden: 'Sempre oculto',
-    hiddenInReport: 'Ocultar no Painel Analítico',
-    hiddenInReportInfo: `Se marcado, o atributo não ficará visível no Painel Analítico`,
-    hiddenWhenNotRelevant: 'Oculto quando não relevante',
-    itemsFilter: 'Filtro de itens',
-    itemsFilterInfo: `Expressão usada para filtrar itens selecionáveis.
-    Na expressão, a palavra "this" se referirá ao próprio item. 
-    Ex.: this.region = region_attribute_name 
-    (onde "region" é o nome de uma propriedade extra definida para o item e region_attribute_name é o nome de um atributo no inventário)`,
-    readOnly: 'Somente leitura',
-    relevantIf: 'Relevante se',
-    relevantIfInfo: `Por padrão, todos os campos ficam ativos.
-    Se você definir uma regra de relevância e ela não for atendida, o campo ficará cinza ou será ocultado por completo,
-    e respostas automáticas serão ignoradas.
-    Use isso para mostrar ou ocultar partes do formulário dinamicamente; por exemplo, mostrar "Especifique" apenas quando o usuário selecionar "Outro".`,
-    script: 'Script',
-    visibleIf: 'Visível se',
-    visibleIfInfo: `Por padrão, um campo é sempre visível.
-    Se você definir uma regra, ele só será visível quando essa regra for atendida; caso contrário, ficará oculto.
-    Observação: diferente de ocultar um campo "não relevante", um campo oculto ainda pode salvar uma resposta automática.
-    Isso é útil para ocultar seções inteiras do formulário com base em quem está logado (por exemplo, por função).`,
+  itemImagesDisplay: {
+    label: 'Imagens dos itens',
+    infoCategoryItems: 'Como as imagens dos itens de categoria são mostradas na entrada de dados',
+    infoTaxa: 'Como as imagens dos táxons são mostradas na entrada de dados',
+    none: 'Ocultas',
+    thumbnails: 'Miniaturas pequenas',
+    tiles: 'Blocos grandes',
   },
+  mobileApp: 'Aplicativo móvel',
   mobileAppProps: {
     hiddenInMobile: {
       label: 'Oculto no Arena Mobile',
@@ -201,47 +271,33 @@ Se as condições definidas forem atendidas, o campo pode ser editado. Caso cont
       info: `Se marcado, o valor do ciclo anterior será exibido no formulário de entrada de dados (quando o link para o ciclo anterior estiver ativo no app móvel)`,
     },
   },
-  numericProps: {
-    unit: 'Unidade',
-  },
-  decimalProps: {
-    maxNumberDecimalDigits: 'Número máximo de casas decimais',
-  },
-  fileProps: {
-    fileNameExpression: 'Expressão do nome do arquivo',
-    fileType: 'Tipo de arquivo',
-    fileTypes: {
-      image: 'Imagem',
-      video: 'Vídeo',
-      audio: 'Áudio',
-      other: 'Outro',
-    },
-    maxFileSize: 'Tamanho máx. do arquivo (Mb)',
-    numberOfFiles: 'Vá para Validações para alterar o número mín. e máx. de arquivos.',
-    showGeotagInformation: 'Mostrar informações de geotag',
-    allowScreenCaptureInMap: 'Permitir salvar captura de tela na visualização do mapa',
-  },
   mobileProps: {
     title: 'Aplicativo móvel',
   },
-  timeProps: {
-    includeSeconds: 'Incluir segundos',
+  moveDialog: {
+    confirmButtonLabel: 'Mover',
+    title: 'Movendo definição de nó "{{nodeDefName}}" de "{{parentNodeDefName}}"',
+    entitySelectLabel: 'Entidade para mover:',
   },
-  geoProps: {
-    positionTracking: 'Rastreamento de posição',
-    positionTrackingInfo:
-      'Aplica-se apenas ao Arena Mobile: se marcado, o valor é o trajeto percorrido pelo usuário durante o preenchimento do registro (gravado rastreando a posição do dispositivo) e não pode ser editado manualmente',
+  movedNodeDefinitionHasErrors: 'A definição de nó "{{nodeDefName}}" que você moveu contém erros; corrija-os.',
+  nodeDefClonedSuccessfully: 'Definição de nó "{{nodeDefName}}" clonada com sucesso em "{{targetParentNodeDefName}}"',
+  nodeDefintionsHaveErrors: 'Estas definições de nó contêm erros: {{nodeDefNames}}. Corrija-os.',
+  numericProps: {
+    unit: 'Unidade',
   },
-  formHeaderProps: {
-    headerColorLabel: 'Cor do cabeçalho',
-    headerColor: {
-      blue: 'Azul',
-      green: 'Verde',
-      orange: 'Laranja',
-      red: 'Vermelho',
-      yellow: 'Amarelo',
+  print: 'Impressão',
+  printProps: {
+    printOrientation: {
+      label: 'Orientação da página',
+      info: 'Orientação usada quando esta entidade inicia sua própria seção imprimível. Por padrão, herda a orientação do documento escolhida na exportação.',
+    },
+    orientations: {
+      default: 'Padrão (documento)',
+      portrait: 'Retrato',
+      landscape: 'Paisagem',
     },
   },
+  taxonomiesClonedFromSurvey: 'As seguintes taxonomias também foram clonadas do inventário de origem: {{names}}',
   textProps: {
     displayAsTypes: {
       hyperlink: 'Hiperlink',
@@ -261,41 +317,18 @@ Se as condições definidas forem atendidas, o campo pode ser editado. Caso cont
       lowercase: 'minúsculas',
     },
   },
-  booleanProps: {
-    labelValue: 'Valor do rótulo',
-    labelValues: {
-      trueFalse: '$t(common.true)/$t(common.false)',
-      yesNo: '$t(common.yes)/$t(common.no)',
-    },
+  timeProps: {
+    includeSeconds: 'Incluir segundos',
   },
-  itemImagesDisplay: {
-    label: 'Imagens dos itens',
-    infoCategoryItems: 'Como as imagens dos itens de categoria são mostradas na entrada de dados',
-    infoTaxa: 'Como as imagens dos táxons são mostradas na entrada de dados',
-    none: 'Ocultas',
-    thumbnails: 'Miniaturas pequenas',
-    tiles: 'Blocos grandes',
+  unique: {
+    label: 'Único',
+    info: `Quando um atributo é marcado como **Único**, seu valor deve ser único dentro da entidade múltipla mais próxima (um erro será mostrado caso contrário).  
+
+---
+
+Ex.: em uma estrutura como *cluster -> plot -> tree*, se você tiver um atributo *tree_species* marcado como **Único**, poderá ter apenas uma árvore por espécie dentro do mesmo *plot*.`,
   },
-  codeProps: {
-    category: 'Categoria',
-    codeShown: 'Mostrar código',
-    displayAsTypes: {
-      checkbox: 'Caixa de seleção',
-      dropdown: 'Lista suspensa',
-    },
-    parentCode: 'Código pai',
-  },
-  coordinateProps: {
-    allowOnlyDeviceCoordinate: 'Permitir apenas coordenada do dispositivo',
-    allowOnlyDeviceCoordinateInfo: `Aplica-se apenas ao Arena Mobile: se marcado, o usuário não poderá modificar os valores X/Y, e somente o GPS do dispositivo poderá ser usado para obtê-los`,
-    mapMarkerColor: 'Cor do marcador no mapa',
-  },
-  expressionsProp: {
-    expression: 'Expressão',
-    applyIf: 'Aplicar se',
-    confirmDelete: 'Excluir esta expressão?',
-    severity: 'Severidade',
-  },
+  validations: 'Validações',
   validationsProps: {
     minCount: 'Contagem mínima',
     maxCount: 'Contagem máxima',
@@ -306,37 +339,4 @@ Se as condições definidas forem atendidas, o campo pode ser editado. Caso cont
     alwaysRequired: 'Sempre obrigatório',
     requiredWhenConditionIsMet: 'Obrigatório quando a condição é atendida',
   },
-  cannotChangeIntoMultipleWithDefaultValues:
-    'Este nó não pode ser convertido para múltiplo porque possui valores padrão.',
-  cannotDeleteNodeDefReferenced: `Não é possível excluir "{{nodeDef}}": ele é referenciado por estas definições de nó: {{nodeDefDependents}}`,
-  cloneDialog: {
-    confirmButtonLabel: 'Clonar',
-    title: 'Clonando definição de nó "{{nodeDefName}}"',
-    entitySelectLabel: 'Entidade para clonar:',
-  },
-  conversion: {
-    dialogTitle: 'Converter {{nodeDefName}} para outro tipo',
-    fromType: 'Do tipo',
-    toType: 'Para o tipo',
-  },
-  moveDialog: {
-    confirmButtonLabel: 'Mover',
-    title: 'Movendo definição de nó "{{nodeDefName}}" de "{{parentNodeDefName}}"',
-    entitySelectLabel: 'Entidade para mover:',
-  },
-  movedNodeDefinitionHasErrors: 'A definição de nó "{{nodeDefName}}" que você moveu contém erros; corrija-os.',
-  nodeDefintionsHaveErrors: 'Estas definições de nó contêm erros: {{nodeDefNames}}. Corrija-os.',
-  filterVariable: 'Variável para filtrar itens',
-  filterVariableForLevel: 'Variável para {{levelName}}',
-  unique: {
-    label: 'Único',
-    info: `Quando um atributo é marcado como **Único**, seu valor deve ser único dentro da entidade múltipla mais próxima (um erro será mostrado caso contrário).  
-
----
-
-Ex.: em uma estrutura como *cluster -> plot -> tree*, se você tiver um atributo *tree_species* marcado como **Único**, poderá ter apenas uma árvore por espécie dentro do mesmo *plot*.`,
-  },
-  nodeDefClonedSuccessfully: 'Definição de nó "{{nodeDefName}}" clonada com sucesso em "{{targetParentNodeDefName}}"',
-  categoriesClonedFromSurvey: 'As seguintes categorias também foram clonadas do inventário de origem: {{names}}',
-  taxonomiesClonedFromSurvey: 'As seguintes taxonomias também foram clonadas do inventário de origem: {{names}}',
 }

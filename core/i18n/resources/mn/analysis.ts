@@ -1,4 +1,19 @@
 export default {
+  chain: {
+    quantitative: 'Тоон',
+    categorical: 'Ангиллын',
+    addQuantitative: 'Тоон шинж чанар нэмэх',
+    addCategorical: 'Ангиллын шинж чанар нэмэх',
+    emptyNodeDefs: '$t(validationErrors:analysis.analysisNodeDefsRequired)',
+    entityExcludedInRStudioScripts:
+      'объект болон түүнтэй холбоотой бүх үр дүнгийн хувьсагчид RStudio скриптүүдэд хасагдана',
+    entityWithoutData: 'Объект {{name}} өгөгдөлгүй байна; $t(analysis:chain.entityExcludedInRStudioScripts)',
+    entityNotInCurrentCycle:
+      'Объект {{name}} нь сонгогдсон мөчлөгт байхгүй; $t(analysis:chain.entityExcludedInRStudioScripts)',
+    error: {
+      invalidToken: 'Хүчингүй эсвэл хугацаа нь дууссан токен',
+    },
+  },
   chainView: {
     baseUnit: {
       confirmDelete:
@@ -135,20 +150,5 @@ $t(common.cantUndoWarning)`,
     terminate: 'Дуусгах',
     noSessionRunning: 'Ажиллаж буй RStudio сешн алга.',
     noSessionRunningHint: 'Боловсруулалтын гинжээс RStudio товчийг ашиглан эхлүүлнэ үү.',
-  },
-  chain: {
-    quantitative: 'Тоон',
-    categorical: 'Ангиллын',
-    addQuantitative: 'Тоон шинж чанар нэмэх',
-    addCategorical: 'Ангиллын шинж чанар нэмэх',
-    emptyNodeDefs: '$t(validationErrors:analysis.analysisNodeDefsRequired)',
-    entityExcludedInRStudioScripts:
-      'объект болон түүнтэй холбоотой бүх үр дүнгийн хувьсагчид RStudio скриптүүдэд хасагдана',
-    entityWithoutData: 'Объект {{name}} өгөгдөлгүй байна; $t(analysis:chain.entityExcludedInRStudioScripts)',
-    entityNotInCurrentCycle:
-      'Объект {{name}} нь сонгогдсон мөчлөгт байхгүй; $t(analysis:chain.entityExcludedInRStudioScripts)',
-    error: {
-      invalidToken: 'Хүчингүй эсвэл хугацаа нь дууссан токен',
-    },
   },
 }

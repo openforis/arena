@@ -1,45 +1,4 @@
 export default {
-  itemImages: {
-    title: '画像',
-    add: '画像を追加',
-    addHint:
-      'クリック、ドロップ、または貼り付けで画像を追加します（JPEG、PNG、WebP）。アップロード前に自動的にリサイズされます。',
-    caption: 'キャプション',
-    credit: 'クレジット',
-    creditPlaceholder: '撮影者、ライセンス...',
-    delete: '画像を削除',
-    deleteConfirm: 'この画像を削除しますか？',
-    download: '画像をダウンロード',
-    enlarge: 'クリックして拡大',
-    errors: {
-      formatNotSupported:
-        'サポートされていない形式です：JPEG、PNG、WebP を使用してください（HEIC 写真は先に変換してください）',
-      maxCountReached: '画像の最大数に達しました（{{maxCount}}）',
-      originalTooBig: 'ファイルが大きすぎます（{{size}}）：最大は {{maxSize}} です',
-      readError: '画像を読み込めませんでした',
-    },
-    maxCount: '項目あたりの最大画像数',
-    pictureType: '画像の種類',
-    pictureTypes: {
-      wholePlant: '樹木 / 植物全体',
-      leaf: '葉',
-      bark: '樹皮',
-      flower: '花',
-      fruit: '果実',
-      seed: '種子',
-      general: '全般',
-      detail: '詳細',
-      other: 'その他',
-    },
-    quality: '画像品質',
-    qualities: {
-      standard: '標準（1280 px、約 200 KB）',
-      compact: 'コンパクト（800 px、約 80 KB）',
-    },
-    settingsTitle: '項目の画像',
-    uploading: '画像をアップロード中...',
-    viewerTitle: '{{item}} の画像',
-  },
   common: {
     active: '有効',
     add: '追加',
@@ -303,75 +262,6 @@ export default {
       visibleColumns: '表示する列',
     },
   },
-  confirm: {
-    strongConfirmInputLabel: '確認のため、次のテキストを入力してください：**{{strongConfirmRequiredText}}**',
-  },
-  dropzone: {
-    acceptedFilesMessage: '（受け付けるのは{{acceptedExtensions}}ファイルのみ、最大サイズは{{maxSize}}です）',
-    error: {
-      fileNotValid: '選択されたファイルは無効です',
-      fileTooBig: '選択されたファイルが大きすぎます',
-      invalidFileExtension: '無効なファイル拡張子です：{{extension}}',
-    },
-    message: 'ファイルをここにドラッグ＆ドロップするか、クリックして選択してください',
-    selectedFile: '選択したファイル',
-    selectedFile_other: '選択したファイル',
-  },
-  error: {
-    pageNotFound: 'ページが見つかりません',
-  },
-  geo: {
-    area: '面積',
-    vertices: '頂点',
-    perimeter: '周囲長',
-  },
-  files: {
-    header: 'ファイル',
-    missing: ' 見つからないファイル：{{count}}件',
-    totalSize: '合計サイズ：{{size}}',
-    fileName: 'ファイル名',
-    fileSize: 'ファイルサイズ',
-  },
-  sidebar: {
-    collapse: 'メニューを折りたたむ',
-    expand: 'メニューを展開',
-    logout: 'ログアウト',
-    navigation: 'メインナビゲーション',
-  },
-  header: {
-    theme: {
-      label: 'テーマ',
-      light: 'ライト',
-      dark: 'ダーク',
-      system: 'システム設定',
-    },
-    myProfile: 'マイプロフィール',
-    qrCodeLoginDialog: {
-      title: 'QRコードでArena Mobileにログイン',
-      instructions: `1. モバイル端末で**Arena Mobile**アプリを起動
-2. **設定**メニューに移動
-3. **サーバーへの接続**を選択
-4. **QRコードでログイン**を押す
-5. この画面に表示されているQRコードをスキャン`,
-      success: 'ログインに成功しました！',
-      error: 'QRコードの生成中にエラーが発生しました：{{error}}',
-    },
-  },
-  nodeDefsTypes: {
-    integer: '整数',
-    decimal: '小数',
-    text: 'テキスト',
-    date: '日付',
-    time: '時刻',
-    boolean: '真偽値',
-    code: 'コード',
-    coordinate: '座標',
-    geo: '地理空間',
-    taxon: '分類群',
-    file: 'ファイル',
-    entity: '項目',
-  },
-  // ====== App modules and views
   appModules: {
     home: 'ホーム',
     landing: 'ランディング',
@@ -451,71 +341,25 @@ export default {
     privacyPolicy: 'プライバシーポリシー',
     userManual: 'ユーザーマニュアル',
   },
-  itemsTable: {
-    unused: '未使用',
-    noItemsAdded: '項目が追加されていません',
-    selectedItemsCount: '{{count}}件の項目を選択中',
-    selectedItemsCount_other: '{{count}}件の項目を選択中',
-  },
-  helpView: {
-    about: {
-      text: `
-このアプリについて
-========
-
-$t(common.appNameFull)
---------
-
- * 開発元：$t(links.openforis)
- * バージョン：{{version}}
- * ウェブサイト：$t(links.openforisArenaWebsite)
- * FAO elearning AcademyのArena動画チュートリアル：$t(links.arenaVideoTutorialsInFaoElearningAcademy)
- * YouTubeのArena動画チュートリアル：$t(links.arenaVideoTutorialsInYouTube)
- * サポートフォーラム：$t(links.supportForum)
- * GitHub上のArena：$t(links.arenaInGitHub)
- * GitHub上のArena Rスクリプト：$t(links.arenaRScriptsInGitHub)
-`,
-    },
-    changelog: {
-      title: '$t(appModules.changelog)',
-    },
-  },
-  // ====== Survey views
-  languagesEditor: {
-    languages: '言語',
-  },
-  importTemplate: {
-    download: 'ダウンロード',
-    fileFormat: 'ファイル形式',
-    fileFormatInfo: 'テンプレートの表の形式：CSV（カンマ区切りのテキストファイル）または Excel（.xlsx）。',
-    fileFormats: {
-      csv: 'CSV',
-      xlsx: 'Excel',
-    },
-    templateType: 'テンプレート',
-    withImages: '画像を含める',
-    withImagesInfo:
-      '表と画像フォルダーを含む ZIP ファイルをダウンロードします：表には画像の列（ファイル名、画像の種類、キャプション、クレジット）と例の画像が含まれます。',
-  },
-  urls: {
-    openforisWebsite: 'https://www.openforis.org',
-    openforisArenaWebsite: '$t(urls.openforisWebsite)/arena',
-    supportForum: 'https://openforis.support',
-  },
-  links: {
-    openforis: `<a href="$t(urls.openforisWebsite)" target="_blank" rel="noopener noreferrer">$t(common.openForis)</a>`,
-    openforisArenaWebsite: `<a href="$t(urls.openforisArenaWebsite)" target="_blank" rel="noopener noreferrer">$t(urls.openforisArenaWebsite)</a>`,
-    supportForum: `<a href="$t(urls.supportForum)" target="_blank" rel="noopener noreferrer">$t(urls.supportForum)</a>`,
-    arenaVideoTutorialsInFaoElearningAcademy: `<a href="https://elearning.fao.org/course/view.php?id=1455" target="_blank" rel="noopener noreferrer">FAO elearning Academy</a>`,
-    arenaVideoTutorialsInYouTube: `<a href="https://www.youtube.com/playlist?list=PL0Rrgop7D4QAWSJMtRQojzKuhF4vPS6Rs" target="_blank" rel="noopener noreferrer">YouTube</a>`,
-    arenaInGitHub: `<a href="https://github.com/openforis/arena" target="_blank" rel="noopener noreferrer">https://github.com/openforis/arena</a>`,
-    arenaRScriptsInGitHub: `<a href="https://github.com/openforis/arena-r" target="_blank" rel="noopener noreferrer">https://github.com/openforis/arena-r</a>`,
-  },
-  surveyDefsLoader: {
-    requireSurveyPublish: 'このセクションは調査が公開されている場合のみ利用できます',
+  confirm: {
+    strongConfirmInputLabel: '確認のため、次のテキストを入力してください：**{{strongConfirmRequiredText}}**',
   },
   designerView: {
     formPreview: 'フォームプレビュー',
+  },
+  dropzone: {
+    acceptedFilesMessage: '（受け付けるのは{{acceptedExtensions}}ファイルのみ、最大サイズは{{maxSize}}です）',
+    error: {
+      fileNotValid: '選択されたファイルは無効です',
+      fileTooBig: '選択されたファイルが大きすぎます',
+      invalidFileExtension: '無効なファイル拡張子です：{{extension}}',
+    },
+    message: 'ファイルをここにドラッグ＆ドロップするか、クリックして選択してください',
+    selectedFile: '選択したファイル',
+    selectedFile_other: '選択したファイル',
+  },
+  error: {
+    pageNotFound: 'ページが見つかりません',
   },
   expression: {
     areaOfInterestNotFound: '関心領域「{{name}}」が見つかりません：調査情報 → 地図 で定義してください',
@@ -535,7 +379,6 @@ $t(common.appNameFull)
     notSupported: 'サポートされていない式です：構文を確認してください（例：2つの値の間に演算子がない）',
     undefinedFunction: '未定義の関数です：{{name}}',
   },
-  // ====== Help views
   extraProp: {
     label: '追加プロパティ',
     label_other: '追加プロパティ',
@@ -561,6 +404,146 @@ $t(common.appNameFull)
     name: 'プロパティ{{position}}の名前',
     value: '値',
   },
+  files: {
+    header: 'ファイル',
+    missing: ' 見つからないファイル：{{count}}件',
+    totalSize: '合計サイズ：{{size}}',
+    fileName: 'ファイル名',
+    fileSize: 'ファイルサイズ',
+  },
+  geo: {
+    area: '面積',
+    vertices: '頂点',
+    perimeter: '周囲長',
+  },
+  header: {
+    theme: {
+      label: 'テーマ',
+      light: 'ライト',
+      dark: 'ダーク',
+      system: 'システム設定',
+    },
+    myProfile: 'マイプロフィール',
+    qrCodeLoginDialog: {
+      title: 'QRコードでArena Mobileにログイン',
+      instructions: `1. モバイル端末で**Arena Mobile**アプリを起動
+2. **設定**メニューに移動
+3. **サーバーへの接続**を選択
+4. **QRコードでログイン**を押す
+5. この画面に表示されているQRコードをスキャン`,
+      success: 'ログインに成功しました！',
+      error: 'QRコードの生成中にエラーが発生しました：{{error}}',
+    },
+  },
+  helpView: {
+    about: {
+      text: `
+このアプリについて
+========
+
+$t(common.appNameFull)
+--------
+
+ * 開発元：$t(links.openforis)
+ * バージョン：{{version}}
+ * ウェブサイト：$t(links.openforisArenaWebsite)
+ * FAO elearning AcademyのArena動画チュートリアル：$t(links.arenaVideoTutorialsInFaoElearningAcademy)
+ * YouTubeのArena動画チュートリアル：$t(links.arenaVideoTutorialsInYouTube)
+ * サポートフォーラム：$t(links.supportForum)
+ * GitHub上のArena：$t(links.arenaInGitHub)
+ * GitHub上のArena Rスクリプト：$t(links.arenaRScriptsInGitHub)
+`,
+    },
+    changelog: {
+      title: '$t(appModules.changelog)',
+    },
+  },
+  importTemplate: {
+    download: 'ダウンロード',
+    fileFormat: 'ファイル形式',
+    fileFormatInfo: 'テンプレートの表の形式：CSV（カンマ区切りのテキストファイル）または Excel（.xlsx）。',
+    fileFormats: {
+      csv: 'CSV',
+      xlsx: 'Excel',
+    },
+    templateType: 'テンプレート',
+    withImages: '画像を含める',
+    withImagesInfo:
+      '表と画像フォルダーを含む ZIP ファイルをダウンロードします：表には画像の列（ファイル名、画像の種類、キャプション、クレジット）と例の画像が含まれます。',
+  },
+  itemImages: {
+    title: '画像',
+    add: '画像を追加',
+    addHint:
+      'クリック、ドロップ、または貼り付けで画像を追加します（JPEG、PNG、WebP）。アップロード前に自動的にリサイズされます。',
+    caption: 'キャプション',
+    credit: 'クレジット',
+    creditPlaceholder: '撮影者、ライセンス...',
+    delete: '画像を削除',
+    deleteConfirm: 'この画像を削除しますか？',
+    download: '画像をダウンロード',
+    enlarge: 'クリックして拡大',
+    errors: {
+      formatNotSupported:
+        'サポートされていない形式です：JPEG、PNG、WebP を使用してください（HEIC 写真は先に変換してください）',
+      maxCountReached: '画像の最大数に達しました（{{maxCount}}）',
+      originalTooBig: 'ファイルが大きすぎます（{{size}}）：最大は {{maxSize}} です',
+      readError: '画像を読み込めませんでした',
+    },
+    maxCount: '項目あたりの最大画像数',
+    pictureType: '画像の種類',
+    pictureTypes: {
+      wholePlant: '樹木 / 植物全体',
+      leaf: '葉',
+      bark: '樹皮',
+      flower: '花',
+      fruit: '果実',
+      seed: '種子',
+      general: '全般',
+      detail: '詳細',
+      other: 'その他',
+    },
+    quality: '画像品質',
+    qualities: {
+      standard: '標準（1280 px、約 200 KB）',
+      compact: 'コンパクト（800 px、約 80 KB）',
+    },
+    settingsTitle: '項目の画像',
+    uploading: '画像をアップロード中...',
+    viewerTitle: '{{item}} の画像',
+  },
+  itemsTable: {
+    unused: '未使用',
+    noItemsAdded: '項目が追加されていません',
+    selectedItemsCount: '{{count}}件の項目を選択中',
+    selectedItemsCount_other: '{{count}}件の項目を選択中',
+  },
+  languagesEditor: {
+    languages: '言語',
+  },
+  links: {
+    openforis: `<a href="$t(urls.openforisWebsite)" target="_blank" rel="noopener noreferrer">$t(common.openForis)</a>`,
+    openforisArenaWebsite: `<a href="$t(urls.openforisArenaWebsite)" target="_blank" rel="noopener noreferrer">$t(urls.openforisArenaWebsite)</a>`,
+    supportForum: `<a href="$t(urls.supportForum)" target="_blank" rel="noopener noreferrer">$t(urls.supportForum)</a>`,
+    arenaVideoTutorialsInFaoElearningAcademy: `<a href="https://elearning.fao.org/course/view.php?id=1455" target="_blank" rel="noopener noreferrer">FAO elearning Academy</a>`,
+    arenaVideoTutorialsInYouTube: `<a href="https://www.youtube.com/playlist?list=PL0Rrgop7D4QAWSJMtRQojzKuhF4vPS6Rs" target="_blank" rel="noopener noreferrer">YouTube</a>`,
+    arenaInGitHub: `<a href="https://github.com/openforis/arena" target="_blank" rel="noopener noreferrer">https://github.com/openforis/arena</a>`,
+    arenaRScriptsInGitHub: `<a href="https://github.com/openforis/arena-r" target="_blank" rel="noopener noreferrer">https://github.com/openforis/arena-r</a>`,
+  },
+  nodeDefsTypes: {
+    integer: '整数',
+    decimal: '小数',
+    text: 'テキスト',
+    date: '日付',
+    time: '時刻',
+    boolean: '真偽値',
+    code: 'コード',
+    coordinate: '座標',
+    geo: '地理空間',
+    taxon: '分類群',
+    file: 'ファイル',
+    entity: '項目',
+  },
   record: {
     ancestorNotFound: '記録内に上位階層ノードが見つかりません',
     keyDuplicate: '記録キーが重複しています',
@@ -583,5 +566,19 @@ $t(common.appNameFull)
         minNotReached: '{{nodeDefName}}のノード数は{{minCount}}以上である必要があります',
       },
     },
+  },
+  sidebar: {
+    collapse: 'メニューを折りたたむ',
+    expand: 'メニューを展開',
+    logout: 'ログアウト',
+    navigation: 'メインナビゲーション',
+  },
+  surveyDefsLoader: {
+    requireSurveyPublish: 'このセクションは調査が公開されている場合のみ利用できます',
+  },
+  urls: {
+    openforisWebsite: 'https://www.openforis.org',
+    openforisArenaWebsite: '$t(urls.openforisWebsite)/arena',
+    supportForum: 'https://openforis.support',
   },
 }

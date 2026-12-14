@@ -1,4 +1,19 @@
 export default {
+  chain: {
+    quantitative: 'Количественный',
+    categorical: 'Категориальный',
+    addQuantitative: 'Добавить количественный атрибут',
+    addCategorical: 'Добавить категориальный атрибут',
+    emptyNodeDefs: '$t(validationErrors:analysis.analysisNodeDefsRequired)',
+    entityExcludedInRStudioScripts:
+      'сущность и все связанные результирующие переменные будут исключены из скриптов RStudio',
+    entityWithoutData: 'Сущность {{name}} не содержит данных; $t(analysis:chain.entityExcludedInRStudioScripts)',
+    entityNotInCurrentCycle:
+      'Сущность {{name}} недоступна в текущем цикле; $t(analysis:chain.entityExcludedInRStudioScripts)',
+    error: {
+      invalidToken: 'Недействительный или просроченный токен',
+    },
+  },
   chainView: {
     baseUnit: {
       confirmDelete: 'При удалении базовой единицы вы снимите все отметки "переменная на основе площади". Продолжить?',
@@ -142,20 +157,5 @@ $t(common.cantUndoWarning)`,
     terminate: 'Завершить',
     noSessionRunning: 'Нет запущенных сеансов RStudio.',
     noSessionRunningHint: 'Запустите сеанс из цепочки обработки с помощью кнопки RStudio.',
-  },
-  chain: {
-    quantitative: 'Количественный',
-    categorical: 'Категориальный',
-    addQuantitative: 'Добавить количественный атрибут',
-    addCategorical: 'Добавить категориальный атрибут',
-    emptyNodeDefs: '$t(validationErrors:analysis.analysisNodeDefsRequired)',
-    entityExcludedInRStudioScripts:
-      'сущность и все связанные результирующие переменные будут исключены из скриптов RStudio',
-    entityWithoutData: 'Сущность {{name}} не содержит данных; $t(analysis:chain.entityExcludedInRStudioScripts)',
-    entityNotInCurrentCycle:
-      'Сущность {{name}} недоступна в текущем цикле; $t(analysis:chain.entityExcludedInRStudioScripts)',
-    error: {
-      invalidToken: 'Недействительный или просроченный токен',
-    },
   },
 }

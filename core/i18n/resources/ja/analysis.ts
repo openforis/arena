@@ -1,4 +1,18 @@
 export default {
+  chain: {
+    quantitative: '量的',
+    categorical: 'カテゴリ',
+    addQuantitative: '量的属性を追加',
+    addCategorical: 'カテゴリ属性を追加',
+    emptyNodeDefs: '$t(validationErrors:analysis.analysisNodeDefsRequired)',
+    entityExcludedInRStudioScripts: 'この項目および関連するすべての結果変数はRStudioスクリプトから除外されます',
+    entityWithoutData: '項目{{name}}にはデータがありません。$t(analysis:chain.entityExcludedInRStudioScripts)',
+    entityNotInCurrentCycle:
+      '項目{{name}}は選択中のサイクルでは利用できません。$t(analysis:chain.entityExcludedInRStudioScripts)',
+    error: {
+      invalidToken: '無効または期限切れのトークンです',
+    },
+  },
   chainView: {
     baseUnit: {
       confirmDelete: '基本単位を削除すると、すべての「面積ベース変数」の選択が解除されます。続行しますか？',
@@ -144,19 +158,5 @@ $t(common.cantUndoWarning)`,
     terminate: '終了',
     noSessionRunning: '実行中のRStudioセッションはありません。',
     noSessionRunningHint: '処理チェーンのRStudioボタンから開始できます。',
-  },
-  chain: {
-    quantitative: '量的',
-    categorical: 'カテゴリ',
-    addQuantitative: '量的属性を追加',
-    addCategorical: 'カテゴリ属性を追加',
-    emptyNodeDefs: '$t(validationErrors:analysis.analysisNodeDefsRequired)',
-    entityExcludedInRStudioScripts: 'この項目および関連するすべての結果変数はRStudioスクリプトから除外されます',
-    entityWithoutData: '項目{{name}}にはデータがありません。$t(analysis:chain.entityExcludedInRStudioScripts)',
-    entityNotInCurrentCycle:
-      '項目{{name}}は選択中のサイクルでは利用できません。$t(analysis:chain.entityExcludedInRStudioScripts)',
-    error: {
-      invalidToken: '無効または期限切れのトークンです',
-    },
   },
 }

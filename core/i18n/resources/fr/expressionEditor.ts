@@ -1,27 +1,15 @@
 export default {
-  and: 'ET',
-  or: 'OU',
-  group: 'Groupe ()',
-  var: 'Variable',
   ancestorEntities: 'Entités ancêtres',
-  node: 'Nœud (attribut ou entité)',
-  const: 'Valeur constante',
-  call: 'Fonction',
-  operator: 'Opérateur',
-
-  geoCoordinateAtDistanceEditor: {
-    coordinateAttributeOrigin: "Attribut de coordonnée d'origine",
-    distanceAttribute: 'Attribut de distance',
-    bearingAttribute: 'Attribut de cap',
-  },
+  and: 'ET',
   areaOfInterestEditor: {
     areaOfInterest: "Zone d'intérêt",
     areasOfInterestNotDefined:
       "Aucune zone d'intérêt n'est encore définie : définissez-les dans Infos de l'enquête → Carte",
   },
+  call: 'Fonction',
+  const: 'Valeur constante',
   coordinateAttribute: 'Attribut de coordonnées',
   coordinateAttributeWithPosition: 'Attribut de coordonnée {{position}}',
-
   dateTimeDiffEditor: {
     firstDateAttribute: 'Premier attribut de date',
     firstTimeAttribute: "Premier attribut d'heure",
@@ -31,12 +19,19 @@ export default {
   error: {
     selectOneVariable: 'Veuillez sélectionner une variable',
   },
-
+  geoCoordinateAtDistanceEditor: {
+    coordinateAttributeOrigin: "Attribut de coordonnée d'origine",
+    distanceAttribute: 'Attribut de distance',
+    bearingAttribute: 'Attribut de cap',
+  },
+  group: 'Groupe ()',
   header: {
     editingExpressionForNodeDefinition: 'Modification de l\'expression {{qualifier}} pour "{{nodeDef}}"',
     editingFunctionForNodeDefinition: 'Modification de la fonction "{{functionName}}" pour "{{nodeDef}}"',
   },
-
+  node: 'Nœud (attribut ou entité)',
+  operator: 'Opérateur',
+  or: 'OU',
   qualifier: {
     'default-values': 'valeur par défaut',
     'default-values-apply-if': 'valeur par défaut appliquer si',
@@ -48,11 +43,10 @@ export default {
     'validations-apply-if': 'règle de validation appliquer si',
     'visible-if': 'visible si',
   },
-
   selectAFunction: 'Sélectionnez une fonction',
-
   valueType: {
     constant: 'Constante',
     expression: 'Expression',
   },
+  var: 'Variable',
 }

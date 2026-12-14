@@ -1,10 +1,5 @@
 export default {
-  header: 'Таксономия',
-  createTaxonomy: {
-    dialogTitle: 'Новая таксономия',
-  },
   cantBeDeleted: `$t(common.cantBeDeletedUsedItem, {'item': 'таксономия'})`,
-  confirmDelete: 'Удалить таксономию {{taxonomyName}}?\n$t(common.cantUndoWarning)',
   cloneFromAnotherSurvey: {
     title: 'Клонировать таксономию из другого опроса',
     sourceSurvey: 'Исходный опрос',
@@ -14,6 +9,10 @@ export default {
     selectSurveyFirst: 'Сначала выберите опрос',
     loadingTaxonomies: 'Загрузка таксономий...',
     noTaxonomiesAvailable: 'В выбранном опросе нет доступных таксономий',
+  },
+  confirmDelete: 'Удалить таксономию {{taxonomyName}}?\n$t(common.cantUndoWarning)',
+  createTaxonomy: {
+    dialogTitle: 'Новая таксономия',
   },
   edit: {
     nameDuplicateNotSaved:
@@ -70,6 +69,7 @@ export default {
       vernacularNames: 'Местные названия',
     },
   },
+  header: 'Таксономия',
   taxaCount: 'Количество таксонов',
   vernacularNameLabel: 'Метка местного названия',
 }

@@ -1,48 +1,4 @@
 export default {
-  title: 'Proveedores de inicio de sesión',
-  subtitle:
-    'Opciones externas de inicio de sesión que se muestran en la página de inicio de sesión, en este orden. Los usuarios también pueden iniciar sesión con correo electrónico y contraseña.',
-  addProvider: 'Añadir proveedor',
-  continue: 'Continuar',
-  encryptionKeyMissing:
-    'La clave de cifrado de los secretos de cliente no está configurada: establezca AUTH_PROVIDER_SECRET_ENCRYPTION_KEY (64 caracteres hexadecimales) en el servidor y reinicie Arena para añadir proveedores.',
-  empty: {
-    title: 'Todavía no hay proveedores de inicio de sesión',
-    description:
-      'Permita que los usuarios inicien sesión con Google, Microsoft o el inicio de sesión único de su organización, además de con correo electrónico y contraseña.',
-  },
-  columns: {
-    provider: 'Proveedor',
-    type: 'Tipo',
-    status: 'Estado',
-    loginPage: 'Página de inicio de sesión',
-    linkedUsers: 'Usuarios vinculados',
-    actions: 'Acciones',
-  },
-  passwordAlwaysAvailable:
-    'El inicio de sesión con correo electrónico y contraseña siempre está disponible. Los cambios llegan a todas las instancias del servidor en un minuto.',
-  status: {
-    enabled: 'Activado',
-    disabled: 'Desactivado',
-  },
-  source: {
-    env: 'configuración del servidor',
-  },
-  types: {
-    google: 'Google',
-    microsoft: 'Microsoft',
-    oidc: 'OpenID Connect',
-  },
-  loginPage: {
-    shown: 'Visible',
-    directLinkOnly: 'Solo enlace directo',
-  },
-  moveUp: 'Subir',
-  moveDown: 'Bajar',
-  enable: 'Activar',
-  disable: 'Desactivar',
-  deleteConfirm:
-    '¿Eliminar el proveedor de inicio de sesión "{{provider}}"? Se eliminarán los vínculos de sus {{linkedUsersCount}} usuarios (para impedir los inicios de sesión pero conservar los vínculos, desactívelo).\n\nUsuarios que se quedarán sin ningún método de inicio de sesión (recibirán un correo explicando cómo establecer una contraseña): {{usersWithoutOtherMethod}}',
   addDialog: {
     description: 'Elija el tipo de proveedor. Puede cambiar la etiqueta y el icono después.',
     typeDescription: {
@@ -52,6 +8,27 @@ export default {
     },
     notSupportedYet: 'Facebook, GitHub y Apple todavía no son compatibles.',
   },
+  addProvider: 'Añadir proveedor',
+  columns: {
+    provider: 'Proveedor',
+    type: 'Tipo',
+    status: 'Estado',
+    loginPage: 'Página de inicio de sesión',
+    linkedUsers: 'Usuarios vinculados',
+    actions: 'Acciones',
+  },
+  continue: 'Continuar',
+  deleteConfirm:
+    '¿Eliminar el proveedor de inicio de sesión "{{provider}}"? Se eliminarán los vínculos de sus {{linkedUsersCount}} usuarios (para impedir los inicios de sesión pero conservar los vínculos, desactívelo).\n\nUsuarios que se quedarán sin ningún método de inicio de sesión (recibirán un correo explicando cómo establecer una contraseña): {{usersWithoutOtherMethod}}',
+  disable: 'Desactivar',
+  empty: {
+    title: 'Todavía no hay proveedores de inicio de sesión',
+    description:
+      'Permita que los usuarios inicien sesión con Google, Microsoft o el inicio de sesión único de su organización, además de con correo electrónico y contraseña.',
+  },
+  enable: 'Activar',
+  encryptionKeyMissing:
+    'La clave de cifrado de los secretos de cliente no está configurada: establezca AUTH_PROVIDER_SECRET_ENCRYPTION_KEY (64 caracteres hexadecimales) en el servidor y reinicie Arena para añadir proveedores.',
   form: {
     errors: 'No se puede guardar el proveedor: {{errors}}',
     newTitle: 'Nuevo proveedor {{type}}',
@@ -129,6 +106,23 @@ export default {
     testConnectionOk: 'Conexión correcta: {{keysCount}} claves de firma cargadas en {{durationMs}} ms.',
     testConnectionFailed: 'La conexión ha fallado: {{error}}',
   },
+  loginPage: {
+    shown: 'Visible',
+    directLinkOnly: 'Solo enlace directo',
+  },
+  moveDown: 'Bajar',
+  moveUp: 'Subir',
+  passwordAlwaysAvailable:
+    'El inicio de sesión con correo electrónico y contraseña siempre está disponible. Los cambios llegan a todas las instancias del servidor en un minuto.',
+  source: {
+    env: 'configuración del servidor',
+  },
+  status: {
+    enabled: 'Activado',
+    disabled: 'Desactivado',
+  },
+  subtitle:
+    'Opciones externas de inicio de sesión que se muestran en la página de inicio de sesión, en este orden. Los usuarios también pueden iniciar sesión con correo electrónico y contraseña.',
   testResult: {
     title: 'Resultado de la prueba de inicio de sesión',
     success: 'Inicio de sesión correcto: se validó el token de ID. No se inició ninguna sesión ni se modificó nada.',
@@ -142,5 +136,11 @@ export default {
     outcome: 'Al iniciar sesión',
     alreadyLinked: 'Ya vinculado: el usuario iniciaría sesión.',
     wouldLink: 'La cuenta se vincularía al usuario por correo electrónico.',
+  },
+  title: 'Proveedores de inicio de sesión',
+  types: {
+    google: 'Google',
+    microsoft: 'Microsoft',
+    oidc: 'OpenID Connect',
   },
 }

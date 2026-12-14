@@ -1,4 +1,18 @@
 export default {
+  chain: {
+    quantitative: 'Kuantitatif',
+    categorical: 'Kategoris',
+    addQuantitative: 'Tambahkan atribut kuantitatif',
+    addCategorical: 'Tambahkan atribut kategoris',
+    emptyNodeDefs: '$t(validationErrors:analysis.analysisNodeDefsRequired)',
+    entityExcludedInRStudioScripts: 'entitas dan semua variabel hasil terkait akan dikecualikan dari skrip RStudio',
+    entityWithoutData: 'Entitas {{name}} tidak memiliki data; $t(analysis:chain.entityExcludedInRStudioScripts)',
+    entityNotInCurrentCycle:
+      'Entitas {{name}} tidak tersedia di siklus yang dipilih; $t(analysis:chain.entityExcludedInRStudioScripts)',
+    error: {
+      invalidToken: 'Token tidak valid atau kedaluwarsa',
+    },
+  },
   chainView: {
     baseUnit: {
       confirmDelete:
@@ -146,19 +160,5 @@ $t(common.cantUndoWarning)`,
     terminate: 'Hentikan',
     noSessionRunning: 'Tidak ada sesi RStudio yang berjalan.',
     noSessionRunningHint: 'Mulai sesi dari rantai pemrosesan, menggunakan tombol RStudio.',
-  },
-  chain: {
-    quantitative: 'Kuantitatif',
-    categorical: 'Kategoris',
-    addQuantitative: 'Tambahkan atribut kuantitatif',
-    addCategorical: 'Tambahkan atribut kategoris',
-    emptyNodeDefs: '$t(validationErrors:analysis.analysisNodeDefsRequired)',
-    entityExcludedInRStudioScripts: 'entitas dan semua variabel hasil terkait akan dikecualikan dari skrip RStudio',
-    entityWithoutData: 'Entitas {{name}} tidak memiliki data; $t(analysis:chain.entityExcludedInRStudioScripts)',
-    entityNotInCurrentCycle:
-      'Entitas {{name}} tidak tersedia di siklus yang dipilih; $t(analysis:chain.entityExcludedInRStudioScripts)',
-    error: {
-      invalidToken: 'Token tidak valid atau kedaluwarsa',
-    },
   },
 }

@@ -1,48 +1,4 @@
 export default {
-  title: 'ログインプロバイダー',
-  subtitle:
-    'ログインページに表示される外部サインインの選択肢です（この順序で表示）。ユーザーはメールアドレスとパスワードでもサインインできます。',
-  addProvider: 'プロバイダーを追加',
-  continue: '続行',
-  encryptionKeyMissing:
-    'クライアントシークレットの暗号化キーが設定されていません：プロバイダーを追加するには、サーバーでAUTH_PROVIDER_SECRET_ENCRYPTION_KEY（16進数64文字）を設定し、Arenaを再起動してください。',
-  empty: {
-    title: 'ログインプロバイダーはまだありません',
-    description:
-      'メールアドレスとパスワードに加えて、Google、Microsoft、または組織のシングルサインオンでユーザーがサインインできるようにします。',
-  },
-  columns: {
-    provider: 'プロバイダー',
-    type: '種類',
-    status: '状態',
-    loginPage: 'ログインページ',
-    linkedUsers: '連携ユーザー',
-    actions: '操作',
-  },
-  passwordAlwaysAvailable:
-    'メールアドレスとパスワードによるサインインは常に利用できます。変更は1分以内にすべてのサーバーインスタンスに反映されます。',
-  status: {
-    enabled: '有効',
-    disabled: '無効',
-  },
-  source: {
-    env: 'サーバー設定',
-  },
-  types: {
-    google: 'Google',
-    microsoft: 'Microsoft',
-    oidc: 'OpenID Connect',
-  },
-  loginPage: {
-    shown: '表示',
-    directLinkOnly: '直接リンクのみ',
-  },
-  moveUp: '上へ移動',
-  moveDown: '下へ移動',
-  enable: '有効にする',
-  disable: '無効にする',
-  deleteConfirm:
-    'ログインプロバイダー「{{provider}}」を削除しますか？{{linkedUsersCount}}人のユーザーの連携が削除されます（連携を残したままサインインを停止するには、代わりに無効にしてください）。\n\nサインイン方法がなくなるユーザー（パスワードの設定方法を説明するメールが送信されます）：{{usersWithoutOtherMethod}}',
   addDialog: {
     description: 'プロバイダーの種類を選択してください。ラベルとアイコンは後で変更できます。',
     typeDescription: {
@@ -52,6 +8,27 @@ export default {
     },
     notSupportedYet: 'Facebook、GitHub、Appleにはまだ対応していません。',
   },
+  addProvider: 'プロバイダーを追加',
+  columns: {
+    provider: 'プロバイダー',
+    type: '種類',
+    status: '状態',
+    loginPage: 'ログインページ',
+    linkedUsers: '連携ユーザー',
+    actions: '操作',
+  },
+  continue: '続行',
+  deleteConfirm:
+    'ログインプロバイダー「{{provider}}」を削除しますか？{{linkedUsersCount}}人のユーザーの連携が削除されます（連携を残したままサインインを停止するには、代わりに無効にしてください）。\n\nサインイン方法がなくなるユーザー（パスワードの設定方法を説明するメールが送信されます）：{{usersWithoutOtherMethod}}',
+  disable: '無効にする',
+  empty: {
+    title: 'ログインプロバイダーはまだありません',
+    description:
+      'メールアドレスとパスワードに加えて、Google、Microsoft、または組織のシングルサインオンでユーザーがサインインできるようにします。',
+  },
+  enable: '有効にする',
+  encryptionKeyMissing:
+    'クライアントシークレットの暗号化キーが設定されていません：プロバイダーを追加するには、サーバーでAUTH_PROVIDER_SECRET_ENCRYPTION_KEY（16進数64文字）を設定し、Arenaを再起動してください。',
   form: {
     errors: 'プロバイダーを保存できません：{{errors}}',
     newTitle: '新しい{{type}}プロバイダー',
@@ -128,6 +105,23 @@ export default {
     testConnectionOk: '接続OK：{{keysCount}}個の署名キーを{{durationMs}} msで読み込みました。',
     testConnectionFailed: '接続に失敗しました：{{error}}',
   },
+  loginPage: {
+    shown: '表示',
+    directLinkOnly: '直接リンクのみ',
+  },
+  moveDown: '下へ移動',
+  moveUp: '上へ移動',
+  passwordAlwaysAvailable:
+    'メールアドレスとパスワードによるサインインは常に利用できます。変更は1分以内にすべてのサーバーインスタンスに反映されます。',
+  source: {
+    env: 'サーバー設定',
+  },
+  status: {
+    enabled: '有効',
+    disabled: '無効',
+  },
+  subtitle:
+    'ログインページに表示される外部サインインの選択肢です（この順序で表示）。ユーザーはメールアドレスとパスワードでもサインインできます。',
   testResult: {
     title: 'サインインのテスト結果',
     success: 'サインインに成功しました：IDトークンが検証されました。誰もログインしておらず、何も変更されていません。',
@@ -141,5 +135,11 @@ export default {
     outcome: 'サインイン時',
     alreadyLinked: '連携済み：ユーザーはログインされます。',
     wouldLink: 'アカウントはメールアドレスによってユーザーに連携されます。',
+  },
+  title: 'ログインプロバイダー',
+  types: {
+    google: 'Google',
+    microsoft: 'Microsoft',
+    oidc: 'OpenID Connect',
   },
 }

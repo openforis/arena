@@ -1,9 +1,6 @@
 export default {
-  justDeleted: 'This record has just been deleted',
-  sessionExpired: 'Record session has expired',
   errorLoadingRecord: 'Error loading record: {{details}}',
-  recordEditModalTitle: 'Record: {{keyValues}}',
-  recordNotFound: 'Record not found',
+  justDeleted: 'This record has just been deleted',
   keyAttributeEditing: {
     lock: 'Lock key attribute editing',
     unlock: 'Allow editing of key attribute',
@@ -12,4 +9,7 @@ export default {
     lock: 'Lock qualifier attribute editing',
     unlock: 'Allow editing of qualifier attribute',
   },
+  recordEditModalTitle: 'Record: {{keyValues}}',
+  recordNotFound: 'Record not found',
+  sessionExpired: 'Record session has expired',
 }

@@ -1,5 +1,4 @@
 export default {
-  dependencyTypesLabel: 'Tipe dependensi',
   dependencyTypes: {
     applicable: 'Penerapan',
     defaultValues: 'Nilai bawaan',
@@ -12,6 +11,7 @@ export default {
     validations: 'Validasi',
     visible: 'Terlihat',
   },
-  selectAtLeastOneDependencyType: 'Pilih setidaknya satu tipe dependensi',
+  dependencyTypesLabel: 'Tipe dependensi',
   noDependenciesToDisplay: 'Tidak ada dependensi untuk ditampilkan',
+  selectAtLeastOneDependencyType: 'Pilih setidaknya satu tipe dependensi',
 }

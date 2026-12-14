@@ -1,30 +1,178 @@
 export default {
   additionalFields: 'Kolom tambahan',
-  basic: 'Dasar',
   advanced: 'Lanjutan',
-  mobileApp: 'Aplikasi Seluler',
-  print: 'Cetak',
-  printProps: {
-    printOrientation: {
-      label: 'Orientasi halaman',
-      info: 'Orientasi yang digunakan ketika entitas ini memulai bagian cetaknya sendiri. Bawaan mengikuti orientasi dokumen yang dipilih saat ekspor.',
+  advancedProps: {
+    areaBasedEstimate: 'Estimasi berbasis area',
+    defaultValues: 'Nilai bawaan',
+    defaultValuesInfo: `Fitur ini memungkinkan Anda mengisi jawaban secara otomatis berdasarkan aturan tertentu.
+Jika Anda membuat beberapa aturan, sistem akan memeriksanya secara berurutan dari atas ke bawah.
+Sistem akan menerapkan aturan pertama yang sesuai dengan kondisi Anda dan menggunakannya sebagai jawaban.`,
+    defaultValueEvaluatedOneTime: 'Nilai bawaan dievaluasi hanya sekali',
+    defaultValueEvaluatedOneTimeInfo: `Nilai bawaan hanya akan dievaluasi sekali, saat atribut dibuat.
+Jika tidak ditandai, nilai bawaan akan dievaluasi ulang setiap kali catatan diperbarui.
+Opsi ini sebaiknya ditandai saat menggunakan ekspresi seperti now() atau uuid() yang hanya perlu dievaluasi sekali, saat nilai atribut dibuat pertama kali.`,
+    defaultValuesNotEditableForAutoIncrementalKey:
+      'Nilai bawaan tidak dapat disunting karena kunci bertambah otomatis telah diatur',
+    defaultValuesNotSpecified: 'Nilai bawaan tidak ditentukan',
+    defaultValuesSpecified: 'Nilai bawaan ditentukan',
+    editableIf: 'Dapat disunting',
+    editableIfInfo: `Secara bawaan, pengguna selalu dapat mengakses kolom yang relevan.
+Di sini Anda dapat menetapkan aturan apakah pengguna dapat mengetik atau mengubah kolom ini.
+Jika kondisi yang Anda tetapkan terpenuhi, kolom dapat disunting. Jika tidak, kolom menjadi "hanya baca" (terkunci).`,
+    editableAlways: 'Selalu dapat disunting',
+    editableIfConditionIsMet: 'Dapat disunting jika kondisi terpenuhi',
+    hidden: 'Selalu tersembunyi',
+    hiddenInReport: 'Tersembunyi di Dasbor Analitik',
+    hiddenInReportInfo: `Jika ditandai, atribut tidak akan terlihat di Dasbor Analitik`,
+    hiddenWhenNotRelevant: 'Sembunyikan jika tidak relevan',
+    itemsFilter: 'Filter item',
+    itemsFilterInfo: `Ekspresi yang digunakan untuk menyaring item yang dapat dipilih.
+Dalam ekspresi, kata "this" merujuk pada item itu sendiri.
+Mis. this.region = region_attribute_name
+(dengan "region" adalah nama properti tambahan yang ditentukan untuk item dan region_attribute_name adalah nama atribut dalam survei)`,
+    readOnly: 'Hanya baca',
+    relevantIf: 'Relevansi',
+    relevantIfInfo: `Secara bawaan, semua kolom selalu aktif.
+Jika Anda menetapkan aturan relevansi dan aturan tersebut tidak terpenuhi, kolom akan berwarna abu-abu atau disembunyikan sepenuhnya,
+dan semua jawaban otomatis akan diabaikan.
+Gunakan ini untuk menampilkan atau menyembunyikan bagian survei secara dinamis; mis. hanya menampilkan kotak teks "Sebutkan" jika pengguna memilih "Lainnya" pada pertanyaan sebelumnya.`,
+    relevantIfRadioNone: 'Selalu relevan',
+    relevantIfRadioDefined: 'Relevan jika kondisi terpenuhi',
+    script: 'Skrip',
+    visibleIf: 'Visibilitas',
+    visibleIfInfo: `Secara bawaan, kolom selalu terlihat.
+Jika Anda menetapkan aturan, kolom hanya akan terlihat saat aturan tersebut terpenuhi; jika tidak, kolom akan disembunyikan.
+Catatan: berbeda dengan menyembunyikan kolom "tidak aktif" (tidak relevan), kolom yang tersembunyi tetap dapat memiliki jawaban otomatis yang disimpan di latar belakang.
+Ini sangat cocok untuk menyembunyikan seluruh bagian survei berdasarkan siapa yang masuk (seperti peran pengguna).`,
+    visibleAlways: 'Selalu terlihat',
+    visibleIfConditionIsMet: 'Terlihat jika kondisi terpenuhi',
+  },
+  basic: 'Dasar',
+  basicProps: {
+    analysis: 'Analisis',
+    autoIncrementalKey: {
+      label: 'Bertambah otomatis',
+      info: 'Nilai akan dibuat secara otomatis',
     },
-    orientations: {
-      default: 'Bawaan (dokumen)',
-      portrait: 'Potret',
-      landscape: 'Lanskap',
+    autoCreateMinCountItems: {
+      label: 'Buat item minimum secara otomatis',
+      info: 'Ketika entitas menjadi relevan atau entitas induknya dibuat, sejumlah entitas yang sama dengan jumlah minimum akan dibuat secara otomatis.',
+    },
+    displayAs: 'Tampilkan sebagai',
+    displayIn: 'Tampilkan di',
+    entitySource: 'Sumber Entitas',
+    enumerate: {
+      label: 'Enumerasi',
+      info: `Baris akan dibuat secara otomatis menggunakan item kategori yang terkait dengan atribut kode yang ditandai sebagai Kunci dan didefinisikan di dalam entitas; baris tidak dapat ditambahkan atau dihapus dan atribut kode kunci tidak dapat disunting`,
+    },
+    enumeratingItemsExpression: {
+      label: 'Ekspresi item enumerasi',
+      info: 'Ekspresi opsional yang menyaring item kategori yang dienumerasi (mis. unique(table_source.source_type)). Jika kosong, semua item kategori digunakan.',
+    },
+    enumerator: {
+      label: 'Enumerator',
+      info: 'Item dalam kategori akan digunakan untuk membuat baris entitas induk',
+    },
+    form: 'Formulir',
+    formula: 'Rumus',
+    includedInClonedData: 'Disertakan dalam data kloning',
+    includedInMultipleEntitySummary: {
+      label: 'Sertakan dalam ringkasan entitas jamak',
+      info: `Jika ditandai, nilai atribut akan terlihat di pemilih entitas (di Arena) dan di tampilan ringkasan entitas (di Arena Mobile)`,
+    },
+    includedInRecordsList: {
+      label: 'Sertakan dalam daftar catatan',
+      info: `Jika ditandai, atribut akan terlihat di daftar catatan`,
+    },
+    key: 'Kunci',
+    maxKeysCountReached: 'Jumlah kunci maksimum tercapai ({{maxKeysCount}})',
+    multiple: 'Jamak',
+    ownPage: 'Halamannya sendiri',
+    parentPage: 'Halaman induk ({{parentPage}})',
+    qualifier: {
+      label: 'Kualifikator',
+      info: `Ketika catatan baru dibuat oleh pengguna yang tergabung dalam sebuah grup, atribut ini akan otomatis diisi dengan nilai yang ditentukan untuknya dalam kualifikator grup pengguna tersebut. Pengguna hanya dapat melihat dan mengubah catatan milik grup mereka sendiri, jika mereka tergabung dalam grup.`,
+    },
+    table: 'Tabel',
+  },
+  booleanProps: {
+    labelValue: 'Nilai label',
+    labelValues: {
+      trueFalse: '$t(common.true)/$t(common.false)',
+      yesNo: '$t(common.yes)/$t(common.no)',
     },
   },
-  validations: 'Validasi',
-  function: 'Fungsi',
+  cannotChangeIntoMultipleWithDefaultValues: 'Node ini tidak dapat diubah menjadi jamak karena memiliki nilai bawaan.',
+  cannotDeleteNodeDefReferenced: `Tidak dapat menghapus "{{nodeDef}}": node ini dirujuk oleh definisi node berikut: {{nodeDefDependents}}`,
+  categoriesClonedFromSurvey: 'Kategori berikut juga dikloning dari survei sumber: {{names}}',
+  cloneDialog: {
+    confirmButtonLabel: 'Kloning',
+    title: 'Mengkloning definisi node "{{nodeDefName}}"',
+    entitySelectLabel: 'Entitas tujuan kloning:',
+  },
+  codeProps: {
+    category: 'Kategori',
+    codeShown: 'Tampilkan kode',
+    displayAsTypes: {
+      checkbox: 'Kotak centang',
+      dropdown: 'Dropdown',
+    },
+    parentCode: 'Kode Induk',
+  },
+  conversion: {
+    dialogTitle: 'Ubah {{nodeDefName}} menjadi jenis lain',
+    fromType: 'Dari jenis',
+    toType: 'Ke jenis',
+  },
+  coordinateProps: {
+    allowOnlyDeviceCoordinate: 'Hanya izinkan koordinat perangkat',
+    allowOnlyDeviceCoordinateInfo: `Hanya berlaku untuk Arena Mobile: jika dicentang, pengguna tidak dapat mengubah nilai X/Y, tetapi hanya GPS perangkat yang dapat digunakan untuk mendapatkannya`,
+    mapMarkerColor: 'Warna penanda peta',
+  },
+  decimalProps: {
+    maxNumberDecimalDigits: 'Jumlah maksimum digit desimal',
+  },
   editingFunction: 'Menyunting fungsi {{functionName}}',
+  editorCompletionHelp: '- Tampilkan variabel dan fungsi yang tersedia dan dapat digunakan',
   editorHelp: {
     json: 'Ekspresi yang valid adalah bagian dari Javascript.',
     sql: 'Hanya ekspresi SQL yang valid yang diizinkan.',
   },
-  editorCompletionHelp: '- Tampilkan variabel dan fungsi yang tersedia dan dapat digunakan',
   editorTextSearchHelp:
     "Cari nilai teks dengan text_attr.includes('abc'), text_attr.startsWith('abc') atau text_attr.endsWith('abc'); tambahkan .toLowerCase() sebelumnya untuk mengabaikan huruf besar/kecil, mis. text_attr.toLowerCase().includes('abc')",
+  expressionsProp: {
+    expression: 'Ekspresi',
+    applyIf: 'Terapkan Jika',
+    confirmDelete: 'Hapus ekspresi ini?',
+    severity: 'Tingkat keparahan',
+  },
+  fileProps: {
+    fileNameExpression: 'Ekspresi nama file',
+    fileType: 'Jenis file',
+    fileTypes: {
+      image: 'Gambar',
+      video: 'Video',
+      audio: 'Audio',
+      other: 'Lainnya',
+    },
+    maxFileSize: 'Ukuran file maks. (Mb)',
+    numberOfFiles: 'Buka Validasi untuk mengubah jumlah file Min. dan Maks.',
+    showGeotagInformation: 'Tampilkan informasi geotag',
+    allowScreenCaptureInMap: 'Izinkan menyimpan tangkapan layar di tampilan peta',
+  },
+  filterVariable: 'Variabel untuk menyaring item',
+  filterVariableForLevel: 'Variabel untuk {{levelName}}',
+  formHeaderProps: {
+    headerColorLabel: 'Warna header',
+    headerColor: {
+      blue: 'Biru',
+      green: 'Hijau',
+      orange: 'Oranye',
+      red: 'Merah',
+      yellow: 'Kuning',
+    },
+  },
+  function: 'Fungsi',
   functionDescriptions: {
     appId:
       'Mengembalikan pengenal aplikasi yang menyunting catatan: "arena" (Arena) atau "am" (Arena Mobile). $t(nodeDefEdit:functionDescriptions.appInfoNote)',
@@ -98,99 +246,19 @@ export default {
   functionName: {
     rowIndex: 'Indeks baris',
   },
-  basicProps: {
-    analysis: 'Analisis',
-    autoIncrementalKey: {
-      label: 'Bertambah otomatis',
-      info: 'Nilai akan dibuat secara otomatis',
-    },
-    autoCreateMinCountItems: {
-      label: 'Buat item minimum secara otomatis',
-      info: 'Ketika entitas menjadi relevan atau entitas induknya dibuat, sejumlah entitas yang sama dengan jumlah minimum akan dibuat secara otomatis.',
-    },
-    displayAs: 'Tampilkan sebagai',
-    displayIn: 'Tampilkan di',
-    entitySource: 'Sumber Entitas',
-    enumerate: {
-      label: 'Enumerasi',
-      info: `Baris akan dibuat secara otomatis menggunakan item kategori yang terkait dengan atribut kode yang ditandai sebagai Kunci dan didefinisikan di dalam entitas; baris tidak dapat ditambahkan atau dihapus dan atribut kode kunci tidak dapat disunting`,
-    },
-    enumeratingItemsExpression: {
-      label: 'Ekspresi item enumerasi',
-      info: 'Ekspresi opsional yang menyaring item kategori yang dienumerasi (mis. unique(table_source.source_type)). Jika kosong, semua item kategori digunakan.',
-    },
-    enumerator: {
-      label: 'Enumerator',
-      info: 'Item dalam kategori akan digunakan untuk membuat baris entitas induk',
-    },
-    form: 'Formulir',
-    formula: 'Rumus',
-    includedInClonedData: 'Disertakan dalam data kloning',
-    includedInMultipleEntitySummary: {
-      label: 'Sertakan dalam ringkasan entitas jamak',
-      info: `Jika ditandai, nilai atribut akan terlihat di pemilih entitas (di Arena) dan di tampilan ringkasan entitas (di Arena Mobile)`,
-    },
-    includedInRecordsList: {
-      label: 'Sertakan dalam daftar catatan',
-      info: `Jika ditandai, atribut akan terlihat di daftar catatan`,
-    },
-    key: 'Kunci',
-    maxKeysCountReached: 'Jumlah kunci maksimum tercapai ({{maxKeysCount}})',
-    multiple: 'Jamak',
-    ownPage: 'Halamannya sendiri',
-    parentPage: 'Halaman induk ({{parentPage}})',
-    qualifier: {
-      label: 'Kualifikator',
-      info: `Ketika catatan baru dibuat oleh pengguna yang tergabung dalam sebuah grup, atribut ini akan otomatis diisi dengan nilai yang ditentukan untuknya dalam kualifikator grup pengguna tersebut. Pengguna hanya dapat melihat dan mengubah catatan milik grup mereka sendiri, jika mereka tergabung dalam grup.`,
-    },
-    table: 'Tabel',
+  geoProps: {
+    positionTracking: 'Pelacakan posisi',
+    positionTrackingInfo: `Hanya berlaku untuk Arena Mobile: jika dicentang, nilainya adalah jalur yang dilalui pengguna saat mengisi catatan (direkam dengan melacak posisi perangkat) dan tidak dapat disunting secara manual`,
   },
-  advancedProps: {
-    areaBasedEstimate: 'Estimasi berbasis area',
-    defaultValues: 'Nilai bawaan',
-    defaultValuesInfo: `Fitur ini memungkinkan Anda mengisi jawaban secara otomatis berdasarkan aturan tertentu.
-Jika Anda membuat beberapa aturan, sistem akan memeriksanya secara berurutan dari atas ke bawah.
-Sistem akan menerapkan aturan pertama yang sesuai dengan kondisi Anda dan menggunakannya sebagai jawaban.`,
-    defaultValueEvaluatedOneTime: 'Nilai bawaan dievaluasi hanya sekali',
-    defaultValueEvaluatedOneTimeInfo: `Nilai bawaan hanya akan dievaluasi sekali, saat atribut dibuat.
-Jika tidak ditandai, nilai bawaan akan dievaluasi ulang setiap kali catatan diperbarui.
-Opsi ini sebaiknya ditandai saat menggunakan ekspresi seperti now() atau uuid() yang hanya perlu dievaluasi sekali, saat nilai atribut dibuat pertama kali.`,
-    defaultValuesNotEditableForAutoIncrementalKey:
-      'Nilai bawaan tidak dapat disunting karena kunci bertambah otomatis telah diatur',
-    defaultValuesNotSpecified: 'Nilai bawaan tidak ditentukan',
-    defaultValuesSpecified: 'Nilai bawaan ditentukan',
-    editableIf: 'Dapat disunting',
-    editableIfInfo: `Secara bawaan, pengguna selalu dapat mengakses kolom yang relevan.
-Di sini Anda dapat menetapkan aturan apakah pengguna dapat mengetik atau mengubah kolom ini.
-Jika kondisi yang Anda tetapkan terpenuhi, kolom dapat disunting. Jika tidak, kolom menjadi "hanya baca" (terkunci).`,
-    editableAlways: 'Selalu dapat disunting',
-    editableIfConditionIsMet: 'Dapat disunting jika kondisi terpenuhi',
-    hidden: 'Selalu tersembunyi',
-    hiddenInReport: 'Tersembunyi di Dasbor Analitik',
-    hiddenInReportInfo: `Jika ditandai, atribut tidak akan terlihat di Dasbor Analitik`,
-    hiddenWhenNotRelevant: 'Sembunyikan jika tidak relevan',
-    itemsFilter: 'Filter item',
-    itemsFilterInfo: `Ekspresi yang digunakan untuk menyaring item yang dapat dipilih.
-Dalam ekspresi, kata "this" merujuk pada item itu sendiri.
-Mis. this.region = region_attribute_name
-(dengan "region" adalah nama properti tambahan yang ditentukan untuk item dan region_attribute_name adalah nama atribut dalam survei)`,
-    readOnly: 'Hanya baca',
-    relevantIf: 'Relevansi',
-    relevantIfInfo: `Secara bawaan, semua kolom selalu aktif.
-Jika Anda menetapkan aturan relevansi dan aturan tersebut tidak terpenuhi, kolom akan berwarna abu-abu atau disembunyikan sepenuhnya,
-dan semua jawaban otomatis akan diabaikan.
-Gunakan ini untuk menampilkan atau menyembunyikan bagian survei secara dinamis; mis. hanya menampilkan kotak teks "Sebutkan" jika pengguna memilih "Lainnya" pada pertanyaan sebelumnya.`,
-    relevantIfRadioNone: 'Selalu relevan',
-    relevantIfRadioDefined: 'Relevan jika kondisi terpenuhi',
-    script: 'Skrip',
-    visibleIf: 'Visibilitas',
-    visibleIfInfo: `Secara bawaan, kolom selalu terlihat.
-Jika Anda menetapkan aturan, kolom hanya akan terlihat saat aturan tersebut terpenuhi; jika tidak, kolom akan disembunyikan.
-Catatan: berbeda dengan menyembunyikan kolom "tidak aktif" (tidak relevan), kolom yang tersembunyi tetap dapat memiliki jawaban otomatis yang disimpan di latar belakang.
-Ini sangat cocok untuk menyembunyikan seluruh bagian survei berdasarkan siapa yang masuk (seperti peran pengguna).`,
-    visibleAlways: 'Selalu terlihat',
-    visibleIfConditionIsMet: 'Terlihat jika kondisi terpenuhi',
+  itemImagesDisplay: {
+    label: 'Gambar item',
+    infoCategoryItems: 'Cara gambar item kategori ditampilkan saat entri data',
+    infoTaxa: 'Cara gambar takson ditampilkan saat entri data',
+    none: 'Disembunyikan',
+    thumbnails: 'Gambar mini kecil',
+    tiles: 'Ubin besar',
   },
+  mobileApp: 'Aplikasi Seluler',
   mobileAppProps: {
     hiddenInMobile: {
       label: 'Tersembunyi di Arena Mobile',
@@ -201,46 +269,34 @@ Ini sangat cocok untuk menyembunyikan seluruh bagian survei berdasarkan siapa ya
       info: `Jika ditandai, nilai dari siklus sebelumnya akan ditampilkan pada formulir entri data (saat tautan ke siklus sebelumnya diaktifkan di aplikasi seluler)`,
     },
   },
-  numericProps: {
-    unit: 'Satuan',
-  },
-  decimalProps: {
-    maxNumberDecimalDigits: 'Jumlah maksimum digit desimal',
-  },
-  fileProps: {
-    fileNameExpression: 'Ekspresi nama file',
-    fileType: 'Jenis file',
-    fileTypes: {
-      image: 'Gambar',
-      video: 'Video',
-      audio: 'Audio',
-      other: 'Lainnya',
-    },
-    maxFileSize: 'Ukuran file maks. (Mb)',
-    numberOfFiles: 'Buka Validasi untuk mengubah jumlah file Min. dan Maks.',
-    showGeotagInformation: 'Tampilkan informasi geotag',
-    allowScreenCaptureInMap: 'Izinkan menyimpan tangkapan layar di tampilan peta',
-  },
   mobileProps: {
     title: 'Aplikasi Seluler',
   },
-  timeProps: {
-    includeSeconds: 'Sertakan detik',
+  moveDialog: {
+    confirmButtonLabel: 'Pindahkan',
+    title: 'Memindahkan definisi node "{{nodeDefName}}" dari "{{parentNodeDefName}}"',
+    entitySelectLabel: 'Entitas tujuan pemindahan:',
   },
-  geoProps: {
-    positionTracking: 'Pelacakan posisi',
-    positionTrackingInfo: `Hanya berlaku untuk Arena Mobile: jika dicentang, nilainya adalah jalur yang dilalui pengguna saat mengisi catatan (direkam dengan melacak posisi perangkat) dan tidak dapat disunting secara manual`,
+  movedNodeDefinitionHasErrors:
+    'Definisi node "{{nodeDefName}}" yang Anda pindahkan memiliki kesalahan; harap perbaiki.',
+  nodeDefClonedSuccessfully: 'Definisi node "{{nodeDefName}}" berhasil dikloning ke "{{targetParentNodeDefName}}"',
+  nodeDefintionsHaveErrors: 'Definisi node berikut memiliki kesalahan: {{nodeDefNames}}. Harap perbaiki.',
+  numericProps: {
+    unit: 'Satuan',
   },
-  formHeaderProps: {
-    headerColorLabel: 'Warna header',
-    headerColor: {
-      blue: 'Biru',
-      green: 'Hijau',
-      orange: 'Oranye',
-      red: 'Merah',
-      yellow: 'Kuning',
+  print: 'Cetak',
+  printProps: {
+    printOrientation: {
+      label: 'Orientasi halaman',
+      info: 'Orientasi yang digunakan ketika entitas ini memulai bagian cetaknya sendiri. Bawaan mengikuti orientasi dokumen yang dipilih saat ekspor.',
+    },
+    orientations: {
+      default: 'Bawaan (dokumen)',
+      portrait: 'Potret',
+      landscape: 'Lanskap',
     },
   },
+  taxonomiesClonedFromSurvey: 'Taksonomi berikut juga dikloning dari survei sumber: {{names}}',
   textProps: {
     displayAsTypes: {
       hyperlink: 'Hyperlink',
@@ -260,41 +316,18 @@ Ini sangat cocok untuk menyembunyikan seluruh bagian survei berdasarkan siapa ya
       lowercase: 'huruf kecil',
     },
   },
-  booleanProps: {
-    labelValue: 'Nilai label',
-    labelValues: {
-      trueFalse: '$t(common.true)/$t(common.false)',
-      yesNo: '$t(common.yes)/$t(common.no)',
-    },
+  timeProps: {
+    includeSeconds: 'Sertakan detik',
   },
-  itemImagesDisplay: {
-    label: 'Gambar item',
-    infoCategoryItems: 'Cara gambar item kategori ditampilkan saat entri data',
-    infoTaxa: 'Cara gambar takson ditampilkan saat entri data',
-    none: 'Disembunyikan',
-    thumbnails: 'Gambar mini kecil',
-    tiles: 'Ubin besar',
+  unique: {
+    label: 'Unik',
+    info: `Jika sebuah atribut ditandai sebagai **Unik**, nilainya harus unik di dalam entitas jamak terdekat (jika tidak, kesalahan akan ditampilkan).
+
+---
+
+Mis. dalam struktur seperti *cluster -> plot -> tree*, jika Anda memiliki atribut *tree_species* yang ditandai sebagai **Unik**, Anda hanya dapat memiliki satu pohon per spesies di dalam *plot* yang sama.`,
   },
-  codeProps: {
-    category: 'Kategori',
-    codeShown: 'Tampilkan kode',
-    displayAsTypes: {
-      checkbox: 'Kotak centang',
-      dropdown: 'Dropdown',
-    },
-    parentCode: 'Kode Induk',
-  },
-  coordinateProps: {
-    allowOnlyDeviceCoordinate: 'Hanya izinkan koordinat perangkat',
-    allowOnlyDeviceCoordinateInfo: `Hanya berlaku untuk Arena Mobile: jika dicentang, pengguna tidak dapat mengubah nilai X/Y, tetapi hanya GPS perangkat yang dapat digunakan untuk mendapatkannya`,
-    mapMarkerColor: 'Warna penanda peta',
-  },
-  expressionsProp: {
-    expression: 'Ekspresi',
-    applyIf: 'Terapkan Jika',
-    confirmDelete: 'Hapus ekspresi ini?',
-    severity: 'Tingkat keparahan',
-  },
+  validations: 'Validasi',
   validationsProps: {
     minCount: 'Jumlah min.',
     maxCount: 'Jumlah maks.',
@@ -305,37 +338,4 @@ Ini sangat cocok untuk menyembunyikan seluruh bagian survei berdasarkan siapa ya
     alwaysRequired: 'Selalu wajib',
     requiredWhenConditionIsMet: 'Wajib jika kondisi terpenuhi',
   },
-  cannotChangeIntoMultipleWithDefaultValues: 'Node ini tidak dapat diubah menjadi jamak karena memiliki nilai bawaan.',
-  cannotDeleteNodeDefReferenced: `Tidak dapat menghapus "{{nodeDef}}": node ini dirujuk oleh definisi node berikut: {{nodeDefDependents}}`,
-  cloneDialog: {
-    confirmButtonLabel: 'Kloning',
-    title: 'Mengkloning definisi node "{{nodeDefName}}"',
-    entitySelectLabel: 'Entitas tujuan kloning:',
-  },
-  conversion: {
-    dialogTitle: 'Ubah {{nodeDefName}} menjadi jenis lain',
-    fromType: 'Dari jenis',
-    toType: 'Ke jenis',
-  },
-  moveDialog: {
-    confirmButtonLabel: 'Pindahkan',
-    title: 'Memindahkan definisi node "{{nodeDefName}}" dari "{{parentNodeDefName}}"',
-    entitySelectLabel: 'Entitas tujuan pemindahan:',
-  },
-  movedNodeDefinitionHasErrors:
-    'Definisi node "{{nodeDefName}}" yang Anda pindahkan memiliki kesalahan; harap perbaiki.',
-  nodeDefintionsHaveErrors: 'Definisi node berikut memiliki kesalahan: {{nodeDefNames}}. Harap perbaiki.',
-  filterVariable: 'Variabel untuk menyaring item',
-  filterVariableForLevel: 'Variabel untuk {{levelName}}',
-  unique: {
-    label: 'Unik',
-    info: `Jika sebuah atribut ditandai sebagai **Unik**, nilainya harus unik di dalam entitas jamak terdekat (jika tidak, kesalahan akan ditampilkan).
-
----
-
-Mis. dalam struktur seperti *cluster -> plot -> tree*, jika Anda memiliki atribut *tree_species* yang ditandai sebagai **Unik**, Anda hanya dapat memiliki satu pohon per spesies di dalam *plot* yang sama.`,
-  },
-  nodeDefClonedSuccessfully: 'Definisi node "{{nodeDefName}}" berhasil dikloning ke "{{targetParentNodeDefName}}"',
-  categoriesClonedFromSurvey: 'Kategori berikut juga dikloning dari survei sumber: {{names}}',
-  taxonomiesClonedFromSurvey: 'Taksonomi berikut juga dikloning dari survei sumber: {{names}}',
 }

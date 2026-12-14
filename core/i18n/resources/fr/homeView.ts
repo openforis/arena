@@ -1,4 +1,17 @@
 export default {
+  collectImportReport: {
+    excludeResolvedItems: 'Exclure les éléments résolus',
+    expression: 'Expression',
+    resolved: 'Résolu',
+    exprType: {
+      applicable: '$t(nodeDefEdit:advancedProps.relevantIf)',
+      codeParent: 'Code parent',
+      defaultValue: 'Valeur par défaut',
+      requiredIf: 'Obligatoire si',
+      validationRule: 'Règle de validation',
+    },
+    title: "Rapport d'importation Collect",
+  },
   dashboard: {
     activeSurveyNotSelected: `<title>Aucun formulaire actif sélectionné</title>
       <p><label>Veuillez en sélectionner un depuis la</label><linkToSurveys>Liste des formulaires</linkToSurveys> ou <linkToNewSurvey>en créer un nouveau</linkToNewSurvey></p>`,
@@ -80,10 +93,29 @@ export default {
     selectUsers: 'Sélectionner des utilisateurs...',
     noRecordsAddedInSelectedPeriod: 'Aucun enregistrement ajouté dans la période sélectionnée',
   },
-  surveyDeleted: 'Le formulaire {{surveyName}} a été supprimé',
+  deleteSurveyDialog: {
+    confirmDelete: 'Êtes-vous sûr(e) de vouloir supprimer ce formulaire ?',
+    deleteWarning: `La suppression du formulaire **{{surveyName}}** supprimera toutes ses données.\n\n
+
+$t(common.cantUndoWarning)`,
+    confirmName: 'Entrez le nom de ce formulaire pour confirmer :',
+  },
   landing: {
     openDashboard: 'Ouvrir le tableau de bord',
   },
+  recordsSummary: {
+    recordsAddedInTheLast: 'Enregistrements ajoutés au cours des derniers :',
+    fromToPeriod: 'de {{from}} à {{to}}',
+    record: '{{count}} Enregistrement',
+    record_other: '{{count}} Enregistrements',
+    week: '{{count}} Semaine',
+    week_other: '{{count}} Semaines',
+    month: '{{count}} Mois',
+    month_other: '{{count}} Mois',
+    year: '{{count}} An',
+    year_other: '{{count}} Ans',
+  },
+  surveyDeleted: 'Le formulaire {{surveyName}} a été supprimé',
   surveyInfo: {
     basic: 'Informations de base',
     branding: {
@@ -250,40 +282,8 @@ Ces propriétés peuvent être utilisées dans les valeurs par défaut, les règ
 Ex. : *userProp('nom_propriété') == 'une_valeur'*`,
     },
   },
-  deleteSurveyDialog: {
-    confirmDelete: 'Êtes-vous sûr(e) de vouloir supprimer ce formulaire ?',
-    deleteWarning: `La suppression du formulaire **{{surveyName}}** supprimera toutes ses données.\n\n
-
-$t(common.cantUndoWarning)`,
-    confirmName: 'Entrez le nom de ce formulaire pour confirmer :',
-  },
   surveyList: {
     active: '$t(common.active)',
     activate: 'Activer',
-  },
-  collectImportReport: {
-    excludeResolvedItems: 'Exclure les éléments résolus',
-    expression: 'Expression',
-    resolved: 'Résolu',
-    exprType: {
-      applicable: '$t(nodeDefEdit:advancedProps.relevantIf)',
-      codeParent: 'Code parent',
-      defaultValue: 'Valeur par défaut',
-      requiredIf: 'Obligatoire si',
-      validationRule: 'Règle de validation',
-    },
-    title: "Rapport d'importation Collect",
-  },
-  recordsSummary: {
-    recordsAddedInTheLast: 'Enregistrements ajoutés au cours des derniers :',
-    fromToPeriod: 'de {{from}} à {{to}}',
-    record: '{{count}} Enregistrement',
-    record_other: '{{count}} Enregistrements',
-    week: '{{count}} Semaine',
-    week_other: '{{count}} Semaines',
-    month: '{{count}} Mois',
-    month_other: '{{count}} Mois',
-    year: '{{count}} An',
-    year_other: '{{count}} Ans',
   },
 }

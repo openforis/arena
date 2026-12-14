@@ -1,5 +1,4 @@
 export default {
-  dependencyTypesLabel: '依存関係の種類',
   dependencyTypes: {
     applicable: '適用性',
     defaultValues: 'デフォルト値',
@@ -12,6 +11,7 @@ export default {
     validations: '検証ルール',
     visible: '表示',
   },
-  selectAtLeastOneDependencyType: '少なくとも1つの依存関係の種類を選択してください',
+  dependencyTypesLabel: '依存関係の種類',
   noDependenciesToDisplay: '表示する依存関係がありません',
+  selectAtLeastOneDependencyType: '少なくとも1つの依存関係の種類を選択してください',
 }

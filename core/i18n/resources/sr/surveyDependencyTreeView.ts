@@ -1,5 +1,4 @@
 export default {
-  dependencyTypesLabel: 'Tipovi zavisnosti',
   dependencyTypes: {
     applicable: 'Primjenjivost',
     defaultValues: 'Podrazumijevana vrijednost',
@@ -12,6 +11,7 @@ export default {
     validations: 'Validacije',
     visible: 'Vidljivo',
   },
-  selectAtLeastOneDependencyType: 'Izaberite bar jedan tip zavisnosti',
+  dependencyTypesLabel: 'Tipovi zavisnosti',
   noDependenciesToDisplay: 'Nema zavisnosti za prikaz',
+  selectAtLeastOneDependencyType: 'Izaberite bar jedan tip zavisnosti',
 }

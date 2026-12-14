@@ -5,31 +5,6 @@ import {
 } from '@core/survey/category'
 
 export default {
-  categoryList: {
-    batchImport: 'Importar categorias em lote (de ZIP)',
-    batchImportCompleteSuccessfully: `{{importedCategories}} categorias importadas com sucesso!
-  {{insertedCategories}} novas
-  {{updatedCategories}} atualizadas`,
-    cloneFromAnotherSurvey: {
-      title: 'Clonar categoria de outro inquérito',
-      sourceSurvey: 'Inquérito de origem',
-      sourceCategory: 'Categoria de origem',
-      loadingSurveys: 'A carregar inquéritos...',
-      noSurveysAvailable: 'Nenhum inquérito disponível',
-      selectSurveyFirst: 'Selecione primeiro um inquérito',
-      loadingCategories: 'A carregar categorias...',
-      noCategoriesAvailable: 'Nenhuma categoria disponível no inquérito selecionado',
-    },
-    itemsCount: 'Contagem de itens',
-    structure: 'Estrutura',
-    types: {
-      flat: 'Plano',
-      hierarchical: 'Hierárquico',
-      reportingData: 'Dados de reporte',
-      geoPackage: 'GeoPackage',
-      samplingPointData: 'Dados de Ponto Amostral',
-    },
-  },
   categoryEdit: {
     importTemplate: {
       templateTypeInfo:
@@ -153,6 +128,31 @@ Uma propriedade extra '${locationItemExtraDefName}' será adicionada aos itens.`
 - os resultados serão combinados com os dados dos pontos amostrais e armazenados na categoria '${samplingPointDataWhispCategoryName}'
 - se a categoria '${samplingPointDataWhispCategoryName}' já existir, o seu conteúdo será substituído
 - a análise é executada em segundo plano e pode levar vários minutos, dependendo do número de pontos amostrais`,
+    },
+  },
+  categoryList: {
+    batchImport: 'Importar categorias em lote (de ZIP)',
+    batchImportCompleteSuccessfully: `{{importedCategories}} categorias importadas com sucesso!
+  {{insertedCategories}} novas
+  {{updatedCategories}} atualizadas`,
+    cloneFromAnotherSurvey: {
+      title: 'Clonar categoria de outro inquérito',
+      sourceSurvey: 'Inquérito de origem',
+      sourceCategory: 'Categoria de origem',
+      loadingSurveys: 'A carregar inquéritos...',
+      noSurveysAvailable: 'Nenhum inquérito disponível',
+      selectSurveyFirst: 'Selecione primeiro um inquérito',
+      loadingCategories: 'A carregar categorias...',
+      noCategoriesAvailable: 'Nenhuma categoria disponível no inquérito selecionado',
+    },
+    itemsCount: 'Contagem de itens',
+    structure: 'Estrutura',
+    types: {
+      flat: 'Plano',
+      hierarchical: 'Hierárquico',
+      reportingData: 'Dados de reporte',
+      geoPackage: 'GeoPackage',
+      samplingPointData: 'Dados de Ponto Amostral',
     },
   },
 }

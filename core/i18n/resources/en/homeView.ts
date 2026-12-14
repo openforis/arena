@@ -1,4 +1,17 @@
 export default {
+  collectImportReport: {
+    excludeResolvedItems: 'Exclude resolved items',
+    expression: 'Expression',
+    resolved: 'Resolved',
+    exprType: {
+      applicable: '$t(nodeDefEdit:advancedProps.relevantIf)',
+      codeParent: 'Parent code',
+      defaultValue: 'Default value',
+      requiredIf: 'Required if',
+      validationRule: 'Validation rule',
+    },
+    title: 'Collect Import Report',
+  },
   dashboard: {
     activeSurveyNotSelected: `<title>Active survey not selected</title>
       <p><label>Please select one from the</label><linkToSurveys>List of Surveys</linkToSurveys> or <linkToNewSurvey>Create a new one</linkToNewSurvey></p>`,
@@ -80,10 +93,29 @@ export default {
     selectUsers: 'Select users...',
     noRecordsAddedInSelectedPeriod: 'No records added in the selected period',
   },
-  surveyDeleted: 'Survey {{surveyName}} has been deleted',
+  deleteSurveyDialog: {
+    confirmDelete: 'Are you sure you want to delete this survey?',
+    deleteWarning: `Deleting the **{{surveyName}}** survey will delete all of its data.\n\n
+
+$t(common.cantUndoWarning)`,
+    confirmName: 'Enter this survey’s name to confirm:',
+  },
   landing: {
     openDashboard: 'Open dashboard',
   },
+  recordsSummary: {
+    recordsAddedInTheLast: 'Records added in the last:',
+    fromToPeriod: 'from {{from}} to {{to}}',
+    record: '{{count}} Record',
+    record_other: '{{count}} Records',
+    week: '{{count}} Week',
+    week_other: '{{count}} Weeks',
+    month: '{{count}} Month',
+    month_other: '{{count}} Months',
+    year: '{{count}} Year',
+    year_other: '{{count}} Years',
+  },
+  surveyDeleted: 'Survey {{surveyName}} has been deleted',
   surveyInfo: {
     basic: 'Basic info',
     branding: {
@@ -244,40 +276,8 @@ Those properties can be used in default values, validation rules and applicabili
 E.g.: *userProp('property_name') == 'some_value'*`,
     },
   },
-  deleteSurveyDialog: {
-    confirmDelete: 'Are you sure you want to delete this survey?',
-    deleteWarning: `Deleting the **{{surveyName}}** survey will delete all of its data.\n\n
-
-$t(common.cantUndoWarning)`,
-    confirmName: 'Enter this survey’s name to confirm:',
-  },
   surveyList: {
     active: '$t(common.active)',
     activate: 'Activate',
-  },
-  collectImportReport: {
-    excludeResolvedItems: 'Exclude resolved items',
-    expression: 'Expression',
-    resolved: 'Resolved',
-    exprType: {
-      applicable: '$t(nodeDefEdit:advancedProps.relevantIf)',
-      codeParent: 'Parent code',
-      defaultValue: 'Default value',
-      requiredIf: 'Required if',
-      validationRule: 'Validation rule',
-    },
-    title: 'Collect Import Report',
-  },
-  recordsSummary: {
-    recordsAddedInTheLast: 'Records added in the last:',
-    fromToPeriod: 'from {{from}} to {{to}}',
-    record: '{{count}} Record',
-    record_other: '{{count}} Records',
-    week: '{{count}} Week',
-    week_other: '{{count}} Weeks',
-    month: '{{count}} Month',
-    month_other: '{{count}} Months',
-    year: '{{count}} Year',
-    year_other: '{{count}} Years',
   },
 }

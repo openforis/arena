@@ -22,10 +22,8 @@ export default {
     label: 'Veličina dijela fajla pri otpremanju',
   },
   forceImportFromAnotherSurvey: 'Prisilno uvezi iz drugog istraživanja',
-
   importFromArena: 'Arena/Arena Mobile',
   importFromCollect: 'Collect / Collect Mobile',
-  importFromOdk: 'ODK / ODK Collect',
   importFromCsvExcel: 'CSV/Excel',
   importFromCsvStepsInfo: `### Koraci uvoza
 1. Izaberite ciljni entitet
@@ -36,6 +34,7 @@ export default {
 6. Validirajte fajl
 7. Pokrenite uvoz
 `,
+  importFromOdk: 'ODK / ODK Collect',
   importIntoCycle: 'Uvezi u ciklus',
   importIntoMultipleEntityOrAttribute: 'Uvezi u višestruki entitet ili atribut',
   importPreview: {

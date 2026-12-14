@@ -1,22 +1,34 @@
 export default {
-  expression: {
-    title: '説明から式を生成',
-    hint: '式にどんな動作をさせたいかを自然な言葉で説明してください。AIがArenaの構文に変換します。Ctrl+Enterで生成します。',
-    placeholder: '例：木の高さは0より大きく200未満である必要がある',
-
-    generate: '生成',
-    generating: '生成中…',
-    use: 'この式を使用',
-    useAnyway: 'このまま使用',
-    tryAgain: '別の説明を試す',
-    parseError:
-      '生成された式を正しく解析できませんでした：{{message}}。そのまま適用して手動で編集することもできますし、説明を言い換えて再試行することもできます。',
-
-    explain: {
-      title: 'この式を説明',
-      thinking: 'AIにこの式の説明を依頼しています…',
-      error: '説明の取得に失敗しました：{{message}}',
-      timeout: 'AIの応答に時間がかかりすぎました。もう一度お試しください。',
+  activityLog: {
+    title: 'アクティビティログの要約',
+    summarizeButton: '要約する',
+    thinking: 'イベントを集計し、AIに要約を依頼しています…',
+    error: '要約の取得に失敗しました：{{message}}',
+  },
+  analysis: {
+    area: '分析',
+    empty:
+      '調査データについて質問してください。例:「区画ごとの平均樹高」。エクスプローラーで開けるクエリを提案します。',
+    mapLayerCard: {
+      title: '地図レイヤー {{label}}',
+      titleLocation: '地図上の位置',
+      search: '検索: {{text}}',
+      showOnMap: '地図に表示',
+      missing: 'このレイヤーは利用できなくなりました。',
+      noPermission: 'この調査の地図を開けません。',
+    },
+    queryCard: {
+      title: 'クエリ {{queryId}}',
+      columns: '列',
+      filter: 'フィルター',
+      openInExplorer: 'エクスプローラーで開く',
+      showAsChart: 'グラフで表示',
+      missing: 'このクエリは利用できなくなりました。',
+    },
+    recordDataNotice: {
+      message:
+        'この会話にはレコードのデータが含まれています。ローカルAIサーバーで続けるか、新しい会話を始めてください。',
+      newConversation: '新しい会話',
     },
   },
   batch: {
@@ -32,21 +44,43 @@ export default {
     stoppedError:
       'AIリクエスト {{done}} / {{total}} 件の後で停止しました（{{message}}）。ここまでの結果は保持されます。',
   },
-  translation: {
-    translateButton_other: '他の{{count}}言語に翻訳',
-    translateButton: '他の言語に翻訳',
-
-    success_other: '{{count}}言語に翻訳しました。確認して保存してください。',
-    success: '翻訳しました。確認して保存してください。',
-
-    failed: '翻訳に失敗しました：{{message}}',
-    sourceChanged: '翻訳中にテキストが変更されたため、翻訳は適用されませんでした。',
+  cleaning: {
+    area: 'クリーニング',
+    empty: '検証エラーや疑わしい値について質問してください。レコードの編集を提案します。確認してから適用してください。',
+    rowAction: {
+      askAssistant: 'アシスタントに質問',
+      question: 'この値が無効なのはなぜですか？どう修正すればよいですか？',
+      busy: 'アシスタントはまだ回答中です。完了を待つか、先に停止してください。',
+    },
+    card: {
+      empty: '(空)',
+      newErrors: 'このレコードの新しいエラー: {{count}}',
+      applySelected: '選択項目を適用 ({{count}})',
+      retryFailed: '失敗した項目を再試行 ({{count}})',
+      applying: '適用中… {{done}} / {{total}}',
+      counts: '適用: {{applied}} · 競合: {{conflict}} · 失敗: {{failed}}',
+    },
+    badge: {
+      fixes: 'エラーを修正',
+      stillInvalid: 'まだ無効',
+      noErrors: 'エラーなし',
+    },
+    result: {
+      applied: '適用済み',
+      conflict: '未適用: 提案後に値が変更されました',
+      failed: '失敗: {{message}}',
+      skipped: 'スキップ',
+    },
   },
-  activityLog: {
-    title: 'アクティビティログの要約',
-    summarizeButton: '要約する',
-    thinking: 'イベントを集計し、AIに要約を依頼しています…',
-    error: '要約の取得に失敗しました：{{message}}',
+  dataLocation: {
+    cloud: 'クラウド',
+    cloudWithProvider: 'クラウド · {{provider}}',
+    orgHosted: '組織のサーバー',
+    onDevice: 'このデバイス上',
+    onDeviceWithEngine: 'このデバイス上 · {{engine}}',
+    orgHostedWithEngine: '組織のサーバー · {{engine}}',
+    ariaLabel: 'データの処理先: {{location}}',
+    modelTitle: '{{location}} ({{model}})',
   },
   engine: {
     unavailableTitle: '利用できません',
@@ -77,58 +111,24 @@ export default {
       revoked: '許可を取り消しました。次のリクエストの前に Arena が再度確認します。',
     },
   },
-  analysis: {
-    area: '分析',
-    empty:
-      '調査データについて質問してください。例:「区画ごとの平均樹高」。エクスプローラーで開けるクエリを提案します。',
-    mapLayerCard: {
-      title: '地図レイヤー {{label}}',
-      titleLocation: '地図上の位置',
-      search: '検索: {{text}}',
-      showOnMap: '地図に表示',
-      missing: 'このレイヤーは利用できなくなりました。',
-      noPermission: 'この調査の地図を開けません。',
-    },
-    queryCard: {
-      title: 'クエリ {{queryId}}',
-      columns: '列',
-      filter: 'フィルター',
-      openInExplorer: 'エクスプローラーで開く',
-      showAsChart: 'グラフで表示',
-      missing: 'このクエリは利用できなくなりました。',
-    },
-    recordDataNotice: {
-      message:
-        'この会話にはレコードのデータが含まれています。ローカルAIサーバーで続けるか、新しい会話を始めてください。',
-      newConversation: '新しい会話',
-    },
-  },
-  cleaning: {
-    area: 'クリーニング',
-    empty: '検証エラーや疑わしい値について質問してください。レコードの編集を提案します。確認してから適用してください。',
-    rowAction: {
-      askAssistant: 'アシスタントに質問',
-      question: 'この値が無効なのはなぜですか？どう修正すればよいですか？',
-      busy: 'アシスタントはまだ回答中です。完了を待つか、先に停止してください。',
-    },
-    card: {
-      empty: '(空)',
-      newErrors: 'このレコードの新しいエラー: {{count}}',
-      applySelected: '選択項目を適用 ({{count}})',
-      retryFailed: '失敗した項目を再試行 ({{count}})',
-      applying: '適用中… {{done}} / {{total}}',
-      counts: '適用: {{applied}} · 競合: {{conflict}} · 失敗: {{failed}}',
-    },
-    badge: {
-      fixes: 'エラーを修正',
-      stillInvalid: 'まだ無効',
-      noErrors: 'エラーなし',
-    },
-    result: {
-      applied: '適用済み',
-      conflict: '未適用: 提案後に値が変更されました',
-      failed: '失敗: {{message}}',
-      skipped: 'スキップ',
+  expression: {
+    title: '説明から式を生成',
+    hint: '式にどんな動作をさせたいかを自然な言葉で説明してください。AIがArenaの構文に変換します。Ctrl+Enterで生成します。',
+    placeholder: '例：木の高さは0より大きく200未満である必要がある',
+
+    generate: '生成',
+    generating: '生成中…',
+    use: 'この式を使用',
+    useAnyway: 'このまま使用',
+    tryAgain: '別の説明を試す',
+    parseError:
+      '生成された式を正しく解析できませんでした：{{message}}。そのまま適用して手動で編集することもできますし、説明を言い換えて再試行することもできます。',
+
+    explain: {
+      title: 'この式を説明',
+      thinking: 'AIにこの式の説明を依頼しています…',
+      error: '説明の取得に失敗しました：{{message}}',
+      timeout: 'AIの応答に時間がかかりすぎました。もう一度お試しください。',
     },
   },
   policy: {
@@ -166,14 +166,14 @@ export default {
     },
     openPolicyTab: 'AIポリシーを開く',
   },
-  dataLocation: {
-    cloud: 'クラウド',
-    cloudWithProvider: 'クラウド · {{provider}}',
-    orgHosted: '組織のサーバー',
-    onDevice: 'このデバイス上',
-    onDeviceWithEngine: 'このデバイス上 · {{engine}}',
-    orgHostedWithEngine: '組織のサーバー · {{engine}}',
-    ariaLabel: 'データの処理先: {{location}}',
-    modelTitle: '{{location}} ({{model}})',
+  translation: {
+    translateButton_other: '他の{{count}}言語に翻訳',
+    translateButton: '他の言語に翻訳',
+
+    success_other: '{{count}}言語に翻訳しました。確認して保存してください。',
+    success: '翻訳しました。確認して保存してください。',
+
+    failed: '翻訳に失敗しました：{{message}}',
+    sourceChanged: '翻訳中にテキストが変更されたため、翻訳は適用されませんでした。',
   },
 }

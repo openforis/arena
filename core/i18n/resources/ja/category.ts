@@ -5,31 +5,6 @@ import {
 } from '@core/survey/category'
 
 export default {
-  categoryList: {
-    batchImport: 'カテゴリを一括インポート（ZIPから）',
-    batchImportCompleteSuccessfully: `{{importedCategories}}件のカテゴリをインポートしました！
-新規：{{insertedCategories}}件
-更新：{{updatedCategories}}件`,
-    cloneFromAnotherSurvey: {
-      title: '別の調査からカテゴリを複製',
-      sourceSurvey: '複製元の調査',
-      sourceCategory: '複製元のカテゴリ',
-      loadingSurveys: '調査を読み込み中...',
-      noSurveysAvailable: '利用可能な調査がありません',
-      selectSurveyFirst: '先に調査を選択してください',
-      loadingCategories: 'カテゴリを読み込み中...',
-      noCategoriesAvailable: '選択した調査に利用可能なカテゴリがありません',
-    },
-    itemsCount: '項目数',
-    structure: '構造',
-    types: {
-      flat: 'フラット',
-      hierarchical: '階層',
-      reportingData: 'レポートデータ',
-      geoPackage: 'GeoPackage',
-      samplingPointData: '抽出地点データ',
-    },
-  },
   categoryEdit: {
     importTemplate: {
       templateTypeInfo:
@@ -152,6 +127,31 @@ $t(common.cantUndoWarning)`,
 - 結果は抽出地点データと結合され、カテゴリ'${samplingPointDataWhispCategoryName}'に保存されます
 - カテゴリ'${samplingPointDataWhispCategoryName}'がすでに存在する場合、その内容は置き換えられます
 - 分析はバックグラウンドで実行され、抽出地点の数によっては数分かかる場合があります`,
+    },
+  },
+  categoryList: {
+    batchImport: 'カテゴリを一括インポート（ZIPから）',
+    batchImportCompleteSuccessfully: `{{importedCategories}}件のカテゴリをインポートしました！
+新規：{{insertedCategories}}件
+更新：{{updatedCategories}}件`,
+    cloneFromAnotherSurvey: {
+      title: '別の調査からカテゴリを複製',
+      sourceSurvey: '複製元の調査',
+      sourceCategory: '複製元のカテゴリ',
+      loadingSurveys: '調査を読み込み中...',
+      noSurveysAvailable: '利用可能な調査がありません',
+      selectSurveyFirst: '先に調査を選択してください',
+      loadingCategories: 'カテゴリを読み込み中...',
+      noCategoriesAvailable: '選択した調査に利用可能なカテゴリがありません',
+    },
+    itemsCount: '項目数',
+    structure: '構造',
+    types: {
+      flat: 'フラット',
+      hierarchical: '階層',
+      reportingData: 'レポートデータ',
+      geoPackage: 'GeoPackage',
+      samplingPointData: '抽出地点データ',
     },
   },
 }

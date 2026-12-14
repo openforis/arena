@@ -1,5 +1,4 @@
 export default {
-  dependencyTypesLabel: 'Abhängigkeitstypen',
   dependencyTypes: {
     applicable: 'Anwendbarkeit',
     defaultValues: 'Standardwert',
@@ -12,6 +11,7 @@ export default {
     validations: 'Validierungen',
     visible: 'Sichtbar',
   },
-  selectAtLeastOneDependencyType: 'Wählen Sie mindestens einen Abhängigkeitstyp aus',
+  dependencyTypesLabel: 'Abhängigkeitstypen',
   noDependenciesToDisplay: 'Keine Abhängigkeiten vorhanden',
+  selectAtLeastOneDependencyType: 'Wählen Sie mindestens einen Abhängigkeitstyp aus',
 }

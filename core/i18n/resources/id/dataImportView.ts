@@ -22,10 +22,8 @@ export default {
     label: 'Ukuran potongan unggahan file',
   },
   forceImportFromAnotherSurvey: 'Paksa impor dari survei lain',
-
   importFromArena: 'Arena/Arena Mobile',
   importFromCollect: 'Collect / Collect Mobile',
-  importFromOdk: 'ODK / ODK Collect',
   importFromCsvExcel: 'CSV/Excel',
   importFromCsvStepsInfo: `### Langkah-langkah impor
 1. Pilih entitas tujuan
@@ -36,6 +34,7 @@ export default {
 6. Validasi file
 7. Mulai impor
 `,
+  importFromOdk: 'ODK / ODK Collect',
   importIntoCycle: 'Impor ke siklus',
   importIntoMultipleEntityOrAttribute: 'Impor ke entitas atau atribut jamak',
   importPreview: {

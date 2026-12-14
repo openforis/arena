@@ -1,18 +1,4 @@
 export default {
-  // Commun
-  invalidEmail: 'E-mail invalide',
-  invalidField: '"{{field}}" est invalide',
-  invalidNumber: 'Nombre invalide',
-  invalidDate: 'Date invalide',
-  minLengthNotRespected: 'Longueur minimale de {{minLength}} caractères non respectée',
-  nameDuplicate: 'Le nom est en double',
-  nameCannotBeKeyword: `Le nom "{{value}}" ne peut pas être utilisé : c'est un mot réservé`,
-  nameInvalid:
-    'Le nom "{{name}}" est invalide : il doit comporter au maximum 40 caractères et contenir uniquement des lettres minuscules, des chiffres et les symboles "-" et "_", en commençant par une lettre',
-  nameRequired: 'Le nom est requis',
-  requiredField: '{{field}} est requis',
-  rowsDuplicate: 'ligne : {{row}} ligne dupliquée : {{duplicateRow}}',
-
   aggregateFunction: {
     expressionFunctionNotAllowed: `La fonction "{{name}}" n'est pas autorisée`,
     expressionInvalid: `"{{text}}" n'est pas autorisé dans l'expression`,
@@ -21,13 +7,15 @@ export default {
     expressionUnknownColumn: `"{{name}}" n'est pas une colonne de l'entité`,
     expressionUnterminatedQuote: 'Texte entre guillemets non fermé',
   },
-
   analysis: {
     labelDefaultLangRequired: "L'étiquette dans la langue par défaut du formulaire est requise",
     analysisNodeDefsRequired: 'Au moins un attribut calculé est requis',
     nameDuplicate: 'Une chaîne de traitement avec le même nom existe déjà : {{name}}',
   },
-
+  category: {
+    samplingPointDataCategoryAlreadyExists:
+      "Une catégorie de Données de points d'échantillonnage existe déjà dans ce formulaire ; il ne peut y en avoir qu'une seule.",
+  },
   categoryEdit: {
     childrenEmpty: '$t(common.childrenEmpty)',
     childrenInvalid: 'Au moins un enfant invalide',
@@ -44,12 +32,6 @@ export default {
     levelsInvalid: 'Au moins un niveau invalide',
     nameNotSpecified: 'Nom de catégorie non spécifié',
   },
-
-  category: {
-    samplingPointDataCategoryAlreadyExists:
-      "Une catégorie de Données de points d'échantillonnage existe déjà dans ce formulaire ; il ne peut y en avoir qu'une seule.",
-  },
-
   categoryImport: {
     cannotDeleteItemsOfPublishedCategory:
       'Impossible de supprimer les éléments de catégorie publiés. Éléments manquants dans le fichier importé : {{deletedItemCodes}}',
@@ -69,7 +51,6 @@ export default {
     uuidDuplicate:
       'Cette catégorie a déjà été clonée dans ce formulaire (actuellement nommée "{{name}}"). Elle ne peut pas être clonée à nouveau.',
   },
-
   dataImport: {
     emptyFile: "Le fichier que vous essayez d'importer est vide",
     emptyFileName: 'Nom de fichier vide dans la colonne {{headers}}',
@@ -94,7 +75,6 @@ export default {
       'L\'enregistrement avec les clés "{{keyValues}}" ne peut pas être mis à jour : vous n\'êtes pas autorisé à le modifier',
     recordNotFound: 'Enregistrement avec les clés "{{keyValues}}" introuvable',
   },
-
   expressions: {
     cannotGetChildOfAttribute: "impossible d'obtenir le nœud enfant {{childName}} de l'attribut {{parentName}}",
     cannotUseCurrentNode: "impossible d'utiliser le nœud actuel {{name}} dans cette expression",
@@ -105,25 +85,37 @@ export default {
     unableToFindNodeParent: 'impossible de trouver le nœud parent : {{name}}',
     unableToFindNodeSibling: 'impossible de trouver le nœud voisin : {{name}}',
   },
-
   extraPropEdit: {
     nameInvalid: 'Nom invalide',
     nameRequired: 'Nom requis',
     dataTypeRequired: 'Type de données requis',
     valueRequired: 'Valeur requise',
   },
-
+  invalidDate: 'Date invalide',
+  invalidEmail: 'E-mail invalide',
+  invalidField: '"{{field}}" est invalide',
+  invalidNumber: 'Nombre invalide',
+  itemImagesImport: {
+    fileNotFound: 'Fichier image introuvable dans le fichier ZIP : {{fileName}}',
+    fileTooBig: 'Image {{fileName}} trop volumineuse ({{size}}) : la taille maximale est {{maxSize}}',
+    filesSpaceExceeded: "Espace insuffisant pour les fichiers de l'enquête (image {{fileName}})",
+    formatNotSupported: "Format d'image non pris en charge ({{fileName}}) : utilisez JPEG, PNG ou WebP",
+    invalidPictureType: 'Type d\'image "{{pictureType}}" non valide pour l\'image {{fileName}}',
+    tableFileNotFound: 'Aucun fichier CSV ou Excel trouvé dans le dossier racine du fichier ZIP',
+    tooManyImages: "Trop d'images : {{maxCount}} au maximum",
+  },
   message: {
     bodyRequired: 'Le corps est requis',
     subjectRequired: "L'objet est requis",
     notificationTypeRequired: 'Le type de notification est requis',
     targetsRequired: 'Au moins une cible est requise',
   },
-
-  nodeValueParser: {
-    attributeNotEditable: '« {{attributeName}} » ne peut pas être modifié (lecture seule ou calculé).',
-    unsupportedType: '« {{attributeName}} » : les valeurs de type {{type}} ne peuvent pas être définies ici.',
-  },
+  minLengthNotRespected: 'Longueur minimale de {{minLength}} caractères non respectée',
+  nameCannotBeKeyword: `Le nom "{{value}}" ne peut pas être utilisé : c'est un mot réservé`,
+  nameDuplicate: 'Le nom est en double',
+  nameInvalid:
+    'Le nom "{{name}}" est invalide : il doit comporter au maximum 40 caractères et contenir uniquement des lettres minuscules, des chiffres et les symboles "-" et "_", en commençant par une lettre',
+  nameRequired: 'Le nom est requis',
   nodeDefEdit: {
     analysisParentEntityRequired: "L'entité est requise",
     applyIfDuplicate: 'La condition "$t(nodeDefEdit:expressionsProp.applyIf)" est dupliquée',
@@ -165,7 +157,10 @@ export default {
     nameCannotBeRootKeyReservedWord:
       'Le nom "{{value}}" ne peut pas être utilisé pour un attribut clé ou qualificatif de l\'entité racine : c\'est un mot réservé',
   },
-
+  nodeValueParser: {
+    attributeNotEditable: '« {{attributeName}} » ne peut pas être modifié (lecture seule ou calculé).',
+    unsupportedType: '« {{attributeName}} » : les valeurs de type {{type}} ne peuvent pas être définies ici.',
+  },
   record: {
     keyDuplicate: "Clé d'enregistrement dupliquée",
     entityKeyDuplicate: 'Clé dupliquée',
@@ -176,11 +171,22 @@ export default {
     valueInvalid: 'Valeur invalide',
     valueRequired: 'Valeur requise',
   },
-
   recordClone: {
     differentKeyAttributes: 'Les attributs clés sont différents dans le Cycle {{cycleFrom}} et le Cycle {{cycleTo}}',
   },
-
+  requiredField: '{{field}} est requis',
+  rowsDuplicate: 'ligne : {{row}} ligne dupliquée : {{duplicateRow}}',
+  surveyAreaOfInterest: {
+    fileRequired: 'Le fichier est requis',
+    nameDuplicate: "Une autre zone d'intérêt avec le même nom existe déjà",
+    nameRequired: 'Le nom est requis',
+  },
+  surveyDocImage: {
+    documentPlaceRequired: "L'emplacement du document est requis",
+    fileRequired: 'Le fichier est requis',
+    fileNameDuplicate: 'Un autre fichier avec le même nom existe déjà',
+    labelsRequired: 'Au moins une étiquette est requise',
+  },
   surveyInfoEdit: {
     langRequired: 'La langue est requise',
     langInvalid: "Le code de langue n'est pas valide : {{lang}}",
@@ -201,31 +207,15 @@ export default {
     fieldManualLinksInvalid: 'Le lien vers le manuel de terrain est invalide',
     areaOfInterestInvalid: "La zone d'intérêt doit être un polygone au format GeoJSON avec des coordonnées WGS84",
   },
-
-  surveyAreaOfInterest: {
-    fileRequired: 'Le fichier est requis',
-    nameDuplicate: "Une autre zone d'intérêt avec le même nom existe déjà",
-    nameRequired: 'Le nom est requis',
+  surveyLabelsImport: {
+    invalidHeaders: 'Colonnes invalides : {{invalidHeaders}}',
+    cannotFindNodeDef: "Impossible de trouver la définition d'attribut ou d'entité avec le nom '{{name}}'",
   },
-
   surveyPreloadedMapLayer: {
     fileRequired: 'Le fichier est requis',
     fileNameDuplicate: 'Un autre fichier avec le même nom existe déjà',
     labelsRequired: 'Au moins une étiquette est requise',
   },
-
-  surveyDocImage: {
-    documentPlaceRequired: "L'emplacement du document est requis",
-    fileRequired: 'Le fichier est requis',
-    fileNameDuplicate: 'Un autre fichier avec le même nom existe déjà',
-    labelsRequired: 'Au moins une étiquette est requise',
-  },
-
-  surveyLabelsImport: {
-    invalidHeaders: 'Colonnes invalides : {{invalidHeaders}}',
-    cannotFindNodeDef: "Impossible de trouver la définition d'attribut ou d'entité avec le nom '{{name}}'",
-  },
-
   taxonomyEdit: {
     codeInUse: 'Le code {{value}} est déjà utilisé par un autre taxon',
     codeReserved: 'Le code {{value}} est réservé aux taxons prédéfinis',
@@ -241,23 +231,11 @@ export default {
     taxaEmpty: 'Taxons vides',
     vernacularNamesDuplicate: `Nom vernaculaire en double '{{name}}' pour la langue '{{lang}}'`,
   },
-
   taxonomyImport: {
     nameDuplicate: 'Une taxonomie avec le même nom existe déjà : {{name}}',
     uuidDuplicate:
       'Cette taxonomie a déjà été clonée dans ce formulaire (actuellement nommée "{{name}}"). Elle ne peut pas être clonée à nouveau.',
   },
-
-  itemImagesImport: {
-    fileNotFound: 'Fichier image introuvable dans le fichier ZIP : {{fileName}}',
-    fileTooBig: 'Image {{fileName}} trop volumineuse ({{size}}) : la taille maximale est {{maxSize}}',
-    filesSpaceExceeded: "Espace insuffisant pour les fichiers de l'enquête (image {{fileName}})",
-    formatNotSupported: "Format d'image non pris en charge ({{fileName}}) : utilisez JPEG, PNG ou WebP",
-    invalidPictureType: 'Type d\'image "{{pictureType}}" non valide pour l\'image {{fileName}}',
-    tableFileNotFound: 'Aucun fichier CSV ou Excel trouvé dans le dossier racine du fichier ZIP',
-    tooManyImages: "Trop d'images : {{maxCount}} au maximum",
-  },
-
   taxonomyImportJob: {
     duplicateExtraPropsColumns: "Colonnes d'informations supplémentaires en double : {{duplicateColumns}}",
     invalidExtraPropColumn:
@@ -266,7 +244,6 @@ export default {
     reservedScientificName:
       'Le nom scientifique "{{scientificName}}" est réservé et ne peut pas être utilisé ; il sera inséré automatiquement dans la taxonomie.',
   },
-
   user: {
     emailDuplicate: 'Un utilisateur avec le même e-mail existe déjà',
     emailRequired: "L'e-mail est requis",
@@ -287,7 +264,10 @@ export default {
     passwordResetNotAllowedWithPendingInvitation: `Réinitialisation du mot de passe non autorisée : l'utilisateur a été invité à un formulaire mais l'invitation n'a pas encore été acceptée`,
     twoFactorTokenRequired: 'Le code de vérification est requis',
   },
-
+  user2FADevice: {
+    nameDuplicate: 'Un appareil avec le même nom existe déjà',
+    nameRequired: "Le nom de l'appareil est requis",
+  },
   userAccessRequest: {
     countryRequired: 'Le pays est requis',
     emailRequired: '$t(validationErrors:user.emailRequired)',
@@ -306,7 +286,6 @@ export default {
     surveyNameAlreadyUsed: 'Une enquête nommée {{surveyName}} existe déjà : veuillez proposer un autre nom',
     registrationNotAvailable: "L'inscription n'est pas disponible pour le moment ; veuillez réessayer plus tard",
   },
-
   userAccessRequestAccept: {
     accessRequestAlreadyProcessed: "La demande d'accès utilisateur a déjà été traitée",
     accessRequestNotFound: "Demande d'accès utilisateur introuvable",
@@ -322,22 +301,15 @@ export default {
     qualifierNameInvalid: 'Nom de qualificatif invalide',
     qualifierNameRequired: 'Le nom du qualificatif est requis',
   },
-
+  userInvite: {
+    messageContainsLinks: "Le message d'invitation ne peut pas contenir de liens",
+    messageTooLong: "Le message d'invitation est trop long (maximum {{maxLength}} caractères)",
+  },
   userPasswordChange: {
     oldPasswordRequired: "L'ancien mot de passe est requis",
     oldPasswordWrong: "L'ancien mot de passe est incorrect",
     newPasswordRequired: 'Le nouveau mot de passe est requis',
     confirmPasswordRequired: 'La confirmation du mot de passe est requise',
     confirmedPasswordNotMatching: 'Le nouveau mot de passe et la confirmation du mot de passe ne correspondent pas',
-  },
-
-  userInvite: {
-    messageContainsLinks: "Le message d'invitation ne peut pas contenir de liens",
-    messageTooLong: "Le message d'invitation est trop long (maximum {{maxLength}} caractères)",
-  },
-
-  user2FADevice: {
-    nameDuplicate: 'Un appareil avec le même nom existe déjà',
-    nameRequired: "Le nom de l'appareil est requis",
   },
 }

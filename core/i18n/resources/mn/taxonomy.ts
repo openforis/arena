@@ -1,10 +1,5 @@
 export default {
-  header: 'Таксоном',
-  createTaxonomy: {
-    dialogTitle: 'Шинэ таксоном',
-  },
   cantBeDeleted: `$t(common.cantBeDeletedUsedItem, {'item': 'таксономи'})`,
-  confirmDelete: 'Таксоном {{taxonomyName}}-г устгах уу?\n$t(common.cantUndoWarning)',
   cloneFromAnotherSurvey: {
     title: 'Өөр судалгаанаас таксоном хуулах',
     sourceSurvey: 'Эх сурвалж судалгаа',
@@ -14,6 +9,10 @@ export default {
     selectSurveyFirst: 'Эхлээд судалгаа сонгоно уу',
     loadingTaxonomies: 'Таксоном ачаалж байна...',
     noTaxonomiesAvailable: 'Сонгосон судалгаанд таксоном алга байна',
+  },
+  confirmDelete: 'Таксоном {{taxonomyName}}-г устгах уу?\n$t(common.cantUndoWarning)',
+  createTaxonomy: {
+    dialogTitle: 'Шинэ таксоном',
   },
   edit: {
     nameDuplicateNotSaved:
@@ -70,6 +69,7 @@ export default {
       vernacularNames: 'Нутгийн нэрс',
     },
   },
+  header: 'Таксоном',
   taxaCount: 'Таксоны тоо',
   vernacularNameLabel: 'Нутгийн нэрийн шошго',
 }

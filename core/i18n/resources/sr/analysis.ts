@@ -1,4 +1,18 @@
 export default {
+  chain: {
+    quantitative: 'Kvantitativni',
+    categorical: 'Kategorijski',
+    addQuantitative: 'Dodaj kvantitativni atribut',
+    addCategorical: 'Dodaj kategorijski atribut',
+    emptyNodeDefs: '$t(validationErrors:analysis.analysisNodeDefsRequired)',
+    entityExcludedInRStudioScripts: 'entitet i sve povezane promjenljive rezultata biće isključeni iz RStudio skripti',
+    entityWithoutData: 'Entitet {{name}} nema podataka; $t(analysis:chain.entityExcludedInRStudioScripts)',
+    entityNotInCurrentCycle:
+      'Entitet {{name}} nije dostupan u izabranom ciklusu; $t(analysis:chain.entityExcludedInRStudioScripts)',
+    error: {
+      invalidToken: 'Nevažeći ili istekao token',
+    },
+  },
   chainView: {
     baseUnit: {
       confirmDelete:
@@ -146,19 +160,5 @@ $t(common.cantUndoWarning)`,
     terminate: 'Zaustavi',
     noSessionRunning: 'Nema pokrenutih RStudio sesija.',
     noSessionRunningHint: 'Pokrenite je iz lanca obrade, pomoću dugmeta RStudio.',
-  },
-  chain: {
-    quantitative: 'Kvantitativni',
-    categorical: 'Kategorijski',
-    addQuantitative: 'Dodaj kvantitativni atribut',
-    addCategorical: 'Dodaj kategorijski atribut',
-    emptyNodeDefs: '$t(validationErrors:analysis.analysisNodeDefsRequired)',
-    entityExcludedInRStudioScripts: 'entitet i sve povezane promjenljive rezultata biće isključeni iz RStudio skripti',
-    entityWithoutData: 'Entitet {{name}} nema podataka; $t(analysis:chain.entityExcludedInRStudioScripts)',
-    entityNotInCurrentCycle:
-      'Entitet {{name}} nije dostupan u izabranom ciklusu; $t(analysis:chain.entityExcludedInRStudioScripts)',
-    error: {
-      invalidToken: 'Nevažeći ili istekao token',
-    },
   },
 }

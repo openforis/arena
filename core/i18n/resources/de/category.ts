@@ -5,31 +5,6 @@ import {
 } from '@core/survey/category'
 
 export default {
-  categoryList: {
-    batchImport: 'Kategorien stapelweise importieren (aus ZIP)',
-    batchImportCompleteSuccessfully: `{{importedCategories}} Kategorien erfolgreich importiert!
-{{insertedCategories}} neu
-{{updatedCategories}} aktualisiert`,
-    cloneFromAnotherSurvey: {
-      title: 'Kategorie aus anderer Erhebung klonen',
-      sourceSurvey: 'Quellerhebung',
-      sourceCategory: 'Quellkategorie',
-      loadingSurveys: 'Erhebungen werden geladen ...',
-      noSurveysAvailable: 'Keine Erhebungen verfügbar',
-      selectSurveyFirst: 'Wählen Sie zuerst eine Erhebung aus',
-      loadingCategories: 'Kategorien werden geladen ...',
-      noCategoriesAvailable: 'In der ausgewählten Erhebung sind keine Kategorien verfügbar',
-    },
-    itemsCount: 'Anzahl der Elemente',
-    structure: 'Struktur',
-    types: {
-      flat: 'Flach',
-      hierarchical: 'Hierarchisch',
-      reportingData: 'Auswertungsdaten',
-      geoPackage: 'GeoPackage',
-      samplingPointData: 'Stichprobenpunktdaten',
-    },
-  },
   categoryEdit: {
     importTemplate: {
       templateTypeInfo:
@@ -152,6 +127,31 @@ Den Elementen wird die Zusatzeigenschaft „${locationItemExtraDefName}“ hinzu
 - Die Ergebnisse werden mit den Stichprobenpunktdaten kombiniert und in der Kategorie „${samplingPointDataWhispCategoryName}“ gespeichert.
 - Falls die Kategorie „${samplingPointDataWhispCategoryName}“ bereits vorhanden ist, wird ihr Inhalt ersetzt.
 - Die Analyse läuft im Hintergrund und kann je nach Anzahl der Stichprobenpunkte mehrere Minuten dauern.`,
+    },
+  },
+  categoryList: {
+    batchImport: 'Kategorien stapelweise importieren (aus ZIP)',
+    batchImportCompleteSuccessfully: `{{importedCategories}} Kategorien erfolgreich importiert!
+{{insertedCategories}} neu
+{{updatedCategories}} aktualisiert`,
+    cloneFromAnotherSurvey: {
+      title: 'Kategorie aus anderer Erhebung klonen',
+      sourceSurvey: 'Quellerhebung',
+      sourceCategory: 'Quellkategorie',
+      loadingSurveys: 'Erhebungen werden geladen ...',
+      noSurveysAvailable: 'Keine Erhebungen verfügbar',
+      selectSurveyFirst: 'Wählen Sie zuerst eine Erhebung aus',
+      loadingCategories: 'Kategorien werden geladen ...',
+      noCategoriesAvailable: 'In der ausgewählten Erhebung sind keine Kategorien verfügbar',
+    },
+    itemsCount: 'Anzahl der Elemente',
+    structure: 'Struktur',
+    types: {
+      flat: 'Flach',
+      hierarchical: 'Hierarchisch',
+      reportingData: 'Auswertungsdaten',
+      geoPackage: 'GeoPackage',
+      samplingPointData: 'Stichprobenpunktdaten',
     },
   },
 }

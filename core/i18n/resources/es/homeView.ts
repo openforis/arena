@@ -1,4 +1,17 @@
 export default {
+  collectImportReport: {
+    excludeResolvedItems: 'Excluir elementos resueltos',
+    expression: 'Expresión',
+    resolved: 'Resuelto',
+    exprType: {
+      applicable: '$t(nodeDefEdit:advancedProps.relevantIf)',
+      codeParent: 'Código padre',
+      defaultValue: 'Valor predeterminado',
+      requiredIf: 'Obligatorio si',
+      validationRule: 'Regla de validación',
+    },
+    title: 'Informe de importación de Collect',
+  },
   dashboard: {
     activeSurveyNotSelected:
       '<title>Encuesta activa no seleccionada</title>\n      <p><label>Por favor, seleccione una de la</label><linkToSurveys>Lista de encuestas</linkToSurveys> o <linkToNewSurvey>Cree una nueva</linkToNewSurvey></p>',
@@ -67,10 +80,28 @@ export default {
     selectUsers: 'Seleccionar usuarios...',
     noRecordsAddedInSelectedPeriod: 'No se añadieron registros en el período seleccionado',
   },
-  surveyDeleted: 'La encuesta {{surveyName}} ha sido eliminada',
+  deleteSurveyDialog: {
+    confirmDelete: '¿Está seguro de que desea eliminar esta encuesta?',
+    deleteWarning:
+      'Al eliminar la encuesta **{{surveyName}}** se eliminarán todos sus datos.\n\n$t(common.cantUndoWarning)',
+    confirmName: 'Introduzca el nombre de esta encuesta para confirmar:',
+  },
   landing: {
     openDashboard: 'Abrir panel',
   },
+  recordsSummary: {
+    recordsAddedInTheLast: 'Registros añadidos en los últimos:',
+    fromToPeriod: 'de {{from}} a {{to}}',
+    record: '{{count}} Registro',
+    record_other: '{{count}} Registros',
+    week: '{{count}} Semana',
+    week_other: '{{count}} Semanas',
+    month: '{{count}} Mes',
+    month_other: '{{count}} Meses',
+    year: '{{count}} Año',
+    year_other: '{{count}} Años',
+  },
+  surveyDeleted: 'La encuesta {{surveyName}} ha sido eliminada',
   surveyInfo: {
     basic: 'Información básica',
     branding: {
@@ -230,39 +261,8 @@ Si está marcado, esos valores se conservan en el registro, aunque los atributos
       info: "Propiedades adicionales que se pueden asignar a cada usuario asociado a la encuesta. \nEsas propiedades se pueden usar en valores predeterminados, reglas de validación y expresiones de aplicabilidad. \nEj.: *userProp('property_name') == 'some_value'*",
     },
   },
-  deleteSurveyDialog: {
-    confirmDelete: '¿Está seguro de que desea eliminar esta encuesta?',
-    deleteWarning:
-      'Al eliminar la encuesta **{{surveyName}}** se eliminarán todos sus datos.\n\n$t(common.cantUndoWarning)',
-    confirmName: 'Introduzca el nombre de esta encuesta para confirmar:',
-  },
   surveyList: {
     active: '$t(common.active)',
     activate: 'Activar',
-  },
-  collectImportReport: {
-    excludeResolvedItems: 'Excluir elementos resueltos',
-    expression: 'Expresión',
-    resolved: 'Resuelto',
-    exprType: {
-      applicable: '$t(nodeDefEdit:advancedProps.relevantIf)',
-      codeParent: 'Código padre',
-      defaultValue: 'Valor predeterminado',
-      requiredIf: 'Obligatorio si',
-      validationRule: 'Regla de validación',
-    },
-    title: 'Informe de importación de Collect',
-  },
-  recordsSummary: {
-    recordsAddedInTheLast: 'Registros añadidos en los últimos:',
-    fromToPeriod: 'de {{from}} a {{to}}',
-    record: '{{count}} Registro',
-    record_other: '{{count}} Registros',
-    week: '{{count}} Semana',
-    week_other: '{{count}} Semanas',
-    month: '{{count}} Mes',
-    month_other: '{{count}} Meses',
-    year: '{{count}} Año',
-    year_other: '{{count}} Años',
   },
 }

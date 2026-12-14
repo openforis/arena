@@ -1,5 +1,4 @@
 export default {
-  dependencyTypesLabel: 'Хамаарлын төрлүүд',
   dependencyTypes: {
     applicable: 'Хэрэглэх боломжтой',
     defaultValues: 'Үндсэн утгууд',
@@ -12,6 +11,7 @@ export default {
     validations: 'Баталгаажуулалтууд',
     visible: 'Харагдах',
   },
-  selectAtLeastOneDependencyType: 'Наад зах нь нэг хамаарлын төрлийг сонгоно уу',
+  dependencyTypesLabel: 'Хамаарлын төрлүүд',
   noDependenciesToDisplay: 'Харуулах хамаарал байхгүй',
+  selectAtLeastOneDependencyType: 'Наад зах нь нэг хамаарлын төрлийг сонгоно уу',
 }

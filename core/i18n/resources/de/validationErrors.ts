@@ -1,18 +1,4 @@
 export default {
-  // Common
-  invalidEmail: 'Ungültige E-Mail-Adresse',
-  invalidField: '„{{field}}“ ist ungültig',
-  invalidNumber: 'Ungültige Zahl',
-  invalidDate: 'Ungültiges Datum',
-  minLengthNotRespected: 'Mindestlänge von {{minLength}} Zeichen nicht eingehalten',
-  nameDuplicate: 'Name ist doppelt vorhanden',
-  nameCannotBeKeyword: `Name „{{value}}“ kann nicht verwendet werden: reserviertes Wort`,
-  nameInvalid:
-    'Name „{{name}}“ ist ungültig: Er darf höchstens 40 Zeichen lang sein, muss mit einem Buchstaben beginnen und darf nur Kleinbuchstaben, Ziffern, „-“ und „_“ enthalten',
-  nameRequired: 'Name ist erforderlich',
-  requiredField: '{{field}} ist erforderlich',
-  rowsDuplicate: 'Zeile {{row}} ist ein Duplikat von Zeile {{duplicateRow}}',
-
   aggregateFunction: {
     expressionFunctionNotAllowed: `Funktion „{{name}}“ ist nicht zulässig`,
     expressionInvalid: `„{{text}}“ ist im Ausdruck nicht zulässig`,
@@ -21,13 +7,15 @@ export default {
     expressionUnknownColumn: `„{{name}}“ ist keine Spalte der Entität`,
     expressionUnterminatedQuote: 'Nicht abgeschlossenes Anführungszeichen',
   },
-
   analysis: {
     labelDefaultLangRequired: 'Bezeichnung in der Standardsprache der Erhebung ist erforderlich',
     analysisNodeDefsRequired: 'Mindestens ein berechnetes Attribut ist erforderlich',
     nameDuplicate: 'Eine Verarbeitungskette mit demselben Namen existiert bereits: {{name}}',
   },
-
+  category: {
+    samplingPointDataCategoryAlreadyExists:
+      'In dieser Erhebung ist bereits eine Kategorie für Stichprobenpunktdaten vorhanden; es kann nur eine geben.',
+  },
   categoryEdit: {
     childrenEmpty: '$t(common.childrenEmpty)',
     childrenInvalid: 'Mindestens ein ungültiges Unterelement',
@@ -44,12 +32,6 @@ export default {
     levelsInvalid: 'Mindestens eine ungültige Ebene',
     nameNotSpecified: 'Kategoriename nicht angegeben',
   },
-
-  category: {
-    samplingPointDataCategoryAlreadyExists:
-      'In dieser Erhebung ist bereits eine Kategorie für Stichprobenpunktdaten vorhanden; es kann nur eine geben.',
-  },
-
   categoryImport: {
     cannotDeleteItemsOfPublishedCategory:
       'Veröffentlichte Kategorieelemente können nicht gelöscht werden. In der Importdatei fehlende Elemente: {{deletedItemCodes}}',
@@ -69,7 +51,6 @@ export default {
     uuidDuplicate:
       'Diese Kategorie wurde bereits in diese Erhebung geklont (aktueller Name: „{{name}}“) und kann nicht erneut geklont werden.',
   },
-
   dataImport: {
     emptyFile: 'Die zu importierende Datei ist leer',
     emptyFileName: 'Leerer Dateiname in Spalte {{headers}}',
@@ -94,7 +75,6 @@ export default {
       'Datensatz mit den Schlüsseln „{{keyValues}}“ kann nicht aktualisiert werden: Sie dürfen ihn nicht bearbeiten',
     recordNotFound: 'Datensatz mit den Schlüsseln „{{keyValues}}“ nicht gefunden',
   },
-
   expressions: {
     cannotGetChildOfAttribute: 'Unterknoten {{childName}} des Attributs {{parentName}} kann nicht abgerufen werden',
     cannotUseCurrentNode: 'Aktueller Knoten {{name}} kann in diesem Ausdruck nicht verwendet werden',
@@ -105,25 +85,37 @@ export default {
     unableToFindNodeParent: 'Übergeordneter Knoten nicht gefunden: {{name}}',
     unableToFindNodeSibling: 'Geschwisterknoten nicht gefunden: {{name}}',
   },
-
   extraPropEdit: {
     nameInvalid: 'Ungültiger Name',
     nameRequired: 'Name erforderlich',
     dataTypeRequired: 'Datentyp erforderlich',
     valueRequired: 'Wert erforderlich',
   },
-
+  invalidDate: 'Ungültiges Datum',
+  invalidEmail: 'Ungültige E-Mail-Adresse',
+  invalidField: '„{{field}}“ ist ungültig',
+  invalidNumber: 'Ungültige Zahl',
+  itemImagesImport: {
+    fileNotFound: 'Bilddatei in der ZIP-Datei nicht gefunden: {{fileName}}',
+    fileTooBig: 'Bild {{fileName}} zu groß ({{size}}): die maximale Größe ist {{maxSize}}',
+    filesSpaceExceeded: 'Nicht genügend Speicherplatz für die Dateien der Erhebung (Bild {{fileName}})',
+    formatNotSupported: 'Bildformat nicht unterstützt ({{fileName}}): verwenden Sie JPEG, PNG oder WebP',
+    invalidPictureType: 'Ungültiger Bildtyp "{{pictureType}}" für das Bild {{fileName}}',
+    tableFileNotFound: 'Keine CSV- oder Excel-Datei im Stammordner der ZIP-Datei gefunden',
+    tooManyImages: 'Zu viele Bilder: maximal {{maxCount}} erlaubt',
+  },
   message: {
     bodyRequired: 'Nachrichtentext ist erforderlich',
     subjectRequired: 'Betreff ist erforderlich',
     notificationTypeRequired: 'Benachrichtigungsart ist erforderlich',
     targetsRequired: 'Mindestens ein Ziel ist erforderlich',
   },
-  nodeValueParser: {
-    attributeNotEditable: '„{{attributeName}}“ kann nicht bearbeitet werden (schreibgeschützt oder berechnet).',
-    unsupportedType: '„{{attributeName}}“: Werte vom Typ {{type}} können hier nicht gesetzt werden.',
-  },
-
+  minLengthNotRespected: 'Mindestlänge von {{minLength}} Zeichen nicht eingehalten',
+  nameCannotBeKeyword: `Name „{{value}}“ kann nicht verwendet werden: reserviertes Wort`,
+  nameDuplicate: 'Name ist doppelt vorhanden',
+  nameInvalid:
+    'Name „{{name}}“ ist ungültig: Er darf höchstens 40 Zeichen lang sein, muss mit einem Buchstaben beginnen und darf nur Kleinbuchstaben, Ziffern, „-“ und „_“ enthalten',
+  nameRequired: 'Name ist erforderlich',
   nodeDefEdit: {
     analysisParentEntityRequired: 'Entität ist erforderlich',
     applyIfDuplicate: 'Bedingung „$t(nodeDefEdit:expressionsProp.applyIf)“ ist doppelt vorhanden',
@@ -166,7 +158,10 @@ export default {
     nameCannotBeRootKeyReservedWord:
       'Der Name "{{value}}" kann nicht für ein Schlüssel- oder Qualifikatorattribut der Stammentität verwendet werden: Es ist ein reserviertes Wort',
   },
-
+  nodeValueParser: {
+    attributeNotEditable: '„{{attributeName}}“ kann nicht bearbeitet werden (schreibgeschützt oder berechnet).',
+    unsupportedType: '„{{attributeName}}“: Werte vom Typ {{type}} können hier nicht gesetzt werden.',
+  },
   record: {
     keyDuplicate: 'Datensatzschlüssel ist doppelt vorhanden',
     entityKeyDuplicate: 'Schlüssel ist doppelt vorhanden',
@@ -177,11 +172,22 @@ export default {
     valueInvalid: 'Ungültiger Wert',
     valueRequired: 'Wert erforderlich',
   },
-
   recordClone: {
     differentKeyAttributes: 'Die Schlüsselattribute unterscheiden sich in Zyklus {{cycleFrom}} und Zyklus {{cycleTo}}',
   },
-
+  requiredField: '{{field}} ist erforderlich',
+  rowsDuplicate: 'Zeile {{row}} ist ein Duplikat von Zeile {{duplicateRow}}',
+  surveyAreaOfInterest: {
+    fileRequired: 'Datei ist erforderlich',
+    nameDuplicate: 'Ein anderes Interessengebiet mit demselben Namen ist bereits vorhanden',
+    nameRequired: 'Name ist erforderlich',
+  },
+  surveyDocImage: {
+    documentPlaceRequired: 'Dokumentposition ist erforderlich',
+    fileRequired: 'Datei ist erforderlich',
+    fileNameDuplicate: 'Eine andere Datei mit demselben Namen ist bereits vorhanden',
+    labelsRequired: 'Mindestens eine Bezeichnung ist erforderlich',
+  },
   surveyInfoEdit: {
     langRequired: 'Sprache ist erforderlich',
     langInvalid: 'Ungültiger Sprachcode: {{lang}}',
@@ -200,31 +206,15 @@ export default {
     fieldManualLinksInvalid: 'Der Link zum Feldhandbuch ist ungültig',
     areaOfInterestInvalid: 'Das Interessengebiet muss ein Polygon im GeoJSON-Format mit WGS84-Koordinaten sein',
   },
-
-  surveyAreaOfInterest: {
-    fileRequired: 'Datei ist erforderlich',
-    nameDuplicate: 'Ein anderes Interessengebiet mit demselben Namen ist bereits vorhanden',
-    nameRequired: 'Name ist erforderlich',
+  surveyLabelsImport: {
+    invalidHeaders: 'Ungültige Spalten: {{invalidHeaders}}',
+    cannotFindNodeDef: 'Attribut- oder Entitätsdefinition mit dem Namen „{{name}}“ wurde nicht gefunden',
   },
-
   surveyPreloadedMapLayer: {
     fileRequired: 'Datei ist erforderlich',
     fileNameDuplicate: 'Eine andere Datei mit demselben Namen ist bereits vorhanden',
     labelsRequired: 'Mindestens eine Bezeichnung ist erforderlich',
   },
-
-  surveyDocImage: {
-    documentPlaceRequired: 'Dokumentposition ist erforderlich',
-    fileRequired: 'Datei ist erforderlich',
-    fileNameDuplicate: 'Eine andere Datei mit demselben Namen ist bereits vorhanden',
-    labelsRequired: 'Mindestens eine Bezeichnung ist erforderlich',
-  },
-
-  surveyLabelsImport: {
-    invalidHeaders: 'Ungültige Spalten: {{invalidHeaders}}',
-    cannotFindNodeDef: 'Attribut- oder Entitätsdefinition mit dem Namen „{{name}}“ wurde nicht gefunden',
-  },
-
   taxonomyEdit: {
     codeInUse: 'Code {{value}} wird bereits von einem anderen Taxon verwendet',
     codeReserved: 'Code {{value}} ist für die vordefinierten Taxa reserviert',
@@ -241,23 +231,11 @@ export default {
     taxaEmpty: 'Keine Taxa vorhanden',
     vernacularNamesDuplicate: 'Trivialname „{{name}}“ ist für die Sprache „{{lang}}“ doppelt vorhanden',
   },
-
   taxonomyImport: {
     nameDuplicate: 'Eine Taxonomie mit demselben Namen ist bereits vorhanden: {{name}}',
     uuidDuplicate:
       'Diese Taxonomie wurde bereits in diese Erhebung geklont (aktueller Name: „{{name}}“). Sie kann nicht erneut geklont werden.',
   },
-
-  itemImagesImport: {
-    fileNotFound: 'Bilddatei in der ZIP-Datei nicht gefunden: {{fileName}}',
-    fileTooBig: 'Bild {{fileName}} zu groß ({{size}}): die maximale Größe ist {{maxSize}}',
-    filesSpaceExceeded: 'Nicht genügend Speicherplatz für die Dateien der Erhebung (Bild {{fileName}})',
-    formatNotSupported: 'Bildformat nicht unterstützt ({{fileName}}): verwenden Sie JPEG, PNG oder WebP',
-    invalidPictureType: 'Ungültiger Bildtyp "{{pictureType}}" für das Bild {{fileName}}',
-    tableFileNotFound: 'Keine CSV- oder Excel-Datei im Stammordner der ZIP-Datei gefunden',
-    tooManyImages: 'Zu viele Bilder: maximal {{maxCount}} erlaubt',
-  },
-
   taxonomyImportJob: {
     duplicateExtraPropsColumns: 'Doppelte Spalten für Zusatzeigenschaften: {{duplicateColumns}}',
     invalidExtraPropColumn:
@@ -266,7 +244,6 @@ export default {
     reservedScientificName:
       'Der wissenschaftliche Name „{{scientificName}}“ ist reserviert und kann nicht verwendet werden; er wird automatisch in die Taxonomie eingefügt.',
   },
-
   user: {
     emailDuplicate: 'Ein Benutzer mit derselben E-Mail-Adresse ist bereits vorhanden',
     emailRequired: 'E-Mail-Adresse ist erforderlich',
@@ -288,7 +265,10 @@ export default {
       'Das Passwort kann nicht zurückgesetzt werden: Der Benutzer wurde zu einer Erhebung eingeladen, hat die Einladung aber noch nicht angenommen',
     twoFactorTokenRequired: 'Bestätigungscode ist erforderlich',
   },
-
+  user2FADevice: {
+    nameDuplicate: 'Ein Gerät mit demselben Namen ist bereits vorhanden',
+    nameRequired: 'Gerätename ist erforderlich',
+  },
   userAccessRequest: {
     countryRequired: 'Land ist erforderlich',
     emailRequired: '$t(validationErrors:user.emailRequired)',
@@ -307,7 +287,6 @@ export default {
       'Eine Erhebung mit dem Namen {{surveyName}} existiert bereits: Bitte schlagen Sie einen anderen Erhebungsnamen vor',
     registrationNotAvailable: 'Die Registrierung ist derzeit nicht verfügbar; bitte versuchen Sie es später erneut',
   },
-
   userAccessRequestAccept: {
     accessRequestAlreadyProcessed: 'Benutzerzugriffsanfrage wurde bereits bearbeitet',
     accessRequestNotFound: 'Benutzerzugriffsanfrage wurde nicht gefunden',
@@ -316,7 +295,6 @@ export default {
     roleRequired: 'Rolle ist erforderlich',
     surveyNameRequired: 'Name der Erhebung ist erforderlich',
   },
-
   userGroupEdit: {
     nameDuplicate: 'Eine Gruppe mit demselben Namen ist bereits vorhanden: {{name}}',
     qualifiersInvalid: 'Mindestens ein Qualifikator besitzt einen ungültigen oder doppelten Schlüssel',
@@ -324,22 +302,15 @@ export default {
     qualifierNameInvalid: 'Ungültiger Qualifikatorname',
     qualifierNameRequired: 'Qualifikatorname ist erforderlich',
   },
-
+  userInvite: {
+    messageContainsLinks: 'Die Einladungsnachricht darf keine Links enthalten',
+    messageTooLong: 'Die Einladungsnachricht ist zu lang (höchstens {{maxLength}} Zeichen)',
+  },
   userPasswordChange: {
     oldPasswordRequired: 'Altes Passwort ist erforderlich',
     oldPasswordWrong: 'Altes Passwort ist falsch',
     newPasswordRequired: 'Neues Passwort ist erforderlich',
     confirmPasswordRequired: 'Passwortbestätigung ist erforderlich',
     confirmedPasswordNotMatching: 'Neues Passwort und Passwortbestätigung stimmen nicht überein',
-  },
-
-  userInvite: {
-    messageContainsLinks: 'Die Einladungsnachricht darf keine Links enthalten',
-    messageTooLong: 'Die Einladungsnachricht ist zu lang (höchstens {{maxLength}} Zeichen)',
-  },
-
-  user2FADevice: {
-    nameDuplicate: 'Ein Gerät mit demselben Namen ist bereits vorhanden',
-    nameRequired: 'Gerätename ist erforderlich',
   },
 }

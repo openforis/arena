@@ -1,62 +1,4 @@
 export default {
-  loginView: {
-    title: 'Anmelden',
-    subtitle: 'Willkommen! Geben Sie Ihre Zugangsdaten ein, um mit $t(common.appNameFull) fortzufahren.',
-    backToLogin: 'Zurück zur Anmeldung',
-    noAccountYet: 'Noch kein Konto?',
-    createAccount: 'Konto erstellen',
-    invitedToSurvey:
-      'Zu einer Erhebung eingeladen? Sie müssen kein Konto erstellen: Öffnen Sie den Link in der Einladungs-E-Mail und folgen Sie den Schritten.',
-    or: 'oder',
-    twoFactorTitle: 'Zwei-Faktor-Authentifizierung',
-    verify: 'Bestätigen',
-    lostYourDevice: 'Sie können Ihre Authenticator-App nicht verwenden?',
-    yourName: 'Ihr Name',
-    yourEmail: 'Ihre E-Mail-Adresse',
-    email: '$t(common.email)',
-    password: 'Passwort',
-    repeatPassword: 'Passwort wiederholen',
-    yourNewPassword: 'Ihr neues Passwort',
-    repeatYourNewPassword: 'Neues Passwort wiederholen',
-    requestAccess: 'Zugriff anfordern',
-    resetPassword: 'Passwort zurücksetzen',
-    login: 'Anmelden',
-    loginUsingBackupCode: 'Backup-Code verwenden',
-    forgotPassword: 'Passwort vergessen?',
-    sendPasswordResetEmail: 'E-Mail zum Zurücksetzen des Passworts senden',
-    twoFactorBackupCode: '2FA-Backup-Code',
-    twoFactorToken: 'Bestätigungscode',
-    twoFactorTokenDescription: `Zum Schutz Ihres Kontos überprüfen wir Ihre Identität.
-
-Geben Sie den von Ihrer Authenticator-App erzeugten Code ein.`,
-  },
-  externalLogin: {
-    signInWith: 'Mit {{provider}} anmelden',
-    continueWith: 'Mit {{provider}} fortfahren',
-    registeredUsersOnly: 'Nur für registrierte Benutzer',
-    errors: {
-      providerNotAvailable:
-        'Diese Anmeldeoption ist nicht verfügbar. Versuchen Sie es später erneut oder melden Sie sich mit Ihrer E-Mail-Adresse und Ihrem Passwort an.',
-      flowInvalid:
-        'Die Anmeldung ist abgelaufen oder wurde in einem anderen Browser begonnen. Versuchen Sie es erneut.',
-      providerError: 'Die Anmeldung beim externen Anbieter ist fehlgeschlagen. Versuchen Sie es erneut.',
-      emailNotVerified:
-        'Der Anbieter hat Ihre E-Mail-Adresse nicht bestätigt, sodass sie keinem Konto zugeordnet werden kann. Melden Sie sich mit Ihrem Passwort an und verknüpfen Sie den Anbieter in Ihrem Profil.',
-      emailDomainNotAllowed: 'Konten mit dieser E-Mail-Domain können diese Anmeldeoption nicht verwenden.',
-      userNotFound:
-        'Für diese E-Mail-Adresse ist kein Konto vorhanden. Bitten Sie einen Erhebungsadministrator um eine Einladung oder fordern Sie Zugriff an.',
-      userNotFoundCreateAccount:
-        'Für diese E-Mail-Adresse ist kein Konto vorhanden. Erstellen Sie zuerst ein Konto oder bitten Sie einen Erhebungsadministrator um eine Einladung.',
-      ambiguousEmail:
-        'Mehrere Konten stimmen mit dieser E-Mail-Adresse überein. Melden Sie sich mit Ihrem Passwort an und verknüpfen Sie den Anbieter in Ihrem Profil.',
-      identityAlreadyLinked: 'Dieses Konto des Anbieters ist bereits mit einem anderen Benutzer verknüpft.',
-      providerAlreadyLinked:
-        'Ein anderes Konto dieses Anbieters ist bereits mit Ihrem Benutzerkonto verknüpft. Trennen Sie es zuerst in Ihrem Profil.',
-      invitationInvalid:
-        'Die Einladung ist ungültig oder abgelaufen. Bitten Sie den Erhebungsadministrator um eine neue Einladung.',
-      invalidTwoFactorCode: 'Ungültiger Bestätigungscode.',
-    },
-  },
   accessRequestView: {
     whatHappensNext: 'Wie geht es weiter?',
     alreadyHaveAnAccount: 'Sie haben bereits ein Konto?',
@@ -111,6 +53,94 @@ Vielen Dank und viel Erfolg mit **$t(common.appNameFull)**!`,
     templateNotSelected: 'Nicht ausgewählt (von Grund auf beginnen)',
     title: 'Zugriff anfordern',
     whitelistSenderSuggestion: `Falls Sie die E-Mail im Spam-Ordner finden, fügen Sie **{{senderEmail}}** Ihren Kontakten hinzu oder markieren Sie sie als sicher bzw. „Kein Spam“, damit zukünftige E-Mails von uns direkt Ihren Posteingang erreichen.`,
+  },
+  externalLogin: {
+    signInWith: 'Mit {{provider}} anmelden',
+    continueWith: 'Mit {{provider}} fortfahren',
+    registeredUsersOnly: 'Nur für registrierte Benutzer',
+    errors: {
+      providerNotAvailable:
+        'Diese Anmeldeoption ist nicht verfügbar. Versuchen Sie es später erneut oder melden Sie sich mit Ihrer E-Mail-Adresse und Ihrem Passwort an.',
+      flowInvalid:
+        'Die Anmeldung ist abgelaufen oder wurde in einem anderen Browser begonnen. Versuchen Sie es erneut.',
+      providerError: 'Die Anmeldung beim externen Anbieter ist fehlgeschlagen. Versuchen Sie es erneut.',
+      emailNotVerified:
+        'Der Anbieter hat Ihre E-Mail-Adresse nicht bestätigt, sodass sie keinem Konto zugeordnet werden kann. Melden Sie sich mit Ihrem Passwort an und verknüpfen Sie den Anbieter in Ihrem Profil.',
+      emailDomainNotAllowed: 'Konten mit dieser E-Mail-Domain können diese Anmeldeoption nicht verwenden.',
+      userNotFound:
+        'Für diese E-Mail-Adresse ist kein Konto vorhanden. Bitten Sie einen Erhebungsadministrator um eine Einladung oder fordern Sie Zugriff an.',
+      userNotFoundCreateAccount:
+        'Für diese E-Mail-Adresse ist kein Konto vorhanden. Erstellen Sie zuerst ein Konto oder bitten Sie einen Erhebungsadministrator um eine Einladung.',
+      ambiguousEmail:
+        'Mehrere Konten stimmen mit dieser E-Mail-Adresse überein. Melden Sie sich mit Ihrem Passwort an und verknüpfen Sie den Anbieter in Ihrem Profil.',
+      identityAlreadyLinked: 'Dieses Konto des Anbieters ist bereits mit einem anderen Benutzer verknüpft.',
+      providerAlreadyLinked:
+        'Ein anderes Konto dieses Anbieters ist bereits mit Ihrem Benutzerkonto verknüpft. Trennen Sie es zuerst in Ihrem Profil.',
+      invitationInvalid:
+        'Die Einladung ist ungültig oder abgelaufen. Bitten Sie den Erhebungsadministrator um eine neue Einladung.',
+      invalidTwoFactorCode: 'Ungültiger Bestätigungscode.',
+    },
+  },
+  footer: {
+    website: 'Über $t(common.appName)',
+    userManual: 'Benutzerhandbuch',
+    supportForum: 'Supportforum',
+    version: 'Version {{version}}',
+  },
+  forgotPasswordView: {
+    title: 'Passwort zurücksetzen',
+    description:
+      'Geben Sie die E-Mail-Adresse Ihres Kontos ein. Wir senden Ihnen einen Link zum Festlegen eines neuen Passworts.',
+    emailSent: `Wenn ein Konto für {{email}} existiert, erhalten Sie eine E-Mail mit einem Link zum Zurücksetzen Ihres Passworts.
+
+Prüfen Sie auch den Spam-Ordner.`,
+  },
+  loginView: {
+    title: 'Anmelden',
+    subtitle: 'Willkommen! Geben Sie Ihre Zugangsdaten ein, um mit $t(common.appNameFull) fortzufahren.',
+    backToLogin: 'Zurück zur Anmeldung',
+    noAccountYet: 'Noch kein Konto?',
+    createAccount: 'Konto erstellen',
+    invitedToSurvey:
+      'Zu einer Erhebung eingeladen? Sie müssen kein Konto erstellen: Öffnen Sie den Link in der Einladungs-E-Mail und folgen Sie den Schritten.',
+    or: 'oder',
+    twoFactorTitle: 'Zwei-Faktor-Authentifizierung',
+    verify: 'Bestätigen',
+    lostYourDevice: 'Sie können Ihre Authenticator-App nicht verwenden?',
+    yourName: 'Ihr Name',
+    yourEmail: 'Ihre E-Mail-Adresse',
+    email: '$t(common.email)',
+    password: 'Passwort',
+    repeatPassword: 'Passwort wiederholen',
+    yourNewPassword: 'Ihr neues Passwort',
+    repeatYourNewPassword: 'Neues Passwort wiederholen',
+    requestAccess: 'Zugriff anfordern',
+    resetPassword: 'Passwort zurücksetzen',
+    login: 'Anmelden',
+    loginUsingBackupCode: 'Backup-Code verwenden',
+    forgotPassword: 'Passwort vergessen?',
+    sendPasswordResetEmail: 'E-Mail zum Zurücksetzen des Passworts senden',
+    twoFactorBackupCode: '2FA-Backup-Code',
+    twoFactorToken: 'Bestätigungscode',
+    twoFactorTokenDescription: `Zum Schutz Ihres Kontos überprüfen wir Ihre Identität.
+
+Geben Sie den von Ihrer Authenticator-App erzeugten Code ein.`,
+  },
+  pitch: {
+    default: {
+      title: 'Felddaten – von der Erfassung bis zur Analyse.',
+      description:
+        'Entwerfen Sie mehrsprachige Formulare, verwalten Sie mehrzyklische Inventuren, prüfen Sie die Datenqualität und analysieren Sie Ergebnisse mit integriertem RStudio.',
+    },
+    accessRequest: {
+      title: 'Starten Sie Ihre erste Erhebung in $t(common.appName).',
+    },
+    tags: {
+      forestInventories: 'Waldinventuren',
+      questionnaires: 'Fragebögen',
+      multiCycle: 'Mehrzyklisch',
+      statisticalAnalysis: 'Statistische Analyse',
+    },
   },
   registrationView: {
     title: 'Konto erstellen',
@@ -167,35 +197,5 @@ Vielen Dank und viel Freude mit **$t(common.appNameFull)**!`,
     completeRegistration: 'Registrierung abschließen',
     completeRegistrationWith: 'Registrierung mit {{provider}} abschließen',
     definePassword: 'Passwort festlegen',
-  },
-  forgotPasswordView: {
-    title: 'Passwort zurücksetzen',
-    description:
-      'Geben Sie die E-Mail-Adresse Ihres Kontos ein. Wir senden Ihnen einen Link zum Festlegen eines neuen Passworts.',
-    emailSent: `Wenn ein Konto für {{email}} existiert, erhalten Sie eine E-Mail mit einem Link zum Zurücksetzen Ihres Passworts.
-
-Prüfen Sie auch den Spam-Ordner.`,
-  },
-  pitch: {
-    default: {
-      title: 'Felddaten – von der Erfassung bis zur Analyse.',
-      description:
-        'Entwerfen Sie mehrsprachige Formulare, verwalten Sie mehrzyklische Inventuren, prüfen Sie die Datenqualität und analysieren Sie Ergebnisse mit integriertem RStudio.',
-    },
-    accessRequest: {
-      title: 'Starten Sie Ihre erste Erhebung in $t(common.appName).',
-    },
-    tags: {
-      forestInventories: 'Waldinventuren',
-      questionnaires: 'Fragebögen',
-      multiCycle: 'Mehrzyklisch',
-      statisticalAnalysis: 'Statistische Analyse',
-    },
-  },
-  footer: {
-    website: 'Über $t(common.appName)',
-    userManual: 'Benutzerhandbuch',
-    supportForum: 'Supportforum',
-    version: 'Version {{version}}',
   },
 }

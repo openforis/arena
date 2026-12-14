@@ -1,4 +1,90 @@
 export default {
+  aggregateFunctionInvalid: 'カスタム集計関数「{{name}}」は無効です。編集して修正してください',
+  aiApiKeyMissing: 'プロバイダー{{provider}}にはAPIキーが必要です。',
+  aiApiKeyUnreadable:
+    'このプロバイダーの保存済みAPIキーを読み取れなくなりました（サーバーの暗号化シークレットが変更されました）。AI設定でプロバイダーを編集し、キーをもう一度入力してください。',
+  aiApplyTimeout:
+    'サーバーが時間内に応答しませんでした。一部の変更が適用された可能性があります。再読み込みして確認してください。',
+  aiAssistantContextFull:
+    'アシスタントが回答する前にモデルのコンテキストがいっぱいになりました。新しい会話を始めるか、より絞った質問をするか、コンテキストの大きいモデルを使用してください。',
+  aiAssistantNoAnswer: 'アシスタントは回答を書かずに終了しました。もう一度試すか、より絞った質問をしてください。',
+  aiAssistantToolCallText:
+    'モデルがツールを呼び出さず、ツール呼び出しをテキストとして書き出しました。もう一度試すか、より大きなモデルを使用してください。',
+  aiBaseUrlMissing: 'openai-compatibleプロバイダーにはベースURLが必要です。',
+  aiBaseUrlNotAllowed:
+    'このベースURLは内部アドレスを指しており、Arena サーバーからは呼び出しません。お使いのコンピューター上のモデルには、ローカル AI サーバーを使用してください。組織のサーバーの場合は、組織のモデルサーバーへの追加を管理者に依頼してください。',
+  aiCallInvalid: 'AIリクエストが無効です（{{reason}}）。',
+  aiDailyBudgetExceeded:
+    '本日のArenaデフォルトAIプロバイダーの利用上限に達しました。上限はUTCの午前0時にリセットされます。AI設定で個人用プロバイダーを設定すれば、そのまま利用できます。',
+  aiDataDictionaryInvalid: 'AIから利用可能なフィールド説明が返されませんでした。',
+  aiDataQueryDescriptionMissing: '表示したいデータを自然な言葉で説明してください。',
+  aiDataQueryEmpty: '先に項目と属性（またはディメンションとメジャー）を選択してください。',
+  aiDataQueryInvalid: 'AIはこのリクエストに対して有効なクエリを生成できませんでした：{{errors}}',
+  aiDataQueryNoEntities: 'この調査にはクエリ可能な項目がありません。',
+  aiDataQuerySummaryInvalid: 'AIはこのクエリの名前と説明を提案できませんでした。もう一度お試しください。',
+  aiDescriptionsInvalid: 'エクスポートと一緒に送信されたAIのフィールド説明が無効です。',
+  aiEncryptionMissing:
+    'APIキーを保存できません：サーバーに暗号化シークレットがありません。管理者にAI_USER_KEY_ENCRYPTION_SECRETの設定を依頼してください。',
+  aiExpressionDescriptionMissing: '生成したい式の内容を自然な言葉で説明してください。',
+  aiExpressionExpressionMissing: '空の式は説明できません。',
+  aiExpressionNodeDefMissing: '対象フィールドが指定されていないため式を生成できません。',
+  aiExpressionNodeDefNotFound: '対象フィールド（uuid {{nodeDefUuid}}）が見つかりませんでした。',
+  aiExpressionTypeInvalid: '不明な式の種類です：{{expressionType}}。',
+  aiFeatureDisabled: 'AI機能「{{feature}}」は無効になっています。',
+  aiFeaturesDisabled: 'このデプロイメントではAI機能が無効になっています。',
+  aiFeatureUnknown: '不明なAI機能「{{feature}}」です。',
+  aiIncludeAiDescriptionsRemoved: 'このページは古くなっています。再読み込みして、もう一度エクスポートしてください。',
+  aiInputTooLong: 'AI入力欄「{{field}}」が{{limit}}文字の上限を超えています。',
+  aiLocalServerConsentCancelled: 'リクエストはキャンセルされました。',
+  aiLocalServerContextExceeded:
+    'リクエストがローカルモデルのコンテキストサイズを超えています。LM Studio でより大きなコンテキストでモデルを読み込むか、リクエストを短くしてください。',
+  aiLocalServerError: 'ローカル AI サーバーがエラーを返しました (HTTP {{status}})。',
+  aiLocalServerModelMissing:
+    'モデル「{{modelId}}」はローカル AI サーバーで利用できません。LM Studio で読み込むか、AI 設定で別のモデルを選択してください。',
+  aiLocalServerUnreachable:
+    'AI サーバー ({{baseUrl}}) に接続できませんでした。CORS を有効にして起動していますか？ブラウザーがローカルネットワーク上のデバイスへのアクセスをブロックしていませんか？',
+  aiModelListFailed: 'プロバイダーからモデル一覧を取得できませんでした。',
+  aiModelMissing: 'AIモデルの識別子が必要です。',
+  aiNoEngineAvailable: 'このリクエストに使用できる AI エンジンがありません。',
+  aiNotAuthorized: 'ここではこのAI機能を使用する権限がありません。',
+  aiNotConfigured:
+    'AIが設定されていません。AI設定で個人用プロバイダーを設定するか、管理者にデフォルトの設定を依頼してください。',
+  aiPolicyAboveCeiling:
+    'このArenaインスタンスでは、$t(ai:policy.dataClass.{{dataClass}})に「$t(ai:policy.level.{{level}})」は許可されていません（上限: 「$t(ai:policy.level.{{ceiling}})」）。',
+  aiPolicyDataAboveSchema:
+    'レコードデータには、調査の設計より緩いレベルは設定できません（設計: 「$t(ai:policy.level.{{schema}})」、レコードデータ: 「$t(ai:policy.level.{{data}})」）。',
+  aiPolicyInvalid: 'AIポリシーが無効です。調査の設計とレコードデータのそれぞれにレベルを選択してください。',
+  aiPolicyRefused:
+    'この調査のAIポリシーでは、$t(ai:policy.dataClass.{{dataClass}})を$t(ai:policy.hostingClass.{{hostingClass}})に送信することは許可されていません。',
+  aiPromptTooLarge: 'AIプロンプトが大きすぎます（{{size}}文字、上限{{limit}}文字）。',
+  aiProviderAuth: 'AIプロバイダーが認証情報を拒否しました。AI設定のAPIキーを確認するか、管理者にお問い合わせください。',
+  aiProviderChanged:
+    'このAIプロバイダーは確認中に変更または削除されました。AI設定を再読み込みして、もう一度お試しください。',
+  aiProviderChooseAnother: 'リクエストは送信されませんでした。別の AI プロバイダーを選択してください。',
+  aiProviderFieldNames: { model: 'モデル', baseUrl: 'ベースURL', apiKey: 'APIキー' },
+  aiProviderFieldTooLong:
+    'プロバイダーの値が長すぎます：$t(appErrors:aiProviderFieldNames.{{field}}) は最大{{max}}文字までです。',
+  aiProviderInvalid: 'サポートされていないAIプロバイダーです：{{provider}}。',
+  aiProviderLimitReached: '保存できるAIプロバイダーは最大{{max}}件です。追加するには、いずれかを削除してください。',
+  aiProviderNotFound:
+    'このAIプロバイダーは存在しないか、あなたのものではありません。別のプロバイダーを選んでください。',
+  aiProviderNotGateway:
+    'このブラウザーに保存されたプロバイダーはブラウザーから呼び出され、Arenaサーバーを経由することはありません。',
+  aiProviderRateLimited: 'AIプロバイダーがリクエストを制限しています。しばらくしてから再度お試しください。',
+  aiProviderRejected: 'AIプロバイダーがリクエストを拒否しました（AI設定のモデル名を確認してください）。',
+  aiProviderResponseTooLarge:
+    'AIプロバイダーの応答が大きすぎたため、途中で打ち切りました。もう一度お試しいただくか、別のプロバイダーを選択してください。',
+  aiProviderUnavailable: 'AIプロバイダーに接続できませんでした。しばらくしてから再度お試しください。',
+  aiRateLimited: 'AIリクエストが多すぎます。1分ほど待ってから再度お試しください。',
+  aiRequestTimeout: 'AIの応答に時間がかかりすぎました。もう一度お試しください。',
+  aiSessionExpired: 'セッションの有効期限が切れました。もう一度ログインしてください。',
+  aiSurveyChanged: 'アシスタントの作業中に調査が変更されました。現在の調査を使うには、もう一度質問してください。',
+  aiToolNotOffered: 'AIが使用を許可されていないツールを要求したため、回答を破棄しました。もう一度お試しください。',
+  aiTranslationInvalid: 'AIから利用可能な翻訳が返されませんでした。もう一度お試しください。',
+  aiTranslationItemsMissing: '翻訳する項目がありません。',
+  aiTranslationSourceLangMissing: '翻訳には元言語の指定が必要です。',
+  aiTranslationTargetLangsMissing: '翻訳には少なくとも1つの対象言語の指定が必要です。',
+  aiTranslationTooManyItems: '一度に処理できる項目数（{{limit}}件）を超えています（{{count}}件指定されました）。',
   authProvider: {
     notFound: 'ログインプロバイダーが見つかりません',
     readOnly: 'このプロバイダーはサーバー設定で定義されているため、ここでは変更できません',
@@ -19,22 +105,6 @@ export default {
     emailDomainInvalid: '無効なメールドメインです',
     clientSecretRequired: 'クライアントシークレットは必須です',
   },
-  mapCustomLayers: {
-    urlInvalid: 'サービス URL が無効です',
-    urlNotAllowed: '使用できるのは公開された http および https アドレスのみです',
-    hostNotFound: 'ホストが見つかりません: {{host}}',
-    redirectNotFollowed: 'サービスは {{location}} にリダイレクトしています。その URL を使用してください',
-    responseTooLarge: 'サービスの応答が {{limitMb}} MB を超えています',
-    timeout: 'サービスが {{seconds}} 秒以内に応答しませんでした',
-    fetchFailed: 'サービスが HTTP ステータス {{status}} を返しました',
-    unreachable: 'サービスに接続できません',
-    notCapabilities: 'この URL に WMS または WMTS の capabilities が見つかりません',
-    noLayers: 'サービスに表示できるレイヤーがありません',
-    invalidLayers: '地図レイヤーが無効です',
-    tooManyLayers: 'カスタム地図レイヤーは最大 {{max}} 件まで追加できます',
-    busy: 'サーバーが他のサービスを読み込み中です。しばらくしてからもう一度お試しください',
-  },
-  aggregateFunctionInvalid: 'カスタム集計関数「{{name}}」は無効です。編集して修正してください',
   cannotGetChild: `属性{{name}}から子要素「{{childName}}」を取得できません`,
   cannotImportFilesExceedingQuota: '記録ファイルをインポートできません：ファイルストレージの容量上限を超えます',
   cannotInsertFileExceedingQuota: 'ファイルを追加できません：ファイルストレージの容量上限を超えます',
@@ -75,29 +145,40 @@ export default {
     '関数{{fnName}}には少なくとも{{minArity}}個の引数が必要です（{{numArgs}}個指定されました）',
   functionHasTooManyArguments: '関数{{fnName}}が受け付ける引数は最大{{maxArity}}個です（{{numArgs}}個指定されました）',
   generic: '予期しないエラー：{{text}}',
-  unexpectedServerError: 'サーバーで予期しないエラーが発生しました。',
-  tooManyRequests: 'リクエストが多すぎます。数分待ってから再度お試しください。',
   geoWhispApiError: 'Whispサービスは現在一時的に利用できません。',
   geoWhispSamplingPointDataCategoryMissing: '抽出地点データのカテゴリが見つかりません。',
   geoWhispSamplingPointDataLocationsMissing: '有効な位置情報を持つ抽出地点データの項目が見つかりません。',
   importingDataIntoWrongCollectSurvey: '誤った調査へのデータインポートです。期待されるURI：{{collectSurveyUri}}',
   invalidParams: 'リクエストパラメータが無効です。',
+  invalidSyntax: '式の構文が無効です',
   invalidType: '無効な型です：{{type}}',
   jobCanceledOrErrorsFound: 'ジョブがキャンセルされたか、エラーが発生しました。トランザクションをロールバックします',
   jobOrphanedOnRestart: 'サーバーの再起動によりジョブが中断されました。もう一度お試しください。',
+  jobOutputFileNotFoundOrExpired:
+    'ダウンロードするファイルが見つかりません。期限切れの可能性があります。もう一度エクスポートを実行してください。',
+  mapCustomLayers: {
+    urlInvalid: 'サービス URL が無効です',
+    urlNotAllowed: '使用できるのは公開された http および https アドレスのみです',
+    hostNotFound: 'ホストが見つかりません: {{host}}',
+    redirectNotFollowed: 'サービスは {{location}} にリダイレクトしています。その URL を使用してください',
+    responseTooLarge: 'サービスの応答が {{limitMb}} MB を超えています',
+    timeout: 'サービスが {{seconds}} 秒以内に応答しませんでした',
+    fetchFailed: 'サービスが HTTP ステータス {{status}} を返しました',
+    unreachable: 'サービスに接続できません',
+    notCapabilities: 'この URL に WMS または WMTS の capabilities が見つかりません',
+    noLayers: 'サービスに表示できるレイヤーがありません',
+    invalidLayers: '地図レイヤーが無効です',
+    tooManyLayers: 'カスタム地図レイヤーは最大 {{max}} 件まで追加できます',
+    busy: 'サーバーが他のサービスを読み込み中です。しばらくしてからもう一度お試しください',
+  },
   mobileAppVersionNotSupported:
     'このバージョンのArena Mobileはサーバーでサポートされていません：バージョン{{minVersion}}以降に更新してください',
-  paramIsRequired: 'パラメータ{{param}}は必須です',
-  paramMustBeInteger: 'パラメータ{{param}}は整数である必要があります',
-  propUpdateNotAllowed: 'プロパティ「{{key}}」は更新できません',
-  unableToFindParent: '{{name}}の親要素が見つかりません',
-  unableToFindNode: '名前が{{name}}のノードが見つかりません',
-  unableToFindSibling: '名前が{{name}}の兄弟要素が見つかりません',
-  undefinedFunction: `未定義の関数「{{fnName}}」、またはパラメータの型が正しくありません`,
-  invalidSyntax: '式の構文が無効です',
   networkError: 'サーバーとの通信中にエラーが発生しました',
   nodeDefConversionNotAllowed: `「{{name}}」は{{toType}}に変換できません`,
   nodeDefTypeInvalid: '無効なノード定義タイプです: {{type}}',
+  paramIsRequired: 'パラメータ{{param}}は必須です',
+  paramMustBeInteger: 'パラメータ{{param}}は整数である必要があります',
+  propUpdateNotAllowed: 'プロパティ「{{key}}」は更新できません',
   record: {
     errorUpdating: '記録の更新中にエラーが発生しました',
     entityNotFound: 'キー「{{keyValues}}」の項目「{{entityName}}」が見つかりません',
@@ -121,16 +202,6 @@ export default {
   },
   sessionExpiredRefreshPage: `セッションの有効期限が切れた可能性があります。
 ページを更新してください。`,
-  taxonomyEdit: {
-    vernacularLanguagePublishedInUse: '言語 {{lang}} は削除できません：公開済みの一般名{{count}}件で使用されています',
-    extraPropNameReserved:
-      '追加プロパティ名「{{name}}」は予約されています：分類群ファイルの列（code、family、genus、scientific_name）または言語コードです',
-    vernacularLanguageInUse: '言語 {{lang}} は削除できません：{{count}}件の一般名で使用されています',
-    invalidSortBy: '無効な並べ替え項目：{{sortBy}}',
-    predefinedTaxonNotEditable: '既定の分類群（不明、リスト外）は変更も削除もできません',
-    publishedTaxonNotDeletable: '公開済みの分類群は削除できません',
-    taxonNotFound: '分類群が見つかりません',
-  },
   survey: {
     nodeDefNameNotFound: 'ノード定義が見つかりません：{{name}}',
     dataMigrationInProgress: 'この調査はアップグレード中です。しばらくしてから再度お試しください。',
@@ -143,93 +214,25 @@ export default {
     itemImageTooBig: '画像が大きすぎます（{{size}}）：最大サイズは {{maxSize}} です',
     filesSpaceExceeded: '調査ファイル用の空き容量が不足しています',
   },
+  surveyCompareFileTooLarge:
+    '調査ファイルが大きすぎます（最大 {{maxSize}} MB）：データなしで調査をエクスポートしてください。調査の比較にレコードとそのファイルは不要です',
+  taxonomyEdit: {
+    vernacularLanguagePublishedInUse: '言語 {{lang}} は削除できません：公開済みの一般名{{count}}件で使用されています',
+    extraPropNameReserved:
+      '追加プロパティ名「{{name}}」は予約されています：分類群ファイルの列（code、family、genus、scientific_name）または言語コードです',
+    vernacularLanguageInUse: '言語 {{lang}} は削除できません：{{count}}件の一般名で使用されています',
+    invalidSortBy: '無効な並べ替え項目：{{sortBy}}',
+    predefinedTaxonNotEditable: '既定の分類群（不明、リスト外）は変更も削除もできません',
+    publishedTaxonNotDeletable: '公開済みの分類群は削除できません',
+    taxonNotFound: '分類群が見つかりません',
+  },
+  tooManyRequests: 'リクエストが多すぎます。数分待ってから再度お試しください。',
+  unableToFindNode: '名前が{{name}}のノードが見つかりません',
+  unableToFindParent: '{{name}}の親要素が見つかりません',
+  unableToFindSibling: '名前が{{name}}の兄弟要素が見つかりません',
+  undefinedFunction: `未定義の関数「{{fnName}}」、またはパラメータの型が正しくありません`,
+  unexpectedServerError: 'サーバーで予期しないエラーが発生しました。',
   unsupportedFunctionType: 'サポートされていない関数の型です：{{exprType}}',
-  // AI gateway errors
-  aiSessionExpired: 'セッションの有効期限が切れました。もう一度ログインしてください。',
-  aiNotAuthorized: 'ここではこのAI機能を使用する権限がありません。',
-  aiNotConfigured:
-    'AIが設定されていません。AI設定で個人用プロバイダーを設定するか、管理者にデフォルトの設定を依頼してください。',
-  aiPolicyRefused:
-    'この調査のAIポリシーでは、$t(ai:policy.dataClass.{{dataClass}})を$t(ai:policy.hostingClass.{{hostingClass}})に送信することは許可されていません。',
-  aiPolicyDataAboveSchema:
-    'レコードデータには、調査の設計より緩いレベルは設定できません（設計: 「$t(ai:policy.level.{{schema}})」、レコードデータ: 「$t(ai:policy.level.{{data}})」）。',
-  aiPolicyInvalid: 'AIポリシーが無効です。調査の設計とレコードデータのそれぞれにレベルを選択してください。',
-  aiPolicyAboveCeiling:
-    'このArenaインスタンスでは、$t(ai:policy.dataClass.{{dataClass}})に「$t(ai:policy.level.{{level}})」は許可されていません（上限: 「$t(ai:policy.level.{{ceiling}})」）。',
-  aiFeaturesDisabled: 'このデプロイメントではAI機能が無効になっています。',
-  aiFeatureDisabled: 'AI機能「{{feature}}」は無効になっています。',
-  aiPromptTooLarge: 'AIプロンプトが大きすぎます（{{size}}文字、上限{{limit}}文字）。',
-  aiInputTooLong: 'AI入力欄「{{field}}」が{{limit}}文字の上限を超えています。',
-  aiFeatureUnknown: '不明なAI機能「{{feature}}」です。',
-  aiCallInvalid: 'AIリクエストが無効です（{{reason}}）。',
-  aiRateLimited: 'AIリクエストが多すぎます。1分ほど待ってから再度お試しください。',
-  aiDailyBudgetExceeded:
-    '本日のArenaデフォルトAIプロバイダーの利用上限に達しました。上限はUTCの午前0時にリセットされます。AI設定で個人用プロバイダーを設定すれば、そのまま利用できます。',
-  aiRequestTimeout: 'AIの応答に時間がかかりすぎました。もう一度お試しください。',
-  aiToolNotOffered: 'AIが使用を許可されていないツールを要求したため、回答を破棄しました。もう一度お試しください。',
-  aiProviderAuth: 'AIプロバイダーが認証情報を拒否しました。AI設定のAPIキーを確認するか、管理者にお問い合わせください。',
-  aiProviderRateLimited: 'AIプロバイダーがリクエストを制限しています。しばらくしてから再度お試しください。',
-  aiProviderRejected: 'AIプロバイダーがリクエストを拒否しました（AI設定のモデル名を確認してください）。',
-  aiDataDictionaryInvalid: 'AIから利用可能なフィールド説明が返されませんでした。',
-  aiDescriptionsInvalid: 'エクスポートと一緒に送信されたAIのフィールド説明が無効です。',
-  aiIncludeAiDescriptionsRemoved: 'このページは古くなっています。再読み込みして、もう一度エクスポートしてください。',
-  aiProviderInvalid: 'サポートされていないAIプロバイダーです：{{provider}}。',
-  aiModelMissing: 'AIモデルの識別子が必要です。',
-  aiApiKeyMissing: 'プロバイダー{{provider}}にはAPIキーが必要です。',
-  aiBaseUrlMissing: 'openai-compatibleプロバイダーにはベースURLが必要です。',
-  aiBaseUrlNotAllowed:
-    'このベースURLは内部アドレスを指しており、Arena サーバーからは呼び出しません。お使いのコンピューター上のモデルには、ローカル AI サーバーを使用してください。組織のサーバーの場合は、組織のモデルサーバーへの追加を管理者に依頼してください。',
-  aiProviderUnavailable: 'AIプロバイダーに接続できませんでした。しばらくしてから再度お試しください。',
-  aiProviderResponseTooLarge:
-    'AIプロバイダーの応答が大きすぎたため、途中で打ち切りました。もう一度お試しいただくか、別のプロバイダーを選択してください。',
-  aiSurveyChanged: 'アシスタントの作業中に調査が変更されました。現在の調査を使うには、もう一度質問してください。',
-  aiModelListFailed: 'プロバイダーからモデル一覧を取得できませんでした。',
-  aiProviderNotFound:
-    'このAIプロバイダーは存在しないか、あなたのものではありません。別のプロバイダーを選んでください。',
-  aiProviderNotGateway:
-    'このブラウザーに保存されたプロバイダーはブラウザーから呼び出され、Arenaサーバーを経由することはありません。',
-  aiApiKeyUnreadable:
-    'このプロバイダーの保存済みAPIキーを読み取れなくなりました（サーバーの暗号化シークレットが変更されました）。AI設定でプロバイダーを編集し、キーをもう一度入力してください。',
-  aiEncryptionMissing:
-    'APIキーを保存できません：サーバーに暗号化シークレットがありません。管理者にAI_USER_KEY_ENCRYPTION_SECRETの設定を依頼してください。',
-  aiProviderChanged:
-    'このAIプロバイダーは確認中に変更または削除されました。AI設定を再読み込みして、もう一度お試しください。',
-  aiProviderFieldTooLong:
-    'プロバイダーの値が長すぎます：$t(appErrors:aiProviderFieldNames.{{field}}) は最大{{max}}文字までです。',
-  aiProviderFieldNames: { model: 'モデル', baseUrl: 'ベースURL', apiKey: 'APIキー' },
-  aiProviderLimitReached: '保存できるAIプロバイダーは最大{{max}}件です。追加するには、いずれかを削除してください。',
-  aiExpressionDescriptionMissing: '生成したい式の内容を自然な言葉で説明してください。',
-  aiExpressionTypeInvalid: '不明な式の種類です：{{expressionType}}。',
-  aiExpressionNodeDefMissing: '対象フィールドが指定されていないため式を生成できません。',
-  aiExpressionNodeDefNotFound: '対象フィールド（uuid {{nodeDefUuid}}）が見つかりませんでした。',
-  aiExpressionExpressionMissing: '空の式は説明できません。',
-  aiTranslationSourceLangMissing: '翻訳には元言語の指定が必要です。',
-  aiTranslationTargetLangsMissing: '翻訳には少なくとも1つの対象言語の指定が必要です。',
-  aiTranslationItemsMissing: '翻訳する項目がありません。',
-  aiTranslationInvalid: 'AIから利用可能な翻訳が返されませんでした。もう一度お試しください。',
-  aiTranslationTooManyItems: '一度に処理できる項目数（{{limit}}件）を超えています（{{count}}件指定されました）。',
-  aiDataQueryDescriptionMissing: '表示したいデータを自然な言葉で説明してください。',
-  aiDataQueryNoEntities: 'この調査にはクエリ可能な項目がありません。',
-  aiDataQueryInvalid: 'AIはこのリクエストに対して有効なクエリを生成できませんでした：{{errors}}',
-  aiDataQueryEmpty: '先に項目と属性（またはディメンションとメジャー）を選択してください。',
-  aiAssistantNoAnswer: 'アシスタントは回答を書かずに終了しました。もう一度試すか、より絞った質問をしてください。',
-  aiAssistantContextFull:
-    'アシスタントが回答する前にモデルのコンテキストがいっぱいになりました。新しい会話を始めるか、より絞った質問をするか、コンテキストの大きいモデルを使用してください。',
-  aiAssistantToolCallText:
-    'モデルがツールを呼び出さず、ツール呼び出しをテキストとして書き出しました。もう一度試すか、より大きなモデルを使用してください。',
-  aiLocalServerUnreachable:
-    'AI サーバー ({{baseUrl}}) に接続できませんでした。CORS を有効にして起動していますか？ブラウザーがローカルネットワーク上のデバイスへのアクセスをブロックしていませんか？',
-  aiLocalServerModelMissing:
-    'モデル「{{modelId}}」はローカル AI サーバーで利用できません。LM Studio で読み込むか、AI 設定で別のモデルを選択してください。',
-  aiLocalServerContextExceeded:
-    'リクエストがローカルモデルのコンテキストサイズを超えています。LM Studio でより大きなコンテキストでモデルを読み込むか、リクエストを短くしてください。',
-  aiLocalServerError: 'ローカル AI サーバーがエラーを返しました (HTTP {{status}})。',
-  aiNoEngineAvailable: 'このリクエストに使用できる AI エンジンがありません。',
-  aiLocalServerConsentCancelled: 'リクエストはキャンセルされました。',
-  aiProviderChooseAnother: 'リクエストは送信されませんでした。別の AI プロバイダーを選択してください。',
-  aiDataQuerySummaryInvalid: 'AIはこのクエリの名前と説明を提案できませんでした。もう一度お試しください。',
-  aiApplyTimeout:
-    'サーバーが時間内に応答しませんでした。一部の変更が適用された可能性があります。再読み込みして確認してください。',
   userCannotDeleteHasMessages:
     'このユーザーは削除できません：{{count}}件のメッセージを作成しています。先にメッセージを削除するか、担当を変更してください',
   userCannotDeleteLastSystemAdmin: 'このユーザーは削除できません：最後のシステム管理者です',
@@ -243,16 +246,12 @@ export default {
   userInvalid: '無効なユーザーです',
   userInvitationLinkNotAvailable:
     'このユーザーはこの調査以外にも役割または招待があるため、招待リンクをコピーできるのはシステム管理者のみです',
-  surveyCompareFileTooLarge:
-    '調査ファイルが大きすぎます（最大 {{maxSize}} MB）：データなしで調査をエクスポートしてください。調査の比較にレコードとそのファイルは不要です',
   userIsAdmin: 'このユーザーは既にシステム管理者です',
   userNotAllowedToChangePref: 'このユーザーは設定を変更する権限がありません',
-  userPrefsInvalid: 'ユーザー設定が無効です',
   userNotAuthorized: 'ユーザー{{userName}}には権限がありません',
-  jobOutputFileNotFoundOrExpired:
-    'ダウンロードするファイルが見つかりません。期限切れの可能性があります。もう一度エクスポートを実行してください。',
   userNotFound: 'ユーザーが見つかりません：{{userUuid}}',
   userNotInvitedToSurvey: 'このユーザーにはこの調査への保留中の招待がありません',
+  userPrefsInvalid: 'ユーザー設定が無効です',
   usersBackupImport: {
     invalidFile: 'このファイルは有効なArenaユーザーバックアップではありません',
   },

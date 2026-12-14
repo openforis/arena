@@ -1,4 +1,17 @@
 export default {
+  collectImportReport: {
+    excludeResolvedItems: 'Исключить разрешенные элементы',
+    expression: 'Выражение',
+    resolved: 'Разрешено',
+    exprType: {
+      applicable: '$t(nodeDefEdit:advancedProps.relevantIf)',
+      codeParent: 'Родительский код',
+      defaultValue: 'Значение по умолчанию',
+      requiredIf: 'Обязательно, если',
+      validationRule: 'Правило проверки',
+    },
+    title: 'Отчет об импорте Collect',
+  },
   dashboard: {
     activeSurveyNotSelected: `<title>Активный опрос не выбран</title>
       <p><label>Пожалуйста, выберите один из</label><linkToSurveys>Списка опросов</linkToSurveys> или <linkToNewSurvey>Создайте новый</linkToNewSurvey></p>`,
@@ -80,10 +93,37 @@ export default {
     selectUsers: 'Выбрать пользователей...',
     noRecordsAddedInSelectedPeriod: 'Нет записей, добавленных в выбранный период',
   },
-  surveyDeleted: 'Опрос {{surveyName}} был удален',
+  deleteSurveyDialog: {
+    confirmDelete: 'Вы уверены, что хотите удалить этот опрос?',
+    deleteWarning: `Удаление опроса **{{surveyName}}** приведет к удалению всех его данных.\n\n
+
+$t(common.cantUndoWarning)`,
+    confirmName: 'Введите название этого опроса для подтверждения:',
+  },
   landing: {
     openDashboard: 'Открыть панель',
   },
+  recordsSummary: {
+    recordsAddedInTheLast: 'Записи, добавленные за последние:',
+    fromToPeriod: 'с {{from}} по {{to}}',
+    record: '{{count}} Запись',
+    record_few: '{{count}} Записи',
+    record_many: '{{count}} Записей',
+    record_other: '{{count}} Записей',
+    week: '{{count}} Неделя',
+    week_few: '{{count}} Недели',
+    week_many: '{{count}} Недель',
+    week_other: '{{count}} Недель',
+    month: '{{count}} Месяц',
+    month_few: '{{count}} Месяца',
+    month_many: '{{count}} Месяцев',
+    month_other: '{{count}} Месяцев',
+    year: '{{count}} Год',
+    year_few: '{{count}} Года',
+    year_many: '{{count}} Лет',
+    year_other: '{{count}} Лет',
+  },
+  surveyDeleted: 'Опрос {{surveyName}} был удален',
   surveyInfo: {
     basic: 'Основная информация',
     branding: {
@@ -245,48 +285,8 @@ export default {
 Например: *userProp('property_name') == 'some_value'*`,
     },
   },
-  deleteSurveyDialog: {
-    confirmDelete: 'Вы уверены, что хотите удалить этот опрос?',
-    deleteWarning: `Удаление опроса **{{surveyName}}** приведет к удалению всех его данных.\n\n
-
-$t(common.cantUndoWarning)`,
-    confirmName: 'Введите название этого опроса для подтверждения:',
-  },
   surveyList: {
     active: '$t(common.active)',
     activate: 'Активировать',
-  },
-  collectImportReport: {
-    excludeResolvedItems: 'Исключить разрешенные элементы',
-    expression: 'Выражение',
-    resolved: 'Разрешено',
-    exprType: {
-      applicable: '$t(nodeDefEdit:advancedProps.relevantIf)',
-      codeParent: 'Родительский код',
-      defaultValue: 'Значение по умолчанию',
-      requiredIf: 'Обязательно, если',
-      validationRule: 'Правило проверки',
-    },
-    title: 'Отчет об импорте Collect',
-  },
-  recordsSummary: {
-    recordsAddedInTheLast: 'Записи, добавленные за последние:',
-    fromToPeriod: 'с {{from}} по {{to}}',
-    record: '{{count}} Запись',
-    record_few: '{{count}} Записи',
-    record_many: '{{count}} Записей',
-    record_other: '{{count}} Записей',
-    week: '{{count}} Неделя',
-    week_few: '{{count}} Недели',
-    week_many: '{{count}} Недель',
-    week_other: '{{count}} Недель',
-    month: '{{count}} Месяц',
-    month_few: '{{count}} Месяца',
-    month_many: '{{count}} Месяцев',
-    month_other: '{{count}} Месяцев',
-    year: '{{count}} Год',
-    year_few: '{{count}} Года',
-    year_many: '{{count}} Лет',
-    year_other: '{{count}} Лет',
   },
 }

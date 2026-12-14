@@ -1,20 +1,34 @@
 export default {
-  expression: {
-    title: 'Gerar expressão a partir de uma descrição',
-    hint: 'Descreva em linguagem simples o que a expressão deve fazer. A IA irá traduzi-la para a sintaxe do Arena. Pressione Ctrl+Enter para gerar.',
-    placeholder: 'ex.: a altura da árvore deve ser maior que 0 e menor que 200',
-    generate: 'Gerar',
-    generating: 'Gerando…',
-    use: 'Usar esta expressão',
-    useAnyway: 'Usar mesmo assim',
-    tryAgain: 'Tentar uma descrição diferente',
-    parseError:
-      'A expressão gerada não pôde ser analisada corretamente: {{message}}. Você ainda pode aplicá-la e editá-la manualmente, ou tentar reformular.',
-    explain: {
-      title: 'Explicar esta expressão',
-      thinking: 'Pedindo à IA para explicar esta expressão…',
-      error: 'Falha ao obter a explicação: {{message}}',
-      timeout: 'A IA demorou demais para responder. Tente novamente.',
+  activityLog: {
+    title: 'Resumo do log de atividades',
+    summarizeButton: 'Resumir',
+    thinking: 'Agregando eventos e pedindo à IA para resumir…',
+    error: 'Falha ao obter o resumo: {{message}}',
+  },
+  analysis: {
+    area: 'Análise',
+    empty:
+      'Pergunte sobre os dados do levantamento: por exemplo, "Altura média das árvores por parcela". Proponho consultas que pode abrir no Explorador.',
+    mapLayerCard: {
+      title: 'Camada do mapa {{label}}',
+      titleLocation: 'Localização no mapa',
+      search: 'Pesquisar: {{text}}',
+      showOnMap: 'Mostrar no mapa',
+      missing: 'Esta camada já não está disponível.',
+      noPermission: 'Não pode abrir o mapa deste inquérito.',
+    },
+    queryCard: {
+      title: 'Consulta {{queryId}}',
+      columns: 'Colunas',
+      filter: 'Filtro',
+      openInExplorer: 'Abrir no Explorador',
+      showAsChart: 'Mostrar como gráfico',
+      missing: 'Esta consulta já não está disponível.',
+    },
+    recordDataNotice: {
+      message:
+        'Esta conversa contém dados de registros. Continue com um servidor de IA local ou inicie uma nova conversa.',
+      newConversation: 'Nova conversa',
     },
   },
   batch: {
@@ -31,21 +45,44 @@ export default {
     stoppedError:
       'Interrompido após {{done}} de {{total}} pedidos à IA ({{message}}). Os resultados obtidos até agora são mantidos.',
   },
-  translation: {
-    translateButton_one: 'Traduzir para {{count}} outro idioma',
-    translateButton_other: 'Traduzir para {{count}} outros idiomas',
-    translateButton: 'Traduzir para outros idiomas',
-    success_one: 'Traduzido para {{count}} idioma. Revise e salve.',
-    success_other: 'Traduzido para {{count}} idiomas. Revise e salve.',
-    success: 'Traduzido. Revise e salve.',
-    failed: 'Falha na tradução: {{message}}',
-    sourceChanged: 'O texto mudou durante a tradução, então a tradução não foi aplicada.',
+  cleaning: {
+    area: 'Limpeza',
+    empty:
+      'Pergunte-me sobre erros de validação ou valores suspeitos. Eu proponho edições de registros; você as revisa e aplica.',
+    rowAction: {
+      askAssistant: 'Perguntar ao assistente',
+      question: 'Por que este valor é inválido e como posso corrigi-lo?',
+      busy: 'O assistente ainda está respondendo. Aguarde o fim ou pare-o primeiro.',
+    },
+    card: {
+      empty: '(vazio)',
+      newErrors: 'Novos erros neste registro: {{count}}',
+      applySelected: 'Aplicar selecionados ({{count}})',
+      retryFailed: 'Tentar novamente os que falharam ({{count}})',
+      applying: 'Aplicando… {{done}} de {{total}}',
+      counts: 'Aplicados: {{applied}} · Conflitos: {{conflict}} · Falhas: {{failed}}',
+    },
+    badge: {
+      fixes: 'Corrige o erro',
+      stillInvalid: 'Continua inválido',
+      noErrors: 'Sem erros',
+    },
+    result: {
+      applied: 'Aplicado',
+      conflict: 'Não aplicado: o valor mudou desde a proposta',
+      failed: 'Falhou: {{message}}',
+      skipped: 'Ignorado',
+    },
   },
-  activityLog: {
-    title: 'Resumo do log de atividades',
-    summarizeButton: 'Resumir',
-    thinking: 'Agregando eventos e pedindo à IA para resumir…',
-    error: 'Falha ao obter o resumo: {{message}}',
+  dataLocation: {
+    cloud: 'Nuvem',
+    cloudWithProvider: 'Nuvem · {{provider}}',
+    orgHosted: 'Servidor da organização',
+    onDevice: 'Neste dispositivo',
+    onDeviceWithEngine: 'Neste dispositivo · {{engine}}',
+    orgHostedWithEngine: 'Servidor da organização · {{engine}}',
+    ariaLabel: 'Os dados são processados em: {{location}}',
+    modelTitle: '{{location}} ({{model}})',
   },
   engine: {
     unavailableTitle: 'Indisponível',
@@ -76,59 +113,22 @@ export default {
       revoked: 'Permissão revogada. O Arena perguntará novamente antes da próxima solicitação.',
     },
   },
-  analysis: {
-    area: 'Análise',
-    empty:
-      'Pergunte sobre os dados do levantamento: por exemplo, "Altura média das árvores por parcela". Proponho consultas que pode abrir no Explorador.',
-    mapLayerCard: {
-      title: 'Camada do mapa {{label}}',
-      titleLocation: 'Localização no mapa',
-      search: 'Pesquisar: {{text}}',
-      showOnMap: 'Mostrar no mapa',
-      missing: 'Esta camada já não está disponível.',
-      noPermission: 'Não pode abrir o mapa deste inquérito.',
-    },
-    queryCard: {
-      title: 'Consulta {{queryId}}',
-      columns: 'Colunas',
-      filter: 'Filtro',
-      openInExplorer: 'Abrir no Explorador',
-      showAsChart: 'Mostrar como gráfico',
-      missing: 'Esta consulta já não está disponível.',
-    },
-    recordDataNotice: {
-      message:
-        'Esta conversa contém dados de registros. Continue com um servidor de IA local ou inicie uma nova conversa.',
-      newConversation: 'Nova conversa',
-    },
-  },
-  cleaning: {
-    area: 'Limpeza',
-    empty:
-      'Pergunte-me sobre erros de validação ou valores suspeitos. Eu proponho edições de registros; você as revisa e aplica.',
-    rowAction: {
-      askAssistant: 'Perguntar ao assistente',
-      question: 'Por que este valor é inválido e como posso corrigi-lo?',
-      busy: 'O assistente ainda está respondendo. Aguarde o fim ou pare-o primeiro.',
-    },
-    card: {
-      empty: '(vazio)',
-      newErrors: 'Novos erros neste registro: {{count}}',
-      applySelected: 'Aplicar selecionados ({{count}})',
-      retryFailed: 'Tentar novamente os que falharam ({{count}})',
-      applying: 'Aplicando… {{done}} de {{total}}',
-      counts: 'Aplicados: {{applied}} · Conflitos: {{conflict}} · Falhas: {{failed}}',
-    },
-    badge: {
-      fixes: 'Corrige o erro',
-      stillInvalid: 'Continua inválido',
-      noErrors: 'Sem erros',
-    },
-    result: {
-      applied: 'Aplicado',
-      conflict: 'Não aplicado: o valor mudou desde a proposta',
-      failed: 'Falhou: {{message}}',
-      skipped: 'Ignorado',
+  expression: {
+    title: 'Gerar expressão a partir de uma descrição',
+    hint: 'Descreva em linguagem simples o que a expressão deve fazer. A IA irá traduzi-la para a sintaxe do Arena. Pressione Ctrl+Enter para gerar.',
+    placeholder: 'ex.: a altura da árvore deve ser maior que 0 e menor que 200',
+    generate: 'Gerar',
+    generating: 'Gerando…',
+    use: 'Usar esta expressão',
+    useAnyway: 'Usar mesmo assim',
+    tryAgain: 'Tentar uma descrição diferente',
+    parseError:
+      'A expressão gerada não pôde ser analisada corretamente: {{message}}. Você ainda pode aplicá-la e editá-la manualmente, ou tentar reformular.',
+    explain: {
+      title: 'Explicar esta expressão',
+      thinking: 'Pedindo à IA para explicar esta expressão…',
+      error: 'Falha ao obter a explicação: {{message}}',
+      timeout: 'A IA demorou demais para responder. Tente novamente.',
     },
   },
   policy: {
@@ -166,14 +166,14 @@ export default {
     },
     openPolicyTab: 'Abrir a política de IA',
   },
-  dataLocation: {
-    cloud: 'Nuvem',
-    cloudWithProvider: 'Nuvem · {{provider}}',
-    orgHosted: 'Servidor da organização',
-    onDevice: 'Neste dispositivo',
-    onDeviceWithEngine: 'Neste dispositivo · {{engine}}',
-    orgHostedWithEngine: 'Servidor da organização · {{engine}}',
-    ariaLabel: 'Os dados são processados em: {{location}}',
-    modelTitle: '{{location}} ({{model}})',
+  translation: {
+    translateButton_one: 'Traduzir para {{count}} outro idioma',
+    translateButton_other: 'Traduzir para {{count}} outros idiomas',
+    translateButton: 'Traduzir para outros idiomas',
+    success_one: 'Traduzido para {{count}} idioma. Revise e salve.',
+    success_other: 'Traduzido para {{count}} idiomas. Revise e salve.',
+    success: 'Traduzido. Revise e salve.',
+    failed: 'Falha na tradução: {{message}}',
+    sourceChanged: 'O texto mudou durante a tradução, então a tradução não foi aplicada.',
   },
 }

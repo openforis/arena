@@ -5,31 +5,6 @@ import {
 } from '@core/survey/category'
 
 export default {
-  categoryList: {
-    batchImport: 'Ангилалуудыг багцаар импортлох (ZIP-ээс)',
-    batchImportCompleteSuccessfully: `{{importedCategories}} ангилал амжилттай импортлогдлоо!
-{{insertedCategories}} шинэ
-{{updatedCategories}} шинэчлэгдсэн`,
-    cloneFromAnotherSurvey: {
-      title: 'Өөр судалгаанаас ангилал хуулах',
-      sourceSurvey: 'Эх сурвалж судалгаа',
-      sourceCategory: 'Эх сурвалж ангилал',
-      loadingSurveys: 'Судалгаанууд ачаалж байна...',
-      noSurveysAvailable: 'Судалгаа алга байна',
-      selectSurveyFirst: 'Эхлээд судалгаа сонгоно уу',
-      loadingCategories: 'Ангилал ачаалж байна...',
-      noCategoriesAvailable: 'Сонгосон судалгаанд ангилал алга байна',
-    },
-    itemsCount: 'Элементүүдийн тоо',
-    structure: 'Бүтэц',
-    types: {
-      flat: 'Хавтгай',
-      hierarchical: 'Иерархи',
-      reportingData: 'Тайлагнах өгөгдөл',
-      geoPackage: 'GeoPackage',
-      samplingPointData: 'Дээж цэгийн өгөгдөл',
-    },
-  },
   categoryEdit: {
     importTemplate: {
       templateTypeInfo:
@@ -152,6 +127,31 @@ $t(common.cantUndoWarning)`,
 - үр дүнг түүвэрлэлтийн цэгийн өгөгдөлтэй нэгтгэж '${samplingPointDataWhispCategoryName}' ангилалд хадгална
 - хэрэв '${samplingPointDataWhispCategoryName}' ангилал аль хэдийн байгаа бол түүний агуулгыг солино
 - шинжилгээ арын горимд ажиллах бөгөөд түүвэрлэлтийн цэгийн тооноос хамааран хэдэн минут үргэлжилж болно`,
+    },
+  },
+  categoryList: {
+    batchImport: 'Ангилалуудыг багцаар импортлох (ZIP-ээс)',
+    batchImportCompleteSuccessfully: `{{importedCategories}} ангилал амжилттай импортлогдлоо!
+{{insertedCategories}} шинэ
+{{updatedCategories}} шинэчлэгдсэн`,
+    cloneFromAnotherSurvey: {
+      title: 'Өөр судалгаанаас ангилал хуулах',
+      sourceSurvey: 'Эх сурвалж судалгаа',
+      sourceCategory: 'Эх сурвалж ангилал',
+      loadingSurveys: 'Судалгаанууд ачаалж байна...',
+      noSurveysAvailable: 'Судалгаа алга байна',
+      selectSurveyFirst: 'Эхлээд судалгаа сонгоно уу',
+      loadingCategories: 'Ангилал ачаалж байна...',
+      noCategoriesAvailable: 'Сонгосон судалгаанд ангилал алга байна',
+    },
+    itemsCount: 'Элементүүдийн тоо',
+    structure: 'Бүтэц',
+    types: {
+      flat: 'Хавтгай',
+      hierarchical: 'Иерархи',
+      reportingData: 'Тайлагнах өгөгдөл',
+      geoPackage: 'GeoPackage',
+      samplingPointData: 'Дээж цэгийн өгөгдөл',
     },
   },
 }

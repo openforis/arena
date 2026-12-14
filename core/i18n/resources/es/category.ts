@@ -5,30 +5,6 @@ import {
 } from '@core/survey/category'
 
 export default {
-  categoryList: {
-    batchImport: 'Importar categorías en lote (desde ZIP)',
-    batchImportCompleteSuccessfully:
-      '¡{{importedCategories}} categorías importadas correctamente!\n{{insertedCategories}} nuevas\n{{updatedCategories}} actualizadas',
-    cloneFromAnotherSurvey: {
-      title: 'Clonar categoría de otra encuesta',
-      sourceSurvey: 'Encuesta de origen',
-      sourceCategory: 'Categoría de origen',
-      loadingSurveys: 'Cargando encuestas...',
-      noSurveysAvailable: 'No hay encuestas disponibles',
-      selectSurveyFirst: 'Seleccione primero una encuesta',
-      loadingCategories: 'Cargando categorías...',
-      noCategoriesAvailable: 'No hay categorías disponibles en la encuesta seleccionada',
-    },
-    itemsCount: 'Recuento de elementos',
-    structure: 'Estructura',
-    types: {
-      flat: 'Plana',
-      hierarchical: 'Jerárquica',
-      reportingData: 'Datos de informes',
-      geoPackage: 'GeoPackage',
-      samplingPointData: 'Datos de puntos de muestreo',
-    },
-  },
   categoryEdit: {
     importTemplate: {
       templateTypeInfo:
@@ -135,6 +111,30 @@ export default {
 - los resultados se combinarán con los datos de los puntos de muestreo y se guardarán en la categoría '${samplingPointDataWhispCategoryName}'
 - si la categoría '${samplingPointDataWhispCategoryName}' ya existe, su contenido será reemplazado
 - el análisis se ejecuta en segundo plano y puede tardar varios minutos, dependiendo del número de puntos de muestreo`,
+    },
+  },
+  categoryList: {
+    batchImport: 'Importar categorías en lote (desde ZIP)',
+    batchImportCompleteSuccessfully:
+      '¡{{importedCategories}} categorías importadas correctamente!\n{{insertedCategories}} nuevas\n{{updatedCategories}} actualizadas',
+    cloneFromAnotherSurvey: {
+      title: 'Clonar categoría de otra encuesta',
+      sourceSurvey: 'Encuesta de origen',
+      sourceCategory: 'Categoría de origen',
+      loadingSurveys: 'Cargando encuestas...',
+      noSurveysAvailable: 'No hay encuestas disponibles',
+      selectSurveyFirst: 'Seleccione primero una encuesta',
+      loadingCategories: 'Cargando categorías...',
+      noCategoriesAvailable: 'No hay categorías disponibles en la encuesta seleccionada',
+    },
+    itemsCount: 'Recuento de elementos',
+    structure: 'Estructura',
+    types: {
+      flat: 'Plana',
+      hierarchical: 'Jerárquica',
+      reportingData: 'Datos de informes',
+      geoPackage: 'GeoPackage',
+      samplingPointData: 'Datos de puntos de muestreo',
     },
   },
 }

@@ -1,11 +1,6 @@
 export default {
-  title: 'Novedades en Arena',
-  since: 'Desde la versión {{version}}',
-  experimental: 'Experimental',
   dontShowAgain: 'No volver a mostrar',
-  showChangelog: 'Todos los cambios y correcciones (registro de cambios)',
-  slideCounter: '{{current}} de {{total}}',
-  noItems: 'No hay novedades para mostrar.',
+  experimental: 'Experimental',
   items: {
     itemImages: {
       title: 'Imágenes de los elementos de categoría y de los taxones',
@@ -214,4 +209,9 @@ El recorrido no se puede editar manualmente. La opción se aplica solo a Arena M
       description: `Usa una **expresión** para elegir qué elementos de la categoría generan las filas de una entidad múltiple enumerada: p. ej. \`unique(plot.land_use)\` crea una fila solo para los usos del suelo presentes en las parcelas.`,
     },
   },
+  noItems: 'No hay novedades para mostrar.',
+  showChangelog: 'Todos los cambios y correcciones (registro de cambios)',
+  since: 'Desde la versión {{version}}',
+  slideCounter: '{{current}} de {{total}}',
+  title: 'Novedades en Arena',
 }

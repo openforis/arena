@@ -1,4 +1,19 @@
 export default {
+  chain: {
+    quantitative: 'Quantitative',
+    categorical: 'Categorical',
+    addQuantitative: 'Add quantitative attribute',
+    addCategorical: 'Add categorical attribute',
+    emptyNodeDefs: '$t(validationErrors:analysis.analysisNodeDefsRequired)',
+    entityExcludedInRStudioScripts:
+      'the entity and all the related result variables will be excluded in the RStudio scripts',
+    entityWithoutData: 'Entity {{name}} has no data; $t(analysis:chain.entityExcludedInRStudioScripts)',
+    entityNotInCurrentCycle:
+      'Entity {{name}} is not available in the selected cycle; $t(analysis:chain.entityExcludedInRStudioScripts)',
+    error: {
+      invalidToken: 'Invalid or expired token',
+    },
+  },
   chainView: {
     baseUnit: {
       confirmDelete: 'By deleting the base unit, you will uncheck all "area-based variable" selections. Continue?',
@@ -145,20 +160,5 @@ $t(common.cantUndoWarning)`,
     terminate: 'Terminate',
     noSessionRunning: 'No RStudio session is running.',
     noSessionRunningHint: 'Start one from a processing chain, using the RStudio button.',
-  },
-  chain: {
-    quantitative: 'Quantitative',
-    categorical: 'Categorical',
-    addQuantitative: 'Add quantitative attribute',
-    addCategorical: 'Add categorical attribute',
-    emptyNodeDefs: '$t(validationErrors:analysis.analysisNodeDefsRequired)',
-    entityExcludedInRStudioScripts:
-      'the entity and all the related result variables will be excluded in the RStudio scripts',
-    entityWithoutData: 'Entity {{name}} has no data; $t(analysis:chain.entityExcludedInRStudioScripts)',
-    entityNotInCurrentCycle:
-      'Entity {{name}} is not available in the selected cycle; $t(analysis:chain.entityExcludedInRStudioScripts)',
-    error: {
-      invalidToken: 'Invalid or expired token',
-    },
   },
 }

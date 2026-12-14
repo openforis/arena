@@ -22,10 +22,8 @@ export default {
     label: 'Tamanho do bloco de upload de arquivo',
   },
   forceImportFromAnotherSurvey: 'Forçar importação de outro inventário',
-
   importFromArena: 'Arena/Arena Mobile',
   importFromCollect: 'Collect / Collect Mobile',
-  importFromOdk: 'ODK / ODK Collect',
   importFromCsvExcel: 'CSV/Excel',
   importFromCsvStepsInfo: `### Importando etapas
 1. Selecione a entidade alvo
@@ -35,6 +33,7 @@ export default {
 5. Carregue o arquivo CSV/Excel
 6. Valide o arquivo
 7. Inicie a importação`,
+  importFromOdk: 'ODK / ODK Collect',
   importIntoCycle: 'Importar para o ciclo',
   importIntoMultipleEntityOrAttribute: 'Importar para múltiplas entidades ou atributos',
   importPreview: {

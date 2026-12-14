@@ -1,44 +1,4 @@
 export default {
-  itemImages: {
-    title: 'Imágenes',
-    add: 'Añadir imagen',
-    addHint:
-      'Haga clic, arrastre o pegue una imagen (JPEG, PNG o WebP). Se redimensiona automáticamente antes de subirla.',
-    caption: 'Leyenda',
-    credit: 'Créditos',
-    creditPlaceholder: 'Fotógrafo, licencia...',
-    delete: 'Eliminar imagen',
-    deleteConfirm: '¿Eliminar esta imagen?',
-    download: 'Descargar imagen',
-    enlarge: 'Haga clic para ampliar',
-    errors: {
-      formatNotSupported: 'Formato no admitido: use JPEG, PNG o WebP (las fotos HEIC deben convertirse primero)',
-      maxCountReached: 'Número máximo de imágenes alcanzado ({{maxCount}})',
-      originalTooBig: 'El archivo es demasiado grande ({{size}}): el máximo es {{maxSize}}',
-      readError: 'No se pudo leer la imagen',
-    },
-    maxCount: 'Máx. imágenes por elemento',
-    pictureType: 'Tipo de imagen',
-    pictureTypes: {
-      wholePlant: 'Árbol / planta entera',
-      leaf: 'Hoja',
-      bark: 'Corteza',
-      flower: 'Flor',
-      fruit: 'Fruto',
-      seed: 'Semilla',
-      general: 'General',
-      detail: 'Detalle',
-      other: 'Otro',
-    },
-    quality: 'Calidad de imagen',
-    qualities: {
-      standard: 'Estándar (1280 px, ~200 KB)',
-      compact: 'Compacta (800 px, ~80 KB)',
-    },
-    settingsTitle: 'Imágenes de los elementos',
-    uploading: 'Subiendo imagen...',
-    viewerTitle: 'Imágenes de {{item}}',
-  },
   common: {
     active: 'Activo',
     add: 'Añadir',
@@ -290,74 +250,6 @@ Para publicar sin actualizar los datos existentes, marque "Omitir actualización
       visibleColumns: 'Columnas visibles',
     },
   },
-  confirm: {
-    strongConfirmInputLabel: 'Para confirmar, escriba el siguiente texto: **{{strongConfirmRequiredText}}**',
-  },
-  dropzone: {
-    acceptedFilesMessage: '(Solo se aceptarán archivos {{acceptedExtensions}} con un tamaño máximo de {{maxSize}})',
-    error: {
-      fileNotValid: 'El archivo seleccionado no es válido',
-      fileTooBig: 'El archivo seleccionado es demasiado grande',
-      invalidFileExtension: 'Extensión de archivo no válida: {{extension}}',
-    },
-    message: 'Arrastre y suelte un archivo aquí, o haga clic para seleccionarlo',
-    selectedFile: 'Archivo seleccionado',
-    selectedFile_other: 'Archivos seleccionados',
-  },
-  error: {
-    pageNotFound: 'Página no encontrada',
-  },
-  geo: {
-    area: 'Área',
-    vertices: 'Vértices',
-    perimeter: 'Perímetro',
-  },
-  files: {
-    header: 'Archivos',
-    missing: ' Archivos faltantes: {{count}}',
-    totalSize: 'Tamaño total: {{size}}',
-    fileName: 'Nombre del archivo',
-    fileSize: 'Tamaño del archivo',
-  },
-  sidebar: {
-    collapse: 'Contraer el menú',
-    expand: 'Expandir el menú',
-    logout: 'Cerrar sesión',
-    navigation: 'Navegación principal',
-  },
-  header: {
-    theme: {
-      label: 'Tema',
-      light: 'Claro',
-      dark: 'Oscuro',
-      system: 'Predeterminado del sistema',
-    },
-    myProfile: 'Mi perfil',
-    qrCodeLoginDialog: {
-      title: 'Iniciar sesión en Arena Mobile usando código QR',
-      instructions: `1. Abra la aplicación **Arena Mobile** en su dispositivo móvil
-2. Vaya al menú de **Configuración**
-3. Seleccione **Conexión al servidor**
-4. Presione **Iniciar sesión usando código QR**
-5. Escanee el código QR que se muestra en esta pantalla`,
-      success: '¡Inicio de sesión exitoso!',
-      error: 'Error al generar el código QR: {{error}}',
-    },
-  },
-  nodeDefsTypes: {
-    integer: 'Entero',
-    decimal: 'Decimal',
-    text: 'Texto',
-    date: 'Fecha',
-    time: 'Hora',
-    boolean: 'Booleano',
-    code: 'Código',
-    coordinate: 'Coordenada',
-    geo: 'Geoespacial',
-    taxon: 'Taxón',
-    file: 'Archivo',
-    entity: 'Entidad',
-  },
   appModules: {
     home: 'Inicio',
     landing: 'Bienvenida',
@@ -432,11 +324,98 @@ Para publicar sin actualizar los datos existentes, marque "Omitir actualización
     privacyPolicy: 'Política de privacidad',
     userManual: 'Manual de usuario',
   },
-  itemsTable: {
-    unused: 'Sin usar',
-    noItemsAdded: 'No se añadieron elementos',
-    selectedItemsCount: '{{count}} elemento seleccionado',
-    selectedItemsCount_other: '{{count}} elementos seleccionados',
+  confirm: {
+    strongConfirmInputLabel: 'Para confirmar, escriba el siguiente texto: **{{strongConfirmRequiredText}}**',
+  },
+  designerView: {
+    formPreview: 'Vista previa del formulario',
+  },
+  dropzone: {
+    acceptedFilesMessage: '(Solo se aceptarán archivos {{acceptedExtensions}} con un tamaño máximo de {{maxSize}})',
+    error: {
+      fileNotValid: 'El archivo seleccionado no es válido',
+      fileTooBig: 'El archivo seleccionado es demasiado grande',
+      invalidFileExtension: 'Extensión de archivo no válida: {{extension}}',
+    },
+    message: 'Arrastre y suelte un archivo aquí, o haga clic para seleccionarlo',
+    selectedFile: 'Archivo seleccionado',
+    selectedFile_other: 'Archivos seleccionados',
+  },
+  error: {
+    pageNotFound: 'Página no encontrada',
+  },
+  expression: {
+    areaOfInterestNotFound: 'Área de interés "{{name}}" no encontrada: defínala en Información de la encuesta → Mapa',
+    functionHasTooFewArguments:
+      'La función {{fnName}} requiere al menos {{minArity}} argumentos (se obtuvieron {{numArgs}})',
+    functionHasTooManyArguments:
+      'La función {{fnName}} solo acepta como máximo {{maxArity}} argumentos (se obtuvieron {{numArgs}})',
+    identifierNotFound: 'Atributo o entidad "{{name}}" no encontrado',
+    invalid: 'Expresión no válida: {{details}}',
+    invalidAttributeValuePropertyName:
+      'Nombre de propiedad de valor de atributo no válido: {{attributeName}}.{{propName}}',
+    invalidCategoryExtraProp: 'Nombre de propiedad extra de categoría no válido: {{propName}}',
+    invalidCategotyName: 'Nombre de categoría no válido: {{name}}',
+    invalidTaxonomyExtraProp: 'Nombre de propiedad extra de taxonomía no válido: {{propName}}',
+    invalidTaxonomyName: 'Nombre de taxonomía no válido: {{name}}',
+    invalidTaxonVernacularNameLanguageCode:
+      'Código de idioma de nombre vernáculo de taxón no válido: {{vernacularLangCode}}',
+    missingFunctionParameters: 'Parámetros de función faltantes',
+    notSupported: 'Expresión no admitida: verifique su sintaxis (p. ej., falta un operador entre dos valores)',
+    undefinedFunction: 'Función indefinida: {{name}}',
+  },
+  extraProp: {
+    label: 'Propiedad extra',
+    label_other: 'Propiedades extra',
+    addExtraProp: 'Añadir propiedad extra',
+    dataTypes: {
+      geometryPoint: 'Punto de geometría',
+      number: 'Número',
+      text: 'Texto',
+    },
+    editor: {
+      title: 'Editar $t(extraProp.label_other)',
+      confirmDelete: '¿Eliminar la propiedad extra "{{name}}"?',
+      confirmSave:
+        '¿Guardar los cambios en las definiciones de propiedades extra?\n\n**Advertencias**:\n\n{{warnings}}',
+      warnings: {
+        nameChanged: 'Nombre cambiado de {{nameOld}} a {{nameNew}}',
+        dataTypeChanged: 'Tipo de datos cambiado de {{dataTypeOld}} a {{dataTypeNew}}',
+      },
+    },
+    name: 'Nombre de la propiedad {{position}}',
+    value: 'Valor',
+  },
+  files: {
+    header: 'Archivos',
+    missing: ' Archivos faltantes: {{count}}',
+    totalSize: 'Tamaño total: {{size}}',
+    fileName: 'Nombre del archivo',
+    fileSize: 'Tamaño del archivo',
+  },
+  geo: {
+    area: 'Área',
+    vertices: 'Vértices',
+    perimeter: 'Perímetro',
+  },
+  header: {
+    theme: {
+      label: 'Tema',
+      light: 'Claro',
+      dark: 'Oscuro',
+      system: 'Predeterminado del sistema',
+    },
+    myProfile: 'Mi perfil',
+    qrCodeLoginDialog: {
+      title: 'Iniciar sesión en Arena Mobile usando código QR',
+      instructions: `1. Abra la aplicación **Arena Mobile** en su dispositivo móvil
+2. Vaya al menú de **Configuración**
+3. Seleccione **Conexión al servidor**
+4. Presione **Iniciar sesión usando código QR**
+5. Escanee el código QR que se muestra en esta pantalla`,
+      success: '¡Inicio de sesión exitoso!',
+      error: 'Error al generar el código QR: {{error}}',
+    },
   },
   helpView: {
     about: {
@@ -461,9 +440,6 @@ $t(common.appNameFull)
       title: '$t(appModules.changelog)',
     },
   },
-  languagesEditor: {
-    languages: 'Idioma(s)',
-  },
   importTemplate: {
     download: 'Descargar',
     fileFormat: 'Formato de archivo',
@@ -478,10 +454,54 @@ $t(common.appNameFull)
     withImagesInfo:
       'Descarga un archivo ZIP con la tabla y una carpeta de imágenes: la tabla tiene las columnas de las imágenes (nombre de archivo, tipo de imagen, leyenda y crédito), con imágenes de ejemplo.',
   },
-  urls: {
-    openforisWebsite: 'https://www.openforis.org',
-    openforisArenaWebsite: '$t(urls.openforisWebsite)/arena',
-    supportForum: 'https://openforis.support',
+  itemImages: {
+    title: 'Imágenes',
+    add: 'Añadir imagen',
+    addHint:
+      'Haga clic, arrastre o pegue una imagen (JPEG, PNG o WebP). Se redimensiona automáticamente antes de subirla.',
+    caption: 'Leyenda',
+    credit: 'Créditos',
+    creditPlaceholder: 'Fotógrafo, licencia...',
+    delete: 'Eliminar imagen',
+    deleteConfirm: '¿Eliminar esta imagen?',
+    download: 'Descargar imagen',
+    enlarge: 'Haga clic para ampliar',
+    errors: {
+      formatNotSupported: 'Formato no admitido: use JPEG, PNG o WebP (las fotos HEIC deben convertirse primero)',
+      maxCountReached: 'Número máximo de imágenes alcanzado ({{maxCount}})',
+      originalTooBig: 'El archivo es demasiado grande ({{size}}): el máximo es {{maxSize}}',
+      readError: 'No se pudo leer la imagen',
+    },
+    maxCount: 'Máx. imágenes por elemento',
+    pictureType: 'Tipo de imagen',
+    pictureTypes: {
+      wholePlant: 'Árbol / planta entera',
+      leaf: 'Hoja',
+      bark: 'Corteza',
+      flower: 'Flor',
+      fruit: 'Fruto',
+      seed: 'Semilla',
+      general: 'General',
+      detail: 'Detalle',
+      other: 'Otro',
+    },
+    quality: 'Calidad de imagen',
+    qualities: {
+      standard: 'Estándar (1280 px, ~200 KB)',
+      compact: 'Compacta (800 px, ~80 KB)',
+    },
+    settingsTitle: 'Imágenes de los elementos',
+    uploading: 'Subiendo imagen...',
+    viewerTitle: 'Imágenes de {{item}}',
+  },
+  itemsTable: {
+    unused: 'Sin usar',
+    noItemsAdded: 'No se añadieron elementos',
+    selectedItemsCount: '{{count}} elemento seleccionado',
+    selectedItemsCount_other: '{{count}} elementos seleccionados',
+  },
+  languagesEditor: {
+    languages: 'Idioma(s)',
   },
   links: {
     openforis: '<a href="$t(urls.openforisWebsite)" target="_blank" rel="noopener noreferrer">$t(common.openForis)</a>',
@@ -497,54 +517,19 @@ $t(common.appNameFull)
     arenaRScriptsInGitHub:
       '<a href="https://github.com/openforis/arena-r" target="_blank" rel="noopener noreferrer">https://github.com/openforis/arena-r</a>',
   },
-  surveyDefsLoader: {
-    requireSurveyPublish: 'Esta sección solo está disponible cuando la encuesta está publicada',
-  },
-  designerView: {
-    formPreview: 'Vista previa del formulario',
-  },
-  expression: {
-    areaOfInterestNotFound: 'Área de interés "{{name}}" no encontrada: defínala en Información de la encuesta → Mapa',
-    functionHasTooFewArguments:
-      'La función {{fnName}} requiere al menos {{minArity}} argumentos (se obtuvieron {{numArgs}})',
-    functionHasTooManyArguments:
-      'La función {{fnName}} solo acepta como máximo {{maxArity}} argumentos (se obtuvieron {{numArgs}})',
-    identifierNotFound: 'Atributo o entidad "{{name}}" no encontrado',
-    invalid: 'Expresión no válida: {{details}}',
-    invalidAttributeValuePropertyName:
-      'Nombre de propiedad de valor de atributo no válido: {{attributeName}}.{{propName}}',
-    invalidCategoryExtraProp: 'Nombre de propiedad extra de categoría no válido: {{propName}}',
-    invalidCategotyName: 'Nombre de categoría no válido: {{name}}',
-    invalidTaxonomyExtraProp: 'Nombre de propiedad extra de taxonomía no válido: {{propName}}',
-    invalidTaxonomyName: 'Nombre de taxonomía no válido: {{name}}',
-    invalidTaxonVernacularNameLanguageCode:
-      'Código de idioma de nombre vernáculo de taxón no válido: {{vernacularLangCode}}',
-    missingFunctionParameters: 'Parámetros de función faltantes',
-    notSupported: 'Expresión no admitida: verifique su sintaxis (p. ej., falta un operador entre dos valores)',
-    undefinedFunction: 'Función indefinida: {{name}}',
-  },
-  // ====== Help views
-  extraProp: {
-    label: 'Propiedad extra',
-    label_other: 'Propiedades extra',
-    addExtraProp: 'Añadir propiedad extra',
-    dataTypes: {
-      geometryPoint: 'Punto de geometría',
-      number: 'Número',
-      text: 'Texto',
-    },
-    editor: {
-      title: 'Editar $t(extraProp.label_other)',
-      confirmDelete: '¿Eliminar la propiedad extra "{{name}}"?',
-      confirmSave:
-        '¿Guardar los cambios en las definiciones de propiedades extra?\n\n**Advertencias**:\n\n{{warnings}}',
-      warnings: {
-        nameChanged: 'Nombre cambiado de {{nameOld}} a {{nameNew}}',
-        dataTypeChanged: 'Tipo de datos cambiado de {{dataTypeOld}} a {{dataTypeNew}}',
-      },
-    },
-    name: 'Nombre de la propiedad {{position}}',
-    value: 'Valor',
+  nodeDefsTypes: {
+    integer: 'Entero',
+    decimal: 'Decimal',
+    text: 'Texto',
+    date: 'Fecha',
+    time: 'Hora',
+    boolean: 'Booleano',
+    code: 'Código',
+    coordinate: 'Coordenada',
+    geo: 'Geoespacial',
+    taxon: 'Taxón',
+    file: 'Archivo',
+    entity: 'Entidad',
   },
   record: {
     ancestorNotFound: 'Nodo ancestro no encontrado en el registro',
@@ -567,5 +552,19 @@ $t(common.appNameFull)
         minNotReached: 'Los nodos {{nodeDefName}} deben ser mayores o iguales a {{minCount}}',
       },
     },
+  },
+  sidebar: {
+    collapse: 'Contraer el menú',
+    expand: 'Expandir el menú',
+    logout: 'Cerrar sesión',
+    navigation: 'Navegación principal',
+  },
+  surveyDefsLoader: {
+    requireSurveyPublish: 'Esta sección solo está disponible cuando la encuesta está publicada',
+  },
+  urls: {
+    openforisWebsite: 'https://www.openforis.org',
+    openforisArenaWebsite: '$t(urls.openforisWebsite)/arena',
+    supportForum: 'https://openforis.support',
   },
 }

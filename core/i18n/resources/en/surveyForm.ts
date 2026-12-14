@@ -1,10 +1,4 @@
 export default {
-  completion: '{{percent}}% complete',
-  pagesValidationProgress: '{{valid}}/{{total}} pages valid ({{percent}}%)',
-  pageComplete: 'Complete',
-  copyPath: 'Copy path',
-  pathCopiedToClipboard: 'Path copied to clipboard',
-  subPage: 'Sub page',
   addChildTo: 'Add to {{nodeDefLabel}}',
   addChildToTitle: 'Add new node to {{nodeDefLabel}}',
   addChildToTypes: {
@@ -23,41 +17,58 @@ export default {
     // layout elments
     formHeader: 'Form Header',
   },
+  aiTranslateLabels: 'AI: Translate labels',
   clone: `Clone '{{nodeDefLabel}}'`,
+  cloneFromAnotherSurvey: {
+    title: 'Clone Node From Another Survey',
+    expandToLoadNodes: 'Expand to load nodes',
+    loadingSurveyNodes: 'Loading survey nodes...',
+    errorLoadingSurveyNodes: 'Error loading survey nodes',
+    noNodesAvailable: 'No nodes available',
+    loadingSurveys: 'Loading surveys...',
+    noSurveysAvailable: 'No surveys available',
+    sourceNode: 'Source node',
+    targetEntityCurrentSurvey: 'Target entity (current survey)',
+  },
+  completion: '{{percent}}% complete',
   compressFormItems: `Compress form items for '{{nodeDefLabel}}'`,
   confirmClearNonApplicableValues: `The following fields will no longer be relevant and their values will be cleared:
 
 {{nodeDefLabels}}
 
 Continue?`,
+  confirmNodeDelete: 'Are you sure you want to delete this {{nodeDefType}} ({{nodeDefLabel}})?',
   confirmUpdateDependentEnumeratedEntities: `If you continue, some enumerated entities ({{entityDefs}}) will be re-enumerated,  
 deleting the existing values inserted into them (if any).  
 Continue?`,
   convert: `Convert '{{nodeDefLabel}}'`,
+  copyPath: 'Copy path',
   delete: `Delete '{{nodeDefLabel}}'`,
+  downloadPrintableDocument: 'Download printable document (Word)',
+  downloadPrintableDocumentPdf: 'Download printable document (PDF)',
   edit: `Edit '{{nodeDefLabel}}'`,
-  schemaSummary_csv: 'Schema summary (CSV)',
-  schemaSummary_xlsx: 'Schema summary (Excel)',
-  schemaSummaryAiDescriptions_csv: 'Schema summary + AI descriptions (CSV)',
-  schemaSummaryAiDescriptions_xlsx: 'Schema summary + AI descriptions (Excel)',
-  schemaSummaryAiDescriptionsFailed_one: 'AI description could not be generated for {{count}} field; it is left empty.',
-  schemaSummaryAiDescriptionsFailed_other:
-    'AI descriptions could not be generated for {{count}} fields; they are left empty.',
-  schemaSummaryAiDescriptionsNotDone_one:
-    'AI description was not generated for {{count}} field because the run was stopped; it is left empty.',
-  schemaSummaryAiDescriptionsNotDone_other:
-    'AI descriptions were not generated for {{count}} fields because the run was stopped; they are left empty.',
-  hidePages: 'Hide pages',
-  showPages: 'Show pages',
-  move: `Move '{{nodeDefLabel}}'`,
-  movePageUp: 'Move page up',
-  movePageDown: 'Move page down',
+  exportLabels_csv: 'Export labels (CSV)',
+  exportLabels_xlsx: 'Export labels (Excel)',
   formEditActions: {
     preview: 'Preview',
     previewDesktop: 'Preview (desktop)',
     previewMobile: 'Preview (mobile)',
     previewOptions: 'Preview options',
   },
+  formEntryActions: {
+    confirmDemote: 'Are sure you want to demote this record to {{name}}?',
+    confirmPromote: `Are sure you want to **promote this record to {{name}}**?  
+You won't be able to edit it anymore`,
+    confirmPromoteWithErrors: `**This record contains errors**.  
+$t(surveyForm:formEntryActions.confirmPromote)`,
+    confirmDelete: 'Are you sure you want to delete this record?\n\n$t(common.cantUndoWarning)',
+    closePreview: 'Close preview',
+    demoteTo: 'Demote to {{stepPrev}}',
+    promoteTo: 'Promote to {{stepNext}}',
+    step: 'Step {{id}} ({{name}})',
+  },
+  hidePages: 'Hide pages',
+  importLabels: 'Import labels from Excel or CSV',
   mobilePreview: {
     device: {
       phone: 'Phone',
@@ -79,30 +90,9 @@ Continue?`,
     reload: 'Reload',
     title: 'Mobile preview',
   },
-  formEntryActions: {
-    confirmDemote: 'Are sure you want to demote this record to {{name}}?',
-    confirmPromote: `Are sure you want to **promote this record to {{name}}**?  
-You won't be able to edit it anymore`,
-    confirmPromoteWithErrors: `**This record contains errors**.  
-$t(surveyForm:formEntryActions.confirmPromote)`,
-    confirmDelete: 'Are you sure you want to delete this record?\n\n$t(common.cantUndoWarning)',
-    closePreview: 'Close preview',
-    demoteTo: 'Demote to {{stepPrev}}',
-    promoteTo: 'Promote to {{stepNext}}',
-    step: 'Step {{id}} ({{name}})',
-  },
-  nodeDefEditFormActions: {
-    columns: 'Columns',
-    confirmConvert: 'Convert the attribute "{{name}}" into "{{toType}}"?',
-    confirmDelete:
-      'Are you sure you want to permanently delete this node definition: {{ name }}?\n\n$t(common.cantUndoWarning)',
-  },
-  nodeDefCode: {
-    code: '$t(common.code)',
-    label: '$t(common.label)',
-    typeCodeOrLabel: 'Type code or label',
-    option: 'Option {{value}}',
-  },
+  move: `Move '{{nodeDefLabel}}'`,
+  movePageDown: 'Move page down',
+  movePageUp: 'Move page up',
   nodeDefBoolean: {
     labelValue: {
       trueFalse: {
@@ -115,6 +105,12 @@ $t(surveyForm:formEntryActions.confirmPromote)`,
       },
     },
   },
+  nodeDefCode: {
+    code: '$t(common.code)',
+    label: '$t(common.label)',
+    typeCodeOrLabel: 'Type code or label',
+    option: 'Option {{value}}',
+  },
   nodeDefCoordinate: {
     coordinate: 'Coordinate',
     latLong: 'Lat, Long',
@@ -126,16 +122,48 @@ $t(surveyForm:formEntryActions.confirmPromote)`,
     altitude: 'Altitude',
     altitudeAccuracy: 'Altitude accuracy',
   },
-  nodeDefGeo: {
-    confirmDelete: 'Delete this Geospatial value?',
-    geoJSON: 'GeoJSON',
-    invalidGeoJsonFileUploaded: 'Invalid GeoJSON file uploaded',
+  nodeDefEditFormActions: {
+    columns: 'Columns',
+    confirmConvert: 'Convert the attribute "{{name}}" into "{{toType}}"?',
+    confirmDelete:
+      'Are you sure you want to permanently delete this node definition: {{ name }}?\n\n$t(common.cantUndoWarning)',
   },
   nodeDefEntityForm: {
     addNewEntity: 'Add new {{name}}',
     confirmDelete: 'Are you sure you want to delete this entity?',
     select: 'Select a {{name}}:',
     selectedEntity: 'Selected {{name}}:',
+  },
+  nodeDefFile: {
+    errorLoadingPreview: 'Error loading preview',
+    fileUuid: 'File uuid',
+    fileName: 'File name',
+    locationInformationNotFound: 'Location information not found in the file',
+  },
+  nodeDefGeo: {
+    confirmDelete: 'Delete this Geospatial value?',
+    geoJSON: 'GeoJSON',
+    invalidGeoJsonFileUploaded: 'Invalid GeoJSON file uploaded',
+  },
+  nodeDefsTranslation: {
+    apply: 'Apply Translations',
+    applySuccess: 'Translations applied successfully',
+    aiSuggestion: 'AI',
+    current: 'Current',
+    custom: 'Custom',
+    defaultDescription: 'Default description',
+    defaultLabel: 'Default label',
+    failed_one: 'The AI could not produce {{count}} translation; it has no AI suggestion.',
+    failed_other: 'The AI could not produce {{count}} translations; they have no AI suggestion.',
+    notDone_one: 'The run was stopped before {{count}} translation was asked for; it has no AI suggestion.',
+    notDone_other: 'The run was stopped before {{count}} translations were asked for; they have no AI suggestion.',
+    path: 'Path',
+    showDescriptions: 'Show descriptions',
+    title: 'Translate Node Definition Labels',
+  },
+  nodeDefsTreeSelectMode: {
+    allNodeDefs: 'All nodes',
+    onlyPages: 'Only pages',
   },
   nodeDefTaxon: {
     code: '$t(common.code)',
@@ -152,35 +180,9 @@ In Arena Mobile:
 - **Disabled**: all vernacular names for a taxon are grouped together and displayed alongside the taxon (combined in a single entry). As a result, the autocomplete list contains fewer items.`,
     visibleFields: 'Visible fields',
   },
-  nodeDefFile: {
-    errorLoadingPreview: 'Error loading preview',
-    fileUuid: 'File uuid',
-    fileName: 'File name',
-    locationInformationNotFound: 'Location information not found in the file',
-  },
-  nodeDefsTreeSelectMode: {
-    allNodeDefs: 'All nodes',
-    onlyPages: 'Only pages',
-  },
-  step: {
-    entry: 'Entry',
-    cleansing: 'Cleansing',
-    analysis: 'Analysis',
-  },
-  cloneFromAnotherSurvey: {
-    title: 'Clone Node From Another Survey',
-    expandToLoadNodes: 'Expand to load nodes',
-    loadingSurveyNodes: 'Loading survey nodes...',
-    errorLoadingSurveyNodes: 'Error loading survey nodes',
-    noNodesAvailable: 'No nodes available',
-    loadingSurveys: 'Loading surveys...',
-    noSurveysAvailable: 'No surveys available',
-    sourceNode: 'Source node',
-    targetEntityCurrentSurvey: 'Target entity (current survey)',
-  },
-  confirmNodeDelete: 'Are you sure you want to delete this {{nodeDefType}} ({{nodeDefLabel}})?',
-  downloadPrintableDocument: 'Download printable document (Word)',
-  downloadPrintableDocumentPdf: 'Download printable document (PDF)',
+  pageComplete: 'Complete',
+  pagesValidationProgress: '{{valid}}/{{total}} pages valid ({{percent}}%)',
+  pathCopiedToClipboard: 'Path copied to clipboard',
   printableExport: {
     title: 'Export printable document',
     exportDocument: 'Export Document',
@@ -206,24 +208,22 @@ In Arena Mobile:
     },
     download: 'Download',
   },
-  exportLabels_csv: 'Export labels (CSV)',
-  exportLabels_xlsx: 'Export labels (Excel)',
-  importLabels: 'Import labels from Excel or CSV',
-  aiTranslateLabels: 'AI: Translate labels',
-  nodeDefsTranslation: {
-    apply: 'Apply Translations',
-    applySuccess: 'Translations applied successfully',
-    aiSuggestion: 'AI',
-    current: 'Current',
-    custom: 'Custom',
-    defaultDescription: 'Default description',
-    defaultLabel: 'Default label',
-    failed_one: 'The AI could not produce {{count}} translation; it has no AI suggestion.',
-    failed_other: 'The AI could not produce {{count}} translations; they have no AI suggestion.',
-    notDone_one: 'The run was stopped before {{count}} translation was asked for; it has no AI suggestion.',
-    notDone_other: 'The run was stopped before {{count}} translations were asked for; they have no AI suggestion.',
-    path: 'Path',
-    showDescriptions: 'Show descriptions',
-    title: 'Translate Node Definition Labels',
+  schemaSummary_csv: 'Schema summary (CSV)',
+  schemaSummary_xlsx: 'Schema summary (Excel)',
+  schemaSummaryAiDescriptions_csv: 'Schema summary + AI descriptions (CSV)',
+  schemaSummaryAiDescriptions_xlsx: 'Schema summary + AI descriptions (Excel)',
+  schemaSummaryAiDescriptionsFailed_one: 'AI description could not be generated for {{count}} field; it is left empty.',
+  schemaSummaryAiDescriptionsFailed_other:
+    'AI descriptions could not be generated for {{count}} fields; they are left empty.',
+  schemaSummaryAiDescriptionsNotDone_one:
+    'AI description was not generated for {{count}} field because the run was stopped; it is left empty.',
+  schemaSummaryAiDescriptionsNotDone_other:
+    'AI descriptions were not generated for {{count}} fields because the run was stopped; they are left empty.',
+  showPages: 'Show pages',
+  step: {
+    entry: 'Entry',
+    cleansing: 'Cleansing',
+    analysis: 'Analysis',
   },
+  subPage: 'Sub page',
 }

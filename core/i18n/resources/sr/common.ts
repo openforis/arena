@@ -1,44 +1,4 @@
 export default {
-  itemImages: {
-    title: 'Slike',
-    add: 'Dodaj sliku',
-    addHint: 'Kliknite, prevucite ili nalepite sliku (JPEG, PNG ili WebP). Pre otpremanja se automatski smanjuje.',
-    caption: 'Opis',
-    credit: 'Autor',
-    creditPlaceholder: 'Fotograf, licenca...',
-    delete: 'Obriši sliku',
-    deleteConfirm: 'Obrisati ovu sliku?',
-    download: 'Preuzmi sliku',
-    enlarge: 'Kliknite za uvećanje',
-    errors: {
-      formatNotSupported:
-        'Format nije podržan: koristite JPEG, PNG ili WebP (HEIC fotografije prvo treba konvertovati)',
-      maxCountReached: 'Dostignut je maksimalan broj slika ({{maxCount}})',
-      originalTooBig: 'Datoteka je prevelika ({{size}}): maksimum je {{maxSize}}',
-      readError: 'Slika nije mogla da se pročita',
-    },
-    maxCount: 'Maks. slika po stavci',
-    pictureType: 'Vrsta slike',
-    pictureTypes: {
-      wholePlant: 'Celo drvo / biljka',
-      leaf: 'List',
-      bark: 'Kora',
-      flower: 'Cvet',
-      fruit: 'Plod',
-      seed: 'Seme',
-      general: 'Opšte',
-      detail: 'Detalj',
-      other: 'Ostalo',
-    },
-    quality: 'Kvalitet slike',
-    qualities: {
-      standard: 'Standardni (1280 px, ~200 KB)',
-      compact: 'Kompaktni (800 px, ~80 KB)',
-    },
-    settingsTitle: 'Slike stavki',
-    uploading: 'Otpremanje slike...',
-    viewerTitle: 'Slike: {{item}}',
-  },
   common: {
     active: 'Aktivno',
     add: 'Dodaj',
@@ -328,76 +288,6 @@ Pokušati ponovo?`,
       visibleColumns: 'Vidljive kolone',
     },
   },
-  confirm: {
-    strongConfirmInputLabel: 'Da potvrdite, unesite sljedeći tekst: **{{strongConfirmRequiredText}}**',
-  },
-  dropzone: {
-    acceptedFilesMessage: '(Biće prihvaćeni samo {{acceptedExtensions}} fajlovi maksimalne veličine {{maxSize}})',
-    error: {
-      fileNotValid: 'Izabrani fajl nije važeći',
-      fileTooBig: 'Izabrani fajl je prevelik',
-      invalidFileExtension: 'Nevažeća ekstenzija fajla: {{extension}}',
-    },
-    message: 'Prevucite i otpustite fajl ovdje ili kliknite da ga izaberete',
-    selectedFile: 'Izabrani fajl',
-    selectedFile_few: 'Izabrani fajlovi',
-    selectedFile_other: 'Izabrani fajlovi',
-  },
-  error: {
-    pageNotFound: 'Stranica nije pronađena',
-  },
-  geo: {
-    area: 'Površina',
-    vertices: 'Tjemena',
-    perimeter: 'Obim',
-  },
-  files: {
-    header: 'Fajlovi',
-    missing: ' Nedostajući fajlovi: {{count}}',
-    totalSize: 'Ukupna veličina: {{size}}',
-    fileName: 'Naziv fajla',
-    fileSize: 'Veličina fajla',
-  },
-  sidebar: {
-    collapse: 'Skupi meni',
-    expand: 'Proširi meni',
-    logout: 'Odjava',
-    navigation: 'Glavna navigacija',
-  },
-  header: {
-    theme: {
-      label: 'Tema',
-      light: 'Svijetla',
-      dark: 'Tamna',
-      system: 'Sistemska podrazumijevana',
-    },
-    myProfile: 'Moj profil',
-    qrCodeLoginDialog: {
-      title: 'Prijava u Arena Mobile pomoću QR koda',
-      instructions: `1. Pokrenite aplikaciju **Arena Mobile** na mobilnom uređaju
-2. Idite u meni **Podešavanja**
-3. Izaberite  **Veza sa serverom**
-4. Pritisnite **Prijava pomoću QR koda**
-5. Skenirajte QR kod prikazan na ovom ekranu`,
-      success: 'Prijava uspješna!',
-      error: 'Greška pri generisanju QR koda: {{error}}',
-    },
-  },
-  nodeDefsTypes: {
-    integer: 'Cijeli broj',
-    decimal: 'Decimalni broj',
-    text: 'Tekst',
-    date: 'Datum',
-    time: 'Vrijeme',
-    boolean: 'Logička vrijednost',
-    code: 'Šifra',
-    coordinate: 'Koordinata',
-    geo: 'Geoprostorni',
-    taxon: 'Takson',
-    file: 'Fajl',
-    entity: 'Entitet',
-  },
-  // ====== App modules and views
   appModules: {
     home: 'Početna',
     landing: 'Početna stranica',
@@ -482,72 +372,26 @@ Pokušati ponovo?`,
     privacyPolicy: 'Politika privatnosti',
     userManual: 'Korisničko uputstvo',
   },
-  itemsTable: {
-    unused: 'Nekorišćeno',
-    noItemsAdded: 'Nema dodatih stavki',
-    selectedItemsCount: '{{count}} stavka izabrana',
-    selectedItemsCount_few: '{{count}} stavke izabrane',
-    selectedItemsCount_other: '{{count}} stavki izabrano',
-  },
-  helpView: {
-    about: {
-      text: `
-O aplikaciji
-========
-
-$t(common.appNameFull)
---------
-
- * Razvio: $t(links.openforis)
- * Verzija: {{version}}
- * Veb-sajt: $t(links.openforisArenaWebsite)
- * Video uputstva za Arena na FAO elearning Academy: $t(links.arenaVideoTutorialsInFaoElearningAcademy)
- * Video uputstva za Arena na YouTube-u: $t(links.arenaVideoTutorialsInYouTube)
- * Forum za podršku: $t(links.supportForum)
- * Arena na GitHub-u: $t(links.arenaInGitHub)
- * Arena R skripte na GitHub-u: $t(links.arenaRScriptsInGitHub)
-`,
-    },
-    changelog: {
-      title: '$t(appModules.changelog)',
-    },
-  },
-  // ====== Survey views
-  languagesEditor: {
-    languages: 'Jezik(ci)',
-  },
-  importTemplate: {
-    download: 'Preuzmi',
-    fileFormat: 'Format datoteke',
-    fileFormatInfo: 'Format tabele šablona: CSV (tekstualna datoteka, vrednosti odvojene zarezima) ili Excel (.xlsx).',
-    fileFormats: {
-      csv: 'CSV',
-      xlsx: 'Excel',
-    },
-    templateType: 'Šablon',
-    withImages: 'Uključi slike',
-    withImagesInfo:
-      'Preuzima ZIP datoteku sa tabelom i folderom slika: tabela dobija kolone slika (naziv datoteke, tip slike, opis i autor), sa primerima slika.',
-  },
-  urls: {
-    openforisWebsite: 'https://www.openforis.org',
-    openforisArenaWebsite: '$t(urls.openforisWebsite)/arena',
-    supportForum: 'https://openforis.support',
-  },
-  links: {
-    openforis: `<a href="$t(urls.openforisWebsite)" target="_blank" rel="noopener noreferrer">$t(common.openForis)</a>`,
-    openforisArenaWebsite: `<a href="$t(urls.openforisArenaWebsite)" target="_blank" rel="noopener noreferrer">$t(urls.openforisArenaWebsite)</a>`,
-    supportForum: `<a href="$t(urls.supportForum)" target="_blank" rel="noopener noreferrer">$t(urls.supportForum)</a>`,
-    arenaVideoTutorialsInFaoElearningAcademy: `<a href="https://elearning.fao.org/course/view.php?id=1455" target="_blank" rel="noopener noreferrer">FAO elearning Academy</a>`,
-    arenaVideoTutorialsInYouTube: `<a href="https://www.youtube.com/playlist?list=PL0Rrgop7D4QAWSJMtRQojzKuhF4vPS6Rs" target="_blank" rel="noopener noreferrer">YouTube</a>`,
-    arenaInGitHub: `<a href="https://github.com/openforis/arena" target="_blank" rel="noopener noreferrer">https://github.com/openforis/arena</a>`,
-    arenaRScriptsInGitHub: `<a href="https://github.com/openforis/arena-r" target="_blank" rel="noopener noreferrer">https://github.com/openforis/arena-r</a>`,
-  },
-  surveyDefsLoader: {
-    requireSurveyPublish: 'Ovaj odjeljak je dostupan samo kada je istraživanje objavljeno',
+  confirm: {
+    strongConfirmInputLabel: 'Da potvrdite, unesite sljedeći tekst: **{{strongConfirmRequiredText}}**',
   },
   designerView: {
     formPreview: 'Pregled obrasca',
+  },
+  dropzone: {
+    acceptedFilesMessage: '(Biće prihvaćeni samo {{acceptedExtensions}} fajlovi maksimalne veličine {{maxSize}})',
+    error: {
+      fileNotValid: 'Izabrani fajl nije važeći',
+      fileTooBig: 'Izabrani fajl je prevelik',
+      invalidFileExtension: 'Nevažeća ekstenzija fajla: {{extension}}',
+    },
+    message: 'Prevucite i otpustite fajl ovdje ili kliknite da ga izaberete',
+    selectedFile: 'Izabrani fajl',
+    selectedFile_few: 'Izabrani fajlovi',
+    selectedFile_other: 'Izabrani fajlovi',
+  },
+  error: {
+    pageNotFound: 'Stranica nije pronađena',
   },
   expression: {
     areaOfInterestNotFound:
@@ -568,7 +412,6 @@ $t(common.appNameFull)
     notSupported: 'Izraz nije podržan: provjerite njegovu sintaksu (npr. nedostaje operator između dvije vrijednosti)',
     undefinedFunction: 'Nedefinisana funkcija: {{name}}',
   },
-  // ====== Help views
   extraProp: {
     label: 'Dodatno svojstvo',
     label_few: 'Dodatna svojstva',
@@ -595,6 +438,146 @@ $t(common.appNameFull)
     name: 'Naziv svojstva {{position}}',
     value: 'Vrijednost',
   },
+  files: {
+    header: 'Fajlovi',
+    missing: ' Nedostajući fajlovi: {{count}}',
+    totalSize: 'Ukupna veličina: {{size}}',
+    fileName: 'Naziv fajla',
+    fileSize: 'Veličina fajla',
+  },
+  geo: {
+    area: 'Površina',
+    vertices: 'Tjemena',
+    perimeter: 'Obim',
+  },
+  header: {
+    theme: {
+      label: 'Tema',
+      light: 'Svijetla',
+      dark: 'Tamna',
+      system: 'Sistemska podrazumijevana',
+    },
+    myProfile: 'Moj profil',
+    qrCodeLoginDialog: {
+      title: 'Prijava u Arena Mobile pomoću QR koda',
+      instructions: `1. Pokrenite aplikaciju **Arena Mobile** na mobilnom uređaju
+2. Idite u meni **Podešavanja**
+3. Izaberite  **Veza sa serverom**
+4. Pritisnite **Prijava pomoću QR koda**
+5. Skenirajte QR kod prikazan na ovom ekranu`,
+      success: 'Prijava uspješna!',
+      error: 'Greška pri generisanju QR koda: {{error}}',
+    },
+  },
+  helpView: {
+    about: {
+      text: `
+O aplikaciji
+========
+
+$t(common.appNameFull)
+--------
+
+ * Razvio: $t(links.openforis)
+ * Verzija: {{version}}
+ * Veb-sajt: $t(links.openforisArenaWebsite)
+ * Video uputstva za Arena na FAO elearning Academy: $t(links.arenaVideoTutorialsInFaoElearningAcademy)
+ * Video uputstva za Arena na YouTube-u: $t(links.arenaVideoTutorialsInYouTube)
+ * Forum za podršku: $t(links.supportForum)
+ * Arena na GitHub-u: $t(links.arenaInGitHub)
+ * Arena R skripte na GitHub-u: $t(links.arenaRScriptsInGitHub)
+`,
+    },
+    changelog: {
+      title: '$t(appModules.changelog)',
+    },
+  },
+  importTemplate: {
+    download: 'Preuzmi',
+    fileFormat: 'Format datoteke',
+    fileFormatInfo: 'Format tabele šablona: CSV (tekstualna datoteka, vrednosti odvojene zarezima) ili Excel (.xlsx).',
+    fileFormats: {
+      csv: 'CSV',
+      xlsx: 'Excel',
+    },
+    templateType: 'Šablon',
+    withImages: 'Uključi slike',
+    withImagesInfo:
+      'Preuzima ZIP datoteku sa tabelom i folderom slika: tabela dobija kolone slika (naziv datoteke, tip slike, opis i autor), sa primerima slika.',
+  },
+  itemImages: {
+    title: 'Slike',
+    add: 'Dodaj sliku',
+    addHint: 'Kliknite, prevucite ili nalepite sliku (JPEG, PNG ili WebP). Pre otpremanja se automatski smanjuje.',
+    caption: 'Opis',
+    credit: 'Autor',
+    creditPlaceholder: 'Fotograf, licenca...',
+    delete: 'Obriši sliku',
+    deleteConfirm: 'Obrisati ovu sliku?',
+    download: 'Preuzmi sliku',
+    enlarge: 'Kliknite za uvećanje',
+    errors: {
+      formatNotSupported:
+        'Format nije podržan: koristite JPEG, PNG ili WebP (HEIC fotografije prvo treba konvertovati)',
+      maxCountReached: 'Dostignut je maksimalan broj slika ({{maxCount}})',
+      originalTooBig: 'Datoteka je prevelika ({{size}}): maksimum je {{maxSize}}',
+      readError: 'Slika nije mogla da se pročita',
+    },
+    maxCount: 'Maks. slika po stavci',
+    pictureType: 'Vrsta slike',
+    pictureTypes: {
+      wholePlant: 'Celo drvo / biljka',
+      leaf: 'List',
+      bark: 'Kora',
+      flower: 'Cvet',
+      fruit: 'Plod',
+      seed: 'Seme',
+      general: 'Opšte',
+      detail: 'Detalj',
+      other: 'Ostalo',
+    },
+    quality: 'Kvalitet slike',
+    qualities: {
+      standard: 'Standardni (1280 px, ~200 KB)',
+      compact: 'Kompaktni (800 px, ~80 KB)',
+    },
+    settingsTitle: 'Slike stavki',
+    uploading: 'Otpremanje slike...',
+    viewerTitle: 'Slike: {{item}}',
+  },
+  itemsTable: {
+    unused: 'Nekorišćeno',
+    noItemsAdded: 'Nema dodatih stavki',
+    selectedItemsCount: '{{count}} stavka izabrana',
+    selectedItemsCount_few: '{{count}} stavke izabrane',
+    selectedItemsCount_other: '{{count}} stavki izabrano',
+  },
+  languagesEditor: {
+    languages: 'Jezik(ci)',
+  },
+  links: {
+    openforis: `<a href="$t(urls.openforisWebsite)" target="_blank" rel="noopener noreferrer">$t(common.openForis)</a>`,
+    openforisArenaWebsite: `<a href="$t(urls.openforisArenaWebsite)" target="_blank" rel="noopener noreferrer">$t(urls.openforisArenaWebsite)</a>`,
+    supportForum: `<a href="$t(urls.supportForum)" target="_blank" rel="noopener noreferrer">$t(urls.supportForum)</a>`,
+    arenaVideoTutorialsInFaoElearningAcademy: `<a href="https://elearning.fao.org/course/view.php?id=1455" target="_blank" rel="noopener noreferrer">FAO elearning Academy</a>`,
+    arenaVideoTutorialsInYouTube: `<a href="https://www.youtube.com/playlist?list=PL0Rrgop7D4QAWSJMtRQojzKuhF4vPS6Rs" target="_blank" rel="noopener noreferrer">YouTube</a>`,
+    arenaInGitHub: `<a href="https://github.com/openforis/arena" target="_blank" rel="noopener noreferrer">https://github.com/openforis/arena</a>`,
+    arenaRScriptsInGitHub: `<a href="https://github.com/openforis/arena-r" target="_blank" rel="noopener noreferrer">https://github.com/openforis/arena-r</a>`,
+  },
+  nodeDefsTypes: {
+    integer: 'Cijeli broj',
+    decimal: 'Decimalni broj',
+    text: 'Tekst',
+    date: 'Datum',
+    time: 'Vrijeme',
+    boolean: 'Logička vrijednost',
+    code: 'Šifra',
+    coordinate: 'Koordinata',
+    geo: 'Geoprostorni',
+    taxon: 'Takson',
+    file: 'Fajl',
+    entity: 'Entitet',
+  },
   record: {
     ancestorNotFound: 'Nadređeni čvor nije pronađen u zapisu',
     keyDuplicate: 'Duplikat ključa zapisa',
@@ -617,5 +600,19 @@ $t(common.appNameFull)
         minNotReached: 'Broj čvorova {{nodeDefName}} mora biti veći ili jednak {{minCount}}',
       },
     },
+  },
+  sidebar: {
+    collapse: 'Skupi meni',
+    expand: 'Proširi meni',
+    logout: 'Odjava',
+    navigation: 'Glavna navigacija',
+  },
+  surveyDefsLoader: {
+    requireSurveyPublish: 'Ovaj odjeljak je dostupan samo kada je istraživanje objavljeno',
+  },
+  urls: {
+    openforisWebsite: 'https://www.openforis.org',
+    openforisArenaWebsite: '$t(urls.openforisWebsite)/arena',
+    supportForum: 'https://openforis.support',
   },
 }

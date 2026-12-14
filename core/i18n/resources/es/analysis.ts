@@ -1,4 +1,19 @@
 export default {
+  chain: {
+    quantitative: 'Cuantitativo',
+    categorical: 'Categórico',
+    addQuantitative: 'Agregar atributo cuantitativo',
+    addCategorical: 'Agregar atributo categórico',
+    emptyNodeDefs: '$t(validationErrors:analysis.analysisNodeDefsRequired)',
+    entityExcludedInRStudioScripts:
+      'la entidad y todas las variables de resultado relacionadas se excluirán en los scripts de RStudio',
+    entityWithoutData: 'La entidad {{name}} no tiene datos; $t(analysis:chain.entityExcludedInRStudioScripts)',
+    entityNotInCurrentCycle:
+      'La entidad {{name}} no está disponible en el ciclo actual; $t(analysis:chain.entityExcludedInRStudioScripts)',
+    error: {
+      invalidToken: 'Token no válido o caducado',
+    },
+  },
   chainView: {
     baseUnit: {
       confirmDelete:
@@ -130,20 +145,5 @@ export default {
     terminate: 'Terminar',
     noSessionRunning: 'No hay ninguna sesión de RStudio en ejecución.',
     noSessionRunningHint: 'Inicie una desde una cadena de procesamiento, con el botón RStudio.',
-  },
-  chain: {
-    quantitative: 'Cuantitativo',
-    categorical: 'Categórico',
-    addQuantitative: 'Agregar atributo cuantitativo',
-    addCategorical: 'Agregar atributo categórico',
-    emptyNodeDefs: '$t(validationErrors:analysis.analysisNodeDefsRequired)',
-    entityExcludedInRStudioScripts:
-      'la entidad y todas las variables de resultado relacionadas se excluirán en los scripts de RStudio',
-    entityWithoutData: 'La entidad {{name}} no tiene datos; $t(analysis:chain.entityExcludedInRStudioScripts)',
-    entityNotInCurrentCycle:
-      'La entidad {{name}} no está disponible en el ciclo actual; $t(analysis:chain.entityExcludedInRStudioScripts)',
-    error: {
-      invalidToken: 'Token no válido o caducado',
-    },
   },
 }

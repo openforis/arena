@@ -1,48 +1,4 @@
 export default {
-  title: 'Anmeldeanbieter',
-  subtitle:
-    'Externe Anmeldeoptionen, die in dieser Reihenfolge auf der Anmeldeseite angezeigt werden. Benutzer können sich außerdem mit E-Mail-Adresse und Passwort anmelden.',
-  addProvider: 'Anbieter hinzufügen',
-  continue: 'Weiter',
-  encryptionKeyMissing:
-    'Der Verschlüsselungsschlüssel für die Client-Geheimnisse ist nicht konfiguriert. Setzen Sie AUTH_PROVIDER_SECRET_ENCRYPTION_KEY (64 Hexadezimalzeichen) auf dem Server und starten Sie Arena neu, um Anbieter hinzufügen zu können.',
-  empty: {
-    title: 'Noch keine Anmeldeanbieter',
-    description:
-      'Ermöglichen Sie Benutzern zusätzlich zur Anmeldung mit E-Mail-Adresse und Passwort die Anmeldung mit Google, Microsoft oder dem Single Sign-on Ihrer Organisation.',
-  },
-  columns: {
-    provider: 'Anbieter',
-    type: 'Typ',
-    status: 'Status',
-    loginPage: 'Anmeldeseite',
-    linkedUsers: 'Verknüpfte Benutzer',
-    actions: 'Aktionen',
-  },
-  passwordAlwaysAvailable:
-    'Die Anmeldung mit E-Mail-Adresse und Passwort ist immer verfügbar. Änderungen erreichen innerhalb einer Minute alle Serverinstanzen.',
-  status: {
-    enabled: 'Aktiviert',
-    disabled: 'Deaktiviert',
-  },
-  source: {
-    env: 'Serverkonfiguration',
-  },
-  types: {
-    google: 'Google',
-    microsoft: 'Microsoft',
-    oidc: 'OpenID Connect',
-  },
-  loginPage: {
-    shown: 'Angezeigt',
-    directLinkOnly: 'Nur direkter Link',
-  },
-  moveUp: 'Nach oben',
-  moveDown: 'Nach unten',
-  enable: 'Aktivieren',
-  disable: 'Deaktivieren',
-  deleteConfirm:
-    'Anmeldeanbieter „{{provider}}“ löschen? Die Verknüpfungen seiner {{linkedUsersCount}} Benutzer werden entfernt. Um Anmeldungen zu verhindern, die Verknüpfungen aber beizubehalten, deaktivieren Sie ihn stattdessen.\n\nBenutzer, denen danach keine Anmeldemethode mehr zur Verfügung steht (sie erhalten eine E-Mail mit einer Anleitung zum Festlegen eines Passworts): {{usersWithoutOtherMethod}}',
   addDialog: {
     description: 'Wählen Sie den Anbietertyp. Beschriftung und Symbol können Sie anschließend ändern.',
     typeDescription: {
@@ -52,6 +8,27 @@ export default {
     },
     notSupportedYet: 'Facebook, GitHub und Apple werden noch nicht unterstützt.',
   },
+  addProvider: 'Anbieter hinzufügen',
+  columns: {
+    provider: 'Anbieter',
+    type: 'Typ',
+    status: 'Status',
+    loginPage: 'Anmeldeseite',
+    linkedUsers: 'Verknüpfte Benutzer',
+    actions: 'Aktionen',
+  },
+  continue: 'Weiter',
+  deleteConfirm:
+    'Anmeldeanbieter „{{provider}}“ löschen? Die Verknüpfungen seiner {{linkedUsersCount}} Benutzer werden entfernt. Um Anmeldungen zu verhindern, die Verknüpfungen aber beizubehalten, deaktivieren Sie ihn stattdessen.\n\nBenutzer, denen danach keine Anmeldemethode mehr zur Verfügung steht (sie erhalten eine E-Mail mit einer Anleitung zum Festlegen eines Passworts): {{usersWithoutOtherMethod}}',
+  disable: 'Deaktivieren',
+  empty: {
+    title: 'Noch keine Anmeldeanbieter',
+    description:
+      'Ermöglichen Sie Benutzern zusätzlich zur Anmeldung mit E-Mail-Adresse und Passwort die Anmeldung mit Google, Microsoft oder dem Single Sign-on Ihrer Organisation.',
+  },
+  enable: 'Aktivieren',
+  encryptionKeyMissing:
+    'Der Verschlüsselungsschlüssel für die Client-Geheimnisse ist nicht konfiguriert. Setzen Sie AUTH_PROVIDER_SECRET_ENCRYPTION_KEY (64 Hexadezimalzeichen) auf dem Server und starten Sie Arena neu, um Anbieter hinzufügen zu können.',
   form: {
     errors: 'Anbieter kann nicht gespeichert werden: {{errors}}',
     newTitle: 'Neuer {{type}}-Anbieter',
@@ -130,6 +107,23 @@ export default {
     testConnectionOk: 'Verbindung erfolgreich: {{keysCount}} Signaturschlüssel in {{durationMs}} ms geladen.',
     testConnectionFailed: 'Verbindung fehlgeschlagen: {{error}}',
   },
+  loginPage: {
+    shown: 'Angezeigt',
+    directLinkOnly: 'Nur direkter Link',
+  },
+  moveDown: 'Nach unten',
+  moveUp: 'Nach oben',
+  passwordAlwaysAvailable:
+    'Die Anmeldung mit E-Mail-Adresse und Passwort ist immer verfügbar. Änderungen erreichen innerhalb einer Minute alle Serverinstanzen.',
+  source: {
+    env: 'Serverkonfiguration',
+  },
+  status: {
+    enabled: 'Aktiviert',
+    disabled: 'Deaktiviert',
+  },
+  subtitle:
+    'Externe Anmeldeoptionen, die in dieser Reihenfolge auf der Anmeldeseite angezeigt werden. Benutzer können sich außerdem mit E-Mail-Adresse und Passwort anmelden.',
   testResult: {
     title: 'Ergebnis der Testanmeldung',
     success:
@@ -144,5 +138,11 @@ export default {
     outcome: 'Bei der Anmeldung',
     alreadyLinked: 'Bereits verknüpft: Der Benutzer würde angemeldet.',
     wouldLink: 'Das Konto würde anhand der E-Mail-Adresse mit dem Benutzer verknüpft.',
+  },
+  title: 'Anmeldeanbieter',
+  types: {
+    google: 'Google',
+    microsoft: 'Microsoft',
+    oidc: 'OpenID Connect',
   },
 }

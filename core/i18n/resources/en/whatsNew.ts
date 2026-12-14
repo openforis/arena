@@ -1,11 +1,6 @@
 export default {
-  title: `What's new in Arena`,
-  since: 'Since version {{version}}',
-  experimental: 'Experimental',
   dontShowAgain: `Don't show these again`,
-  showChangelog: `All changes and fixes (changelog)`,
-  slideCounter: '{{current}} of {{total}}',
-  noItems: 'No new features to show.',
+  experimental: 'Experimental',
   items: {
     itemImages: {
       title: 'Images of category items and taxa',
@@ -214,4 +209,9 @@ The path cannot be edited manually. The option applies only to Arena Mobile.`,
       description: `Use an **expression** to choose which category items generate the rows of an enumerated multiple entity: e.g. \`unique(plot.land_use)\` creates a row only for the land uses actually found in the plots.`,
     },
   },
+  noItems: 'No new features to show.',
+  showChangelog: `All changes and fixes (changelog)`,
+  since: 'Since version {{version}}',
+  slideCounter: '{{current}} of {{total}}',
+  title: `What's new in Arena`,
 }

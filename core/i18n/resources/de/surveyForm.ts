@@ -1,10 +1,4 @@
 export default {
-  completion: '{{percent}} % abgeschlossen',
-  pagesValidationProgress: '{{valid}}/{{total}} Seiten gültig ({{percent}} %)',
-  pageComplete: 'Abgeschlossen',
-  copyPath: 'Pfad kopieren',
-  pathCopiedToClipboard: 'Pfad in die Zwischenablage kopiert',
-  subPage: 'Unterseite',
   addChildTo: 'Zu {{nodeDefLabel}} hinzufügen',
   addChildToTitle: 'Neuen Knoten zu {{nodeDefLabel}} hinzufügen',
   addChildToTypes: {
@@ -23,42 +17,58 @@ export default {
     // layout elments
     formHeader: 'Formularüberschrift',
   },
+  aiTranslateLabels: 'KI: Bezeichnungen übersetzen',
   clone: `„{{nodeDefLabel}}“ klonen`,
+  cloneFromAnotherSurvey: {
+    title: 'Knoten aus einer anderen Erhebung klonen',
+    expandToLoadNodes: 'Aufklappen, um Knoten zu laden',
+    loadingSurveyNodes: 'Erhebungsknoten werden geladen ...',
+    errorLoadingSurveyNodes: 'Fehler beim Laden der Erhebungsknoten',
+    noNodesAvailable: 'Keine Knoten verfügbar',
+    loadingSurveys: 'Erhebungen werden geladen ...',
+    noSurveysAvailable: 'Keine Erhebungen verfügbar',
+    sourceNode: 'Quellknoten',
+    targetEntityCurrentSurvey: 'Zielentität (aktuelle Erhebung)',
+  },
+  completion: '{{percent}} % abgeschlossen',
   compressFormItems: `Formularelemente für „{{nodeDefLabel}}“ komprimieren`,
   confirmClearNonApplicableValues: `Die folgenden Felder sind nicht mehr relevant und ihre Werte werden gelöscht:
 
 {{nodeDefLabels}}
 
 Fortfahren?`,
+  confirmNodeDelete: 'Möchten Sie „{{nodeDefLabel}}“ ({{nodeDefType}}) wirklich löschen?',
   confirmUpdateDependentEnumeratedEntities: `Wenn Sie fortfahren, werden einige aufgezählte Entitäten ({{entityDefs}}) neu aufgezählt.  
 Dabei werden vorhandene darin eingetragene Werte gelöscht.  
 Fortfahren?`,
   convert: `„{{nodeDefLabel}}“ konvertieren`,
+  copyPath: 'Pfad kopieren',
   delete: `„{{nodeDefLabel}}“ löschen`,
+  downloadPrintableDocument: 'Druckbares Dokument herunterladen (Word)',
+  downloadPrintableDocumentPdf: 'Druckbares Dokument herunterladen (PDF)',
   edit: `„{{nodeDefLabel}}“ bearbeiten`,
-  schemaSummary_csv: 'Schemazusammenfassung (CSV)',
-  schemaSummary_xlsx: 'Schemazusammenfassung (Excel)',
-  schemaSummaryAiDescriptions_csv: 'Schemazusammenfassung + KI-Beschreibungen (CSV)',
-  schemaSummaryAiDescriptions_xlsx: 'Schemazusammenfassung + KI-Beschreibungen (Excel)',
-  schemaSummaryAiDescriptionsFailed_one:
-    'Für {{count}} Feld konnte keine KI-Beschreibung erzeugt werden; es bleibt leer.',
-  schemaSummaryAiDescriptionsFailed_other:
-    'Für {{count}} Felder konnten keine KI-Beschreibungen erzeugt werden; sie bleiben leer.',
-  schemaSummaryAiDescriptionsNotDone_one:
-    'Für {{count}} Feld wurde keine KI-Beschreibung erzeugt, weil der Lauf angehalten wurde; es bleibt leer.',
-  schemaSummaryAiDescriptionsNotDone_other:
-    'Für {{count}} Felder wurden keine KI-Beschreibungen erzeugt, weil der Lauf angehalten wurde; sie bleiben leer.',
-  hidePages: 'Seiten ausblenden',
-  showPages: 'Seiten anzeigen',
-  move: `„{{nodeDefLabel}}“ verschieben`,
-  movePageUp: 'Seite nach oben verschieben',
-  movePageDown: 'Seite nach unten verschieben',
+  exportLabels_csv: 'Bezeichnungen exportieren (CSV)',
+  exportLabels_xlsx: 'Bezeichnungen exportieren (Excel)',
   formEditActions: {
     preview: 'Vorschau',
     previewDesktop: 'Vorschau (Desktop)',
     previewMobile: 'Vorschau (Mobilgerät)',
     previewOptions: 'Vorschauoptionen',
   },
+  formEntryActions: {
+    confirmDemote: 'Möchten Sie diesen Datensatz wirklich auf {{name}} zurückstufen?',
+    confirmPromote: `Möchten Sie diesen Datensatz wirklich **auf {{name}} hochstufen**?  
+Sie können ihn anschließend nicht mehr bearbeiten.`,
+    confirmPromoteWithErrors: `**Dieser Datensatz enthält Fehler**.  
+$t(surveyForm:formEntryActions.confirmPromote)`,
+    confirmDelete: 'Möchten Sie diesen Datensatz wirklich löschen?\n\n$t(common.cantUndoWarning)',
+    closePreview: 'Vorschau schließen',
+    demoteTo: 'Auf {{stepPrev}} zurückstufen',
+    promoteTo: 'Auf {{stepNext}} hochstufen',
+    step: 'Schritt {{id}} ({{name}})',
+  },
+  hidePages: 'Seiten ausblenden',
+  importLabels: 'Bezeichnungen aus Excel oder CSV importieren',
   mobilePreview: {
     device: {
       phone: 'Smartphone',
@@ -80,29 +90,9 @@ Fortfahren?`,
     reload: 'Neu laden',
     title: 'Mobilvorschau',
   },
-  formEntryActions: {
-    confirmDemote: 'Möchten Sie diesen Datensatz wirklich auf {{name}} zurückstufen?',
-    confirmPromote: `Möchten Sie diesen Datensatz wirklich **auf {{name}} hochstufen**?  
-Sie können ihn anschließend nicht mehr bearbeiten.`,
-    confirmPromoteWithErrors: `**Dieser Datensatz enthält Fehler**.  
-$t(surveyForm:formEntryActions.confirmPromote)`,
-    confirmDelete: 'Möchten Sie diesen Datensatz wirklich löschen?\n\n$t(common.cantUndoWarning)',
-    closePreview: 'Vorschau schließen',
-    demoteTo: 'Auf {{stepPrev}} zurückstufen',
-    promoteTo: 'Auf {{stepNext}} hochstufen',
-    step: 'Schritt {{id}} ({{name}})',
-  },
-  nodeDefEditFormActions: {
-    columns: 'Spalten',
-    confirmConvert: 'Attribut „{{name}}“ in „{{toType}}“ konvertieren?',
-    confirmDelete: 'Möchten Sie diese Knotendefinition dauerhaft löschen: {{ name }}?\n\n$t(common.cantUndoWarning)',
-  },
-  nodeDefCode: {
-    code: '$t(common.code)',
-    label: '$t(common.label)',
-    typeCodeOrLabel: 'Code oder Bezeichnung eingeben',
-    option: 'Option {{value}}',
-  },
+  move: `„{{nodeDefLabel}}“ verschieben`,
+  movePageDown: 'Seite nach unten verschieben',
+  movePageUp: 'Seite nach oben verschieben',
   nodeDefBoolean: {
     labelValue: {
       trueFalse: {
@@ -115,6 +105,12 @@ $t(surveyForm:formEntryActions.confirmPromote)`,
       },
     },
   },
+  nodeDefCode: {
+    code: '$t(common.code)',
+    label: '$t(common.label)',
+    typeCodeOrLabel: 'Code oder Bezeichnung eingeben',
+    option: 'Option {{value}}',
+  },
   nodeDefCoordinate: {
     coordinate: 'Koordinate',
     latLong: 'Breite, Länge',
@@ -126,16 +122,49 @@ $t(surveyForm:formEntryActions.confirmPromote)`,
     altitude: 'Höhe',
     altitudeAccuracy: 'Höhengenauigkeit',
   },
-  nodeDefGeo: {
-    confirmDelete: 'Diesen Geodatenwert löschen?',
-    geoJSON: 'GeoJSON',
-    invalidGeoJsonFileUploaded: 'Ungültige GeoJSON-Datei hochgeladen',
+  nodeDefEditFormActions: {
+    columns: 'Spalten',
+    confirmConvert: 'Attribut „{{name}}“ in „{{toType}}“ konvertieren?',
+    confirmDelete: 'Möchten Sie diese Knotendefinition dauerhaft löschen: {{ name }}?\n\n$t(common.cantUndoWarning)',
   },
   nodeDefEntityForm: {
     addNewEntity: '{{name}} hinzufügen',
     confirmDelete: 'Möchten Sie diese Entität wirklich löschen?',
     select: '{{name}} auswählen:',
     selectedEntity: 'Ausgewählte Entität „{{name}}“:',
+  },
+  nodeDefFile: {
+    errorLoadingPreview: 'Fehler beim Laden der Vorschau',
+    fileUuid: 'Datei-UUID',
+    fileName: 'Dateiname',
+    locationInformationNotFound: 'Keine Standortinformationen in der Datei gefunden',
+  },
+  nodeDefGeo: {
+    confirmDelete: 'Diesen Geodatenwert löschen?',
+    geoJSON: 'GeoJSON',
+    invalidGeoJsonFileUploaded: 'Ungültige GeoJSON-Datei hochgeladen',
+  },
+  nodeDefsTranslation: {
+    apply: 'Übersetzungen anwenden',
+    applySuccess: 'Übersetzungen erfolgreich angewendet',
+    aiSuggestion: 'KI',
+    current: 'Aktuell',
+    custom: 'Benutzerdefiniert',
+    defaultDescription: 'Standardbeschreibung',
+    defaultLabel: 'Standardbezeichnung',
+    failed_one: 'Die KI konnte {{count}} Übersetzung nicht erstellen; sie hat keinen KI-Vorschlag.',
+    failed_other: 'Die KI konnte {{count}} Übersetzungen nicht erstellen; sie haben keinen KI-Vorschlag.',
+    notDone_one:
+      'Der Lauf wurde angehalten, bevor {{count}} Übersetzung angefordert wurde; sie hat keinen KI-Vorschlag.',
+    notDone_other:
+      'Der Lauf wurde angehalten, bevor {{count}} Übersetzungen angefordert wurden; sie haben keinen KI-Vorschlag.',
+    path: 'Pfad',
+    showDescriptions: 'Beschreibungen anzeigen',
+    title: 'Bezeichnungen der Knotendefinitionen übersetzen',
+  },
+  nodeDefsTreeSelectMode: {
+    allNodeDefs: 'Alle Knoten',
+    onlyPages: 'Nur Seiten',
   },
   nodeDefTaxon: {
     code: '$t(common.code)',
@@ -152,35 +181,9 @@ In Arena Mobile:
 - **Deaktiviert**: Alle Trivialnamen eines Taxons werden gruppiert und zusammen mit dem Taxon in einem Eintrag angezeigt. Dadurch enthält die Autovervollständigung weniger Elemente.`,
     visibleFields: 'Sichtbare Felder',
   },
-  nodeDefFile: {
-    errorLoadingPreview: 'Fehler beim Laden der Vorschau',
-    fileUuid: 'Datei-UUID',
-    fileName: 'Dateiname',
-    locationInformationNotFound: 'Keine Standortinformationen in der Datei gefunden',
-  },
-  nodeDefsTreeSelectMode: {
-    allNodeDefs: 'Alle Knoten',
-    onlyPages: 'Nur Seiten',
-  },
-  step: {
-    entry: 'Erfassung',
-    cleansing: 'Bereinigung',
-    analysis: 'Analyse',
-  },
-  cloneFromAnotherSurvey: {
-    title: 'Knoten aus einer anderen Erhebung klonen',
-    expandToLoadNodes: 'Aufklappen, um Knoten zu laden',
-    loadingSurveyNodes: 'Erhebungsknoten werden geladen ...',
-    errorLoadingSurveyNodes: 'Fehler beim Laden der Erhebungsknoten',
-    noNodesAvailable: 'Keine Knoten verfügbar',
-    loadingSurveys: 'Erhebungen werden geladen ...',
-    noSurveysAvailable: 'Keine Erhebungen verfügbar',
-    sourceNode: 'Quellknoten',
-    targetEntityCurrentSurvey: 'Zielentität (aktuelle Erhebung)',
-  },
-  confirmNodeDelete: 'Möchten Sie „{{nodeDefLabel}}“ ({{nodeDefType}}) wirklich löschen?',
-  downloadPrintableDocument: 'Druckbares Dokument herunterladen (Word)',
-  downloadPrintableDocumentPdf: 'Druckbares Dokument herunterladen (PDF)',
+  pageComplete: 'Abgeschlossen',
+  pagesValidationProgress: '{{valid}}/{{total}} Seiten gültig ({{percent}} %)',
+  pathCopiedToClipboard: 'Pfad in die Zwischenablage kopiert',
   printableExport: {
     title: 'Druckbares Dokument exportieren',
     exportDocument: 'Dokument exportieren',
@@ -206,26 +209,23 @@ In Arena Mobile:
     },
     download: 'Herunterladen',
   },
-  exportLabels_csv: 'Bezeichnungen exportieren (CSV)',
-  exportLabels_xlsx: 'Bezeichnungen exportieren (Excel)',
-  importLabels: 'Bezeichnungen aus Excel oder CSV importieren',
-  aiTranslateLabels: 'KI: Bezeichnungen übersetzen',
-  nodeDefsTranslation: {
-    apply: 'Übersetzungen anwenden',
-    applySuccess: 'Übersetzungen erfolgreich angewendet',
-    aiSuggestion: 'KI',
-    current: 'Aktuell',
-    custom: 'Benutzerdefiniert',
-    defaultDescription: 'Standardbeschreibung',
-    defaultLabel: 'Standardbezeichnung',
-    failed_one: 'Die KI konnte {{count}} Übersetzung nicht erstellen; sie hat keinen KI-Vorschlag.',
-    failed_other: 'Die KI konnte {{count}} Übersetzungen nicht erstellen; sie haben keinen KI-Vorschlag.',
-    notDone_one:
-      'Der Lauf wurde angehalten, bevor {{count}} Übersetzung angefordert wurde; sie hat keinen KI-Vorschlag.',
-    notDone_other:
-      'Der Lauf wurde angehalten, bevor {{count}} Übersetzungen angefordert wurden; sie haben keinen KI-Vorschlag.',
-    path: 'Pfad',
-    showDescriptions: 'Beschreibungen anzeigen',
-    title: 'Bezeichnungen der Knotendefinitionen übersetzen',
+  schemaSummary_csv: 'Schemazusammenfassung (CSV)',
+  schemaSummary_xlsx: 'Schemazusammenfassung (Excel)',
+  schemaSummaryAiDescriptions_csv: 'Schemazusammenfassung + KI-Beschreibungen (CSV)',
+  schemaSummaryAiDescriptions_xlsx: 'Schemazusammenfassung + KI-Beschreibungen (Excel)',
+  schemaSummaryAiDescriptionsFailed_one:
+    'Für {{count}} Feld konnte keine KI-Beschreibung erzeugt werden; es bleibt leer.',
+  schemaSummaryAiDescriptionsFailed_other:
+    'Für {{count}} Felder konnten keine KI-Beschreibungen erzeugt werden; sie bleiben leer.',
+  schemaSummaryAiDescriptionsNotDone_one:
+    'Für {{count}} Feld wurde keine KI-Beschreibung erzeugt, weil der Lauf angehalten wurde; es bleibt leer.',
+  schemaSummaryAiDescriptionsNotDone_other:
+    'Für {{count}} Felder wurden keine KI-Beschreibungen erzeugt, weil der Lauf angehalten wurde; sie bleiben leer.',
+  showPages: 'Seiten anzeigen',
+  step: {
+    entry: 'Erfassung',
+    cleansing: 'Bereinigung',
+    analysis: 'Analyse',
   },
+  subPage: 'Unterseite',
 }

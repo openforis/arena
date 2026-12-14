@@ -1,45 +1,4 @@
 export default {
-  itemImages: {
-    title: 'Gambar',
-    add: 'Tambah gambar',
-    addHint:
-      'Klik, letakkan, atau tempel gambar (JPEG, PNG, atau WebP). Gambar diubah ukurannya secara otomatis sebelum diunggah.',
-    caption: 'Keterangan',
-    credit: 'Kredit',
-    creditPlaceholder: 'Fotografer, lisensi...',
-    delete: 'Hapus gambar',
-    deleteConfirm: 'Hapus gambar ini?',
-    download: 'Unduh gambar',
-    enlarge: 'Klik untuk memperbesar',
-    errors: {
-      formatNotSupported:
-        'Format tidak didukung: gunakan JPEG, PNG, atau WebP (foto HEIC harus dikonversi terlebih dahulu)',
-      maxCountReached: 'Jumlah maksimum gambar tercapai ({{maxCount}})',
-      originalTooBig: 'Berkas terlalu besar ({{size}}): maksimum {{maxSize}}',
-      readError: 'Gambar tidak dapat dibaca',
-    },
-    maxCount: 'Maks. gambar per item',
-    pictureType: 'Jenis gambar',
-    pictureTypes: {
-      wholePlant: 'Pohon / tanaman utuh',
-      leaf: 'Daun',
-      bark: 'Kulit batang',
-      flower: 'Bunga',
-      fruit: 'Buah',
-      seed: 'Biji',
-      general: 'Umum',
-      detail: 'Detail',
-      other: 'Lainnya',
-    },
-    quality: 'Kualitas gambar',
-    qualities: {
-      standard: 'Standar (1280 px, ~200 KB)',
-      compact: 'Ringkas (800 px, ~80 KB)',
-    },
-    settingsTitle: 'Gambar item',
-    uploading: 'Mengunggah gambar...',
-    viewerTitle: 'Gambar {{item}}',
-  },
   common: {
     active: 'Aktif',
     add: 'Tambah',
@@ -306,75 +265,6 @@ Coba lagi?`,
       visibleColumns: 'Kolom yang terlihat',
     },
   },
-  confirm: {
-    strongConfirmInputLabel: 'Untuk mengonfirmasi, ketik teks berikut: **{{strongConfirmRequiredText}}**',
-  },
-  dropzone: {
-    acceptedFilesMessage: '(Hanya file {{acceptedExtensions}} dengan ukuran maksimum {{maxSize}} yang akan diterima)',
-    error: {
-      fileNotValid: 'File yang dipilih tidak valid',
-      fileTooBig: 'File yang dipilih terlalu besar',
-      invalidFileExtension: 'Ekstensi file tidak valid: {{extension}}',
-    },
-    message: 'Seret dan lepas file di sini, atau klik untuk memilihnya',
-    selectedFile: 'File yang dipilih',
-    selectedFile_other: 'File yang dipilih',
-  },
-  error: {
-    pageNotFound: 'Halaman tidak ditemukan',
-  },
-  geo: {
-    area: 'Luas',
-    vertices: 'Simpul',
-    perimeter: 'Keliling',
-  },
-  files: {
-    header: 'File',
-    missing: ' File yang hilang: {{count}}',
-    totalSize: 'Ukuran total: {{size}}',
-    fileName: 'Nama file',
-    fileSize: 'Ukuran file',
-  },
-  sidebar: {
-    collapse: 'Ciutkan menu',
-    expand: 'Perluas menu',
-    logout: 'Keluar',
-    navigation: 'Navigasi utama',
-  },
-  header: {
-    theme: {
-      label: 'Tema',
-      light: 'Terang',
-      dark: 'Gelap',
-      system: 'Bawaan sistem',
-    },
-    myProfile: 'Profil saya',
-    qrCodeLoginDialog: {
-      title: 'Masuk ke Arena Mobile menggunakan kode QR',
-      instructions: `1. Jalankan aplikasi **Arena Mobile** di perangkat seluler Anda
-2. Buka menu **Pengaturan**
-3. Pilih  **Koneksi ke server**
-4. Tekan **Masuk menggunakan kode QR**
-5. Pindai kode QR yang ditampilkan di layar ini`,
-      success: 'Berhasil masuk!',
-      error: 'Kesalahan saat membuat kode QR: {{error}}',
-    },
-  },
-  nodeDefsTypes: {
-    integer: 'Bilangan bulat',
-    decimal: 'Desimal',
-    text: 'Teks',
-    date: 'Tanggal',
-    time: 'Waktu',
-    boolean: 'Boolean',
-    code: 'Kode',
-    coordinate: 'Koordinat',
-    geo: 'Geospasial',
-    taxon: 'Takson',
-    file: 'File',
-    entity: 'Entitas',
-  },
-  // ====== App modules and views
   appModules: {
     home: 'Beranda',
     landing: 'Halaman awal',
@@ -454,71 +344,25 @@ Coba lagi?`,
     privacyPolicy: 'Kebijakan Privasi',
     userManual: 'Panduan Pengguna',
   },
-  itemsTable: {
-    unused: 'Tidak digunakan',
-    noItemsAdded: 'Belum ada item yang ditambahkan',
-    selectedItemsCount: '{{count}} item dipilih',
-    selectedItemsCount_other: '{{count}} item dipilih',
-  },
-  helpView: {
-    about: {
-      text: `
-Tentang
-========
-
-$t(common.appNameFull)
---------
-
- * Dikembangkan oleh: $t(links.openforis)
- * Versi: {{version}}
- * Situs web: $t(links.openforisArenaWebsite)
- * Video tutorial Arena di FAO elearning Academy: $t(links.arenaVideoTutorialsInFaoElearningAcademy)
- * Video tutorial Arena di YouTube: $t(links.arenaVideoTutorialsInYouTube)
- * Forum Dukungan: $t(links.supportForum)
- * Arena di GitHub: $t(links.arenaInGitHub)
- * Skrip R Arena di GitHub: $t(links.arenaRScriptsInGitHub)
-`,
-    },
-    changelog: {
-      title: '$t(appModules.changelog)',
-    },
-  },
-  // ====== Survey views
-  languagesEditor: {
-    languages: 'Bahasa',
-  },
-  importTemplate: {
-    download: 'Unduh',
-    fileFormat: 'Format file',
-    fileFormatInfo: 'Format tabel templat: CSV (file teks, nilai dipisahkan koma) atau Excel (.xlsx).',
-    fileFormats: {
-      csv: 'CSV',
-      xlsx: 'Excel',
-    },
-    templateType: 'Templat',
-    withImages: 'Sertakan gambar',
-    withImagesInfo:
-      'Mengunduh file ZIP berisi tabel dan folder gambar: tabel memiliki kolom gambar (nama file, jenis gambar, keterangan dan kredit), dengan gambar contoh.',
-  },
-  urls: {
-    openforisWebsite: 'https://www.openforis.org',
-    openforisArenaWebsite: '$t(urls.openforisWebsite)/arena',
-    supportForum: 'https://openforis.support',
-  },
-  links: {
-    openforis: `<a href="$t(urls.openforisWebsite)" target="_blank" rel="noopener noreferrer">$t(common.openForis)</a>`,
-    openforisArenaWebsite: `<a href="$t(urls.openforisArenaWebsite)" target="_blank" rel="noopener noreferrer">$t(urls.openforisArenaWebsite)</a>`,
-    supportForum: `<a href="$t(urls.supportForum)" target="_blank" rel="noopener noreferrer">$t(urls.supportForum)</a>`,
-    arenaVideoTutorialsInFaoElearningAcademy: `<a href="https://elearning.fao.org/course/view.php?id=1455" target="_blank" rel="noopener noreferrer">FAO elearning Academy</a>`,
-    arenaVideoTutorialsInYouTube: `<a href="https://www.youtube.com/playlist?list=PL0Rrgop7D4QAWSJMtRQojzKuhF4vPS6Rs" target="_blank" rel="noopener noreferrer">YouTube</a>`,
-    arenaInGitHub: `<a href="https://github.com/openforis/arena" target="_blank" rel="noopener noreferrer">https://github.com/openforis/arena</a>`,
-    arenaRScriptsInGitHub: `<a href="https://github.com/openforis/arena-r" target="_blank" rel="noopener noreferrer">https://github.com/openforis/arena-r</a>`,
-  },
-  surveyDefsLoader: {
-    requireSurveyPublish: 'Bagian ini hanya tersedia jika survei sudah diterbitkan',
+  confirm: {
+    strongConfirmInputLabel: 'Untuk mengonfirmasi, ketik teks berikut: **{{strongConfirmRequiredText}}**',
   },
   designerView: {
     formPreview: 'Pratinjau formulir',
+  },
+  dropzone: {
+    acceptedFilesMessage: '(Hanya file {{acceptedExtensions}} dengan ukuran maksimum {{maxSize}} yang akan diterima)',
+    error: {
+      fileNotValid: 'File yang dipilih tidak valid',
+      fileTooBig: 'File yang dipilih terlalu besar',
+      invalidFileExtension: 'Ekstensi file tidak valid: {{extension}}',
+    },
+    message: 'Seret dan lepas file di sini, atau klik untuk memilihnya',
+    selectedFile: 'File yang dipilih',
+    selectedFile_other: 'File yang dipilih',
+  },
+  error: {
+    pageNotFound: 'Halaman tidak ditemukan',
   },
   expression: {
     areaOfInterestNotFound: 'Area minat "{{name}}" tidak ditemukan: tentukan di Info Survei → Peta',
@@ -537,7 +381,6 @@ $t(common.appNameFull)
     notSupported: 'Ekspresi tidak didukung: periksa sintaksisnya (mis. operator yang hilang di antara dua nilai)',
     undefinedFunction: 'Fungsi tidak terdefinisi: {{name}}',
   },
-  // ====== Help views
   extraProp: {
     label: 'Properti tambahan',
     label_other: 'Properti tambahan',
@@ -563,6 +406,146 @@ $t(common.appNameFull)
     name: 'Nama properti {{position}}',
     value: 'Nilai',
   },
+  files: {
+    header: 'File',
+    missing: ' File yang hilang: {{count}}',
+    totalSize: 'Ukuran total: {{size}}',
+    fileName: 'Nama file',
+    fileSize: 'Ukuran file',
+  },
+  geo: {
+    area: 'Luas',
+    vertices: 'Simpul',
+    perimeter: 'Keliling',
+  },
+  header: {
+    theme: {
+      label: 'Tema',
+      light: 'Terang',
+      dark: 'Gelap',
+      system: 'Bawaan sistem',
+    },
+    myProfile: 'Profil saya',
+    qrCodeLoginDialog: {
+      title: 'Masuk ke Arena Mobile menggunakan kode QR',
+      instructions: `1. Jalankan aplikasi **Arena Mobile** di perangkat seluler Anda
+2. Buka menu **Pengaturan**
+3. Pilih  **Koneksi ke server**
+4. Tekan **Masuk menggunakan kode QR**
+5. Pindai kode QR yang ditampilkan di layar ini`,
+      success: 'Berhasil masuk!',
+      error: 'Kesalahan saat membuat kode QR: {{error}}',
+    },
+  },
+  helpView: {
+    about: {
+      text: `
+Tentang
+========
+
+$t(common.appNameFull)
+--------
+
+ * Dikembangkan oleh: $t(links.openforis)
+ * Versi: {{version}}
+ * Situs web: $t(links.openforisArenaWebsite)
+ * Video tutorial Arena di FAO elearning Academy: $t(links.arenaVideoTutorialsInFaoElearningAcademy)
+ * Video tutorial Arena di YouTube: $t(links.arenaVideoTutorialsInYouTube)
+ * Forum Dukungan: $t(links.supportForum)
+ * Arena di GitHub: $t(links.arenaInGitHub)
+ * Skrip R Arena di GitHub: $t(links.arenaRScriptsInGitHub)
+`,
+    },
+    changelog: {
+      title: '$t(appModules.changelog)',
+    },
+  },
+  importTemplate: {
+    download: 'Unduh',
+    fileFormat: 'Format file',
+    fileFormatInfo: 'Format tabel templat: CSV (file teks, nilai dipisahkan koma) atau Excel (.xlsx).',
+    fileFormats: {
+      csv: 'CSV',
+      xlsx: 'Excel',
+    },
+    templateType: 'Templat',
+    withImages: 'Sertakan gambar',
+    withImagesInfo:
+      'Mengunduh file ZIP berisi tabel dan folder gambar: tabel memiliki kolom gambar (nama file, jenis gambar, keterangan dan kredit), dengan gambar contoh.',
+  },
+  itemImages: {
+    title: 'Gambar',
+    add: 'Tambah gambar',
+    addHint:
+      'Klik, letakkan, atau tempel gambar (JPEG, PNG, atau WebP). Gambar diubah ukurannya secara otomatis sebelum diunggah.',
+    caption: 'Keterangan',
+    credit: 'Kredit',
+    creditPlaceholder: 'Fotografer, lisensi...',
+    delete: 'Hapus gambar',
+    deleteConfirm: 'Hapus gambar ini?',
+    download: 'Unduh gambar',
+    enlarge: 'Klik untuk memperbesar',
+    errors: {
+      formatNotSupported:
+        'Format tidak didukung: gunakan JPEG, PNG, atau WebP (foto HEIC harus dikonversi terlebih dahulu)',
+      maxCountReached: 'Jumlah maksimum gambar tercapai ({{maxCount}})',
+      originalTooBig: 'Berkas terlalu besar ({{size}}): maksimum {{maxSize}}',
+      readError: 'Gambar tidak dapat dibaca',
+    },
+    maxCount: 'Maks. gambar per item',
+    pictureType: 'Jenis gambar',
+    pictureTypes: {
+      wholePlant: 'Pohon / tanaman utuh',
+      leaf: 'Daun',
+      bark: 'Kulit batang',
+      flower: 'Bunga',
+      fruit: 'Buah',
+      seed: 'Biji',
+      general: 'Umum',
+      detail: 'Detail',
+      other: 'Lainnya',
+    },
+    quality: 'Kualitas gambar',
+    qualities: {
+      standard: 'Standar (1280 px, ~200 KB)',
+      compact: 'Ringkas (800 px, ~80 KB)',
+    },
+    settingsTitle: 'Gambar item',
+    uploading: 'Mengunggah gambar...',
+    viewerTitle: 'Gambar {{item}}',
+  },
+  itemsTable: {
+    unused: 'Tidak digunakan',
+    noItemsAdded: 'Belum ada item yang ditambahkan',
+    selectedItemsCount: '{{count}} item dipilih',
+    selectedItemsCount_other: '{{count}} item dipilih',
+  },
+  languagesEditor: {
+    languages: 'Bahasa',
+  },
+  links: {
+    openforis: `<a href="$t(urls.openforisWebsite)" target="_blank" rel="noopener noreferrer">$t(common.openForis)</a>`,
+    openforisArenaWebsite: `<a href="$t(urls.openforisArenaWebsite)" target="_blank" rel="noopener noreferrer">$t(urls.openforisArenaWebsite)</a>`,
+    supportForum: `<a href="$t(urls.supportForum)" target="_blank" rel="noopener noreferrer">$t(urls.supportForum)</a>`,
+    arenaVideoTutorialsInFaoElearningAcademy: `<a href="https://elearning.fao.org/course/view.php?id=1455" target="_blank" rel="noopener noreferrer">FAO elearning Academy</a>`,
+    arenaVideoTutorialsInYouTube: `<a href="https://www.youtube.com/playlist?list=PL0Rrgop7D4QAWSJMtRQojzKuhF4vPS6Rs" target="_blank" rel="noopener noreferrer">YouTube</a>`,
+    arenaInGitHub: `<a href="https://github.com/openforis/arena" target="_blank" rel="noopener noreferrer">https://github.com/openforis/arena</a>`,
+    arenaRScriptsInGitHub: `<a href="https://github.com/openforis/arena-r" target="_blank" rel="noopener noreferrer">https://github.com/openforis/arena-r</a>`,
+  },
+  nodeDefsTypes: {
+    integer: 'Bilangan bulat',
+    decimal: 'Desimal',
+    text: 'Teks',
+    date: 'Tanggal',
+    time: 'Waktu',
+    boolean: 'Boolean',
+    code: 'Kode',
+    coordinate: 'Koordinat',
+    geo: 'Geospasial',
+    taxon: 'Takson',
+    file: 'File',
+    entity: 'Entitas',
+  },
   record: {
     ancestorNotFound: 'Node leluhur tidak ditemukan di catatan',
     keyDuplicate: 'Kunci catatan duplikat',
@@ -585,5 +568,19 @@ $t(common.appNameFull)
         minNotReached: 'Node {{nodeDefName}} harus berjumlah lebih dari atau sama dengan {{minCount}}',
       },
     },
+  },
+  sidebar: {
+    collapse: 'Ciutkan menu',
+    expand: 'Perluas menu',
+    logout: 'Keluar',
+    navigation: 'Navigasi utama',
+  },
+  surveyDefsLoader: {
+    requireSurveyPublish: 'Bagian ini hanya tersedia jika survei sudah diterbitkan',
+  },
+  urls: {
+    openforisWebsite: 'https://www.openforis.org',
+    openforisArenaWebsite: '$t(urls.openforisWebsite)/arena',
+    supportForum: 'https://openforis.support',
   },
 }

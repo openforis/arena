@@ -1,10 +1,5 @@
 export default {
-  header: '分類体系',
-  createTaxonomy: {
-    dialogTitle: '新しい分類体系',
-  },
   cantBeDeleted: `$t(common.cantBeDeletedUsedItem, {'item': '分類体系'})`,
-  confirmDelete: '分類体系{{taxonomyName}}を削除しますか？\n$t(common.cantUndoWarning)',
   cloneFromAnotherSurvey: {
     title: '別の調査から分類体系を複製',
     sourceSurvey: '複製元の調査',
@@ -14,6 +9,10 @@ export default {
     selectSurveyFirst: '先に調査を選択してください',
     loadingTaxonomies: '分類体系を読み込み中...',
     noTaxonomiesAvailable: '選択した調査に利用可能な分類体系がありません',
+  },
+  confirmDelete: '分類体系{{taxonomyName}}を削除しますか？\n$t(common.cantUndoWarning)',
+  createTaxonomy: {
+    dialogTitle: '新しい分類体系',
   },
   edit: {
     nameDuplicateNotSaved:
@@ -69,6 +68,7 @@ export default {
       vernacularNames: '一般名',
     },
   },
+  header: '分類体系',
   taxaCount: '分類群の数',
   vernacularNameLabel: '通称名ラベル',
 }

@@ -1,60 +1,4 @@
 export default {
-  loginView: {
-    title: 'ログイン',
-    subtitle: 'ようこそ！$t(common.appNameFull)を利用するには認証情報を入力してください。',
-    backToLogin: 'ログインに戻る',
-    noAccountYet: 'アカウントをお持ちでないですか？',
-    createAccount: 'アカウントを作成',
-    invitedToSurvey:
-      '調査に招待されましたか？アカウントを作成する必要はありません。招待メールのリンクを開き、手順に従ってください。',
-    or: 'または',
-    twoFactorTitle: '2段階認証',
-    verify: '確認',
-    lostYourDevice: '認証アプリを使用できませんか？',
-    yourName: 'お名前',
-    yourEmail: 'メールアドレス',
-    email: '$t(common.email)',
-    password: 'パスワード',
-    repeatPassword: 'パスワード（確認）',
-    yourNewPassword: '新しいパスワード',
-    repeatYourNewPassword: '新しいパスワード（確認）',
-    requestAccess: 'アクセスを申請する',
-    resetPassword: 'パスワードを再設定',
-    login: 'ログイン',
-    loginUsingBackupCode: 'バックアップコードを使用する',
-    forgotPassword: 'パスワードをお忘れですか？',
-    sendPasswordResetEmail: 'パスワード再設定メールを送信',
-    twoFactorBackupCode: '2FA（二段階認証）バックアップコード',
-    twoFactorToken: '確認コード',
-    twoFactorTokenDescription: `アカウントを安全に保つため、本人確認を行っています。
-
-認証アプリで生成されたコードを入力してください。`,
-  },
-  externalLogin: {
-    signInWith: '{{provider}}でサインイン',
-    continueWith: '{{provider}}で続行',
-    registeredUsersOnly: '登録済みユーザーのみ',
-    errors: {
-      providerNotAvailable:
-        'このサインイン方法は現在利用できません。後でもう一度お試しいただくか、メールアドレスとパスワードでサインインしてください。',
-      flowInvalid: 'サインインの有効期限が切れたか、別のブラウザで開始されました。もう一度お試しください。',
-      providerError: '外部プロバイダーでのサインインに失敗しました。もう一度お試しください。',
-      emailNotVerified:
-        'プロバイダーがメールアドレスを確認していないため、アカウントと照合できません。パスワードでサインインし、プロフィールからプロバイダーを連携してください。',
-      emailDomainNotAllowed: 'このメールドメインのアカウントはこのサインイン方法を使用できません。',
-      userNotFound:
-        'このメールアドレスのアカウントはありません。調査の管理者に招待を依頼するか、アクセスをリクエストしてください。',
-      userNotFoundCreateAccount:
-        'このメールアドレスのアカウントはありません。先にアカウントを作成するか、調査の管理者に招待を依頼してください。',
-      ambiguousEmail:
-        'このメールアドレスに一致するアカウントが複数あります。パスワードでサインインし、プロフィールからプロバイダーを連携してください。',
-      identityAlreadyLinked: 'このプロバイダーのアカウントは既に別のユーザーに連携されています。',
-      providerAlreadyLinked:
-        'このプロバイダーの別のアカウントが既にあなたのユーザーに連携されています。先にプロフィールから連携を解除してください。',
-      invitationInvalid: '招待が無効か、有効期限が切れています。調査の管理者に新しい招待を依頼してください。',
-      invalidTwoFactorCode: '確認コードが無効です。',
-    },
-  },
   accessRequestView: {
     whatHappensNext: 'この後の流れ',
     alreadyHaveAnAccount: 'すでにアカウントをお持ちですか？',
@@ -104,6 +48,91 @@ $t(guest:accessRequestView.whitelistSenderSuggestion)
     templateNotSelected: '未選択（最初から作成）',
     title: 'アクセスを申請する',
     whitelistSenderSuggestion: `迷惑メールフォルダに入っていた場合は、今後のメールが確実に受信トレイに届くよう、**{{senderEmail}}**を連絡先に追加するか、安全な送信者としてマークしてください。`,
+  },
+  externalLogin: {
+    signInWith: '{{provider}}でサインイン',
+    continueWith: '{{provider}}で続行',
+    registeredUsersOnly: '登録済みユーザーのみ',
+    errors: {
+      providerNotAvailable:
+        'このサインイン方法は現在利用できません。後でもう一度お試しいただくか、メールアドレスとパスワードでサインインしてください。',
+      flowInvalid: 'サインインの有効期限が切れたか、別のブラウザで開始されました。もう一度お試しください。',
+      providerError: '外部プロバイダーでのサインインに失敗しました。もう一度お試しください。',
+      emailNotVerified:
+        'プロバイダーがメールアドレスを確認していないため、アカウントと照合できません。パスワードでサインインし、プロフィールからプロバイダーを連携してください。',
+      emailDomainNotAllowed: 'このメールドメインのアカウントはこのサインイン方法を使用できません。',
+      userNotFound:
+        'このメールアドレスのアカウントはありません。調査の管理者に招待を依頼するか、アクセスをリクエストしてください。',
+      userNotFoundCreateAccount:
+        'このメールアドレスのアカウントはありません。先にアカウントを作成するか、調査の管理者に招待を依頼してください。',
+      ambiguousEmail:
+        'このメールアドレスに一致するアカウントが複数あります。パスワードでサインインし、プロフィールからプロバイダーを連携してください。',
+      identityAlreadyLinked: 'このプロバイダーのアカウントは既に別のユーザーに連携されています。',
+      providerAlreadyLinked:
+        'このプロバイダーの別のアカウントが既にあなたのユーザーに連携されています。先にプロフィールから連携を解除してください。',
+      invitationInvalid: '招待が無効か、有効期限が切れています。調査の管理者に新しい招待を依頼してください。',
+      invalidTwoFactorCode: '確認コードが無効です。',
+    },
+  },
+  footer: {
+    website: '$t(common.appName)について',
+    userManual: 'ユーザーマニュアル',
+    supportForum: 'サポートフォーラム',
+    version: 'バージョン {{version}}',
+  },
+  forgotPasswordView: {
+    title: 'パスワードの再設定',
+    description: 'アカウントのメールアドレスを入力してください。新しいパスワードを設定するためのリンクをお送りします。',
+    emailSent: `{{email}}のアカウントが存在する場合、パスワードを再設定するためのリンクを記載したメールが届きます。
+
+迷惑メールフォルダもご確認ください。`,
+  },
+  loginView: {
+    title: 'ログイン',
+    subtitle: 'ようこそ！$t(common.appNameFull)を利用するには認証情報を入力してください。',
+    backToLogin: 'ログインに戻る',
+    noAccountYet: 'アカウントをお持ちでないですか？',
+    createAccount: 'アカウントを作成',
+    invitedToSurvey:
+      '調査に招待されましたか？アカウントを作成する必要はありません。招待メールのリンクを開き、手順に従ってください。',
+    or: 'または',
+    twoFactorTitle: '2段階認証',
+    verify: '確認',
+    lostYourDevice: '認証アプリを使用できませんか？',
+    yourName: 'お名前',
+    yourEmail: 'メールアドレス',
+    email: '$t(common.email)',
+    password: 'パスワード',
+    repeatPassword: 'パスワード（確認）',
+    yourNewPassword: '新しいパスワード',
+    repeatYourNewPassword: '新しいパスワード（確認）',
+    requestAccess: 'アクセスを申請する',
+    resetPassword: 'パスワードを再設定',
+    login: 'ログイン',
+    loginUsingBackupCode: 'バックアップコードを使用する',
+    forgotPassword: 'パスワードをお忘れですか？',
+    sendPasswordResetEmail: 'パスワード再設定メールを送信',
+    twoFactorBackupCode: '2FA（二段階認証）バックアップコード',
+    twoFactorToken: '確認コード',
+    twoFactorTokenDescription: `アカウントを安全に保つため、本人確認を行っています。
+
+認証アプリで生成されたコードを入力してください。`,
+  },
+  pitch: {
+    default: {
+      title: '現地データを、収集から分析まで。',
+      description:
+        '多言語フォームの設計、複数サイクルのインベントリ管理、データ品質の検証、統合されたRStudioによる結果の分析が可能です。',
+    },
+    accessRequest: {
+      title: '$t(common.appName)で最初の調査を始めましょう。',
+    },
+    tags: {
+      forestInventories: '森林インベントリ',
+      questionnaires: 'アンケート',
+      multiCycle: '複数サイクル',
+      statisticalAnalysis: '統計分析',
+    },
   },
   registrationView: {
     title: 'アカウントを作成',
@@ -159,34 +188,5 @@ $t(guest:accessRequestView.whitelistSenderSuggestion)
     completeRegistration: '登録を完了',
     completeRegistrationWith: '{{provider}}で登録を完了',
     definePassword: 'パスワードを設定',
-  },
-  forgotPasswordView: {
-    title: 'パスワードの再設定',
-    description: 'アカウントのメールアドレスを入力してください。新しいパスワードを設定するためのリンクをお送りします。',
-    emailSent: `{{email}}のアカウントが存在する場合、パスワードを再設定するためのリンクを記載したメールが届きます。
-
-迷惑メールフォルダもご確認ください。`,
-  },
-  pitch: {
-    default: {
-      title: '現地データを、収集から分析まで。',
-      description:
-        '多言語フォームの設計、複数サイクルのインベントリ管理、データ品質の検証、統合されたRStudioによる結果の分析が可能です。',
-    },
-    accessRequest: {
-      title: '$t(common.appName)で最初の調査を始めましょう。',
-    },
-    tags: {
-      forestInventories: '森林インベントリ',
-      questionnaires: 'アンケート',
-      multiCycle: '複数サイクル',
-      statisticalAnalysis: '統計分析',
-    },
-  },
-  footer: {
-    website: '$t(common.appName)について',
-    userManual: 'ユーザーマニュアル',
-    supportForum: 'サポートフォーラム',
-    version: 'バージョン {{version}}',
   },
 }

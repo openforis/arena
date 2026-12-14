@@ -5,31 +5,6 @@ import {
 } from '@core/survey/category'
 
 export default {
-  categoryList: {
-    batchImport: 'Grupni uvoz kategorija (iz ZIP-a)',
-    batchImportCompleteSuccessfully: `Uspješno uvezeno kategorija: {{importedCategories}}
-Novih: {{insertedCategories}}
-Ažuriranih: {{updatedCategories}}`,
-    cloneFromAnotherSurvey: {
-      title: 'Kloniraj kategoriju iz drugog istraživanja',
-      sourceSurvey: 'Izvorno istraživanje',
-      sourceCategory: 'Izvorna kategorija',
-      loadingSurveys: 'Učitavanje istraživanja...',
-      noSurveysAvailable: 'Nema dostupnih istraživanja',
-      selectSurveyFirst: 'Prvo izaberite istraživanje',
-      loadingCategories: 'Učitavanje kategorija...',
-      noCategoriesAvailable: 'U izabranom istraživanju nema dostupnih kategorija',
-    },
-    itemsCount: 'Broj stavki',
-    structure: 'Struktura',
-    types: {
-      flat: 'Ravna',
-      hierarchical: 'Hijerarhijska',
-      reportingData: 'Podaci za izvještavanje',
-      geoPackage: 'GeoPackage',
-      samplingPointData: 'Podaci o tačkama uzorka',
-    },
-  },
   categoryEdit: {
     importTemplate: {
       templateTypeInfo:
@@ -151,6 +126,31 @@ Stavkama će biti dodato dodatno svojstvo '${locationItemExtraDefName}'.`,
 - rezultati će biti objedinjeni sa podacima o tačkama uzorka i sačuvani u kategoriji '${samplingPointDataWhispCategoryName}'
 - ako kategorija '${samplingPointDataWhispCategoryName}' već postoji, njen sadržaj biće zamijenjen
 - analiza se izvršava u pozadini i može trajati nekoliko minuta, u zavisnosti od broja tačaka uzorka`,
+    },
+  },
+  categoryList: {
+    batchImport: 'Grupni uvoz kategorija (iz ZIP-a)',
+    batchImportCompleteSuccessfully: `Uspješno uvezeno kategorija: {{importedCategories}}
+Novih: {{insertedCategories}}
+Ažuriranih: {{updatedCategories}}`,
+    cloneFromAnotherSurvey: {
+      title: 'Kloniraj kategoriju iz drugog istraživanja',
+      sourceSurvey: 'Izvorno istraživanje',
+      sourceCategory: 'Izvorna kategorija',
+      loadingSurveys: 'Učitavanje istraživanja...',
+      noSurveysAvailable: 'Nema dostupnih istraživanja',
+      selectSurveyFirst: 'Prvo izaberite istraživanje',
+      loadingCategories: 'Učitavanje kategorija...',
+      noCategoriesAvailable: 'U izabranom istraživanju nema dostupnih kategorija',
+    },
+    itemsCount: 'Broj stavki',
+    structure: 'Struktura',
+    types: {
+      flat: 'Ravna',
+      hierarchical: 'Hijerarhijska',
+      reportingData: 'Podaci za izvještavanje',
+      geoPackage: 'GeoPackage',
+      samplingPointData: 'Podaci o tačkama uzorka',
     },
   },
 }

@@ -1,43 +1,4 @@
 export default {
-  itemImages: {
-    title: 'Зургууд',
-    add: 'Зураг нэмэх',
-    addHint: 'Зураг дарж, чирж оруулах эсвэл буулгана уу (JPEG, PNG эсвэл WebP). Илгээхээс өмнө автоматаар багасгана.',
-    caption: 'Тайлбар',
-    credit: 'Зохиогч',
-    creditPlaceholder: 'Гэрэл зурагчин, лиценз...',
-    delete: 'Зураг устгах',
-    deleteConfirm: 'Энэ зургийг устгах уу?',
-    download: 'Зураг татах',
-    enlarge: 'Томруулахын тулд дарна уу',
-    errors: {
-      formatNotSupported: 'Формат дэмжигдэхгүй: JPEG, PNG эсвэл WebP ашиглана уу (HEIC зургийг эхлээд хөрвүүлнэ үү)',
-      maxCountReached: 'Зургийн дээд тоонд хүрсэн ({{maxCount}})',
-      originalTooBig: 'Файл хэт том байна ({{size}}): дээд хэмжээ {{maxSize}}',
-      readError: 'Зургийг уншиж чадсангүй',
-    },
-    maxCount: 'Нэг зүйлд ногдох дээд зураг',
-    pictureType: 'Зургийн төрөл',
-    pictureTypes: {
-      wholePlant: 'Мод / ургамал бүтнээр',
-      leaf: 'Навч',
-      bark: 'Холтос',
-      flower: 'Цэцэг',
-      fruit: 'Жимс',
-      seed: 'Үр',
-      general: 'Ерөнхий',
-      detail: 'Дэлгэрэнгүй',
-      other: 'Бусад',
-    },
-    quality: 'Зургийн чанар',
-    qualities: {
-      standard: 'Стандарт (1280 px, ~200 KB)',
-      compact: 'Авсаархан (800 px, ~80 KB)',
-    },
-    settingsTitle: 'Зүйлсийн зураг',
-    uploading: 'Зураг илгээж байна...',
-    viewerTitle: '{{item}}-ийн зургууд',
-  },
   common: {
     active: 'Идэвхтэй',
     add: 'Нэмэх',
@@ -305,76 +266,6 @@ export default {
       visibleColumns: 'Харагдах баганууд',
     },
   },
-  confirm: {
-    strongConfirmInputLabel: 'Батлахын тулд дараах текстийг бичнэ үү: **{{strongConfirmRequiredText}}**',
-  },
-  dropzone: {
-    acceptedFilesMessage:
-      '(Зөвхөн {{acceptedExtensions}} өргөтгөлтэй, хамгийн ихдээ {{maxSize}} хэмжээтэй файлуудыг хүлээн авна)',
-    error: {
-      fileNotValid: 'Сонгосон файл хүчингүй байна',
-      fileTooBig: 'Сонгосон файл хэт том байна',
-      invalidFileExtension: 'Хүчингүй файлын өргөтгөл: {{extension}}',
-    },
-    message: 'Файлыг энд чирж оруулах, эсвэл сонгохын тулд дарна уу',
-    selectedFile: 'Сонгогдсон файл',
-    selectedFile_other: 'Сонгогдсон файлууд',
-  },
-  error: {
-    pageNotFound: 'Хуудас олдсонгүй',
-  },
-  geo: {
-    area: 'Талбай',
-    vertices: 'Оройнууд',
-    perimeter: 'Периметр',
-  },
-  files: {
-    header: 'Файлууд',
-    missing: ' Дутуу файлууд: {{count}}',
-    totalSize: 'Нийт хэмжээ: {{size}}',
-    fileName: 'Файлын нэр',
-    fileSize: 'Файлын хэмжээ',
-  },
-  sidebar: {
-    collapse: 'Цэсийг хураах',
-    expand: 'Цэсийг дэлгэх',
-    logout: 'Гарах',
-    navigation: 'Үндсэн навигаци',
-  },
-  header: {
-    theme: {
-      label: 'Загвар',
-      light: 'Цайвар',
-      dark: 'Бараан',
-      system: 'Системийн тохиргоо',
-    },
-    myProfile: 'Миний профайл',
-    qrCodeLoginDialog: {
-      title: 'Arena Mobile-д QR код ашиглан нэвтрэх',
-      instructions: `1. Гар утсан дээрээ **Arena Mobile** аппыг нээнэ үү
-2. **Тохиргоо** цэс рүү орно уу
-3. **Серверт холбогдох**-ыг сонгоно уу
-4. **QR кодоор нэвтрэх**-ийг дарна уу
-5. Энэ дэлгэц дээр харагдаж буй QR кодыг уншуулна уу`,
-      success: 'Амжилттай нэвтэрлээ!',
-      error: 'QR код үүсгэхэд алдаа гарлаа: {{error}}',
-    },
-  },
-  nodeDefsTypes: {
-    integer: 'Бүхэл тоо',
-    decimal: 'Бутархай тоо',
-    text: 'Текст',
-    date: 'Огноо',
-    time: 'Цаг',
-    boolean: 'Боол',
-    code: 'Код',
-    coordinate: 'Координат',
-    geo: 'Газарзүйн',
-    taxon: 'Таксон',
-    file: 'Файл',
-    entity: 'Объект',
-  },
-  // ====== App modules and views
   appModules: {
     home: 'Нүүр хуудас',
     landing: 'Тавтай морил',
@@ -453,76 +344,26 @@ export default {
     privacyPolicy: 'Нууцлалын бодлого',
     userManual: 'Хэрэглэгчийн гарын авлага',
   },
-  itemsTable: {
-    unused: 'Ашиглагдаагүй',
-    noItemsAdded: 'Элемент нэмэгдээгүй',
-    selectedItemsCount: '{{count}} элемент сонгогдсон',
-    selectedItemsCount_other: '{{count}} элемент сонгогдсон',
-  },
-  helpView: {
-    about: {
-      text: `
-Тухай
-========
-
-$t(common.appNameFull)
---------
- 
- * Хөгжүүлсэн: $t(links.openforis)
- * Хувилбар: {{version}}
- * Вэбсайт: $t(links.openforisArenaWebsite)
- * Arena видео хичээлүүд FAO elearning Академид: $t(links.arenaVideoTutorialsInFaoElearningAcademy)
- * Arena видео хичээлүүд YouTube-д: $t(links.arenaVideoTutorialsInYouTube)
- * Дэмжлэгийн форум: $t(links.supportForum)
- * Arena GitHub-д: $t(links.arenaInGitHub)
- * Arena R Скриптүүд GitHub-д: $t(links.arenaRScriptsInGitHub)
-`,
-    },
-    changelog: {
-      title: '$t(appModules.changelog)',
-    },
-  },
-  // ====== Survey views
-  languagesEditor: {
-    languages: 'Хэл(нүүд)',
-  },
-  importTemplate: {
-    download: 'Татах',
-    fileFormat: 'Файлын формат',
-    fileFormatInfo: 'Загварын хүснэгтийн формат: CSV (таслалаар тусгаарласан текст файл) эсвэл Excel (.xlsx).',
-    fileFormats: {
-      csv: 'CSV',
-      xlsx: 'Excel',
-    },
-    templateType: 'Загвар',
-    withImages: 'Зураг оруулах',
-    withImagesInfo:
-      'Хүснэгт болон зургийн хавтас бүхий ZIP файл татна: хүснэгтэд зургийн баганууд (файлын нэр, зургийн төрөл, тайлбар, зохиогч) болон жишээ зургууд орно.',
-  },
-  urls: {
-    openforisWebsite: 'https://www.openforis.org',
-    openforisArenaWebsite: '$t(urls.openforisWebsite)/arena',
-    supportForum: 'https://openforis.support',
-  },
-  links: {
-    openforis: '<a href="$t(urls.openforisWebsite)" target="_blank" rel="noopener noreferrer">$t(common.openForis)</a>',
-    openforisArenaWebsite:
-      '<a href="$t(urls.openforisArenaWebsite)" target="_blank" rel="noopener noreferrer">$t(urls.openforisArenaWebsite)</a>',
-    supportForum: '<a href="$t(urls.supportForum)" target="_blank" rel="noopener noreferrer">$t(urls.supportForum)</a>',
-    arenaVideoTutorialsInFaoElearningAcademy:
-      '<a href="https://elearning.fao.org/course/view.php?id=1455" target="_blank" rel="noopener noreferrer">FAO elearning Academy</a>',
-    arenaVideoTutorialsInYouTube:
-      '<a href="https://www.youtube.com/playlist?list=PL0Rrgop7D4QAWSJMtRQojzKuhF4vPS6Rs" target="_blank" rel="noopener noreferrer">YouTube</a>',
-    arenaInGitHub:
-      '<a href="https://github.com/openforis/arena" target="_blank" rel="noopener noreferrer">https://github.com/openforis/arena</a>',
-    arenaRScriptsInGitHub:
-      '<a href="https://github.com/openforis/arena-r" target="_blank" rel="noopener noreferrer">https://github.com/openforis/arena-r</a>',
-  },
-  surveyDefsLoader: {
-    requireSurveyPublish: 'Энэ хэсэг нь зөвхөн судалгаа нийтлэгдсэн үед л боломжтой.',
+  confirm: {
+    strongConfirmInputLabel: 'Батлахын тулд дараах текстийг бичнэ үү: **{{strongConfirmRequiredText}}**',
   },
   designerView: {
     formPreview: 'Маягтын урьдчилан харах',
+  },
+  dropzone: {
+    acceptedFilesMessage:
+      '(Зөвхөн {{acceptedExtensions}} өргөтгөлтэй, хамгийн ихдээ {{maxSize}} хэмжээтэй файлуудыг хүлээн авна)',
+    error: {
+      fileNotValid: 'Сонгосон файл хүчингүй байна',
+      fileTooBig: 'Сонгосон файл хэт том байна',
+      invalidFileExtension: 'Хүчингүй файлын өргөтгөл: {{extension}}',
+    },
+    message: 'Файлыг энд чирж оруулах, эсвэл сонгохын тулд дарна уу',
+    selectedFile: 'Сонгогдсон файл',
+    selectedFile_other: 'Сонгогдсон файлууд',
+  },
+  error: {
+    pageNotFound: 'Хуудас олдсонгүй',
   },
   expression: {
     areaOfInterestNotFound:
@@ -543,7 +384,6 @@ $t(common.appNameFull)
       'Илэрхийллийг дэмжихгүй: бичиглэлийг шалгана уу (жишээ нь, хоёр утгын хооронд оператор дутуу байж болно)',
     undefinedFunction: 'Тодорхойгүй функц: {{name}}',
   },
-  // ====== Help views
   extraProp: {
     label: 'Нэмэлт талбар',
     label_other: 'Нэмэлт',
@@ -569,6 +409,149 @@ $t(common.appNameFull)
     name: 'Шинж чанар {{position}} нэр',
     value: 'Утга',
   },
+  files: {
+    header: 'Файлууд',
+    missing: ' Дутуу файлууд: {{count}}',
+    totalSize: 'Нийт хэмжээ: {{size}}',
+    fileName: 'Файлын нэр',
+    fileSize: 'Файлын хэмжээ',
+  },
+  geo: {
+    area: 'Талбай',
+    vertices: 'Оройнууд',
+    perimeter: 'Периметр',
+  },
+  header: {
+    theme: {
+      label: 'Загвар',
+      light: 'Цайвар',
+      dark: 'Бараан',
+      system: 'Системийн тохиргоо',
+    },
+    myProfile: 'Миний профайл',
+    qrCodeLoginDialog: {
+      title: 'Arena Mobile-д QR код ашиглан нэвтрэх',
+      instructions: `1. Гар утсан дээрээ **Arena Mobile** аппыг нээнэ үү
+2. **Тохиргоо** цэс рүү орно уу
+3. **Серверт холбогдох**-ыг сонгоно уу
+4. **QR кодоор нэвтрэх**-ийг дарна уу
+5. Энэ дэлгэц дээр харагдаж буй QR кодыг уншуулна уу`,
+      success: 'Амжилттай нэвтэрлээ!',
+      error: 'QR код үүсгэхэд алдаа гарлаа: {{error}}',
+    },
+  },
+  helpView: {
+    about: {
+      text: `
+Тухай
+========
+
+$t(common.appNameFull)
+--------
+ 
+ * Хөгжүүлсэн: $t(links.openforis)
+ * Хувилбар: {{version}}
+ * Вэбсайт: $t(links.openforisArenaWebsite)
+ * Arena видео хичээлүүд FAO elearning Академид: $t(links.arenaVideoTutorialsInFaoElearningAcademy)
+ * Arena видео хичээлүүд YouTube-д: $t(links.arenaVideoTutorialsInYouTube)
+ * Дэмжлэгийн форум: $t(links.supportForum)
+ * Arena GitHub-д: $t(links.arenaInGitHub)
+ * Arena R Скриптүүд GitHub-д: $t(links.arenaRScriptsInGitHub)
+`,
+    },
+    changelog: {
+      title: '$t(appModules.changelog)',
+    },
+  },
+  importTemplate: {
+    download: 'Татах',
+    fileFormat: 'Файлын формат',
+    fileFormatInfo: 'Загварын хүснэгтийн формат: CSV (таслалаар тусгаарласан текст файл) эсвэл Excel (.xlsx).',
+    fileFormats: {
+      csv: 'CSV',
+      xlsx: 'Excel',
+    },
+    templateType: 'Загвар',
+    withImages: 'Зураг оруулах',
+    withImagesInfo:
+      'Хүснэгт болон зургийн хавтас бүхий ZIP файл татна: хүснэгтэд зургийн баганууд (файлын нэр, зургийн төрөл, тайлбар, зохиогч) болон жишээ зургууд орно.',
+  },
+  itemImages: {
+    title: 'Зургууд',
+    add: 'Зураг нэмэх',
+    addHint: 'Зураг дарж, чирж оруулах эсвэл буулгана уу (JPEG, PNG эсвэл WebP). Илгээхээс өмнө автоматаар багасгана.',
+    caption: 'Тайлбар',
+    credit: 'Зохиогч',
+    creditPlaceholder: 'Гэрэл зурагчин, лиценз...',
+    delete: 'Зураг устгах',
+    deleteConfirm: 'Энэ зургийг устгах уу?',
+    download: 'Зураг татах',
+    enlarge: 'Томруулахын тулд дарна уу',
+    errors: {
+      formatNotSupported: 'Формат дэмжигдэхгүй: JPEG, PNG эсвэл WebP ашиглана уу (HEIC зургийг эхлээд хөрвүүлнэ үү)',
+      maxCountReached: 'Зургийн дээд тоонд хүрсэн ({{maxCount}})',
+      originalTooBig: 'Файл хэт том байна ({{size}}): дээд хэмжээ {{maxSize}}',
+      readError: 'Зургийг уншиж чадсангүй',
+    },
+    maxCount: 'Нэг зүйлд ногдох дээд зураг',
+    pictureType: 'Зургийн төрөл',
+    pictureTypes: {
+      wholePlant: 'Мод / ургамал бүтнээр',
+      leaf: 'Навч',
+      bark: 'Холтос',
+      flower: 'Цэцэг',
+      fruit: 'Жимс',
+      seed: 'Үр',
+      general: 'Ерөнхий',
+      detail: 'Дэлгэрэнгүй',
+      other: 'Бусад',
+    },
+    quality: 'Зургийн чанар',
+    qualities: {
+      standard: 'Стандарт (1280 px, ~200 KB)',
+      compact: 'Авсаархан (800 px, ~80 KB)',
+    },
+    settingsTitle: 'Зүйлсийн зураг',
+    uploading: 'Зураг илгээж байна...',
+    viewerTitle: '{{item}}-ийн зургууд',
+  },
+  itemsTable: {
+    unused: 'Ашиглагдаагүй',
+    noItemsAdded: 'Элемент нэмэгдээгүй',
+    selectedItemsCount: '{{count}} элемент сонгогдсон',
+    selectedItemsCount_other: '{{count}} элемент сонгогдсон',
+  },
+  languagesEditor: {
+    languages: 'Хэл(нүүд)',
+  },
+  links: {
+    openforis: '<a href="$t(urls.openforisWebsite)" target="_blank" rel="noopener noreferrer">$t(common.openForis)</a>',
+    openforisArenaWebsite:
+      '<a href="$t(urls.openforisArenaWebsite)" target="_blank" rel="noopener noreferrer">$t(urls.openforisArenaWebsite)</a>',
+    supportForum: '<a href="$t(urls.supportForum)" target="_blank" rel="noopener noreferrer">$t(urls.supportForum)</a>',
+    arenaVideoTutorialsInFaoElearningAcademy:
+      '<a href="https://elearning.fao.org/course/view.php?id=1455" target="_blank" rel="noopener noreferrer">FAO elearning Academy</a>',
+    arenaVideoTutorialsInYouTube:
+      '<a href="https://www.youtube.com/playlist?list=PL0Rrgop7D4QAWSJMtRQojzKuhF4vPS6Rs" target="_blank" rel="noopener noreferrer">YouTube</a>',
+    arenaInGitHub:
+      '<a href="https://github.com/openforis/arena" target="_blank" rel="noopener noreferrer">https://github.com/openforis/arena</a>',
+    arenaRScriptsInGitHub:
+      '<a href="https://github.com/openforis/arena-r" target="_blank" rel="noopener noreferrer">https://github.com/openforis/arena-r</a>',
+  },
+  nodeDefsTypes: {
+    integer: 'Бүхэл тоо',
+    decimal: 'Бутархай тоо',
+    text: 'Текст',
+    date: 'Огноо',
+    time: 'Цаг',
+    boolean: 'Боол',
+    code: 'Код',
+    coordinate: 'Координат',
+    geo: 'Газарзүйн',
+    taxon: 'Таксон',
+    file: 'Файл',
+    entity: 'Объект',
+  },
   record: {
     ancestorNotFound: 'Бичлэгт дээд зангилаа олдсонгүй',
     keyDuplicate: 'Бичлэгийн түлхүүр давхцсан',
@@ -591,5 +574,19 @@ $t(common.appNameFull)
         minNotReached: '{{nodeDefName}} зангилаа нь {{minCount}}-ээс их эсвэл тэнцүү байх ёстой',
       },
     },
+  },
+  sidebar: {
+    collapse: 'Цэсийг хураах',
+    expand: 'Цэсийг дэлгэх',
+    logout: 'Гарах',
+    navigation: 'Үндсэн навигаци',
+  },
+  surveyDefsLoader: {
+    requireSurveyPublish: 'Энэ хэсэг нь зөвхөн судалгаа нийтлэгдсэн үед л боломжтой.',
+  },
+  urls: {
+    openforisWebsite: 'https://www.openforis.org',
+    openforisArenaWebsite: '$t(urls.openforisWebsite)/arena',
+    supportForum: 'https://openforis.support',
   },
 }

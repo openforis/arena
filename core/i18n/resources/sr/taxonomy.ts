@@ -1,10 +1,5 @@
 export default {
-  header: 'Taksonomija',
-  createTaxonomy: {
-    dialogTitle: 'Nova taksonomija',
-  },
   cantBeDeleted: `$t(common.cantBeDeletedUsedItem, {'item': 'taksonomija'})`,
-  confirmDelete: 'Obrisati taksonomiju {{taxonomyName}}?\n$t(common.cantUndoWarning)',
   cloneFromAnotherSurvey: {
     title: 'Kloniraj taksonomiju iz drugog istraživanja',
     sourceSurvey: 'Izvorno istraživanje',
@@ -14,6 +9,10 @@ export default {
     selectSurveyFirst: 'Prvo izaberite istraživanje',
     loadingTaxonomies: 'Učitavanje taksonomija...',
     noTaxonomiesAvailable: 'U izabranom istraživanju nema dostupnih taksonomija',
+  },
+  confirmDelete: 'Obrisati taksonomiju {{taxonomyName}}?\n$t(common.cantUndoWarning)',
+  createTaxonomy: {
+    dialogTitle: 'Nova taksonomija',
   },
   edit: {
     nameDuplicateNotSaved:
@@ -70,6 +69,7 @@ export default {
       vernacularNames: 'Narodni nazivi',
     },
   },
+  header: 'Taksonomija',
   taxaCount: 'Broj taksona',
   vernacularNameLabel: 'Oznaka narodnog naziva',
 }

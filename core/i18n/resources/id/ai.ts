@@ -1,22 +1,33 @@
 export default {
-  expression: {
-    title: 'Buat ekspresi dari deskripsi',
-    hint: 'Jelaskan dengan bahasa sehari-hari apa yang harus dilakukan ekspresi. AI akan menerjemahkannya ke sintaksis Arena. Tekan Ctrl+Enter untuk membuat.',
-    placeholder: 'mis. tinggi pohon harus lebih besar dari 0 dan kurang dari 200',
-
-    generate: 'Buat',
-    generating: 'Membuat…',
-    use: 'Gunakan ekspresi ini',
-    useAnyway: 'Tetap gunakan',
-    tryAgain: 'Coba deskripsi lain',
-    parseError:
-      'Ekspresi yang dibuat tidak dapat diurai dengan benar: {{message}}. Anda tetap dapat menerapkannya dan menyuntingnya secara manual, atau coba ubah susunan kalimatnya.',
-
-    explain: {
-      title: 'Jelaskan ekspresi ini',
-      thinking: 'Meminta AI untuk menjelaskan ekspresi ini…',
-      error: 'Gagal mengambil penjelasan: {{message}}',
-      timeout: 'AI terlalu lama merespons. Silakan coba lagi.',
+  activityLog: {
+    title: 'Ringkasan log aktivitas',
+    summarizeButton: 'Ringkas',
+    thinking: 'Mengumpulkan peristiwa dan meminta AI untuk meringkas…',
+    error: 'Gagal mengambil ringkasan: {{message}}',
+  },
+  analysis: {
+    area: 'Analisis',
+    empty:
+      'Tanyakan tentang data survei: misalnya, "Rata-rata tinggi pohon per plot". Saya mengusulkan kueri yang dapat Anda buka di Penjelajah.',
+    mapLayerCard: {
+      title: 'Lapisan peta {{label}}',
+      titleLocation: 'Lokasi peta',
+      search: 'Cari: {{text}}',
+      showOnMap: 'Tampilkan di peta',
+      missing: 'Lapisan ini sudah tidak tersedia.',
+      noPermission: 'Anda tidak dapat membuka peta survei ini.',
+    },
+    queryCard: {
+      title: 'Kueri {{queryId}}',
+      columns: 'Kolom',
+      filter: 'Filter',
+      openInExplorer: 'Buka di Penjelajah',
+      showAsChart: 'Tampilkan sebagai grafik',
+      missing: 'Kueri ini sudah tidak tersedia.',
+    },
+    recordDataNotice: {
+      message: 'Percakapan ini berisi data catatan. Lanjutkan dengan server AI lokal, atau mulai percakapan baru.',
+      newConversation: 'Percakapan baru',
     },
   },
   batch: {
@@ -32,21 +43,44 @@ export default {
     stoppedError:
       'Dihentikan setelah {{done}} dari {{total}} permintaan AI ({{message}}). Hasil yang sudah ada tetap disimpan.',
   },
-  translation: {
-    translateButton_other: 'Terjemahkan ke {{count}} bahasa lain',
-    translateButton: 'Terjemahkan ke bahasa lain',
-
-    success_other: 'Diterjemahkan ke {{count}} bahasa. Tinjau dan simpan.',
-    success: 'Diterjemahkan. Tinjau dan simpan.',
-
-    failed: 'Terjemahan gagal: {{message}}',
-    sourceChanged: 'Teks berubah saat sedang diterjemahkan, sehingga terjemahan tidak diterapkan.',
+  cleaning: {
+    area: 'Pembersihan',
+    empty:
+      'Tanyakan kepada saya tentang kesalahan validasi atau nilai yang mencurigakan. Saya mengusulkan suntingan catatan; Anda meninjau dan menerapkannya.',
+    rowAction: {
+      askAssistant: 'Tanya asisten',
+      question: 'Mengapa nilai ini tidak valid, dan bagaimana cara memperbaikinya?',
+      busy: 'Asisten masih menjawab. Tunggu hingga selesai atau hentikan terlebih dahulu.',
+    },
+    card: {
+      empty: '(kosong)',
+      newErrors: 'Kesalahan baru di catatan ini: {{count}}',
+      applySelected: 'Terapkan yang dipilih ({{count}})',
+      retryFailed: 'Coba lagi yang gagal ({{count}})',
+      applying: 'Menerapkan… {{done}} dari {{total}}',
+      counts: 'Diterapkan: {{applied}} · Konflik: {{conflict}} · Gagal: {{failed}}',
+    },
+    badge: {
+      fixes: 'Memperbaiki kesalahan',
+      stillInvalid: 'Masih tidak valid',
+      noErrors: 'Tidak ada kesalahan',
+    },
+    result: {
+      applied: 'Diterapkan',
+      conflict: 'Tidak diterapkan: nilai telah berubah sejak diusulkan',
+      failed: 'Gagal: {{message}}',
+      skipped: 'Dilewati',
+    },
   },
-  activityLog: {
-    title: 'Ringkasan log aktivitas',
-    summarizeButton: 'Ringkas',
-    thinking: 'Mengumpulkan peristiwa dan meminta AI untuk meringkas…',
-    error: 'Gagal mengambil ringkasan: {{message}}',
+  dataLocation: {
+    cloud: 'Cloud',
+    cloudWithProvider: 'Cloud · {{provider}}',
+    orgHosted: 'Server organisasi',
+    onDevice: 'Di perangkat ini',
+    onDeviceWithEngine: 'Di perangkat ini · {{engine}}',
+    orgHostedWithEngine: 'Server organisasi · {{engine}}',
+    ariaLabel: 'Data diproses oleh: {{location}}',
+    modelTitle: '{{location}} ({{model}})',
   },
   engine: {
     unavailableTitle: 'Tidak tersedia',
@@ -77,58 +111,24 @@ export default {
       revoked: 'Izin dicabut. Arena akan bertanya lagi sebelum permintaan berikutnya.',
     },
   },
-  analysis: {
-    area: 'Analisis',
-    empty:
-      'Tanyakan tentang data survei: misalnya, "Rata-rata tinggi pohon per plot". Saya mengusulkan kueri yang dapat Anda buka di Penjelajah.',
-    mapLayerCard: {
-      title: 'Lapisan peta {{label}}',
-      titleLocation: 'Lokasi peta',
-      search: 'Cari: {{text}}',
-      showOnMap: 'Tampilkan di peta',
-      missing: 'Lapisan ini sudah tidak tersedia.',
-      noPermission: 'Anda tidak dapat membuka peta survei ini.',
-    },
-    queryCard: {
-      title: 'Kueri {{queryId}}',
-      columns: 'Kolom',
-      filter: 'Filter',
-      openInExplorer: 'Buka di Penjelajah',
-      showAsChart: 'Tampilkan sebagai grafik',
-      missing: 'Kueri ini sudah tidak tersedia.',
-    },
-    recordDataNotice: {
-      message: 'Percakapan ini berisi data catatan. Lanjutkan dengan server AI lokal, atau mulai percakapan baru.',
-      newConversation: 'Percakapan baru',
-    },
-  },
-  cleaning: {
-    area: 'Pembersihan',
-    empty:
-      'Tanyakan kepada saya tentang kesalahan validasi atau nilai yang mencurigakan. Saya mengusulkan suntingan catatan; Anda meninjau dan menerapkannya.',
-    rowAction: {
-      askAssistant: 'Tanya asisten',
-      question: 'Mengapa nilai ini tidak valid, dan bagaimana cara memperbaikinya?',
-      busy: 'Asisten masih menjawab. Tunggu hingga selesai atau hentikan terlebih dahulu.',
-    },
-    card: {
-      empty: '(kosong)',
-      newErrors: 'Kesalahan baru di catatan ini: {{count}}',
-      applySelected: 'Terapkan yang dipilih ({{count}})',
-      retryFailed: 'Coba lagi yang gagal ({{count}})',
-      applying: 'Menerapkan… {{done}} dari {{total}}',
-      counts: 'Diterapkan: {{applied}} · Konflik: {{conflict}} · Gagal: {{failed}}',
-    },
-    badge: {
-      fixes: 'Memperbaiki kesalahan',
-      stillInvalid: 'Masih tidak valid',
-      noErrors: 'Tidak ada kesalahan',
-    },
-    result: {
-      applied: 'Diterapkan',
-      conflict: 'Tidak diterapkan: nilai telah berubah sejak diusulkan',
-      failed: 'Gagal: {{message}}',
-      skipped: 'Dilewati',
+  expression: {
+    title: 'Buat ekspresi dari deskripsi',
+    hint: 'Jelaskan dengan bahasa sehari-hari apa yang harus dilakukan ekspresi. AI akan menerjemahkannya ke sintaksis Arena. Tekan Ctrl+Enter untuk membuat.',
+    placeholder: 'mis. tinggi pohon harus lebih besar dari 0 dan kurang dari 200',
+
+    generate: 'Buat',
+    generating: 'Membuat…',
+    use: 'Gunakan ekspresi ini',
+    useAnyway: 'Tetap gunakan',
+    tryAgain: 'Coba deskripsi lain',
+    parseError:
+      'Ekspresi yang dibuat tidak dapat diurai dengan benar: {{message}}. Anda tetap dapat menerapkannya dan menyuntingnya secara manual, atau coba ubah susunan kalimatnya.',
+
+    explain: {
+      title: 'Jelaskan ekspresi ini',
+      thinking: 'Meminta AI untuk menjelaskan ekspresi ini…',
+      error: 'Gagal mengambil penjelasan: {{message}}',
+      timeout: 'AI terlalu lama merespons. Silakan coba lagi.',
     },
   },
   policy: {
@@ -167,14 +167,14 @@ export default {
     },
     openPolicyTab: 'Buka kebijakan AI',
   },
-  dataLocation: {
-    cloud: 'Cloud',
-    cloudWithProvider: 'Cloud · {{provider}}',
-    orgHosted: 'Server organisasi',
-    onDevice: 'Di perangkat ini',
-    onDeviceWithEngine: 'Di perangkat ini · {{engine}}',
-    orgHostedWithEngine: 'Server organisasi · {{engine}}',
-    ariaLabel: 'Data diproses oleh: {{location}}',
-    modelTitle: '{{location}} ({{model}})',
+  translation: {
+    translateButton_other: 'Terjemahkan ke {{count}} bahasa lain',
+    translateButton: 'Terjemahkan ke bahasa lain',
+
+    success_other: 'Diterjemahkan ke {{count}} bahasa. Tinjau dan simpan.',
+    success: 'Diterjemahkan. Tinjau dan simpan.',
+
+    failed: 'Terjemahan gagal: {{message}}',
+    sourceChanged: 'Teks berubah saat sedang diterjemahkan, sehingga terjemahan tidak diterapkan.',
   },
 }

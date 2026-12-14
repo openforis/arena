@@ -1,23 +1,34 @@
 export default {
-  introSteps: {
-    exportFile: "Exportez le formulaire sans données depuis l'autre serveur Arena (par ex. Dev ou QA)",
-    selectFile:
-      'Sélectionnez le fichier exporté (.zip) : il est comparé avec ce formulaire et les différences sont affichées',
-    applyChanges:
-      'Vérifiez les différences et appliquez les modifications sélectionnées à ce formulaire (les suppressions ne sont jamais sélectionnées par défaut)',
-    publish:
-      'Les modifications sont enregistrées en brouillon : testez le formulaire et publiez-le pour les rendre effectives',
-  },
+  apply: 'Appliquer les modifications sélectionnées ({{count}})',
+  applyCompleted:
+    'Modifications appliquées : {{applied}}, ignorées : {{skipped}}. Publiez le formulaire pour les rendre effectives.',
+  applyConfirm: `Appliquer {{count}} modifications sélectionnées à ce formulaire ?
+Les modifications sont enregistrées en brouillon : elles n'atteindront les enregistrements qu'à la publication du formulaire.`,
+  applyConfirmWithDeletions:
+    "Appliquer {{count}} modifications sélectionnées à ce formulaire ?\n\n**{{deletionsCount}} d'entre elles suppriment des éléments de ce formulaire** (éléments absents du formulaire comparé) :\n\n{{- deletions}}\n\n$t(common.cantUndoWarning)",
+  applyConfirmWithDeletionsHeader: 'Confirmer les suppressions',
+  applyWithDeletions: 'Appliquer et supprimer',
+  categoryRemoval: 'Supprimer les éléments (et niveaux) présents uniquement dans ce formulaire',
+  changes: 'Modifications',
+  compareWithSurvey: 'Ou comparez avec un autre formulaire de ce serveur :',
+  confirmSurveyName: 'Saisissez le nom de ce formulaire pour confirmer :',
+  counts:
+    '{{added}} uniquement dans le formulaire comparé, {{changed}} modifiés, {{removed}} uniquement dans ce formulaire',
+  cycle: 'cycle {{cycle}}',
+  deletionOfItemsOf: 'éléments uniquement dans ce formulaire de **{{name}}**',
+  dependsOn: 'Appliqué avec :',
+  emptyValue: '(vide)',
   fileTooLarge:
     'Le fichier sélectionné est trop volumineux (max {{maxSize}} Mo) : exportez le formulaire sans données, les enregistrements et leurs fichiers ne sont pas nécessaires pour comparer des formulaires',
-  selectNewSource: 'Sélectionner une nouvelle source',
-  selectNewSourceInfo:
-    'Abandonner cette comparaison et sélectionner un autre fichier de formulaire ou un autre formulaire',
-  refreshComparison: 'Actualiser la comparaison',
-  refreshComparisonInfo:
-    "Comparer à nouveau le même fichier avec la version actuelle de ce formulaire (par ex. après l'avoir modifié)",
-  sourceSurvey: 'Formulaire comparé : {{name}}',
-  compareWithSurvey: 'Ou comparez avec un autre formulaire de ce serveur :',
+  fileTypes: {
+    preloadedMapLayer: 'Couche de carte préchargée',
+    surveyDocImage: 'Image de la documentation du formulaire',
+    brandingSurveyLogo1: 'Logo du formulaire 1',
+    brandingSurveyLogo2: 'Logo du formulaire 2',
+    brandingSurveyLogo3: 'Logo du formulaire 3',
+    brandingLandingBackground: "Arrière-plan de la page d'accueil",
+    areaOfInterest: "Zone d'intérêt",
+  },
   fingerprint: {
     thisSurvey: 'Ce formulaire',
     comparedSurvey: 'Formulaire comparé',
@@ -29,51 +40,33 @@ export default {
     copy: "Copier l'empreinte complète : {{value}}",
     copied: 'Empreinte copiée dans le presse-papiers',
   },
-  identical: 'Les formulaires sont identiques',
-  counts:
-    '{{added}} uniquement dans le formulaire comparé, {{changed}} modifiés, {{removed}} uniquement dans ce formulaire',
-  surveyInfoChanged:
-    "Les informations du formulaire (langues, cycles, libellés) sont différentes : voir l'onglet « Informations du formulaire »",
-  onlyDifferences: 'Afficher uniquement les différences',
   hideLayoutOnly: 'Masquer les différences de mise en page uniquement',
-  apply: 'Appliquer les modifications sélectionnées ({{count}})',
-  applyConfirm: `Appliquer {{count}} modifications sélectionnées à ce formulaire ?
-Les modifications sont enregistrées en brouillon : elles n'atteindront les enregistrements qu'à la publication du formulaire.`,
-  willBeDeleted: 'sera supprimé',
-  removedNodeDefInfo:
-    "Cette définition de nœud n'existe que dans ce formulaire : appliquer cette modification la supprime (avec ses descendants) de ce formulaire.",
-  removedItemInfo: 'Uniquement dans ce formulaire : appliquer cette modification le supprime de ce formulaire.',
-  applyConfirmWithDeletionsHeader: 'Confirmer les suppressions',
-  applyConfirmWithDeletions:
-    "Appliquer {{count}} modifications sélectionnées à ce formulaire ?\n\n**{{deletionsCount}} d'entre elles suppriment des éléments de ce formulaire** (éléments absents du formulaire comparé) :\n\n{{- deletions}}\n\n$t(common.cantUndoWarning)",
-  applyWithDeletions: 'Appliquer et supprimer',
-  confirmSurveyName: 'Saisissez le nom de ce formulaire pour confirmer :',
-  deletionOfItemsOf: 'éléments uniquement dans ce formulaire de **{{name}}**',
-  moreDeletions: '... et {{count}} de plus',
-  applyCompleted:
-    'Modifications appliquées : {{applied}}, ignorées : {{skipped}}. Publiez le formulaire pour les rendre effectives.',
-  tabs: {
-    nodeDefs: 'Définitions de nœuds',
-    categories: 'Catégories',
-    taxonomies: 'Taxonomies',
-    surveyInfo: 'Informations du formulaire',
-    surveyFiles: 'Fichiers',
+  identical: 'Les formulaires sont identiques',
+  identicalItem: 'Aucune différence',
+  introSteps: {
+    exportFile: "Exportez le formulaire sans données depuis l'autre serveur Arena (par ex. Dev ou QA)",
+    selectFile:
+      'Sélectionnez le fichier exporté (.zip) : il est comparé avec ce formulaire et les différences sont affichées',
+    applyChanges:
+      'Vérifiez les différences et appliquez les modifications sélectionnées à ce formulaire (les suppressions ne sont jamais sélectionnées par défaut)',
+    publish:
+      'Les modifications sont enregistrées en brouillon : testez le formulaire et publiez-le pour les rendre effectives',
   },
-  status: {
-    added: 'Uniquement dans le formulaire comparé',
-    changed: 'Modifié',
-    removed: 'Uniquement dans ce formulaire',
-  },
-  statusLabel: 'État',
+  itemCode: 'Code',
+  itemsCount: 'éléments : {{added}} ajoutés, {{changed}} modifiés, {{removed}} uniquement dans ce formulaire',
+  layoutOnly: 'mise en page uniquement',
+  matchAsRename: 'Associer comme renommé',
   matchedBy: {
     uuid: 'Associé par identifiant interne',
     name: 'Associé par nom (les identifiants internes sont différents)',
     manual: 'Associé manuellement : appliqué comme un renommage',
   },
-  renameCandidate: "Il pourrait s'agir de « {{name}} » de ce formulaire, renommé",
+  moreDeletions: '... et {{count}} de plus',
+  moreItems: '... et {{count}} éléments de plus',
+  noDifferences: 'Aucune différence',
+  onlyDifferences: 'Afficher uniquement les différences',
   possibleRename: 'renommage possible',
-  matchAsRename: 'Associer comme renommé',
-  unmatch: "Annuler l'association",
+  property: 'Propriété',
   props: {
     branding: 'Image de marque',
     columnsNo: 'Colonnes',
@@ -109,34 +102,6 @@ Les modifications sont enregistrées en brouillon : elles n'atteindront les enre
     vernacularLanguageCodes: 'Langues des noms vernaculaires',
     vernacularNames: 'Noms vernaculaires',
   },
-  fileTypes: {
-    preloadedMapLayer: 'Couche de carte préchargée',
-    surveyDocImage: 'Image de la documentation du formulaire',
-    brandingSurveyLogo1: 'Logo du formulaire 1',
-    brandingSurveyLogo2: 'Logo du formulaire 2',
-    brandingSurveyLogo3: 'Logo du formulaire 3',
-    brandingLandingBackground: "Arrière-plan de la page d'accueil",
-    areaOfInterest: "Zone d'intérêt",
-  },
-  cycle: 'cycle {{cycle}}',
-  property: 'Propriété',
-  sourceValue: 'Formulaire comparé',
-  targetValue: 'Ce formulaire',
-  emptyValue: '(vide)',
-  layoutOnly: 'mise en page uniquement',
-  selectItem: 'Sélectionnez un élément pour voir les détails',
-  noDifferences: 'Aucune différence',
-  identicalItem: 'Aucune différence',
-  dependsOn: 'Appliqué avec :',
-  itemsCount: 'éléments : {{added}} ajoutés, {{changed}} modifiés, {{removed}} uniquement dans ce formulaire',
-  itemCode: 'Code',
-  taxaCount: 'taxons : {{added}} ajoutés, {{changed}} modifiés, {{removed}} uniquement dans ce formulaire',
-  taxonCode: 'Code',
-  changes: 'Modifications',
-  moreItems: '... et {{count}} éléments de plus',
-  categoryRemoval: 'Supprimer les éléments (et niveaux) présents uniquement dans ce formulaire',
-  taxonomyRemoval: 'Supprimer les taxons et noms vernaculaires présents uniquement dans ce formulaire',
-  removalSelected: 'suppression sélectionnée',
   publishedKept: '(publiés : conservés)',
   reasons: {
     categoryInUse: 'La catégorie est utilisée par des définitions de nœuds qui ne sont pas supprimées',
@@ -168,4 +133,39 @@ Les modifications sont enregistrées en brouillon : elles n'atteindront les enre
     publishedTaxaKept: 'Les taxons publiés ne peuvent pas être supprimés : ils sont conservés',
     publishedVernacularNamesKept: 'Les noms vernaculaires publiés ne peuvent pas être supprimés : ils sont conservés',
   },
+  refreshComparison: 'Actualiser la comparaison',
+  refreshComparisonInfo:
+    "Comparer à nouveau le même fichier avec la version actuelle de ce formulaire (par ex. après l'avoir modifié)",
+  removalSelected: 'suppression sélectionnée',
+  removedItemInfo: 'Uniquement dans ce formulaire : appliquer cette modification le supprime de ce formulaire.',
+  removedNodeDefInfo:
+    "Cette définition de nœud n'existe que dans ce formulaire : appliquer cette modification la supprime (avec ses descendants) de ce formulaire.",
+  renameCandidate: "Il pourrait s'agir de « {{name}} » de ce formulaire, renommé",
+  selectItem: 'Sélectionnez un élément pour voir les détails',
+  selectNewSource: 'Sélectionner une nouvelle source',
+  selectNewSourceInfo:
+    'Abandonner cette comparaison et sélectionner un autre fichier de formulaire ou un autre formulaire',
+  sourceSurvey: 'Formulaire comparé : {{name}}',
+  sourceValue: 'Formulaire comparé',
+  status: {
+    added: 'Uniquement dans le formulaire comparé',
+    changed: 'Modifié',
+    removed: 'Uniquement dans ce formulaire',
+  },
+  statusLabel: 'État',
+  surveyInfoChanged:
+    "Les informations du formulaire (langues, cycles, libellés) sont différentes : voir l'onglet « Informations du formulaire »",
+  tabs: {
+    nodeDefs: 'Définitions de nœuds',
+    categories: 'Catégories',
+    taxonomies: 'Taxonomies',
+    surveyInfo: 'Informations du formulaire',
+    surveyFiles: 'Fichiers',
+  },
+  targetValue: 'Ce formulaire',
+  taxaCount: 'taxons : {{added}} ajoutés, {{changed}} modifiés, {{removed}} uniquement dans ce formulaire',
+  taxonCode: 'Code',
+  taxonomyRemoval: 'Supprimer les taxons et noms vernaculaires présents uniquement dans ce formulaire',
+  unmatch: "Annuler l'association",
+  willBeDeleted: 'sera supprimé',
 }

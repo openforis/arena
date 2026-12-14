@@ -5,31 +5,6 @@ import {
 } from '@core/survey/category'
 
 export default {
-  categoryList: {
-    batchImport: 'Importer des catégories en lot (depuis un ZIP)',
-    batchImportCompleteSuccessfully: `{{importedCategories}} catégories importées avec succès !
-{{insertedCategories}} nouvelles
-{{updatedCategories}} mises à jour`,
-    cloneFromAnotherSurvey: {
-      title: 'Cloner une catégorie depuis une autre enquête',
-      sourceSurvey: 'Enquête source',
-      sourceCategory: 'Catégorie source',
-      loadingSurveys: 'Chargement des enquêtes...',
-      noSurveysAvailable: 'Aucune enquête disponible',
-      selectSurveyFirst: "Sélectionnez d'abord une enquête",
-      loadingCategories: 'Chargement des catégories...',
-      noCategoriesAvailable: "Aucune catégorie disponible dans l'enquête sélectionnée",
-    },
-    itemsCount: "Nombre d'éléments",
-    structure: 'Structure',
-    types: {
-      flat: 'Plat',
-      hierarchical: 'Hiérarchique',
-      reportingData: 'Données de rapport',
-      geoPackage: 'GeoPackage',
-      samplingPointData: "Données de points d'échantillonnage",
-    },
-  },
   categoryEdit: {
     importTemplate: {
       templateTypeInfo:
@@ -153,6 +128,31 @@ Une propriété supplémentaire '${locationItemExtraDefName}' sera ajoutée aux 
 - les résultats seront combinés avec les données des points d'échantillonnage et enregistrés dans la catégorie '${samplingPointDataWhispCategoryName}'
 - si la catégorie '${samplingPointDataWhispCategoryName}' existe déjà, son contenu sera remplacé
 - l'analyse s'exécute en arrière-plan et peut prendre plusieurs minutes, selon le nombre de points d'échantillonnage`,
+    },
+  },
+  categoryList: {
+    batchImport: 'Importer des catégories en lot (depuis un ZIP)',
+    batchImportCompleteSuccessfully: `{{importedCategories}} catégories importées avec succès !
+{{insertedCategories}} nouvelles
+{{updatedCategories}} mises à jour`,
+    cloneFromAnotherSurvey: {
+      title: 'Cloner une catégorie depuis une autre enquête',
+      sourceSurvey: 'Enquête source',
+      sourceCategory: 'Catégorie source',
+      loadingSurveys: 'Chargement des enquêtes...',
+      noSurveysAvailable: 'Aucune enquête disponible',
+      selectSurveyFirst: "Sélectionnez d'abord une enquête",
+      loadingCategories: 'Chargement des catégories...',
+      noCategoriesAvailable: "Aucune catégorie disponible dans l'enquête sélectionnée",
+    },
+    itemsCount: "Nombre d'éléments",
+    structure: 'Structure',
+    types: {
+      flat: 'Plat',
+      hierarchical: 'Hiérarchique',
+      reportingData: 'Données de rapport',
+      geoPackage: 'GeoPackage',
+      samplingPointData: "Données de points d'échantillonnage",
     },
   },
 }

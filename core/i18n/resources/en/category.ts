@@ -5,31 +5,6 @@ import {
 } from '@core/survey/category'
 
 export default {
-  categoryList: {
-    batchImport: 'Import categories in batch (from ZIP)',
-    batchImportCompleteSuccessfully: `{{importedCategories}} categories imported successfully!
-{{insertedCategories}} new
-{{updatedCategories}} updated`,
-    cloneFromAnotherSurvey: {
-      title: 'Clone Category From Another Survey',
-      sourceSurvey: 'Source survey',
-      sourceCategory: 'Source category',
-      loadingSurveys: 'Loading surveys...',
-      noSurveysAvailable: 'No surveys available',
-      selectSurveyFirst: 'Select a survey first',
-      loadingCategories: 'Loading categories...',
-      noCategoriesAvailable: 'No categories available in the selected survey',
-    },
-    itemsCount: 'Items count',
-    structure: 'Structure',
-    types: {
-      flat: 'Flat',
-      hierarchical: 'Hierarchical',
-      reportingData: 'Reporting Data',
-      geoPackage: 'GeoPackage',
-      samplingPointData: 'Sampling Point Data',
-    },
-  },
   categoryEdit: {
     importTemplate: {
       templateTypeInfo:
@@ -151,6 +126,31 @@ A '${locationItemExtraDefName}' extra property will be added to the items.`,
 - the results will be combined with the sampling point data and stored in the category '${samplingPointDataWhispCategoryName}'
 - if the category '${samplingPointDataWhispCategoryName}' already exists, its content will be replaced
 - the analysis runs in the background and it can take several minutes, depending on the number of sampling points`,
+    },
+  },
+  categoryList: {
+    batchImport: 'Import categories in batch (from ZIP)',
+    batchImportCompleteSuccessfully: `{{importedCategories}} categories imported successfully!
+{{insertedCategories}} new
+{{updatedCategories}} updated`,
+    cloneFromAnotherSurvey: {
+      title: 'Clone Category From Another Survey',
+      sourceSurvey: 'Source survey',
+      sourceCategory: 'Source category',
+      loadingSurveys: 'Loading surveys...',
+      noSurveysAvailable: 'No surveys available',
+      selectSurveyFirst: 'Select a survey first',
+      loadingCategories: 'Loading categories...',
+      noCategoriesAvailable: 'No categories available in the selected survey',
+    },
+    itemsCount: 'Items count',
+    structure: 'Structure',
+    types: {
+      flat: 'Flat',
+      hierarchical: 'Hierarchical',
+      reportingData: 'Reporting Data',
+      geoPackage: 'GeoPackage',
+      samplingPointData: 'Sampling Point Data',
     },
   },
 }

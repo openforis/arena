@@ -1,44 +1,4 @@
 export default {
-  itemImages: {
-    title: 'Imagens',
-    add: 'Adicionar imagem',
-    addHint:
-      'Clique, arraste ou cole uma imagem (JPEG, PNG ou WebP). Ela é redimensionada automaticamente antes do envio.',
-    caption: 'Legenda',
-    credit: 'Créditos',
-    creditPlaceholder: 'Fotógrafo, licença...',
-    delete: 'Excluir imagem',
-    deleteConfirm: 'Excluir esta imagem?',
-    download: 'Baixar imagem',
-    enlarge: 'Clique para ampliar',
-    errors: {
-      formatNotSupported: 'Formato não suportado: use JPEG, PNG ou WebP (fotos HEIC devem ser convertidas primeiro)',
-      maxCountReached: 'Número máximo de imagens atingido ({{maxCount}})',
-      originalTooBig: 'O arquivo é muito grande ({{size}}): o máximo é {{maxSize}}',
-      readError: 'Não foi possível ler a imagem',
-    },
-    maxCount: 'Máx. imagens por item',
-    pictureType: 'Tipo de imagem',
-    pictureTypes: {
-      wholePlant: 'Árvore / planta inteira',
-      leaf: 'Folha',
-      bark: 'Casca',
-      flower: 'Flor',
-      fruit: 'Fruto',
-      seed: 'Semente',
-      general: 'Geral',
-      detail: 'Detalhe',
-      other: 'Outro',
-    },
-    quality: 'Qualidade da imagem',
-    qualities: {
-      standard: 'Padrão (1280 px, ~200 KB)',
-      compact: 'Compacta (800 px, ~80 KB)',
-    },
-    settingsTitle: 'Imagens dos itens',
-    uploading: 'Enviando imagem...',
-    viewerTitle: 'Imagens de {{item}}',
-  },
   common: {
     active: 'Ativo',
     add: 'Adicionar',
@@ -307,75 +267,6 @@ Para publicar sem atualizar os dados existentes, marque "Pular atualização de 
       visibleColumns: 'Colunas visíveis',
     },
   },
-  confirm: {
-    strongConfirmInputLabel: 'Para confirmar, digite o seguinte texto: **{{strongConfirmRequiredText}}**',
-  },
-  dropzone: {
-    acceptedFilesMessage: '(Somente arquivos {{acceptedExtensions}} com tamanho máximo de {{maxSize}} serão aceitos)',
-    error: {
-      fileNotValid: 'O arquivo selecionado não é válido',
-      fileTooBig: 'O arquivo selecionado é muito grande',
-      invalidFileExtension: 'Extensão de arquivo inválida: {{extension}}',
-    },
-    message: 'Arraste e solte um arquivo aqui ou clique para selecioná-lo',
-    selectedFile: 'Arquivo selecionado',
-    selectedFile_other: 'Arquivos selecionados',
-  },
-  error: {
-    pageNotFound: 'Página não encontrada',
-  },
-  geo: {
-    area: 'Área',
-    vertices: 'Vértices',
-    perimeter: 'Perímetro',
-  },
-  files: {
-    header: 'Arquivos',
-    missing: ' Arquivos ausentes: {{count}}',
-    totalSize: 'Tamanho total: {{size}}',
-    fileName: 'Nome do arquivo',
-    fileSize: 'Tamanho do arquivo',
-  },
-  sidebar: {
-    collapse: 'Recolher o menu',
-    expand: 'Expandir o menu',
-    logout: 'Sair',
-    navigation: 'Navegação principal',
-  },
-  header: {
-    theme: {
-      label: 'Tema',
-      light: 'Claro',
-      dark: 'Escuro',
-      system: 'Padrão do sistema',
-    },
-    myProfile: 'Meu perfil',
-    qrCodeLoginDialog: {
-      title: 'Faça login no Arena Mobile usando o código QR',
-      instructions: `1. Inicie o aplicativo **Arena Mobile** em seu dispositivo móvel
-2. Acesse o menu **Configurações**
-3. Selecione **Conexão ao servidor**
-4. Pressione **Login usando código QR**
-5. Digitalize o código QR exibido nesta tela`,
-      success: 'Login realizado com sucesso!',
-      error: 'Erro ao gerar o código QR: {{error}}',
-    },
-  },
-  nodeDefsTypes: {
-    integer: 'Inteiro',
-    decimal: 'Decimal',
-    text: 'Texto',
-    date: 'Data',
-    time: 'Hora',
-    boolean: 'Booleano',
-    code: 'Código',
-    coordinate: 'Coordenada',
-    geo: 'Geoespacial',
-    taxon: 'Taxon',
-    file: 'Arquivo',
-    entity: 'Entidade',
-  },
-  // ====== App modules and views
   appModules: {
     home: 'Início',
     landing: 'Boas-vindas',
@@ -455,76 +346,25 @@ Para publicar sem atualizar os dados existentes, marque "Pular atualização de 
     privacyPolicy: 'Política de privacidade',
     userManual: 'Manual do usuário',
   },
-  itemsTable: {
-    unused: 'Não usado',
-    noItemsAdded: 'Nenhum item adicionado',
-    selectedItemsCount: '{{count}} item selecionado',
-    selectedItemsCount_other: '{{count}} itens selecionados',
-  },
-  helpView: {
-    about: {
-      text: `
-Sobre
-========
-
-$t(common.appNameFull)
---------
- 
- * Desenvolvido por: $t(links.openforis)
- * Versão: {{version}}
- * Website: $t(links.openforisArenaWebsite)
- * Tutoriais em vídeo do Arena na Academia de Aprendizagem Online da FAO: $t(links.arenaVideoTutorialsInFaoElearningAcademy)
- * Tutoriais em vídeo do Arena no YouTube: $t(links.arenaVideoTutorialsInYouTube)
- * Fórum de suporte: $t(links.supportForum)
- * Arena no GitHub: $t(links.arenaInGitHub)
- * Scripts R do Arena no GitHub: $t(links.arenaRScriptsInGitHub)
-`,
-    },
-    changelog: {
-      title: '$t(appModules.changelog)',
-    },
-  },
-  // ====== Survey views
-  languagesEditor: {
-    languages: 'Idioma(s)',
-  },
-  importTemplate: {
-    download: 'Baixar',
-    fileFormat: 'Formato de arquivo',
-    fileFormatInfo:
-      'Formato da tabela do modelo: CSV (arquivo de texto, valores separados por vírgulas) ou Excel (.xlsx).',
-    fileFormats: {
-      csv: 'CSV',
-      xlsx: 'Excel',
-    },
-    templateType: 'Modelo',
-    withImages: 'Incluir imagens',
-    withImagesInfo:
-      'Baixa um arquivo ZIP com a tabela e uma pasta de imagens: a tabela recebe as colunas das imagens (nome do arquivo, tipo de imagem, legenda e crédito), com imagens de exemplo.',
-  },
-  urls: {
-    openforisWebsite: 'https://www.openforis.org',
-    openforisArenaWebsite: '$t(urls.openforisWebsite)/tools/arena',
-    supportForum: 'https://openforis.support',
-  },
-  links: {
-    openforis: `<a href="$t(urls.openforisWebsite)" target="_blank">$t(common.openForis)</a>`,
-    openforisArenaWebsite: `<a href="$t(urls.openforisArenaWebsite)" target="_blank">$t(urls.openforisArenaWebsite)</a>`,
-    supportForum: `<a href="$t(urls.supportForum)" target="_blank">$t(urls.supportForum)</a>`,
-    arenaVideoTutorialsInFaoElearningAcademy:
-      '<a href="https://elearning.fao.org/course/view.php?id=1455" target="_blank" rel="noopener noreferrer">FAO elearning Academy</a>',
-    arenaVideoTutorialsInYouTube:
-      '<a href="https://www.youtube.com/playlist?list=PL0Rrgop7D4QAWSJMtRQojzKuhF4vPS6Rs" target="_blank" rel="noopener noreferrer">YouTube</a>',
-    arenaInGitHub:
-      '<a href="https://github.com/openforis/arena" target="_blank" rel="noopener noreferrer">https://github.com/openforis/arena</a>',
-    arenaRScriptsInGitHub:
-      '<a href="https://github.com/openforis/arena-r" target="_blank" rel="noopener noreferrer">https://github.com/openforis/arena-r</a>',
-  },
-  surveyDefsLoader: {
-    requireSurveyPublish: 'Esta seção está disponível somente quando o inventário é publicado',
+  confirm: {
+    strongConfirmInputLabel: 'Para confirmar, digite o seguinte texto: **{{strongConfirmRequiredText}}**',
   },
   designerView: {
     formPreview: 'Pré-visualização do formulário',
+  },
+  dropzone: {
+    acceptedFilesMessage: '(Somente arquivos {{acceptedExtensions}} com tamanho máximo de {{maxSize}} serão aceitos)',
+    error: {
+      fileNotValid: 'O arquivo selecionado não é válido',
+      fileTooBig: 'O arquivo selecionado é muito grande',
+      invalidFileExtension: 'Extensão de arquivo inválida: {{extension}}',
+    },
+    message: 'Arraste e solte um arquivo aqui ou clique para selecioná-lo',
+    selectedFile: 'Arquivo selecionado',
+    selectedFile_other: 'Arquivos selecionados',
+  },
+  error: {
+    pageNotFound: 'Página não encontrada',
   },
   expression: {
     areaOfInterestNotFound: 'Área de interesse "{{name}}" não encontrada: defina-a em Informações do inquérito → Mapa',
@@ -545,7 +385,6 @@ $t(common.appNameFull)
       'Expressão não suportada: verifique sua sintaxe (por exemplo, um operador ausente entre dois valores)',
     undefinedFunction: 'Função indefinida: {{name}}',
   },
-  // ====== Help views
   extraProp: {
     label: 'Propriedade extra',
     label_other: 'Propriedades extras',
@@ -571,6 +410,150 @@ $t(common.appNameFull)
     name: 'Nome da propriedade {{position}}',
     value: 'Valor',
   },
+  files: {
+    header: 'Arquivos',
+    missing: ' Arquivos ausentes: {{count}}',
+    totalSize: 'Tamanho total: {{size}}',
+    fileName: 'Nome do arquivo',
+    fileSize: 'Tamanho do arquivo',
+  },
+  geo: {
+    area: 'Área',
+    vertices: 'Vértices',
+    perimeter: 'Perímetro',
+  },
+  header: {
+    theme: {
+      label: 'Tema',
+      light: 'Claro',
+      dark: 'Escuro',
+      system: 'Padrão do sistema',
+    },
+    myProfile: 'Meu perfil',
+    qrCodeLoginDialog: {
+      title: 'Faça login no Arena Mobile usando o código QR',
+      instructions: `1. Inicie o aplicativo **Arena Mobile** em seu dispositivo móvel
+2. Acesse o menu **Configurações**
+3. Selecione **Conexão ao servidor**
+4. Pressione **Login usando código QR**
+5. Digitalize o código QR exibido nesta tela`,
+      success: 'Login realizado com sucesso!',
+      error: 'Erro ao gerar o código QR: {{error}}',
+    },
+  },
+  helpView: {
+    about: {
+      text: `
+Sobre
+========
+
+$t(common.appNameFull)
+--------
+ 
+ * Desenvolvido por: $t(links.openforis)
+ * Versão: {{version}}
+ * Website: $t(links.openforisArenaWebsite)
+ * Tutoriais em vídeo do Arena na Academia de Aprendizagem Online da FAO: $t(links.arenaVideoTutorialsInFaoElearningAcademy)
+ * Tutoriais em vídeo do Arena no YouTube: $t(links.arenaVideoTutorialsInYouTube)
+ * Fórum de suporte: $t(links.supportForum)
+ * Arena no GitHub: $t(links.arenaInGitHub)
+ * Scripts R do Arena no GitHub: $t(links.arenaRScriptsInGitHub)
+`,
+    },
+    changelog: {
+      title: '$t(appModules.changelog)',
+    },
+  },
+  importTemplate: {
+    download: 'Baixar',
+    fileFormat: 'Formato de arquivo',
+    fileFormatInfo:
+      'Formato da tabela do modelo: CSV (arquivo de texto, valores separados por vírgulas) ou Excel (.xlsx).',
+    fileFormats: {
+      csv: 'CSV',
+      xlsx: 'Excel',
+    },
+    templateType: 'Modelo',
+    withImages: 'Incluir imagens',
+    withImagesInfo:
+      'Baixa um arquivo ZIP com a tabela e uma pasta de imagens: a tabela recebe as colunas das imagens (nome do arquivo, tipo de imagem, legenda e crédito), com imagens de exemplo.',
+  },
+  itemImages: {
+    title: 'Imagens',
+    add: 'Adicionar imagem',
+    addHint:
+      'Clique, arraste ou cole uma imagem (JPEG, PNG ou WebP). Ela é redimensionada automaticamente antes do envio.',
+    caption: 'Legenda',
+    credit: 'Créditos',
+    creditPlaceholder: 'Fotógrafo, licença...',
+    delete: 'Excluir imagem',
+    deleteConfirm: 'Excluir esta imagem?',
+    download: 'Baixar imagem',
+    enlarge: 'Clique para ampliar',
+    errors: {
+      formatNotSupported: 'Formato não suportado: use JPEG, PNG ou WebP (fotos HEIC devem ser convertidas primeiro)',
+      maxCountReached: 'Número máximo de imagens atingido ({{maxCount}})',
+      originalTooBig: 'O arquivo é muito grande ({{size}}): o máximo é {{maxSize}}',
+      readError: 'Não foi possível ler a imagem',
+    },
+    maxCount: 'Máx. imagens por item',
+    pictureType: 'Tipo de imagem',
+    pictureTypes: {
+      wholePlant: 'Árvore / planta inteira',
+      leaf: 'Folha',
+      bark: 'Casca',
+      flower: 'Flor',
+      fruit: 'Fruto',
+      seed: 'Semente',
+      general: 'Geral',
+      detail: 'Detalhe',
+      other: 'Outro',
+    },
+    quality: 'Qualidade da imagem',
+    qualities: {
+      standard: 'Padrão (1280 px, ~200 KB)',
+      compact: 'Compacta (800 px, ~80 KB)',
+    },
+    settingsTitle: 'Imagens dos itens',
+    uploading: 'Enviando imagem...',
+    viewerTitle: 'Imagens de {{item}}',
+  },
+  itemsTable: {
+    unused: 'Não usado',
+    noItemsAdded: 'Nenhum item adicionado',
+    selectedItemsCount: '{{count}} item selecionado',
+    selectedItemsCount_other: '{{count}} itens selecionados',
+  },
+  languagesEditor: {
+    languages: 'Idioma(s)',
+  },
+  links: {
+    openforis: `<a href="$t(urls.openforisWebsite)" target="_blank">$t(common.openForis)</a>`,
+    openforisArenaWebsite: `<a href="$t(urls.openforisArenaWebsite)" target="_blank">$t(urls.openforisArenaWebsite)</a>`,
+    supportForum: `<a href="$t(urls.supportForum)" target="_blank">$t(urls.supportForum)</a>`,
+    arenaVideoTutorialsInFaoElearningAcademy:
+      '<a href="https://elearning.fao.org/course/view.php?id=1455" target="_blank" rel="noopener noreferrer">FAO elearning Academy</a>',
+    arenaVideoTutorialsInYouTube:
+      '<a href="https://www.youtube.com/playlist?list=PL0Rrgop7D4QAWSJMtRQojzKuhF4vPS6Rs" target="_blank" rel="noopener noreferrer">YouTube</a>',
+    arenaInGitHub:
+      '<a href="https://github.com/openforis/arena" target="_blank" rel="noopener noreferrer">https://github.com/openforis/arena</a>',
+    arenaRScriptsInGitHub:
+      '<a href="https://github.com/openforis/arena-r" target="_blank" rel="noopener noreferrer">https://github.com/openforis/arena-r</a>',
+  },
+  nodeDefsTypes: {
+    integer: 'Inteiro',
+    decimal: 'Decimal',
+    text: 'Texto',
+    date: 'Data',
+    time: 'Hora',
+    boolean: 'Booleano',
+    code: 'Código',
+    coordinate: 'Coordenada',
+    geo: 'Geoespacial',
+    taxon: 'Taxon',
+    file: 'Arquivo',
+    entity: 'Entidade',
+  },
   record: {
     ancestorNotFound: 'Nó ancestral não encontrado no registro',
     keyDuplicate: 'Chave de registro duplicada',
@@ -593,5 +576,19 @@ $t(common.appNameFull)
         minNotReached: 'Nós {{nodeDefName}} devem ser maiores ou iguais a {{minCount}}',
       },
     },
+  },
+  sidebar: {
+    collapse: 'Recolher o menu',
+    expand: 'Expandir o menu',
+    logout: 'Sair',
+    navigation: 'Navegação principal',
+  },
+  surveyDefsLoader: {
+    requireSurveyPublish: 'Esta seção está disponível somente quando o inventário é publicado',
+  },
+  urls: {
+    openforisWebsite: 'https://www.openforis.org',
+    openforisArenaWebsite: '$t(urls.openforisWebsite)/tools/arena',
+    supportForum: 'https://openforis.support',
   },
 }

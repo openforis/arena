@@ -1,7 +1,5 @@
 export default {
-  title: 'Monitor de trabajos',
   activeOnly: 'Solo trabajos activos',
-  noSurvey: '—',
   columns: {
     type: 'Tipo',
     status: 'Estado',
@@ -10,6 +8,9 @@ export default {
     progress: 'Progreso',
     startedAt: 'Iniciado el',
   },
+  confirmCancelJob: '¿Está seguro de que desea cancelar este trabajo?',
+  jobCanceledByAdmin: 'Este trabajo fue cancelado por un administrador.',
+  noSurvey: '—',
   status: {
     pending: 'Pendiente',
     running: 'En curso',
@@ -17,6 +18,5 @@ export default {
     failed: 'Fallido',
     canceled: 'Cancelado',
   },
-  confirmCancelJob: '¿Está seguro de que desea cancelar este trabajo?',
-  jobCanceledByAdmin: 'Este trabajo fue cancelado por un administrador.',
+  title: 'Monitor de trabajos',
 }

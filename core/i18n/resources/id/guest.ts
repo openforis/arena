@@ -1,61 +1,4 @@
 export default {
-  loginView: {
-    title: 'Masuk',
-    subtitle: 'Selamat datang! Masukkan kredensial Anda untuk melanjutkan ke $t(common.appNameFull).',
-    backToLogin: 'Kembali ke halaman masuk',
-    noAccountYet: 'Belum punya akun?',
-    createAccount: 'Buat akun',
-    invitedToSurvey:
-      'Diundang ke survei? Anda tidak perlu membuat akun: buka tautan di email undangan dan ikuti langkah-langkahnya.',
-    or: 'atau',
-    twoFactorTitle: 'Verifikasi dua langkah',
-    verify: 'Verifikasi',
-    lostYourDevice: 'Tidak dapat menggunakan aplikasi autentikator Anda?',
-    yourName: 'Nama Anda',
-    yourEmail: 'Email Anda',
-    email: '$t(common.email)',
-    password: 'Kata sandi',
-    repeatPassword: 'Ulangi kata sandi',
-    yourNewPassword: 'Kata sandi baru Anda',
-    repeatYourNewPassword: 'Ulangi kata sandi baru Anda',
-    requestAccess: 'Minta akses',
-    resetPassword: 'Atur ulang kata sandi',
-    login: 'Masuk',
-    loginUsingBackupCode: 'Gunakan kode cadangan',
-    forgotPassword: 'Lupa kata sandi?',
-    sendPasswordResetEmail: 'Kirim email pengaturan ulang kata sandi',
-    twoFactorBackupCode: 'Kode cadangan 2FA',
-    twoFactorToken: 'Kode verifikasi',
-    twoFactorTokenDescription: `Untuk menjaga keamanan akun Anda, kami memverifikasi identitas Anda.
-
-Masukkan kode yang dibuat oleh aplikasi autentikator Anda.`,
-  },
-  externalLogin: {
-    signInWith: 'Masuk dengan {{provider}}',
-    continueWith: 'Lanjutkan dengan {{provider}}',
-    registeredUsersOnly: 'Hanya pengguna terdaftar',
-    errors: {
-      providerNotAvailable:
-        'Opsi masuk ini tidak tersedia. Silakan coba lagi nanti atau masuk dengan email dan kata sandi Anda.',
-      flowInvalid: 'Proses masuk telah kedaluwarsa atau dimulai di peramban lain. Silakan coba lagi.',
-      providerError: 'Masuk dengan penyedia eksternal gagal. Silakan coba lagi.',
-      emailNotVerified:
-        'Penyedia tidak mengonfirmasi alamat email Anda, sehingga tidak dapat dicocokkan dengan akun. Masuk dengan kata sandi Anda dan tautkan penyedia dari profil Anda.',
-      emailDomainNotAllowed: 'Akun dengan domain email ini tidak dapat menggunakan opsi masuk ini.',
-      userNotFound:
-        'Tidak ada akun dengan alamat email ini. Minta undangan kepada administrator survei atau ajukan permintaan akses.',
-      userNotFoundCreateAccount:
-        'Tidak ada akun dengan alamat email ini. Buat akun terlebih dahulu, atau minta undangan kepada administrator survei.',
-      ambiguousEmail:
-        'Lebih dari satu akun cocok dengan alamat email ini. Masuk dengan kata sandi Anda dan tautkan penyedia dari profil Anda.',
-      identityAlreadyLinked: 'Akun penyedia ini sudah ditautkan ke pengguna lain.',
-      providerAlreadyLinked:
-        'Akun lain dari penyedia ini sudah ditautkan ke pengguna Anda: lepaskan tautannya terlebih dahulu dari profil Anda.',
-      invitationInvalid:
-        'Undangan tidak valid atau telah kedaluwarsa. Minta undangan baru kepada administrator survei.',
-      invalidTwoFactorCode: 'Kode verifikasi tidak valid.',
-    },
-  },
   accessRequestView: {
     whatHappensNext: 'Apa langkah selanjutnya?',
     alreadyHaveAnAccount: 'Sudah memiliki akun?',
@@ -113,6 +56,92 @@ Terima kasih dan selamat menggunakan **$t(common.appNameFull)**!`,
     title: 'Minta akses',
     whitelistSenderSuggestion: `Jika Anda menemukannya di folder Spam/Junk, tambahkan **{{senderEmail}}** ke kontak Anda (buku alamat) atau tandai sebagai aman/bukan spam, agar email kami berikutnya langsung masuk ke kotak masuk Anda.`,
   },
+  externalLogin: {
+    signInWith: 'Masuk dengan {{provider}}',
+    continueWith: 'Lanjutkan dengan {{provider}}',
+    registeredUsersOnly: 'Hanya pengguna terdaftar',
+    errors: {
+      providerNotAvailable:
+        'Opsi masuk ini tidak tersedia. Silakan coba lagi nanti atau masuk dengan email dan kata sandi Anda.',
+      flowInvalid: 'Proses masuk telah kedaluwarsa atau dimulai di peramban lain. Silakan coba lagi.',
+      providerError: 'Masuk dengan penyedia eksternal gagal. Silakan coba lagi.',
+      emailNotVerified:
+        'Penyedia tidak mengonfirmasi alamat email Anda, sehingga tidak dapat dicocokkan dengan akun. Masuk dengan kata sandi Anda dan tautkan penyedia dari profil Anda.',
+      emailDomainNotAllowed: 'Akun dengan domain email ini tidak dapat menggunakan opsi masuk ini.',
+      userNotFound:
+        'Tidak ada akun dengan alamat email ini. Minta undangan kepada administrator survei atau ajukan permintaan akses.',
+      userNotFoundCreateAccount:
+        'Tidak ada akun dengan alamat email ini. Buat akun terlebih dahulu, atau minta undangan kepada administrator survei.',
+      ambiguousEmail:
+        'Lebih dari satu akun cocok dengan alamat email ini. Masuk dengan kata sandi Anda dan tautkan penyedia dari profil Anda.',
+      identityAlreadyLinked: 'Akun penyedia ini sudah ditautkan ke pengguna lain.',
+      providerAlreadyLinked:
+        'Akun lain dari penyedia ini sudah ditautkan ke pengguna Anda: lepaskan tautannya terlebih dahulu dari profil Anda.',
+      invitationInvalid:
+        'Undangan tidak valid atau telah kedaluwarsa. Minta undangan baru kepada administrator survei.',
+      invalidTwoFactorCode: 'Kode verifikasi tidak valid.',
+    },
+  },
+  footer: {
+    website: 'Tentang $t(common.appName)',
+    userManual: 'Panduan pengguna',
+    supportForum: 'Forum dukungan',
+    version: 'Versi {{version}}',
+  },
+  forgotPasswordView: {
+    title: 'Atur ulang kata sandi Anda',
+    description: 'Masukkan alamat email akun Anda dan kami akan mengirimkan tautan untuk memilih kata sandi baru.',
+    emailSent: `Jika akun untuk {{email}} ada, Anda akan menerima email berisi tautan untuk mengatur ulang kata sandi Anda.
+
+Mohon periksa juga folder Spam/Junk.`,
+  },
+  loginView: {
+    title: 'Masuk',
+    subtitle: 'Selamat datang! Masukkan kredensial Anda untuk melanjutkan ke $t(common.appNameFull).',
+    backToLogin: 'Kembali ke halaman masuk',
+    noAccountYet: 'Belum punya akun?',
+    createAccount: 'Buat akun',
+    invitedToSurvey:
+      'Diundang ke survei? Anda tidak perlu membuat akun: buka tautan di email undangan dan ikuti langkah-langkahnya.',
+    or: 'atau',
+    twoFactorTitle: 'Verifikasi dua langkah',
+    verify: 'Verifikasi',
+    lostYourDevice: 'Tidak dapat menggunakan aplikasi autentikator Anda?',
+    yourName: 'Nama Anda',
+    yourEmail: 'Email Anda',
+    email: '$t(common.email)',
+    password: 'Kata sandi',
+    repeatPassword: 'Ulangi kata sandi',
+    yourNewPassword: 'Kata sandi baru Anda',
+    repeatYourNewPassword: 'Ulangi kata sandi baru Anda',
+    requestAccess: 'Minta akses',
+    resetPassword: 'Atur ulang kata sandi',
+    login: 'Masuk',
+    loginUsingBackupCode: 'Gunakan kode cadangan',
+    forgotPassword: 'Lupa kata sandi?',
+    sendPasswordResetEmail: 'Kirim email pengaturan ulang kata sandi',
+    twoFactorBackupCode: 'Kode cadangan 2FA',
+    twoFactorToken: 'Kode verifikasi',
+    twoFactorTokenDescription: `Untuk menjaga keamanan akun Anda, kami memverifikasi identitas Anda.
+
+Masukkan kode yang dibuat oleh aplikasi autentikator Anda.`,
+  },
+  pitch: {
+    default: {
+      title: 'Data lapangan, dari pengumpulan hingga analisis.',
+      description:
+        'Rancang formulir multibahasa, kelola inventarisasi multisiklus, validasi kualitas data, dan analisis hasilnya dengan RStudio terintegrasi.',
+    },
+    accessRequest: {
+      title: 'Mulai survei pertama Anda di $t(common.appName).',
+    },
+    tags: {
+      forestInventories: 'Inventarisasi hutan',
+      questionnaires: 'Kuesioner',
+      multiCycle: 'Multisiklus',
+      statisticalAnalysis: 'Analisis statistik',
+    },
+  },
   registrationView: {
     title: 'Buat akun',
     introduction:
@@ -168,34 +197,5 @@ Terima kasih dan selamat menggunakan **$t(common.appNameFull)**!`,
     completeRegistration: 'Selesaikan pendaftaran',
     completeRegistrationWith: 'Selesaikan pendaftaran dengan {{provider}}',
     definePassword: 'Tetapkan kata sandi',
-  },
-  forgotPasswordView: {
-    title: 'Atur ulang kata sandi Anda',
-    description: 'Masukkan alamat email akun Anda dan kami akan mengirimkan tautan untuk memilih kata sandi baru.',
-    emailSent: `Jika akun untuk {{email}} ada, Anda akan menerima email berisi tautan untuk mengatur ulang kata sandi Anda.
-
-Mohon periksa juga folder Spam/Junk.`,
-  },
-  pitch: {
-    default: {
-      title: 'Data lapangan, dari pengumpulan hingga analisis.',
-      description:
-        'Rancang formulir multibahasa, kelola inventarisasi multisiklus, validasi kualitas data, dan analisis hasilnya dengan RStudio terintegrasi.',
-    },
-    accessRequest: {
-      title: 'Mulai survei pertama Anda di $t(common.appName).',
-    },
-    tags: {
-      forestInventories: 'Inventarisasi hutan',
-      questionnaires: 'Kuesioner',
-      multiCycle: 'Multisiklus',
-      statisticalAnalysis: 'Analisis statistik',
-    },
-  },
-  footer: {
-    website: 'Tentang $t(common.appName)',
-    userManual: 'Panduan pengguna',
-    supportForum: 'Forum dukungan',
-    version: 'Versi {{version}}',
   },
 }

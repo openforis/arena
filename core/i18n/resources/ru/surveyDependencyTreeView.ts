@@ -1,5 +1,4 @@
 export default {
-  dependencyTypesLabel: 'Типы зависимостей',
   dependencyTypes: {
     applicable: 'Применимость',
     defaultValues: 'Значение по умолчанию',
@@ -12,6 +11,7 @@ export default {
     validations: 'Проверки',
     visible: 'Видимый',
   },
-  selectAtLeastOneDependencyType: 'Выберите хотя бы один тип зависимости',
+  dependencyTypesLabel: 'Типы зависимостей',
   noDependenciesToDisplay: 'Нет зависимостей для отображения',
+  selectAtLeastOneDependencyType: 'Выберите хотя бы один тип зависимости',
 }

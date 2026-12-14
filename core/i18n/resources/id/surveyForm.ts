@@ -1,10 +1,4 @@
 export default {
-  completion: '{{percent}}% selesai',
-  pagesValidationProgress: '{{valid}}/{{total}} halaman valid ({{percent}}%)',
-  pageComplete: 'Selesai',
-  copyPath: 'Salin jalur',
-  pathCopiedToClipboard: 'Jalur disalin ke papan klip',
-  subPage: 'Subhalaman',
   addChildTo: 'Tambahkan ke {{nodeDefLabel}}',
   addChildToTitle: 'Tambahkan node baru ke {{nodeDefLabel}}',
   addChildToTypes: {
@@ -23,38 +17,58 @@ export default {
     // layout elments
     formHeader: 'Header Formulir',
   },
+  aiTranslateLabels: 'AI: Terjemahkan label',
   clone: `Kloning '{{nodeDefLabel}}'`,
+  cloneFromAnotherSurvey: {
+    title: 'Kloning Node dari Survei Lain',
+    expandToLoadNodes: 'Perluas untuk memuat node',
+    loadingSurveyNodes: 'Memuat node survei...',
+    errorLoadingSurveyNodes: 'Kesalahan saat memuat node survei',
+    noNodesAvailable: 'Tidak ada node yang tersedia',
+    loadingSurveys: 'Memuat survei...',
+    noSurveysAvailable: 'Tidak ada survei yang tersedia',
+    sourceNode: 'Node sumber',
+    targetEntityCurrentSurvey: 'Entitas tujuan (survei saat ini)',
+  },
+  completion: '{{percent}}% selesai',
   compressFormItems: `Padatkan item formulir untuk '{{nodeDefLabel}}'`,
   confirmClearNonApplicableValues: `Kolom berikut tidak akan relevan lagi dan nilainya akan dikosongkan:
 
 {{nodeDefLabels}}
 
 Lanjutkan?`,
+  confirmNodeDelete: 'Apakah Anda yakin ingin menghapus {{nodeDefType}} ini ({{nodeDefLabel}})?',
   confirmUpdateDependentEnumeratedEntities: `Jika Anda melanjutkan, beberapa entitas terenumerasi ({{entityDefs}}) akan dienumerasi ulang,
 dan nilai yang sudah dimasukkan ke dalamnya (jika ada) akan dihapus.
 Lanjutkan?`,
   convert: `Ubah '{{nodeDefLabel}}'`,
+  copyPath: 'Salin jalur',
   delete: `Hapus '{{nodeDefLabel}}'`,
+  downloadPrintableDocument: 'Unduh dokumen siap cetak (Word)',
+  downloadPrintableDocumentPdf: 'Unduh dokumen siap cetak (PDF)',
   edit: `Sunting '{{nodeDefLabel}}'`,
-  schemaSummary_csv: 'Ringkasan skema (CSV)',
-  schemaSummary_xlsx: 'Ringkasan skema (Excel)',
-  schemaSummaryAiDescriptions_csv: 'Ringkasan skema + deskripsi AI (CSV)',
-  schemaSummaryAiDescriptions_xlsx: 'Ringkasan skema + deskripsi AI (Excel)',
-  schemaSummaryAiDescriptionsFailed_other:
-    'Deskripsi AI tidak dapat dibuat untuk {{count}} kolom; deskripsi tersebut dibiarkan kosong.',
-  schemaSummaryAiDescriptionsNotDone_other:
-    'Deskripsi AI tidak dibuat untuk {{count}} kolom karena proses dihentikan; deskripsi tersebut dibiarkan kosong.',
-  hidePages: 'Sembunyikan halaman',
-  showPages: 'Tampilkan halaman',
-  move: `Pindahkan '{{nodeDefLabel}}'`,
-  movePageUp: 'Pindahkan halaman ke atas',
-  movePageDown: 'Pindahkan halaman ke bawah',
+  exportLabels_csv: 'Ekspor label (CSV)',
+  exportLabels_xlsx: 'Ekspor label (Excel)',
   formEditActions: {
     preview: 'Pratinjau',
     previewDesktop: 'Pratinjau (desktop)',
     previewMobile: 'Pratinjau (seluler)',
     previewOptions: 'Opsi pratinjau',
   },
+  formEntryActions: {
+    confirmDemote: 'Apakah Anda yakin ingin menurunkan catatan ini ke {{name}}?',
+    confirmPromote: `Apakah Anda yakin ingin **menaikkan catatan ini ke {{name}}**?
+Anda tidak akan dapat menyuntingnya lagi`,
+    confirmPromoteWithErrors: `**Catatan ini berisi kesalahan**.
+$t(surveyForm:formEntryActions.confirmPromote)`,
+    confirmDelete: 'Apakah Anda yakin ingin menghapus catatan ini?\n\n$t(common.cantUndoWarning)',
+    closePreview: 'Tutup pratinjau',
+    demoteTo: 'Turunkan ke {{stepPrev}}',
+    promoteTo: 'Naikkan ke {{stepNext}}',
+    step: 'Tahap {{id}} ({{name}})',
+  },
+  hidePages: 'Sembunyikan halaman',
+  importLabels: 'Impor label dari Excel atau CSV',
   mobilePreview: {
     device: {
       phone: 'Ponsel',
@@ -76,30 +90,9 @@ Lanjutkan?`,
     reload: 'Muat ulang',
     title: 'Pratinjau seluler',
   },
-  formEntryActions: {
-    confirmDemote: 'Apakah Anda yakin ingin menurunkan catatan ini ke {{name}}?',
-    confirmPromote: `Apakah Anda yakin ingin **menaikkan catatan ini ke {{name}}**?
-Anda tidak akan dapat menyuntingnya lagi`,
-    confirmPromoteWithErrors: `**Catatan ini berisi kesalahan**.
-$t(surveyForm:formEntryActions.confirmPromote)`,
-    confirmDelete: 'Apakah Anda yakin ingin menghapus catatan ini?\n\n$t(common.cantUndoWarning)',
-    closePreview: 'Tutup pratinjau',
-    demoteTo: 'Turunkan ke {{stepPrev}}',
-    promoteTo: 'Naikkan ke {{stepNext}}',
-    step: 'Tahap {{id}} ({{name}})',
-  },
-  nodeDefEditFormActions: {
-    columns: 'Kolom',
-    confirmConvert: 'Ubah atribut "{{name}}" menjadi "{{toType}}"?',
-    confirmDelete:
-      'Apakah Anda yakin ingin menghapus definisi node ini secara permanen: {{ name }}?\n\n$t(common.cantUndoWarning)',
-  },
-  nodeDefCode: {
-    code: '$t(common.code)',
-    label: '$t(common.label)',
-    typeCodeOrLabel: 'Ketik kode atau label',
-    option: 'Opsi {{value}}',
-  },
+  move: `Pindahkan '{{nodeDefLabel}}'`,
+  movePageDown: 'Pindahkan halaman ke bawah',
+  movePageUp: 'Pindahkan halaman ke atas',
   nodeDefBoolean: {
     labelValue: {
       trueFalse: {
@@ -112,6 +105,12 @@ $t(surveyForm:formEntryActions.confirmPromote)`,
       },
     },
   },
+  nodeDefCode: {
+    code: '$t(common.code)',
+    label: '$t(common.label)',
+    typeCodeOrLabel: 'Ketik kode atau label',
+    option: 'Opsi {{value}}',
+  },
   nodeDefCoordinate: {
     coordinate: 'Koordinat',
     latLong: 'Lat, Long',
@@ -123,16 +122,47 @@ $t(surveyForm:formEntryActions.confirmPromote)`,
     altitude: 'Ketinggian',
     altitudeAccuracy: 'Akurasi ketinggian',
   },
-  nodeDefGeo: {
-    confirmDelete: 'Hapus nilai Geospasial ini?',
-    geoJSON: 'GeoJSON',
-    invalidGeoJsonFileUploaded: 'File GeoJSON yang diunggah tidak valid',
+  nodeDefEditFormActions: {
+    columns: 'Kolom',
+    confirmConvert: 'Ubah atribut "{{name}}" menjadi "{{toType}}"?',
+    confirmDelete:
+      'Apakah Anda yakin ingin menghapus definisi node ini secara permanen: {{ name }}?\n\n$t(common.cantUndoWarning)',
   },
   nodeDefEntityForm: {
     addNewEntity: 'Tambahkan {{name}} baru',
     confirmDelete: 'Apakah Anda yakin ingin menghapus entitas ini?',
     select: 'Pilih {{name}}:',
     selectedEntity: '{{name}} yang dipilih:',
+  },
+  nodeDefFile: {
+    errorLoadingPreview: 'Kesalahan saat memuat pratinjau',
+    fileUuid: 'UUID file',
+    fileName: 'Nama file',
+    locationInformationNotFound: 'Informasi lokasi tidak ditemukan dalam file',
+  },
+  nodeDefGeo: {
+    confirmDelete: 'Hapus nilai Geospasial ini?',
+    geoJSON: 'GeoJSON',
+    invalidGeoJsonFileUploaded: 'File GeoJSON yang diunggah tidak valid',
+  },
+  nodeDefsTranslation: {
+    apply: 'Terapkan Terjemahan',
+    applySuccess: 'Terjemahan berhasil diterapkan',
+    aiSuggestion: 'AI',
+    current: 'Saat ini',
+    custom: 'Kustom',
+    defaultDescription: 'Deskripsi bawaan',
+    defaultLabel: 'Label bawaan',
+    failed_other: 'AI tidak dapat menghasilkan {{count}} terjemahan; terjemahan tersebut tidak memiliki saran AI.',
+    notDone_other:
+      'Proses dihentikan sebelum {{count}} terjemahan diminta; terjemahan tersebut tidak memiliki saran AI.',
+    path: 'Jalur',
+    showDescriptions: 'Tampilkan deskripsi',
+    title: 'Terjemahkan Label Definisi Node',
+  },
+  nodeDefsTreeSelectMode: {
+    allNodeDefs: 'Semua node',
+    onlyPages: 'Hanya halaman',
   },
   nodeDefTaxon: {
     code: '$t(common.code)',
@@ -149,35 +179,9 @@ Di Arena Mobile:
 - **Dinonaktifkan**: semua nama vernakular suatu takson dikelompokkan dan ditampilkan bersama takson (digabung dalam satu entri). Akibatnya, daftar pelengkapan otomatis berisi lebih sedikit item.`,
     visibleFields: 'Kolom yang terlihat',
   },
-  nodeDefFile: {
-    errorLoadingPreview: 'Kesalahan saat memuat pratinjau',
-    fileUuid: 'UUID file',
-    fileName: 'Nama file',
-    locationInformationNotFound: 'Informasi lokasi tidak ditemukan dalam file',
-  },
-  nodeDefsTreeSelectMode: {
-    allNodeDefs: 'Semua node',
-    onlyPages: 'Hanya halaman',
-  },
-  step: {
-    entry: 'Entri',
-    cleansing: 'Pembersihan',
-    analysis: 'Analisis',
-  },
-  cloneFromAnotherSurvey: {
-    title: 'Kloning Node dari Survei Lain',
-    expandToLoadNodes: 'Perluas untuk memuat node',
-    loadingSurveyNodes: 'Memuat node survei...',
-    errorLoadingSurveyNodes: 'Kesalahan saat memuat node survei',
-    noNodesAvailable: 'Tidak ada node yang tersedia',
-    loadingSurveys: 'Memuat survei...',
-    noSurveysAvailable: 'Tidak ada survei yang tersedia',
-    sourceNode: 'Node sumber',
-    targetEntityCurrentSurvey: 'Entitas tujuan (survei saat ini)',
-  },
-  confirmNodeDelete: 'Apakah Anda yakin ingin menghapus {{nodeDefType}} ini ({{nodeDefLabel}})?',
-  downloadPrintableDocument: 'Unduh dokumen siap cetak (Word)',
-  downloadPrintableDocumentPdf: 'Unduh dokumen siap cetak (PDF)',
+  pageComplete: 'Selesai',
+  pagesValidationProgress: '{{valid}}/{{total}} halaman valid ({{percent}}%)',
+  pathCopiedToClipboard: 'Jalur disalin ke papan klip',
   printableExport: {
     title: 'Ekspor dokumen siap cetak',
     exportDocument: 'Ekspor Dokumen',
@@ -203,23 +207,19 @@ Di Arena Mobile:
     },
     download: 'Unduh',
   },
-  exportLabels_csv: 'Ekspor label (CSV)',
-  exportLabels_xlsx: 'Ekspor label (Excel)',
-  importLabels: 'Impor label dari Excel atau CSV',
-  aiTranslateLabels: 'AI: Terjemahkan label',
-  nodeDefsTranslation: {
-    apply: 'Terapkan Terjemahan',
-    applySuccess: 'Terjemahan berhasil diterapkan',
-    aiSuggestion: 'AI',
-    current: 'Saat ini',
-    custom: 'Kustom',
-    defaultDescription: 'Deskripsi bawaan',
-    defaultLabel: 'Label bawaan',
-    failed_other: 'AI tidak dapat menghasilkan {{count}} terjemahan; terjemahan tersebut tidak memiliki saran AI.',
-    notDone_other:
-      'Proses dihentikan sebelum {{count}} terjemahan diminta; terjemahan tersebut tidak memiliki saran AI.',
-    path: 'Jalur',
-    showDescriptions: 'Tampilkan deskripsi',
-    title: 'Terjemahkan Label Definisi Node',
+  schemaSummary_csv: 'Ringkasan skema (CSV)',
+  schemaSummary_xlsx: 'Ringkasan skema (Excel)',
+  schemaSummaryAiDescriptions_csv: 'Ringkasan skema + deskripsi AI (CSV)',
+  schemaSummaryAiDescriptions_xlsx: 'Ringkasan skema + deskripsi AI (Excel)',
+  schemaSummaryAiDescriptionsFailed_other:
+    'Deskripsi AI tidak dapat dibuat untuk {{count}} kolom; deskripsi tersebut dibiarkan kosong.',
+  schemaSummaryAiDescriptionsNotDone_other:
+    'Deskripsi AI tidak dibuat untuk {{count}} kolom karena proses dihentikan; deskripsi tersebut dibiarkan kosong.',
+  showPages: 'Tampilkan halaman',
+  step: {
+    entry: 'Entri',
+    cleansing: 'Pembersihan',
+    analysis: 'Analisis',
   },
+  subPage: 'Subhalaman',
 }
