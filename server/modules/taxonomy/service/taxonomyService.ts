@@ -36,6 +36,7 @@ export const {
   countTaxonomiesBySurveyId,
   countTaxaBySurveyId,
   countTaxaByTaxonomyUuid,
+  countTaxa,
   findTaxaByCode,
   findTaxaByScientificName,
   findTaxaByCodeOrScientificName,

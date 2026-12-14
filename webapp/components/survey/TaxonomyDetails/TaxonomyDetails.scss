@@ -119,3 +119,14 @@
   align-items: center;
   gap: 0.3rem;
 }
+
+.taxonomy__taxa-filter {
+  width: 22rem;
+}
+
+.taxonomy .highlighted-text__match {
+  padding: 0;
+  border-radius: 2px;
+  background-color: $colorWarningContainer;
+  color: inherit;
+}

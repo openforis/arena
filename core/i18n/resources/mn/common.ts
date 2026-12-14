@@ -1223,6 +1223,8 @@ $t(common.appNameFull)
       importMissingPublishedTaxaTruncated: '$t(taxonomy.edit.importMissingPublishedTaxa) (+{{extra}} дахин)',
       addTaxon: 'Таксон нэмэх',
       deleteTaxonConfirm: '{{code}} - {{scientificName}} таксоныг устгах уу?\n$t(common.cantUndoWarning)',
+      filterTaxaPlaceholder: 'Код, овог, төрөл, шинжлэх ухааны эсвэл нутгийн нэрээр шүүх',
+      noTaxaMatchingFilter: 'Шүүлтүүрт тохирох таксон алга',
       sortTaxa: 'Эрэмбэлэх',
       sortTaxaBy: {
         code: 'Кодоор',

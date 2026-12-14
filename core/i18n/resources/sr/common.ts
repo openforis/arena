@@ -1268,6 +1268,8 @@ $t(common.appNameFull)
       importMissingPublishedTaxaTruncated: '$t(taxonomy.edit.importMissingPublishedTaxa) (+{{extra}} još)',
       addTaxon: 'Dodaj takson',
       deleteTaxonConfirm: 'Obrisati takson {{code}} - {{scientificName}}?\n$t(common.cantUndoWarning)',
+      filterTaxaPlaceholder: 'Filtriraj po kodu, familiji, rodu, naučnom ili narodnom nazivu',
+      noTaxaMatchingFilter: 'Nema taksona koji odgovaraju filteru',
       sortTaxa: 'Sortiraj',
       sortTaxaBy: {
         code: 'Po šifri',

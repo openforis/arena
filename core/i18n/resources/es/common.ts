@@ -1136,6 +1136,8 @@ $t(common.appNameFull)
       importMissingPublishedTaxaTruncated: '$t(taxonomy.edit.importMissingPublishedTaxa) (+{{extra}} más)',
       addTaxon: 'Añadir taxón',
       deleteTaxonConfirm: '¿Eliminar el taxón {{code}} - {{scientificName}}?\n$t(common.cantUndoWarning)',
+      filterTaxaPlaceholder: 'Filtrar por código, familia, género, nombre científico o vernáculo',
+      noTaxaMatchingFilter: 'Ningún taxón coincide con el filtro',
       sortTaxa: 'Ordenar',
       sortTaxaBy: {
         code: 'Por código',

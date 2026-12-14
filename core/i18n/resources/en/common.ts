@@ -1223,6 +1223,8 @@ $t(common.appNameFull)
       importMissingPublishedTaxaTruncated: '$t(taxonomy.edit.importMissingPublishedTaxa) (+{{extra}} more)',
       addTaxon: 'Add taxon',
       deleteTaxonConfirm: 'Delete the taxon {{code}} - {{scientificName}}?\n$t(common.cantUndoWarning)',
+      filterTaxaPlaceholder: 'Filter by code, family, genus, scientific or vernacular name',
+      noTaxaMatchingFilter: 'No taxa matching the filter',
       sortTaxa: 'Sort',
       sortTaxaBy: {
         code: 'By code',

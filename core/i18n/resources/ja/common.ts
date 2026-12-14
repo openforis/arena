@@ -1217,6 +1217,8 @@ $t(common.appNameFull)
       importMissingPublishedTaxaTruncated: '$t(taxonomy.edit.importMissingPublishedTaxa)（他{{extra}}件）',
       addTaxon: '分類群を追加',
       deleteTaxonConfirm: '分類群 {{code}} - {{scientificName}} を削除しますか？\n$t(common.cantUndoWarning)',
+      filterTaxaPlaceholder: 'コード、科、属、学名または一般名で絞り込み',
+      noTaxaMatchingFilter: 'フィルターに一致する分類群はありません',
       sortTaxa: '並べ替え',
       sortTaxaBy: {
         code: 'コード順',

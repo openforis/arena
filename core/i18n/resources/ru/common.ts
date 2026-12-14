@@ -1310,6 +1310,8 @@ $t(common.appNameFull)
       importMissingPublishedTaxaTruncated: '$t(taxonomy.edit.importMissingPublishedTaxa) (ещё {{extra}})',
       addTaxon: 'Добавить таксон',
       deleteTaxonConfirm: 'Удалить таксон {{code}} - {{scientificName}}?\n$t(common.cantUndoWarning)',
+      filterTaxaPlaceholder: 'Фильтр по коду, семейству, роду, научному или местному названию',
+      noTaxaMatchingFilter: 'Нет таксонов, соответствующих фильтру',
       sortTaxa: 'Сортировать',
       sortTaxaBy: {
         code: 'По коду',

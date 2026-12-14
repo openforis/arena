@@ -35,6 +35,33 @@ const searchValueProcessorByType = {
 const getTaxaOrderBy = (draft: boolean) =>
   `(${DbUtils.getPropColCombined(Taxon.propKeys.position, draft, 't.')})::integer NULLS LAST, t.id`
 
+const taxaSearchPropKeys = [
+  Taxon.propKeys.code,
+  Taxon.propKeys.family,
+  Taxon.propKeys.genus,
+  Taxon.propKeys.scientificName,
+]
+
+// matches the search text (case insensitive, anywhere) in the code, family, genus, scientific name or a vernacular name
+const getTaxaSearchCondition = ({ surveyId, draft }: { surveyId: number; draft: boolean }) => {
+  const propsConditions = taxaSearchPropKeys.map(
+    (propKey) => `${DbUtils.getPropColCombined(propKey, draft, 't.')} ILIKE $/searchPattern/`
+  )
+  const vernacularNamePublishedCondition = draft ? '' : `AND vn_search.props <> '{}'::jsonb`
+  return `(
+    ${propsConditions.join(' OR ')}
+    OR EXISTS (
+      SELECT 1 FROM ${Schemata.getSchemaSurvey(surveyId)}.taxon_vernacular_name vn_search
+      WHERE vn_search.taxon_uuid = t.uuid
+        ${vernacularNamePublishedCondition}
+        AND ${DbUtils.getPropColCombined(TaxonVernacularName.keysProps.name, draft, 'vn_search.')} ILIKE $/searchPattern/
+    )
+  )`
+}
+
+// LIKE pattern matching the search text anywhere: its wildcards are escaped
+const toSearchPattern = (search: string) => `%${search.trim().replaceAll(/[\\%_]/g, String.raw`\$&`)}%`
+
 const getTaxonVernacularNameSelectFields = (draft: boolean) => `
   t.*,
   vn.uuid AS vernacular_name_uuid,
@@ -359,6 +386,31 @@ export const countTaxaByTaxonomyUuid = (
   )
 }
 
+/**
+ * Counts the taxa of a taxonomy, only the ones matching the search text when specified.
+ */
+export const countTaxa = (
+  {
+    surveyId,
+    taxonomyUuid,
+    draft = false,
+    search = null,
+  }: { surveyId: number; taxonomyUuid: string; draft?: boolean; search?: string | null },
+  client: DbClient = db
+): Promise<number> => {
+  const schema = Schemata.getSchemaSurvey(surveyId)
+  const whereClause = DbUtils.getWhereClause(
+    't.taxonomy_uuid = $/taxonomyUuid/',
+    !draft && `t.props <> '{}'::jsonb`,
+    !A.isEmpty(search?.trim()) && getTaxaSearchCondition({ surveyId, draft })
+  )
+  return client.one(
+    `SELECT COUNT(*) FROM ${schema}.taxon t ${whereClause}`,
+    { taxonomyUuid, searchPattern: search ? toSearchPattern(search) : null },
+    (r) => Number.parseInt(r.count, 10)
+  )
+}
+
 const fetchTaxaCountIndexedByTaxonomyUuid = async (
   { surveyId, draft = false }: { surveyId: number; draft?: boolean },
   client: DbClient = db
@@ -439,6 +491,7 @@ export const fetchTaxaWithVernacularNames = async (
     backup = false,
     limit = null,
     offset = 0,
+    search = null,
     vernacularNamesPublished = false,
   }: {
     surveyId: number
@@ -449,6 +502,8 @@ export const fetchTaxaWithVernacularNames = async (
     backup?: boolean
     limit?: number | null
     offset?: number
+    // only the taxa matching this text; their index stays the position in the whole taxonomy
+    search?: string | null
     // adds a published flag to each vernacular name (taxonomy editor)
     vernacularNamesPublished?: boolean
   },
@@ -470,12 +525,18 @@ export const fetchTaxaWithVernacularNames = async (
   }
   const whereCondition = DbUtils.getWhereClause(...whereConditions)
 
-  const queryParams: Record<string, unknown> = { taxonomyUuid, taxonUuid, limit, offset }
+  const searching = !A.isEmpty(search?.trim())
+  const queryParams: Record<string, unknown> = {
+    taxonomyUuid,
+    taxonUuid,
+    limit,
+    offset,
+    searchPattern: searching ? toSearchPattern(search) : null,
+  }
   if (!allTaxonomiesIncluded && taxonomyUuidsExceedingMaxItems.length > 0) {
     queryParams.excludedTaxonomyUuids = taxonomyUuidsExceedingMaxItems
   }
-  return client.map(
-    `
+  const taxaQuery = `
       WITH vernacular_names AS (
         SELECT
           vn.taxon_uuid,
@@ -524,8 +585,13 @@ export const fetchTaxaWithVernacularNames = async (
           vn.taxon_uuid = t.uuid
       ${whereCondition}
       GROUP BY
-          t.taxonomy_uuid, t.id
-      ORDER BY ${getTaxaOrderBy(draft)}
+          t.taxonomy_uuid, t.id`
+  // with a search, the taxa are filtered after numbering them, to keep their position in the taxonomy
+  const taxaQueryFiltered = searching
+    ? `SELECT t.* FROM (${taxaQuery}) t WHERE ${getTaxaSearchCondition({ surveyId, draft })} ORDER BY t.index`
+    : `${taxaQuery} ORDER BY ${getTaxaOrderBy(draft)}`
+  return client.map(
+    `${taxaQueryFiltered}
       LIMIT ${limit ? '$/limit/' : 'ALL'} 
       OFFSET $/offset/
     `,

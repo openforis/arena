@@ -1217,6 +1217,8 @@ $t(common.appNameFull)
       importMissingPublishedTaxaTruncated: '$t(taxonomy.edit.importMissingPublishedTaxa) (+{{extra}} lainnya)',
       addTaxon: 'Tambah takson',
       deleteTaxonConfirm: 'Hapus takson {{code}} - {{scientificName}}?\n$t(common.cantUndoWarning)',
+      filterTaxaPlaceholder: 'Filter berdasarkan kode, famili, genus, nama ilmiah atau lokal',
+      noTaxaMatchingFilter: 'Tidak ada takson yang cocok dengan filter',
       sortTaxa: 'Urutkan',
       sortTaxaBy: {
         code: 'Berdasarkan kode',
