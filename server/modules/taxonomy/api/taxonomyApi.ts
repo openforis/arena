@@ -27,8 +27,11 @@ const sendTaxonomies = async (res: ExpressResponse, surveyId: number, draft: boo
 const taxonomyUpdatablePropKeys = [Taxonomy.keysProps.name, Taxonomy.keysProps.descriptions, ItemImage.settingsPropKey]
 
 // the request params parser turns "true" and "false" into booleans
-const toSearchText = (search: unknown): string | null =>
-  search === undefined || search === null ? null : String(search)
+const toSearchText = (search: unknown): string | null => {
+  if (typeof search === 'string') return search
+  if (typeof search === 'boolean' || typeof search === 'number') return String(search)
+  return null
+}
 
 export const init = (app: Router) => {
   // ====== CREATE

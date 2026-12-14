@@ -60,7 +60,8 @@ const getTaxaSearchCondition = ({ surveyId, draft }: { surveyId: number; draft: 
 }
 
 // LIKE pattern matching the search text anywhere: its wildcards are escaped
-const toSearchPattern = (search: string) => `%${search.trim().replaceAll(/[\\%_]/g, String.raw`\$&`)}%`
+const likeWildcardsEscapeReplacement = String.raw`\$&`
+const toSearchPattern = (search: string) => `%${search.trim().replaceAll(/[\\%_]/g, likeWildcardsEscapeReplacement)}%`
 
 const getTaxonVernacularNameSelectFields = (draft: boolean) => `
   t.*,
