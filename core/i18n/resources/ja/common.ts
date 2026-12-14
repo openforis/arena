@@ -1217,8 +1217,29 @@ $t(common.appNameFull)
       importMissingPublishedTaxaTruncated: '$t(taxonomy.edit.importMissingPublishedTaxa)（他{{extra}}件）',
       addTaxon: '分類群を追加',
       deleteTaxonConfirm: '分類群 {{code}} - {{scientificName}} を削除しますか？\n$t(common.cantUndoWarning)',
-      filterTaxaPlaceholder: 'コード、科、属、学名または一般名で絞り込み',
+      filterTaxa: 'フィルター',
+      filterTaxaInfo:
+        'コード、科、属、学名または一般名に入力したテキストを含む分類群のみを表示します（大文字と小文字は区別しません）。フィルター中は分類群を上下に移動できません。分類群フォームの位置を使用してください。',
       noTaxaMatchingFilter: 'フィルターに一致する分類群はありません',
+      importTemplate: {
+        download: 'ダウンロード',
+        fileFormat: 'ファイル形式',
+        fileFormatInfo: 'テンプレートの表の形式：CSV（カンマ区切りのテキストファイル）または Excel（.xlsx）。',
+        fileFormats: {
+          csv: 'CSV',
+          xlsx: 'Excel',
+        },
+        templateType: 'テンプレート',
+        templateTypeInfo:
+          '固有：この分類体系の列（一般名の言語と追加プロパティ）。汎用：任意の分類体系に合わせて調整できる例の列（シノニム、いくつかの一般名の言語と追加プロパティ）。',
+        templateTypes: {
+          generic: '汎用',
+          specific: 'この分類体系に固有',
+        },
+        withImages: '画像を含める',
+        withImagesInfo:
+          '表と画像フォルダーを含む ZIP ファイルをダウンロードします：表には分類群の画像の列（ファイル名、画像の種類、キャプション、クレジット）と例の画像が含まれます。',
+      },
       sortTaxa: '並べ替え',
       sortTaxaBy: {
         code: 'コード順',

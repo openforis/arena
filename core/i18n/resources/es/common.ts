@@ -1136,8 +1136,30 @@ $t(common.appNameFull)
       importMissingPublishedTaxaTruncated: '$t(taxonomy.edit.importMissingPublishedTaxa) (+{{extra}} más)',
       addTaxon: 'Añadir taxón',
       deleteTaxonConfirm: '¿Eliminar el taxón {{code}} - {{scientificName}}?\n$t(common.cantUndoWarning)',
-      filterTaxaPlaceholder: 'Filtrar por código, familia, género, nombre científico o vernáculo',
+      filterTaxa: 'Filtro',
+      filterTaxaInfo:
+        'Muestra solo los taxones cuyo código, familia, género, nombre científico o nombre vernáculo contiene el texto escrito (sin distinguir mayúsculas). Mientras los taxones están filtrados no se pueden mover hacia arriba o abajo: use Posición en el formulario del taxón.',
       noTaxaMatchingFilter: 'Ningún taxón coincide con el filtro',
+      importTemplate: {
+        download: 'Descargar',
+        fileFormat: 'Formato de archivo',
+        fileFormatInfo:
+          'Formato de la tabla de la plantilla: CSV (archivo de texto, valores separados por comas) o Excel (.xlsx).',
+        fileFormats: {
+          csv: 'CSV',
+          xlsx: 'Excel',
+        },
+        templateType: 'Plantilla',
+        templateTypeInfo:
+          'Específica: las columnas de esta taxonomía (sus idiomas vernáculos y propiedades adicionales). Genérica: columnas de ejemplo (sinónimo, algunos idiomas vernáculos y propiedades adicionales) para adaptar a cualquier taxonomía.',
+        templateTypes: {
+          generic: 'Genérica',
+          specific: 'Específica de esta taxonomía',
+        },
+        withImages: 'Incluir imágenes',
+        withImagesInfo:
+          'Descarga un archivo ZIP con la tabla y una carpeta de imágenes: la tabla tiene las columnas de las imágenes de los taxones (nombre de archivo, tipo de imagen, leyenda y crédito), con imágenes de ejemplo.',
+      },
       sortTaxa: 'Ordenar',
       sortTaxaBy: {
         code: 'Por código',

@@ -55,7 +55,10 @@ const TaxaTableRow = (props: TaxaTableRowProps) => {
       </div>
       <div className="taxonomy__taxon-scientific-name">
         {images.length > 0 && <ItemImageThumbnail image={images[0]} size={20} />}
-        <HighlightedText highlight={search} text={Taxon.getScientificName(taxon)} />
+        {/* a single flex item: the highlighted parts are not spaced by the gap */}
+        <span>
+          <HighlightedText highlight={search} text={Taxon.getScientificName(taxon)} />
+        </span>
       </div>
       {vernacularLanguageCodes.map((lang) => {
         const vernacularNames = Taxon.getVernacularNamesByLang(lang)(taxon)

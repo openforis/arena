@@ -1247,8 +1247,29 @@ $t(common.appNameFull)
       importMissingPublishedTaxaTruncated: '$t(taxonomy.edit.importMissingPublishedTaxa) (+{{extra}} weitere)',
       addTaxon: 'Taxon hinzufügen',
       deleteTaxonConfirm: 'Taxon {{code}} - {{scientificName}} löschen?\n$t(common.cantUndoWarning)',
-      filterTaxaPlaceholder: 'Nach Code, Familie, Gattung, wissenschaftlichem oder Volksnamen filtern',
+      filterTaxa: 'Filter',
+      filterTaxaInfo:
+        'Zeigt nur die Taxa, deren Code, Familie, Gattung, wissenschaftlicher Name oder Volksname den eingegebenen Text enthält (ohne Groß-/Kleinschreibung). Solange die Taxa gefiltert sind, können sie nicht nach oben oder unten verschoben werden: Position im Taxonformular verwenden.',
       noTaxaMatchingFilter: 'Keine Taxa entsprechen dem Filter',
+      importTemplate: {
+        download: 'Herunterladen',
+        fileFormat: 'Dateiformat',
+        fileFormatInfo: 'Format der Tabelle der Vorlage: CSV (Textdatei, kommagetrennte Werte) oder Excel (.xlsx).',
+        fileFormats: {
+          csv: 'CSV',
+          xlsx: 'Excel',
+        },
+        templateType: 'Vorlage',
+        templateTypeInfo:
+          'Spezifisch: die Spalten dieser Taxonomie (ihre Volkssprachen und zusätzlichen Eigenschaften). Generisch: Beispielspalten (Synonym, einige Volkssprachen und zusätzliche Eigenschaften), an jede Taxonomie anpassbar.',
+        templateTypes: {
+          generic: 'Generisch',
+          specific: 'Spezifisch für diese Taxonomie',
+        },
+        withImages: 'Bilder einschließen',
+        withImagesInfo:
+          'Lädt eine ZIP-Datei mit der Tabelle und einem Bilderordner herunter: die Tabelle erhält die Spalten der Taxonbilder (Dateiname, Bildtyp, Beschriftung und Urheber), mit Beispielbildern.',
+      },
       sortTaxa: 'Sortieren',
       sortTaxaBy: {
         code: 'Nach Code',

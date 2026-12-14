@@ -1217,8 +1217,29 @@ $t(common.appNameFull)
       importMissingPublishedTaxaTruncated: '$t(taxonomy.edit.importMissingPublishedTaxa) (+{{extra}} lainnya)',
       addTaxon: 'Tambah takson',
       deleteTaxonConfirm: 'Hapus takson {{code}} - {{scientificName}}?\n$t(common.cantUndoWarning)',
-      filterTaxaPlaceholder: 'Filter berdasarkan kode, famili, genus, nama ilmiah atau lokal',
+      filterTaxa: 'Filter',
+      filterTaxaInfo:
+        'Hanya menampilkan takson yang kode, famili, genus, nama ilmiah atau nama lokalnya berisi teks yang diketik (tidak peka huruf besar/kecil). Selama takson difilter, takson tidak dapat dipindahkan ke atas atau ke bawah: gunakan Posisi di formulir takson.',
       noTaxaMatchingFilter: 'Tidak ada takson yang cocok dengan filter',
+      importTemplate: {
+        download: 'Unduh',
+        fileFormat: 'Format file',
+        fileFormatInfo: 'Format tabel templat: CSV (file teks, nilai dipisahkan koma) atau Excel (.xlsx).',
+        fileFormats: {
+          csv: 'CSV',
+          xlsx: 'Excel',
+        },
+        templateType: 'Templat',
+        templateTypeInfo:
+          'Spesifik: kolom taksonomi ini (bahasa lokal dan properti tambahannya). Generik: kolom contoh (sinonim, beberapa bahasa lokal dan properti tambahan) untuk disesuaikan dengan taksonomi apa pun.',
+        templateTypes: {
+          generic: 'Generik',
+          specific: 'Spesifik untuk taksonomi ini',
+        },
+        withImages: 'Sertakan gambar',
+        withImagesInfo:
+          'Mengunduh file ZIP berisi tabel dan folder gambar: tabel memiliki kolom gambar takson (nama file, jenis gambar, keterangan dan kredit), dengan gambar contoh.',
+      },
       sortTaxa: 'Urutkan',
       sortTaxaBy: {
         code: 'Berdasarkan kode',

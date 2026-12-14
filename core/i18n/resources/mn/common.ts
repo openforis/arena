@@ -1223,8 +1223,29 @@ $t(common.appNameFull)
       importMissingPublishedTaxaTruncated: '$t(taxonomy.edit.importMissingPublishedTaxa) (+{{extra}} дахин)',
       addTaxon: 'Таксон нэмэх',
       deleteTaxonConfirm: '{{code}} - {{scientificName}} таксоныг устгах уу?\n$t(common.cantUndoWarning)',
-      filterTaxaPlaceholder: 'Код, овог, төрөл, шинжлэх ухааны эсвэл нутгийн нэрээр шүүх',
+      filterTaxa: 'Шүүлтүүр',
+      filterTaxaInfo:
+        'Код, овог, төрөл, шинжлэх ухааны нэр эсвэл нутгийн нэр нь бичсэн текстийг агуулсан таксонуудыг л харуулна (том жижиг үсэг ялгахгүй). Шүүсэн үед таксоныг дээш доош зөөх боломжгүй: таксоны маягтын Байрлалыг ашиглана уу.',
       noTaxaMatchingFilter: 'Шүүлтүүрт тохирох таксон алга',
+      importTemplate: {
+        download: 'Татах',
+        fileFormat: 'Файлын формат',
+        fileFormatInfo: 'Загварын хүснэгтийн формат: CSV (таслалаар тусгаарласан текст файл) эсвэл Excel (.xlsx).',
+        fileFormats: {
+          csv: 'CSV',
+          xlsx: 'Excel',
+        },
+        templateType: 'Загвар',
+        templateTypeInfo:
+          'Тусгай: энэ ангилал зүйн баганууд (нутгийн нэрийн хэлүүд болон нэмэлт шинж чанарууд). Ерөнхий: аливаа ангилал зүйд тохируулах жишээ баганууд (синоним, зарим нутгийн нэрийн хэл болон нэмэлт шинж чанарууд).',
+        templateTypes: {
+          generic: 'Ерөнхий',
+          specific: 'Энэ ангилал зүйд зориулсан',
+        },
+        withImages: 'Зураг оруулах',
+        withImagesInfo:
+          'Хүснэгт болон зургийн хавтас бүхий ZIP файл татна: хүснэгтэд таксоны зургийн баганууд (файлын нэр, зургийн төрөл, тайлбар, зохиогч) болон жишээ зургууд орно.',
+      },
       sortTaxa: 'Эрэмбэлэх',
       sortTaxaBy: {
         code: 'Кодоор',

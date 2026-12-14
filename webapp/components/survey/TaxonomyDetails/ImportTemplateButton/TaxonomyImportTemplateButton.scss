@@ -1,0 +1,17 @@
+.taxonomy-import-template {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+  padding: 1rem;
+
+  .form-item {
+    display: grid;
+    grid-template-columns: 10rem auto;
+    align-items: center;
+  }
+
+  .taxonomy-import-template__buttons {
+    display: flex;
+    justify-content: center;
+  }
+}

@@ -1268,8 +1268,30 @@ $t(common.appNameFull)
       importMissingPublishedTaxaTruncated: '$t(taxonomy.edit.importMissingPublishedTaxa) (+{{extra}} još)',
       addTaxon: 'Dodaj takson',
       deleteTaxonConfirm: 'Obrisati takson {{code}} - {{scientificName}}?\n$t(common.cantUndoWarning)',
-      filterTaxaPlaceholder: 'Filtriraj po kodu, familiji, rodu, naučnom ili narodnom nazivu',
+      filterTaxa: 'Filter',
+      filterTaxaInfo:
+        'Prikazuje samo taksone čiji kod, familija, rod, naučni ili narodni naziv sadrži uneti tekst (bez razlikovanja velikih i malih slova). Dok su taksoni filtrirani ne mogu se pomerati gore ili dole: koristite Poziciju u obrascu taksona.',
       noTaxaMatchingFilter: 'Nema taksona koji odgovaraju filteru',
+      importTemplate: {
+        download: 'Preuzmi',
+        fileFormat: 'Format datoteke',
+        fileFormatInfo:
+          'Format tabele šablona: CSV (tekstualna datoteka, vrednosti odvojene zarezima) ili Excel (.xlsx).',
+        fileFormats: {
+          csv: 'CSV',
+          xlsx: 'Excel',
+        },
+        templateType: 'Šablon',
+        templateTypeInfo:
+          'Specifičan: kolone ove taksonomije (njeni jezici narodnih naziva i dodatna svojstva). Generički: primeri kolona (sinonim, neki jezici narodnih naziva i dodatna svojstva) za prilagođavanje bilo kojoj taksonomiji.',
+        templateTypes: {
+          generic: 'Generički',
+          specific: 'Specifičan za ovu taksonomiju',
+        },
+        withImages: 'Uključi slike',
+        withImagesInfo:
+          'Preuzima ZIP datoteku sa tabelom i folderom slika: tabela dobija kolone slika taksona (naziv datoteke, tip slike, opis i autor), sa primerima slika.',
+      },
       sortTaxa: 'Sortiraj',
       sortTaxaBy: {
         code: 'Po šifri',

@@ -3,6 +3,7 @@ import { useEffect, useRef } from 'react'
 import { AppIcon } from '@webapp/components/AppIcon'
 import { ButtonAdd, ButtonMenu } from '@webapp/components/buttons'
 import { TextInput } from '@webapp/components/form'
+import { FormItem } from '@webapp/components/form/Input'
 import { TestId } from '@webapp/utils/testId'
 import { MetaItemEditorToolbar } from '../../MetaItemEditorHeader'
 
@@ -48,14 +49,14 @@ export const TaxaTableHeaderLeft = (props: TaxaTableHeaderLeftProps) => {
           />
         </>
       )}
-      <TextInput
-        className="taxonomy__taxa-filter"
-        defaultValue={search}
-        onChange={onSearchChange}
-        placeholder="taxonomy.edit.filterTaxaPlaceholder"
-        startAdornment={<AppIcon name="search" size={18} />}
-        testId={TestId.taxonomyDetails.taxaFilter}
-      />
+      <FormItem className="taxonomy__taxa-filter" info="taxonomy.edit.filterTaxaInfo" label="taxonomy.edit.filterTaxa">
+        <TextInput
+          defaultValue={search}
+          onChange={onSearchChange}
+          startAdornment={<AppIcon name="search" size={18} />}
+          testId={TestId.taxonomyDetails.taxaFilter}
+        />
+      </FormItem>
     </MetaItemEditorToolbar>
   )
 }

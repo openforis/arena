@@ -120,10 +120,14 @@
   gap: 0.3rem;
 }
 
-.taxonomy__taxa-filter {
-  // wide enough for the placeholder (which lists the searched fields)
-  width: 45rem;
-  max-width: 100%;
+.taxonomy__taxa-filter.form-item {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+
+  .input-text {
+    width: 18rem;
+  }
 }
 
 .taxonomy .highlighted-text__match {

@@ -1223,8 +1223,30 @@ $t(common.appNameFull)
       importMissingPublishedTaxaTruncated: '$t(taxonomy.edit.importMissingPublishedTaxa) (+{{extra}} more)',
       addTaxon: 'Add taxon',
       deleteTaxonConfirm: 'Delete the taxon {{code}} - {{scientificName}}?\n$t(common.cantUndoWarning)',
-      filterTaxaPlaceholder: 'Filter by code, family, genus, scientific or vernacular name',
+      filterTaxa: 'Filter',
+      filterTaxaInfo:
+        'Shows only the taxa whose code, family, genus, scientific name or vernacular name contains the typed text (case insensitive). While the taxa are filtered they cannot be moved up or down: use Position in the taxon form.',
       noTaxaMatchingFilter: 'No taxa matching the filter',
+      importTemplate: {
+        download: 'Download',
+        fileFormat: 'File format',
+        fileFormatInfo:
+          'Format of the table of the template: CSV (text file, comma separated values) or Excel (.xlsx).',
+        fileFormats: {
+          csv: 'CSV',
+          xlsx: 'Excel',
+        },
+        templateType: 'Template',
+        templateTypeInfo:
+          'Specific: the columns of this taxonomy (its vernacular languages and extra properties). Generic: example columns (synonym, some vernacular languages and extra properties) to adapt to any taxonomy.',
+        templateTypes: {
+          generic: 'Generic',
+          specific: 'Specific to this taxonomy',
+        },
+        withImages: 'Include images',
+        withImagesInfo:
+          'Downloads a ZIP file with the table and an images folder: the table gets the columns of the taxon images (file name, picture type, caption and credit), with example images.',
+      },
       sortTaxa: 'Sort',
       sortTaxaBy: {
         code: 'By code',

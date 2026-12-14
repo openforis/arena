@@ -1,12 +1,10 @@
-import { DataImportTemplateTypes } from '@core/dataImport'
-import { FileFormats } from '@core/fileFormats'
 import * as StringUtils from '@core/stringUtils'
 import * as ItemImageUtils from '@core/survey/itemImage'
 import { isMetaItemNameDuplicate } from '@core/survey/metaItemNameValidator'
 import * as Survey from '@core/survey/survey'
 import * as Taxonomy from '@core/survey/taxonomy'
 import * as Validation from '@core/validation/validation'
-import { Button, ButtonDownload, ButtonMenu, ButtonMenuExport } from '@webapp/components/buttons'
+import { Button, ButtonMenuExport } from '@webapp/components/buttons'
 import UploadButton from '@webapp/components/buttons/UploadButton'
 import ErrorBadge from '@webapp/components/ErrorBadge'
 import { FormItem, Input } from '@webapp/components/form/Input'
@@ -18,15 +16,9 @@ import { ExtraPropDefsEditorPanel } from '../../ExtraPropDefsEditor'
 import { ItemImagesSettingsEditor } from '../../ItemImages'
 import { metaItemTypes, newNameDuplicateValidation } from '../../MetaItemCreateDialog'
 import { MetaItemEditorHeader } from '../../MetaItemEditorHeader'
+import { TaxonomyImportTemplateButton } from '../ImportTemplateButton'
 import { State } from '../store'
 import { VernacularLanguagesEditorPanel } from '../VernacularLanguagesEditorPanel'
-
-const templateFileFormats = [FileFormats.csv, FileFormats.xlsx]
-
-const templateVariants = Object.values(DataImportTemplateTypes).flatMap((templateType) => [
-  { templateType, withImages: false },
-  { templateType, withImages: true },
-])
 
 type HeaderProps = {
   state: Record<string, any>
@@ -110,26 +102,7 @@ const Header = (props: HeaderProps) => {
                   onChange={([file]) => Actions.upload({ state, file })}
                   title="common.importFromExcelOrCSVFile"
                 />
-                <ButtonMenu
-                  className="date-import-template-menu-btn"
-                  label="dataImportView:templateForImport"
-                  iconName="download"
-                  iconSize={16}
-                  items={templateVariants.flatMap(({ templateType, withImages }) =>
-                    templateFileFormats.map((fileFormat) => ({
-                      key: `taxonomy-import-template-${templateType}${withImages ? '-with-images' : ''}-${fileFormat}`,
-                      content: (
-                        <ButtonDownload
-                          href={`/api/survey/${surveyId}/taxonomies/${taxonomyUuid}/import-template/`}
-                          requestParams={{ draft: canEdit, fileFormat, templateType, withImages }}
-                          label={`dataImportView:templateFor_${templateType}DataImport${withImages ? '_withImages' : ''}_${fileFormat}`}
-                          variant="text"
-                        />
-                      ),
-                    }))
-                  )}
-                  variant="outlined"
-                />
+                <TaxonomyImportTemplateButton draft={canEdit} taxonomyUuid={taxonomyUuid} />
               </>
             )}
             <ButtonMenuExport

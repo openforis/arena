@@ -1239,8 +1239,30 @@ $t(common.appNameFull)
       importMissingPublishedTaxaTruncated: '$t(taxonomy.edit.importMissingPublishedTaxa) (+{{extra}} de plus)',
       addTaxon: 'Ajouter un taxon',
       deleteTaxonConfirm: 'Supprimer le taxon {{code}} - {{scientificName}} ?\n$t(common.cantUndoWarning)',
-      filterTaxaPlaceholder: 'Filtrer par code, famille, genre, nom scientifique ou vernaculaire',
+      filterTaxa: 'Filtre',
+      filterTaxaInfo:
+        'N’affiche que les taxons dont le code, la famille, le genre, le nom scientifique ou un nom vernaculaire contient le texte saisi (sans tenir compte des majuscules). Tant que les taxons sont filtrés, ils ne peuvent pas être déplacés vers le haut ou le bas : utilisez Position dans le formulaire du taxon.',
       noTaxaMatchingFilter: 'Aucun taxon ne correspond au filtre',
+      importTemplate: {
+        download: 'Télécharger',
+        fileFormat: 'Format de fichier',
+        fileFormatInfo:
+          'Format du tableau du modèle : CSV (fichier texte, valeurs séparées par des virgules) ou Excel (.xlsx).',
+        fileFormats: {
+          csv: 'CSV',
+          xlsx: 'Excel',
+        },
+        templateType: 'Modèle',
+        templateTypeInfo:
+          'Spécifique : les colonnes de cette taxonomie (ses langues vernaculaires et propriétés supplémentaires). Générique : des colonnes d’exemple (synonyme, quelques langues vernaculaires et propriétés supplémentaires) à adapter à n’importe quelle taxonomie.',
+        templateTypes: {
+          generic: 'Générique',
+          specific: 'Spécifique à cette taxonomie',
+        },
+        withImages: 'Inclure les images',
+        withImagesInfo:
+          'Télécharge un fichier ZIP avec le tableau et un dossier d’images : le tableau contient les colonnes des images des taxons (nom de fichier, type d’image, légende et crédit), avec des images d’exemple.',
+      },
       sortTaxa: 'Trier',
       sortTaxaBy: {
         code: 'Par code',

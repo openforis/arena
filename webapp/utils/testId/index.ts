@@ -491,6 +491,8 @@ export const TestId = {
     doneEditBtn: 'taxonomy-done-edit-btn',
     taxonomyName: 'taxonomy-name',
     taxonomyDescription: _withLang('taxonomy-description'),
+    importTemplateBtn: 'taxonomy-import-template-btn',
+    importTemplateDownloadBtn: 'taxonomy-import-template-download-btn',
     taxaFilter: 'taxonomy-taxa-filter',
     uploadInput: 'taxonomy-upload-input',
   },
