@@ -26,15 +26,15 @@ export default {
     push_notification: 'Уведомление в приложении',
   },
   preview: 'Предпросмотр',
+  sendMessage: {
+    label: 'Отправить сообщение',
+    confirmTitle: 'Вы уверены, что хотите отправить это сообщение?',
+  },
   severity: {
     label: 'Важность',
     info: 'Информация',
     warning: 'Предупреждение',
     critical: 'Критическое',
-  },
-  sendMessage: {
-    label: 'Отправить сообщение',
-    confirmTitle: 'Вы уверены, что хотите отправить это сообщение?',
   },
   status: {
     label: 'Статус',

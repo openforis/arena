@@ -13,14 +13,14 @@ import { assistantPanelStore } from './assistantPanelStore'
  */
 export const AssistantConversationBar = ({ title, busy }: { title: string | null; busy: boolean }) => {
   const t = useI18nT()
-  const shownTitle = title === null ? '' : title || t('aiAssistant.newConversationTitle')
+  const shownTitle = title === null ? '' : title || t('aiAssistant:newConversationTitle')
   return (
     <div className="ai-assistant-panel__bar" data-testid={TestId.aiAssistant.conversationBar}>
       <Button
         disabled={busy}
         iconName="arrowBack"
         iconSize={18}
-        label="aiAssistant.back"
+        label="aiAssistant:back"
         onClick={assistantPanelStore.showHome}
         showLabel={false}
         size="small"

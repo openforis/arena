@@ -24,15 +24,15 @@ Certaines variables de substitution sont également disponibles :
     push_notification: "Notification dans l'application",
   },
   preview: 'Aperçu',
+  sendMessage: {
+    label: 'Envoyer le message',
+    confirmTitle: 'Êtes-vous sûr(e) de vouloir envoyer ce message ?',
+  },
   severity: {
     label: 'Gravité',
     info: 'Information',
     warning: 'Avertissement',
     critical: 'Critique',
-  },
-  sendMessage: {
-    label: 'Envoyer le message',
-    confirmTitle: 'Êtes-vous sûr(e) de vouloir envoyer ce message ?',
   },
   status: {
     label: 'Statut',

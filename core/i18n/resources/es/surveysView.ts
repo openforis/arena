@@ -1,0 +1,21 @@
+export default {
+  chains: 'Cadenas',
+  confirmUpdateSurveyOwner: '¿Cambiar el propietario de la encuesta "{{surveyName}}" a "{{ownerName}}"?',
+  cycles: 'Ciclos',
+  datePublished: 'Fecha de publicación',
+  editUserExtraProps: 'Editar propiedades adicionales de usuario',
+  editUserExtraPropsForSurvey: 'Editar propiedades adicionales de usuario para la encuesta "{{surveyName}}"',
+  filter: 'Filtro',
+  filterPlaceholder: 'Filtrar por nombre, etiqueta o propietario',
+  languages: 'Idiomas',
+  nodes: 'Nodos',
+  noSurveysMatchingFilter: 'No hay encuestas que coincidan con el filtro especificado',
+  onlyOwn: 'Solo encuestas propias',
+  records: 'Registros',
+  recordsCreatedWithMoreApps: 'Registros creados con más aplicaciones:',
+  status: {
+    published: 'Publicada',
+    draft: 'Borrador',
+    'published-draft': 'Publicada/Borrador',
+  },
+}

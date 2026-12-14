@@ -37,10 +37,10 @@ const PANEL_DEFAULT_WIDTH = 420
 
 // the Record type makes a missing area a type error
 const areaTabLabelKeys: Record<AssistantArea, string> = {
-  design: 'aiAssistant.tabs.design',
-  analysis: 'aiAnalysis.area',
-  cleaning: 'aiCleaning.area',
-  help: 'aiAssistant.tabs.help',
+  design: 'aiAssistant:tabs.design',
+  analysis: 'ai:analysis.area',
+  cleaning: 'ai:cleaning.area',
+  help: 'aiAssistant:tabs.help',
 }
 
 /**
@@ -118,7 +118,7 @@ const AssistantMenu = ({ api }: { api: AssistantConversationApi }) => {
           key: 'aiSettings',
           iconName: 'settings',
           iconSize: 18,
-          label: 'aiAssistant.menu.aiSettings',
+          label: 'aiAssistant:menu.aiSettings',
           // own profile: the AI settings panel (as the not-available actions do)
           onClick: openUserAiSettings,
           testId: TestId.aiAssistant.aiSettingsBtn,
@@ -128,13 +128,13 @@ const AssistantMenu = ({ api }: { api: AssistantConversationApi }) => {
           className: 'ai-assistant-panel__menu-danger',
           iconName: 'delete',
           iconSize: 18,
-          label: 'aiAssistant.menu.deleteAll',
+          label: 'aiAssistant:menu.deleteAll',
           // onCancel is required by useConfirm's inferred (untyped) parameter
           onClick: () =>
             confirm({
-              key: 'aiAssistant.deleteAllConfirm',
+              key: 'aiAssistant:deleteAllConfirm',
               onOk: () =>
-                void api.clearConversations().catch(() => notifyError({ key: 'aiAssistant.deleteAllFailed' })),
+                void api.clearConversations().catch(() => notifyError({ key: 'aiAssistant:deleteAllFailed' })),
               onCancel: undefined,
             }),
           testId: TestId.aiAssistant.deleteAllBtn,
@@ -142,7 +142,7 @@ const AssistantMenu = ({ api }: { api: AssistantConversationApi }) => {
       ]}
       showCaret={false}
       testId={TestId.aiAssistant.menuBtn}
-      title="aiAssistant.menu.label"
+      title="aiAssistant:menu.label"
     />
   )
 }
@@ -239,7 +239,7 @@ const AssistantPanel = ({ statuses }: { statuses: AssistantAreaStatus[] }) => {
 
   return (
     <dialog
-      aria-label={t('aiAssistant.title')}
+      aria-label={t('aiAssistant:title')}
       className="ai-assistant-panel"
       data-busy={String(api.busy)}
       data-testid={TestId.aiAssistant.panel}
@@ -249,17 +249,17 @@ const AssistantPanel = ({ statuses }: { statuses: AssistantAreaStatus[] }) => {
     >
       <div
         {...panelResize.getHandleProps(PANEL_KEY, PANEL_DEFAULT_WIDTH)}
-        aria-label={t('aiAssistant.resize')}
+        aria-label={t('aiAssistant:resize')}
         className="ai-assistant-panel__resize-handle"
         data-testid={TestId.aiAssistant.panelResizeHandle}
       />
       <div className="ai-assistant-panel__header">
-        <h2 className="ai-assistant-panel__title">{t('aiAssistant.title')}</h2>
+        <h2 className="ai-assistant-panel__title">{t('aiAssistant:title')}</h2>
         {anyAreaShown && (
           <>
             <ButtonIconAdd
               disabled={api.busy}
-              label="aiAssistant.menu.newConversation"
+              label="aiAssistant:menu.newConversation"
               onClick={api.newConversation}
               iconSize={20}
               size="small"
@@ -271,7 +271,7 @@ const AssistantPanel = ({ statuses }: { statuses: AssistantAreaStatus[] }) => {
         <ButtonIconClose
           className="close-btn ai-assistant-panel__close"
           iconSize={20}
-          label="aiAssistant.close"
+          label="aiAssistant:close"
           onClick={closeAssistantPanel}
           testId={TestId.aiAssistant.closeBtn}
         />

@@ -22,30 +22,30 @@ export const LegendPanel = (): ReactElement => {
       <ul className="map-legend__list">
         <li>
           <span className="map-legend__swatch map-legend__swatch--marker" aria-hidden="true" />
-          {t('mapWorkspace.legend.marker')}
+          {t('map:mapWorkspace.legend.marker')}
         </li>
         <li>
           <span className="map-legend__swatch map-legend__swatch--cluster" aria-hidden="true">
             5
           </span>
-          {t('mapWorkspace.legend.cluster')}
+          {t('map:mapWorkspace.legend.cluster')}
         </li>
         {showSamplingPolygon && (
           <li>
             <span className="map-legend__swatch map-legend__swatch--polygon" aria-hidden="true" />
-            {t('mapWorkspace.legend.samplingPolygon')}
+            {t('map:mapWorkspace.legend.samplingPolygon')}
           </li>
         )}
         {options.showUtmGrid && (
           <li>
             <span className="map-legend__swatch map-legend__swatch--grid" aria-hidden="true" />
-            {t('mapWorkspace.legend.utmGrid')}
+            {t('map:mapWorkspace.legend.utmGrid')}
           </li>
         )}
       </ul>
       {overlays.length > 0 && (
         <>
-          <h3 className="map-layers-panel__section-title">{t('mapWorkspace.legend.addedLayers')}</h3>
+          <h3 className="map-layers-panel__section-title">{t('map:mapWorkspace.legend.addedLayers')}</h3>
           <ul className="map-legend__list">
             {overlays.map((overlay) => (
               <li key={overlay.id}>

@@ -6,7 +6,7 @@ import type { ScreenshotSaveOutcome } from '@webapp/components/MapContainer/work
 
 export const DEFAULT_SAVE_TIMEOUT_MS = 30000
 
-const ERRORS_PREFIX = 'mapWorkspace.screenshot.errors'
+const ERRORS_PREFIX = 'map:mapWorkspace.screenshot.errors'
 const SERVER_QUOTA_ERROR = 'cannotInsertFileExceedingQuota'
 
 export type NodeSaveEvent =

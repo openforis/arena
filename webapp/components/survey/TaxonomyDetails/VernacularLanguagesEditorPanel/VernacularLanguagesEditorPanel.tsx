@@ -51,8 +51,8 @@ export const VernacularLanguagesEditorPanel = (props: VernacularLanguagesEditorP
     confirmDelete({
       key:
         total > 0
-          ? 'taxonomy.edit.vernacularLanguages.confirmDeleteWithNames'
-          : 'taxonomy.edit.vernacularLanguages.confirmDelete',
+          ? 'taxonomy:edit.vernacularLanguages.confirmDeleteWithNames'
+          : 'taxonomy:edit.vernacularLanguages.confirmDelete',
       params: { language, count: total },
       onOk: () => onChange(langCodesUpdated, { deleteUnpublishedVernacularNames: total > 0 }),
     })
@@ -61,14 +61,14 @@ export const VernacularLanguagesEditorPanel = (props: VernacularLanguagesEditorP
   return (
     <PanelRight
       className="vernacular-languages-editor-panel"
-      header="taxonomy.edit.vernacularLanguages.title"
+      header="taxonomy:edit.vernacularLanguages.title"
       onClose={onClose}
       width="36rem"
     >
       <div className="vernacular-languages-editor">
-        <p className="vernacular-languages-editor__info">{i18n.t('taxonomy.edit.vernacularLanguages.info')}</p>
+        <p className="vernacular-languages-editor__info">{i18n.t('taxonomy:edit.vernacularLanguages.info')}</p>
         {langCodes.length === 0 && (
-          <p className="vernacular-languages-editor__empty">{i18n.t('taxonomy.edit.vernacularLanguages.empty')}</p>
+          <p className="vernacular-languages-editor__empty">{i18n.t('taxonomy:edit.vernacularLanguages.empty')}</p>
         )}
         {langCodes.map((lang) => (
           <div key={lang} className="vernacular-languages-editor__item">

@@ -37,7 +37,7 @@ export const useAcceptRequestPanel = ({ userAccessRequest, onRequestAccepted }: 
     accessRequestUuid,
     email,
     surveyName: requestProps.surveyName ?? '',
-    surveyLabel: i18n.t('usersAccessRequestView.acceptRequest.surveyLabelInitial'),
+    surveyLabel: i18n.t('usersView:usersAccessRequestView.acceptRequest.surveyLabelInitial'),
     role: AuthGroup.groupNames.surveyManager,
     templateUuid,
   })
@@ -90,14 +90,14 @@ export const useAcceptRequestPanel = ({ userAccessRequest, onRequestAccepted }: 
         : ValidationUtils.getValidationFieldMessages(i18n)(validationServer).join('; ')
       dispatch(
         NotificationActions.notifyError({
-          key: 'usersAccessRequestView.acceptRequest.error',
+          key: 'usersView:usersAccessRequestView.acceptRequest.error',
           params: { error },
         })
       )
     } else {
       dispatch(
         NotificationActions.notifyInfo({
-          key: 'usersAccessRequestView.acceptRequest.requestAcceptedSuccessfully',
+          key: 'usersView:usersAccessRequestView.acceptRequest.requestAcceptedSuccessfully',
           params: { email },
         })
       )
@@ -111,7 +111,7 @@ export const useAcceptRequestPanel = ({ userAccessRequest, onRequestAccepted }: 
     } else {
       dispatch(
         DialogConfirmActions.showDialogConfirm({
-          key: 'usersAccessRequestView.acceptRequest.confirmAcceptRequestAndCreateSurvey',
+          key: 'usersView:usersAccessRequestView.acceptRequest.confirmAcceptRequestAndCreateSurvey',
           params: { email, role: roleLabelFunction(role), surveyName },
           onOk: performAccept,
         })

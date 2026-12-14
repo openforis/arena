@@ -42,7 +42,7 @@ const getDialogNotice = ({
   if (preview.notice) return preview.notice
   if (preview.errorDetails) {
     return {
-      key: 'mapWorkspace.screenshot.errors.captureFailed',
+      key: 'map:mapWorkspace.screenshot.errors.captureFailed',
       params: { details: preview.errorDetails },
       blocking: true,
     }
@@ -108,7 +108,7 @@ export const ScreenshotDialog = (): React.ReactElement => {
     >
       <div className="map-screenshot-dialog" data-testid={TestId.mapWorkspace.screenshotDialog}>
         <DialogTitle id={TITLE_ID} className="map-screenshot-dialog__title">
-          {i18n.t('mapWorkspace.screenshot.title')}
+          {i18n.t('map:mapWorkspace.screenshot.title')}
           <button
             type="button"
             className="map-screenshot-dialog__close"

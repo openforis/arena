@@ -1,18 +1,4 @@
 export default {
-  // Common
-  invalidEmail: 'Email tidak valid',
-  invalidField: '"{{field}}" tidak valid',
-  invalidNumber: 'Angka tidak valid',
-  invalidDate: 'Tanggal tidak valid',
-  minLengthNotRespected: 'Panjang minimum {{minLength}} karakter tidak terpenuhi',
-  nameDuplicate: 'Nama duplikat',
-  nameCannotBeKeyword: `Nama "{{value}}" tidak dapat digunakan: nama tersebut adalah kata yang dicadangkan`,
-  nameInvalid:
-    'Nama "{{name}}" tidak valid: panjangnya maksimal 40 karakter dan hanya boleh berisi huruf kecil, angka, serta simbol "-" dan "_", diawali dengan huruf',
-  nameRequired: 'Nama wajib diisi',
-  requiredField: '{{field}} wajib diisi',
-  rowsDuplicate: 'baris: {{row}} baris duplikat: {{duplicateRow}}',
-
   aggregateFunction: {
     expressionFunctionNotAllowed: `Fungsi "{{name}}" tidak diizinkan`,
     expressionInvalid: `"{{text}}" tidak diizinkan dalam ekspresi`,
@@ -21,13 +7,15 @@ export default {
     expressionUnknownColumn: `"{{name}}" bukan kolom dari entitas`,
     expressionUnterminatedQuote: 'Teks berkutip tidak ditutup',
   },
-
   analysis: {
     labelDefaultLangRequired: 'Label dalam bahasa default survei wajib diisi',
     analysisNodeDefsRequired: 'Setidaknya satu atribut terhitung diperlukan',
     nameDuplicate: 'Rantai pemrosesan dengan nama yang sama sudah ada: {{name}}',
   },
-
+  category: {
+    samplingPointDataCategoryAlreadyExists:
+      'Kategori Data Titik Sampel sudah ada dalam survei ini; hanya boleh ada satu.',
+  },
   categoryEdit: {
     childrenEmpty: '$t(common.childrenEmpty)',
     childrenInvalid: 'Setidaknya satu anak tidak valid',
@@ -44,12 +32,6 @@ export default {
     levelsInvalid: 'Setidaknya satu tingkat tidak valid',
     nameNotSpecified: 'Nama kategori tidak ditentukan',
   },
-
-  category: {
-    samplingPointDataCategoryAlreadyExists:
-      'Kategori Data Titik Sampel sudah ada dalam survei ini; hanya boleh ada satu.',
-  },
-
   categoryImport: {
     cannotDeleteItemsOfPublishedCategory:
       'Tidak dapat menghapus item kategori yang sudah diterbitkan. Item yang tidak ada dalam file impor: {{deletedItemCodes}}',
@@ -69,7 +51,6 @@ export default {
     uuidDuplicate:
       'Kategori ini sudah pernah dikloning ke survei ini (saat ini bernama "{{name}}"). Kategori tidak dapat dikloning lagi.',
   },
-
   dataImport: {
     emptyFile: 'File yang ingin Anda impor kosong',
     emptyFileName: 'Nama file kosong di kolom {{headers}}',
@@ -94,7 +75,6 @@ export default {
       'Catatan dengan kunci "{{keyValues}}" tidak dapat diperbarui: Anda tidak diizinkan menyuntingnya',
     recordNotFound: 'Catatan dengan kunci "{{keyValues}}" tidak ditemukan',
   },
-
   expressions: {
     cannotGetChildOfAttribute: 'tidak dapat mengambil node anak {{childName}} dari atribut {{parentName}}',
     cannotUseCurrentNode: 'tidak dapat menggunakan node saat ini {{name}} dalam ekspresi ini',
@@ -106,25 +86,37 @@ export default {
     unableToFindNodeParent: 'tidak dapat menemukan node induk: {{name}}',
     unableToFindNodeSibling: 'tidak dapat menemukan node saudara: {{name}}',
   },
-
   extraPropEdit: {
     nameInvalid: 'Nama tidak valid',
     nameRequired: 'Nama wajib diisi',
     dataTypeRequired: 'Jenis data wajib diisi',
     valueRequired: 'Nilai wajib diisi',
   },
-
+  invalidDate: 'Tanggal tidak valid',
+  invalidEmail: 'Email tidak valid',
+  invalidField: '"{{field}}" tidak valid',
+  invalidNumber: 'Angka tidak valid',
+  itemImagesImport: {
+    fileNotFound: 'File gambar tidak ditemukan dalam file ZIP: {{fileName}}',
+    fileTooBig: 'Gambar {{fileName}} terlalu besar ({{size}}): ukuran maksimum {{maxSize}}',
+    filesSpaceExceeded: 'Ruang tidak cukup untuk file survei (gambar {{fileName}})',
+    formatNotSupported: 'Format gambar tidak didukung ({{fileName}}): gunakan JPEG, PNG atau WebP',
+    invalidPictureType: 'Jenis gambar "{{pictureType}}" tidak valid untuk gambar {{fileName}}',
+    tableFileNotFound: 'Tidak ada file CSV atau Excel di folder utama file ZIP',
+    tooManyImages: 'Terlalu banyak gambar: maksimum {{maxCount}}',
+  },
   message: {
     bodyRequired: 'Isi pesan wajib diisi',
     subjectRequired: 'Subjek wajib diisi',
     notificationTypeRequired: 'Jenis notifikasi wajib diisi',
     targetsRequired: 'Setidaknya satu target diperlukan',
   },
-
-  nodeValueParser: {
-    attributeNotEditable: '"{{attributeName}}" tidak dapat disunting (hanya-baca atau terhitung).',
-    unsupportedType: '"{{attributeName}}": nilai berjenis {{type}} tidak dapat ditetapkan di sini.',
-  },
+  minLengthNotRespected: 'Panjang minimum {{minLength}} karakter tidak terpenuhi',
+  nameCannotBeKeyword: `Nama "{{value}}" tidak dapat digunakan: nama tersebut adalah kata yang dicadangkan`,
+  nameDuplicate: 'Nama duplikat',
+  nameInvalid:
+    'Nama "{{name}}" tidak valid: panjangnya maksimal 40 karakter dan hanya boleh berisi huruf kecil, angka, serta simbol "-" dan "_", diawali dengan huruf',
+  nameRequired: 'Nama wajib diisi',
   nodeDefEdit: {
     analysisParentEntityRequired: 'Entitas wajib diisi',
     applyIfDuplicate: 'Kondisi "$t(nodeDefEdit:expressionsProp.applyIf)" duplikat',
@@ -165,7 +157,10 @@ export default {
     nameCannotBeRootKeyReservedWord:
       'Nama "{{value}}" tidak dapat digunakan untuk atribut kunci atau kualifikasi dari entitas akar: ini adalah kata yang dicadangkan',
   },
-
+  nodeValueParser: {
+    attributeNotEditable: '"{{attributeName}}" tidak dapat disunting (hanya-baca atau terhitung).',
+    unsupportedType: '"{{attributeName}}": nilai berjenis {{type}} tidak dapat ditetapkan di sini.',
+  },
   record: {
     keyDuplicate: 'Kunci catatan duplikat',
     entityKeyDuplicate: 'Kunci duplikat',
@@ -176,11 +171,22 @@ export default {
     valueInvalid: 'Nilai tidak valid',
     valueRequired: 'Nilai wajib diisi',
   },
-
   recordClone: {
     differentKeyAttributes: 'Atribut kunci berbeda pada Siklus {{cycleFrom}} dan Siklus {{cycleTo}}',
   },
-
+  requiredField: '{{field}} wajib diisi',
+  rowsDuplicate: 'baris: {{row}} baris duplikat: {{duplicateRow}}',
+  surveyAreaOfInterest: {
+    fileRequired: 'File wajib diisi',
+    nameDuplicate: 'Area minat lain dengan nama yang sama sudah ada',
+    nameRequired: 'Nama wajib diisi',
+  },
+  surveyDocImage: {
+    documentPlaceRequired: 'Tempat dokumen wajib diisi',
+    fileRequired: 'File wajib diisi',
+    fileNameDuplicate: 'File lain dengan nama yang sama sudah ada',
+    labelsRequired: 'Setidaknya satu label diperlukan',
+  },
   surveyInfoEdit: {
     langRequired: 'Bahasa wajib diisi',
     langInvalid: 'Kode bahasa tidak valid: {{lang}}',
@@ -200,31 +206,15 @@ export default {
     fieldManualLinksInvalid: 'Tautan panduan lapangan tidak valid',
     areaOfInterestInvalid: 'Area minat harus berupa poligon dalam format GeoJSON dengan koordinat WGS84',
   },
-
-  surveyAreaOfInterest: {
-    fileRequired: 'File wajib diisi',
-    nameDuplicate: 'Area minat lain dengan nama yang sama sudah ada',
-    nameRequired: 'Nama wajib diisi',
+  surveyLabelsImport: {
+    invalidHeaders: 'Kolom tidak valid: {{invalidHeaders}}',
+    cannotFindNodeDef: "Tidak dapat menemukan definisi atribut atau entitas dengan nama '{{name}}'",
   },
-
   surveyPreloadedMapLayer: {
     fileRequired: 'File wajib diisi',
     fileNameDuplicate: 'File lain dengan nama yang sama sudah ada',
     labelsRequired: 'Setidaknya satu label diperlukan',
   },
-
-  surveyDocImage: {
-    documentPlaceRequired: 'Tempat dokumen wajib diisi',
-    fileRequired: 'File wajib diisi',
-    fileNameDuplicate: 'File lain dengan nama yang sama sudah ada',
-    labelsRequired: 'Setidaknya satu label diperlukan',
-  },
-
-  surveyLabelsImport: {
-    invalidHeaders: 'Kolom tidak valid: {{invalidHeaders}}',
-    cannotFindNodeDef: "Tidak dapat menemukan definisi atribut atau entitas dengan nama '{{name}}'",
-  },
-
   taxonomyEdit: {
     codeInUse: 'Kode {{value}} sudah digunakan oleh takson lain',
     codeReserved: 'Kode {{value}} dicadangkan untuk takson bawaan',
@@ -240,23 +230,11 @@ export default {
     taxaEmpty: 'Takson kosong',
     vernacularNamesDuplicate: `Nama lokal '{{name}}' duplikat untuk bahasa '{{lang}}'`,
   },
-
   taxonomyImport: {
     nameDuplicate: 'Taksonomi dengan nama yang sama sudah ada: {{name}}',
     uuidDuplicate:
       'Taksonomi ini sudah pernah dikloning ke survei ini (saat ini bernama "{{name}}"). Taksonomi tidak dapat dikloning lagi.',
   },
-
-  itemImagesImport: {
-    fileNotFound: 'File gambar tidak ditemukan dalam file ZIP: {{fileName}}',
-    fileTooBig: 'Gambar {{fileName}} terlalu besar ({{size}}): ukuran maksimum {{maxSize}}',
-    filesSpaceExceeded: 'Ruang tidak cukup untuk file survei (gambar {{fileName}})',
-    formatNotSupported: 'Format gambar tidak didukung ({{fileName}}): gunakan JPEG, PNG atau WebP',
-    invalidPictureType: 'Jenis gambar "{{pictureType}}" tidak valid untuk gambar {{fileName}}',
-    tableFileNotFound: 'Tidak ada file CSV atau Excel di folder utama file ZIP',
-    tooManyImages: 'Terlalu banyak gambar: maksimum {{maxCount}}',
-  },
-
   taxonomyImportJob: {
     duplicateExtraPropsColumns: 'Kolom Info Tambahan duplikat: {{duplicateColumns}}',
     invalidExtraPropColumn:
@@ -265,7 +243,6 @@ export default {
     reservedScientificName:
       'Nama ilmiah "{{scientificName}}" dicadangkan dan tidak dapat digunakan; nama ini akan disisipkan secara otomatis ke dalam taksonomi.',
   },
-
   user: {
     emailDuplicate: 'Pengguna dengan email yang sama sudah ada',
     emailRequired: 'Email wajib diisi',
@@ -286,7 +263,10 @@ export default {
     passwordResetNotAllowedWithPendingInvitation: `Atur ulang kata sandi tidak diizinkan: pengguna telah diundang ke survei tetapi undangan belum diterima`,
     twoFactorTokenRequired: 'Kode verifikasi wajib diisi',
   },
-
+  user2FADevice: {
+    nameDuplicate: 'Perangkat dengan nama yang sama sudah ada',
+    nameRequired: 'Nama perangkat wajib diisi',
+  },
   userAccessRequest: {
     countryRequired: 'Negara wajib diisi',
     emailRequired: '$t(validationErrors:user.emailRequired)',
@@ -304,7 +284,6 @@ export default {
     surveyNameAlreadyUsed: 'Survei bernama {{surveyName}} sudah ada: usulkan nama survei lain',
     registrationNotAvailable: 'Pendaftaran tidak tersedia saat ini; silakan coba lagi nanti',
   },
-
   userAccessRequestAccept: {
     accessRequestAlreadyProcessed: 'Permintaan akses pengguna sudah diproses',
     accessRequestNotFound: 'Permintaan akses pengguna tidak ditemukan',
@@ -313,7 +292,6 @@ export default {
     roleRequired: 'Peran wajib diisi',
     surveyNameRequired: 'Nama survei wajib diisi',
   },
-
   userGroupEdit: {
     nameDuplicate: 'Grup dengan nama yang sama sudah ada: {{name}}',
     qualifiersInvalid: 'Satu atau beberapa kualifikasi memiliki kunci yang tidak valid atau duplikat',
@@ -321,22 +299,15 @@ export default {
     qualifierNameInvalid: 'Nama kualifikasi tidak valid',
     qualifierNameRequired: 'Nama kualifikasi wajib diisi',
   },
-
+  userInvite: {
+    messageContainsLinks: 'Pesan undangan tidak boleh berisi tautan',
+    messageTooLong: 'Pesan undangan terlalu panjang (maksimal {{maxLength}} karakter)',
+  },
   userPasswordChange: {
     oldPasswordRequired: 'Kata sandi lama wajib diisi',
     oldPasswordWrong: 'Kata sandi lama salah',
     newPasswordRequired: 'Kata sandi baru wajib diisi',
     confirmPasswordRequired: 'Konfirmasi kata sandi wajib diisi',
     confirmedPasswordNotMatching: 'Kata sandi baru dan konfirmasi kata sandi tidak cocok',
-  },
-
-  userInvite: {
-    messageContainsLinks: 'Pesan undangan tidak boleh berisi tautan',
-    messageTooLong: 'Pesan undangan terlalu panjang (maksimal {{maxLength}} karakter)',
-  },
-
-  user2FADevice: {
-    nameDuplicate: 'Perangkat dengan nama yang sama sudah ada',
-    nameRequired: 'Nama perangkat wajib diisi',
   },
 }

@@ -1,11 +1,6 @@
 export default {
-  title: `Yang baru di Arena`,
-  since: 'Sejak versi {{version}}',
-  experimental: 'Eksperimental',
   dontShowAgain: `Jangan tampilkan lagi`,
-  showChangelog: `Semua perubahan dan perbaikan (changelog)`,
-  slideCounter: '{{current}} dari {{total}}',
-  noItems: 'Tidak ada fitur baru untuk ditampilkan.',
+  experimental: 'Eksperimental',
   items: {
     itemImages: {
       title: 'Gambar item kategori dan takson',
@@ -214,4 +209,9 @@ Jalur tidak dapat disunting secara manual. Opsi ini hanya berlaku untuk Arena Mo
       description: `Gunakan **ekspresi** untuk memilih item kategori mana yang menghasilkan baris entitas jamak yang dienumerasi: mis. \`unique(plot.land_use)\` membuat baris hanya untuk penggunaan lahan yang benar-benar ditemukan di plot.`,
     },
   },
+  noItems: 'Tidak ada fitur baru untuk ditampilkan.',
+  showChangelog: `Semua perubahan dan perbaikan (changelog)`,
+  since: 'Sejak versi {{version}}',
+  slideCounter: '{{current}} dari {{total}}',
+  title: `Yang baru di Arena`,
 }

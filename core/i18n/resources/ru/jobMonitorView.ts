@@ -1,7 +1,5 @@
 export default {
-  title: 'Монитор задач',
   activeOnly: 'Только активные задачи',
-  noSurvey: '—',
   columns: {
     type: 'Тип',
     status: 'Статус',
@@ -10,6 +8,9 @@ export default {
     progress: 'Прогресс',
     startedAt: 'Начато',
   },
+  confirmCancelJob: 'Вы уверены, что хотите отменить эту задачу?',
+  jobCanceledByAdmin: 'Эта задача была отменена администратором.',
+  noSurvey: '—',
   status: {
     pending: 'В ожидании',
     running: 'Выполняется',
@@ -17,6 +18,5 @@ export default {
     failed: 'Ошибка',
     canceled: 'Отменено',
   },
-  confirmCancelJob: 'Вы уверены, что хотите отменить эту задачу?',
-  jobCanceledByAdmin: 'Эта задача была отменена администратором.',
+  title: 'Монитор задач',
 }

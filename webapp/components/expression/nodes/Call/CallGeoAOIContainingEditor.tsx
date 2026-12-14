@@ -18,7 +18,7 @@ export const CallGeoAOIContainingEditor = (props: Props) => {
       <CallSingleParameterEditor
         callee={Expression.functionNames.geoAOIContaining}
         expressionNode={expressionNode}
-        label="expressionEditor.coordinateAttribute"
+        label="expressionEditor:coordinateAttribute"
         onConfirm={onConfirm}
         variables={variables}
         variablesFilterFn={coordinateVarFilterFn}

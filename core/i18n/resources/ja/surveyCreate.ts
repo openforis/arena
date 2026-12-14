@@ -5,10 +5,15 @@ export default {
   },
   createSurvey: '調査を作成',
   createTemplate: 'テンプレートを作成',
+  error: '新規調査の作成中にエラーが発生しました',
+  errorMaxSurveysCountExceeded: `調査の作成中にエラーが発生しました。作成可能な調査数の上限（{{maxSurveysCount}}件）に達しています。`,
   newSurvey: '新規調査',
   newSurveyFromScratch: '新規調査を最初から作成',
   newTemplate: '新規テンプレート',
   newTemplateFromScratch: '新規テンプレートを最初から作成',
+  options: {
+    includeData: 'データを含める',
+  },
   source: {
     label: 'ソース',
     arena: 'Arena（.zip）',
@@ -20,9 +25,4 @@ export default {
   survey_other: '調査',
   template: 'テンプレート',
   template_other: 'テンプレート',
-  error: '新規調査の作成中にエラーが発生しました',
-  errorMaxSurveysCountExceeded: `調査の作成中にエラーが発生しました。作成可能な調査数の上限（{{maxSurveysCount}}件）に達しています。`,
-  options: {
-    includeData: 'データを含める',
-  },
 }

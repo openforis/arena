@@ -516,7 +516,7 @@ export const cloneChainFromSurvey = async (
       }
     }
     if (missingEntityNames.length > 0 && !skipMissingEntityAttributes) {
-      throw new SystemError('chainView.cloneFromAnotherSurveyDialog.missingEntities', {
+      throw new SystemError('analysis:chainView.cloneFromAnotherSurveyDialog.missingEntities', {
         entities: missingEntityNames.join(', '),
       })
     }

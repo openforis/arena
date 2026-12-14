@@ -4,14 +4,15 @@ import { fakeT as t } from '../utils/fakeT'
 import { CYRILLIC, CYRILLIC_LANGUAGES, LANGUAGES, namespaceByLanguage } from '../utils/i18nParity'
 
 const common = namespaceByLanguage('common')
+const aiAssistant = namespaceByLanguage('aiAssistant')
 const errors = namespaceByLanguage('appErrors')
 const settings = namespaceByLanguage('userAiSettings')
 
 // the {{count}} texts the redesign added whose number can be 1 (or ends in 1 in Russian)
 const PLURALS: { name: string; get: (lang: string) => Record<string, string>; base: string }[] = [
-  { name: 'aiAssistant.start.seeAll', get: (l) => common[l].aiAssistant.start, base: 'seeAll' },
-  { name: 'aiAssistant.start.seeAllSuggestions', get: (l) => common[l].aiAssistant.start, base: 'seeAllSuggestions' },
-  { name: 'aiAssistant.card.changes', get: (l) => common[l].aiAssistant.card, base: 'changes' },
+  { name: 'aiAssistant:start.seeAll', get: (l) => aiAssistant[l].start, base: 'seeAll' },
+  { name: 'aiAssistant:start.seeAllSuggestions', get: (l) => aiAssistant[l].start, base: 'seeAllSuggestions' },
+  { name: 'aiAssistant:card.changes', get: (l) => aiAssistant[l].card, base: 'changes' },
   { name: 'userAiSettings.localServer.contextTokens', get: (l) => settings[l].localServer, base: 'contextTokens' },
 ]
 
@@ -40,11 +41,11 @@ describe('plural forms of the AI texts (445)', () => {
     const en_ = (await createI18nAsync('en')).t as any
     const es_ = (await createI18nAsync('es')).t as any
     const ru_ = (await createI18nAsync('ru')).t as any
-    expect(en_('common:aiAssistant.card.changes', { count: 1 })).toBe('1 change')
-    expect(en_('common:aiAssistant.card.changes', { count: 3 })).toBe('3 changes')
-    expect(es_('common:aiAssistant.start.seeAll', { count: 1 })).toBe('Ver 1 conversación')
+    expect(en_('aiAssistant:card.changes', { count: 1 })).toBe('1 change')
+    expect(en_('aiAssistant:card.changes', { count: 3 })).toBe('3 changes')
+    expect(es_('aiAssistant:start.seeAll', { count: 1 })).toBe('Ver 1 conversación')
     expect(es_('userAiSettings:localServer.contextTokens', { count: 1000000 })).toBe('Contexto: 1000000 tokens')
-    expect([1, 2, 5, 21].map((count) => ru_('common:aiAssistant.card.changes', { count }))).toEqual([
+    expect([1, 2, 5, 21].map((count) => ru_('aiAssistant:card.changes', { count }))).toEqual([
       '1 изменение',
       '2 изменения',
       '5 изменений',
@@ -104,7 +105,7 @@ describe('texts added by the review fixes (445)', () => {
     const params = { dataClass: 'data', level: 'cloud', ceiling: 'orgHosted' }
     const message: string = t('appErrors:aiPolicyAboveCeiling', params)
     expect(message).not.toMatch(/\$t\(|\{\{|common:/)
-    expect(message).toContain(t('common:aiPolicy.dataClass.data'))
+    expect(message).toContain(t('ai:policy.dataClass.data'))
   })
 })
 

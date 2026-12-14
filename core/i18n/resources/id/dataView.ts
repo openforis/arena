@@ -21,6 +21,55 @@ Persempit kueri Anda (mis. dengan menambahkan filter) untuk mengurangi jumlah it
       scatter: 'Bagan sebar',
     },
   },
+  dataExplorerView: {
+    customAggregateFunction: {
+      confirmDelete: 'Hapus fungsi agregat kustom ini?',
+      sqlExpression: 'Ekspresi SQL',
+    },
+    editRecord: 'Sunting catatan',
+  },
+  dataExport: {
+    source: {
+      label: 'Sumber',
+      allRecords: 'Semua catatan',
+      filteredRecords: 'Hanya catatan yang difilter',
+      selectedRecord: 'Hanya catatan yang dipilih',
+      selectedRecord_other: 'Hanya {{count}} catatan yang dipilih',
+    },
+    title: 'Ekspor data',
+  },
+  dataMatrixExport: {
+    intro: `Ekspor data **{{entity}}** sebagai tabel dengan:
+
+- satu **baris** untuk setiap nilai berbeda dari atribut baris (mis. setiap spesies dan lapisan);
+- satu **kolom** untuk setiap catatan, dinamai sesuai kuncinya ({{keys}});
+- di dalam sel, nilai dari atribut nilai (mis. tutupan).
+
+Ini adalah format yang digunakan oleh alat analisis vegetasi seperti Turboveg, Juice, dan Synbiosys.`,
+    layout: {
+      dataMatrix: 'Matriks data',
+      info: 'Tabel: baris dan kolom seperti yang ditampilkan di Penjelajah Data. Matriks data: satu baris per spesies (atau atribut lain) dan satu kolom per catatan, sesuai kebutuhan alat analisis vegetasi seperti Turboveg.',
+      label: 'Ekspor sebagai',
+      table: 'Tabel',
+    },
+    preview: 'Pratinjau',
+    previewRecord: '{{keys}} dari catatan {{number}}',
+    recordKeys: 'Atribut kunci yang digunakan untuk menamai kolom catatan',
+    recordKeysInfo:
+      'Setiap catatan menjadi satu kolom, dinamai sesuai nilai atribut kunci yang dipilih (mis. hanya nomor plot). Secara bawaan, atribut kunci yang dipilih di Penjelajah Data akan digunakan, atau semuanya jika tidak ada yang dipilih. Minimal satu diperlukan.',
+    recordsAll:
+      'Data dari semua catatan akan diekspor: atur filter di Penjelajah Data untuk mengekspor hanya sebagian catatan.',
+    recordsFiltered: 'Hanya data yang sesuai dengan filter Penjelajah Data saat ini yang diekspor.',
+    rowAttribute: 'Baris (nama atribut takson, mis. spesies)',
+    rowAttributeInfo:
+      'Setiap nilai berbeda dari atribut ini menjadi satu baris tabel. Atribut takson diekspor dengan nama ilmiahnya, karena semua takson yang tidak terdaftar memiliki kode yang sama.',
+    secondRowAttribute: 'Atribut baris kedua, opsional (mis. lapisan)',
+    secondRowAttributeInfo:
+      'Gunakan jika spesies yang sama dapat muncul lebih dari sekali dalam satu catatan (mis. di lapisan yang berbeda): setiap kombinasi menjadi baris terpisah.',
+    valueAttribute: 'Nilai (mis. tutupan)',
+    valueAttributeInfo:
+      'Nilai yang ditampilkan di sel. Atribut kode diekspor dengan kodenya, bukan labelnya. Jika sebuah baris muncul lebih dari sekali dalam satu catatan dengan nilai berbeda, sel tersebut berisi semua nilainya.',
+  },
   dataQuery: {
     aggregateFunctionsOf: 'Fungsi agregat dari {{name}}',
     ai: {
@@ -56,10 +105,33 @@ Persempit kueri Anda (mis. dengan menambahkan filter) untuk mengurangi jumlah it
     total: 'Total',
     viewOptions: 'Tampilan',
   },
+  dataVis: {
+    errorLoadingData: 'Kesalahan saat memuat data',
+    noData: 'Kueri ini tidak menghasilkan data',
+    noSelection: 'Buat pilihan Anda menggunakan panel sisi kiri atau pilih kueri yang ada dari "Kelola kueri"',
+  },
   editSelectedRecord: 'Sunting catatan yang dipilih',
-  filterAttributeTypes: 'Filter jenis atribut',
   filterAttributes: 'Filter atribut',
+  filterAttributeTypes: 'Filter jenis atribut',
   filterMessages: 'Filter pesan',
+  filterRecords: {
+    buttonTitle: 'Filter catatan',
+    expressionEditorHeader: 'Ekspresi untuk menyaring catatan',
+  },
+  invalidRecord: 'Catatan tidak valid',
+  mapView: {
+    layersControl: {
+      areasOfInterest: 'Area minat',
+      baseLayers: 'Lapisan dasar',
+      inputData: 'Data masukan',
+      preloadedLayers: 'Lapisan pramuat',
+      samplingPointData: 'Data titik sampel',
+    },
+    layersPanel: {
+      markers: '{{count}} penanda',
+      markers_other: '{{count}} penanda',
+    },
+  },
   messageTypeFilter: {
     valueRequired: 'Nilai wajib',
     valueInvalid: 'Nilai tidak valid',
@@ -69,17 +141,13 @@ Persempit kueri Anda (mis. dengan menambahkan filter) untuk mengurangi jumlah it
     recordKeyDuplicate: 'Kunci catatan duplikat',
     nodesCount: 'Jumlah node',
   },
-  filterRecords: {
-    buttonTitle: 'Filter catatan',
-    expressionEditorHeader: 'Ekspresi untuk menyaring catatan',
-  },
-  invalidRecord: 'Catatan tidak valid',
   nodeDefsSelector: {
     hide: 'Sembunyikan Pemilih Definisi Node',
     show: 'Tampilkan Pemilih Definisi Node',
     nodeDefFrequency: `{{nodeDefLabel}} (frekuensi)`,
     searchPlaceholder: 'Cari variabel berdasarkan nama',
   },
+  recordDeleted_other: `{{count}} catatan berhasil dihapus!`,
   records: {
     clone: 'Kloning',
     confirmDeleteRecord: `Hapus catatan "{{keyValues}}"?`,
@@ -149,7 +217,6 @@ Penggabungan tidak dapat dilakukan.`,
       selectedRecords: 'Hanya {{selectedRecordsCount}} catatan yang dipilih',
     },
   },
-  recordDeleted_other: `{{count}} catatan berhasil dihapus!`,
   recordsSource: {
     label: 'Sumber',
   },
@@ -158,68 +225,8 @@ Penggabungan tidak dapat dilakukan.`,
   selectedAttributes: 'Atribut yang dipilih:',
   selectedDimensions: 'Dimensi yang dipilih',
   selectedMeasures: 'Ukuran yang dipilih',
-  sortableItemsInfo: 'Seret & lepas untuk mengurutkan',
   showValidationReport: 'Tampilkan laporan validasi',
   sort: 'Urutkan',
-  dataExport: {
-    source: {
-      label: 'Sumber',
-      allRecords: 'Semua catatan',
-      filteredRecords: 'Hanya catatan yang difilter',
-      selectedRecord: 'Hanya catatan yang dipilih',
-      selectedRecord_other: 'Hanya {{count}} catatan yang dipilih',
-    },
-    title: 'Ekspor data',
-  },
-  dataMatrixExport: {
-    intro: `Ekspor data **{{entity}}** sebagai tabel dengan:
-
-- satu **baris** untuk setiap nilai berbeda dari atribut baris (mis. setiap spesies dan lapisan);
-- satu **kolom** untuk setiap catatan, dinamai sesuai kuncinya ({{keys}});
-- di dalam sel, nilai dari atribut nilai (mis. tutupan).
-
-Ini adalah format yang digunakan oleh alat analisis vegetasi seperti Turboveg, Juice, dan Synbiosys.`,
-    layout: {
-      dataMatrix: 'Matriks data',
-      info: 'Tabel: baris dan kolom seperti yang ditampilkan di Penjelajah Data. Matriks data: satu baris per spesies (atau atribut lain) dan satu kolom per catatan, sesuai kebutuhan alat analisis vegetasi seperti Turboveg.',
-      label: 'Ekspor sebagai',
-      table: 'Tabel',
-    },
-    preview: 'Pratinjau',
-    previewRecord: '{{keys}} dari catatan {{number}}',
-    recordKeys: 'Atribut kunci yang digunakan untuk menamai kolom catatan',
-    recordKeysInfo:
-      'Setiap catatan menjadi satu kolom, dinamai sesuai nilai atribut kunci yang dipilih (mis. hanya nomor plot). Secara bawaan, atribut kunci yang dipilih di Penjelajah Data akan digunakan, atau semuanya jika tidak ada yang dipilih. Minimal satu diperlukan.',
-    recordsAll:
-      'Data dari semua catatan akan diekspor: atur filter di Penjelajah Data untuk mengekspor hanya sebagian catatan.',
-    recordsFiltered: 'Hanya data yang sesuai dengan filter Penjelajah Data saat ini yang diekspor.',
-    rowAttribute: 'Baris (nama atribut takson, mis. spesies)',
-    rowAttributeInfo:
-      'Setiap nilai berbeda dari atribut ini menjadi satu baris tabel. Atribut takson diekspor dengan nama ilmiahnya, karena semua takson yang tidak terdaftar memiliki kode yang sama.',
-    secondRowAttribute: 'Atribut baris kedua, opsional (mis. lapisan)',
-    secondRowAttributeInfo:
-      'Gunakan jika spesies yang sama dapat muncul lebih dari sekali dalam satu catatan (mis. di lapisan yang berbeda): setiap kombinasi menjadi baris terpisah.',
-    valueAttribute: 'Nilai (mis. tutupan)',
-    valueAttributeInfo:
-      'Nilai yang ditampilkan di sel. Atribut kode diekspor dengan kodenya, bukan labelnya. Jika sebuah baris muncul lebih dari sekali dalam satu catatan dengan nilai berbeda, sel tersebut berisi semua nilainya.',
-  },
-  dataVis: {
-    errorLoadingData: 'Kesalahan saat memuat data',
-    noData: 'Kueri ini tidak menghasilkan data',
-    noSelection: 'Buat pilihan Anda menggunakan panel sisi kiri atau pilih kueri yang ada dari "Kelola kueri"',
-  },
+  sortableItemsInfo: 'Seret & lepas untuk mengurutkan',
   viewSelectedRecord: 'Lihat catatan yang dipilih',
-  mapView: {
-    layersControl: {
-      areasOfInterest: 'Area minat',
-      baseLayers: 'Lapisan dasar',
-      inputData: 'Data masukan',
-      preloadedLayers: 'Lapisan pramuat',
-      samplingPointData: 'Data titik sampel',
-    },
-    layersPanel: {
-      markers: '{{count}} penanda',
-      markers_other: '{{count}} penanda',
-    },
-  },
 }

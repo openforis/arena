@@ -13,8 +13,8 @@ const CATEGORY_GROUP_PREFIX = 'category:'
 
 // the short kind of a label change, shown next to the item name (its language is shown apart)
 const LABEL_KIND_KEYS: Record<string, string> = {
-  'aiAssistant.card.label': 'aiAssistant.card.kind.label',
-  'aiAssistant.card.description': 'aiAssistant.card.kind.description',
+  'aiAssistant:card.label': 'aiAssistant:card.kind.label',
+  'aiAssistant:card.description': 'aiAssistant:card.kind.description',
 }
 
 // a null language: it differs between rows, each row shows its own
@@ -166,7 +166,7 @@ const ISSUES_SEPARATOR = '; '
  */
 const getReasonSentence = (t: TFunction, reason: string, params?: Record<string, unknown>): string => {
   if (isI18nKeyReason(reason)) return t(reason, params)
-  return PLAIN_REASONS.has(reason) ? t(`aiAssistant.card.reason.${reason}`) : reason
+  return PLAIN_REASONS.has(reason) ? t(`aiAssistant:card.reason.${reason}`) : reason
 }
 
 /**
@@ -188,7 +188,7 @@ const getIssuesText = (t: TFunction, params?: Record<string, unknown>): string =
 /**
  * Returns the sentence of a reason: an i18n key (the designer's rules or the server refused the change) is translated
  * with its params, the issues behind it listed after it; a plain reason (nodeDefMissing, valueChanged...) has its
- * `aiAssistant.card.reason.*` sentence; any other text (a message of the server) is returned as it is.
+ * `aiAssistant:card.reason.*` sentence; any other text (a message of the server) is returned as it is.
  * @param {string} reason - Conflict reason, or message of a result.
  * @param {Record<string, unknown>} [params] - Interpolation values of an i18n key reason.
  */

@@ -55,11 +55,11 @@ const Instances = () => {
   if (loading) return <p>{i18n.t('common.loading')}</p>
   return (
     <div className="instances-container">
-      <p>{i18n.t('instancesView.title')}</p>
+      <p>{i18n.t('analysis:instancesView.title')}</p>
       {A.isEmpty(instance?.instanceId) ? (
         <div className="instances-empty">
-          <p>{i18n.t('instancesView.noSessionRunning')}</p>
-          <p className="instances-empty__hint">{i18n.t('instancesView.noSessionRunningHint')}</p>
+          <p>{i18n.t('analysis:instancesView.noSessionRunning')}</p>
+          <p className="instances-empty__hint">{i18n.t('analysis:instancesView.noSessionRunningHint')}</p>
         </div>
       ) : (
         <div className="instance-row">
@@ -68,7 +68,7 @@ const Instances = () => {
               {instance.Purpose || 'RStudio'} - {instance.instanceId}{' '}
             </p>
           </a>
-          <button onClick={closeRStudioInstance}>{i18n.t('instancesView.terminate')}</button>
+          <button onClick={closeRStudioInstance}>{i18n.t('analysis:instancesView.terminate')}</button>
         </div>
       )}
     </div>

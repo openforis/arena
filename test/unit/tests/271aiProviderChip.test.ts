@@ -110,9 +110,9 @@ describe('provider chip (271)', () => {
       selectedId: 'local:l1',
     })
     expect(summarize(choices)).toEqual([
-      ['acct:a1', true, 'aiPolicy.blocked.data.onDevice', false, true],
+      ['acct:a1', true, 'ai:policy.blocked.data.onDevice', false, true],
       ['local:l1', false, null, true, false],
-      ['arena-default', true, 'aiPolicy.blocked.data.onDevice', false, false],
+      ['arena-default', true, 'ai:policy.blocked.data.onDevice', false, false],
     ])
     const help = buildProviderChoices({
       capabilities: capabilities(),
@@ -121,7 +121,7 @@ describe('provider chip (271)', () => {
       surveyScoped: false,
       selectedId: 'acct:a1',
     })
-    expect(help[0].reasonKey).toBe('aiPolicy.blockedByInstance.data')
+    expect(help[0].reasonKey).toBe('ai:policy.blockedByInstance.data')
   })
 
   test('Arena default without an admin default is not set up; every row waits for the policy', () => {
@@ -257,7 +257,7 @@ describe('provider chip (271)', () => {
   })
 
   test('every language has the chip texts, and no "Now using" text', () => {
-    const keys = Object.keys(resources.en.common.aiAssistant.providerChip).sort((a, b) => a.localeCompare(b))
+    const keys = Object.keys(resources.en.aiAssistant.providerChip).sort((a, b) => a.localeCompare(b))
     expect(keys).toEqual([
       'answerWith',
       'chooseAnother',
@@ -271,12 +271,12 @@ describe('provider chip (271)', () => {
       'title',
     ])
     for (const [lang, resource] of Object.entries(resources)) {
-      const chip = resource.common.aiAssistant.providerChip
+      const chip = resource.aiAssistant.providerChip
       expect([lang, Object.keys(chip).sort((a, b) => a.localeCompare(b))]).toEqual([lang, keys])
-      expect([lang, resource.common.aiEngine.nowUsing]).toEqual([lang, undefined])
+      expect([lang, resource.ai.engine.nowUsing]).toEqual([lang, undefined])
     }
     for (const lang of CYRILLIC_LANGUAGES) {
-      expect(resources[lang].common.aiAssistant.providerChip.removedNotice).toMatch(CYRILLIC)
+      expect(resources[lang].aiAssistant.providerChip.removedNotice).toMatch(CYRILLIC)
     }
   })
 })

@@ -28,8 +28,10 @@ export const StratumAttributeSelector = () => {
   )
 
   const isTwoPhase = ChainSamplingDesign.isPhase1CategorySelectionEnabled(samplingDesign)
-  const label = 'chainView.stratumAttribute'
-  const info = isTwoPhase ? 'chainView.stratumAttribute2ndPhaseInfo' : 'chainView.stratumAttributeInfo'
+  const label = 'analysis:chainView.stratumAttribute'
+  const info = isTwoPhase
+    ? 'analysis:chainView.stratumAttribute2ndPhaseInfo'
+    : 'analysis:chainView.stratumAttributeInfo'
 
   const phase1CategoryUuid = ChainSamplingDesign.getPhase1CategoryUuid(samplingDesign)
   const phase1Category = phase1CategoryUuid ? Survey.getCategoryByUuid(phase1CategoryUuid)(survey) : null

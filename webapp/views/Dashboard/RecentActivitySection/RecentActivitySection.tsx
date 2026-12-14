@@ -50,7 +50,7 @@ const RecentActivityContent = () => {
               disabled={!isAiFeatureUsable(aiSummary)}
               iconName="barChart"
               iconSize={16}
-              label="aiActivityLog.summarizeButton"
+              label="ai:activityLog.summarizeButton"
               onClick={() => setSummaryOpen(true)}
             />
           </AiPolicyBlockedTooltip>

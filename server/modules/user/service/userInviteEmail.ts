@@ -39,7 +39,7 @@ const getMsgParams = (params: {
     surveyName,
     surveyLabel,
     groupLabel: i18n.t(`auth:authGroups.${groupName}.label`),
-    groupPermissions: i18n.t(`userInviteView.groupPermissions.${groupName}`),
+    groupPermissions: i18n.t(`usersView:userInviteView.groupPermissions.${groupName}`),
     message,
   }
 }

@@ -42,7 +42,7 @@ export const SurveyOwnerColumn = (props: SurveyOwnerColumnProps) => {
       if (selectedOwnerUuid !== ownerUuid) {
         dispatch(
           DialogConfirmActions.showDialogConfirm({
-            key: 'surveysView.confirmUpdateSurveyOwner',
+            key: 'surveysView:confirmUpdateSurveyOwner',
             params: { surveyName, ownerName: User.getName(selectedOwner) },
             onOk: () => onChangeConfirmed({ selectedOwnerUuid }),
           })

@@ -88,26 +88,28 @@ export const MapStatusBar = ({ records }: { records?: MapWorkspaceRecords }): Re
       <button
         type="button"
         className="map-status-bar__coordinates"
-        title={t('mapWorkspace.status.changeNotation')}
+        title={t('map:mapWorkspace.status.changeNotation')}
         onClick={() => setNotation(nextCoordinateNotation)}
         data-testid={TestId.mapWorkspace.statusCoordinates}
       >
         <span className="map-status-bar__notation" data-testid={TestId.mapWorkspace.statusNotation}>
-          {t(`mapWorkspace.status.notations.${notation}`)}
+          {t(`map:mapWorkspace.status.notations.${notation}`)}
         </span>
         <span>{formatCoordinates(point.lat, point.lng, notation)}</span>
       </button>
       <span className="map-status-bar__item" data-testid={TestId.mapWorkspace.statusZoom}>
-        {`${t('mapWorkspace.status.zoom')} ${formatZoom(view.zoom)}`}
+        {`${t('map:mapWorkspace.status.zoom')} ${formatZoom(view.zoom)}`}
       </span>
       {scaleBar && (
-        <span className="map-status-bar__item map-status-bar__scale" title={t('mapWorkspace.status.scale')}>
+        <span className="map-status-bar__item map-status-bar__scale" title={t('map:mapWorkspace.status.scale')}>
           <span className="map-status-bar__scale-line" style={{ width: scaleBar.widthPx }} aria-hidden="true" />
           {scaleBar.label}
         </span>
       )}
       {recordsInView !== null && (
-        <span className="map-status-bar__item">{t('mapWorkspace.status.recordsInView', { count: recordsInView })}</span>
+        <span className="map-status-bar__item">
+          {t('map:mapWorkspace.status.recordsInView', { count: recordsInView })}
+        </span>
       )}
       <span className="map-status-bar__spacer" />
       <span ref={setAttributionTarget} className="map-status-bar__attribution" />

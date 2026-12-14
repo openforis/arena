@@ -128,7 +128,7 @@ const Surveys = (props: SurveysProps) => {
       },
       {
         key: Survey.sortableKeys.datePublished,
-        header: 'surveysView.datePublished',
+        header: 'surveysView:datePublished',
         hidden: true,
         renderItem: ({ item }) => DateUtils.formatDateTimeDisplay(Survey.getDatePublished(Survey.getSurveyInfo(item))),
         width: '12rem',
@@ -143,28 +143,28 @@ const Surveys = (props: SurveysProps) => {
           const surveyStatus = Survey.getStatus(surveyInfo)
           const statusKey =
             surveyStatus === Survey.status.publishedDraft && !canEdit ? Survey.status.published : surveyStatus
-          return i18n.t(`surveysView.status.${statusKey}`)
+          return i18n.t(`surveysView:status.${statusKey}`)
         },
         width: '12rem',
         sortable: true,
       },
       {
         key: 'nodes',
-        header: 'surveysView.nodes',
+        header: 'surveysView:nodes',
         hidden: true,
         renderItem: ({ item }) => item.nodeDefsCount,
         width: '5rem',
       },
       {
         key: 'cycles',
-        header: 'surveysView.cycles',
+        header: 'surveysView:cycles',
         hidden: true,
         renderItem: ({ item }) => Survey.getCycleKeys(item).length,
         width: '5rem',
       },
       {
         key: 'languages',
-        header: 'surveysView.languages',
+        header: 'surveysView:languages',
         hidden: true,
         renderItem: ({ item }) => Survey.getLanguages(item).join('|'),
         width: '6rem',
@@ -174,7 +174,7 @@ const Surveys = (props: SurveysProps) => {
       cols.push(
         {
           key: 'records',
-          header: 'surveysView.records',
+          header: 'surveysView:records',
           hidden: true,
           renderItem: RecordsCountIcon,
           width: '5rem',
@@ -188,7 +188,7 @@ const Surveys = (props: SurveysProps) => {
         },
         {
           key: 'chains',
-          header: 'surveysView.chains',
+          header: 'surveysView:chains',
           hidden: true,
           renderItem: ({ item }) => item.chainsCount,
           width: '5rem',
@@ -218,7 +218,7 @@ const Surveys = (props: SurveysProps) => {
       keyExtractor={({ item }) => Survey.getId(item)}
       module={module}
       moduleApiUri={moduleApiUri}
-      noItemsLabelForSearchKey="surveysView.noSurveysMatchingFilter"
+      noItemsLabelForSearchKey="surveysView:noSurveysMatchingFilter"
       onRowOpen={onRowOpen}
       restParams={{ lang, template, requestedAt, includeCounts, onlyOwn }}
       visibleColumnsSelectionEnabled

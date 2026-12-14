@@ -1,7 +1,5 @@
 export default {
-  title: 'Moniteur des tâches',
   activeOnly: 'Tâches actives uniquement',
-  noSurvey: '—',
   columns: {
     type: 'Type',
     status: 'Statut',
@@ -10,6 +8,9 @@ export default {
     progress: 'Progression',
     startedAt: 'Démarré le',
   },
+  confirmCancelJob: 'Voulez-vous vraiment annuler cette tâche ?',
+  jobCanceledByAdmin: 'Cette tâche a été annulée par un administrateur.',
+  noSurvey: '—',
   status: {
     pending: 'En attente',
     running: 'En cours',
@@ -17,6 +18,5 @@ export default {
     failed: 'Échoué',
     canceled: 'Annulé',
   },
-  confirmCancelJob: 'Voulez-vous vraiment annuler cette tâche ?',
-  jobCanceledByAdmin: 'Cette tâche a été annulée par un administrateur.',
+  title: 'Moniteur des tâches',
 }

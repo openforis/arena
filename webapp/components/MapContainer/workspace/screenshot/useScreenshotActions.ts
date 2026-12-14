@@ -43,12 +43,12 @@ const handleSaveOutcome = ({
 }): void => {
   if (outcome.status === 'saved') {
     setDone({
-      key: 'mapWorkspace.screenshot.saved',
+      key: 'map:mapWorkspace.screenshot.saved',
       params: { plot: plotLabel, attribute: attributeLabel },
       pending: false,
     })
   } else if (outcome.status === 'pending') {
-    setDone({ key: 'mapWorkspace.screenshot.savedPending', params: { plot: plotLabel }, pending: true })
+    setDone({ key: 'map:mapWorkspace.screenshot.savedPending', params: { plot: plotLabel }, pending: true })
   } else if (outcome.status === 'error') {
     setActionError({
       key: outcome.key,
@@ -104,7 +104,7 @@ export const useScreenshotActions = ({
   const alsoDownload = useCallback(() => {
     const name = ensureImageFileName(fileName, format.extension)
     if (!name) {
-      setActionError({ key: 'mapWorkspace.screenshot.errors.fileNameRequired', blocking: false })
+      setActionError({ key: 'map:mapWorkspace.screenshot.errors.fileNameRequired', blocking: false })
       return
     }
     if (blob) downloadBlobToFile(blob, name)
@@ -115,7 +115,7 @@ export const useScreenshotActions = ({
   const saveToRecord = useCallback(() => {
     const name = ensureImageFileName(fileName, format.extension)
     if (!name) {
-      setActionError({ key: 'mapWorkspace.screenshot.errors.fileNameRequired', blocking: false })
+      setActionError({ key: 'map:mapWorkspace.screenshot.errors.fileNameRequired', blocking: false })
       return
     }
     if (!blob || !plot || !attribute) return

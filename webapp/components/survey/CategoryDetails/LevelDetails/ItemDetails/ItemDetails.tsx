@@ -258,7 +258,7 @@ const ItemDetails = (props: ItemDetailsProps) => {
                 testId={TestId.categoryDetails.itemDeleteBtn(levelIndex, index)}
                 disabled={disabled}
                 onClick={onDeleteClick}
-                label="categoryEdit.deleteItem"
+                label="category:categoryEdit.deleteItem"
               />
             </div>
           )}

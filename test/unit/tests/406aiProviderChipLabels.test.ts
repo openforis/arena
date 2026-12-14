@@ -45,7 +45,7 @@ describe('provider chip labels and icons (406)', () => {
   })
 
   test('the missing default and the empty chip have their own text', () => {
-    expect(getProviderChipFullLabel({ view: { kind: 'missing' }, t })).toBe('aiAssistant.providerChip.missing')
-    expect(getProviderChipFullLabel({ view: { kind: 'none' }, t })).toBe('aiAssistant.providerChip.none')
+    expect(getProviderChipFullLabel({ view: { kind: 'missing' }, t })).toBe('aiAssistant:providerChip.missing')
+    expect(getProviderChipFullLabel({ view: { kind: 'none' }, t })).toBe('aiAssistant:providerChip.none')
   })
 })

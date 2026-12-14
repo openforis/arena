@@ -1,11 +1,6 @@
 export default {
-  title: 'Arena-д шинээр юу нэмэгдсэн бэ',
-  since: '{{version}} хувилбараас',
-  experimental: 'Туршилтын',
   dontShowAgain: 'Дахин харуулахгүй',
-  showChangelog: 'Бүх өөрчлөлт, засварууд (өөрчлөлтийн бүртгэл)',
-  slideCounter: '{{current}} / {{total}}',
-  noItems: 'Харуулах шинэ боломж алга.',
+  experimental: 'Туршилтын',
   items: {
     itemImages: {
       title: 'Ангиллын зүйлс болон таксоны зураг',
@@ -214,4 +209,9 @@ export default {
       description: `Тоочсон олон нэгжийн мөрүүдийг үүсгэх ангиллын зүйлсийг **илэрхийллээр** сонгоно: жишээ нь \`unique(plot.land_use)\` нь зөвхөн талбайнуудад бүртгэгдсэн газар ашиглалтын төрлүүдэд мөр үүсгэнэ.`,
     },
   },
+  noItems: 'Харуулах шинэ боломж алга.',
+  showChangelog: 'Бүх өөрчлөлт, засварууд (өөрчлөлтийн бүртгэл)',
+  since: '{{version}} хувилбараас',
+  slideCounter: '{{current}} / {{total}}',
+  title: 'Arena-д шинээр юу нэмэгдсэн бэ',
 }

@@ -26,7 +26,7 @@ export const coordinateVarFilterFn = (variable: Variable): boolean =>
 export const AreasOfInterestNotDefinedWarning = () => {
   const surveyInfo = useSurveyInfo()
   if (SurveyAreaOfInterest.getAreasOfInterest(surveyInfo).length > 0) return null
-  return <Alert severity="warning" text="expressionEditor.areaOfInterestEditor.areasOfInterestNotDefined" />
+  return <Alert severity="warning" text="expressionEditor:areaOfInterestEditor.areasOfInterestNotDefined" />
 }
 
 export const CallGeoDistanceToAOIBoundaryEditor = (props: Props) => {
@@ -75,7 +75,7 @@ export const CallGeoDistanceToAOIBoundaryEditor = (props: Props) => {
   return (
     <div className="function-editor">
       <AreasOfInterestNotDefinedWarning />
-      <FormItem label="expressionEditor.coordinateAttribute">
+      <FormItem label="expressionEditor:coordinateAttribute">
         <Identifier
           node={coordinateName ? Expression.newIdentifier(coordinateName) : null}
           onChange={onCoordinateChange}
@@ -83,7 +83,7 @@ export const CallGeoDistanceToAOIBoundaryEditor = (props: Props) => {
           variablesFilterFn={coordinateVarFilterFn}
         />
       </FormItem>
-      <FormItem label="expressionEditor.areaOfInterestEditor.areaOfInterest">
+      <FormItem label="expressionEditor:areaOfInterestEditor.areaOfInterest">
         <Dropdown
           items={areaItems}
           onChange={onAreaChange}

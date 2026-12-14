@@ -57,7 +57,7 @@ export const recordDeleted =
   (navigate, goBack = true) =>
   (dispatch) => {
     dispatch({ type: ActionTypes.recordDelete })
-    dispatch(NotificationActions.notifyInfo({ key: 'recordView.justDeleted' }))
+    dispatch(NotificationActions.notifyInfo({ key: 'recordView:justDeleted' }))
     if (goBack) {
       navigate(-1)
     }

@@ -1,0 +1,21 @@
+export default {
+  chains: '処理チェーン',
+  confirmUpdateSurveyOwner: `調査「{{surveyName}}」の所有者を「{{ownerName}}」に変更しますか？`,
+  cycles: 'サイクル',
+  datePublished: '公開日',
+  editUserExtraProps: 'ユーザー追加プロパティを編集',
+  editUserExtraPropsForSurvey: '調査「{{surveyName}}」のユーザー追加プロパティを編集',
+  filter: '絞り込み',
+  filterPlaceholder: '名前、ラベル、所有者で絞り込み',
+  languages: '言語',
+  nodes: 'ノード',
+  noSurveysMatchingFilter: '指定した条件に一致する調査がありません',
+  onlyOwn: '自分の調査のみ',
+  records: '記録',
+  recordsCreatedWithMoreApps: '複数のアプリで作成された記録：',
+  status: {
+    published: '公開済み',
+    draft: '下書き',
+    'published-draft': '公開済み/下書き',
+  },
+}

@@ -1,11 +1,6 @@
 export default {
-  title: `Šta je novo u aplikaciji Arena`,
-  since: 'Od verzije {{version}}',
-  experimental: 'Eksperimentalno',
   dontShowAgain: `Ne prikazuj ponovo`,
-  showChangelog: `Sve izmene i ispravke (dnevnik izmena)`,
-  slideCounter: '{{current}} od {{total}}',
-  noItems: 'Nema novih funkcija za prikaz.',
+  experimental: 'Eksperimentalno',
   items: {
     itemImages: {
       title: 'Slike stavki kategorija i taksona',
@@ -214,4 +209,9 @@ Put ne može da se menja ručno. Opcija se primenjuje samo na Arena Mobile.`,
       description: `Koristite **izraz** da izaberete koje stavke kategorije generišu redove nabrojanog višestrukog entiteta: npr. \`unique(plot.land_use)\` kreira red samo za načine korišćenja zemljišta koji su stvarno pronađeni na plohama.`,
     },
   },
+  noItems: 'Nema novih funkcija za prikaz.',
+  showChangelog: `Sve izmene i ispravke (dnevnik izmena)`,
+  since: 'Od verzije {{version}}',
+  slideCounter: '{{current}} od {{total}}',
+  title: `Šta je novo u aplikaciji Arena`,
 }

@@ -134,7 +134,7 @@ describe('single-provider selection (269)', () => {
       capabilities: caps,
     })
     expect(availability.status).toBe('noEngine')
-    expect(availability.reasonKeys).toEqual(['aiEngine.unavailable.missingOnThisBrowser'])
+    expect(availability.reasonKeys).toEqual(['ai:engine.unavailable.missingOnThisBrowser'])
     expect(getAiUnavailableActions({ reasons: availability.reasons, canChangePolicy: true })).toEqual(['openSettings'])
 
     const { resolve, state } = setupResolver(caps, ['continue'])

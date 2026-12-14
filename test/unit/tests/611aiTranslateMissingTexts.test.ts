@@ -167,7 +167,7 @@ describe('missing texts batch (611)', () => {
     expect(answer.status).toBe('done')
     expect(answer.parts[0]).toEqual({
       type: 'text',
-      text: `aiAssistant.missingTextsBatch.start ${JSON.stringify({ count: rows.length, lang: 'French', size: 20 })}`,
+      text: `aiAssistant:missingTextsBatch.start ${JSON.stringify({ count: rows.length, lang: 'French', size: 20 })}`,
     })
     expect(tool).toMatchObject({
       toolName: SUGGESTION_BATCH_TOOL_NAMES.missingTranslations,
@@ -184,7 +184,7 @@ describe('missing texts batch (611)', () => {
     ).toBe(true)
     expect(answer.parts.at(-1)).toEqual({
       type: 'text',
-      text: `aiAssistant.missingTextsBatch.done {"count":${rows.length - 1}} aiAssistant.missingTextsBatch.failed {"count":1}`,
+      text: `aiAssistant:missingTextsBatch.done {"count":${rows.length - 1}} aiAssistant:missingTextsBatch.failed {"count":1}`,
     })
   })
 
@@ -229,7 +229,7 @@ describe('missing texts batch (611)', () => {
     })
     expect(pages.map(({ categoryUuid, lang }) => [categoryUuid, lang])).toEqual([[speciesUuid, 'fr']])
     expect(answer.status).toBe('done')
-    expect((answer.parts[0] as any).text).toMatch(/^aiAssistant\.missingTextsBatch\.categoryStart /)
+    expect((answer.parts[0] as any).text).toMatch(/^aiAssistant:missingTextsBatch\.categoryStart /)
     expect(tool).toMatchObject({ toolName: 'categoryItemLabels_translate', state: 'done', input: { count: 1 } })
     expect(ctx.changeSets[0].operations).toEqual([
       expect.objectContaining({
@@ -253,7 +253,7 @@ describe('missing texts batch (611)', () => {
     expect(languages).toEqual(['English'])
     expect(answer.status).toBe('done')
     expect((answer.parts[0] as any).text).toBe(
-      `aiAssistant.missingTextsBatch.descriptionsStart ${JSON.stringify({ count: 3, lang: 'English, French, Spanish', size: 20 })}`
+      `aiAssistant:missingTextsBatch.descriptionsStart ${JSON.stringify({ count: 3, lang: 'English, French, Spanish', size: 20 })}`
     )
     expect(tool).toMatchObject({ toolName: 'descriptions_write', state: 'done', input: { count: 3 } })
     // one request to write them, one per other language to translate them

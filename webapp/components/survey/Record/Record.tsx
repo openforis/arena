@@ -39,7 +39,7 @@ const Record = (props: RecordProps) => {
   const i18n = useI18n()
 
   if (recordLoadError) {
-    return <div>{i18n.t('recordView.errorLoadingRecord', { details: i18n.t(recordLoadError) })}</div>
+    return <div>{i18n.t('recordView:errorLoadingRecord', { details: i18n.t(recordLoadError) })}</div>
   }
   if (!record) {
     return null

@@ -57,7 +57,7 @@ export const Phase2JoinAttributeSelector = () => {
   )
 
   return (
-    <FormItem label="chainView.phase2JoinAttribute.label" info="chainView.phase2JoinAttribute.info">
+    <FormItem label="analysis:chainView.phase2JoinAttribute.label" info="analysis:chainView.phase2JoinAttribute.info">
       <Dropdown items={items} selection={selectedItem} onChange={onChange} disabled={!editable || !phase2JoinEntity} />
     </FormItem>
   )

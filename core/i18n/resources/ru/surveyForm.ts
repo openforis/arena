@@ -1,10 +1,4 @@
 export default {
-  completion: 'Заполнено на {{percent}}%',
-  pagesValidationProgress: 'Корректных страниц: {{valid}}/{{total}} ({{percent}}%)',
-  pageComplete: 'Заполнена',
-  copyPath: 'Копировать путь',
-  pathCopiedToClipboard: 'Путь скопирован в буфер обмена',
-  subPage: 'Подстраница',
   addChildTo: 'Добавить к {{nodeDefLabel}}',
   addChildToTitle: 'Добавить новый узел к {{nodeDefLabel}}',
   addChildToTypes: {
@@ -22,49 +16,56 @@ export default {
     time: 'Время',
     formHeader: 'Заголовок формы',
   },
+  aiTranslateLabels: 'ИИ: Перевести метки',
   clone: "Клонировать '{{nodeDefLabel}}'",
+  cloneFromAnotherSurvey: {
+    title: 'Клонировать узел из другой анкеты',
+    expandToLoadNodes: 'Разверните, чтобы загрузить узлы',
+    loadingSurveyNodes: 'Загрузка узлов анкеты...',
+    errorLoadingSurveyNodes: 'Ошибка загрузки узлов анкеты',
+    noNodesAvailable: 'Узлы недоступны',
+    loadingSurveys: 'Загрузка анкет...',
+    noSurveysAvailable: 'Анкеты недоступны',
+    sourceNode: 'Исходный узел',
+    targetEntityCurrentSurvey: 'Целевой объект (текущая анкета)',
+  },
+  completion: 'Заполнено на {{percent}}%',
   compressFormItems: "Сжать элементы формы для '{{nodeDefLabel}}'",
   confirmClearNonApplicableValues: `Следующие поля станут неактуальными, и их значения будут удалены:
 
 {{nodeDefLabels}}
 
 Продолжить?`,
+  confirmNodeDelete: 'Вы уверены, что хотите удалить этот {{nodeDefType}} ({{nodeDefLabel}})?',
   confirmUpdateDependentEnumeratedEntities:
     'Если вы продолжите, некоторые перечисленные сущности ({{entityDefs}}) будут перечислимы заново, удалив существующие в них значения (если таковые имеются).\nПродолжить?',
   convert: "Преобразовать '{{nodeDefLabel}}'",
+  copyPath: 'Копировать путь',
   delete: "Удалить '{{nodeDefLabel}}'",
+  downloadPrintableDocument: 'Скачать печатный документ (Word)',
+  downloadPrintableDocumentPdf: 'Скачать печатный документ (PDF)',
   edit: "Редактировать '{{nodeDefLabel}}'",
-  schemaSummary_csv: 'Сводка схемы (CSV)',
-  schemaSummary_xlsx: 'Сводка схемы (Excel)',
-  schemaSummaryAiDescriptions_csv: 'Сводка схемы + описания ИИ (CSV)',
-  schemaSummaryAiDescriptions_xlsx: 'Сводка схемы + описания ИИ (Excel)',
-  schemaSummaryAiDescriptionsFailed_one:
-    'Не удалось сгенерировать описание ИИ для {{count}} поля; оно оставлено пустым.',
-  schemaSummaryAiDescriptionsFailed_few:
-    'Не удалось сгенерировать описания ИИ для {{count}} полей; они оставлены пустыми.',
-  schemaSummaryAiDescriptionsFailed_many:
-    'Не удалось сгенерировать описания ИИ для {{count}} полей; они оставлены пустыми.',
-  schemaSummaryAiDescriptionsFailed_other:
-    'Не удалось сгенерировать описания ИИ для {{count}} полей; они оставлены пустыми.',
-  schemaSummaryAiDescriptionsNotDone_one:
-    'Описание ИИ не создано для {{count}} поля, так как выполнение было остановлено; оно оставлено пустым.',
-  schemaSummaryAiDescriptionsNotDone_other:
-    'Описания ИИ не созданы для {{count}} полей, так как выполнение было остановлено; они оставлены пустыми.',
-  schemaSummaryAiDescriptionsNotDone_few:
-    'Описания ИИ не созданы для {{count}} полей, так как выполнение было остановлено; они оставлены пустыми.',
-  schemaSummaryAiDescriptionsNotDone_many:
-    'Описания ИИ не созданы для {{count}} полей, так как выполнение было остановлено; они оставлены пустыми.',
-  hidePages: 'Скрыть страницы',
-  showPages: 'Показать страницы',
-  move: "Переместить '{{nodeDefLabel}}'",
-  movePageUp: 'Переместить страницу вверх',
-  movePageDown: 'Переместить страницу вниз',
+  exportLabels_csv: 'Экспорт меток (CSV)',
+  exportLabels_xlsx: 'Экспорт меток (Excel)',
   formEditActions: {
     preview: 'Предварительный просмотр',
     previewDesktop: 'Предварительный просмотр (компьютер)',
     previewMobile: 'Предварительный просмотр (мобильный)',
     previewOptions: 'Параметры предварительного просмотра',
   },
+  formEntryActions: {
+    confirmDemote: 'Вы уверены, что хотите понизить статус этой записи до {{name}}?',
+    confirmPromote:
+      'Вы уверены, что хотите **повысить статус этой записи до {{name}}**?\nВы больше не сможете ее редактировать',
+    confirmPromoteWithErrors: '**Эта запись содержит ошибки**.\n$t(surveyForm:formEntryActions.confirmPromote)',
+    confirmDelete: 'Вы уверены, что хотите удалить эту запись?\n\n$t(common.cantUndoWarning)',
+    closePreview: 'Закрыть предварительный просмотр',
+    demoteTo: 'Понизить до {{stepPrev}}',
+    promoteTo: 'Повысить до {{stepNext}}',
+    step: 'Шаг {{id}} ({{name}})',
+  },
+  hidePages: 'Скрыть страницы',
+  importLabels: 'Импорт меток из Excel или CSV',
   mobilePreview: {
     device: {
       phone: 'Телефон',
@@ -86,29 +87,9 @@ export default {
     reload: 'Перезагрузить',
     title: 'Мобильный предпросмотр',
   },
-  formEntryActions: {
-    confirmDemote: 'Вы уверены, что хотите понизить статус этой записи до {{name}}?',
-    confirmPromote:
-      'Вы уверены, что хотите **повысить статус этой записи до {{name}}**?\nВы больше не сможете ее редактировать',
-    confirmPromoteWithErrors: '**Эта запись содержит ошибки**.\n$t(surveyForm:formEntryActions.confirmPromote)',
-    confirmDelete: 'Вы уверены, что хотите удалить эту запись?\n\n$t(common.cantUndoWarning)',
-    closePreview: 'Закрыть предварительный просмотр',
-    demoteTo: 'Понизить до {{stepPrev}}',
-    promoteTo: 'Повысить до {{stepNext}}',
-    step: 'Шаг {{id}} ({{name}})',
-  },
-  nodeDefEditFormActions: {
-    columns: 'Столбцы',
-    confirmConvert: 'Преобразовать атрибут "{{name}}" в "{{toType}}"?',
-    confirmDelete:
-      'Вы уверены, что хотите безвозвратно удалить это определение узла: {{ name }}?\n\n$t(common.cantUndoWarning)',
-  },
-  nodeDefCode: {
-    code: '$t(common.code)',
-    label: '$t(common.label)',
-    typeCodeOrLabel: 'Введите код или метку',
-    option: 'Вариант {{value}}',
-  },
+  move: "Переместить '{{nodeDefLabel}}'",
+  movePageDown: 'Переместить страницу вниз',
+  movePageUp: 'Переместить страницу вверх',
   nodeDefBoolean: {
     labelValue: {
       trueFalse: {
@@ -121,6 +102,12 @@ export default {
       },
     },
   },
+  nodeDefCode: {
+    code: '$t(common.code)',
+    label: '$t(common.label)',
+    typeCodeOrLabel: 'Введите код или метку',
+    option: 'Вариант {{value}}',
+  },
   nodeDefCoordinate: {
     coordinate: 'Координата',
     latLong: 'Шир., долг.',
@@ -132,16 +119,52 @@ export default {
     altitude: 'Высота',
     altitudeAccuracy: 'Точность высоты',
   },
-  nodeDefGeo: {
-    confirmDelete: 'Удалить это геопространственное значение?',
-    geoJSON: 'GeoJSON',
-    invalidGeoJsonFileUploaded: 'Загружен недействительный файл GeoJSON',
+  nodeDefEditFormActions: {
+    columns: 'Столбцы',
+    confirmConvert: 'Преобразовать атрибут "{{name}}" в "{{toType}}"?',
+    confirmDelete:
+      'Вы уверены, что хотите безвозвратно удалить это определение узла: {{ name }}?\n\n$t(common.cantUndoWarning)',
   },
   nodeDefEntityForm: {
     addNewEntity: 'Добавить новую {{name}}',
     confirmDelete: 'Вы уверены, что хотите удалить эту сущность?',
     select: 'Выберите {{name}}:',
     selectedEntity: 'Выбрано {{name}}:',
+  },
+  nodeDefFile: {
+    errorLoadingPreview: 'Ошибка загрузки предварительного просмотра',
+    fileUuid: 'UUID файла',
+    fileName: 'Имя файла',
+    locationInformationNotFound: 'Информация о местоположении не найдена в файле',
+  },
+  nodeDefGeo: {
+    confirmDelete: 'Удалить это геопространственное значение?',
+    geoJSON: 'GeoJSON',
+    invalidGeoJsonFileUploaded: 'Загружен недействительный файл GeoJSON',
+  },
+  nodeDefsTranslation: {
+    apply: 'Применить переводы',
+    applySuccess: 'Переводы успешно применены',
+    aiSuggestion: 'ИИ',
+    current: 'Текущий',
+    custom: 'Пользовательский',
+    defaultDescription: 'Описание по умолчанию',
+    defaultLabel: 'Метка по умолчанию',
+    failed_one: 'ИИ не смог создать {{count}} перевод; для него нет предложения ИИ.',
+    failed_few: 'ИИ не смог создать {{count}} перевода; для них нет предложения ИИ.',
+    failed_many: 'ИИ не смог создать {{count}} переводов; для них нет предложения ИИ.',
+    failed_other: 'ИИ не смог создать {{count}} перевода; для них нет предложения ИИ.',
+    notDone_one: 'Выполнение было остановлено до запроса {{count}} перевода; для него нет предложения ИИ.',
+    notDone_few: 'Выполнение было остановлено до запроса {{count}} переводов; для них нет предложения ИИ.',
+    notDone_many: 'Выполнение было остановлено до запроса {{count}} переводов; для них нет предложения ИИ.',
+    notDone_other: 'Выполнение было остановлено до запроса {{count}} перевода; для них нет предложения ИИ.',
+    path: 'Путь',
+    showDescriptions: 'Показать описания',
+    title: 'Перевести метки определений узлов',
+  },
+  nodeDefsTreeSelectMode: {
+    allNodeDefs: 'Все узлы',
+    onlyPages: 'Только страницы',
   },
   nodeDefTaxon: {
     code: '$t(common.code)',
@@ -158,35 +181,9 @@ export default {
 - **Отключено**: все народные названия таксона группируются и отображаются рядом с таксоном (объединяются в одну запись). В результате список автодополнения содержит меньше элементов.`,
     visibleFields: 'Видимые поля',
   },
-  nodeDefFile: {
-    errorLoadingPreview: 'Ошибка загрузки предварительного просмотра',
-    fileUuid: 'UUID файла',
-    fileName: 'Имя файла',
-    locationInformationNotFound: 'Информация о местоположении не найдена в файле',
-  },
-  nodeDefsTreeSelectMode: {
-    allNodeDefs: 'Все узлы',
-    onlyPages: 'Только страницы',
-  },
-  step: {
-    entry: 'Ввод данных',
-    cleansing: 'Очистка данных',
-    analysis: 'Анализ данных',
-  },
-  cloneFromAnotherSurvey: {
-    title: 'Клонировать узел из другой анкеты',
-    expandToLoadNodes: 'Разверните, чтобы загрузить узлы',
-    loadingSurveyNodes: 'Загрузка узлов анкеты...',
-    errorLoadingSurveyNodes: 'Ошибка загрузки узлов анкеты',
-    noNodesAvailable: 'Узлы недоступны',
-    loadingSurveys: 'Загрузка анкет...',
-    noSurveysAvailable: 'Анкеты недоступны',
-    sourceNode: 'Исходный узел',
-    targetEntityCurrentSurvey: 'Целевой объект (текущая анкета)',
-  },
-  confirmNodeDelete: 'Вы уверены, что хотите удалить этот {{nodeDefType}} ({{nodeDefLabel}})?',
-  downloadPrintableDocument: 'Скачать печатный документ (Word)',
-  downloadPrintableDocumentPdf: 'Скачать печатный документ (PDF)',
+  pageComplete: 'Заполнена',
+  pagesValidationProgress: 'Корректных страниц: {{valid}}/{{total}} ({{percent}}%)',
+  pathCopiedToClipboard: 'Путь скопирован в буфер обмена',
   printableExport: {
     title: 'Экспорт печатного документа',
     exportDocument: 'Экспорт документа',
@@ -212,28 +209,31 @@ export default {
     },
     download: 'Скачать',
   },
-  exportLabels_csv: 'Экспорт меток (CSV)',
-  exportLabels_xlsx: 'Экспорт меток (Excel)',
-  importLabels: 'Импорт меток из Excel или CSV',
-  aiTranslateLabels: 'ИИ: Перевести метки',
-  nodeDefsTranslation: {
-    apply: 'Применить переводы',
-    applySuccess: 'Переводы успешно применены',
-    aiSuggestion: 'ИИ',
-    current: 'Текущий',
-    custom: 'Пользовательский',
-    defaultDescription: 'Описание по умолчанию',
-    defaultLabel: 'Метка по умолчанию',
-    failed_one: 'ИИ не смог создать {{count}} перевод; для него нет предложения ИИ.',
-    failed_few: 'ИИ не смог создать {{count}} перевода; для них нет предложения ИИ.',
-    failed_many: 'ИИ не смог создать {{count}} переводов; для них нет предложения ИИ.',
-    failed_other: 'ИИ не смог создать {{count}} перевода; для них нет предложения ИИ.',
-    notDone_one: 'Выполнение было остановлено до запроса {{count}} перевода; для него нет предложения ИИ.',
-    notDone_few: 'Выполнение было остановлено до запроса {{count}} переводов; для них нет предложения ИИ.',
-    notDone_many: 'Выполнение было остановлено до запроса {{count}} переводов; для них нет предложения ИИ.',
-    notDone_other: 'Выполнение было остановлено до запроса {{count}} перевода; для них нет предложения ИИ.',
-    path: 'Путь',
-    showDescriptions: 'Показать описания',
-    title: 'Перевести метки определений узлов',
+  schemaSummary_csv: 'Сводка схемы (CSV)',
+  schemaSummary_xlsx: 'Сводка схемы (Excel)',
+  schemaSummaryAiDescriptions_csv: 'Сводка схемы + описания ИИ (CSV)',
+  schemaSummaryAiDescriptions_xlsx: 'Сводка схемы + описания ИИ (Excel)',
+  schemaSummaryAiDescriptionsFailed_few:
+    'Не удалось сгенерировать описания ИИ для {{count}} полей; они оставлены пустыми.',
+  schemaSummaryAiDescriptionsFailed_many:
+    'Не удалось сгенерировать описания ИИ для {{count}} полей; они оставлены пустыми.',
+  schemaSummaryAiDescriptionsFailed_one:
+    'Не удалось сгенерировать описание ИИ для {{count}} поля; оно оставлено пустым.',
+  schemaSummaryAiDescriptionsFailed_other:
+    'Не удалось сгенерировать описания ИИ для {{count}} полей; они оставлены пустыми.',
+  schemaSummaryAiDescriptionsNotDone_few:
+    'Описания ИИ не созданы для {{count}} полей, так как выполнение было остановлено; они оставлены пустыми.',
+  schemaSummaryAiDescriptionsNotDone_many:
+    'Описания ИИ не созданы для {{count}} полей, так как выполнение было остановлено; они оставлены пустыми.',
+  schemaSummaryAiDescriptionsNotDone_one:
+    'Описание ИИ не создано для {{count}} поля, так как выполнение было остановлено; оно оставлено пустым.',
+  schemaSummaryAiDescriptionsNotDone_other:
+    'Описания ИИ не созданы для {{count}} полей, так как выполнение было остановлено; они оставлены пустыми.',
+  showPages: 'Показать страницы',
+  step: {
+    entry: 'Ввод данных',
+    cleansing: 'Очистка данных',
+    analysis: 'Анализ данных',
   },
+  subPage: 'Подстраница',
 }

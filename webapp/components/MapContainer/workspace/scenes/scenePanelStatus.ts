@@ -21,7 +21,7 @@ const NO_AREA_STATUS: Record<SceneAreaKey, ScenePanelStatusKind> = {
   draw: 'noDrawnArea',
 }
 
-const MESSAGE_PREFIX = 'mapWorkspace.scenes.messages.'
+const MESSAGE_PREFIX = 'map:mapWorkspace.scenes.messages.'
 const STATUSES_WITH_MESSAGE = new Set<ScenePanelStatusKind>([
   'drawing',
   'noPlot',

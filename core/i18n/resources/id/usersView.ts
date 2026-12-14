@@ -12,33 +12,21 @@ Anda dapat menyalin tautan pengaturan ulang kata sandi ke papan klip dan membagi
 
 Salin tautan pengaturan ulang kata sandi ke papan klip?`,
   editSurveyUserExtraPropsForUser: 'Sunting properti tambahan pengguna survei untuk pengguna "{{userName}}"',
-  inviteUser: 'Undang',
+  filterPlaceholder: 'Filter berdasarkan nama atau email',
   invitationExpiredClickToSendAgainTheInvitation: 'Undangan kedaluwarsa: klik untuk mengirim ulang undangan',
   invitationLinkCopiedToClipboard: 'Tautan undangan disalin ke papan klip Anda',
   invitedBy: 'Diundang oleh',
   invitedDate: 'Tanggal diundang',
+  inviteUser: 'Undang',
   lastLogin: 'Terakhir masuk',
   moreThan30DaysAgo: 'Lebih dari 30 hari yang lalu',
   notAcceptedYet: 'Undangan belum diterima',
-  passwordResetLinkCopiedToClipboard: 'Tautan pengaturan ulang kata sandi disalin ke papan klip Anda',
   passwordResetLink: 'Tautan pengaturan ulang kata sandi',
-  registered: 'Terdaftar',
-  registrationCompleted: 'Pendaftaran selesai',
-  signInMethods: {
-    title: 'Metode masuk',
-    password: 'Kata sandi',
-    passwordSet: 'Sudah ditetapkan',
-    passwordNotSet: 'Belum ditetapkan: masuk dengan penyedia eksternal',
-    setPassword: 'Tetapkan kata sandi',
-    linkWith: 'Tautkan {{provider}}',
-    unlink: 'Lepaskan tautan',
-    lastUsed: 'terakhir digunakan {{date}}',
-    lastMethodHint: 'Tetapkan kata sandi atau tautkan penyedia lain sebelum melepaskan tautan metode masuk terakhir.',
-    unlinkConfirm: 'Lepaskan tautan {{provider}}? Penyedia ini tidak dapat lagi digunakan untuk masuk ke akun ini.',
-    unlinkLastMethodConfirm:
-      'Lepaskan tautan {{provider}}? Ini adalah metode masuk terakhir pengguna ini: mereka hanya dapat masuk kembali dengan "Lupa kata sandi?".',
-    linked: 'Penyedia ditautkan ke akun Anda.',
-    unlinked: 'Tautan penyedia dilepaskan.',
+  passwordResetLinkCopiedToClipboard: 'Tautan pengaturan ulang kata sandi disalin ke papan klip Anda',
+  prefs: {
+    title: 'Preferensi notifikasi',
+    notifyOnUserAccessRequest: 'Permintaan akses pengguna baru',
+    notifyOnUserSelfRegistration: 'Pendaftaran mandiri pengguna baru',
   },
   profile: {
     sectionsNav: 'Bagian profil',
@@ -72,6 +60,10 @@ Salin tautan pengaturan ulang kata sandi ke papan klip?`,
         'Di mana dan kapan akun Anda digunakan: sesi terbuka dan proses masuk dalam 90 hari terakhir.',
     },
   },
+  registered: 'Terdaftar',
+  registrationCompleted: 'Pendaftaran selesai',
+  roleInCurrentSurvey: 'Peran di survei saat ini',
+  roleInSurvey: 'Peran di survei',
   signInActivity: {
     sessions: 'Sesi terbuka ({{count}})',
     signIns: 'Proses masuk terbaru ({{count}})',
@@ -87,25 +79,46 @@ Salin tautan pengaturan ulang kata sandi ke papan klip?`,
     retentionInfo: 'Proses masuk disimpan selama 90 hari. Negara diperkirakan dari alamat IP.',
     ipGeolocationCredit: 'Geolokasi IP oleh DB-IP',
   },
-  prefs: {
-    title: 'Preferensi notifikasi',
-    notifyOnUserAccessRequest: 'Permintaan akses pengguna baru',
-    notifyOnUserSelfRegistration: 'Pendaftaran mandiri pengguna baru',
+  signInMethods: {
+    title: 'Metode masuk',
+    password: 'Kata sandi',
+    passwordSet: 'Sudah ditetapkan',
+    passwordNotSet: 'Belum ditetapkan: masuk dengan penyedia eksternal',
+    setPassword: 'Tetapkan kata sandi',
+    linkWith: 'Tautkan {{provider}}',
+    unlink: 'Lepaskan tautan',
+    lastUsed: 'terakhir digunakan {{date}}',
+    lastMethodHint: 'Tetapkan kata sandi atau tautkan penyedia lain sebelum melepaskan tautan metode masuk terakhir.',
+    unlinkConfirm: 'Lepaskan tautan {{provider}}? Penyedia ini tidak dapat lagi digunakan untuk masuk ke akun ini.',
+    unlinkLastMethodConfirm:
+      'Lepaskan tautan {{provider}}? Ini adalah metode masuk terakhir pengguna ini: mereka hanya dapat masuk kembali dengan "Lupa kata sandi?".',
+    linked: 'Penyedia ditautkan ke akun Anda.',
+    unlinked: 'Tautan penyedia dilepaskan.',
   },
-  roleInCurrentSurvey: 'Peran di survei saat ini',
-  roleInSurvey: 'Peran di survei',
-  filterPlaceholder: 'Filter berdasarkan nama atau email',
-  surveyName: 'Nama survei',
   surveyExtraProp: {
     label: 'Properti tambahan survei',
     label_other: 'Properti tambahan survei',
   },
+  surveyName: 'Nama survei',
   surveysDraft: 'Survei (draf)',
   surveysPublished: 'Survei (diterbitkan)',
-  userRemovedFromSurveyGoToSurveysRequired: `Anda telah dikeluarkan dari survei ini.
-Tekan Buka survei untuk membuka daftar survei.`,
-  userRoleUpdatedRefreshRequired: `Peran Anda di survei ini telah diperbarui.
-$t(common.pressRefreshToReloadPage)`,
+  updateUserConfirmation: 'Pengguna {{name}} telah diperbarui',
+  user: {
+    mapApiKeys: {
+      title: 'Kunci API Peta',
+      mapProviders: {
+        planet: 'Planet',
+      },
+      keyIsCorrect: 'Kunci API ini valid',
+      keyIsNotCorrect: 'Kunci API ini TIDAK valid',
+    },
+    title: 'Sapaan',
+    titleValues: {
+      mr: 'Bapak',
+      ms: 'Ibu',
+      preferNotToSay: 'Memilih untuk tidak menyebutkan',
+    },
+  },
   userGroup: {
     new: 'Grup Baru',
     edit: 'Sunting Grup',
@@ -144,9 +157,139 @@ $t(common.pressRefreshToReloadPage)`,
     readableGroupsInfo:
       'Anggota grup ini dapat melihat, mengekspor, dan mengunduh (juga di Arena Mobile) catatan dari grup yang dipilih, tetapi tidak dapat menyuntingnya',
   },
-  updateUserConfirmation: 'Pengguna {{name}} telah diperbarui',
+  userInviteView: {
+    confirmInviteSystemAdmin: 'Undang pengguna {{email}} sebagai Administrator Sistem?',
+    confirmInviteSystemAdmin_other: 'Undang pengguna {{email}} sebagai Administrator Sistem?',
+    emailSentConfirmationWithSkippedEmails: `$t(common.emailSentConfirmation)
+
+    $t(usersView:userInviteView.skippedEmailsNotice)`,
+    skippedEmailsNotice: `{{skppedEmailsCount}} alamat telah dilewati (alamat tersebut sudah pernah diundang ke survei ini sebelumnya): {{skippedEmails}}`,
+    invalidEmailsWarning: `Alamat email {{emails}} tidak dapat dihubungi dan mungkin tidak ada. Alamat ini tetap disimpan di daftar di bawah: harap perbaiki atau hapus, lalu coba undang lagi.`,
+    invalidEmailsWarning_other: `Alamat email {{emails}} tidak dapat dihubungi dan mungkin tidak ada. Alamat-alamat ini tetap disimpan di daftar di bawah: harap perbaiki atau hapus, lalu coba undang lagi.`,
+    groupPermissions: {
+      label: 'Izin',
+      systemAdmin: `
+        <li>Hak akses sistem penuh</li>`,
+      surveyManager: `
+        <li>Survei:
+          <ul>
+            <li>membuat</li>
+            <li>mengklon</li>
+            <li>menyunting survei sendiri</li>
+            <li>menghapus survei sendiri</li>
+          </ul>
+        </li>
+        <li>Pengguna:
+          <ul>
+            <li>mengundang pengguna ke survei sendiri</li>
+          </ul>
+        </li>
+        $t(usersView:userInviteView.groupPermissions.dataAnalyst)`,
+      surveyAdmin: `
+        <li>Survei:
+          <ul>
+            <li>mengklon</li>
+            <li>menyunting survei sendiri</li>
+            <li>menghapus survei sendiri</li>
+          </ul>
+        </li>
+        <li>Pengguna:
+          <ul>
+            <li>mengundang pengguna ke survei sendiri</li>
+          </ul>
+        </li>
+        $t(usersView:userInviteView.groupPermissions.dataAnalyst)`,
+      surveyEditor: `
+        <li>Survei:
+          <ul>
+            <li>menyunting survei sendiri</li>
+          </ul>
+        </li>
+        $t(usersView:userInviteView.groupPermissions.dataAnalyst)`,
+      dataAnalyst: `
+        <li>Data:
+          <ul>
+            $t(usersView:userInviteView.groupPermissions.dataCleanserData)
+            <li>mengakses alat Peta</li>
+          </ul>
+        </li>
+        <li>Analisis:
+          <ul>
+            <li>hak akses penuh ke semua alat</li>
+          </ul>
+        </li>`,
+      dataCleanser: `
+        <li>Data:
+          <ul>
+            $t(usersView:userInviteView.groupPermissions.dataCleanserData)
+          </ul>
+        </li>`,
+      dataCleanserData: `
+        $t(usersView:userInviteView.groupPermissions.dataEditorData)
+        <li>mengakses alat Validasi data</li>
+        <li>mengirim catatan ke fase “Analisis”</li>`,
+      dataEditor: `
+        <li>Data:
+          <ul>$t(usersView:userInviteView.groupPermissions.dataEditorData)</ul>
+        </li>`,
+      dataEditorData: `
+        <li>menambahkan catatan baru (survei sendiri)</li>
+        <li>menyunting catatan yang ada (survei sendiri)</li>
+        <li>mengirim catatan ke fase “Pembersihan”</li>`,
+      surveyGuest: `
+        <li>Data:
+          <ul>
+            <li>melihat catatan (survei sendiri), tanpa menyuntingnya</li>
+          </ul>
+        </li>`,
+    },
+    messageOptional: 'Pesan (opsional)',
+    messageInfo: `Pesan akan muncul di email yang dikirim ke pengguna.
+Pesan dapat berupa teks biasa atau bahasa Markdown (https://www.markdownguide.org).`,
+    sendInvitation: 'Kirim undangan',
+    surveyNotPublishedWarning: `**Peringatan**: survei belum diterbitkan.
+      Pengguna hanya dapat diundang dengan peran ***$t(auth:authGroups.systemAdmin.label)*** dan ***$t(auth:authGroups.surveyAdmin.label)***.
+      Jika Anda ingin mengundang pengguna dengan peran lain, Anda harus menerbitkan survei terlebih dahulu.`,
+    typeEmail: 'Ketik alamat email, lalu tekan tombol Tambah',
+  },
   userNotInvitedToAnySurvey: `Pengguna tidak diundang ke survei mana pun`,
-  userSurveys: 'Survei Pengguna',
+  userPasswordChangeView: {
+    changingPasswordForUser: 'Mengubah kata sandi untuk pengguna: {{user}}',
+    oldPassword: 'Kata sandi lama',
+    newPassword: 'Kata sandi baru',
+    confirmPassword: 'Konfirmasi kata sandi baru',
+    changePassword: 'Ubah kata sandi',
+    passwordChangedSuccessfully: 'Kata sandi berhasil diubah!',
+    notAuthorizedToChangePasswordOfAnotherUser: 'Anda tidak berwenang mengubah kata sandi pengguna lain',
+  },
+  userRemovedFromSurveyGoToSurveysRequired: `Anda telah dikeluarkan dari survei ini.
+Tekan Buka survei untuk membuka daftar survei.`,
+  userRoleUpdatedRefreshRequired: `Peran Anda di survei ini telah diperbarui.
+$t(common.pressRefreshToReloadPage)`,
+  usersAccessRequestView: {
+    status: {
+      ACCEPTED: 'Diterima',
+      CREATED: 'Tertunda',
+      SELF_REGISTERED: 'Mendaftar sendiri',
+    },
+    acceptedBy: 'Diterima oleh',
+    dateAccepted: 'Tanggal diterima',
+    createdSurvey: 'Survei yang dibuat',
+    registrationComplete: 'Pendaftaran selesai',
+    acceptRequest: {
+      accept: 'Terima',
+      acceptRequestAndCreateSurvey: 'Terima permintaan dan buat survei',
+      confirmAcceptRequestAndCreateSurvey:
+        'Terima permintaan akses untuk **{{email}}** sebagai **{{role}}** dan buat survei baru **{{surveyName}}**?',
+      error: 'Kesalahan saat menerima permintaan akses: {{error}}',
+      requestAcceptedSuccessfully: 'Permintaan akses berhasil diterima. $t(common.emailSentConfirmation)',
+      surveyLabelInitial: '(Ubah nama dan label survei sesuai kebutuhan)',
+      surveyName: 'Nama Survei',
+      newSurvey: 'Survei baru',
+      requestDetails: 'Detail permintaan',
+      template: 'Templat',
+    },
+  },
   usersBackup: {
     menu: 'Cadangkan / Pulihkan',
     backup: 'Cadangkan pengguna',
@@ -213,5 +356,28 @@ $t(common.pressRefreshToReloadPage)`,
     },
     surveysNotFound: 'Survei tidak ditemukan (peran diabaikan): {{names}}',
     userGroupsNotFound: 'Grup pengguna tidak ditemukan (keanggotaan diabaikan): {{names}}',
+  },
+  userSurveys: 'Survei Pengguna',
+  userView: {
+    scale: 'Skala',
+    rotate: 'Putar',
+    dragAndDrop: 'Letakkan gambar di atas atau',
+    upload: 'Unggah',
+    remove: 'Hapus foto profil?',
+    sendNewInvitation: 'Kirim undangan baru',
+    removeFromSurvey: 'Hapus dari survei',
+    confirmRemove: 'Apakah Anda yakin ingin mencabut akses {{user}} dari survei {{survey}}?',
+    removeUserConfirmation: 'Pengguna {{user}} telah dihapus dari survei {{survey}}',
+    maxSurveysUserCanCreate: 'Jumlah maks. survei yang dapat dibuat pengguna',
+    preferredUILanguage: {
+      label: 'Bahasa antarmuka pilihan',
+      auto: 'Terdeteksi otomatis ({{detectedLanguage}})',
+    },
+    newPassword: 'Kata sandi',
+    confirmPassword: 'Konfirmasi kata sandi',
+    manageTwoFactorDevices: {
+      label: 'Kelola 2FA',
+      title: 'Kelola Perangkat Autentikasi Dua Faktor',
+    },
   },
 }

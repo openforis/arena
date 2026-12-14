@@ -10,9 +10,9 @@ import type { CardValue } from './changeSetCardModel'
  */
 export const CardValueView = ({ value }: { value: CardValue }) => {
   const t = useI18nT({ unescapeHtml: true })
-  if (value.kind === 'boolean') return <span>{t(value.value ? 'aiAssistant.card.yes' : 'aiAssistant.card.no')}</span>
-  if (value.kind === 'text') return <span>{value.text || t('aiAssistant.card.empty')}</span>
-  if (value.items.length === 0) return <span>{t('aiAssistant.card.empty')}</span>
+  if (value.kind === 'boolean') return <span>{t(value.value ? 'aiAssistant:card.yes' : 'aiAssistant:card.no')}</span>
+  if (value.kind === 'text') return <span>{value.text || t('aiAssistant:card.empty')}</span>
+  if (value.items.length === 0) return <span>{t('aiAssistant:card.empty')}</span>
   return (
     <ul className="ai-change-item__expressions">
       {value.items.map((item, index) => (

@@ -11,12 +11,12 @@ import { ToolbarMenu } from './ToolbarMenu'
 export const ImageryMenu = (): ReactElement => {
   const { dispatch } = useMapWorkspace()
   return (
-    <ToolbarMenu menuKey="imagery" labelKey="mapWorkspace.menus.imagery" iconName="images">
+    <ToolbarMenu menuKey="imagery" labelKey="map:mapWorkspace.menus.imagery" iconName="images">
       {(close) => [
         <MenuActionItem
           key="searchScenes"
           itemKey="searchScenes"
-          labelKey="mapWorkspace.scenes.menuSearch"
+          labelKey="map:mapWorkspace.scenes.menuSearch"
           onClick={() => close(() => dispatch({ type: 'openRailTab', tab: 'scenes' }))}
         />,
       ]}

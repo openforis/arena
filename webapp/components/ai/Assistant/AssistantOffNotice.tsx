@@ -37,12 +37,12 @@ export const AssistantOffNotice = () => {
 
   return (
     <div className="ai-assistant-panel__notice ai-assistant-panel__off" data-testid={TestId.aiAssistant.offNotice}>
-      <p>{t(loadFailed ? 'aiAssistant.off.loadFailed' : 'aiAssistant.off.message')}</p>
-      {!loadFailed && <p>{t('aiAssistant.off.hint')}</p>}
+      <p>{t(loadFailed ? 'aiAssistant:off.loadFailed' : 'aiAssistant:off.message')}</p>
+      {!loadFailed && <p>{t('aiAssistant:off.hint')}</p>}
       <Button
         iconName="settings"
         iconSize={18}
-        label="aiAssistant.off.openSettings"
+        label="aiAssistant:off.openSettings"
         onClick={() => {
           closeAssistantPanel()
           openUserAiSettings()

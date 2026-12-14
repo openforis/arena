@@ -21,7 +21,12 @@ const LinkRecord = (props: LinkRecordProps) => {
   const recordEditUrl = `${appModuleUri(dataModules.record)}${recordUuid}?pageNodeUuid=${parentUuid}`
 
   return (
-    <Link type="button" className="btn-transparent" title={i18n.t('dataExplorerView.editRecord')} to={recordEditUrl}>
+    <Link
+      type="button"
+      className="btn-transparent"
+      title={i18n.t('dataView:dataExplorerView.editRecord')}
+      to={recordEditUrl}
+    >
       {rowNo}
       <AppIcon name="link" size={14} className="icon-right" />
     </Link>

@@ -5,10 +5,15 @@ export default {
   },
   createSurvey: 'Buat Survei',
   createTemplate: 'Buat Templat',
+  error: 'Kesalahan saat membuat survei baru',
+  errorMaxSurveysCountExceeded: `Kesalahan saat membuat survei; Anda telah mencapai jumlah maksimum survei yang dapat Anda buat ({{maxSurveysCount}}).`,
   newSurvey: 'Survei Baru',
   newSurveyFromScratch: 'Survei Baru dari Awal',
   newTemplate: 'Templat Baru',
   newTemplateFromScratch: 'Templat Baru dari Awal',
+  options: {
+    includeData: 'Sertakan data',
+  },
   source: {
     label: 'Sumber',
     arena: 'Arena (.zip)',
@@ -20,9 +25,4 @@ export default {
   survey_other: 'Survei',
   template: 'Templat',
   template_other: 'Templat',
-  error: 'Kesalahan saat membuat survei baru',
-  errorMaxSurveysCountExceeded: `Kesalahan saat membuat survei; Anda telah mencapai jumlah maksimum survei yang dapat Anda buat ({{maxSurveysCount}}).`,
-  options: {
-    includeData: 'Sertakan data',
-  },
 }

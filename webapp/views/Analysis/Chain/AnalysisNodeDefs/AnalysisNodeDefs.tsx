@@ -49,7 +49,7 @@ const AnalysisNodeDefs = () => {
       {analysisNodeDefsToShow.length === 0 && (
         <div className="analysis-node-defs-error">
           <ErrorBadge validation={validation} showLabel={false} showIcon />
-          <p>{i18n.t('chain.emptyNodeDefs')}</p>
+          <p>{i18n.t('analysis:chain.emptyNodeDefs')}</p>
         </div>
       )}
       <AnalysisNodeDefsHeader

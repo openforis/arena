@@ -22,10 +22,8 @@ export default {
     label: 'Taille du fragment de téléversement',
   },
   forceImportFromAnotherSurvey: "Forcer l'importation depuis un autre formulaire",
-
   importFromArena: 'Arena/Arena Mobile',
   importFromCollect: 'Collect / Collect Mobile',
-  importFromOdk: 'ODK / ODK Collect',
   importFromCsvExcel: 'CSV/Excel',
   importFromCsvStepsInfo: `### Étapes d'importation
 1. Sélectionnez l'entité cible
@@ -36,6 +34,7 @@ export default {
 6. Validez le fichier
 7. Démarrez l'importation
 `,
+  importFromOdk: 'ODK / ODK Collect',
   importIntoCycle: 'Importer dans le cycle',
   importIntoMultipleEntityOrAttribute: 'Importer dans une entité multiple ou un attribut',
   importPreview: {

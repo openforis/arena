@@ -20,7 +20,7 @@ const ButtonAiGenerateExpression = (props: ButtonAiGenerateExpressionProps) => {
       id={id}
       onClick={onClick}
       testId={testId}
-      title="aiExpression.title"
+      title="ai:expression.title"
       variant={variant}
     />
   )

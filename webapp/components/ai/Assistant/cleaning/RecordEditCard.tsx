@@ -40,9 +40,9 @@ type EditRowProps = {
  * @param {Function} t - Translation function (unescaped: the message is translated twice).
  */
 const getResultText = (t: (key: string, params?: any) => string, result: OperationResult): string => {
-  if (result.status !== 'failed') return t(`aiCleaning.result.${result.status}`)
+  if (result.status !== 'failed') return t(`ai:cleaning.result.${result.status}`)
   const message = result.message ? t(result.message, result.params ?? {}) : ''
-  return t('aiCleaning.result.failed', { message })
+  return t('ai:cleaning.result.failed', { message })
 }
 
 /**
@@ -52,7 +52,7 @@ const getResultText = (t: (key: string, params?: any) => string, result: Operati
 const EditRow = ({ operation, result, selected, selectable, onToggle }: EditRowProps) => {
   const t = useI18nT({ unescapeHtml: true })
   const { badge, messages } = operation.preview
-  const empty = t('aiCleaning.card.empty')
+  const empty = t('ai:cleaning.card.empty')
   return (
     <li className="ai-cleaning-card__edit" data-testid={TestId.aiCleaning.edit} data-node-uuid={operation.nodeUuid}>
       <input
@@ -76,7 +76,7 @@ const EditRow = ({ operation, result, selected, selectable, onToggle }: EditRowP
           data-value={badge}
           title={messages.join('\n')}
         >
-          {t(`aiCleaning.badge.${badge}`)}
+          {t(`ai:cleaning.badge.${badge}`)}
         </span>
         {result && (
           <div
@@ -123,7 +123,7 @@ export const RecordEditCard = ({ changeSet, results = [], busy, onApply }: Props
           }
         },
         notifyError,
-        key: 'aiAssistant.card.applyFailed',
+        key: 'aiAssistant:card.applyFailed',
       })
       if (ok) statusRef.current?.focus()
       return ok
@@ -144,7 +144,7 @@ export const RecordEditCard = ({ changeSet, results = [], busy, onApply }: Props
             </Link>
             {group.recordNewErrors > 0 && (
               <span className="ai-cleaning-card__new-errors">
-                {t('aiCleaning.card.newErrors', { count: group.recordNewErrors })}
+                {t('ai:cleaning.card.newErrors', { count: group.recordNewErrors })}
               </span>
             )}
           </header>
@@ -164,17 +164,17 @@ export const RecordEditCard = ({ changeSet, results = [], busy, onApply }: Props
       ))}
       {progress && (
         <div className="ai-cleaning-card__progress" data-testid={TestId.aiCleaning.progress}>
-          {t('aiCleaning.card.applying', progress)}
+          {t('ai:cleaning.card.applying', progress)}
         </div>
       )}
       <output className="ai-cleaning-card__counts" ref={statusRef} tabIndex={-1}>
-        {results.length > 0 && t('aiCleaning.card.counts', counts)}
+        {results.length > 0 && t('ai:cleaning.card.counts', counts)}
       </output>
       <div className="ai-cleaning-card__actions">
         <Button
           primary
           disabled={busy || selectedIds.length === 0}
-          label="aiCleaning.card.applySelected"
+          label="ai:cleaning.card.applySelected"
           labelParams={{ count: selectedIds.length }}
           onClick={() => void apply(selectedIds)}
           testId={TestId.aiCleaning.applyBtn}
@@ -182,7 +182,7 @@ export const RecordEditCard = ({ changeSet, results = [], busy, onApply }: Props
         {retryIds.length > 0 && (
           <Button
             disabled={busy}
-            label="aiCleaning.card.retryFailed"
+            label="ai:cleaning.card.retryFailed"
             labelParams={{ count: retryIds.length }}
             onClick={() => void apply(retryIds)}
             testId={TestId.aiCleaning.retryBtn}

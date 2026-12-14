@@ -91,7 +91,7 @@ describe('an invalid address is not probed and says why (376)', () => {
   })
 
   test('the reason points to the settings and has a text key', () => {
-    expect(getAiUnavailableReasonKey('invalidAddress' as never)).toBe('aiEngine.unavailable.invalidAddress')
+    expect(getAiUnavailableReasonKey('invalidAddress' as never)).toBe('ai:engine.unavailable.invalidAddress')
     expect(getAiUnavailableReasonActions('invalidAddress' as never)).toEqual(['openSettings'])
   })
 })
@@ -112,7 +112,7 @@ const resources = RESOURCES
 
 describe('the texts exist in every language (376)', () => {
   test.each(LANGUAGES)('%s', (lang) => {
-    const { aiEngine } = resources[lang].common
+    const aiEngine = resources[lang].ai.engine
     expect(typeof aiEngine.unavailable.invalidAddress).toBe('string')
     expect(typeof aiEngine.localAddressInvalid).toBe('string')
   })

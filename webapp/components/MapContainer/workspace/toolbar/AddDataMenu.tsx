@@ -33,12 +33,12 @@ export const AddDataMenu = (): ReactElement => {
           if (file) void uploadMapFile(file)
         }}
       />
-      <ToolbarMenu menuKey="addData" labelKey="mapWorkspace.menus.addData" iconName="upload">
+      <ToolbarMenu menuKey="addData" labelKey="map:mapWorkspace.menus.addData" iconName="upload">
         {(close) => [
           <MenuActionItem
             key="uploadFile"
             itemKey="uploadFile"
-            labelKey="mapWorkspace.addData.uploadFile"
+            labelKey="map:mapWorkspace.addData.uploadFile"
             onClick={() => {
               // the file chooser opens only from the click itself (user gesture)
               inputRef.current?.click()
@@ -48,7 +48,7 @@ export const AddDataMenu = (): ReactElement => {
           <MenuActionItem
             key="addWms"
             itemKey="addWms"
-            labelKey="mapWorkspace.wms.menuItem"
+            labelKey="map:mapWorkspace.wms.menuItem"
             // the dialog opens once the menu has given the focus back
             onClick={() => close(() => dispatch({ type: 'openDialog', dialog: 'wms' }))}
           />,

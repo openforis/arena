@@ -84,7 +84,7 @@ export const useCustomAggregateFunctionsEditor = (props) => {
     (fnToDelete) => {
       dispatch(
         DialogConfirmActions.showDialogConfirm({
-          key: 'dataExplorerView.customAggregateFunction.confirmDelete',
+          key: 'dataView:dataExplorerView.customAggregateFunction.confirmDelete',
           onOk: () => onDeleteConfirm(fnToDelete),
         })
       )

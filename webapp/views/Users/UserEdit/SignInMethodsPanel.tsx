@@ -204,7 +204,7 @@ export const SignInMethodsPanel = (props: Props) => {
         {hasPassword && onChangePasswordClick && (
           <Button
             className="btn-s"
-            label="userPasswordChangeView.changePassword"
+            label="usersView:userPasswordChangeView.changePassword"
             onClick={onChangePasswordClick}
             variant="outlined"
           />

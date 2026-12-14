@@ -1,30 +1,179 @@
 export default {
   additionalFields: 'Dodatna polja',
-  basic: 'Osnovno',
   advanced: 'Napredno',
-  mobileApp: 'Mobilna aplikacija',
-  print: 'Štampa',
-  printProps: {
-    printOrientation: {
-      label: 'Orijentacija stranice',
-      info: 'Orijentacija koja se koristi kada ovaj entitet započinje sopstveni odjeljak za štampu. Podrazumijevana preuzima orijentaciju dokumenta izabranu pri izvozu.',
+  advancedProps: {
+    areaBasedEstimate: 'Procjena na osnovu površine',
+    defaultValues: 'Podrazumijevane vrijednosti',
+    defaultValuesInfo: `Ovo vam omogućava da automatski popunite odgovor na osnovu određenih pravila.
+Ako postavite više pravila, sistem će ih provjeravati redom, odozgo nadolje.
+Primijeniće prvo pravilo koje ispunjava vaše uslove i koristiti ga kao odgovor.`,
+    defaultValueEvaluatedOneTime: 'Podrazumijevana vrijednost se izračunava samo jednom',
+    defaultValueEvaluatedOneTimeInfo: `Podrazumijevana vrijednost biće izračunata samo jednom, kada se atribut kreira.
+Ako nije označeno, podrazumijevana vrijednost biće ponovo izračunata pri svakom ažuriranju zapisa.
+Treba je označiti kada se koriste izrazi kao što su now() ili uuid() koji treba da se izračunaju samo jednom, kada se vrijednost atributa generiše prvi put.`,
+    defaultValuesNotEditableForAutoIncrementalKey:
+      'Podrazumijevane vrijednosti se ne mogu uređivati jer je postavljen automatski uvećavan ključ',
+    defaultValuesNotSpecified: 'Podrazumijevane vrijednosti nisu navedene',
+    defaultValuesSpecified: 'Podrazumijevane vrijednosti su navedene',
+    editableIf: 'Mogućnost uređivanja',
+    editableIfInfo: `Podrazumijevano, korisnik uvijek može pristupiti relevantnom polju.
+Ovdje možete postaviti pravilo da li korisnik može da unosi ili mijenja ovo polje.
+Ako su postavljeni uslovi ispunjeni, polje se može uređivati. U suprotnom, postaje "samo za čitanje" (zaključano).`,
+    editableAlways: 'Uvijek se može uređivati',
+    editableIfConditionIsMet: 'Može se uređivati ako je uslov ispunjen',
+    hidden: 'Uvijek skriveno',
+    hiddenInReport: 'Skriveno u analitičkoj kontrolnoj tabli',
+    hiddenInReportInfo: `Ako je označeno, atribut neće biti vidljiv u analitičkoj kontrolnoj tabli`,
+    hiddenWhenNotRelevant: 'Skriveno kada nije relevantno',
+    itemsFilter: 'Filter stavki',
+    itemsFilterInfo: `Izraz koji se koristi za filtriranje stavki koje se mogu izabrati.
+U izrazu, riječ "this" odnosi se na samu stavku.
+Npr. this.region = region_attribute_name
+(gdje je "region" naziv dodatnog svojstva definisanog za stavku, a region_attribute_name naziv atributa u istraživanju)`,
+    readOnly: 'Samo za čitanje',
+    relevantIf: 'Relevantnost',
+    relevantIfInfo: `Podrazumijevano, sva polja su uvijek aktivna.
+Ako postavite pravilo relevantnosti i ono nije ispunjeno, polje će postati sivo ili će biti potpuno skriveno,
+a svi automatski odgovori biće zanemareni.
+Koristite ovo za dinamičko prikazivanje ili skrivanje djelova istraživanja; npr. prikazivanje tekstualnog polja "Navedite" samo ako korisnik u prethodnom pitanju izabere "Ostalo".`,
+    relevantIfRadioNone: 'Uvijek relevantno',
+    relevantIfRadioDefined: 'Relevantno ako je uslov ispunjen',
+    script: 'Skripta',
+    visibleIf: 'Vidljivost',
+    visibleIfInfo: `Podrazumijevano, polje je uvijek vidljivo.
+Ako postavite pravilo, polje će biti vidljivo samo kada je to pravilo ispunjeno; u suprotnom, biće skriveno.
+Napomena: za razliku od "neaktivnog" (nerelevantnog) polja, skriveno polje i dalje može imati automatski odgovor sačuvan u pozadini.
+Ovo je idealno za skrivanje cijelih djelova istraživanja u zavisnosti od toga ko je prijavljen (npr. prema korisničkim ulogama).`,
+    visibleAlways: 'Uvijek vidljivo',
+    visibleIfConditionIsMet: 'Vidljivo ako je uslov ispunjen',
+  },
+  basic: 'Osnovno',
+  basicProps: {
+    analysis: 'Analiza',
+    autoIncrementalKey: {
+      label: 'Automatski uvećavan',
+      info: 'Vrijednost će biti automatski generisana',
     },
-    orientations: {
-      default: 'Podrazumijevana (dokument)',
-      portrait: 'Uspravno',
-      landscape: 'Položeno',
+    autoCreateMinCountItems: {
+      label: 'Automatski kreiraj minimalan broj stavki',
+      info: 'Kada entitet postane relevantan ili kada se kreira njegov roditeljski entitet, automatski će se generisati broj entiteta jednak minimalnom broju.',
+    },
+    displayAs: 'Prikaži kao',
+    displayIn: 'Prikaži u',
+    entitySource: 'Izvor entiteta',
+    enumerate: {
+      label: 'Nabroj',
+      info: `Redovi će biti automatski generisani korišćenjem stavki kategorije povezanih sa atributom šifre označenim kao Ključ, definisanim unutar entiteta; redovi se ne mogu dodavati ni brisati, a ključni atribut šifre neće se moći uređivati`,
+    },
+    enumeratingItemsExpression: {
+      label: 'Izraz za stavke nabrajanja',
+      info: 'Opcioni izraz koji filtrira koje stavke kategorije se nabrajaju (npr. unique(table_source.source_type)). Ako je prazan, koriste se sve stavke kategorije.',
+    },
+    enumerator: {
+      label: 'Nabrajač',
+      info: 'Stavke u kategoriji će se koristiti za generisanje redova roditeljskog entiteta',
+    },
+    form: 'Obrazac',
+    formula: 'Formula',
+    includedInClonedData: 'Uključeno u klonirane podatke',
+    includedInMultipleEntitySummary: {
+      label: 'Uključi u pregled višestrukog entiteta',
+      info: `Ako je označeno, vrijednost atributa biće vidljiva u biraču entiteta (u aplikaciji Arena) i u pregledu entiteta (u aplikaciji Arena Mobile)`,
+    },
+    includedInRecordsList: {
+      label: 'Uključi u listu zapisa',
+      info: `Ako je označeno, atribut će biti vidljiv u listi zapisa`,
+    },
+    key: 'Ključ',
+    maxKeysCountReached: 'Dostignut je maksimalan broj ključeva ({{maxKeysCount}})',
+    multiple: 'Višestruko',
+    ownPage: 'Sopstvena stranica',
+    parentPage: 'Roditeljska stranica ({{parentPage}})',
+    qualifier: {
+      label: 'Kvalifikator',
+      info: `Kada korisnik koji pripada nekoj grupi kreira novi zapis, ovaj atribut će biti automatski popunjen vrijednošću navedenom za njega u kvalifikatorima korisnikove grupe. Korisnici će moći da vide i mijenjaju samo zapise koji pripadaju njihovoj grupi, ako pripadaju nekoj.`,
+    },
+    table: 'Tabela',
+  },
+  booleanProps: {
+    labelValue: 'Vrijednost oznake',
+    labelValues: {
+      trueFalse: '$t(common.true)/$t(common.false)',
+      yesNo: '$t(common.yes)/$t(common.no)',
     },
   },
-  validations: 'Validacije',
-  function: 'Funkcija',
+  cannotChangeIntoMultipleWithDefaultValues:
+    'Ovaj čvor se ne može pretvoriti u višestruki jer ima podrazumijevane vrijednosti.',
+  cannotDeleteNodeDefReferenced: `Nije moguće obrisati "{{nodeDef}}": na njega upućuju sljedeće definicije čvorova: {{nodeDefDependents}}`,
+  categoriesClonedFromSurvey: 'Sljedeće kategorije su takođe klonirane iz izvornog istraživanja: {{names}}',
+  cloneDialog: {
+    confirmButtonLabel: 'Kloniraj',
+    title: 'Kloniranje definicije čvora "{{nodeDefName}}"',
+    entitySelectLabel: 'Entitet u koji se klonira:',
+  },
+  codeProps: {
+    category: 'Kategorija',
+    codeShown: 'Prikaži šifru',
+    displayAsTypes: {
+      checkbox: 'Polje za potvrdu',
+      dropdown: 'Padajuća lista',
+    },
+    parentCode: 'Roditeljska šifra',
+  },
+  conversion: {
+    dialogTitle: 'Pretvori {{nodeDefName}} u drugi tip',
+    fromType: 'Iz tipa',
+    toType: 'U tip',
+  },
+  coordinateProps: {
+    allowOnlyDeviceCoordinate: 'Dozvoli samo koordinatu uređaja',
+    allowOnlyDeviceCoordinateInfo: `Odnosi se samo na Arena Mobile: ako je označeno, korisnik neće moći da mijenja X/Y vrijednosti, već se one mogu dobiti samo pomoću GPS-a uređaja`,
+    mapMarkerColor: 'Boja markera na mapi',
+  },
+  decimalProps: {
+    maxNumberDecimalDigits: 'Maks. broj decimalnih mjesta',
+  },
   editingFunction: 'Uređivanje funkcije {{functionName}}',
+  editorCompletionHelp: '- Prikaži dostupne promjenljive i funkcije koje se mogu koristiti',
   editorHelp: {
     json: 'Važeći izrazi su podskup Javascript-a.',
     sql: 'Dozvoljeni su samo važeći SQL izrazi.',
   },
-  editorCompletionHelp: '- Prikaži dostupne promjenljive i funkcije koje se mogu koristiti',
   editorTextSearchHelp:
     "Pretražujte tekstualne vrijednosti pomoću text_attr.includes('abc'), text_attr.startsWith('abc') ili text_attr.endsWith('abc'); dodajte .toLowerCase() ispred njih da biste zanemarili velika i mala slova, npr. text_attr.toLowerCase().includes('abc')",
+  expressionsProp: {
+    expression: 'Izraz',
+    applyIf: 'Primijeni ako',
+    confirmDelete: 'Obrisati ovaj izraz?',
+    severity: 'Ozbiljnost',
+  },
+  fileProps: {
+    fileNameExpression: 'Izraz za naziv fajla',
+    fileType: 'Tip fajla',
+    fileTypes: {
+      image: 'Slika',
+      video: 'Video',
+      audio: 'Audio',
+      other: 'Ostalo',
+    },
+    maxFileSize: 'Maks. veličina fajla (Mb)',
+    numberOfFiles: 'Idite na Validacije da biste promijenili min. i maks. broj fajlova.',
+    showGeotagInformation: 'Prikaži informacije o geooznaci',
+    allowScreenCaptureInMap: 'Dozvoli čuvanje snimka ekrana u prikazu mape',
+  },
+  filterVariable: 'Promjenljiva za filtriranje stavki',
+  filterVariableForLevel: 'Promjenljiva za {{levelName}}',
+  formHeaderProps: {
+    headerColorLabel: 'Boja zaglavlja',
+    headerColor: {
+      blue: 'Plava',
+      green: 'Zelena',
+      orange: 'Narandžasta',
+      red: 'Crvena',
+      yellow: 'Žuta',
+    },
+  },
+  function: 'Funkcija',
   functionDescriptions: {
     appId:
       'Vraća identifikator aplikacije u kojoj se zapis menja: „arena” (Arena) ili „am” (Arena Mobile). $t(nodeDefEdit:functionDescriptions.appInfoNote)',
@@ -95,99 +244,19 @@ export default {
   functionName: {
     rowIndex: 'Indeks reda',
   },
-  basicProps: {
-    analysis: 'Analiza',
-    autoIncrementalKey: {
-      label: 'Automatski uvećavan',
-      info: 'Vrijednost će biti automatski generisana',
-    },
-    autoCreateMinCountItems: {
-      label: 'Automatski kreiraj minimalan broj stavki',
-      info: 'Kada entitet postane relevantan ili kada se kreira njegov roditeljski entitet, automatski će se generisati broj entiteta jednak minimalnom broju.',
-    },
-    displayAs: 'Prikaži kao',
-    displayIn: 'Prikaži u',
-    entitySource: 'Izvor entiteta',
-    enumerate: {
-      label: 'Nabroj',
-      info: `Redovi će biti automatski generisani korišćenjem stavki kategorije povezanih sa atributom šifre označenim kao Ključ, definisanim unutar entiteta; redovi se ne mogu dodavati ni brisati, a ključni atribut šifre neće se moći uređivati`,
-    },
-    enumeratingItemsExpression: {
-      label: 'Izraz za stavke nabrajanja',
-      info: 'Opcioni izraz koji filtrira koje stavke kategorije se nabrajaju (npr. unique(table_source.source_type)). Ako je prazan, koriste se sve stavke kategorije.',
-    },
-    enumerator: {
-      label: 'Nabrajač',
-      info: 'Stavke u kategoriji će se koristiti za generisanje redova roditeljskog entiteta',
-    },
-    form: 'Obrazac',
-    formula: 'Formula',
-    includedInClonedData: 'Uključeno u klonirane podatke',
-    includedInMultipleEntitySummary: {
-      label: 'Uključi u pregled višestrukog entiteta',
-      info: `Ako je označeno, vrijednost atributa biće vidljiva u biraču entiteta (u aplikaciji Arena) i u pregledu entiteta (u aplikaciji Arena Mobile)`,
-    },
-    includedInRecordsList: {
-      label: 'Uključi u listu zapisa',
-      info: `Ako je označeno, atribut će biti vidljiv u listi zapisa`,
-    },
-    key: 'Ključ',
-    maxKeysCountReached: 'Dostignut je maksimalan broj ključeva ({{maxKeysCount}})',
-    multiple: 'Višestruko',
-    ownPage: 'Sopstvena stranica',
-    parentPage: 'Roditeljska stranica ({{parentPage}})',
-    qualifier: {
-      label: 'Kvalifikator',
-      info: `Kada korisnik koji pripada nekoj grupi kreira novi zapis, ovaj atribut će biti automatski popunjen vrijednošću navedenom za njega u kvalifikatorima korisnikove grupe. Korisnici će moći da vide i mijenjaju samo zapise koji pripadaju njihovoj grupi, ako pripadaju nekoj.`,
-    },
-    table: 'Tabela',
+  geoProps: {
+    positionTracking: 'Praćenje položaja',
+    positionTrackingInfo: `Odnosi se samo na Arena Mobile: ako je označeno, vrijednost je putanja koju je korisnik prešao tokom popunjavanja zapisa (zabilježena praćenjem položaja uređaja) i ne može se ručno uređivati`,
   },
-  advancedProps: {
-    areaBasedEstimate: 'Procjena na osnovu površine',
-    defaultValues: 'Podrazumijevane vrijednosti',
-    defaultValuesInfo: `Ovo vam omogućava da automatski popunite odgovor na osnovu određenih pravila.
-Ako postavite više pravila, sistem će ih provjeravati redom, odozgo nadolje.
-Primijeniće prvo pravilo koje ispunjava vaše uslove i koristiti ga kao odgovor.`,
-    defaultValueEvaluatedOneTime: 'Podrazumijevana vrijednost se izračunava samo jednom',
-    defaultValueEvaluatedOneTimeInfo: `Podrazumijevana vrijednost biće izračunata samo jednom, kada se atribut kreira.
-Ako nije označeno, podrazumijevana vrijednost biće ponovo izračunata pri svakom ažuriranju zapisa.
-Treba je označiti kada se koriste izrazi kao što su now() ili uuid() koji treba da se izračunaju samo jednom, kada se vrijednost atributa generiše prvi put.`,
-    defaultValuesNotEditableForAutoIncrementalKey:
-      'Podrazumijevane vrijednosti se ne mogu uređivati jer je postavljen automatski uvećavan ključ',
-    defaultValuesNotSpecified: 'Podrazumijevane vrijednosti nisu navedene',
-    defaultValuesSpecified: 'Podrazumijevane vrijednosti su navedene',
-    editableIf: 'Mogućnost uređivanja',
-    editableIfInfo: `Podrazumijevano, korisnik uvijek može pristupiti relevantnom polju.
-Ovdje možete postaviti pravilo da li korisnik može da unosi ili mijenja ovo polje.
-Ako su postavljeni uslovi ispunjeni, polje se može uređivati. U suprotnom, postaje "samo za čitanje" (zaključano).`,
-    editableAlways: 'Uvijek se može uređivati',
-    editableIfConditionIsMet: 'Može se uređivati ako je uslov ispunjen',
-    hidden: 'Uvijek skriveno',
-    hiddenInReport: 'Skriveno u analitičkoj kontrolnoj tabli',
-    hiddenInReportInfo: `Ako je označeno, atribut neće biti vidljiv u analitičkoj kontrolnoj tabli`,
-    hiddenWhenNotRelevant: 'Skriveno kada nije relevantno',
-    itemsFilter: 'Filter stavki',
-    itemsFilterInfo: `Izraz koji se koristi za filtriranje stavki koje se mogu izabrati.
-U izrazu, riječ "this" odnosi se na samu stavku.
-Npr. this.region = region_attribute_name
-(gdje je "region" naziv dodatnog svojstva definisanog za stavku, a region_attribute_name naziv atributa u istraživanju)`,
-    readOnly: 'Samo za čitanje',
-    relevantIf: 'Relevantnost',
-    relevantIfInfo: `Podrazumijevano, sva polja su uvijek aktivna.
-Ako postavite pravilo relevantnosti i ono nije ispunjeno, polje će postati sivo ili će biti potpuno skriveno,
-a svi automatski odgovori biće zanemareni.
-Koristite ovo za dinamičko prikazivanje ili skrivanje djelova istraživanja; npr. prikazivanje tekstualnog polja "Navedite" samo ako korisnik u prethodnom pitanju izabere "Ostalo".`,
-    relevantIfRadioNone: 'Uvijek relevantno',
-    relevantIfRadioDefined: 'Relevantno ako je uslov ispunjen',
-    script: 'Skripta',
-    visibleIf: 'Vidljivost',
-    visibleIfInfo: `Podrazumijevano, polje je uvijek vidljivo.
-Ako postavite pravilo, polje će biti vidljivo samo kada je to pravilo ispunjeno; u suprotnom, biće skriveno.
-Napomena: za razliku od "neaktivnog" (nerelevantnog) polja, skriveno polje i dalje može imati automatski odgovor sačuvan u pozadini.
-Ovo je idealno za skrivanje cijelih djelova istraživanja u zavisnosti od toga ko je prijavljen (npr. prema korisničkim ulogama).`,
-    visibleAlways: 'Uvijek vidljivo',
-    visibleIfConditionIsMet: 'Vidljivo ako je uslov ispunjen',
+  itemImagesDisplay: {
+    label: 'Slike stavki',
+    infoCategoryItems: 'Kako se slike stavki kategorije prikazuju pri unosu podataka',
+    infoTaxa: 'Kako se slike taksona prikazuju pri unosu podataka',
+    none: 'Sakrivene',
+    thumbnails: 'Male sličice',
+    tiles: 'Velike pločice',
   },
+  mobileApp: 'Mobilna aplikacija',
   mobileAppProps: {
     hiddenInMobile: {
       label: 'Skriveno u aplikaciji Arena Mobile',
@@ -198,46 +267,34 @@ Ovo je idealno za skrivanje cijelih djelova istraživanja u zavisnosti od toga k
       info: `Ako je označeno, vrijednost iz prethodnog ciklusa biće prikazana na obrascu za unos podataka (kada je veza sa prethodnim ciklusom aktivirana u mobilnoj aplikaciji)`,
     },
   },
-  numericProps: {
-    unit: 'Jedinica',
-  },
-  decimalProps: {
-    maxNumberDecimalDigits: 'Maks. broj decimalnih mjesta',
-  },
-  fileProps: {
-    fileNameExpression: 'Izraz za naziv fajla',
-    fileType: 'Tip fajla',
-    fileTypes: {
-      image: 'Slika',
-      video: 'Video',
-      audio: 'Audio',
-      other: 'Ostalo',
-    },
-    maxFileSize: 'Maks. veličina fajla (Mb)',
-    numberOfFiles: 'Idite na Validacije da biste promijenili min. i maks. broj fajlova.',
-    showGeotagInformation: 'Prikaži informacije o geooznaci',
-    allowScreenCaptureInMap: 'Dozvoli čuvanje snimka ekrana u prikazu mape',
-  },
   mobileProps: {
     title: 'Mobilna aplikacija',
   },
-  timeProps: {
-    includeSeconds: 'Uključi sekunde',
+  moveDialog: {
+    confirmButtonLabel: 'Premjesti',
+    title: 'Premještanje definicije čvora "{{nodeDefName}}" iz "{{parentNodeDefName}}"',
+    entitySelectLabel: 'Entitet u koji se premješta:',
   },
-  geoProps: {
-    positionTracking: 'Praćenje položaja',
-    positionTrackingInfo: `Odnosi se samo na Arena Mobile: ako je označeno, vrijednost je putanja koju je korisnik prešao tokom popunjavanja zapisa (zabilježena praćenjem položaja uređaja) i ne može se ručno uređivati`,
+  movedNodeDefinitionHasErrors:
+    'Definicija čvora "{{nodeDefName}}" koju ste premjestili ima greške; molimo ispravite ih.',
+  nodeDefClonedSuccessfully: 'Definicija čvora "{{nodeDefName}}" je uspješno klonirana u "{{targetParentNodeDefName}}"',
+  nodeDefintionsHaveErrors: 'Sljedeće definicije čvorova imaju greške: {{nodeDefNames}}. Molimo ispravite ih.',
+  numericProps: {
+    unit: 'Jedinica',
   },
-  formHeaderProps: {
-    headerColorLabel: 'Boja zaglavlja',
-    headerColor: {
-      blue: 'Plava',
-      green: 'Zelena',
-      orange: 'Narandžasta',
-      red: 'Crvena',
-      yellow: 'Žuta',
+  print: 'Štampa',
+  printProps: {
+    printOrientation: {
+      label: 'Orijentacija stranice',
+      info: 'Orijentacija koja se koristi kada ovaj entitet započinje sopstveni odjeljak za štampu. Podrazumijevana preuzima orijentaciju dokumenta izabranu pri izvozu.',
+    },
+    orientations: {
+      default: 'Podrazumijevana (dokument)',
+      portrait: 'Uspravno',
+      landscape: 'Položeno',
     },
   },
+  taxonomiesClonedFromSurvey: 'Sljedeće taksonomije su takođe klonirane iz izvornog istraživanja: {{names}}',
   textProps: {
     displayAsTypes: {
       hyperlink: 'Hiperveza',
@@ -257,41 +314,18 @@ Ovo je idealno za skrivanje cijelih djelova istraživanja u zavisnosti od toga k
       lowercase: 'mala slova',
     },
   },
-  booleanProps: {
-    labelValue: 'Vrijednost oznake',
-    labelValues: {
-      trueFalse: '$t(common.true)/$t(common.false)',
-      yesNo: '$t(common.yes)/$t(common.no)',
-    },
+  timeProps: {
+    includeSeconds: 'Uključi sekunde',
   },
-  itemImagesDisplay: {
-    label: 'Slike stavki',
-    infoCategoryItems: 'Kako se slike stavki kategorije prikazuju pri unosu podataka',
-    infoTaxa: 'Kako se slike taksona prikazuju pri unosu podataka',
-    none: 'Sakrivene',
-    thumbnails: 'Male sličice',
-    tiles: 'Velike pločice',
+  unique: {
+    label: 'Jedinstveno',
+    info: `Kada je atribut označen kao **Jedinstveno**, njegova vrijednost mora biti jedinstvena unutar najbližeg višestrukog entiteta (u suprotnom će biti prikazana greška).
+
+---
+
+Npr. u strukturi kao što je *klaster -> ploha -> stablo*, ako imate atribut *tree_species* označen kao **Jedinstveno**, možete imati samo jedno stablo po vrsti unutar iste *plohe*.`,
   },
-  codeProps: {
-    category: 'Kategorija',
-    codeShown: 'Prikaži šifru',
-    displayAsTypes: {
-      checkbox: 'Polje za potvrdu',
-      dropdown: 'Padajuća lista',
-    },
-    parentCode: 'Roditeljska šifra',
-  },
-  coordinateProps: {
-    allowOnlyDeviceCoordinate: 'Dozvoli samo koordinatu uređaja',
-    allowOnlyDeviceCoordinateInfo: `Odnosi se samo na Arena Mobile: ako je označeno, korisnik neće moći da mijenja X/Y vrijednosti, već se one mogu dobiti samo pomoću GPS-a uređaja`,
-    mapMarkerColor: 'Boja markera na mapi',
-  },
-  expressionsProp: {
-    expression: 'Izraz',
-    applyIf: 'Primijeni ako',
-    confirmDelete: 'Obrisati ovaj izraz?',
-    severity: 'Ozbiljnost',
-  },
+  validations: 'Validacije',
   validationsProps: {
     minCount: 'Min. broj',
     maxCount: 'Maks. broj',
@@ -302,38 +336,4 @@ Ovo je idealno za skrivanje cijelih djelova istraživanja u zavisnosti od toga k
     alwaysRequired: 'Uvijek obavezno',
     requiredWhenConditionIsMet: 'Obavezno kada je uslov ispunjen',
   },
-  cannotChangeIntoMultipleWithDefaultValues:
-    'Ovaj čvor se ne može pretvoriti u višestruki jer ima podrazumijevane vrijednosti.',
-  cannotDeleteNodeDefReferenced: `Nije moguće obrisati "{{nodeDef}}": na njega upućuju sljedeće definicije čvorova: {{nodeDefDependents}}`,
-  cloneDialog: {
-    confirmButtonLabel: 'Kloniraj',
-    title: 'Kloniranje definicije čvora "{{nodeDefName}}"',
-    entitySelectLabel: 'Entitet u koji se klonira:',
-  },
-  conversion: {
-    dialogTitle: 'Pretvori {{nodeDefName}} u drugi tip',
-    fromType: 'Iz tipa',
-    toType: 'U tip',
-  },
-  moveDialog: {
-    confirmButtonLabel: 'Premjesti',
-    title: 'Premještanje definicije čvora "{{nodeDefName}}" iz "{{parentNodeDefName}}"',
-    entitySelectLabel: 'Entitet u koji se premješta:',
-  },
-  movedNodeDefinitionHasErrors:
-    'Definicija čvora "{{nodeDefName}}" koju ste premjestili ima greške; molimo ispravite ih.',
-  nodeDefintionsHaveErrors: 'Sljedeće definicije čvorova imaju greške: {{nodeDefNames}}. Molimo ispravite ih.',
-  filterVariable: 'Promjenljiva za filtriranje stavki',
-  filterVariableForLevel: 'Promjenljiva za {{levelName}}',
-  unique: {
-    label: 'Jedinstveno',
-    info: `Kada je atribut označen kao **Jedinstveno**, njegova vrijednost mora biti jedinstvena unutar najbližeg višestrukog entiteta (u suprotnom će biti prikazana greška).
-
----
-
-Npr. u strukturi kao što je *klaster -> ploha -> stablo*, ako imate atribut *tree_species* označen kao **Jedinstveno**, možete imati samo jedno stablo po vrsti unutar iste *plohe*.`,
-  },
-  nodeDefClonedSuccessfully: 'Definicija čvora "{{nodeDefName}}" je uspješno klonirana u "{{targetParentNodeDefName}}"',
-  categoriesClonedFromSurvey: 'Sljedeće kategorije su takođe klonirane iz izvornog istraživanja: {{names}}',
-  taxonomiesClonedFromSurvey: 'Sljedeće taksonomije su takođe klonirane iz izvornog istraživanja: {{names}}',
 }

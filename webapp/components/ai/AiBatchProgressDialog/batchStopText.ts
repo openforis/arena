@@ -16,7 +16,7 @@ type I18nLike = { t: (key: string, params?: Record<string, unknown>) => string }
  */
 export const getBatchStopText = ({ stop, i18n }: { stop: AiBatchStop; i18n: I18nLike }): string => {
   const params = { done: stop.done, total: stop.total, interpolation: { escapeValue: false } }
-  if (stop.cause === 'cancelled') return i18n.t('aiBatch.stoppedCancelled', params)
+  if (stop.cause === 'cancelled') return i18n.t('ai:batch.stoppedCancelled', params)
   const message = getAiErrorMessage({ error: stop.error, i18n })
-  return i18n.t('aiBatch.stoppedError', { ...params, message })
+  return i18n.t('ai:batch.stoppedError', { ...params, message })
 }

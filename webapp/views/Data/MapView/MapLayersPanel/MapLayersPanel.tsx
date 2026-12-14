@@ -298,7 +298,7 @@ export const MapLayersPanel: FC = () => {
   if (activeLayers.length === 0) {
     return (
       <Typography sx={{ p: 1.5, fontSize: '0.8rem', color: themeColors.onSurfaceVariant }}>
-        {i18n.t('mapWorkspace.rail.recordsEmpty')}
+        {i18n.t('map:mapWorkspace.rail.recordsEmpty')}
       </Typography>
     )
   }

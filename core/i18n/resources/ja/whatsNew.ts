@@ -1,11 +1,6 @@
 export default {
-  title: 'Arena の新機能',
-  since: 'バージョン {{version}} 以降',
-  experimental: '試験運用',
   dontShowAgain: '今後表示しない',
-  showChangelog: 'すべての変更と修正 (変更履歴)',
-  slideCounter: '{{current}} / {{total}}',
-  noItems: '表示する新機能はありません。',
+  experimental: '試験運用',
   items: {
     itemImages: {
       title: 'カテゴリ項目とタクソンの画像',
@@ -214,4 +209,9 @@ export default {
       description: `**式**を使って、列挙された複数エンティティの行を生成するカテゴリ項目を選択できます。例：\`unique(plot.land_use)\` は、プロットで実際に記録された土地利用についてのみ行を作成します。`,
     },
   },
+  noItems: '表示する新機能はありません。',
+  showChangelog: 'すべての変更と修正 (変更履歴)',
+  since: 'バージョン {{version}} 以降',
+  slideCounter: '{{current}} / {{total}}',
+  title: 'Arena の新機能',
 }

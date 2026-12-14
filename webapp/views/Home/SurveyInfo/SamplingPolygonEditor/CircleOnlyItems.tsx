@@ -18,7 +18,7 @@ export const CircleOnlyItems = (props: CircleOnlyItemsProps) => {
   const inputPropertiesForCircle = [{ key: 'radius', allowNegative: false }]
   return (
     <>
-      <FormItem label="samplingPolygonOptions.numberOfControlPoints">
+      <FormItem label="map:samplingPolygonOptions.numberOfControlPoints">
         <Dropdown
           items={controlPointsOptions}
           itemLabel={A.identity}

@@ -79,7 +79,7 @@ const useWmsDialogForm = () => {
         if (requestId === requestIdRef.current) dispatch({ type: 'capabilitiesLoaded', capabilities })
       } catch (error) {
         if (requestId !== requestIdRef.current) return
-        dispatch({ type: 'loadFailed', error: toErrorMessage(error, 'mapWorkspace.wms.errors.loadFailed') })
+        dispatch({ type: 'loadFailed', error: toErrorMessage(error, 'map:mapWorkspace.wms.errors.loadFailed') })
       }
     },
     [state.url, surveyId]
@@ -132,7 +132,7 @@ export const WmsDialog = (): React.ReactElement => {
       dispatch({
         type: 'savingChanged',
         saving: false,
-        error: toErrorMessage(error, 'mapWorkspace.wms.errors.saveFailed'),
+        error: toErrorMessage(error, 'map:mapWorkspace.wms.errors.saveFailed'),
       })
       return
     }
@@ -151,18 +151,18 @@ export const WmsDialog = (): React.ReactElement => {
       data-testid={TestId.mapWorkspace.wmsDialog}
       onClose={onRequestClose}
     >
-      <DialogTitle>{t('mapWorkspace.wms.title')}</DialogTitle>
+      <DialogTitle>{t('map:mapWorkspace.wms.title')}</DialogTitle>
       <DialogContent>
         {fetchFailed && (
           <p className="map-wms-dialog__error" role="alert">
-            {t('mapWorkspace.wms.errors.fetchLayersFailed')}
+            {t('map:mapWorkspace.wms.errors.fetchLayersFailed')}
           </p>
         )}
         <form className="map-wms-dialog__url" onSubmit={onLoad}>
           <SimpleTextInput
             autoFocus
-            label="mapWorkspace.wms.serviceUrl"
-            placeholder="mapWorkspace.wms.serviceUrlPlaceholder"
+            label="map:mapWorkspace.wms.serviceUrl"
+            placeholder="map:mapWorkspace.wms.serviceUrlPlaceholder"
             value={state.url}
             maxLength={MAP_CUSTOM_LAYER_URL_MAX_LENGTH}
             onChange={onUrlChange}
@@ -170,12 +170,12 @@ export const WmsDialog = (): React.ReactElement => {
           />
           <Button
             type="submit"
-            label={state.loadStatus === 'loading' ? 'mapWorkspace.wms.loading' : 'mapWorkspace.wms.loadLayers'}
+            label={state.loadStatus === 'loading' ? 'map:mapWorkspace.wms.loading' : 'map:mapWorkspace.wms.loadLayers'}
             disabled={loadMode === 'empty' || state.loadStatus === 'loading'}
             testId={TestId.mapWorkspace.wmsLoadButton}
           />
         </form>
-        <p className="map-wms-dialog__hint">{t('mapWorkspace.wms.urlHint')}</p>
+        <p className="map-wms-dialog__hint">{t('map:mapWorkspace.wms.urlHint')}</p>
         {state.error && (
           <p className="map-wms-dialog__error" role="alert" data-testid={TestId.mapWorkspace.wmsError}>
             {t(state.error.key, state.error.params)}
@@ -183,7 +183,7 @@ export const WmsDialog = (): React.ReactElement => {
         )}
         {insecureUrl && (
           <p className="map-wms-dialog__hint" role="note">
-            {t('mapWorkspace.wms.insecureUrlHint')}
+            {t('map:mapWorkspace.wms.insecureUrlHint')}
           </p>
         )}
         <WmsSummary state={state} />

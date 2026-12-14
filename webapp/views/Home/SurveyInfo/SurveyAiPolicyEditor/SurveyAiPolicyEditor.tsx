@@ -67,14 +67,14 @@ const PolicyClassEditor = (props: ClassEditorProps) => {
             data-testid={TestId.surveyInfo.aiPolicy.ceilingNote(dataClass)}
           >
             {i18n.t('homeView:surveyInfo.aiPolicy.notAllowedOnInstance', {
-              levels: lockedLevels.map((locked) => i18n.t(`aiPolicy.level.${locked}`)).join(', '),
+              levels: lockedLevels.map((locked) => i18n.t(`ai:policy.level.${locked}`)).join(', '),
             })}
           </span>
         )}
         {limitedLevels.length > 0 && (
           <span className="survey-ai-policy__ceiling-note">
             {i18n.t('homeView:surveyInfo.aiPolicy.dataLimitedBySchema', {
-              levels: limitedLevels.map((locked) => i18n.t(`aiPolicy.level.${locked}`)).join(', '),
+              levels: limitedLevels.map((locked) => i18n.t(`ai:policy.level.${locked}`)).join(', '),
             })}
           </span>
         )}

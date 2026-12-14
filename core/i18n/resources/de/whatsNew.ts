@@ -1,11 +1,6 @@
 export default {
-  title: 'Neuigkeiten in Arena',
-  since: 'Seit Version {{version}}',
-  experimental: 'Experimentell',
   dontShowAgain: 'Nicht erneut anzeigen',
-  showChangelog: 'Alle Änderungen und Korrekturen (Änderungsprotokoll)',
-  slideCounter: '{{current}} von {{total}}',
-  noItems: 'Keine neuen Funktionen vorhanden.',
+  experimental: 'Experimentell',
   items: {
     itemImages: {
       title: 'Bilder von Kategorieelementen und Taxa',
@@ -219,4 +214,9 @@ Der Weg kann nicht manuell bearbeitet werden. Die Option gilt nur für Arena Mob
         'Wählen Sie mit einem **Ausdruck** aus, welche Kategorieelemente die Zeilen einer aufgezählten mehrfachen Entität erzeugen. Beispielsweise erstellt `unique(plot.land_use)` nur für die tatsächlich in den Probeflächen vorkommenden Landnutzungen eine Zeile.',
     },
   },
+  noItems: 'Keine neuen Funktionen vorhanden.',
+  showChangelog: 'Alle Änderungen und Korrekturen (Änderungsprotokoll)',
+  since: 'Seit Version {{version}}',
+  slideCounter: '{{current}} von {{total}}',
+  title: 'Neuigkeiten in Arena',
 }

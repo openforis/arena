@@ -96,15 +96,15 @@ export const TaxonomyCloneFromSurveyDialog = (props: TaxonomyCloneFromSurveyDial
   }, [duplicateCheck, notifyError, onConfirm, sourceTaxonomy, sourceSurvey])
 
   const sourceSurveyDropdownPlaceholder = useMemo(() => {
-    if (surveysLoading) return i18n.t('taxonomy.cloneFromAnotherSurvey.loadingSurveys')
-    if (surveys.length === 0) return i18n.t('taxonomy.cloneFromAnotherSurvey.noSurveysAvailable')
+    if (surveysLoading) return i18n.t('taxonomy:cloneFromAnotherSurvey.loadingSurveys')
+    if (surveys.length === 0) return i18n.t('taxonomy:cloneFromAnotherSurvey.noSurveysAvailable')
     return i18n.t('common.selectOne')
   }, [surveysLoading, surveys, i18n])
 
   const taxonomyDropdownPlaceholder = useMemo(() => {
-    if (!sourceSurvey) return i18n.t('taxonomy.cloneFromAnotherSurvey.selectSurveyFirst')
-    if (taxonomiesLoading) return i18n.t('taxonomy.cloneFromAnotherSurvey.loadingTaxonomies')
-    if (taxonomies?.length === 0) return i18n.t('taxonomy.cloneFromAnotherSurvey.noTaxonomiesAvailable')
+    if (!sourceSurvey) return i18n.t('taxonomy:cloneFromAnotherSurvey.selectSurveyFirst')
+    if (taxonomiesLoading) return i18n.t('taxonomy:cloneFromAnotherSurvey.loadingTaxonomies')
+    if (taxonomies?.length === 0) return i18n.t('taxonomy:cloneFromAnotherSurvey.noTaxonomiesAvailable')
     return undefined
   }, [taxonomies, taxonomiesLoading, i18n, sourceSurvey])
 
@@ -115,10 +115,10 @@ export const TaxonomyCloneFromSurveyDialog = (props: TaxonomyCloneFromSurveyDial
       className="taxonomy-list__taxonomy-clone-from-survey-dialog clone-from-survey-dialog"
       onClose={onClose}
       showCloseButton
-      title="taxonomy.cloneFromAnotherSurvey.title"
+      title="taxonomy:cloneFromAnotherSurvey.title"
     >
       <ModalBody>
-        <FormItem label="taxonomy.cloneFromAnotherSurvey.sourceSurvey">
+        <FormItem label="taxonomy:cloneFromAnotherSurvey.sourceSurvey">
           <Dropdown
             items={surveys}
             itemLabel={surveyInfoToLabel}
@@ -130,7 +130,7 @@ export const TaxonomyCloneFromSurveyDialog = (props: TaxonomyCloneFromSurveyDial
           />
         </FormItem>
 
-        <FormItem label="taxonomy.cloneFromAnotherSurvey.sourceTaxonomy">
+        <FormItem label="taxonomy:cloneFromAnotherSurvey.sourceTaxonomy">
           <Dropdown
             disabled={!sourceSurvey}
             items={taxonomies ?? []}

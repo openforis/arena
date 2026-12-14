@@ -1,0 +1,21 @@
+export default {
+  chains: 'Rantai',
+  confirmUpdateSurveyOwner: `Ubah pemilik survei "{{surveyName}}" menjadi "{{ownerName}}"?`,
+  cycles: 'Siklus',
+  datePublished: 'Tanggal diterbitkan',
+  editUserExtraProps: 'Sunting properti tambahan pengguna',
+  editUserExtraPropsForSurvey: 'Sunting properti tambahan pengguna untuk survei "{{surveyName}}"',
+  filter: 'Filter',
+  filterPlaceholder: 'Filter menurut nama, label, atau pemilik',
+  languages: 'Bahasa',
+  nodes: 'Node',
+  noSurveysMatchingFilter: 'Tidak ada survei yang cocok dengan filter yang ditentukan',
+  onlyOwn: 'Hanya survei sendiri',
+  records: 'Catatan',
+  recordsCreatedWithMoreApps: 'Catatan yang dibuat dengan aplikasi lain:',
+  status: {
+    published: 'Diterbitkan',
+    draft: 'Draf',
+    'published-draft': 'Diterbitkan/Draf',
+  },
+}

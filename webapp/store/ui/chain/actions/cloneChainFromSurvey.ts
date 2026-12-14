@@ -17,7 +17,7 @@ export const cloneChainFromSurvey =
         skipMissingEntityAttributes,
       })
       dispatch(SurveyActions.resetSurveyDefs())
-      dispatch(NotificationActions.notifyInfo({ key: 'chainView.cloneFromAnotherSurveyDialog.cloneComplete' }))
+      dispatch(NotificationActions.notifyInfo({ key: 'analysis:chainView.cloneFromAnotherSurveyDialog.cloneComplete' }))
       navigate(`${appModuleUri(analysisModules.chain)}${chain.uuid}/`)
     } finally {
       dispatch(LoaderActions.hideLoader())

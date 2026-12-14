@@ -1,10 +1,4 @@
 export default {
-  completion: '{{percent}}% concluído',
-  pagesValidationProgress: '{{valid}}/{{total}} páginas válidas ({{percent}}%)',
-  pageComplete: 'Concluída',
-  copyPath: 'Copiar caminho',
-  pathCopiedToClipboard: 'Caminho copiado para a área de transferência',
-  subPage: 'Subpágina',
   addChildTo: 'Adicionar a {{nodeDefLabel}}',
   addChildToTitle: 'Adicionar novo nó a {{nodeDefLabel}}',
   addChildToTypes: {
@@ -23,42 +17,58 @@ export default {
     // layout elements
     formHeader: 'Cabeçalho do formulário',
   },
+  aiTranslateLabels: 'IA: Traduzir rótulos',
   clone: `Clonar '{{nodeDefLabel}}'`,
+  cloneFromAnotherSurvey: {
+    title: 'Clonar nó de outro formulário',
+    expandToLoadNodes: 'Expandir para carregar nós',
+    loadingSurveyNodes: 'Carregando nós do formulário...',
+    errorLoadingSurveyNodes: 'Erro ao carregar nós do formulário',
+    noNodesAvailable: 'Nenhum nó disponível',
+    loadingSurveys: 'Carregando formulários...',
+    noSurveysAvailable: 'Nenhum formulário disponível',
+    sourceNode: 'Nó de origem',
+    targetEntityCurrentSurvey: 'Entidade de destino (formulário atual)',
+  },
+  completion: '{{percent}}% concluído',
   compressFormItems: `Comprimir itens do formulário para '{{nodeDefLabel}}'`,
   confirmClearNonApplicableValues: `Os seguintes campos deixarão de ser relevantes e seus valores serão apagados:
 
 {{nodeDefLabels}}
 
 Continuar?`,
+  confirmNodeDelete: 'Tem certeza de que deseja excluir este(a) {{nodeDefType}} ({{nodeDefLabel}})?',
   confirmUpdateDependentEnumeratedEntities: `Se você continuar, algumas entidades enumeradas ({{entityDefs}}) serão reenumeradas,  
 apagando os valores existentes inseridos nelas (se houver).  
 Continuar?`,
   convert: `Converter '{{nodeDefLabel}}'`,
+  copyPath: 'Copiar caminho',
   delete: `Excluir '{{nodeDefLabel}}'`,
+  downloadPrintableDocument: 'Baixar documento imprimível (Word)',
+  downloadPrintableDocumentPdf: 'Baixar documento imprimível (PDF)',
   edit: `Editar '{{nodeDefLabel}}'`,
-  schemaSummary_csv: 'Resumo do esquema (CSV)',
-  schemaSummary_xlsx: 'Resumo do esquema (Excel)',
-  schemaSummaryAiDescriptions_csv: 'Resumo do esquema + descrições IA (CSV)',
-  schemaSummaryAiDescriptions_xlsx: 'Resumo do esquema + descrições IA (Excel)',
-  schemaSummaryAiDescriptionsFailed_one:
-    'Não foi possível gerar a descrição por IA para {{count}} campo; ela ficou vazia.',
-  schemaSummaryAiDescriptionsFailed_other:
-    'Não foi possível gerar descrições por IA para {{count}} campos; elas ficaram vazias.',
-  schemaSummaryAiDescriptionsNotDone_one:
-    'A descrição por IA não foi gerada para {{count}} campo porque a execução foi interrompida; ela ficou vazia.',
-  schemaSummaryAiDescriptionsNotDone_other:
-    'As descrições por IA não foram geradas para {{count}} campos porque a execução foi interrompida; elas ficaram vazias.',
-  hidePages: 'Ocultar páginas',
-  showPages: 'Mostrar páginas',
-  move: `Mover '{{nodeDefLabel}}'`,
-  movePageUp: 'Mover página para cima',
-  movePageDown: 'Mover página para baixo',
+  exportLabels_csv: 'Exportar rótulos (CSV)',
+  exportLabels_xlsx: 'Exportar rótulos (Excel)',
   formEditActions: {
     preview: 'Visualizar',
     previewDesktop: 'Visualizar (computador)',
     previewMobile: 'Visualizar (móvel)',
     previewOptions: 'Opções de visualização',
   },
+  formEntryActions: {
+    confirmDemote: 'Tem certeza de que deseja rebaixar este registro para {{name}}?',
+    confirmPromote: `Tem certeza de que deseja **promover este registro para {{name}}**?  
+Você não poderá mais editá-lo`,
+    confirmPromoteWithErrors: `**Este registro contém erros**.  
+$t(surveyForm:formEntryActions.confirmPromote)`,
+    confirmDelete: 'Tem certeza de que deseja excluir este registro?\n\n$t(common.cantUndoWarning)',
+    closePreview: 'Fechar visualização',
+    demoteTo: 'Rebaixar para {{stepPrev}}',
+    promoteTo: 'Promover para {{stepNext}}',
+    step: 'Etapa {{id}} ({{name}})',
+  },
+  hidePages: 'Ocultar páginas',
+  importLabels: 'Importar rótulos de Excel ou CSV',
   mobilePreview: {
     device: {
       phone: 'Telefone',
@@ -80,30 +90,9 @@ Continuar?`,
     reload: 'Recarregar',
     title: 'Visualização móvel',
   },
-  formEntryActions: {
-    confirmDemote: 'Tem certeza de que deseja rebaixar este registro para {{name}}?',
-    confirmPromote: `Tem certeza de que deseja **promover este registro para {{name}}**?  
-Você não poderá mais editá-lo`,
-    confirmPromoteWithErrors: `**Este registro contém erros**.  
-$t(surveyForm:formEntryActions.confirmPromote)`,
-    confirmDelete: 'Tem certeza de que deseja excluir este registro?\n\n$t(common.cantUndoWarning)',
-    closePreview: 'Fechar visualização',
-    demoteTo: 'Rebaixar para {{stepPrev}}',
-    promoteTo: 'Promover para {{stepNext}}',
-    step: 'Etapa {{id}} ({{name}})',
-  },
-  nodeDefEditFormActions: {
-    columns: 'Colunas',
-    confirmConvert: 'Converter o atributo "{{name}}" para "{{toType}}"?',
-    confirmDelete:
-      'Tem certeza de que deseja excluir permanentemente esta definição de nó: {{ name }}?\n\n$t(common.cantUndoWarning)',
-  },
-  nodeDefCode: {
-    code: '$t(common.code)',
-    label: '$t(common.label)',
-    typeCodeOrLabel: 'Digite código ou rótulo',
-    option: 'Opção {{value}}',
-  },
+  move: `Mover '{{nodeDefLabel}}'`,
+  movePageDown: 'Mover página para baixo',
+  movePageUp: 'Mover página para cima',
   nodeDefBoolean: {
     labelValue: {
       trueFalse: {
@@ -116,6 +105,12 @@ $t(surveyForm:formEntryActions.confirmPromote)`,
       },
     },
   },
+  nodeDefCode: {
+    code: '$t(common.code)',
+    label: '$t(common.label)',
+    typeCodeOrLabel: 'Digite código ou rótulo',
+    option: 'Opção {{value}}',
+  },
   nodeDefCoordinate: {
     coordinate: 'Coordenada',
     latLong: 'Lat, Long',
@@ -127,16 +122,48 @@ $t(surveyForm:formEntryActions.confirmPromote)`,
     altitude: 'Altitude',
     altitudeAccuracy: 'Precisão da altitude',
   },
-  nodeDefGeo: {
-    confirmDelete: 'Excluir este valor geoespacial?',
-    geoJSON: 'GeoJSON',
-    invalidGeoJsonFileUploaded: 'Arquivo GeoJSON inválido enviado',
+  nodeDefEditFormActions: {
+    columns: 'Colunas',
+    confirmConvert: 'Converter o atributo "{{name}}" para "{{toType}}"?',
+    confirmDelete:
+      'Tem certeza de que deseja excluir permanentemente esta definição de nó: {{ name }}?\n\n$t(common.cantUndoWarning)',
   },
   nodeDefEntityForm: {
     addNewEntity: 'Adicionar novo {{name}}',
     confirmDelete: 'Tem certeza de que deseja excluir esta entidade?',
     select: 'Selecione um(a) {{name}}:',
     selectedEntity: '{{name}} selecionado(a):',
+  },
+  nodeDefFile: {
+    errorLoadingPreview: 'Erro ao carregar visualização',
+    fileUuid: 'UUID do arquivo',
+    fileName: 'Nome do arquivo',
+    locationInformationNotFound: 'Informações de localização não encontradas no arquivo',
+  },
+  nodeDefGeo: {
+    confirmDelete: 'Excluir este valor geoespacial?',
+    geoJSON: 'GeoJSON',
+    invalidGeoJsonFileUploaded: 'Arquivo GeoJSON inválido enviado',
+  },
+  nodeDefsTranslation: {
+    apply: 'Aplicar traduções',
+    applySuccess: 'Traduções aplicadas com sucesso',
+    aiSuggestion: 'IA',
+    current: 'Atual',
+    custom: 'Personalizado',
+    defaultDescription: 'Descrição padrão',
+    defaultLabel: 'Rótulo padrão',
+    failed_one: 'A IA não conseguiu gerar {{count}} tradução; ela não tem sugestão da IA.',
+    failed_other: 'A IA não conseguiu gerar {{count}} traduções; elas não têm sugestão da IA.',
+    notDone_one: 'A execução foi interrompida antes de pedir {{count}} tradução; ela não tem sugestão da IA.',
+    notDone_other: 'A execução foi interrompida antes de pedir {{count}} traduções; elas não têm sugestão da IA.',
+    path: 'Caminho',
+    showDescriptions: 'Mostrar descrições',
+    title: 'Traduzir rótulos de definições de nós',
+  },
+  nodeDefsTreeSelectMode: {
+    allNodeDefs: 'Todos os nós',
+    onlyPages: 'Somente páginas',
   },
   nodeDefTaxon: {
     code: '$t(common.code)',
@@ -153,35 +180,9 @@ No Arena Mobile:
 - **Desativado**: todos os nomes vernaculares de um táxon são agrupados e exibidos junto ao táxon (combinados em uma única entrada). Como resultado, a lista de autocompletar contém menos itens.`,
     visibleFields: 'Campos visíveis',
   },
-  nodeDefFile: {
-    errorLoadingPreview: 'Erro ao carregar visualização',
-    fileUuid: 'UUID do arquivo',
-    fileName: 'Nome do arquivo',
-    locationInformationNotFound: 'Informações de localização não encontradas no arquivo',
-  },
-  nodeDefsTreeSelectMode: {
-    allNodeDefs: 'Todos os nós',
-    onlyPages: 'Somente páginas',
-  },
-  step: {
-    entry: 'Entrada',
-    cleansing: 'Limpeza',
-    analysis: 'Análise',
-  },
-  cloneFromAnotherSurvey: {
-    title: 'Clonar nó de outro formulário',
-    expandToLoadNodes: 'Expandir para carregar nós',
-    loadingSurveyNodes: 'Carregando nós do formulário...',
-    errorLoadingSurveyNodes: 'Erro ao carregar nós do formulário',
-    noNodesAvailable: 'Nenhum nó disponível',
-    loadingSurveys: 'Carregando formulários...',
-    noSurveysAvailable: 'Nenhum formulário disponível',
-    sourceNode: 'Nó de origem',
-    targetEntityCurrentSurvey: 'Entidade de destino (formulário atual)',
-  },
-  confirmNodeDelete: 'Tem certeza de que deseja excluir este(a) {{nodeDefType}} ({{nodeDefLabel}})?',
-  downloadPrintableDocument: 'Baixar documento imprimível (Word)',
-  downloadPrintableDocumentPdf: 'Baixar documento imprimível (PDF)',
+  pageComplete: 'Concluída',
+  pagesValidationProgress: '{{valid}}/{{total}} páginas válidas ({{percent}}%)',
+  pathCopiedToClipboard: 'Caminho copiado para a área de transferência',
   printableExport: {
     title: 'Exportar documento imprimível',
     exportDocument: 'Exportar documento',
@@ -207,24 +208,23 @@ No Arena Mobile:
     },
     download: 'Baixar',
   },
-  exportLabels_csv: 'Exportar rótulos (CSV)',
-  exportLabels_xlsx: 'Exportar rótulos (Excel)',
-  importLabels: 'Importar rótulos de Excel ou CSV',
-  aiTranslateLabels: 'IA: Traduzir rótulos',
-  nodeDefsTranslation: {
-    apply: 'Aplicar traduções',
-    applySuccess: 'Traduções aplicadas com sucesso',
-    aiSuggestion: 'IA',
-    current: 'Atual',
-    custom: 'Personalizado',
-    defaultDescription: 'Descrição padrão',
-    defaultLabel: 'Rótulo padrão',
-    failed_one: 'A IA não conseguiu gerar {{count}} tradução; ela não tem sugestão da IA.',
-    failed_other: 'A IA não conseguiu gerar {{count}} traduções; elas não têm sugestão da IA.',
-    notDone_one: 'A execução foi interrompida antes de pedir {{count}} tradução; ela não tem sugestão da IA.',
-    notDone_other: 'A execução foi interrompida antes de pedir {{count}} traduções; elas não têm sugestão da IA.',
-    path: 'Caminho',
-    showDescriptions: 'Mostrar descrições',
-    title: 'Traduzir rótulos de definições de nós',
+  schemaSummary_csv: 'Resumo do esquema (CSV)',
+  schemaSummary_xlsx: 'Resumo do esquema (Excel)',
+  schemaSummaryAiDescriptions_csv: 'Resumo do esquema + descrições IA (CSV)',
+  schemaSummaryAiDescriptions_xlsx: 'Resumo do esquema + descrições IA (Excel)',
+  schemaSummaryAiDescriptionsFailed_one:
+    'Não foi possível gerar a descrição por IA para {{count}} campo; ela ficou vazia.',
+  schemaSummaryAiDescriptionsFailed_other:
+    'Não foi possível gerar descrições por IA para {{count}} campos; elas ficaram vazias.',
+  schemaSummaryAiDescriptionsNotDone_one:
+    'A descrição por IA não foi gerada para {{count}} campo porque a execução foi interrompida; ela ficou vazia.',
+  schemaSummaryAiDescriptionsNotDone_other:
+    'As descrições por IA não foram geradas para {{count}} campos porque a execução foi interrompida; elas ficaram vazias.',
+  showPages: 'Mostrar páginas',
+  step: {
+    entry: 'Entrada',
+    cleansing: 'Limpeza',
+    analysis: 'Análise',
   },
+  subPage: 'Subpágina',
 }

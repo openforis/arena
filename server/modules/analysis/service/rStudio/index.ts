@@ -28,6 +28,6 @@ const isRStudioTokenValid = ({ token, chainUuid }: { token: string; chainUuid: s
 
 export const checkRStudioToken = ({ token, chainUuid }: { token: string; chainUuid: string }) => {
   if (!isRStudioTokenValid({ token, chainUuid })) {
-    throw new SystemError('chain.error.invalidToken')
+    throw new SystemError('analysis:chain.error.invalidToken')
   }
 }

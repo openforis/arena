@@ -57,7 +57,7 @@ export const QueryCard = ({ entry }: Props) => {
   )
 
   if (!model) {
-    return <div className="ai-query-card ai-query-card--missing">{i18n.t('aiAnalysis.queryCard.missing')}</div>
+    return <div className="ai-query-card ai-query-card--missing">{i18n.t('ai:analysis.queryCard.missing')}</div>
   }
   const { queryId } = model
   const measures = model.measures.map(
@@ -69,20 +69,20 @@ export const QueryCard = ({ entry }: Props) => {
 
   return (
     <div className="ai-query-card" data-testid={TestId.aiQueryCard.root(queryId)}>
-      <div className="ai-query-card__title">{i18n.t('aiAnalysis.queryCard.title', { queryId })}</div>
+      <div className="ai-query-card__title">{i18n.t('ai:analysis.queryCard.title', { queryId })}</div>
       <p className="ai-query-card__explanation">{model.explanation}</p>
       <QueryCardRow label={i18n.t('common.entity')} values={[model.entity]} />
-      <QueryCardRow label={i18n.t('aiAnalysis.queryCard.columns')} values={model.columns} />
+      <QueryCardRow label={i18n.t('ai:analysis.queryCard.columns')} values={model.columns} />
       <QueryCardRow label={i18n.t('common.dimension_other')} values={model.dimensions} />
       <QueryCardRow label={i18n.t('common.measure_other')} values={measures} />
-      <QueryCardRow label={i18n.t('aiAnalysis.queryCard.filter')} values={model.filter ? [model.filter] : []} />
+      <QueryCardRow label={i18n.t('ai:analysis.queryCard.filter')} values={model.filter ? [model.filter] : []} />
       <QueryCardRow label={i18n.t('common.sort')} values={sort} />
       <div className="ai-query-card__buttons">
         <Button
           className="btn-s"
           iconName="table"
           iconSize={18}
-          label="aiAnalysis.queryCard.openInExplorer"
+          label="ai:analysis.queryCard.openInExplorer"
           onClick={() => show(DataExplorerState.displayTypes.table)}
           testId={TestId.aiQueryCard.openInExplorer(queryId)}
           variant="outlined"
@@ -92,7 +92,7 @@ export const QueryCard = ({ entry }: Props) => {
             className="btn-s"
             iconName="barChart"
             iconSize={18}
-            label="aiAnalysis.queryCard.showAsChart"
+            label="ai:analysis.queryCard.showAsChart"
             onClick={() => show(DataExplorerState.displayTypes.chart, model.chartType)}
             testId={TestId.aiQueryCard.showAsChart(queryId)}
             variant="outlined"

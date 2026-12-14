@@ -1,11 +1,6 @@
 export default {
-  title: 'Novidades no Arena',
-  since: 'Desde a versão {{version}}',
-  experimental: 'Experimental',
   dontShowAgain: 'Não mostrar novamente',
-  showChangelog: 'Todas as alterações e correções (registro de alterações)',
-  slideCounter: '{{current}} de {{total}}',
-  noItems: 'Não há novidades para mostrar.',
+  experimental: 'Experimental',
   items: {
     itemImages: {
       title: 'Imagens dos itens de categoria e dos táxons',
@@ -214,4 +209,9 @@ O caminho não pode ser editado manualmente. A opção se aplica somente ao Aren
       description: `Use uma **expressão** para escolher que itens da categoria geram as linhas de uma entidade múltipla enumerada: p. ex. \`unique(plot.land_use)\` cria uma linha apenas para os usos do solo presentes nas parcelas.`,
     },
   },
+  noItems: 'Não há novidades para mostrar.',
+  showChangelog: 'Todas as alterações e correções (registro de alterações)',
+  since: 'Desde a versão {{version}}',
+  slideCounter: '{{current}} de {{total}}',
+  title: 'Novidades no Arena',
 }

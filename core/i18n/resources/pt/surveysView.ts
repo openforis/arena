@@ -1,0 +1,21 @@
+export default {
+  chains: 'Cadeias',
+  confirmUpdateSurveyOwner: `Alterar o proprietário do inventário "{{surveyName}}" para "{{ownerName}}"?`,
+  cycles: 'Ciclos',
+  datePublished: 'Data de publicação',
+  editUserExtraProps: 'Editar propriedades extras do usuário',
+  editUserExtraPropsForSurvey: 'Editar propriedades extras do usuário para o inventário "{{surveyName}}"',
+  filter: 'Filtro',
+  filterPlaceholder: 'Filtrar por nome, rótulo ou proprietário',
+  languages: 'Idiomas',
+  nodes: 'Nós',
+  noSurveysMatchingFilter: 'Nenhum inventário corresponde ao filtro especificado',
+  onlyOwn: 'Somente inventários próprios',
+  records: 'Registros',
+  recordsCreatedWithMoreApps: 'Registros criados com mais aplicativos:',
+  status: {
+    published: 'Publicado',
+    draft: 'Rascunho',
+    'published-draft': 'Publicado/Rascunho',
+  },
+}

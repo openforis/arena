@@ -4,7 +4,7 @@ describe('card action failure notice (503)', () => {
   test('a successful action notifies nothing', async () => {
     const notifyError = jest.fn()
     const action = jest.fn(async () => undefined)
-    await expect(runWithFailureNotice({ action, notifyError, key: 'aiAssistant.card.discardFailed' })).resolves.toBe(
+    await expect(runWithFailureNotice({ action, notifyError, key: 'aiAssistant:card.discardFailed' })).resolves.toBe(
       true
     )
     expect(action).toHaveBeenCalledTimes(1)
@@ -16,11 +16,11 @@ describe('card action failure notice (503)', () => {
     const action = async () => {
       throw new Error('idb closed')
     }
-    await expect(runWithFailureNotice({ action, notifyError, key: 'aiAssistant.card.discardFailed' })).resolves.toBe(
+    await expect(runWithFailureNotice({ action, notifyError, key: 'aiAssistant:card.discardFailed' })).resolves.toBe(
       false
     )
     expect(notifyError).toHaveBeenCalledWith({
-      key: 'aiAssistant.card.discardFailed',
+      key: 'aiAssistant:card.discardFailed',
       params: { message: 'idb closed' },
     })
   })

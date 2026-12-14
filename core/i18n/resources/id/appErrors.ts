@@ -1,4 +1,91 @@
 export default {
+  aggregateFunctionInvalid: `Fungsi agregat kustom "{{name}}" tidak valid: sunting untuk memperbaikinya`,
+  aiApiKeyMissing: 'Kunci API wajib diisi untuk penyedia {{provider}}.',
+  aiApiKeyUnreadable:
+    'Kunci API tersimpan dari penyedia ini tidak dapat dibaca lagi (rahasia enkripsi server telah berubah). Sunting penyedia di pengaturan AI Anda dan masukkan kunci kembali.',
+  aiApplyTimeout:
+    'Server tidak merespons tepat waktu. Beberapa perubahan mungkin sudah diterapkan: muat ulang untuk memeriksa.',
+  aiAssistantContextFull:
+    'Konteks model sudah penuh sebelum asisten dapat menjawab. Mulai percakapan baru, ajukan pertanyaan yang lebih spesifik, atau gunakan model dengan konteks yang lebih besar.',
+  aiAssistantNoAnswer: 'Asisten berhenti tanpa menulis jawaban. Coba lagi, atau ajukan pertanyaan yang lebih spesifik.',
+  aiAssistantToolCallText:
+    'Model menulis panggilan alat sebagai teks alih-alih memanggil alat tersebut. Coba lagi, atau gunakan model yang lebih besar.',
+  aiBaseUrlMissing: 'URL dasar wajib diisi untuk penyedia openai-compatible.',
+  aiBaseUrlNotAllowed:
+    'URL dasar ini mengarah ke alamat internal, yang tidak dipanggil oleh server Arena. Untuk model di komputer Anda, gunakan server AI lokal. Untuk server milik organisasi Anda, minta administrator untuk menambahkannya ke server model organisasi.',
+  aiCallInvalid: 'Permintaan AI tidak valid ({{reason}}).',
+  aiDailyBudgetExceeded:
+    'Anda telah mencapai batas hari ini untuk penyedia AI default Arena. Batas ini diatur ulang pada tengah malam UTC. Anda tetap dapat bekerja dengan penyedia Anda sendiri di Pengaturan AI.',
+  aiDataDictionaryInvalid: 'AI tidak mengembalikan deskripsi isian yang dapat digunakan.',
+  aiDataQueryDescriptionMissing: 'Silakan jelaskan data yang ingin Anda lihat dalam bahasa sehari-hari.',
+  aiDataQueryEmpty: 'Pilih entitas dan beberapa atribut (atau dimensi dan ukuran) terlebih dahulu.',
+  aiDataQueryInvalid: 'AI tidak dapat membuat kueri yang valid untuk permintaan ini: {{errors}}',
+  aiDataQueryNoEntities: 'Survei ini tidak memiliki entitas yang dapat dikueri.',
+  aiDataQuerySummaryInvalid: 'AI tidak dapat menyarankan nama dan deskripsi untuk kueri ini. Silakan coba lagi.',
+  aiDescriptionsInvalid: 'Deskripsi isian AI yang dikirim bersama ekspor tidak valid.',
+  aiEncryptionMissing:
+    'Kunci API tidak dapat disimpan: server tidak memiliki rahasia enkripsi. Minta administrator Anda untuk menetapkan AI_USER_KEY_ENCRYPTION_SECRET.',
+  aiExpressionDescriptionMissing: 'Silakan jelaskan ekspresi yang Anda inginkan dalam bahasa sehari-hari.',
+  aiExpressionExpressionMissing: 'Tidak dapat menjelaskan ekspresi kosong.',
+  aiExpressionNodeDefMissing: 'Tidak dapat membuat ekspresi tanpa isian target.',
+  aiExpressionNodeDefNotFound: 'Tidak dapat menemukan isian target (uuid {{nodeDefUuid}}).',
+  aiExpressionTypeInvalid: 'Jenis ekspresi tidak dikenal: {{expressionType}}.',
+  aiFeatureDisabled: 'Fitur AI "{{feature}}" dinonaktifkan.',
+  aiFeaturesDisabled: 'Fitur AI dinonaktifkan pada instalasi ini.',
+  aiFeatureUnknown: 'Fitur AI "{{feature}}" tidak dikenal.',
+  aiIncludeAiDescriptionsRemoved: 'Halaman ini sudah usang. Muat ulang lalu ekspor kembali.',
+  aiInputTooLong: 'Isian input AI "{{field}}" melebihi batas {{limit}} karakter.',
+  aiLocalServerConsentCancelled: 'Permintaan dibatalkan.',
+  aiLocalServerContextExceeded:
+    'Permintaan terlalu panjang untuk ukuran konteks model lokal. Muat model dengan konteks yang lebih besar di LM Studio, atau persingkat permintaan.',
+  aiLocalServerError: 'Server AI lokal mengembalikan kesalahan (HTTP {{status}}).',
+  aiLocalServerModelMissing:
+    'Model "{{modelId}}" tidak tersedia di server AI lokal. Muat model di LM Studio atau pilih model lain di pengaturan AI Anda.',
+  aiLocalServerUnreachable:
+    'Server AI di {{baseUrl}} tidak dapat dijangkau. Apakah server sedang berjalan, dengan CORS diaktifkan? Apakah peramban memblokir akses ke perangkat jaringan lokal?',
+  aiModelListFailed: 'Tidak dapat menampilkan daftar model dari penyedia.',
+  aiModelMissing: 'Pengenal model AI wajib diisi.',
+  aiNoEngineAvailable: 'Tidak ada mesin AI yang dapat digunakan untuk permintaan ini.',
+  aiNotAuthorized: 'Anda tidak diizinkan menggunakan fitur AI ini di sini.',
+  aiNotConfigured:
+    'AI belum dikonfigurasi. Tetapkan penyedia pribadi di Pengaturan AI atau minta administrator Anda untuk mengonfigurasi penyedia default.',
+  aiPolicyAboveCeiling:
+    "'$t(ai:policy.level.{{level}})' tidak diizinkan untuk $t(ai:policy.dataClass.{{dataClass}}) pada instans Arena ini (maksimum: '$t(ai:policy.level.{{ceiling}})').",
+  aiPolicyDataAboveSchema:
+    "Data catatan tidak boleh lebih longgar daripada desain survei (desain: '$t(ai:policy.level.{{schema}})', data catatan: '$t(ai:policy.level.{{data}})').",
+  aiPolicyInvalid: 'Kebijakan AI tidak valid: pilih satu tingkat untuk desain survei dan satu untuk data catatan.',
+  aiPolicyRefused:
+    'Kebijakan AI survei ini tidak mengizinkan pengiriman $t(ai:policy.dataClass.{{dataClass}}) ke $t(ai:policy.hostingClass.{{hostingClass}}).',
+  aiPromptTooLarge: 'Prompt AI terlalu besar ({{size}} karakter; batas {{limit}}).',
+  aiProviderAuth: 'Penyedia AI menolak kredensial. Periksa kunci API di Pengaturan AI atau hubungi administrator Anda.',
+  aiProviderChanged:
+    'Penyedia AI ini diubah atau dihapus saat sedang diperiksa. Muat ulang pengaturan AI lalu coba lagi.',
+  aiProviderChooseAnother: 'Permintaan tidak dikirim. Pilih penyedia AI lain.',
+  aiProviderFieldNames: { model: 'Model', baseUrl: 'URL dasar', apiKey: 'Kunci API' },
+  aiProviderFieldTooLong:
+    'Nilai penyedia terlalu panjang: $t(appErrors:aiProviderFieldNames.{{field}}) maksimal {{max}} karakter.',
+  aiProviderInvalid: 'Penyedia AI tidak didukung: {{provider}}.',
+  aiProviderLimitReached:
+    'Anda dapat menyimpan paling banyak {{max}} penyedia AI. Hapus salah satu untuk menambahkan yang lain.',
+  aiProviderNotFound: 'Penyedia AI ini tidak ada atau bukan milik Anda. Pilih penyedia lain.',
+  aiProviderNotGateway:
+    'Penyedia yang disimpan di peramban ini dipanggil dari peramban, tidak pernah melalui server Arena.',
+  aiProviderRateLimited: 'Penyedia AI sedang membatasi jumlah permintaan. Silakan coba lagi sebentar lagi.',
+  aiProviderRejected: 'Penyedia AI menolak permintaan (periksa nama model di Pengaturan AI).',
+  aiProviderResponseTooLarge:
+    'Penyedia AI mengirim jawaban yang terlalu besar, sehingga jawaban terpotong. Silakan coba lagi atau pilih penyedia lain.',
+  aiProviderUnavailable: 'Penyedia AI tidak dapat dijangkau. Silakan coba lagi nanti.',
+  aiRateLimited: 'Terlalu banyak permintaan AI. Silakan tunggu satu menit lalu coba lagi.',
+  aiRequestTimeout: 'AI terlalu lama memberikan jawaban. Silakan coba lagi.',
+  aiSessionExpired: 'Sesi Anda telah berakhir. Silakan masuk kembali.',
+  aiSurveyChanged: 'Survei berubah saat asisten sedang bekerja. Tanyakan lagi untuk menggunakan survei saat ini.',
+  aiToolNotOffered:
+    'AI meminta alat yang tidak diizinkan untuk digunakan, sehingga jawabannya dibuang. Silakan coba lagi.',
+  aiTranslationInvalid: 'AI tidak mengembalikan terjemahan yang dapat digunakan. Silakan coba lagi.',
+  aiTranslationItemsMissing: 'Tidak ada yang perlu diterjemahkan.',
+  aiTranslationSourceLangMissing: 'Bahasa sumber wajib diisi untuk terjemahan.',
+  aiTranslationTargetLangsMissing: 'Setidaknya satu bahasa target wajib diisi untuk terjemahan.',
+  aiTranslationTooManyItems: 'Terlalu banyak item dalam satu kelompok ({{count}}); batasnya {{limit}}.',
   authProvider: {
     notFound: 'Penyedia login tidak ditemukan',
     readOnly: 'Penyedia ini ditetapkan dalam konfigurasi server dan tidak dapat diubah di sini',
@@ -20,22 +107,6 @@ export default {
     emailDomainInvalid: 'Domain email tidak valid',
     clientSecretRequired: 'Rahasia klien wajib diisi',
   },
-  mapCustomLayers: {
-    urlInvalid: 'URL layanan tidak valid',
-    urlNotAllowed: 'Hanya alamat http dan https publik yang dapat digunakan',
-    hostNotFound: 'Host tidak ditemukan: {{host}}',
-    redirectNotFollowed: 'Layanan mengalihkan ke {{location}}: gunakan URL tersebut',
-    responseTooLarge: 'Respons layanan lebih besar dari {{limitMb}} MB',
-    timeout: 'Layanan tidak merespons dalam {{seconds}} detik',
-    fetchFailed: 'Layanan merespons dengan status HTTP {{status}}',
-    unreachable: 'Layanan tidak dapat dijangkau',
-    notCapabilities: 'Tidak ditemukan capabilities WMS atau WMTS pada URL ini',
-    noLayers: 'Layanan tidak memiliki lapisan yang dapat ditampilkan',
-    invalidLayers: 'Lapisan peta tidak valid',
-    tooManyLayers: 'Paling banyak {{max}} lapisan peta kustom dapat ditambahkan',
-    busy: 'Server sedang sibuk memuat layanan lain: coba lagi sebentar lagi',
-  },
-  aggregateFunctionInvalid: `Fungsi agregat kustom "{{name}}" tidak valid: sunting untuk memperbaikinya`,
   cannotGetChild: `Tidak dapat mengambil anak '{{childName}}' dari atribut {{name}}`,
   cannotImportFilesExceedingQuota: 'Tidak dapat mengimpor file catatan: kuota penyimpanan file akan terlampaui',
   cannotInsertFileExceedingQuota: 'Tidak dapat menyisipkan file: kuota penyimpanan file akan terlampaui',
@@ -77,29 +148,40 @@ export default {
   functionHasTooFewArguments: 'Fungsi {{fnName}} memerlukan setidaknya {{minArity}} (diberikan {{numArgs}})',
   functionHasTooManyArguments: 'Fungsi {{fnName}} hanya menerima paling banyak {{maxArity}} (diberikan {{numArgs}})',
   generic: 'Kesalahan tak terduga: {{text}}',
-  unexpectedServerError: 'Terjadi kesalahan tak terduga di server.',
-  tooManyRequests: 'Terlalu banyak permintaan. Silakan tunggu beberapa menit lalu coba lagi.',
   geoWhispApiError: 'Layanan Whisp untuk sementara tidak tersedia.',
   geoWhispSamplingPointDataCategoryMissing: 'Kategori data titik sampel tidak ditemukan.',
   geoWhispSamplingPointDataLocationsMissing: 'Tidak ditemukan item data titik sampel dengan lokasi yang valid.',
   importingDataIntoWrongCollectSurvey: 'Mengimpor data ke survei yang salah. URI yang diharapkan: {{collectSurveyUri}}',
   invalidParams: 'Parameter permintaan tidak valid.',
+  invalidSyntax: 'Sintaks ekspresi tidak valid',
   invalidType: 'Jenis tidak valid {{type}}',
   jobCanceledOrErrorsFound: 'Tugas dibatalkan atau ditemukan kesalahan; transaksi dibatalkan (rollback)',
   jobOrphanedOnRestart: 'Tugas terhenti karena server dimulai ulang. Silakan coba lagi.',
+  jobOutputFileNotFoundOrExpired:
+    'Berkas yang akan diunduh tidak ditemukan lagi; mungkin sudah kedaluwarsa. Silakan jalankan ekspor lagi.',
+  mapCustomLayers: {
+    urlInvalid: 'URL layanan tidak valid',
+    urlNotAllowed: 'Hanya alamat http dan https publik yang dapat digunakan',
+    hostNotFound: 'Host tidak ditemukan: {{host}}',
+    redirectNotFollowed: 'Layanan mengalihkan ke {{location}}: gunakan URL tersebut',
+    responseTooLarge: 'Respons layanan lebih besar dari {{limitMb}} MB',
+    timeout: 'Layanan tidak merespons dalam {{seconds}} detik',
+    fetchFailed: 'Layanan merespons dengan status HTTP {{status}}',
+    unreachable: 'Layanan tidak dapat dijangkau',
+    notCapabilities: 'Tidak ditemukan capabilities WMS atau WMTS pada URL ini',
+    noLayers: 'Layanan tidak memiliki lapisan yang dapat ditampilkan',
+    invalidLayers: 'Lapisan peta tidak valid',
+    tooManyLayers: 'Paling banyak {{max}} lapisan peta kustom dapat ditambahkan',
+    busy: 'Server sedang sibuk memuat layanan lain: coba lagi sebentar lagi',
+  },
   mobileAppVersionNotSupported:
     'Versi Arena Mobile ini tidak didukung oleh server: perbarui ke versi {{minVersion}} atau yang lebih baru',
-  paramIsRequired: 'Parameter {{param}} wajib diisi',
-  paramMustBeInteger: 'Parameter {{param}} harus berupa bilangan bulat',
-  propUpdateNotAllowed: 'Properti "{{key}}" tidak dapat diperbarui',
-  unableToFindParent: 'Tidak dapat menemukan induk dari {{name}}',
-  unableToFindNode: 'Tidak dapat menemukan node dengan nama {{name}}',
-  unableToFindSibling: 'Tidak dapat menemukan saudara dengan nama {{name}}',
-  undefinedFunction: `Fungsi '{{fnName}}' tidak terdefinisi atau jenis parameter salah`,
-  invalidSyntax: 'Sintaks ekspresi tidak valid',
   networkError: 'Kesalahan saat berkomunikasi dengan server',
   nodeDefConversionNotAllowed: `'{{name}}' tidak dapat dikonversi ke {{toType}}`,
   nodeDefTypeInvalid: 'Jenis definisi node tidak valid: {{type}}',
+  paramIsRequired: 'Parameter {{param}} wajib diisi',
+  paramMustBeInteger: 'Parameter {{param}} harus berupa bilangan bulat',
+  propUpdateNotAllowed: 'Properti "{{key}}" tidak dapat diperbarui',
   record: {
     errorUpdating: 'Kesalahan saat memperbarui catatan',
     entityNotFound: 'Entitas "{{entityName}}" dengan kunci "{{keyValues}}" tidak ditemukan',
@@ -123,17 +205,6 @@ export default {
   },
   sessionExpiredRefreshPage: `Sesi mungkin telah berakhir.
 Coba muat ulang halaman.`,
-  taxonomyEdit: {
-    vernacularLanguagePublishedInUse:
-      'Bahasa {{lang}} tidak dapat dihapus: {{count}} nama lokal yang sudah dipublikasikan menggunakannya',
-    extraPropNameReserved:
-      'Nama properti tambahan "{{name}}" dicadangkan: nama tersebut adalah kolom file takson (code, family, genus, scientific_name) atau kode bahasa',
-    vernacularLanguageInUse: 'Bahasa {{lang}} tidak dapat dihapus: {{count}} nama lokal menggunakannya',
-    invalidSortBy: 'Kolom pengurutan tidak valid: {{sortBy}}',
-    predefinedTaxonNotEditable: 'Takson bawaan (Tidak diketahui, Tidak terdaftar) tidak dapat diubah atau dihapus',
-    publishedTaxonNotDeletable: 'Takson yang sudah dipublikasikan tidak dapat dihapus',
-    taxonNotFound: 'Takson tidak ditemukan',
-  },
   survey: {
     nodeDefNameNotFound: 'Definisi node tidak ditemukan: {{name}}',
     dataMigrationInProgress: 'Survei ini sedang ditingkatkan, silakan coba lagi sebentar lagi.',
@@ -146,94 +217,26 @@ Coba muat ulang halaman.`,
     itemImageTooBig: 'Gambar terlalu besar ({{size}}): ukuran maksimum {{maxSize}}',
     filesSpaceExceeded: 'Ruang tidak cukup untuk berkas survei',
   },
+  surveyCompareFileTooLarge:
+    'File survei terlalu besar (maks. {{maxSize}} MB): ekspor survei tanpa data, catatan dan file-filenya tidak diperlukan untuk membandingkan survei',
+  taxonomyEdit: {
+    vernacularLanguagePublishedInUse:
+      'Bahasa {{lang}} tidak dapat dihapus: {{count}} nama lokal yang sudah dipublikasikan menggunakannya',
+    extraPropNameReserved:
+      'Nama properti tambahan "{{name}}" dicadangkan: nama tersebut adalah kolom file takson (code, family, genus, scientific_name) atau kode bahasa',
+    vernacularLanguageInUse: 'Bahasa {{lang}} tidak dapat dihapus: {{count}} nama lokal menggunakannya',
+    invalidSortBy: 'Kolom pengurutan tidak valid: {{sortBy}}',
+    predefinedTaxonNotEditable: 'Takson bawaan (Tidak diketahui, Tidak terdaftar) tidak dapat diubah atau dihapus',
+    publishedTaxonNotDeletable: 'Takson yang sudah dipublikasikan tidak dapat dihapus',
+    taxonNotFound: 'Takson tidak ditemukan',
+  },
+  tooManyRequests: 'Terlalu banyak permintaan. Silakan tunggu beberapa menit lalu coba lagi.',
+  unableToFindNode: 'Tidak dapat menemukan node dengan nama {{name}}',
+  unableToFindParent: 'Tidak dapat menemukan induk dari {{name}}',
+  unableToFindSibling: 'Tidak dapat menemukan saudara dengan nama {{name}}',
+  undefinedFunction: `Fungsi '{{fnName}}' tidak terdefinisi atau jenis parameter salah`,
+  unexpectedServerError: 'Terjadi kesalahan tak terduga di server.',
   unsupportedFunctionType: 'Jenis fungsi tidak didukung: {{exprType}}',
-  // AI gateway errors
-  aiSessionExpired: 'Sesi Anda telah berakhir. Silakan masuk kembali.',
-  aiNotAuthorized: 'Anda tidak diizinkan menggunakan fitur AI ini di sini.',
-  aiNotConfigured:
-    'AI belum dikonfigurasi. Tetapkan penyedia pribadi di Pengaturan AI atau minta administrator Anda untuk mengonfigurasi penyedia default.',
-  aiPolicyRefused:
-    'Kebijakan AI survei ini tidak mengizinkan pengiriman $t(common:aiPolicy.dataClass.{{dataClass}}) ke $t(common:aiPolicy.hostingClass.{{hostingClass}}).',
-  aiPolicyDataAboveSchema:
-    "Data catatan tidak boleh lebih longgar daripada desain survei (desain: '$t(common:aiPolicy.level.{{schema}})', data catatan: '$t(common:aiPolicy.level.{{data}})').",
-  aiPolicyInvalid: 'Kebijakan AI tidak valid: pilih satu tingkat untuk desain survei dan satu untuk data catatan.',
-  aiPolicyAboveCeiling:
-    "'$t(common:aiPolicy.level.{{level}})' tidak diizinkan untuk $t(common:aiPolicy.dataClass.{{dataClass}}) pada instans Arena ini (maksimum: '$t(common:aiPolicy.level.{{ceiling}})').",
-  aiFeaturesDisabled: 'Fitur AI dinonaktifkan pada instalasi ini.',
-  aiFeatureDisabled: 'Fitur AI "{{feature}}" dinonaktifkan.',
-  aiPromptTooLarge: 'Prompt AI terlalu besar ({{size}} karakter; batas {{limit}}).',
-  aiInputTooLong: 'Isian input AI "{{field}}" melebihi batas {{limit}} karakter.',
-  aiFeatureUnknown: 'Fitur AI "{{feature}}" tidak dikenal.',
-  aiCallInvalid: 'Permintaan AI tidak valid ({{reason}}).',
-  aiRateLimited: 'Terlalu banyak permintaan AI. Silakan tunggu satu menit lalu coba lagi.',
-  aiDailyBudgetExceeded:
-    'Anda telah mencapai batas hari ini untuk penyedia AI default Arena. Batas ini diatur ulang pada tengah malam UTC. Anda tetap dapat bekerja dengan penyedia Anda sendiri di Pengaturan AI.',
-  aiRequestTimeout: 'AI terlalu lama memberikan jawaban. Silakan coba lagi.',
-  aiToolNotOffered:
-    'AI meminta alat yang tidak diizinkan untuk digunakan, sehingga jawabannya dibuang. Silakan coba lagi.',
-  aiProviderAuth: 'Penyedia AI menolak kredensial. Periksa kunci API di Pengaturan AI atau hubungi administrator Anda.',
-  aiProviderRateLimited: 'Penyedia AI sedang membatasi jumlah permintaan. Silakan coba lagi sebentar lagi.',
-  aiProviderRejected: 'Penyedia AI menolak permintaan (periksa nama model di Pengaturan AI).',
-  aiDataDictionaryInvalid: 'AI tidak mengembalikan deskripsi isian yang dapat digunakan.',
-  aiDescriptionsInvalid: 'Deskripsi isian AI yang dikirim bersama ekspor tidak valid.',
-  aiIncludeAiDescriptionsRemoved: 'Halaman ini sudah usang. Muat ulang lalu ekspor kembali.',
-  aiProviderInvalid: 'Penyedia AI tidak didukung: {{provider}}.',
-  aiModelMissing: 'Pengenal model AI wajib diisi.',
-  aiApiKeyMissing: 'Kunci API wajib diisi untuk penyedia {{provider}}.',
-  aiBaseUrlMissing: 'URL dasar wajib diisi untuk penyedia openai-compatible.',
-  aiBaseUrlNotAllowed:
-    'URL dasar ini mengarah ke alamat internal, yang tidak dipanggil oleh server Arena. Untuk model di komputer Anda, gunakan server AI lokal. Untuk server milik organisasi Anda, minta administrator untuk menambahkannya ke server model organisasi.',
-  aiProviderUnavailable: 'Penyedia AI tidak dapat dijangkau. Silakan coba lagi nanti.',
-  aiProviderResponseTooLarge:
-    'Penyedia AI mengirim jawaban yang terlalu besar, sehingga jawaban terpotong. Silakan coba lagi atau pilih penyedia lain.',
-  aiSurveyChanged: 'Survei berubah saat asisten sedang bekerja. Tanyakan lagi untuk menggunakan survei saat ini.',
-  aiModelListFailed: 'Tidak dapat menampilkan daftar model dari penyedia.',
-  aiProviderNotFound: 'Penyedia AI ini tidak ada atau bukan milik Anda. Pilih penyedia lain.',
-  aiProviderNotGateway:
-    'Penyedia yang disimpan di peramban ini dipanggil dari peramban, tidak pernah melalui server Arena.',
-  aiApiKeyUnreadable:
-    'Kunci API tersimpan dari penyedia ini tidak dapat dibaca lagi (rahasia enkripsi server telah berubah). Sunting penyedia di pengaturan AI Anda dan masukkan kunci kembali.',
-  aiEncryptionMissing:
-    'Kunci API tidak dapat disimpan: server tidak memiliki rahasia enkripsi. Minta administrator Anda untuk menetapkan AI_USER_KEY_ENCRYPTION_SECRET.',
-  aiProviderChanged:
-    'Penyedia AI ini diubah atau dihapus saat sedang diperiksa. Muat ulang pengaturan AI lalu coba lagi.',
-  aiProviderFieldTooLong:
-    'Nilai penyedia terlalu panjang: $t(appErrors:aiProviderFieldNames.{{field}}) maksimal {{max}} karakter.',
-  aiProviderFieldNames: { model: 'Model', baseUrl: 'URL dasar', apiKey: 'Kunci API' },
-  aiProviderLimitReached:
-    'Anda dapat menyimpan paling banyak {{max}} penyedia AI. Hapus salah satu untuk menambahkan yang lain.',
-  aiExpressionDescriptionMissing: 'Silakan jelaskan ekspresi yang Anda inginkan dalam bahasa sehari-hari.',
-  aiExpressionTypeInvalid: 'Jenis ekspresi tidak dikenal: {{expressionType}}.',
-  aiExpressionNodeDefMissing: 'Tidak dapat membuat ekspresi tanpa isian target.',
-  aiExpressionNodeDefNotFound: 'Tidak dapat menemukan isian target (uuid {{nodeDefUuid}}).',
-  aiExpressionExpressionMissing: 'Tidak dapat menjelaskan ekspresi kosong.',
-  aiTranslationSourceLangMissing: 'Bahasa sumber wajib diisi untuk terjemahan.',
-  aiTranslationTargetLangsMissing: 'Setidaknya satu bahasa target wajib diisi untuk terjemahan.',
-  aiTranslationItemsMissing: 'Tidak ada yang perlu diterjemahkan.',
-  aiTranslationInvalid: 'AI tidak mengembalikan terjemahan yang dapat digunakan. Silakan coba lagi.',
-  aiTranslationTooManyItems: 'Terlalu banyak item dalam satu kelompok ({{count}}); batasnya {{limit}}.',
-  aiDataQueryDescriptionMissing: 'Silakan jelaskan data yang ingin Anda lihat dalam bahasa sehari-hari.',
-  aiDataQueryNoEntities: 'Survei ini tidak memiliki entitas yang dapat dikueri.',
-  aiDataQueryInvalid: 'AI tidak dapat membuat kueri yang valid untuk permintaan ini: {{errors}}',
-  aiDataQueryEmpty: 'Pilih entitas dan beberapa atribut (atau dimensi dan ukuran) terlebih dahulu.',
-  aiAssistantNoAnswer: 'Asisten berhenti tanpa menulis jawaban. Coba lagi, atau ajukan pertanyaan yang lebih spesifik.',
-  aiAssistantContextFull:
-    'Konteks model sudah penuh sebelum asisten dapat menjawab. Mulai percakapan baru, ajukan pertanyaan yang lebih spesifik, atau gunakan model dengan konteks yang lebih besar.',
-  aiAssistantToolCallText:
-    'Model menulis panggilan alat sebagai teks alih-alih memanggil alat tersebut. Coba lagi, atau gunakan model yang lebih besar.',
-  aiLocalServerUnreachable:
-    'Server AI di {{baseUrl}} tidak dapat dijangkau. Apakah server sedang berjalan, dengan CORS diaktifkan? Apakah peramban memblokir akses ke perangkat jaringan lokal?',
-  aiLocalServerModelMissing:
-    'Model "{{modelId}}" tidak tersedia di server AI lokal. Muat model di LM Studio atau pilih model lain di pengaturan AI Anda.',
-  aiLocalServerContextExceeded:
-    'Permintaan terlalu panjang untuk ukuran konteks model lokal. Muat model dengan konteks yang lebih besar di LM Studio, atau persingkat permintaan.',
-  aiLocalServerError: 'Server AI lokal mengembalikan kesalahan (HTTP {{status}}).',
-  aiNoEngineAvailable: 'Tidak ada mesin AI yang dapat digunakan untuk permintaan ini.',
-  aiLocalServerConsentCancelled: 'Permintaan dibatalkan.',
-  aiProviderChooseAnother: 'Permintaan tidak dikirim. Pilih penyedia AI lain.',
-  aiDataQuerySummaryInvalid: 'AI tidak dapat menyarankan nama dan deskripsi untuk kueri ini. Silakan coba lagi.',
-  aiApplyTimeout:
-    'Server tidak merespons tepat waktu. Beberapa perubahan mungkin sudah diterapkan: muat ulang untuk memeriksa.',
   userCannotDeleteHasMessages:
     'Pengguna ini tidak dapat dihapus: pengguna ini menulis {{count}} pesan; hapus atau alihkan pesan tersebut terlebih dahulu',
   userCannotDeleteLastSystemAdmin:
@@ -248,16 +251,12 @@ Coba muat ulang halaman.`,
   userInvalid: 'Pengguna tidak valid',
   userInvitationLinkNotAvailable:
     'Tautan undangan pengguna ini hanya dapat disalin oleh administrator sistem, karena pengguna memiliki peran atau undangan di luar survei ini',
-  surveyCompareFileTooLarge:
-    'File survei terlalu besar (maks. {{maxSize}} MB): ekspor survei tanpa data, catatan dan file-filenya tidak diperlukan untuk membandingkan survei',
   userIsAdmin: 'Pengguna ini sudah menjadi administrator sistem',
   userNotAllowedToChangePref: 'Pengguna tidak diizinkan mengubah preferensi',
-  userPrefsInvalid: 'Preferensi pengguna tidak valid',
   userNotAuthorized: 'Pengguna {{userName}} tidak memiliki otorisasi',
-  jobOutputFileNotFoundOrExpired:
-    'Berkas yang akan diunduh tidak ditemukan lagi; mungkin sudah kedaluwarsa. Silakan jalankan ekspor lagi.',
   userNotFound: 'Pengguna tidak ditemukan: {{userUuid}}',
   userNotInvitedToSurvey: 'Pengguna tidak memiliki undangan tertunda untuk survei ini',
+  userPrefsInvalid: 'Preferensi pengguna tidak valid',
   usersBackupImport: {
     invalidFile: 'File ini bukan cadangan pengguna Arena yang valid',
   },

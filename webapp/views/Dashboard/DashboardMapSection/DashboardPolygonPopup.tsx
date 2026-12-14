@@ -65,7 +65,7 @@ export const DashboardPolygonPopup = (props: DashboardPolygonPopupProps) => {
             to={recordEditUrl}
             iconName="edit"
             iconSize={14}
-            label="mapView.editRecord"
+            label="map:mapView.editRecord"
             size="small"
             variant="outlined"
           />

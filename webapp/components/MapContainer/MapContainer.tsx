@@ -126,7 +126,7 @@ export const MapContainer = (props: MapContainerProps) => {
 
   const markerUpdatedText = markerPointUpdatedValid
     ? markerPointUpdatedToString
-    : i18nInstance.t('mapView.locationNotValidOrOutOfRange')
+    : i18nInstance.t('map:mapView.locationNotValidOrOutOfRange')
 
   const mapElement = (
     <RLMapContainer
@@ -159,7 +159,7 @@ export const MapContainer = (props: MapContainerProps) => {
               {/* compact maps have no Layers tab: they get custom base maps only */}
               {variant === 'full' && <CustomOverlaysRegistrar />}
               <MapWorkspace
-                hint={editable ? i18nInstance.t('mapView.locationEditInfo') : null}
+                hint={editable ? i18nInstance.t('map:mapView.locationEditInfo') : null}
                 railTabs={railTabs}
                 records={records}
                 mapElement={mapElement}
@@ -174,7 +174,7 @@ export const MapContainer = (props: MapContainerProps) => {
           {markerPointUpdated && (
             <div className="location-updated-label">
               <label>
-                {i18nInstance.t('mapView.locationUpdated')}:<span>{markerUpdatedText}</span>
+                {i18nInstance.t('map:mapView.locationUpdated')}:<span>{markerUpdatedText}</span>
               </label>
             </div>
           )}

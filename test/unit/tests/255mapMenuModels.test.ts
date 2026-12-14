@@ -26,12 +26,17 @@ describe('Map menu models (255)', () => {
     expect(sections[0].items).toEqual([
       {
         key: 'showLocationMarkers',
-        labelKey: 'mapWorkspace.display.showLocationMarkers',
+        labelKey: 'map:mapWorkspace.display.showLocationMarkers',
         checked: false,
         disabled: false,
       },
-      { key: 'showMarkersLabels', labelKey: 'mapWorkspace.display.showMarkersLabels', checked: false, disabled: true },
-      { key: 'showUtmGrid', labelKey: 'mapWorkspace.display.showUtmGrid', checked: false, disabled: false },
+      {
+        key: 'showMarkersLabels',
+        labelKey: 'map:mapWorkspace.display.showMarkersLabels',
+        checked: false,
+        disabled: true,
+      },
+      { key: 'showUtmGrid', labelKey: 'map:mapWorkspace.display.showUtmGrid', checked: false, disabled: false },
     ])
   })
 
@@ -40,7 +45,7 @@ describe('Map menu models (255)', () => {
       options: { showLocationMarkers: true, showSamplingPolygon: true },
       sampleBasedImageInterpretationEnabled: true,
     })
-    expect(sections.map((section) => section.headerKey)).toEqual([null, 'mapWorkspace.display.imageInterpretation'])
+    expect(sections.map((section) => section.headerKey)).toEqual([null, 'map:mapWorkspace.display.imageInterpretation'])
     expect(sections[0].items[1]).toMatchObject({ key: 'showMarkersLabels', disabled: false })
     expect(sections[1].items.map((item) => [item.key, item.checked])).toEqual([
       ['showSamplingPolygon', true],

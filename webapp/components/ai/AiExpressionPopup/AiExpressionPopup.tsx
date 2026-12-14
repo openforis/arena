@@ -51,7 +51,7 @@ const ExpressionResult = ({ result, validationError = null, isValid, i18n }: Exp
     <div className="ai-expression-popup__explanation">{result.explanation}</div>
     {!result.isValid && result.parseError ? (
       <div className="ai-expression-popup__error" role="alert">
-        {i18n.t('aiExpression.parseError', { message: result.parseError })}
+        {i18n.t('ai:expression.parseError', { message: result.parseError })}
       </div>
     ) : null}
     {result.isValid && validationError ? (
@@ -136,16 +136,16 @@ const AiExpressionPopup = (props: AiExpressionPopupProps) => {
   }
 
   return (
-    <Modal className="ai-expression-popup" title="aiExpression.title" showCloseButton onClose={onCancel}>
+    <Modal className="ai-expression-popup" title="ai:expression.title" showCloseButton onClose={onCancel}>
       <ModalBody>
         <AiFeatureDataLocationBadge feature="expressionGenerate" />
-        <div className="ai-expression-popup__hint">{i18n.t('aiExpression.hint')}</div>
+        <div className="ai-expression-popup__hint">{i18n.t('ai:expression.hint')}</div>
 
         <textarea
           ref={textareaRef}
           className="ai-textarea"
-          aria-label={i18n.t('aiExpression.placeholder')}
-          placeholder={i18n.t('aiExpression.placeholder')}
+          aria-label={i18n.t('ai:expression.placeholder')}
+          placeholder={i18n.t('ai:expression.placeholder')}
           value={description}
           onChange={(e) => setDescription(e.target.value)}
           disabled={busy}
@@ -173,11 +173,11 @@ const AiExpressionPopup = (props: AiExpressionPopupProps) => {
         <Button label="common.cancel" onClick={onCancel} disabled={busy} variant="outlined" />
         {result ? (
           <>
-            <Button label="aiExpression.tryAgain" onClick={onTryAgain} disabled={busy} />
+            <Button label="ai:expression.tryAgain" onClick={onTryAgain} disabled={busy} />
             {usable ? (
               <Button
                 className="btn-primary"
-                label={isValid ? 'aiExpression.use' : 'aiExpression.useAnyway'}
+                label={isValid ? 'ai:expression.use' : 'ai:expression.useAnyway'}
                 onClick={onUse}
                 disabled={busy}
               />
@@ -186,7 +186,7 @@ const AiExpressionPopup = (props: AiExpressionPopupProps) => {
         ) : (
           <Button
             className="btn-primary"
-            label={busy ? 'aiExpression.generating' : 'aiExpression.generate'}
+            label={busy ? 'ai:expression.generating' : 'ai:expression.generate'}
             onClick={onGenerate}
             disabled={busy || !description.trim()}
           />

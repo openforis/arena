@@ -81,7 +81,7 @@ describe('change set review (245)', () => {
     ])
     expect(items[0]).toMatchObject({
       nodeDefUuid: uuidOf('cluster_id'),
-      field: { key: 'aiAssistant.card.label', params: { lang: 'it' } },
+      field: { key: 'aiAssistant:card.label', params: { lang: 'it' } },
       from: { kind: 'text', text: null },
       to: { kind: 'text', text: 'ID grappolo' },
     })
@@ -100,12 +100,12 @@ describe('change set review (245)', () => {
       id: 'c1',
       nodeDefUuid: null,
       groupName: 'species',
-      field: { key: 'aiAssistant.card.label', params: { lang: 'fr' } },
+      field: { key: 'aiAssistant:card.label', params: { lang: 'fr' } },
       to: { kind: 'text', text: 'Pino' },
     })
     expect(item).toMatchObject({ name: '1', detail: 'genus', groupKey: `category:${speciesUuid}` })
     expect(groupReviewItems([item], 'entity')[0].label).toEqual({
-      key: 'aiAssistant.card.review.categoryGroup',
+      key: 'aiAssistant:card.review.categoryGroup',
       params: { name: 'species' },
     })
   })
@@ -124,8 +124,8 @@ describe('change set review (245)', () => {
     expect(byEntity[0].label).toEqual({ text: 'cluster' })
     const byField = groupReviewItems(items, 'field')
     expect(byField.map((group) => [group.label, group.items.map((item) => item.id)])).toEqual([
-      [{ key: 'aiAssistant.card.label', params: { lang: 'it' } }, ['op0', 'op1']],
-      [{ key: 'aiAssistant.card.description', params: { lang: 'it' } }, ['op2']],
+      [{ key: 'aiAssistant:card.label', params: { lang: 'it' } }, ['op0', 'op1']],
+      [{ key: 'aiAssistant:card.description', params: { lang: 'it' } }, ['op2']],
     ])
   })
 
@@ -172,8 +172,8 @@ describe('change set review (245)', () => {
     expect(getReviewLabelText({ text: 'plot' }, t)).toBe('plot')
     expect(getReviewLabelText({ key: 'k', params: { lang: 'it' } }, t)).toBe('k {"lang":"it"}')
     expect(getValuePreview({ kind: 'text', text: 'Parcella' }, t)).toBe('Parcella')
-    expect(getValuePreview({ kind: 'text', text: null }, t)).toBe('aiAssistant.card.empty')
-    expect(getValuePreview({ kind: 'boolean', value: true }, t)).toBe('aiAssistant.card.yes')
+    expect(getValuePreview({ kind: 'text', text: null }, t)).toBe('aiAssistant:card.empty')
+    expect(getValuePreview({ kind: 'boolean', value: true }, t)).toBe('aiAssistant:card.yes')
     const expressions = [
       { expression: 'a > 0', applyIf: null },
       { expression: 'b', applyIf: 'c' },

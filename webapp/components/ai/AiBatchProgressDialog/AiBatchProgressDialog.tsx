@@ -36,10 +36,10 @@ const ProgressStatus = ({ progress, stopping }: { progress: AiBatchProgress | nu
       {/* the live region announces the start and the end, not every step */}
       <span aria-hidden={known && progress.done < progress.total}>
         {known
-          ? i18n.t('aiBatch.progress', { done: progress.done, total: progress.total })
-          : i18n.t('aiBatch.preparing')}
+          ? i18n.t('ai:batch.progress', { done: progress.done, total: progress.total })
+          : i18n.t('ai:batch.preparing')}
       </span>
-      {stopping && <span>{i18n.t('aiBatch.stopping')}</span>}
+      {stopping && <span>{i18n.t('ai:batch.stopping')}</span>}
     </output>
   )
 }
@@ -57,17 +57,17 @@ const ConfirmStop = ({ onStop, onKeepRunning }: { onStop: () => void; onKeepRunn
   const i18n = useI18n()
   return (
     <div className="ai-batch-progress-dialog__confirm" role="alertdialog" aria-labelledby={CONFIRM_TEXT_ID}>
-      <span id={CONFIRM_TEXT_ID}>{i18n.t('aiBatch.confirmStop')}</span>
+      <span id={CONFIRM_TEXT_ID}>{i18n.t('ai:batch.confirmStop')}</span>
       <div className="ai-batch-progress-dialog__confirm-buttons">
         <Button
           // the safe answer has the focus, so the question is read and Enter does not stop the run
           autoFocus
-          label="aiBatch.keepRunning"
+          label="ai:batch.keepRunning"
           onClick={onKeepRunning}
           testId={TestId.ai.batchKeepRunning}
           variant="text"
         />
-        <Button label="aiBatch.stop" onClick={onStop} testId={TestId.ai.batchStopConfirm} variant="contained" />
+        <Button label="ai:batch.stop" onClick={onStop} testId={TestId.ai.batchStopConfirm} variant="contained" />
       </div>
     </div>
   )
@@ -126,7 +126,7 @@ export const AiBatchProgressDialog = ({ run, onClose }: Props) => {
           <Button label="common.close" onClick={onClose} testId={TestId.ai.batchClose} variant="contained" />
         ) : (
           <Button
-            label="aiBatch.stop"
+            label="ai:batch.stop"
             onClick={onClose}
             ref={setStopButton}
             disabled={stopping}

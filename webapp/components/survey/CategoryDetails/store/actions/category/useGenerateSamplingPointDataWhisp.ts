@@ -34,7 +34,7 @@ export const useGenerateSamplingPointDataWhisp = () => {
   return useCallback(() => {
     dispatch(
       DialogConfirmActions.showDialogConfirm({
-        key: 'categoryEdit.generateSamplingPointDataWhisp.confirmMessage',
+        key: 'category:categoryEdit.generateSamplingPointDataWhisp.confirmMessage',
         onOk: startJob,
         scrollableList: false,
       }) as any

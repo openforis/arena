@@ -5,10 +5,15 @@ export default {
   },
   createSurvey: 'Créer un formulaire',
   createTemplate: 'Créer un modèle',
+  error: 'Erreur lors de la création du nouveau formulaire',
+  errorMaxSurveysCountExceeded: `Erreur lors de la création du formulaire ; vous avez atteint le nombre maximum de formulaires que vous pouvez créer ({{maxSurveysCount}}).`,
   newSurvey: 'Nouveau formulaire',
   newSurveyFromScratch: 'Nouveau formulaire de zéro',
   newTemplate: 'Nouveau modèle',
   newTemplateFromScratch: 'Nouveau modèle de zéro',
+  options: {
+    includeData: 'Inclure les données',
+  },
   source: {
     label: 'Source',
     arena: 'Arena (.zip)',
@@ -20,9 +25,4 @@ export default {
   survey_other: 'Formulaires',
   template: 'Modèle',
   template_other: 'Modèles',
-  error: 'Erreur lors de la création du nouveau formulaire',
-  errorMaxSurveysCountExceeded: `Erreur lors de la création du formulaire ; vous avez atteint le nombre maximum de formulaires que vous pouvez créer ({{maxSurveysCount}}).`,
-  options: {
-    includeData: 'Inclure les données',
-  },
 }

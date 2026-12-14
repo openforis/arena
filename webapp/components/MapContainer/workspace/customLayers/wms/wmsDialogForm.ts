@@ -258,16 +258,20 @@ export const wmsDialogFormReducer = (state: WmsDialogFormState, action: WmsDialo
  */
 export const getSummary = (state: WmsDialogFormState): WmsSummaryPart[] => {
   if (state.loadStatus !== 'loaded') return []
-  if (state.source === 'xyz') return [{ key: 'mapWorkspace.wms.xyzSummary' }]
+  if (state.source === 'xyz') return [{ key: 'map:mapWorkspace.wms.xyzSummary' }]
   const { capabilities } = state
   if (!capabilities) return []
   const parts: WmsSummaryPart[] = [
     { text: `${capabilities.kind.toUpperCase()} ${capabilities.version}` },
-    { key: 'mapWorkspace.wms.layersCount', params: { count: capabilities.layers.length } },
-    { key: capabilities.webMercator ? 'mapWorkspace.wms.webMercatorSupported' : 'mapWorkspace.wms.webMercatorMissing' },
+    { key: 'map:mapWorkspace.wms.layersCount', params: { count: capabilities.layers.length } },
+    {
+      key: capabilities.webMercator
+        ? 'map:mapWorkspace.wms.webMercatorSupported'
+        : 'map:mapWorkspace.wms.webMercatorMissing',
+    },
   ]
   if (capabilities.truncated)
-    parts.push({ key: 'mapWorkspace.wms.truncated', params: { max: MAX_CAPABILITIES_LAYERS } })
+    parts.push({ key: 'map:mapWorkspace.wms.truncated', params: { max: MAX_CAPABILITIES_LAYERS } })
   return parts
 }
 
@@ -283,7 +287,7 @@ const countLayersToAdd = (state: WmsDialogFormState): number =>
  * @returns {WmsFormMessage} The i18n key and its count.
  */
 export const getSubmitLabel = (state: WmsDialogFormState): WmsFormMessage => ({
-  key: state.role === 'baseMap' ? 'mapWorkspace.wms.submitBaseMaps' : 'mapWorkspace.wms.submitOverlays',
+  key: state.role === 'baseMap' ? 'map:mapWorkspace.wms.submitBaseMaps' : 'map:mapWorkspace.wms.submitOverlays',
   params: { count: countLayersToAdd(state) },
 })
 

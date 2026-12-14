@@ -35,13 +35,13 @@ describe('a default provider name in the data-location texts is translated (447)
   test('a local server with the default name', () => {
     const engine = getLocalServerEngineInfo({ entry: { id: 'local:1', name: 'Local server' }, capability })
     expect(engine?.labelKey).toBe('userAiSettings:defaultName.local')
-    expect(locationText(engine)).toBe('aiDataLocation.onDeviceWithEngine{"engine":"userAiSettings:defaultName.local"}')
+    expect(locationText(engine)).toBe('ai:dataLocation.onDeviceWithEngine{"engine":"userAiSettings:defaultName.local"}')
   })
 
   test('a name the user typed is shown as it is', () => {
     const engine = getLocalServerEngineInfo({ entry: { id: 'local:1', name: 'My laptop' }, capability })
     expect(engine?.labelKey).toBeNull()
-    expect(locationText(engine)).toBe('aiDataLocation.onDeviceWithEngine{"engine":"My laptop"}')
+    expect(locationText(engine)).toBe('ai:dataLocation.onDeviceWithEngine{"engine":"My laptop"}')
   })
 
   test('an account provider with the default name of its type', () => {
@@ -51,7 +51,7 @@ describe('a default provider name in the data-location texts is translated (447)
     })
     expect(engine?.labelKey).toBe('userAiSettings:defaultName.openai')
     expect(locationText(engine)).toBe(
-      'aiDataLocation.cloudWithProvider{"provider":"userAiSettings:defaultName.openai"}'
+      'ai:dataLocation.cloudWithProvider{"provider":"userAiSettings:defaultName.openai"}'
     )
   })
 
@@ -61,6 +61,6 @@ describe('a default provider name in the data-location texts is translated (447)
       maxPromptChars: null,
     })
     expect(engine?.labelKey).toBeNull()
-    expect(locationText(engine)).toBe('aiDataLocation.cloudWithProvider{"provider":"OpenAI"}')
+    expect(locationText(engine)).toBe('ai:dataLocation.cloudWithProvider{"provider":"OpenAI"}')
   })
 })

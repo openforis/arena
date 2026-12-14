@@ -33,7 +33,7 @@ export const PreferredUILanguageButtonMenu = () => {
     return [
       {
         key: autoLanguageKey,
-        label: 'userView.preferredUILanguage.auto',
+        label: 'usersView:userView.preferredUILanguage.auto',
         labelParams: {
           detectedLanguage: getLanguageLabel(detectedLanguageCode),
         },
@@ -50,7 +50,7 @@ export const PreferredUILanguageButtonMenu = () => {
   return (
     <ButtonMenu
       // the label is only the language code: the accessible name is the title
-      aria-label={i18n.t('userView.preferredUILanguage.label')}
+      aria-label={i18n.t('usersView:userView.preferredUILanguage.label')}
       iconName="translate"
       iconSize={16}
       items={items}
@@ -60,7 +60,7 @@ export const PreferredUILanguageButtonMenu = () => {
       onItemClick={onItemClick}
       selectedItemKey={preferredLanguageCode ?? autoLanguageKey}
       testId={TestId.header.uiLanguageBtn}
-      title="userView.preferredUILanguage.label"
+      title="usersView:userView.preferredUILanguage.label"
       variant="text"
     />
   )

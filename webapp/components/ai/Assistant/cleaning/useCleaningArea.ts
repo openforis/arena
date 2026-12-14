@@ -55,12 +55,12 @@ export const useAskAssistantAboutRow = () => {
     (row: any) => {
       // a running answer would be left stuck in its area, and its Stop button would stop it from the new chat
       if (assistantTurnRegistry.isRunning()) {
-        notifyWarning({ key: 'aiCleaning.rowAction.busy' })
+        notifyWarning({ key: 'ai:cleaning.rowAction.busy' })
         return
       }
       const [item] = toValidationListItems({ survey, rows: [row], user, i18n, lang })
       const draft = buildRowContextDraft({
-        question: i18n.t('aiCleaning.rowAction.question'),
+        question: i18n.t('ai:cleaning.rowAction.question'),
         context: {
           recordUuid: item.recordUuid,
           recordKeys: item.recordKeys,

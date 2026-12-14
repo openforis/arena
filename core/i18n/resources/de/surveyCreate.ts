@@ -5,10 +5,15 @@ export default {
   },
   createSurvey: 'Erhebung erstellen',
   createTemplate: 'Vorlage erstellen',
+  error: 'Fehler beim Erstellen der neuen Erhebung',
+  errorMaxSurveysCountExceeded: `Fehler beim Erstellen der Erhebung; die maximale Anzahl erstellbarer Erhebungen ({{maxSurveysCount}}) ist erreicht.`,
   newSurvey: 'Neue Erhebung',
   newSurveyFromScratch: 'Neue Erhebung von Grund auf erstellen',
   newTemplate: 'Neue Vorlage',
   newTemplateFromScratch: 'Neue Vorlage von Grund auf erstellen',
+  options: {
+    includeData: 'Daten einbeziehen',
+  },
   source: {
     label: 'Quelle',
     arena: 'Arena (.zip)',
@@ -20,9 +25,4 @@ export default {
   survey_other: 'Erhebungen',
   template: 'Vorlage',
   template_other: 'Vorlagen',
-  error: 'Fehler beim Erstellen der neuen Erhebung',
-  errorMaxSurveysCountExceeded: `Fehler beim Erstellen der Erhebung; die maximale Anzahl erstellbarer Erhebungen ({{maxSurveysCount}}) ist erreicht.`,
-  options: {
-    includeData: 'Daten einbeziehen',
-  },
 }

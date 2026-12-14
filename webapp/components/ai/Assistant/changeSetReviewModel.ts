@@ -114,7 +114,7 @@ export const buildReviewItems = ({
       name: row.ref,
       detail: row.levelName,
       nodeDefUuid: null,
-      field: { key: 'aiAssistant.card.label', params: { lang: row.lang } },
+      field: { key: 'aiAssistant:card.label', params: { lang: row.lang } },
       from: { kind: 'text', text: row.from },
       to: { kind: 'text', text: row.to },
       source: row.source,
@@ -136,7 +136,7 @@ const getItemGroup = (item: ReviewItem, groupBy: ReviewGroupBy): { key: string; 
     return { key: `field:${item.field.key}:${JSON.stringify(item.field.params)}`, label: item.field }
   }
   const label: ReviewLabel = item.groupKey.startsWith('category:')
-    ? { key: 'aiAssistant.card.review.categoryGroup', params: { name: item.groupName } }
+    ? { key: 'aiAssistant:card.review.categoryGroup', params: { name: item.groupName } }
     : { text: item.groupName }
   return { key: item.groupKey, label }
 }
@@ -263,9 +263,9 @@ export const getReviewLabelText = (label: ReviewLabel, t: Translate): string =>
  * @returns {string} The text; "(empty)" for a blank value.
  */
 export const getValuePreview = (value: CardValue, t: Translate): string => {
-  if (value.kind === 'boolean') return t(value.value ? 'aiAssistant.card.yes' : 'aiAssistant.card.no')
+  if (value.kind === 'boolean') return t(value.value ? 'aiAssistant:card.yes' : 'aiAssistant:card.no')
   const text = value.kind === 'text' ? value.text : value.items.map((item) => item.expression).join('; ')
-  return text || t('aiAssistant.card.empty')
+  return text || t('aiAssistant:card.empty')
 }
 
 /**
@@ -283,10 +283,10 @@ export const getStatusLineText = ({
   discarded: boolean
   t: Translate
 }): string => {
-  if (discarded) return t('aiAssistant.card.discarded')
+  if (discarded) return t('aiAssistant:card.discarded')
   return (['applied', 'conflict', 'failed', 'skipped'] as OperationStatus[])
     .map((status) => [status, items.filter((item) => item.result?.status === status).length] as const)
     .filter(([, count]) => count > 0)
-    .map(([status, count]) => `${t('aiAssistant.card.status.' + status)}: ${count}`)
+    .map(([status, count]) => `${t('aiAssistant:card.status.' + status)}: ${count}`)
     .join(', ')
 }

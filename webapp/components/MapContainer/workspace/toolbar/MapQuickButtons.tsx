@@ -34,7 +34,7 @@ export const MapQuickButtons = ({ fullScreen }: { fullScreen: FullScreenState })
     if (!bounds) {
       // app notifications render outside the workspace: invisible in full screen
       exitFullScreen()
-      notifyWarning({ key: 'mapWorkspace.quick.noDataToZoom' })
+      notifyWarning({ key: 'map:mapWorkspace.quick.noDataToZoom' })
       return
     }
     map.fitBounds(
@@ -51,7 +51,7 @@ export const MapQuickButtons = ({ fullScreen }: { fullScreen: FullScreenState })
       {variant === 'compact' && (
         <ToolbarIconButton
           buttonKey="measureDistance"
-          titleKey="mapWorkspace.tools.measureDistance"
+          titleKey="map:mapWorkspace.tools.measureDistance"
           iconSrc={measureDistanceIconSrc}
           active={activeTool === 'measureDistance'}
           onClick={() => dispatch({ type: 'toggleTool', tool: 'measureDistance' })}
@@ -61,20 +61,22 @@ export const MapQuickButtons = ({ fullScreen }: { fullScreen: FullScreenState })
         <>
           <ToolbarIconButton
             buttonKey="screenshot"
-            titleKey="mapWorkspace.screenshot.quickButton"
+            titleKey="map:mapWorkspace.screenshot.quickButton"
             iconName="camera"
             active={dialog === 'screenshot'}
             onClick={() => dispatch({ type: 'openDialog', dialog: 'screenshot' })}
           />
           <ToolbarIconButton
             buttonKey="zoomToData"
-            titleKey="mapWorkspace.quick.zoomToData"
+            titleKey="map:mapWorkspace.quick.zoomToData"
             iconName="myLocation"
             onClick={zoomToData}
           />
           <ToolbarIconButton
             buttonKey="fullScreen"
-            titleKey={fullScreen.isFullScreen ? 'mapWorkspace.quick.exitFullScreen' : 'mapWorkspace.quick.fullScreen'}
+            titleKey={
+              fullScreen.isFullScreen ? 'map:mapWorkspace.quick.exitFullScreen' : 'map:mapWorkspace.quick.fullScreen'
+            }
             iconName={fullScreen.isFullScreen ? 'fullscreenExit' : 'fullscreen'}
             active={fullScreen.isFullScreen}
             onClick={fullScreen.toggle}

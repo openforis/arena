@@ -1,10 +1,4 @@
 export default {
-  completion: '{{percent}} % complété',
-  pagesValidationProgress: '{{valid}}/{{total}} pages valides ({{percent}} %)',
-  pageComplete: 'Complète',
-  copyPath: 'Copier le chemin',
-  pathCopiedToClipboard: 'Chemin copié dans le presse-papiers',
-  subPage: 'Sous-page',
   addChildTo: 'Ajouter à {{nodeDefLabel}}',
   addChildToTitle: 'Ajouter un nouveau nœud à {{nodeDefLabel}}',
   addChildToTypes: {
@@ -23,40 +17,58 @@ export default {
     // éléments de mise en page
     formHeader: 'En-tête de formulaire',
   },
+  aiTranslateLabels: 'IA : Traduire les étiquettes',
   clone: `Cloner '{{nodeDefLabel}}'`,
+  cloneFromAnotherSurvey: {
+    title: 'Cloner un nœud depuis un autre formulaire',
+    expandToLoadNodes: 'Développer pour charger les nœuds',
+    loadingSurveyNodes: 'Chargement des nœuds du formulaire...',
+    errorLoadingSurveyNodes: 'Erreur lors du chargement des nœuds du formulaire',
+    noNodesAvailable: 'Aucun nœud disponible',
+    loadingSurveys: 'Chargement des formulaires...',
+    noSurveysAvailable: 'Aucun formulaire disponible',
+    sourceNode: 'Nœud source',
+    targetEntityCurrentSurvey: 'Entité cible (formulaire actuel)',
+  },
+  completion: '{{percent}} % complété',
   compressFormItems: `Compresser les éléments du formulaire pour '{{nodeDefLabel}}'`,
   confirmClearNonApplicableValues: `Les champs suivants ne seront plus pertinents et leurs valeurs seront effacées :
 
 {{nodeDefLabels}}
 
 Continuer ?`,
+  confirmNodeDelete: 'Êtes-vous sûr(e) de vouloir supprimer ce {{nodeDefType}} ({{nodeDefLabel}}) ?',
   confirmUpdateDependentEnumeratedEntities: `Si vous continuez, certaines entités énumérées ({{entityDefs}}) seront ré-énumérées,  
 supprimant les valeurs existantes insérées dans celles-ci (le cas échéant).  
 Continuer ?`,
   convert: `Convertir '{{nodeDefLabel}}'`,
+  copyPath: 'Copier le chemin',
   delete: `Supprimer '{{nodeDefLabel}}'`,
+  downloadPrintableDocument: 'Télécharger le document imprimable (Word)',
+  downloadPrintableDocumentPdf: 'Télécharger le document imprimable (PDF)',
   edit: `Modifier '{{nodeDefLabel}}'`,
-  schemaSummary_csv: 'Résumé du schéma (CSV)',
-  schemaSummary_xlsx: 'Résumé du schéma (Excel)',
-  schemaSummaryAiDescriptions_csv: 'Résumé du schéma + descriptions IA (CSV)',
-  schemaSummaryAiDescriptions_xlsx: 'Résumé du schéma + descriptions IA (Excel)',
-  schemaSummaryAiDescriptionsFailed_one:
-    "La description IA n'a pas pu être générée pour {{count}} champ ; elle reste vide.",
-  schemaSummaryAiDescriptionsFailed_other:
-    "Les descriptions IA n'ont pas pu être générées pour {{count}} champs ; elles restent vides.",
-  schemaSummaryAiDescriptionsNotDone_one: `La description IA n'a pas été générée pour {{count}} champ car l'exécution a été arrêtée ; elle reste vide.`,
-  schemaSummaryAiDescriptionsNotDone_other: `Les descriptions IA n'ont pas été générées pour {{count}} champs car l'exécution a été arrêtée ; elles restent vides.`,
-  hidePages: 'Masquer les pages',
-  showPages: 'Afficher les pages',
-  move: `Déplacer '{{nodeDefLabel}}'`,
-  movePageUp: 'Monter la page',
-  movePageDown: 'Descendre la page',
+  exportLabels_csv: 'Exporter les étiquettes (CSV)',
+  exportLabels_xlsx: 'Exporter les étiquettes (Excel)',
   formEditActions: {
     preview: 'Aperçu',
     previewDesktop: 'Aperçu (ordinateur)',
     previewMobile: 'Aperçu (mobile)',
     previewOptions: "Options d'aperçu",
   },
+  formEntryActions: {
+    confirmDemote: 'Êtes-vous sûr(e) de vouloir rétrograder cet enregistrement vers {{name}} ?',
+    confirmPromote: `Êtes-vous sûr(e) de vouloir **promouvoir cet enregistrement vers {{name}}** ?  
+Vous ne pourrez plus le modifier`,
+    confirmPromoteWithErrors: `**Cet enregistrement contient des erreurs**.  
+$t(surveyForm:formEntryActions.confirmPromote)`,
+    confirmDelete: 'Êtes-vous sûr(e) de vouloir supprimer cet enregistrement ?\n\n$t(common.cantUndoWarning)',
+    closePreview: "Fermer l'aperçu",
+    demoteTo: 'Rétrograder vers {{stepPrev}}',
+    promoteTo: 'Promouvoir vers {{stepNext}}',
+    step: 'Étape {{id}} ({{name}})',
+  },
+  hidePages: 'Masquer les pages',
+  importLabels: 'Importer les étiquettes depuis Excel ou CSV',
   mobilePreview: {
     device: {
       phone: 'Téléphone',
@@ -78,30 +90,9 @@ Continuer ?`,
     reload: 'Recharger',
     title: 'Aperçu mobile',
   },
-  formEntryActions: {
-    confirmDemote: 'Êtes-vous sûr(e) de vouloir rétrograder cet enregistrement vers {{name}} ?',
-    confirmPromote: `Êtes-vous sûr(e) de vouloir **promouvoir cet enregistrement vers {{name}}** ?  
-Vous ne pourrez plus le modifier`,
-    confirmPromoteWithErrors: `**Cet enregistrement contient des erreurs**.  
-$t(surveyForm:formEntryActions.confirmPromote)`,
-    confirmDelete: 'Êtes-vous sûr(e) de vouloir supprimer cet enregistrement ?\n\n$t(common.cantUndoWarning)',
-    closePreview: "Fermer l'aperçu",
-    demoteTo: 'Rétrograder vers {{stepPrev}}',
-    promoteTo: 'Promouvoir vers {{stepNext}}',
-    step: 'Étape {{id}} ({{name}})',
-  },
-  nodeDefEditFormActions: {
-    columns: 'Colonnes',
-    confirmConvert: 'Convertir l\'attribut "{{name}}" en "{{toType}}" ?',
-    confirmDelete:
-      'Êtes-vous sûr(e) de vouloir supprimer définitivement cette définition de nœud : {{ name }} ?\n\n$t(common.cantUndoWarning)',
-  },
-  nodeDefCode: {
-    code: '$t(common.code)',
-    label: '$t(common.label)',
-    typeCodeOrLabel: "Saisissez le code ou l'étiquette",
-    option: 'Option {{value}}',
-  },
+  move: `Déplacer '{{nodeDefLabel}}'`,
+  movePageDown: 'Descendre la page',
+  movePageUp: 'Monter la page',
   nodeDefBoolean: {
     labelValue: {
       trueFalse: {
@@ -114,6 +105,12 @@ $t(surveyForm:formEntryActions.confirmPromote)`,
       },
     },
   },
+  nodeDefCode: {
+    code: '$t(common.code)',
+    label: '$t(common.label)',
+    typeCodeOrLabel: "Saisissez le code ou l'étiquette",
+    option: 'Option {{value}}',
+  },
   nodeDefCoordinate: {
     coordinate: 'Coordonnée',
     latLong: 'Lat, Long',
@@ -125,16 +122,50 @@ $t(surveyForm:formEntryActions.confirmPromote)`,
     altitude: 'Altitude',
     altitudeAccuracy: "Précision de l'altitude",
   },
-  nodeDefGeo: {
-    confirmDelete: 'Supprimer cette valeur Géospatiale ?',
-    geoJSON: 'GeoJSON',
-    invalidGeoJsonFileUploaded: 'Fichier GeoJSON invalide téléversé',
+  nodeDefEditFormActions: {
+    columns: 'Colonnes',
+    confirmConvert: 'Convertir l\'attribut "{{name}}" en "{{toType}}" ?',
+    confirmDelete:
+      'Êtes-vous sûr(e) de vouloir supprimer définitivement cette définition de nœud : {{ name }} ?\n\n$t(common.cantUndoWarning)',
   },
   nodeDefEntityForm: {
     addNewEntity: 'Ajouter un nouveau {{name}}',
     confirmDelete: 'Êtes-vous sûr(e) de vouloir supprimer cette entité ?',
     select: 'Sélectionnez un(e) {{name}} :',
     selectedEntity: '{{name}} sélectionné(e) :',
+  },
+  nodeDefFile: {
+    errorLoadingPreview: "Erreur lors du chargement de l'aperçu",
+    fileUuid: 'UUID du fichier',
+    fileName: 'Nom du fichier',
+    locationInformationNotFound: 'Informations de localisation introuvables dans le fichier',
+  },
+  nodeDefGeo: {
+    confirmDelete: 'Supprimer cette valeur Géospatiale ?',
+    geoJSON: 'GeoJSON',
+    invalidGeoJsonFileUploaded: 'Fichier GeoJSON invalide téléversé',
+  },
+  nodeDefsTranslation: {
+    apply: 'Appliquer les traductions',
+    applySuccess: 'Traductions appliquées avec succès',
+    aiSuggestion: 'IA',
+    current: 'Actuel',
+    custom: 'Personnalisé',
+    defaultDescription: 'Description par défaut',
+    defaultLabel: 'Étiquette par défaut',
+    failed_one: "L'IA n'a pas pu produire {{count}} traduction ; elle n'a pas de suggestion de l'IA.",
+    failed_other: "L'IA n'a pas pu produire {{count}} traductions ; elles n'ont pas de suggestion de l'IA.",
+    notDone_one:
+      "L'exécution a été arrêtée avant de demander {{count}} traduction ; elle n'a pas de suggestion de l'IA.",
+    notDone_other:
+      "L'exécution a été arrêtée avant de demander {{count}} traductions ; elles n'ont pas de suggestion de l'IA.",
+    path: 'Chemin',
+    showDescriptions: 'Afficher les descriptions',
+    title: 'Traduire les étiquettes des définitions de nœuds',
+  },
+  nodeDefsTreeSelectMode: {
+    allNodeDefs: 'Tous les nœuds',
+    onlyPages: 'Uniquement les pages',
   },
   nodeDefTaxon: {
     code: '$t(common.code)',
@@ -151,35 +182,9 @@ Dans Arena Mobile :
 - **Désactivé** : tous les noms vernaculaires d'un taxon sont regroupés et affichés avec le taxon (combinés dans une seule entrée). En conséquence, la liste de saisie automatique contient moins d'éléments.`,
     visibleFields: 'Champs visibles',
   },
-  nodeDefFile: {
-    errorLoadingPreview: "Erreur lors du chargement de l'aperçu",
-    fileUuid: 'UUID du fichier',
-    fileName: 'Nom du fichier',
-    locationInformationNotFound: 'Informations de localisation introuvables dans le fichier',
-  },
-  nodeDefsTreeSelectMode: {
-    allNodeDefs: 'Tous les nœuds',
-    onlyPages: 'Uniquement les pages',
-  },
-  step: {
-    entry: 'Saisie',
-    cleansing: 'Nettoyage',
-    analysis: 'Analyse',
-  },
-  cloneFromAnotherSurvey: {
-    title: 'Cloner un nœud depuis un autre formulaire',
-    expandToLoadNodes: 'Développer pour charger les nœuds',
-    loadingSurveyNodes: 'Chargement des nœuds du formulaire...',
-    errorLoadingSurveyNodes: 'Erreur lors du chargement des nœuds du formulaire',
-    noNodesAvailable: 'Aucun nœud disponible',
-    loadingSurveys: 'Chargement des formulaires...',
-    noSurveysAvailable: 'Aucun formulaire disponible',
-    sourceNode: 'Nœud source',
-    targetEntityCurrentSurvey: 'Entité cible (formulaire actuel)',
-  },
-  confirmNodeDelete: 'Êtes-vous sûr(e) de vouloir supprimer ce {{nodeDefType}} ({{nodeDefLabel}}) ?',
-  downloadPrintableDocument: 'Télécharger le document imprimable (Word)',
-  downloadPrintableDocumentPdf: 'Télécharger le document imprimable (PDF)',
+  pageComplete: 'Complète',
+  pagesValidationProgress: '{{valid}}/{{total}} pages valides ({{percent}} %)',
+  pathCopiedToClipboard: 'Chemin copié dans le presse-papiers',
   printableExport: {
     title: 'Exporter le document imprimable',
     exportDocument: 'Exporter le document',
@@ -205,26 +210,21 @@ Dans Arena Mobile :
     },
     download: 'Télécharger',
   },
-  exportLabels_csv: 'Exporter les étiquettes (CSV)',
-  exportLabels_xlsx: 'Exporter les étiquettes (Excel)',
-  importLabels: 'Importer les étiquettes depuis Excel ou CSV',
-  aiTranslateLabels: 'IA : Traduire les étiquettes',
-  nodeDefsTranslation: {
-    apply: 'Appliquer les traductions',
-    applySuccess: 'Traductions appliquées avec succès',
-    aiSuggestion: 'IA',
-    current: 'Actuel',
-    custom: 'Personnalisé',
-    defaultDescription: 'Description par défaut',
-    defaultLabel: 'Étiquette par défaut',
-    failed_one: "L'IA n'a pas pu produire {{count}} traduction ; elle n'a pas de suggestion de l'IA.",
-    failed_other: "L'IA n'a pas pu produire {{count}} traductions ; elles n'ont pas de suggestion de l'IA.",
-    notDone_one:
-      "L'exécution a été arrêtée avant de demander {{count}} traduction ; elle n'a pas de suggestion de l'IA.",
-    notDone_other:
-      "L'exécution a été arrêtée avant de demander {{count}} traductions ; elles n'ont pas de suggestion de l'IA.",
-    path: 'Chemin',
-    showDescriptions: 'Afficher les descriptions',
-    title: 'Traduire les étiquettes des définitions de nœuds',
+  schemaSummary_csv: 'Résumé du schéma (CSV)',
+  schemaSummary_xlsx: 'Résumé du schéma (Excel)',
+  schemaSummaryAiDescriptions_csv: 'Résumé du schéma + descriptions IA (CSV)',
+  schemaSummaryAiDescriptions_xlsx: 'Résumé du schéma + descriptions IA (Excel)',
+  schemaSummaryAiDescriptionsFailed_one:
+    "La description IA n'a pas pu être générée pour {{count}} champ ; elle reste vide.",
+  schemaSummaryAiDescriptionsFailed_other:
+    "Les descriptions IA n'ont pas pu être générées pour {{count}} champs ; elles restent vides.",
+  schemaSummaryAiDescriptionsNotDone_one: `La description IA n'a pas été générée pour {{count}} champ car l'exécution a été arrêtée ; elle reste vide.`,
+  schemaSummaryAiDescriptionsNotDone_other: `Les descriptions IA n'ont pas été générées pour {{count}} champs car l'exécution a été arrêtée ; elles restent vides.`,
+  showPages: 'Afficher les pages',
+  step: {
+    entry: 'Saisie',
+    cleansing: 'Nettoyage',
+    analysis: 'Analyse',
   },
+  subPage: 'Sous-page',
 }

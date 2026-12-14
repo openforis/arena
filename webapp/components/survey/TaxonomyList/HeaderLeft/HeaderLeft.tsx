@@ -60,7 +60,7 @@ const HeaderLeft = (props: HeaderLeftProps) => {
 
       <Button
         iconName="copy"
-        label="taxonomy.cloneFromAnotherSurvey.title"
+        label="taxonomy:cloneFromAnotherSurvey.title"
         onClick={openCloneFromSurveyDialog}
         size="small"
         variant="text"

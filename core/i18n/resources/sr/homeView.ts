@@ -1,4 +1,17 @@
 export default {
+  collectImportReport: {
+    excludeResolvedItems: 'Isključi riješene stavke',
+    expression: 'Izraz',
+    resolved: 'Riješeno',
+    exprType: {
+      applicable: '$t(nodeDefEdit:advancedProps.relevantIf)',
+      codeParent: 'Nadređena šifra',
+      defaultValue: 'Podrazumijevana vrijednost',
+      requiredIf: 'Obavezno ako',
+      validationRule: 'Pravilo validacije',
+    },
+    title: 'Izvještaj o uvozu iz Collect',
+  },
   dashboard: {
     activeSurveyNotSelected: `<title>Aktivno istraživanje nije izabrano</title>
       <p><label>Izaberite jedno sa liste</label><linkToSurveys>Lista istraživanja</linkToSurveys> ili <linkToNewSurvey>Kreirajte novo</linkToNewSurvey></p>`,
@@ -80,10 +93,36 @@ export default {
     selectUsers: 'Izaberite korisnike...',
     noRecordsAddedInSelectedPeriod: 'Nema zapisa dodatih u izabranom periodu',
   },
-  surveyDeleted: 'Istraživanje {{surveyName}} je obrisano',
+  deleteSurveyDialog: {
+    confirmDelete: 'Da li ste sigurni da želite da obrišete ovo istraživanje?',
+    deleteWarning: `Brisanjem istraživanja **{{surveyName}}** biće obrisani svi njegovi podaci.\n\n
+
+$t(common.cantUndoWarning)`,
+    confirmName: 'Unesite naziv ovog istraživanja da potvrdite:',
+  },
   landing: {
     openDashboard: 'Otvori kontrolnu tablu',
   },
+  languagesEditor: {
+    languages: 'Jezik(ci)',
+  },
+  recordsSummary: {
+    recordsAddedInTheLast: 'Zapisi dodati u posljednjih:',
+    fromToPeriod: 'od {{from}} do {{to}}',
+    record: '{{count}} zapis',
+    record_few: '{{count}} zapisa',
+    record_other: '{{count}} zapisa',
+    week: '{{count}} sedmica',
+    week_few: '{{count}} sedmice',
+    week_other: '{{count}} sedmica',
+    month: '{{count}} mjesec',
+    month_few: '{{count}} mjeseca',
+    month_other: '{{count}} mjeseci',
+    year: '{{count}} godina',
+    year_few: '{{count}} godine',
+    year_other: '{{count}} godina',
+  },
+  surveyDeleted: 'Istraživanje {{surveyName}} je obrisano',
   surveyInfo: {
     basic: 'Osnovne informacije',
     branding: {
@@ -245,44 +284,8 @@ Ta svojstva se mogu koristiti u podrazumijevanim vrijednostima, pravilima valida
 Npr.: *userProp('property_name') == 'some_value'*`,
     },
   },
-  deleteSurveyDialog: {
-    confirmDelete: 'Da li ste sigurni da želite da obrišete ovo istraživanje?',
-    deleteWarning: `Brisanjem istraživanja **{{surveyName}}** biće obrisani svi njegovi podaci.\n\n
-
-$t(common.cantUndoWarning)`,
-    confirmName: 'Unesite naziv ovog istraživanja da potvrdite:',
-  },
   surveyList: {
     active: '$t(common.active)',
     activate: 'Aktiviraj',
-  },
-  collectImportReport: {
-    excludeResolvedItems: 'Isključi riješene stavke',
-    expression: 'Izraz',
-    resolved: 'Riješeno',
-    exprType: {
-      applicable: '$t(nodeDefEdit:advancedProps.relevantIf)',
-      codeParent: 'Nadređena šifra',
-      defaultValue: 'Podrazumijevana vrijednost',
-      requiredIf: 'Obavezno ako',
-      validationRule: 'Pravilo validacije',
-    },
-    title: 'Izvještaj o uvozu iz Collect',
-  },
-  recordsSummary: {
-    recordsAddedInTheLast: 'Zapisi dodati u posljednjih:',
-    fromToPeriod: 'od {{from}} do {{to}}',
-    record: '{{count}} zapis',
-    record_few: '{{count}} zapisa',
-    record_other: '{{count}} zapisa',
-    week: '{{count}} sedmica',
-    week_few: '{{count}} sedmice',
-    week_other: '{{count}} sedmica',
-    month: '{{count}} mjesec',
-    month_few: '{{count}} mjeseca',
-    month_other: '{{count}} mjeseci',
-    year: '{{count}} godina',
-    year_few: '{{count}} godine',
-    year_other: '{{count}} godina',
   },
 }

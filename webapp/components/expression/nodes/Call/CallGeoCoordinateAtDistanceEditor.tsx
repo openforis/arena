@@ -53,7 +53,7 @@ export const CallGeoCoordinateAtDistanceEditor = (props: CallEditorProps) => {
 
   return (
     <div className="function-editor">
-      <FormItem label="expressionEditor.geoCoordinateAtDistanceEditor.coordinateAttributeOrigin">
+      <FormItem label="expressionEditor:geoCoordinateAtDistanceEditor.coordinateAttributeOrigin">
         <Identifier
           node={identifierParams[0]}
           onChange={onIdentifierParamChange(0)}
@@ -61,7 +61,7 @@ export const CallGeoCoordinateAtDistanceEditor = (props: CallEditorProps) => {
           variablesFilterFn={coordinateVarFilterFn}
         />
       </FormItem>
-      <FormItem label="expressionEditor.geoCoordinateAtDistanceEditor.distanceAttribute">
+      <FormItem label="expressionEditor:geoCoordinateAtDistanceEditor.distanceAttribute">
         <Identifier
           node={identifierParams[1]}
           onChange={onIdentifierParamChange(1)}
@@ -69,7 +69,7 @@ export const CallGeoCoordinateAtDistanceEditor = (props: CallEditorProps) => {
           variablesFilterFn={numericVarFilterFn}
         />
       </FormItem>
-      <FormItem label="expressionEditor.geoCoordinateAtDistanceEditor.bearingAttribute">
+      <FormItem label="expressionEditor:geoCoordinateAtDistanceEditor.bearingAttribute">
         <Identifier
           node={identifierParams[2]}
           onChange={onIdentifierParamChange(2)}

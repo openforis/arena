@@ -23,7 +23,9 @@ export const useCustomBaseMapMenuItems = (): ((close: CloseMenu) => ReactNode[])
     (close: CloseMenu): ReactNode[] => {
       if (baseMaps.length === 0) return []
       const selected = baseMaps.find((def) => def.key === selectedBaseLayerKey)
-      const items: ReactNode[] = [<MenuSectionHeader key="customHeader" labelKey="mapWorkspace.layers.groups.custom" />]
+      const items: ReactNode[] = [
+        <MenuSectionHeader key="customHeader" labelKey="map:mapWorkspace.layers.groups.custom" />,
+      ]
       for (const def of baseMaps) {
         items.push(
           <MenuRadioItem
@@ -43,7 +45,7 @@ export const useCustomBaseMapMenuItems = (): ((close: CloseMenu) => ReactNode[])
           <MenuActionItem
             key="removeCustomBaseMap"
             itemKey="removeCustomBaseMap"
-            labelKey="mapWorkspace.wms.removeSelectedBaseMap"
+            labelKey="map:mapWorkspace.wms.removeSelectedBaseMap"
             onClick={() => {
               close()
               void removeLayer(selected.custom)

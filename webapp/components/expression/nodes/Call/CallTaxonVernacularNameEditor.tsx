@@ -67,7 +67,7 @@ export const CallTaxonVernacularNameEditor = (props: CallEditorProps) => {
 
   return (
     <div className="function-editor">
-      <FormItem label="taxonomy.header">
+      <FormItem label="taxonomy:header">
         <TaxonomySelector
           onChange={(item) => {
             setState((statePrev) => ({
@@ -94,7 +94,7 @@ export const CallTaxonVernacularNameEditor = (props: CallEditorProps) => {
         />
       </FormItem>
 
-      <FormItem label="expressionEditor.var">
+      <FormItem label="expressionEditor:var">
         <Identifier disabled={!taxonomyUuid} node={identifier} onChange={onIdentifierChange} variables={variables} />
       </FormItem>
 

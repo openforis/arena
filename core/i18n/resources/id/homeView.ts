@@ -1,4 +1,17 @@
 export default {
+  collectImportReport: {
+    excludeResolvedItems: 'Kecualikan item yang sudah diselesaikan',
+    expression: 'Ekspresi',
+    resolved: 'Diselesaikan',
+    exprType: {
+      applicable: '$t(nodeDefEdit:advancedProps.relevantIf)',
+      codeParent: 'Kode induk',
+      defaultValue: 'Nilai bawaan',
+      requiredIf: 'Wajib jika',
+      validationRule: 'Aturan validasi',
+    },
+    title: 'Laporan Impor Collect',
+  },
   dashboard: {
     activeSurveyNotSelected: `<title>Survei aktif belum dipilih</title>
       <p><label>Silakan pilih salah satu dari</label><linkToSurveys>Daftar Survei</linkToSurveys> atau <linkToNewSurvey>Buat survei baru</linkToNewSurvey></p>`,
@@ -80,10 +93,32 @@ export default {
     selectUsers: 'Pilih pengguna...',
     noRecordsAddedInSelectedPeriod: 'Tidak ada catatan yang ditambahkan dalam periode terpilih',
   },
-  surveyDeleted: 'Survei {{surveyName}} telah dihapus',
+  deleteSurveyDialog: {
+    confirmDelete: 'Apakah Anda yakin ingin menghapus survei ini?',
+    deleteWarning: `Menghapus survei **{{surveyName}}** akan menghapus semua datanya.\n\n
+
+$t(common.cantUndoWarning)`,
+    confirmName: 'Masukkan nama survei ini untuk mengonfirmasi:',
+  },
   landing: {
     openDashboard: 'Buka dasbor',
   },
+  languagesEditor: {
+    languages: 'Bahasa',
+  },
+  recordsSummary: {
+    recordsAddedInTheLast: 'Catatan yang ditambahkan dalam:',
+    fromToPeriod: 'dari {{from}} hingga {{to}}',
+    record: '{{count}} Catatan',
+    record_other: '{{count}} Catatan',
+    week: '{{count}} Minggu',
+    week_other: '{{count}} Minggu',
+    month: '{{count}} Bulan',
+    month_other: '{{count}} Bulan',
+    year: '{{count}} Tahun',
+    year_other: '{{count}} Tahun',
+  },
+  surveyDeleted: 'Survei {{surveyName}} telah dihapus',
   surveyInfo: {
     basic: 'Info dasar',
     branding: {
@@ -244,40 +279,8 @@ Properti tersebut dapat digunakan dalam nilai bawaan, aturan validasi, dan ekspr
 Mis.: *userProp('property_name') == 'some_value'*`,
     },
   },
-  deleteSurveyDialog: {
-    confirmDelete: 'Apakah Anda yakin ingin menghapus survei ini?',
-    deleteWarning: `Menghapus survei **{{surveyName}}** akan menghapus semua datanya.\n\n
-
-$t(common.cantUndoWarning)`,
-    confirmName: 'Masukkan nama survei ini untuk mengonfirmasi:',
-  },
   surveyList: {
     active: '$t(common.active)',
     activate: 'Aktifkan',
-  },
-  collectImportReport: {
-    excludeResolvedItems: 'Kecualikan item yang sudah diselesaikan',
-    expression: 'Ekspresi',
-    resolved: 'Diselesaikan',
-    exprType: {
-      applicable: '$t(nodeDefEdit:advancedProps.relevantIf)',
-      codeParent: 'Kode induk',
-      defaultValue: 'Nilai bawaan',
-      requiredIf: 'Wajib jika',
-      validationRule: 'Aturan validasi',
-    },
-    title: 'Laporan Impor Collect',
-  },
-  recordsSummary: {
-    recordsAddedInTheLast: 'Catatan yang ditambahkan dalam:',
-    fromToPeriod: 'dari {{from}} hingga {{to}}',
-    record: '{{count}} Catatan',
-    record_other: '{{count}} Catatan',
-    week: '{{count}} Minggu',
-    week_other: '{{count}} Minggu',
-    month: '{{count}} Bulan',
-    month_other: '{{count}} Bulan',
-    year: '{{count}} Tahun',
-    year_other: '{{count}} Tahun',
   },
 }

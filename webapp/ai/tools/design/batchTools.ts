@@ -23,7 +23,7 @@ import { getSurveyLanguages } from './missingTexts'
 import { proposeChangeSet } from './proposeChangeSet'
 import { requireNodeDefByName, requireSurvey } from './surveyLookup'
 
-const KEYS = 'aiAssistant.missingTextsBatch'
+const KEYS = 'aiAssistant:missingTextsBatch'
 
 const langSchema = z.string().min(2).max(10).describe('The survey language to translate into')
 

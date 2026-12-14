@@ -12,33 +12,21 @@ export default {
 
 パスワード再設定リンクをクリップボードにコピーしますか？`,
   editSurveyUserExtraPropsForUser: 'ユーザー「{{userName}}」の調査ユーザー追加プロパティを編集',
-  inviteUser: '招待',
+  filterPlaceholder: '名前またはメールアドレスで絞り込み',
   invitationExpiredClickToSendAgainTheInvitation: '招待の有効期限が切れています：クリックして招待を再送信',
   invitationLinkCopiedToClipboard: '招待リンクをクリップボードにコピーしました',
   invitedBy: '招待者',
   invitedDate: '招待日',
+  inviteUser: '招待',
   lastLogin: '最終ログイン',
   moreThan30DaysAgo: '30日以上前',
   notAcceptedYet: '招待はまだ承認されていません',
-  passwordResetLinkCopiedToClipboard: 'パスワード再設定リンクをクリップボードにコピーしました',
   passwordResetLink: 'パスワード再設定リンク',
-  registered: '登録済み',
-  registrationCompleted: '登録完了',
-  signInMethods: {
-    title: 'サインイン方法',
-    password: 'パスワード',
-    passwordSet: '設定済み',
-    passwordNotSet: '未設定：外部プロバイダーでサインイン',
-    setPassword: 'パスワードを設定',
-    linkWith: '{{provider}}を連携',
-    unlink: '連携解除',
-    lastUsed: '最終使用 {{date}}',
-    lastMethodHint: '最後のサインイン方法を解除する前に、パスワードを設定するか別のプロバイダーを連携してください。',
-    unlinkConfirm: '{{provider}}の連携を解除しますか？このアカウントへのサインインに使用できなくなります。',
-    unlinkLastMethodConfirm:
-      '{{provider}}の連携を解除しますか？これはこのユーザーの最後のサインイン方法です。「パスワードをお忘れですか？」でのみ再びアクセスできます。',
-    linked: 'プロバイダーをアカウントに連携しました。',
-    unlinked: 'プロバイダーの連携を解除しました。',
+  passwordResetLinkCopiedToClipboard: 'パスワード再設定リンクをクリップボードにコピーしました',
+  prefs: {
+    title: '通知設定',
+    notifyOnUserAccessRequest: '新規ユーザーのアクセス申請',
+    notifyOnUserSelfRegistration: '新しいユーザーのセルフ登録',
   },
   profile: {
     sectionsNav: 'プロフィールのセクション',
@@ -71,6 +59,10 @@ export default {
       activityDescription: 'アカウントが使用された場所と日時: 開いているセッションと過去 90 日間のサインイン。',
     },
   },
+  registered: '登録済み',
+  registrationCompleted: '登録完了',
+  roleInCurrentSurvey: '現在の調査での役割',
+  roleInSurvey: '調査での役割',
   signInActivity: {
     sessions: '開いているセッション ({{count}})',
     signIns: '最近のサインイン ({{count}})',
@@ -86,25 +78,46 @@ export default {
     retentionInfo: 'サインインは 90 日間保存されます。国は IP アドレスから推定されます。',
     ipGeolocationCredit: 'IP ジオロケーション: DB-IP',
   },
-  prefs: {
-    title: '通知設定',
-    notifyOnUserAccessRequest: '新規ユーザーのアクセス申請',
-    notifyOnUserSelfRegistration: '新しいユーザーのセルフ登録',
+  signInMethods: {
+    title: 'サインイン方法',
+    password: 'パスワード',
+    passwordSet: '設定済み',
+    passwordNotSet: '未設定：外部プロバイダーでサインイン',
+    setPassword: 'パスワードを設定',
+    linkWith: '{{provider}}を連携',
+    unlink: '連携解除',
+    lastUsed: '最終使用 {{date}}',
+    lastMethodHint: '最後のサインイン方法を解除する前に、パスワードを設定するか別のプロバイダーを連携してください。',
+    unlinkConfirm: '{{provider}}の連携を解除しますか？このアカウントへのサインインに使用できなくなります。',
+    unlinkLastMethodConfirm:
+      '{{provider}}の連携を解除しますか？これはこのユーザーの最後のサインイン方法です。「パスワードをお忘れですか？」でのみ再びアクセスできます。',
+    linked: 'プロバイダーをアカウントに連携しました。',
+    unlinked: 'プロバイダーの連携を解除しました。',
   },
-  roleInCurrentSurvey: '現在の調査での役割',
-  roleInSurvey: '調査での役割',
-  filterPlaceholder: '名前またはメールアドレスで絞り込み',
-  surveyName: '調査名',
   surveyExtraProp: {
     label: '調査追加プロパティ',
     label_other: '調査追加プロパティ',
   },
+  surveyName: '調査名',
   surveysDraft: '調査（下書き）',
   surveysPublished: '調査（公開済み）',
-  userRemovedFromSurveyGoToSurveysRequired: `この調査から削除されました。
-「調査一覧へ」を押して調査一覧を開いてください。`,
-  userRoleUpdatedRefreshRequired: `この調査でのあなたの役割が更新されました。
-$t(common.pressRefreshToReloadPage)`,
+  updateUserConfirmation: 'ユーザー{{name}}を更新しました',
+  user: {
+    mapApiKeys: {
+      title: '地図APIキー',
+      mapProviders: {
+        planet: 'Planet',
+      },
+      keyIsCorrect: 'このAPIキーは有効です',
+      keyIsNotCorrect: 'このAPIキーは無効です',
+    },
+    title: '敬称',
+    titleValues: {
+      mr: 'Mr',
+      ms: 'Ms',
+      preferNotToSay: '回答しない',
+    },
+  },
   userGroup: {
     new: '新規グループ',
     edit: 'グループを編集',
@@ -143,9 +156,139 @@ $t(common.pressRefreshToReloadPage)`,
     readableGroupsInfo:
       'このグループのメンバーは、選択したグループの記録を閲覧、エクスポート、ダウンロード（Arena Mobileでも）できますが、編集はできません',
   },
-  updateUserConfirmation: 'ユーザー{{name}}を更新しました',
+  userInviteView: {
+    confirmInviteSystemAdmin: 'ユーザー{{email}}をシステム管理者として招待しますか？',
+    confirmInviteSystemAdmin_other: 'ユーザー{{email}}をシステム管理者として招待しますか？',
+    emailSentConfirmationWithSkippedEmails: `$t(common.emailSentConfirmation)
+
+    $t(usersView:userInviteView.skippedEmailsNotice)`,
+    skippedEmailsNotice: `{{skppedEmailsCount}}件のアドレスをスキップしました（既にこの調査に招待済みです）：{{skippedEmails}}`,
+    invalidEmailsWarning: `メールアドレス{{emails}}に到達できませんでした。存在しない可能性があります。以下のリストに残していますので、修正するか削除してから再度招待してください。`,
+    invalidEmailsWarning_other: `メールアドレス{{emails}}に到達できませんでした。存在しない可能性があります。以下のリストに残していますので、修正または削除してから再度招待してください。`,
+    groupPermissions: {
+      label: '権限',
+      systemAdmin: `
+        <li>すべてのシステムアクセス権限</li>`,
+      surveyManager: `
+        <li>調査：
+          <ul>
+            <li>作成</li>
+            <li>複製</li>
+            <li>自分の調査を編集</li>
+            <li>自分の調査を削除</li>
+          </ul>
+        </li>
+        <li>ユーザー：
+          <ul>
+            <li>自分の調査にユーザーを招待</li>
+          </ul>
+        </li>
+        $t(usersView:userInviteView.groupPermissions.dataAnalyst)`,
+      surveyAdmin: `
+        <li>調査：
+          <ul>
+            <li>複製</li>
+            <li>自分の調査を編集</li>
+            <li>自分の調査を削除</li>
+          </ul>
+        </li>
+        <li>ユーザー：
+          <ul>
+            <li>自分の調査にユーザーを招待</li>
+          </ul>
+        </li>
+        $t(usersView:userInviteView.groupPermissions.dataAnalyst)`,
+      surveyEditor: `
+        <li>調査：
+          <ul>
+            <li>自分の調査を編集</li>
+          </ul>
+        </li>
+        $t(usersView:userInviteView.groupPermissions.dataAnalyst)`,
+      dataAnalyst: `
+        <li>データ：
+          <ul>
+            $t(usersView:userInviteView.groupPermissions.dataCleanserData)
+            <li>地図ツールへのアクセス</li>
+          </ul>
+        </li>
+        <li>分析：
+          <ul>
+            <li>すべてのツールへのフルアクセス権限</li>
+          </ul>
+        </li>`,
+      dataCleanser: `
+        <li>データ：
+          <ul>
+            $t(usersView:userInviteView.groupPermissions.dataCleanserData)
+          </ul>
+        </li>`,
+      dataCleanserData: `
+        $t(usersView:userInviteView.groupPermissions.dataEditorData)
+        <li>データ検証ツールへのアクセス</li>
+        <li>記録を「分析」フェーズへ提出</li>`,
+      dataEditor: `
+        <li>データ：
+          <ul>$t(usersView:userInviteView.groupPermissions.dataEditorData)</ul>
+        </li>`,
+      dataEditorData: `
+        <li>新規記録の追加（自分の調査）</li>
+        <li>既存記録の編集（自分の調査）</li>
+        <li>記録を「クレンジング」フェーズへ提出</li>`,
+      surveyGuest: `
+        <li>データ：
+          <ul>
+            <li>記録の閲覧（自分の調査）、編集は不可</li>
+          </ul>
+        </li>`,
+    },
+    messageOptional: 'メッセージ（任意）',
+    messageInfo: `このメッセージはユーザーに送信されるメールに表示されます。
+プレーンテキストまたはMarkdown記法（https://www.markdownguide.org）が使用できます。`,
+    sendInvitation: '招待を送信',
+    surveyNotPublishedWarning: `**警告**：調査は公開されていません。
+      ユーザーを招待できるのは***$t(auth:authGroups.systemAdmin.label)***と***$t(auth:authGroups.surveyAdmin.label)***の役割のみです。
+      それ以外の役割でユーザーを招待したい場合は、先に調査を公開してください。`,
+    typeEmail: 'メールアドレスを入力し、追加ボタンを押してください',
+  },
   userNotInvitedToAnySurvey: `このユーザーはどの調査にも招待されていません`,
-  userSurveys: 'ユーザーの調査',
+  userPasswordChangeView: {
+    changingPasswordForUser: 'パスワードを変更するユーザー：{{user}}',
+    oldPassword: '現在のパスワード',
+    newPassword: '新しいパスワード',
+    confirmPassword: '新しいパスワード（確認）',
+    changePassword: 'パスワードを変更',
+    passwordChangedSuccessfully: 'パスワードを変更しました！',
+    notAuthorizedToChangePasswordOfAnotherUser: '他のユーザーのパスワードを変更する権限がありません',
+  },
+  userRemovedFromSurveyGoToSurveysRequired: `この調査から削除されました。
+「調査一覧へ」を押して調査一覧を開いてください。`,
+  userRoleUpdatedRefreshRequired: `この調査でのあなたの役割が更新されました。
+$t(common.pressRefreshToReloadPage)`,
+  usersAccessRequestView: {
+    status: {
+      ACCEPTED: '承認済み',
+      CREATED: '保留中',
+      SELF_REGISTERED: 'セルフ登録',
+    },
+    acceptedBy: '承認者',
+    dateAccepted: '承認日',
+    createdSurvey: '作成された調査',
+    registrationComplete: '登録完了',
+    acceptRequest: {
+      accept: '承認',
+      acceptRequestAndCreateSurvey: '申請を承認して調査を作成',
+      confirmAcceptRequestAndCreateSurvey:
+        '**{{email}}**のアクセス申請を**{{role}}**として承認し、新しい調査**{{surveyName}}**を作成しますか？',
+      error: 'アクセス申請の承認中にエラーが発生しました：{{error}}',
+      requestAcceptedSuccessfully: 'アクセス申請を承認しました。$t(common.emailSentConfirmation)',
+      surveyLabelInitial: '（必要に応じて調査名とラベルを変更してください）',
+      surveyName: '調査名',
+      newSurvey: '新しい調査',
+      requestDetails: 'リクエストの詳細',
+      template: 'テンプレート',
+    },
+  },
   usersBackup: {
     menu: 'バックアップ / 復元',
     backup: 'ユーザーのバックアップ',
@@ -211,5 +354,28 @@ $t(common.pressRefreshToReloadPage)`,
     },
     surveysNotFound: '見つからない調査（ロールは無視されました）：{{names}}',
     userGroupsNotFound: '見つからないユーザーグループ（メンバーシップは無視されました）：{{names}}',
+  },
+  userSurveys: 'ユーザーの調査',
+  userView: {
+    scale: '拡大縮小',
+    rotate: '回転',
+    dragAndDrop: '上に画像をドロップするか、',
+    upload: 'アップロード',
+    remove: 'プロフィール画像を削除しますか？',
+    sendNewInvitation: '招待を再送信',
+    removeFromSurvey: '調査から削除',
+    confirmRemove: '{{user}}の調査{{survey}}へのアクセスを取り消してもよろしいですか？',
+    removeUserConfirmation: 'ユーザー{{user}}を調査{{survey}}から削除しました',
+    maxSurveysUserCanCreate: 'ユーザーが作成できる調査の最大数',
+    preferredUILanguage: {
+      label: '優先ユーザー画面言語',
+      auto: '自動検出（{{detectedLanguage}}）',
+    },
+    newPassword: 'パスワード',
+    confirmPassword: 'パスワード（確認）',
+    manageTwoFactorDevices: {
+      label: '2FA（二段階認証）を管理',
+      title: '二要素認証デバイスの管理',
+    },
   },
 }
