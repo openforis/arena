@@ -18,7 +18,7 @@ export const useOnDoneClick = ({ setState }) => {
       if (State.isCategoryEmpty(statePrev)) {
         dispatch(
           DialogConfirmActions.showDialogConfirm({
-            key: 'categories:categoryEdit.confirmDeleteEmptyCategory',
+            key: 'category:categoryEdit.confirmDeleteEmptyCategory',
             onOk: performDone,
           })
         )

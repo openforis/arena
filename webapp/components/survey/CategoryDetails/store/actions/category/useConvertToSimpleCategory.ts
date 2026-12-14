@@ -13,7 +13,7 @@ export const useConvertToSimpleCategory = ({ setState }) => {
   return useCallback(() => {
     dispatch(
       DialogConfirmActions.showDialogConfirm({
-        key: 'categories:categoryEdit.convertToSimpleCategory.confirmMessage',
+        key: 'category:categoryEdit.convertToSimpleCategory.confirmMessage',
         onOk: () => {
           updateCategoryProp({ key: Category.keysProps.reportingData, value: false })
         },

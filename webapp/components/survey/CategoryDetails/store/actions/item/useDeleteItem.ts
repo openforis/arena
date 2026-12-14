@@ -41,8 +41,8 @@ export const useDeleteItem = ({ setState }) => {
   return useCallback(
     ({ category, level, item, leaf }) => {
       const messageKeyConfirm = leaf
-        ? 'categories:categoryEdit.confirmDeleteItem'
-        : 'categories:categoryEdit.confirmDeleteItemWithChildren'
+        ? 'category:categoryEdit.confirmDeleteItem'
+        : 'category:categoryEdit.confirmDeleteItemWithChildren'
 
       dispatch(
         DialogConfirmActions.showDialogConfirm({

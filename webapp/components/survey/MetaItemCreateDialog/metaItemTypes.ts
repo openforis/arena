@@ -31,12 +31,12 @@ type MetaItemConfig = {
 
 export const metaItemConfigByType: Record<MetaItemType, MetaItemConfig> = {
   [metaItemTypes.category]: {
-    createDialogTitle: 'categories:categoryEdit.createCategory.dialogTitle',
-    nameLabel: 'categories:categoryEdit.categoryName',
+    createDialogTitle: 'category:categoryEdit.createCategory.dialogTitle',
+    nameLabel: 'category:categoryEdit.categoryName',
     getItems: Survey.getCategoriesArray,
     getName: Category.getName,
     duplicateErrorKey: Validation.messageKeys.categoryImport.nameDuplicate,
-    nameDuplicateNotSavedKey: 'categories:categoryEdit.nameDuplicateNotSaved',
+    nameDuplicateNotSavedKey: 'category:categoryEdit.nameDuplicateNotSaved',
   },
   [metaItemTypes.taxonomy]: {
     createDialogTitle: 'taxonomy:createTaxonomy.dialogTitle',

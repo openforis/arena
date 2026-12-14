@@ -6,7 +6,7 @@ import analysis from './analysis'
 import appErrors from './appErrors'
 import auth from './auth'
 import authProvidersView from './authProvidersView'
-import categories from './categories'
+import category from './category'
 import common from './common'
 import dataExportView from './dataExportView'
 import dataImportView from './dataImportView'
@@ -44,7 +44,7 @@ export default {
   appErrors,
   auth,
   authProvidersView,
-  categories,
+  category,
   common,
   dataExportView,
   dataImportView,

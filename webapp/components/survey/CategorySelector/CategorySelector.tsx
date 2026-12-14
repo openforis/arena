@@ -175,7 +175,7 @@ export const CategorySelector = (props: CategorySelectorProps) => {
         <PanelRight
           width="100vw"
           onClose={onCategoryEditPanelClose}
-          header={i18n.t('categories:categoryEdit.header')}
+          header={i18n.t('category:categoryEdit.header')}
           showFooter
         >
           <CategoryDetails

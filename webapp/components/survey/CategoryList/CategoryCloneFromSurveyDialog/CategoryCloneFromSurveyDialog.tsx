@@ -96,15 +96,15 @@ export const CategoryCloneFromSurveyDialog = (props: CategoryCloneFromSurveyDial
   }, [duplicateCheck, notifyError, onConfirm, sourceCategory, sourceSurvey])
 
   const sourceSurveyDropdownPlaceholder = useMemo(() => {
-    if (surveysLoading) return i18n.t('categories:categoryList.cloneFromAnotherSurvey.loadingSurveys')
-    if (surveys.length === 0) return i18n.t('categories:categoryList.cloneFromAnotherSurvey.noSurveysAvailable')
+    if (surveysLoading) return i18n.t('category:categoryList.cloneFromAnotherSurvey.loadingSurveys')
+    if (surveys.length === 0) return i18n.t('category:categoryList.cloneFromAnotherSurvey.noSurveysAvailable')
     return i18n.t('common.selectOne')
   }, [surveysLoading, surveys, i18n])
 
   const categoryDropdownPlaceholder = useMemo(() => {
-    if (!sourceSurvey) return i18n.t('categories:categoryList.cloneFromAnotherSurvey.selectSurveyFirst')
-    if (categoriesLoading) return i18n.t('categories:categoryList.cloneFromAnotherSurvey.loadingCategories')
-    if (categories?.length === 0) return i18n.t('categories:categoryList.cloneFromAnotherSurvey.noCategoriesAvailable')
+    if (!sourceSurvey) return i18n.t('category:categoryList.cloneFromAnotherSurvey.selectSurveyFirst')
+    if (categoriesLoading) return i18n.t('category:categoryList.cloneFromAnotherSurvey.loadingCategories')
+    if (categories?.length === 0) return i18n.t('category:categoryList.cloneFromAnotherSurvey.noCategoriesAvailable')
     return undefined
   }, [categories, categoriesLoading, i18n, sourceSurvey])
 
@@ -115,10 +115,10 @@ export const CategoryCloneFromSurveyDialog = (props: CategoryCloneFromSurveyDial
       className="category-list__category-clone-from-survey-dialog clone-from-survey-dialog"
       onClose={onClose}
       showCloseButton
-      title="categories:categoryList.cloneFromAnotherSurvey.title"
+      title="category:categoryList.cloneFromAnotherSurvey.title"
     >
       <ModalBody>
-        <FormItem label="categories:categoryList.cloneFromAnotherSurvey.sourceSurvey">
+        <FormItem label="category:categoryList.cloneFromAnotherSurvey.sourceSurvey">
           <Dropdown
             items={surveys}
             itemLabel={surveyInfoToLabel}
@@ -130,7 +130,7 @@ export const CategoryCloneFromSurveyDialog = (props: CategoryCloneFromSurveyDial
           />
         </FormItem>
 
-        <FormItem label="categories:categoryList.cloneFromAnotherSurvey.sourceCategory">
+        <FormItem label="category:categoryList.cloneFromAnotherSurvey.sourceCategory">
           <Dropdown
             disabled={!sourceSurvey}
             items={categories ?? []}

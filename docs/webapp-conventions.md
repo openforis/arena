@@ -117,7 +117,7 @@ export const JobsHeader = ({ onRefresh, highlighted = false }: Props) => {
 - The default `common` namespace (`common.ts`) holds only generic texts: shared labels (`common.*`), app menus
   (`appModules.*`, `header.*`, `sidebar.*`), shared components (`dropzone`, `itemsTable`, `itemImages`,
   `importTemplate`, `extraProp`...) and the expression and record messages of `core`. Texts of a single area go in
-  that area's namespace: e.g. `analysis` (chain view), `map` (map view and workspace), `categories`, `taxonomy`,
+  that area's namespace: e.g. `analysis` (chain view), `map` (map view and workspace), `category`, `taxonomy`,
   `ai` (AI features), `aiAssistant`, `expressionEditor`, `surveysView`, `recordView`.
 - Only English is always loaded: the other languages are separate chunks, loaded the first time they are used, in
   the webapp (`webapp/store/system/i18n/i18nInstance.ts`, downloaded by the browser) and in the server

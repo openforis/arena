@@ -18,14 +18,14 @@ const getTypeLabel = ({
 }): { key: string; infoKey: string | null } | null => {
   if (isSamplingPointData) {
     return {
-      key: 'categories:categoryEdit.samplingPointDataCategoryType',
-      infoKey: hasLocationExtraProp ? 'categories:categoryEdit.samplingPointDataCategoryTypeInfo' : null,
+      key: 'category:categoryEdit.samplingPointDataCategoryType',
+      infoKey: hasLocationExtraProp ? 'category:categoryEdit.samplingPointDataCategoryTypeInfo' : null,
     }
   }
   if (hasLocationExtraProp) {
     return {
-      key: 'categories:categoryEdit.geoPackageCategory',
-      infoKey: 'categories:categoryEdit.geoPackageCategoryInfo',
+      key: 'category:categoryEdit.geoPackageCategory',
+      infoKey: 'category:categoryEdit.geoPackageCategoryInfo',
     }
   }
   return null
@@ -64,7 +64,7 @@ export const CategoryTypeInfo = (props: CategoryTypeInfoProps): React.ReactEleme
           checked
           className="reporting-data-checkbox"
           disabled={readOnly}
-          label="categories:categoryEdit.reportingData"
+          label="category:categoryEdit.reportingData"
           onChange={Actions.convertToSimpleCategory}
         />
       )}
@@ -77,7 +77,7 @@ export const CategoryTypeInfo = (props: CategoryTypeInfoProps): React.ReactEleme
       {isSamplingPointData && !hasLocationExtraProp && (
         <span className="category-type-warning">
           <AppIcon name="warning" size={14} />
-          {i18n.t('categories:categoryEdit.samplingPointDataCategoryLocationMissing')}
+          {i18n.t('category:categoryEdit.samplingPointDataCategoryLocationMissing')}
         </span>
       )}
     </>

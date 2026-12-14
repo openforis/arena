@@ -34,7 +34,7 @@ const _checkCanBeDeleted = ({ survey, categoryUuid, level, dispatch }) => {
   const nodeDefsCode = Survey.getNodeDefsByCategoryUuid(categoryUuid)(survey)
   const usedByNodeDefs = nodeDefsCode.some((def) => Survey.getNodeDefCategoryLevelIndex(def)(survey) >= levelIndex)
   if (usedByNodeDefs) {
-    dispatch(NotificationActions.notifyInfo({ key: 'categories:categoryEdit.cantBeDeletedLevel' }))
+    dispatch(NotificationActions.notifyInfo({ key: 'category:categoryEdit.cantBeDeletedLevel' }))
     return false
   }
   return true
@@ -50,7 +50,7 @@ export const useDeleteLevel = ({ setState }) => {
       if (_checkCanBeDeleted({ survey, categoryUuid, level, dispatch })) {
         dispatch(
           DialogConfirmActions.showDialogConfirm({
-            key: 'categories:categoryEdit.confirmDeleteLevel',
+            key: 'category:categoryEdit.confirmDeleteLevel',
             params: { levelName: CategoryLevel.getName(level) },
             onOk: () =>
               _deleteLevel({

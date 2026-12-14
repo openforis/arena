@@ -15,7 +15,7 @@ export const useConvertToReportingDataCategory = ({ setState }) => {
   return useCallback(({ categoryUuid, onCategoryUpdate }) => {
     dispatch(
       DialogConfirmActions.showDialogConfirm({
-        key: 'categories:categoryEdit.convertToReportingDataCategory.confirmMessage',
+        key: 'category:categoryEdit.convertToReportingDataCategory.confirmMessage',
         onOk: async () => {
           await API.convertToReportingDataCategory({ surveyId, categoryUuid })
           // reset state

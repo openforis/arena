@@ -15,7 +15,7 @@ export const useConvertGeoPackageCategoryToSimple = ({ setState }) => {
     (categoryUuid) => {
       dispatch(
         DialogConfirmActions.showDialogConfirm({
-          key: 'categories:categoryEdit.convertGeoPackageCategoryToSimple.confirmMessage',
+          key: 'category:categoryEdit.convertGeoPackageCategoryToSimple.confirmMessage',
           onOk: async () => {
             // unlock the 'location' extra prop rather than deleting it, to avoid losing the location
             // value stored on every item; the user can delete it manually afterwards if they want to

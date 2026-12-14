@@ -128,7 +128,7 @@ Den Elementen wird die Zusatzeigenschaft „${locationItemExtraDefName}“ hinzu
         '{{count}} Bilddateien in der ZIP-Datei gefunden: die Bilder der Elemente werden durch die der Datei ersetzt (Elemente mit leeren Bildspalten haben keine Bilder).',
       imagesInfoNoColumns: 'Die ZIP-Datei hat keine Bildspalten: die Bilder der Elemente bleiben erhalten.',
       columns: 'Spalte',
-      columnTypeSummary: 'Ebene {{level}} $t(categories:categoryEdit.importSummary.columnType.{{type}})',
+      columnTypeSummary: 'Ebene {{level}} $t(category:categoryEdit.importSummary.columnType.{{type}})',
       columnTypeExtra: '$t(extraProp.label)',
       columnTypeDescription: 'Beschreibung ({{language}})',
       columnTypeLabel: 'Bezeichnung ({{language}})',
