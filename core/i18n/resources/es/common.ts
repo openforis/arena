@@ -1105,6 +1105,20 @@ $t(common.appNameFull)
   languagesEditor: {
     languages: 'Idioma(s)',
   },
+  importTemplate: {
+    download: 'Descargar',
+    fileFormat: 'Formato de archivo',
+    fileFormatInfo:
+      'Formato de la tabla de la plantilla: CSV (archivo de texto, valores separados por comas) o Excel (.xlsx).',
+    fileFormats: {
+      csv: 'CSV',
+      xlsx: 'Excel',
+    },
+    templateType: 'Plantilla',
+    withImages: 'Incluir imágenes',
+    withImagesInfo:
+      'Descarga un archivo ZIP con la tabla y una carpeta de imágenes: la tabla tiene las columnas de las imágenes (nombre de archivo, tipo de imagen, leyenda y crédito), con imágenes de ejemplo.',
+  },
   taxonomy: {
     header: 'Taxonomía',
     createTaxonomy: {
@@ -1136,6 +1150,18 @@ $t(common.appNameFull)
       importMissingPublishedTaxaTruncated: '$t(taxonomy.edit.importMissingPublishedTaxa) (+{{extra}} más)',
       addTaxon: 'Añadir taxón',
       deleteTaxonConfirm: '¿Eliminar el taxón {{code}} - {{scientificName}}?\n$t(common.cantUndoWarning)',
+      filterTaxa: 'Filtro',
+      filterTaxaInfo:
+        'Muestra solo los taxones cuyo código, familia, género, nombre científico o nombre vernáculo contiene el texto escrito (sin distinguir mayúsculas). Mientras los taxones están filtrados no se pueden mover hacia arriba o abajo: use Posición en el formulario del taxón.',
+      noTaxaMatchingFilter: 'Ningún taxón coincide con el filtro',
+      importTemplate: {
+        templateTypeInfo:
+          'Específica: las columnas de esta taxonomía (sus idiomas vernáculos y propiedades adicionales). Genérica: columnas de ejemplo (sinónimo, algunos idiomas vernáculos y propiedades adicionales) para adaptar a cualquier taxonomía.',
+        templateTypes: {
+          generic: 'Genérica',
+          specific: 'Específica de esta taxonomía',
+        },
+      },
       sortTaxa: 'Ordenar',
       sortTaxaBy: {
         code: 'Por código',
@@ -1233,6 +1259,15 @@ $t(common.appNameFull)
     viewerTitle: 'Imágenes de {{item}}',
   },
   categoryEdit: {
+    importTemplate: {
+      templateTypeInfo:
+        'Específica: las columnas de esta categoría (sus niveles, los idiomas de la encuesta y sus propiedades adicionales). Genérica: columnas de ejemplo (tres niveles y algunas propiedades adicionales) para adaptar a cualquier categoría. Datos de puntos de muestreo: columnas de ejemplo de los datos de puntos de muestreo (tres niveles y las coordenadas de ubicación), sin imágenes.',
+      templateTypes: {
+        generic: 'Genérica',
+        samplingPointData: 'Datos de puntos de muestreo',
+        specific: 'Específica de esta categoría',
+      },
+    },
     header: 'Categoría',
     nameDuplicateNotSaved:
       'El nombre "{{name}}" ya lo usa otra categoría, por lo que no se ha guardado: cámbielo antes de salir del editor.',
@@ -1330,8 +1365,6 @@ $t(common.appNameFull)
 - si la categoría '${samplingPointDataWhispCategoryName}' ya existe, su contenido será reemplazado
 - el análisis se ejecuta en segundo plano y puede tardar varios minutos, dependiendo del número de puntos de muestreo`,
     },
-    templateFor_samplingPointDataImport_csv: 'Plantilla para importación de datos de puntos de muestreo (CSV)',
-    templateFor_samplingPointDataImport_xlsx: 'Plantilla para importación de datos de puntos de muestreo (Excel)',
   },
   extraProp: {
     label: 'Propiedad extra',

@@ -1199,6 +1199,20 @@ $t(common.appNameFull)
   languagesEditor: {
     languages: 'Idioma(s)',
   },
+  importTemplate: {
+    download: 'Baixar',
+    fileFormat: 'Formato de arquivo',
+    fileFormatInfo:
+      'Formato da tabela do modelo: CSV (arquivo de texto, valores separados por vírgulas) ou Excel (.xlsx).',
+    fileFormats: {
+      csv: 'CSV',
+      xlsx: 'Excel',
+    },
+    templateType: 'Modelo',
+    withImages: 'Incluir imagens',
+    withImagesInfo:
+      'Baixa um arquivo ZIP com a tabela e uma pasta de imagens: a tabela recebe as colunas das imagens (nome do arquivo, tipo de imagem, legenda e crédito), com imagens de exemplo.',
+  },
   taxonomy: {
     header: 'Taxonomia',
     createTaxonomy: {
@@ -1230,6 +1244,18 @@ $t(common.appNameFull)
       importMissingPublishedTaxaTruncated: '$t(taxonomy.edit.importMissingPublishedTaxa) (+{{extra}} mais)',
       addTaxon: 'Adicionar táxon',
       deleteTaxonConfirm: 'Excluir o táxon {{code}} - {{scientificName}}?\n$t(common.cantUndoWarning)',
+      filterTaxa: 'Filtro',
+      filterTaxaInfo:
+        'Mostra apenas os táxons cujo código, família, gênero, nome científico ou nome vernáculo contém o texto digitado (sem diferenciar maiúsculas). Enquanto os táxons estão filtrados, não podem ser movidos para cima ou para baixo: use Posição no formulário do táxon.',
+      noTaxaMatchingFilter: 'Nenhum táxon corresponde ao filtro',
+      importTemplate: {
+        templateTypeInfo:
+          'Específico: as colunas desta taxonomia (seus idiomas vernáculos e propriedades extras). Genérico: colunas de exemplo (sinônimo, alguns idiomas vernáculos e propriedades extras) para adaptar a qualquer taxonomia.',
+        templateTypes: {
+          generic: 'Genérico',
+          specific: 'Específico desta taxonomia',
+        },
+      },
       sortTaxa: 'Ordenar',
       sortTaxaBy: {
         code: 'Por código',
@@ -1328,6 +1354,15 @@ $t(common.appNameFull)
     viewerTitle: 'Imagens de {{item}}',
   },
   categoryEdit: {
+    importTemplate: {
+      templateTypeInfo:
+        'Específico: as colunas desta categoria (seus níveis, os idiomas do levantamento e suas propriedades extras). Genérico: colunas de exemplo (três níveis e algumas propriedades extras) para adaptar a qualquer categoria. Dados de pontos de amostragem: colunas de exemplo dos dados de pontos de amostragem (três níveis e as coordenadas de localização), sem imagens.',
+      templateTypes: {
+        generic: 'Genérico',
+        samplingPointData: 'Dados de pontos de amostragem',
+        specific: 'Específico desta categoria',
+      },
+    },
     header: 'Categoria',
     nameDuplicateNotSaved:
       'O nome "{{name}}" já é usado por outra categoria, por isso não foi guardado: altere-o antes de sair do editor.',
@@ -1442,8 +1477,6 @@ Uma propriedade extra '${locationItemExtraDefName}' será adicionada aos itens.`
 - se a categoria '${samplingPointDataWhispCategoryName}' já existir, o seu conteúdo será substituído
 - a análise é executada em segundo plano e pode levar vários minutos, dependendo do número de pontos amostrais`,
     },
-    templateFor_samplingPointDataImport_csv: 'Modelo para importação de dados de ponto amostral (CSV)',
-    templateFor_samplingPointDataImport_xlsx: 'Modelo para importação de dados de ponto amostral (Excel)',
   },
   extraProp: {
     label: 'Propriedade extra',

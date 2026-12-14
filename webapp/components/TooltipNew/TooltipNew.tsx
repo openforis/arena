@@ -1,6 +1,6 @@
 import './TooltipNew.scss'
 
-import { type ReactNode, useCallback, useMemo, useState } from 'react'
+import { type ReactNode, useCallback, useMemo, useRef, useState } from 'react'
 import { Tooltip } from '@mui/material'
 import classNames from 'classnames'
 
@@ -84,6 +84,15 @@ export const TooltipNew = (props: TooltipNewProps) => {
     setOpenSuppressed(false)
   }, [closeOnClick])
 
+  const wrapperRef = useRef<HTMLSpanElement>(null)
+
+  // point at the wrapped element, not at the wrapper: an absolutely positioned element leaves the wrapper elsewhere
+  const getAnchorEl = useCallback(() => {
+    const wrapper = wrapperRef.current
+    const onlyChildElement = wrapper?.childNodes.length === 1 ? wrapper.firstElementChild : null
+    return (onlyChildElement ?? wrapper) as HTMLElement
+  }, [])
+
   const tooltipClass = useMemo(() => ({ popper: classNames('arena-tooltip', className) }), [className])
 
   return (
@@ -96,6 +105,7 @@ export const TooltipNew = (props: TooltipNewProps) => {
       onOpen={onOpen}
       open={open && !suppressed}
       slotProps={{
+        popper: { anchorEl: getAnchorEl },
         tooltip: {
           sx: {
             maxWidth,
@@ -104,7 +114,12 @@ export const TooltipNew = (props: TooltipNewProps) => {
       }}
       title={title}
     >
-      <span onBlurCapture={onBlurCapture} onClickCapture={onClickCapture} onMouseOutCapture={onMouseOutCapture}>
+      <span
+        onBlurCapture={onBlurCapture}
+        onClickCapture={onClickCapture}
+        onMouseOutCapture={onMouseOutCapture}
+        ref={wrapperRef}
+      >
         {children}
       </span>
     </Tooltip>

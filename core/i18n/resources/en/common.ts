@@ -1192,6 +1192,19 @@ $t(common.appNameFull)
   languagesEditor: {
     languages: 'Language(s)',
   },
+  importTemplate: {
+    download: 'Download',
+    fileFormat: 'File format',
+    fileFormatInfo: 'Format of the table of the template: CSV (text file, comma separated values) or Excel (.xlsx).',
+    fileFormats: {
+      csv: 'CSV',
+      xlsx: 'Excel',
+    },
+    templateType: 'Template',
+    withImages: 'Include images',
+    withImagesInfo:
+      'Downloads a ZIP file with the table and an images folder: the table gets the columns of the images (file name, picture type, caption and credit), with example images.',
+  },
   taxonomy: {
     header: 'Taxonomy',
     createTaxonomy: {
@@ -1223,6 +1236,18 @@ $t(common.appNameFull)
       importMissingPublishedTaxaTruncated: '$t(taxonomy.edit.importMissingPublishedTaxa) (+{{extra}} more)',
       addTaxon: 'Add taxon',
       deleteTaxonConfirm: 'Delete the taxon {{code}} - {{scientificName}}?\n$t(common.cantUndoWarning)',
+      filterTaxa: 'Filter',
+      filterTaxaInfo:
+        'Shows only the taxa whose code, family, genus, scientific name or vernacular name contains the typed text (case insensitive). While the taxa are filtered they cannot be moved up or down: use Position in the taxon form.',
+      noTaxaMatchingFilter: 'No taxa matching the filter',
+      importTemplate: {
+        templateTypeInfo:
+          'Specific: the columns of this taxonomy (its vernacular languages and extra properties). Generic: example columns (synonym, some vernacular languages and extra properties) to adapt to any taxonomy.',
+        templateTypes: {
+          generic: 'Generic',
+          specific: 'Specific to this taxonomy',
+        },
+      },
       sortTaxa: 'Sort',
       sortTaxaBy: {
         code: 'By code',
@@ -1319,6 +1344,15 @@ $t(common.appNameFull)
     viewerTitle: 'Images of {{item}}',
   },
   categoryEdit: {
+    importTemplate: {
+      templateTypeInfo:
+        'Specific: the columns of this category (its levels, the survey languages and its extra properties). Generic: example columns (three levels and some extra properties) to adapt to any category. Sampling point data: example columns of the sampling point data (three levels and the location coordinates), without images.',
+      templateTypes: {
+        generic: 'Generic',
+        samplingPointData: 'Sampling point data',
+        specific: 'Specific to this category',
+      },
+    },
     header: 'Category',
     nameDuplicateNotSaved:
       'The name "{{name}}" is already used by another category, so it has not been saved: change it before leaving the editor.',
@@ -1431,8 +1465,6 @@ A '${locationItemExtraDefName}' extra property will be added to the items.`,
 - if the category '${samplingPointDataWhispCategoryName}' already exists, its content will be replaced
 - the analysis runs in the background and it can take several minutes, depending on the number of sampling points`,
     },
-    templateFor_samplingPointDataImport_csv: 'Template for Sampling Point Data import (CSV)',
-    templateFor_samplingPointDataImport_xlsx: 'Template for Sampling Point Data import (Excel)',
   },
   extraProp: {
     label: 'Extra property',

@@ -1216,6 +1216,19 @@ $t(common.appNameFull)
   languagesEditor: {
     languages: 'Sprache(n)',
   },
+  importTemplate: {
+    download: 'Herunterladen',
+    fileFormat: 'Dateiformat',
+    fileFormatInfo: 'Format der Tabelle der Vorlage: CSV (Textdatei, kommagetrennte Werte) oder Excel (.xlsx).',
+    fileFormats: {
+      csv: 'CSV',
+      xlsx: 'Excel',
+    },
+    templateType: 'Vorlage',
+    withImages: 'Bilder einschließen',
+    withImagesInfo:
+      'Lädt eine ZIP-Datei mit der Tabelle und einem Bilderordner herunter: die Tabelle erhält die Spalten der Bilder (Dateiname, Bildtyp, Beschriftung und Urheber), mit Beispielbildern.',
+  },
   taxonomy: {
     header: 'Taxonomie',
     createTaxonomy: {
@@ -1247,6 +1260,18 @@ $t(common.appNameFull)
       importMissingPublishedTaxaTruncated: '$t(taxonomy.edit.importMissingPublishedTaxa) (+{{extra}} weitere)',
       addTaxon: 'Taxon hinzufügen',
       deleteTaxonConfirm: 'Taxon {{code}} - {{scientificName}} löschen?\n$t(common.cantUndoWarning)',
+      filterTaxa: 'Filter',
+      filterTaxaInfo:
+        'Zeigt nur die Taxa, deren Code, Familie, Gattung, wissenschaftlicher Name oder Volksname den eingegebenen Text enthält (ohne Groß-/Kleinschreibung). Solange die Taxa gefiltert sind, können sie nicht nach oben oder unten verschoben werden: Position im Taxonformular verwenden.',
+      noTaxaMatchingFilter: 'Keine Taxa entsprechen dem Filter',
+      importTemplate: {
+        templateTypeInfo:
+          'Spezifisch: die Spalten dieser Taxonomie (ihre Volkssprachen und zusätzlichen Eigenschaften). Generisch: Beispielspalten (Synonym, einige Volkssprachen und zusätzliche Eigenschaften), an jede Taxonomie anpassbar.',
+        templateTypes: {
+          generic: 'Generisch',
+          specific: 'Spezifisch für diese Taxonomie',
+        },
+      },
       sortTaxa: 'Sortieren',
       sortTaxaBy: {
         code: 'Nach Code',
@@ -1346,6 +1371,15 @@ $t(common.appNameFull)
     viewerTitle: 'Bilder von {{item}}',
   },
   categoryEdit: {
+    importTemplate: {
+      templateTypeInfo:
+        'Spezifisch: die Spalten dieser Kategorie (ihre Ebenen, die Sprachen der Erhebung und ihre zusätzlichen Eigenschaften). Generisch: Beispielspalten (drei Ebenen und einige zusätzliche Eigenschaften), an jede Kategorie anpassbar. Stichprobenpunktdaten: Beispielspalten der Stichprobenpunktdaten (drei Ebenen und die Standortkoordinaten), ohne Bilder.',
+      templateTypes: {
+        generic: 'Generisch',
+        samplingPointData: 'Stichprobenpunktdaten',
+        specific: 'Spezifisch für diese Kategorie',
+      },
+    },
     header: 'Kategorie',
     nameDuplicateNotSaved:
       'Der Name "{{name}}" wird bereits von einer anderen Kategorie verwendet und wurde daher nicht gespeichert: Ändern Sie ihn, bevor Sie den Editor verlassen.',
@@ -1459,8 +1493,6 @@ Den Elementen wird die Zusatzeigenschaft „${locationItemExtraDefName}“ hinzu
 - Falls die Kategorie „${samplingPointDataWhispCategoryName}“ bereits vorhanden ist, wird ihr Inhalt ersetzt.
 - Die Analyse läuft im Hintergrund und kann je nach Anzahl der Stichprobenpunkte mehrere Minuten dauern.`,
     },
-    templateFor_samplingPointDataImport_csv: 'Vorlage für den Stichprobenpunktdatenimport (CSV)',
-    templateFor_samplingPointDataImport_xlsx: 'Vorlage für den Stichprobenpunktdatenimport (Excel)',
   },
   extraProp: {
     label: 'Zusatzeigenschaft',
