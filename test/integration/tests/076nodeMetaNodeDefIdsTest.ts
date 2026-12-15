@@ -139,7 +139,7 @@ describe('Node meta dictionaries stored by node def id', () => {
     })
   })
 
-  test('migration moves the legacy dictionaries under the short keys, indexed by node def id', async () => {
+  test('migration moves the legacy dictionaries (indexed by node def id) and flags under the short keys', async () => {
     const { recordUuid, rootNodeUuid } = await insertRecordWithRootNode({})
     await setStoredMeta(rootNodeUuid, {
       childApplicability: { [notesDefUuid]: false, [plotCountDefUuid]: true, [uuidv4()]: false },
@@ -149,16 +149,17 @@ describe('Node meta dictionaries stored by node def id', () => {
       childrenMinCount: { [plotCountDefUuid]: 0 },
       cEdit: {},
       defaultValueApplied: true,
+      qualifierValueApplied: false,
     })
 
-    expect(await NodeRepository.migrateNodeMetaDictionariesToNodeDefIds({ surveyId })).toBeGreaterThanOrEqual(1)
+    expect(await NodeRepository.migrateNodeMetaToStoredKeys({ surveyId })).toBeGreaterThanOrEqual(1)
 
     expect(await fetchStoredMeta(rootNodeUuid)).toEqual({
       cA: { [notesDefId]: false },
       cV: { [notesDefId]: false },
       cR: { [plotCountDefId]: true },
       cMin: { [plotCountDefId]: 0 },
-      defaultValueApplied: true,
+      dV: true,
     })
     expect(await fetchRootNodeMeta(recordUuid)).toEqual({
       childApplicability: { [notesDefUuid]: false },
@@ -169,19 +170,24 @@ describe('Node meta dictionaries stored by node def id', () => {
     })
 
     // nothing left to migrate
-    expect(await NodeRepository.migrateNodeMetaDictionariesToNodeDefIds({ surveyId })).toBe(0)
+    expect(await NodeRepository.migrateNodeMetaToStoredKeys({ surveyId })).toBe(0)
   })
 
-  test('down script restores the legacy dictionaries, indexed by node def uuid', async () => {
+  test('down script restores the legacy dictionaries (indexed by node def uuid) and flags', async () => {
     const { recordUuid, rootNodeUuid } = await insertRecordWithRootNode({
       childApplicability: { [notesDefUuid]: false },
       childrenMaxCount: { [plotCountDefUuid]: 3 },
+      defaultValueApplied: true,
     })
     await db.none(`UPDATE survey SET app_version = '3.1.3' WHERE id = $1`, [surveyId])
 
     await db.none(fs.readFileSync(path.resolve(process.cwd(), 'docs', 'node-meta-node-def-ids-down.sql'), 'utf8'))
 
-    const storedMeta = { childApplicability: { [notesDefUuid]: false }, childrenMaxCount: { [plotCountDefUuid]: 3 } }
+    const storedMeta = {
+      childApplicability: { [notesDefUuid]: false },
+      childrenMaxCount: { [plotCountDefUuid]: 3 },
+      defaultValueApplied: true,
+    }
     expect(await fetchStoredMeta(rootNodeUuid)).toEqual(storedMeta)
     expect(await fetchRootNodeMeta(recordUuid)).toEqual(storedMeta)
     expect(await db.one(`SELECT app_version FROM survey WHERE id = $1`, [surveyId], (row) => row.app_version)).toBe(

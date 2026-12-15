@@ -72,7 +72,13 @@ const nodeDefUuidById = new Map([...nodeDefIdByUuid.entries()].map(([uuid, id]) 
 describe('Node.toStoredMeta', () => {
   it('removes the hierarchy and the items having the default value', () => {
     const meta = { h: ['root-uuid', 'plot-uuid'], hCode: [], defaultValueApplied: false, qualifierValueApplied: true }
-    expect(Node.toStoredMeta(meta, nodeDefIdByUuid)).toEqual({ qualifierValueApplied: true })
+    expect(Node.toStoredMeta(meta, nodeDefIdByUuid)).toEqual({ qV: true })
+  })
+
+  it('stores the flags under their short key, only when true', () => {
+    expect(Node.toStoredMeta({ defaultValueApplied: true, qualifierValueApplied: false }, nodeDefIdByUuid)).toEqual({
+      dV: true,
+    })
   })
 
   it('stores the dictionaries under their short key, indexed by node def id, keeping only the non default values', () => {
@@ -121,8 +127,8 @@ describe('Node.toStoredMetaUpdate', () => {
 
   it('does not delete the dictionaries missing in the meta being merged', () => {
     expect(Node.toStoredMetaUpdate(asMeta({ defaultValueApplied: true }), nodeDefIdByUuid)).toEqual({
-      meta: { defaultValueApplied: true },
-      keysToDelete: ['h'],
+      meta: { dV: true },
+      keysToDelete: ['h', 'defaultValueApplied'],
     })
   })
 
@@ -141,7 +147,8 @@ describe('Node.getMetaNodeDefUuidsToStore', () => {
 describe('Node.fromStoredMeta', () => {
   it('converts the stored dictionaries back to the in-memory ones', () => {
     const metaStored = {
-      defaultValueApplied: true,
+      dV: true,
+      qV: true,
       cA: { '11': false },
       cE: { '12': false },
       cV: { '13': false },
@@ -150,13 +157,14 @@ describe('Node.fromStoredMeta', () => {
       cMax: { '11': 3 },
     }
     expect(Node.fromStoredMeta(metaStored, nodeDefUuidById)).toEqual({
-      defaultValueApplied: true,
       childApplicability: { 'def-1': false },
       cEdit: { 'def-2': false },
       cVis: { 'def-3': false },
       cReq: { 'def-1': true },
       childrenMinCount: { 'def-1': 0 },
       childrenMaxCount: { 'def-1': 3 },
+      defaultValueApplied: true,
+      qualifierValueApplied: true,
     })
     expect(Node.getStoredMetaNodeDefIds(metaStored)).toEqual(['11', '12', '13', '11', '11', '11'])
   })
@@ -166,6 +174,13 @@ describe('Node.fromStoredMeta', () => {
     expect(Node.fromStoredMeta(metaStored, nodeDefUuidById)).toEqual({
       childApplicability: { 'def-2': false },
       cVis: { 'def-3': false },
+    })
+  })
+
+  it('keeps the legacy flags: they win over the stored ones', () => {
+    expect(Node.fromStoredMeta({ defaultValueApplied: false, dV: true, qV: true }, nodeDefUuidById)).toEqual({
+      defaultValueApplied: false,
+      qualifierValueApplied: true,
     })
   })
 
@@ -182,7 +197,12 @@ describe('Node.fromStoredMeta', () => {
   })
 
   it('reads back what toStoredMeta stores', () => {
-    const meta = asMeta({ childApplicability: { 'def-1': false }, cReq: { 'def-2': true }, hCode: ['code-node-uuid'] })
+    const meta = asMeta({
+      childApplicability: { 'def-1': false },
+      cReq: { 'def-2': true },
+      hCode: ['code-node-uuid'],
+      defaultValueApplied: true,
+    })
     expect(Node.fromStoredMeta(Node.toStoredMeta(meta, nodeDefIdByUuid), nodeDefUuidById)).toEqual(meta)
   })
 })

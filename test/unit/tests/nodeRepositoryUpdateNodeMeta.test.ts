@@ -17,7 +17,7 @@ describe('nodeRepository.updateNode', () => {
 
     const query = queries[0].replaceAll(/\s+/g, ' ')
     expect(query).toContain(
-      `meta = (meta - array['h','hCode','defaultValueApplied']::text[]) || '{"qualifierValueApplied":true}'::jsonb`
+      `meta = (meta - array['h','hCode','defaultValueApplied','dV','qualifierValueApplied']::text[]) || '{"qV":true}'::jsonb`
     )
   })
 

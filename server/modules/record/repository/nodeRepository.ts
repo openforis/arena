@@ -103,7 +103,8 @@ const _toStoredMetas = async (
   return metas.map((meta) => Node.toStoredMeta(meta, nodeDefIdByUuid))
 }
 
-// converts in place the meta of the nodes just read from the db (dictionaries indexed by child def id) into the in-memory one
+// converts in place the meta of the nodes just read from the db (short keys, dictionaries indexed by child def id)
+// into the in-memory one
 const _fromStoredNodesMeta = async <T extends ArenaRecordNode | null>(
   { surveyId, nodes }: { surveyId: number; nodes: T[] },
   client: DbClient
@@ -112,8 +113,11 @@ const _fromStoredNodesMeta = async <T extends ArenaRecordNode | null>(
   for (const node of nodes) {
     for (const id of Node.getStoredMetaNodeDefIds(node?.meta as Record<string, unknown>)) nodeDefIds.add(id)
   }
-  if (nodeDefIds.size === 0) return nodes
-  const { uuidById } = await NodeDefIdsCache.getNodeDefIds({ surveyId, nodeDefIds }, client)
+  // node def ids fetched only when needed: nodes with only stored flags (e.g. dV) are converted too
+  const uuidById =
+    nodeDefIds.size === 0
+      ? emptyNodeDefIdByUuid
+      : (await NodeDefIdsCache.getNodeDefIds({ surveyId, nodeDefIds }, client)).uuidById
   for (const node of nodes) {
     if (node) node.meta = Node.fromStoredMeta(node.meta as Record<string, unknown>, uuidById) as ArenaRecordNode['meta']
   }
@@ -694,15 +698,18 @@ const storedDictionaryValueConditionByMetaKey: Record<string, string> = {
 }
 
 /**
- * Moves the node meta dictionaries indexed by child def uuid (legacy keys) under their short keys, indexed by child def id.
- * Entries with the default value or of node defs no longer in the survey are dropped; a legacy dictionary replaces the stored one.
+ * Moves the node meta items under their stored keys: the dictionaries indexed by child def uuid (legacy keys) under their
+ * short keys, indexed by child def id, and the flags (e.g. defaultValueApplied) under their short keys.
+ * Entries with the default value or of node defs no longer in the survey are dropped; a legacy item replaces the stored one.
  * @returns {Promise<number>} - The number of updated nodes.
  */
-export const migrateNodeMetaDictionariesToNodeDefIds = ({ surveyId }: { surveyId: number }, client: DbClient = db) => {
+export const migrateNodeMetaToStoredKeys = ({ surveyId }: { surveyId: number }, client: DbClient = db) => {
   const schema = Schemata.getSchemaSurvey(surveyId)
   const dictionaries = Node.storedMetaDictionaries
-  const legacyKeys = dictionaries.map(({ metaKey }) => metaKey)
-  const storedKeysToReplace = dictionaries.map(
+  const flags = Node.storedMetaFlags
+  const items = [...dictionaries, ...flags]
+  const legacyKeys = items.map(({ metaKey }) => metaKey)
+  const storedKeysToReplace = items.map(
     ({ metaKey, storedKey }) => `CASE WHEN n.meta ? '${metaKey}' THEN '${storedKey}' END`
   )
   const storedDictionaries = dictionaries.map(
@@ -714,10 +721,15 @@ export const migrateNodeMetaDictionariesToNodeDefIds = ({ surveyId }: { surveyId
       WHERE ${storedDictionaryValueConditionByMetaKey[metaKey]}
     )`
   )
+  // flags are stored only when true
+  const storedFlags = flags.map(
+    ({ metaKey, storedKey }) =>
+      `'${storedKey}', CASE WHEN n.meta -> '${metaKey}' = 'true'::jsonb THEN 'true'::jsonb END`
+  )
   return client.result(
     `UPDATE ${schema}.node n
     SET meta = (n.meta - $/legacyKeys/::text[] - array_remove(ARRAY[${storedKeysToReplace.join(', ')}], NULL))
-      || jsonb_strip_nulls(jsonb_build_object(${storedDictionaries.join(', ')}))
+      || jsonb_strip_nulls(jsonb_build_object(${[...storedDictionaries, ...storedFlags].join(', ')}))
     WHERE n.meta ?| $/legacyKeys/::text[]`,
     { legacyKeys },
     A.prop('rowCount')
