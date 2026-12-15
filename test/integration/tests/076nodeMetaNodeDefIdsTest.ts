@@ -181,7 +181,15 @@ describe('Node meta dictionaries stored by node def id', () => {
     })
     await db.none(`UPDATE survey SET app_version = '3.1.3' WHERE id = $1`, [surveyId])
 
-    await db.none(fs.readFileSync(path.resolve(process.cwd(), 'docs', 'node-meta-node-def-ids-down.sql'), 'utf8'))
+    // the down script stamps every survey of the db: restore the others, so they aren't migrated again by later tests
+    const otherSurveysAppVersions = await db.any(`SELECT id, app_version FROM survey WHERE id <> $1`, [surveyId])
+    try {
+      await db.none(fs.readFileSync(path.resolve(process.cwd(), 'docs', 'node-meta-node-def-ids-down.sql'), 'utf8'))
+    } finally {
+      for (const { id, app_version: appVersion } of otherSurveysAppVersions) {
+        await db.none(`UPDATE survey SET app_version = $1 WHERE id = $2`, [appVersion, id])
+      }
+    }
 
     const storedMeta = {
       childApplicability: { [notesDefUuid]: false },
