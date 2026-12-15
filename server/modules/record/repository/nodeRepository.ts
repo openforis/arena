@@ -110,7 +110,7 @@ const _toStoredNodes = async (
 ): Promise<{ meta: Record<string, unknown>; nodeDefId: string | null }[]> => {
   const metas = nodes.map(Node.getMeta)
   const nodeDefIdByUuid = await _fetchNodeDefIdByUuid(
-    { surveyId, metas, nodeDefUuids: nodes.map(Node.getNodeDefUuid) },
+    { surveyId, metas, nodeDefUuids: nodes.map((node) => Node.getNodeDefUuid(node)) },
     client
   )
   return nodes.map((node, index) => ({
