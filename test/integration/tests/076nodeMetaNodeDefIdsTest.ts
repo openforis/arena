@@ -45,7 +45,7 @@ describe('Node meta dictionaries stored by node def id', () => {
     const record = await RecordManager.insertRecord(user, surveyId, Record.newRecord(user, Survey.cycleOneKey), true)
     const recordUuid = Record.getUuid(record)
     const rootNode = Node.assocMeta(meta)(Node.newNode(NodeDef.getUuid(Survey.getNodeDefRoot(survey)), recordUuid))
-    await RecordManager.insertNodesInBulk({ user, surveyId, nodesArray: [rootNode] })
+    await RecordManager.insertNodesInBatch({ user, surveyId, nodes: [rootNode] })
     return { recordUuid, rootNodeUuid: Node.getUuid(rootNode) }
   }
 

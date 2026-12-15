@@ -375,8 +375,8 @@ export default class RecordsImportJob extends Job<OdkImportJobContext> {
   }
 
   async nodesBatchInsertHandler(nodesArray: ArenaRecordNode[], tx: DbClient) {
-    await RecordManager.insertNodesInBulk(
-      { user: this.user, surveyId: this.surveyId, nodesArray, systemActivity: true },
+    await RecordManager.insertNodesInBatch(
+      { user: this.user, surveyId: this.surveyId, nodes: nodesArray, systemActivity: true },
       tx
     )
   }

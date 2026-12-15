@@ -420,24 +420,6 @@ export const insertNode = async (surveyId: number, node: ArenaRecordNode, draft:
   return { ...nodeAdded, [Node.keys.created]: true }
 }
 
-export const insertNodes = async (
-  { surveyId, nodes }: { surveyId: number; nodes: ArenaRecordNode[] },
-  client: DbClient = db
-) => {
-  const metas = await _toStoredMetas({ surveyId, nodes }, client)
-  const nodeValues = nodes.map((node, index) => [
-    Node.getUuid(node),
-    Node.getDateCreated(node),
-    Node.getDateModified(node),
-    Node.getRecordUuid(node),
-    Node.getParentUuid(node),
-    Node.getNodeDefUuid(node),
-    JSON.stringify(Node.getValue(node, null)),
-    metas[index],
-  ])
-  await client.none(DbUtils.insertAllQuery(Schemata.getSchemaSurvey(surveyId), 'node', tableColumnsInsert, nodeValues))
-}
-
 export const insertNodesInBatch = async (
   { surveyId, nodes = [] }: { surveyId: number; nodes?: ArenaRecordNode[] },
   client: DbClient = db
@@ -460,6 +442,7 @@ export const insertNodesInBatch = async (
       meta: metas[index],
     }))
   )
+  // RETURNING id sets the ids of the inserted nodes; empty values are stored as SQL NULL (not JSON null).
   // Passing no parameters (rather than []) tells pg-promise to send the query as-is: `query` was
   // already built with every value embedded as a literal (see DbUtils.insertAllQueryBatch above),
   // so re-running it through pg-promise's own $N parameter substitution - which scans the raw SQL
