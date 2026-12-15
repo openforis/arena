@@ -167,5 +167,5 @@ describe('Node meta dictionaries by node def id: survey data migration job', () 
       const [treeCount] = getNodes(record, 'tree_count')
       expect(storedMetaByUuid[Node.getUuid(treeCount)]).toEqual({ defaultValueApplied: true })
     }
-  })
+  }, 60_000) // the job migrates every survey left behind in the test db
 })
