@@ -30,6 +30,19 @@ const storedDictionaries: { metaKey: string; storedKey: string; isValueStored: (
 ]
 const storedDictionaryByMetaKey = new Map(storedDictionaries.map((dictionary) => [dictionary.metaKey, dictionary]))
 
+// meta flags stored in the db under a short key, only when true (a missing flag is read back as false)
+const storedFlags: { metaKey: string; storedKey: string }[] = [
+  { metaKey: metaKeys.defaultValue, storedKey: 'dV' },
+  { metaKey: metaKeys.qualifierValueApplied, storedKey: 'qV' },
+]
+const storedFlagByMetaKey = new Map(storedFlags.map((flag) => [flag.metaKey, flag]))
+
+// keys used only in the stored meta, by the in-memory meta key
+const storedKeyByMetaKey = new Map<string, string>(
+  [...storedDictionaries, ...storedFlags].map(({ metaKey, storedKey }) => [metaKey, storedKey])
+)
+const storedKeys = new Set(storedKeyByMetaKey.values())
+
 // meta keys not stored in the db: the hierarchy is rebuilt from the parent uuids when reading the nodes
 const metaKeysNotStored = new Set<string>([metaKeys.hierarchy])
 
@@ -72,10 +85,34 @@ const getMetaNodeDefUuidsToStore = (meta?: ArenaRecordNodeMeta | null): string[]
   return uuids
 }
 
+// key and value of a meta item in the stored meta (value undefined when not stored)
+const _toStoredEntry = ({
+  key,
+  value,
+  nodeDefIdByUuid,
+}: {
+  key: string
+  value: unknown
+  nodeDefIdByUuid: ReadonlyMap<string, string>
+}): { storedKey: string; valueStored: unknown } => {
+  const storedDictionary = storedDictionaryByMetaKey.get(key)
+  if (storedDictionary) {
+    const { storedKey, isValueStored } = storedDictionary
+    const dictionaryStored = _convertDictionaryKeys({ dictionary: value, keyMap: nodeDefIdByUuid, isValueStored })
+    return { storedKey, valueStored: A.isEmpty(dictionaryStored) ? undefined : dictionaryStored }
+  }
+  const storedFlag = storedFlagByMetaKey.get(key)
+  if (storedFlag) {
+    return { storedKey: storedFlag.storedKey, valueStored: value ? true : undefined }
+  }
+  return { storedKey: key, valueStored: _isMetaValueDefault(key, value) ? undefined : value }
+}
+
 /**
  * Converts the node meta into the one to store in the db (see toStoredMeta), returning also the keys to delete
  * from the stored meta when merging the converted meta into it.
- * Meta dictionaries are stored under their short key, indexed by child def id: the legacy keys (indexed by uuid) are deleted.
+ * Meta dictionaries are stored under their short key, indexed by child def id, and the flags under their short key:
+ * the legacy keys are deleted.
  * @param meta - The node meta.
  * @param nodeDefIdByUuid - Node def ids by uuid.
  * @returns The meta to store and the keys to delete from the stored meta.
@@ -88,20 +125,13 @@ const toStoredMetaUpdate = (
   const keysToDelete: string[] = [...metaKeysNotStored]
   for (const [key, value] of Object.entries(meta ?? {})) {
     if (metaKeysNotStored.has(key)) continue
-    const storedDictionary = storedDictionaryByMetaKey.get(key)
-    if (storedDictionary) {
-      const { storedKey, isValueStored } = storedDictionary
-      const dictionaryStored = _convertDictionaryKeys({ dictionary: value, keyMap: nodeDefIdByUuid, isValueStored })
-      keysToDelete.push(key)
-      if (A.isEmpty(dictionaryStored)) {
-        keysToDelete.push(storedKey)
-      } else {
-        metaStored[storedKey] = dictionaryStored
-      }
-    } else if (_isMetaValueDefault(key, value)) {
-      keysToDelete.push(key)
+    const { storedKey, valueStored } = _toStoredEntry({ key, value, nodeDefIdByUuid })
+    // the legacy (in-memory) key is replaced by the stored one
+    if (storedKey !== key) keysToDelete.push(key)
+    if (valueStored === undefined) {
+      keysToDelete.push(storedKey)
     } else {
-      metaStored[key] = value
+      metaStored[storedKey] = valueStored
     }
   }
   return { meta: metaStored, keysToDelete }
@@ -109,7 +139,7 @@ const toStoredMetaUpdate = (
 
 /**
  * Returns the node meta to store in the db: without the items having the default value or rebuilt when reading the nodes,
- * and with the meta dictionaries under their short key, indexed by child def id.
+ * with the meta dictionaries under their short key, indexed by child def id, and the flags under their short key.
  * @param meta - The node meta.
  * @param nodeDefIdByUuid - Node def ids by uuid.
  * @returns The node meta to store.
@@ -134,12 +164,13 @@ const getStoredMetaNodeDefIds = (metaStored?: Record<string, unknown> | null): s
   return ids
 }
 
-const _hasStoredDictionaries = (metaStored: Record<string, unknown>): boolean =>
-  storedDictionaries.some(({ storedKey }) => storedKey in metaStored)
+const _hasStoredKeys = (metaStored: Record<string, unknown>): boolean =>
+  Object.keys(metaStored).some((key) => storedKeys.has(key))
 
 /**
- * Converts the node meta read from the db into the in-memory one (meta dictionaries under their key, indexed by child def uuid).
- * A legacy dictionary (indexed by uuid) wins over the stored one: only an older server version could have written it.
+ * Converts the node meta read from the db into the in-memory one (meta dictionaries indexed by child def uuid, all items
+ * under their in-memory key).
+ * A legacy item (e.g. a dictionary indexed by uuid) wins over the stored one: only an older server version could have written it.
  * @param metaStored - The node meta as stored in the db.
  * @param nodeDefUuidById - Node def uuids by id.
  * @returns The node meta (the given object when it contains no stored dictionaries).
@@ -148,9 +179,8 @@ const fromStoredMeta = (
   metaStored: Record<string, unknown> | null | undefined,
   nodeDefUuidById: ReadonlyMap<string, string>
 ): ArenaRecordNodeMeta | null | undefined => {
-  if (!metaStored || !_hasStoredDictionaries(metaStored)) return metaStored as ArenaRecordNodeMeta | null | undefined
+  if (!metaStored || !_hasStoredKeys(metaStored)) return metaStored as ArenaRecordNodeMeta | null | undefined
   const meta: Record<string, unknown> = {}
-  const storedKeys = new Set(storedDictionaries.map(({ storedKey }) => storedKey))
   for (const [key, value] of Object.entries(metaStored)) {
     if (!storedKeys.has(key)) meta[key] = value
   }
@@ -160,11 +190,15 @@ const fromStoredMeta = (
     const dictionary = _convertDictionaryKeys({ dictionary: dictionaryStored, keyMap: nodeDefUuidById, isValueStored })
     if (!A.isEmpty(dictionary)) meta[metaKey] = dictionary
   }
+  for (const { metaKey, storedKey } of storedFlags) {
+    if (metaStored[storedKey] === true && !(metaKey in meta)) meta[metaKey] = true
+  }
   return meta as ArenaRecordNodeMeta
 }
 
 export const NodeMetaStorage = {
   storedDictionaries,
+  storedFlags,
   getMetaNodeDefUuidsToStore,
   toStoredMetaUpdate,
   toStoredMeta,

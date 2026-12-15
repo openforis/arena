@@ -91,10 +91,11 @@ export const surveyDataMigrationSteps: SurveyDataMigrationStep[] = [
     },
   },
   {
-    // node meta dictionaries indexed by child def id under short keys (cA, cE, cV...): reclaim the space of the updated rows
+    // node meta dictionaries indexed by child def id under short keys (cA, cE, cV...) and flags under short keys (dV, qV):
+    // reclaim the space of the updated rows
     version: '3.1.3',
     migrate: async ({ surveyId, client }) => {
-      await NodeRepository.migrateNodeMetaDictionariesToNodeDefIds({ surveyId }, client)
+      await NodeRepository.migrateNodeMetaToStoredKeys({ surveyId }, client)
     },
     migrateAfterCommit: async ({ surveyId }) => {
       await NodeRepository.vacuumFullNodeTable({ surveyId })

@@ -33,6 +33,9 @@ plus 8 bytes: 44 bytes with a uuid key, about 13 with an id key (5 digits). The 
 bytes per entity (`childApplicability` → `cA`). **Saving: about 0.75 GB**, roughly 3.5% of the `node` table (21 GB
 rows), returned to the OS only after `VACUUM FULL` (as in the 3.1.2 step).
 
+The `defaultValueApplied` flag (8M nodes, 215 MB) stored as `dV` saves about 17 more bytes per node: **about
+0.14 GB**. `qualifierValueApplied` (`qV`) is almost never set: shortened in the same step for consistency, at no cost.
+
 ### Dictionaries concerned
 
 | Key in memory / APIs / backups (uuid keys) | Stored key (id keys) | Values                               |
@@ -44,8 +47,15 @@ rows), returned to the OS only after `VACUUM FULL` (as in the 3.1.2 step).
 | `childrenMinCount`                         | `cMin`               | numbers                              |
 | `childrenMaxCount`                         | `cMax`               | numbers                              |
 
+Flags, stored only when `true` (a missing flag is read as `false`):
+
+| Key in memory / APIs / backups | Stored key |
+| ------------------------------ | ---------- |
+| `defaultValueApplied`          | `dV`       |
+| `qualifierValueApplied`        | `qV`       |
+
 The in-memory keys are defined in `core/record/_node/nodeMeta.ts` (`metaKeys`) and in arena-core: they don't change.
-Not concerned: `hCode` (node uuids), `defaultValueApplied`, `qualifierValueApplied` (flags).
+Not concerned: `hCode` (node uuids, 9 MB in total).
 
 ### Compatibility
 

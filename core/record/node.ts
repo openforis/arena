@@ -155,6 +155,7 @@ export const {
 
 export const {
   storedDictionaries: storedMetaDictionaries,
+  storedFlags: storedMetaFlags,
   getMetaNodeDefUuidsToStore,
   toStoredMetaUpdate,
   toStoredMeta,
