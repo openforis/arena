@@ -12,6 +12,7 @@ import { TableDataNodeDefColUtils } from '@common/model/db/tables/dataNodeDef/co
 import * as A from '@core/arena'
 import { quote } from '@core/stringUtils'
 import type { DbClient } from '@server/db/db'
+import * as NodeRepository from '@server/modules/record/repository/nodeRepository'
 import type { UserGroupAccessFilters } from '@server/modules/surveyRdb/repository/dataView/userGroupAccessCondition'
 import {
   ColumnNodeDef,
@@ -748,7 +749,7 @@ export const fetchRecordsCountByRootNodesValue = (
       ON ${filterColumns.map((keyCol) => `cr."${keyCol}" = ${rootTableAlias}."${keyCol}"`).join(' AND ')}
     JOIN ${schema}.node n
       ON n.record_uuid = r.record_uuid
-      AND n.node_def_uuid IN (${nodeDefs.map((nodeDefKey) => quote(NodeDef.getUuid(nodeDefKey))).join(', ')})
+      AND ${NodeRepository.getNodeDefIdInUuidsCondition({ schema, uuidsParam: nodeDefs.map((nodeDefKey) => quote(NodeDef.getUuid(nodeDefKey))).join(', ') })}
     WHERE
       ${rootTableAlias}.${TableDataNodeDef.columnSet.recordCycle} = $/cycle/
       AND ${filterCondition}
