@@ -50,23 +50,6 @@ const _createUpdateResult = ({
   }
 }
 
-export const insertNodesInBulk = async (
-  {
-    user,
-    surveyId,
-    nodesArray,
-    systemActivity = false,
-  }: { user: ArenaUser; surveyId: number; nodesArray: ArenaRecordNode[]; systemActivity?: boolean },
-  tx: DbClient = db
-) => {
-  await NodeRepository.insertNodes({ surveyId, nodes: nodesArray }, tx)
-
-  const activities = nodesArray.map((node) =>
-    ActivityLog.newActivity(ActivityLog.type.nodeCreate, node, systemActivity)
-  )
-  await ActivityLogRepository.insertMany(user, surveyId, activities, tx)
-}
-
 export const insertNodesInBatch = async (
   {
     user,
@@ -74,7 +57,7 @@ export const insertNodesInBatch = async (
     nodes,
     systemActivity = false,
   }: { user: ArenaUser; surveyId: number; nodes: ArenaRecordNode[]; systemActivity?: boolean },
-  tx: DbClient
+  tx: DbClient = db
 ) => {
   const nodesInserted = await NodeRepository.insertNodesInBatch({ surveyId, nodes }, tx)
   const activities = nodes.map((node) => ActivityLog.newActivity(ActivityLog.type.nodeCreate, node, systemActivity))

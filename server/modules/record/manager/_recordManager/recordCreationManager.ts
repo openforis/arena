@@ -121,7 +121,7 @@ export const createRecordFromSamplingPointDataItem = (
 
     // insert nodes following hierarchy
     const nodesArray = Records.sortNodesByDepth(Record.getNodesArray(recordUpdated))(recordUpdated)
-    await NodeCreationManager.insertNodesInBulk({ user, surveyId, nodesArray }, tx)
+    await NodeCreationManager.insertNodesInBatch({ user, surveyId, nodes: nodesArray }, tx)
 
     const recordUuid = Record.getUuid(recordUpdated)
     await RecordRepository.updateValidation(surveyId, recordUuid, recordUpdated.validation, tx)

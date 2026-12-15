@@ -30,7 +30,7 @@ const _insertRecordMissingComputedNode = async ({ user, survey, keyValue }) => {
   const rootNode = Node.newNode(NodeDef.getUuid(rootDef), recordUuid)
   const plainAttrNode = Node.newNode(NodeDef.getUuid(plainAttrDef), recordUuid, rootNode, keyValue)
 
-  await RecordManager.insertNodesInBulk({ user, surveyId, nodesArray: [rootNode, plainAttrNode] })
+  await RecordManager.insertNodesInBatch({ user, surveyId, nodes: [rootNode, plainAttrNode] })
 
   return recordUuid
 }
