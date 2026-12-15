@@ -43,7 +43,7 @@ const ACTIONS: Record<AiUnavailableReason, AiUnavailableAction[]> = {
 /**
  * Returns the i18n key (common namespace) of a reason.
  */
-export const getAiUnavailableReasonKey = (reason: AiUnavailableReason): string => `aiEngine.unavailable.${reason}`
+export const getAiUnavailableReasonKey = (reason: AiUnavailableReason): string => `ai:engine.unavailable.${reason}`
 
 /**
  * Returns the actions that would fix a reason.

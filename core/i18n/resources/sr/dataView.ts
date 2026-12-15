@@ -22,6 +22,56 @@ Precizirajte upit (npr. dodavanjem filtera) da biste smanjili broj stavki.
       scatter: 'Tačkasti grafikon',
     },
   },
+  dataExplorerView: {
+    customAggregateFunction: {
+      confirmDelete: 'Obrisati ovu prilagođenu agregatnu funkciju?',
+      sqlExpression: 'SQL izraz',
+    },
+    editRecord: 'Uredi zapis',
+  },
+  dataExport: {
+    source: {
+      label: 'Izvor',
+      allRecords: 'Svi zapisi',
+      filteredRecords: 'Samo filtrirani zapisi',
+      selectedRecord: 'Samo izabrani zapis',
+      selectedRecord_few: 'Samo {{count}} izabrana zapisa',
+      selectedRecord_other: 'Samo {{count}} izabranih zapisa',
+    },
+    title: 'Izvezi podatke',
+  },
+  dataMatrixExport: {
+    intro: `Izvezite podatke entiteta **{{entity}}** kao tabelu sa:
+
+- jednim **redom** za svaku različitu vrednost atributa reda (npr. za svaku vrstu i sprat);
+- jednom **kolonom** za svaki zapis, nazvanom po njegovom ključu ({{keys}});
+- u ćelijama, vrednošću atributa vrednosti (npr. pokrovnost).
+
+Ovo je format koji koriste alati za analizu vegetacije kao što su Turboveg, Juice i Synbiosys.`,
+    layout: {
+      dataMatrix: 'Matrica podataka',
+      info: 'Tabela: redovi i kolone kako su prikazani u Istraživaču podataka. Matrica podataka: jedan red po vrsti (ili drugom atributu) i jedna kolona po zapisu, kako zahtevaju alati za analizu vegetacije kao što je Turboveg.',
+      label: 'Izvezi kao',
+      table: 'Tabela',
+    },
+    preview: 'Pregled',
+    previewRecord: '{{keys}} zapisa {{number}}',
+    recordKeys: 'Ključni atributi za nazive kolona zapisa',
+    recordKeysInfo:
+      'Svaki zapis postaje kolona, nazvana po vrednostima izabranih ključnih atributa (npr. samo broj parcele). Podrazumevano se koriste ključni atributi izabrani u Istraživaču podataka, ili svi ako nijedan nije izabran. Potreban je bar jedan.',
+    recordsAll:
+      'Izvoze se podaci svih zapisa: postavite filter u Istraživaču podataka da biste izvezli samo neke od njih.',
+    recordsFiltered: 'Izvoze se samo podaci koji odgovaraju trenutnom filteru Istraživača podataka.',
+    rowAttribute: 'Redovi (naziv atributa taksona, npr. vrsta)',
+    rowAttributeInfo:
+      'Svaka različita vrednost ovog atributa postaje red tabele. Atributi taksona se izvoze sa naučnim nazivom, jer svi taksoni koji nisu na listi imaju isti kod.',
+    secondRowAttribute: 'Drugi atribut reda, opciono (npr. sprat)',
+    secondRowAttributeInfo:
+      'Koristite ga kada se ista vrsta može pojaviti više puta u zapisu (npr. u različitim spratovima): svaka kombinacija postaje poseban red.',
+    valueAttribute: 'Vrednosti (npr. pokrovnost)',
+    valueAttributeInfo:
+      'Vrednost prikazana u ćelijama. Atributi koda se izvoze sa kodom, a ne sa oznakom. Ako se red pojavi više puta u zapisu sa različitim vrednostima, ćelija sadrži sve vrednosti.',
+  },
   dataQuery: {
     aggregateFunctionsOf: 'Agregatne funkcije za {{name}}',
     ai: {
@@ -57,10 +107,35 @@ Precizirajte upit (npr. dodavanjem filtera) da biste smanjili broj stavki.
     total: 'Ukupno',
     viewOptions: 'Prikaz',
   },
+  dataVis: {
+    errorLoadingData: 'Greška pri učitavanju podataka',
+    noData: 'Ovaj upit nije vratio podatke',
+    noSelection: 'Napravite izbor pomoću panela sa lijeve strane ili izaberite postojeći upit iz "Upravljaj upitima"',
+  },
   editSelectedRecord: 'Uredi izabrani zapis',
-  filterAttributeTypes: 'Filtriraj tipove atributa',
   filterAttributes: 'Filtriraj atribute',
+  filterAttributeTypes: 'Filtriraj tipove atributa',
   filterMessages: 'Filtriraj poruke',
+  filterRecords: {
+    buttonTitle: 'Filtriraj zapise',
+    expressionEditorHeader: 'Izraz za filtriranje zapisa',
+  },
+  invalidRecord: 'Neispravan zapis',
+  mapView: {
+    layersControl: {
+      areasOfInterest: 'Područja od interesa',
+      baseLayers: 'Osnovni slojevi',
+      inputData: 'Uneseni podaci',
+      preloadedLayers: 'Unaprijed učitani slojevi',
+      samplingPointData: 'Podaci o tačkama uzorka',
+    },
+    layersPanel: {
+      markers: '{{count}} markera',
+      markers_one: '{{count}} marker',
+      markers_few: '{{count}} markera',
+      markers_other: '{{count}} markera',
+    },
+  },
   messageTypeFilter: {
     valueRequired: 'Obavezna vrijednost',
     valueInvalid: 'Neispravna vrijednost',
@@ -70,17 +145,15 @@ Precizirajte upit (npr. dodavanjem filtera) da biste smanjili broj stavki.
     recordKeyDuplicate: 'Duplirani ključ zapisa',
     nodesCount: 'Broj čvorova',
   },
-  filterRecords: {
-    buttonTitle: 'Filtriraj zapise',
-    expressionEditorHeader: 'Izraz za filtriranje zapisa',
-  },
-  invalidRecord: 'Neispravan zapis',
   nodeDefsSelector: {
     hide: 'Sakrij birač definicija čvorova',
     show: 'Prikaži birač definicija čvorova',
     nodeDefFrequency: `{{nodeDefLabel}} (učestalost)`,
     searchPlaceholder: 'Pretraži varijablu po nazivu',
   },
+  recordDeleted_few: `{{count}} zapisa su uspješno obrisana!`,
+  recordDeleted_one: `Zapis je uspješno obrisan!`,
+  recordDeleted_other: `{{count}} zapisa je uspješno obrisano!`,
   records: {
     clone: 'Kloniraj',
     confirmDeleteRecord: `Obrisati zapis "{{keyValues}}"?`,
@@ -152,9 +225,6 @@ Spajanje nije moguće izvršiti.`,
       selectedRecords: 'Samo izabrani zapisi ({{selectedRecordsCount}})',
     },
   },
-  recordDeleted_one: `Zapis je uspješno obrisan!`,
-  recordDeleted_few: `{{count}} zapisa su uspješno obrisana!`,
-  recordDeleted_other: `{{count}} zapisa je uspješno obrisano!`,
   recordsSource: {
     label: 'Izvor',
   },
@@ -163,71 +233,8 @@ Spajanje nije moguće izvršiti.`,
   selectedAttributes: 'Izabrani atributi:',
   selectedDimensions: 'Izabrane dimenzije',
   selectedMeasures: 'Izabrane mjere',
-  sortableItemsInfo: 'Prevucite i spustite da ih sortirate',
   showValidationReport: 'Prikaži izvještaj o validaciji',
   sort: 'Sortiraj',
-  dataExport: {
-    source: {
-      label: 'Izvor',
-      allRecords: 'Svi zapisi',
-      filteredRecords: 'Samo filtrirani zapisi',
-      selectedRecord: 'Samo izabrani zapis',
-      selectedRecord_few: 'Samo {{count}} izabrana zapisa',
-      selectedRecord_other: 'Samo {{count}} izabranih zapisa',
-    },
-    title: 'Izvezi podatke',
-  },
-  dataMatrixExport: {
-    intro: `Izvezite podatke entiteta **{{entity}}** kao tabelu sa:
-
-- jednim **redom** za svaku različitu vrednost atributa reda (npr. za svaku vrstu i sprat);
-- jednom **kolonom** za svaki zapis, nazvanom po njegovom ključu ({{keys}});
-- u ćelijama, vrednošću atributa vrednosti (npr. pokrovnost).
-
-Ovo je format koji koriste alati za analizu vegetacije kao što su Turboveg, Juice i Synbiosys.`,
-    layout: {
-      dataMatrix: 'Matrica podataka',
-      info: 'Tabela: redovi i kolone kako su prikazani u Istraživaču podataka. Matrica podataka: jedan red po vrsti (ili drugom atributu) i jedna kolona po zapisu, kako zahtevaju alati za analizu vegetacije kao što je Turboveg.',
-      label: 'Izvezi kao',
-      table: 'Tabela',
-    },
-    preview: 'Pregled',
-    previewRecord: '{{keys}} zapisa {{number}}',
-    recordKeys: 'Ključni atributi za nazive kolona zapisa',
-    recordKeysInfo:
-      'Svaki zapis postaje kolona, nazvana po vrednostima izabranih ključnih atributa (npr. samo broj parcele). Podrazumevano se koriste ključni atributi izabrani u Istraživaču podataka, ili svi ako nijedan nije izabran. Potreban je bar jedan.',
-    recordsAll:
-      'Izvoze se podaci svih zapisa: postavite filter u Istraživaču podataka da biste izvezli samo neke od njih.',
-    recordsFiltered: 'Izvoze se samo podaci koji odgovaraju trenutnom filteru Istraživača podataka.',
-    rowAttribute: 'Redovi (naziv atributa taksona, npr. vrsta)',
-    rowAttributeInfo:
-      'Svaka različita vrednost ovog atributa postaje red tabele. Atributi taksona se izvoze sa naučnim nazivom, jer svi taksoni koji nisu na listi imaju isti kod.',
-    secondRowAttribute: 'Drugi atribut reda, opciono (npr. sprat)',
-    secondRowAttributeInfo:
-      'Koristite ga kada se ista vrsta može pojaviti više puta u zapisu (npr. u različitim spratovima): svaka kombinacija postaje poseban red.',
-    valueAttribute: 'Vrednosti (npr. pokrovnost)',
-    valueAttributeInfo:
-      'Vrednost prikazana u ćelijama. Atributi koda se izvoze sa kodom, a ne sa oznakom. Ako se red pojavi više puta u zapisu sa različitim vrednostima, ćelija sadrži sve vrednosti.',
-  },
-  dataVis: {
-    errorLoadingData: 'Greška pri učitavanju podataka',
-    noData: 'Ovaj upit nije vratio podatke',
-    noSelection: 'Napravite izbor pomoću panela sa lijeve strane ili izaberite postojeći upit iz "Upravljaj upitima"',
-  },
+  sortableItemsInfo: 'Prevucite i spustite da ih sortirate',
   viewSelectedRecord: 'Prikaži izabrani zapis',
-  mapView: {
-    layersControl: {
-      areasOfInterest: 'Područja od interesa',
-      baseLayers: 'Osnovni slojevi',
-      inputData: 'Uneseni podaci',
-      preloadedLayers: 'Unaprijed učitani slojevi',
-      samplingPointData: 'Podaci o tačkama uzorka',
-    },
-    layersPanel: {
-      markers: '{{count}} markera',
-      markers_one: '{{count}} marker',
-      markers_few: '{{count}} markera',
-      markers_other: '{{count}} markera',
-    },
-  },
 }

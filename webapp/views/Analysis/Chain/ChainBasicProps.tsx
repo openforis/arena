@@ -63,7 +63,7 @@ export const ChainBasicProps = (props: ChainBasicPropsProps) => {
 
   return (
     <div className="chain-basic-props">
-      <FormItem label="chainView.formName">
+      <FormItem label="analysis:chainView.formName">
         <Input
           id={TestId.chainDetails.chainName}
           onChange={onNameChange}
@@ -79,7 +79,7 @@ export const ChainBasicProps = (props: ChainBasicPropsProps) => {
       <LabelsEditor
         autoFocus
         labels={chain.props?.labels}
-        formLabelKey="chainView.formLabel"
+        formLabelKey="analysis:chainView.formLabel"
         readOnly={!editable}
         validation={Validation.getFieldValidation(Chain.keysProps.labels)(validation)}
         onChange={(labels) => updateChain({ ...chain, props: { ...chain.props, labels } })}
@@ -90,7 +90,7 @@ export const ChainBasicProps = (props: ChainBasicPropsProps) => {
         readOnly={!editable}
         onChange={(descriptions) => updateChain({ ...chain, props: { ...chain.props, descriptions } })}
       />
-      <FormItem label="chainView.samplingDesign" className="sampling-design-form-item">
+      <FormItem label="analysis:chainView.samplingDesign" className="sampling-design-form-item">
         <Checkbox
           checked={Chain.hasSamplingDesign(chain)}
           validation={Validation.getFieldValidation(Chain.keysProps.samplingDesign)(validation)}
@@ -98,13 +98,13 @@ export const ChainBasicProps = (props: ChainBasicPropsProps) => {
           disabled={samplingDesignDisabled || !editable}
         />
       </FormItem>
-      <FormItem label="chainView.records">
+      <FormItem label="analysis:chainView.records">
         <div className="records-count-wrapper">
           {RecordStep.steps.map(({ id, name }, index) => (
             <div className="records-count" key={id}>
               {index > 0 && <span>-</span>}
               <span>
-                {i18n.t('chainView.recordsInStepCount', {
+                {i18n.t('analysis:chainView.recordsInStepCount', {
                   recordsCount: recordsCountByStep[id],
                   step: i18n.t(`surveyForm:step.${name}`),
                 })}

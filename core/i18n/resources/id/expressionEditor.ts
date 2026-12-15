@@ -1,0 +1,51 @@
+export default {
+  ancestorEntities: 'Entitas leluhur',
+  and: 'DAN',
+  areaOfInterestEditor: {
+    areaOfInterest: 'Area minat',
+    areasOfInterestNotDefined: 'Belum ada area minat yang didefinisikan: tentukan di Info Survei → Peta',
+  },
+  call: 'Fungsi',
+  const: 'Nilai konstan',
+  coordinateAttribute: 'Atribut koordinat',
+  coordinateAttributeWithPosition: 'Atribut koordinat {{position}}',
+  dateTimeDiffEditor: {
+    firstDateAttribute: 'Atribut tanggal pertama',
+    firstTimeAttribute: 'Atribut waktu pertama',
+    secondDateAttribute: 'Atribut tanggal kedua',
+    secondTimeAttribute: 'Atribut waktu kedua',
+  },
+  error: {
+    selectOneVariable: 'Silakan pilih satu variabel',
+  },
+  geoCoordinateAtDistanceEditor: {
+    coordinateAttributeOrigin: 'Atribut koordinat asal',
+    distanceAttribute: 'Atribut jarak',
+    bearingAttribute: 'Atribut arah (bearing)',
+  },
+  group: 'Grup ()',
+  header: {
+    editingExpressionForNodeDefinition: 'Menyunting ekspresi {{qualifier}} untuk "{{nodeDef}}"',
+    editingFunctionForNodeDefinition: 'Menyunting fungsi "{{functionName}}" untuk "{{nodeDef}}"',
+  },
+  node: 'Node (atribut atau entitas)',
+  operator: 'Operator',
+  or: 'ATAU',
+  qualifier: {
+    'default-values': 'nilai bawaan',
+    'default-values-apply-if': 'nilai bawaan berlaku jika',
+    'editable-if': 'dapat disunting jika',
+    'max-count': 'jumlah maks.',
+    'min-count': 'jumlah min.',
+    'relevant-if': 'relevan jika',
+    validations: 'aturan validasi',
+    'validations-apply-if': 'aturan validasi berlaku jika',
+    'visible-if': 'visibilitas',
+  },
+  selectAFunction: 'Pilih fungsi',
+  valueType: {
+    constant: 'Konstanta',
+    expression: 'Ekspresi',
+  },
+  var: 'Variabel',
+}

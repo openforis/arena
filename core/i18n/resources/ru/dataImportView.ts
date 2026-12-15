@@ -22,10 +22,8 @@ export default {
     label: 'Размер фрагмента при загрузке файла',
   },
   forceImportFromAnotherSurvey: 'Принудительный импорт из другого опроса',
-
   importFromArena: 'Arena/Arena Mobile',
   importFromCollect: 'Collect / Collect Mobile',
-  importFromOdk: 'ODK / ODK Collect',
   importFromCsvExcel: 'CSV/Excel',
   importFromCsvStepsInfo: `### Шаги импорта
 1. Выберите целевую сущность
@@ -36,6 +34,7 @@ export default {
 6. Проверьте файл
 7. Начать импорт
 `,
+  importFromOdk: 'ODK / ODK Collect',
   importIntoCycle: 'Импортировать в цикл',
   importIntoMultipleEntityOrAttribute: 'Импортировать в множественную сущность или атрибут',
   importPreview: {
@@ -148,14 +147,6 @@ $t(dataImportView:jobs.DataImportJob.importCompleteSummary)`,
     startImport: 'Начать импорт',
   },
   templateForImport: 'Шаблон для импорта',
-  templateFor_specificDataImport_csv: 'Шаблон для импорта данных (CSV)',
-  templateFor_specificDataImport_xlsx: 'Шаблон для импорта данных (Excel)',
-  templateFor_genericDataImport_csv: 'Шаблон для импорта данных (общий, CSV)',
-  templateFor_genericDataImport_xlsx: 'Шаблон для импорта данных (общий, Excel)',
-  templateFor_specificDataImport_withImages_csv: 'Шаблон для импорта с изображениями (ZIP, CSV)',
-  templateFor_specificDataImport_withImages_xlsx: 'Шаблон для импорта с изображениями (ZIP, Excel)',
-  templateFor_genericDataImport_withImages_csv: 'Шаблон для импорта с изображениями (общий, ZIP, CSV)',
-  templateFor_genericDataImport_withImages_xlsx: 'Шаблон для импорта с изображениями (общий, ZIP, Excel)',
   validateFile: 'Проверить файл',
   validateFileInfo:
     'Процесс проверки проверяет, что файл содержит действительные данные в соответствии с типом данных каждого атрибута.',

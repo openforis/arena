@@ -110,9 +110,9 @@ const ExpressionEditor = (props: ExpressionEditorProps) => {
 
   const idPrefix = `expression-editor-${placeholder ? 'placeholder' : index}-${qualifier}`
 
-  const qualifierLabel = i18n.t(`expressionEditor.qualifier.${qualifier}`)
+  const qualifierLabel = i18n.t(`expressionEditor:qualifier.${qualifier}`)
   const popupHeader = nodeDefCurrent
-    ? i18n.t('expressionEditor.header.editingExpressionForNodeDefinition', {
+    ? i18n.t('expressionEditor:header.editingExpressionForNodeDefinition', {
         qualifier: qualifierLabel,
         nodeDef: NodeDef.getName(nodeDefCurrent),
       })
@@ -173,7 +173,7 @@ const ExpressionEditor = (props: ExpressionEditorProps) => {
                 id={`${idPrefix}-ai-explain-btn`}
                 onClick={() => setExplainOpen(true)}
                 testId={TestId.expressionEditor.explainBtn(qualifier, index)}
-                title="aiExpression.explain.title"
+                title="ai:expression.explain.title"
               />
             </AiPolicyBlockedTooltip>
           )}

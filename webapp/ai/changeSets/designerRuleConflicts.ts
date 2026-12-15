@@ -18,8 +18,8 @@ import type { ChangeSet, ConflictReason, NodeDefOperation, OperationConflict } f
 
 type KeyedMessage = { key: string; params: Record<string, unknown> }
 
-const EXPRESSION_INVALID_KEY = 'aiAssistant.issues.expressionInvalid'
-const NODE_DEF_INVALID_KEY = 'aiAssistant.issues.nodeDefInvalid'
+const EXPRESSION_INVALID_KEY = 'aiAssistant:issues.expressionInvalid'
+const NODE_DEF_INVALID_KEY = 'aiAssistant:issues.nodeDefInvalid'
 
 // the checks of the preview build messages with a translator: this one keeps the key and its params instead
 const keepKey = (key: string, params: Record<string, unknown> = {}): string => JSON.stringify({ key, params })
@@ -71,7 +71,7 @@ const selectOperations = (
  * @param {object} params - Parameters.
  * @param {string[]} [params.operationIds] - Operations to report and check (default: all).
  * @returns {OperationConflict[]} One conflict per operation that breaks a rule: reason = the i18n key of the issue
- * (`aiAssistant.issues.*`), params = its interpolation values.
+ * (`aiAssistant:issues.*`), params = its interpolation values.
  */
 export const findStructuralConflicts = ({
   changeSet,
@@ -102,7 +102,7 @@ export const findStructuralConflicts = ({
  * @param {object} params - Parameters.
  * @param {string[]} params.operationIds - Operations about to be applied.
  * @returns {Promise<OperationConflict[]>} The conflicts: every operation on an invalid node definition, reason
- * `aiAssistant.issues.nodeDefInvalid`, params `{ name, count, issues: [{ key, params }] }`.
+ * `aiAssistant:issues.nodeDefInvalid`, params `{ name, count, issues: [{ key, params }] }`.
  */
 export const findValidationConflicts = async ({
   changeSet,

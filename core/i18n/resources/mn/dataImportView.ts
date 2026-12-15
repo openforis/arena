@@ -22,10 +22,8 @@ export default {
     label: 'Файл байршуулах хэсгийн хэмжээ',
   },
   forceImportFromAnotherSurvey: 'Өөр судалгаанаас албадан импортлох',
-
   importFromArena: 'Арена/Арена Мобайл',
   importFromCollect: 'Цуглуулах / Цуглуулах Мобайл',
-  importFromOdk: 'ODK / ODK Collect',
   importFromCsvExcel: 'CSV/Excel',
   importFromCsvStepsInfo: `### Импортлох алхамууд
 1. Зорилтот объектыг сонгох
@@ -36,6 +34,7 @@ export default {
 6. Файлыг баталгаажуулах
 7. Импортлохыг эхлүүлэх
 `,
+  importFromOdk: 'ODK / ODK Collect',
   importIntoCycle: 'Мөчлөгт импортлох',
   importIntoMultipleEntityOrAttribute: 'Олон объектод эсвэл шинж чанарт импортлох',
   importPreview: {
@@ -148,14 +147,6 @@ $t(dataImportView:jobs.DataImportJob.importCompleteSummary)`,
     startImport: 'Импортлохыг эхлүүлэх',
   },
   templateForImport: 'Импортын загвар',
-  templateFor_specificDataImport_csv: 'Өгөгдөл импортлох загвар (CSV)',
-  templateFor_specificDataImport_xlsx: 'Өгөгдөл импортлох загвар (Excel)',
-  templateFor_genericDataImport_csv: 'Өгөгдлийн ерөнхий загвар (CSV)',
-  templateFor_genericDataImport_xlsx: 'Өгөгдлийн ерөнхий загвар (Excel)',
-  templateFor_specificDataImport_withImages_csv: 'Зурагтай импортлох загвар (ZIP, CSV)',
-  templateFor_specificDataImport_withImages_xlsx: 'Зурагтай импортлох загвар (ZIP, Excel)',
-  templateFor_genericDataImport_withImages_csv: 'Зурагтай импортлох ерөнхий загвар (ZIP, CSV)',
-  templateFor_genericDataImport_withImages_xlsx: 'Зурагтай импортлох ерөнхий загвар (ZIP, Excel)',
   validateFile: 'Файлыг баталгаажуулах',
   validateFileInfo:
     'Баталгаажуулах үйл явц нь файл нь шинж чанар бүрийн өгөгдлийн төрлийн дагуу хүчинтэй өгөгдөл агуулж байгаа эсэхийг шалгадаг.',

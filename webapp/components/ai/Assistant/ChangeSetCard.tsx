@@ -68,17 +68,17 @@ const ChangeSetFullCard = ({
 
   return (
     <fieldset
-      aria-label={t('aiAssistant.card.title')}
+      aria-label={t('aiAssistant:card.title')}
       className="ai-assistant-card"
       data-testid={TestId.aiAssistant.changeSetCard}
     >
       <div className="ai-assistant-card__header">
-        <strong>{t('aiAssistant.card.title')}</strong>
+        <strong>{t('aiAssistant:card.title')}</strong>
         <span>{cardState.changeSet.summary}</span>
       </div>
       {conflictIds.length > 0 && (
         <output className="ai-change-item__stale" data-testid={TestId.aiAssistant.stale}>
-          {t('aiAssistant.card.stale')}
+          {t('aiAssistant:card.stale')}
         </output>
       )}
       <ul className="ai-assistant-card__rows">{nodeDefItems.map(renderRow)}</ul>
@@ -99,20 +99,20 @@ const ChangeSetFullCard = ({
         <div className="ai-assistant-card__footer">
           {selection.progress && (
             <p className="ai-assistant-card__hint" data-testid={TestId.aiAssistant.applyProgress}>
-              {t('aiAssistant.card.applying', selection.progress)}
+              {t('aiAssistant:card.applying', selection.progress)}
             </p>
           )}
-          {dirty && <p className="ai-assistant-card__hint">{t('aiAssistant.card.saveCurrentEditFirst')}</p>}
+          {dirty && <p className="ai-assistant-card__hint">{t('aiAssistant:card.saveCurrentEditFirst')}</p>}
           <Button
             disabled={busy || dirty || selectedIds.length === 0}
-            label="aiAssistant.card.applySelected"
+            label="aiAssistant:card.applySelected"
             onClick={() => void selection.apply()}
             primary
             testId={TestId.aiAssistant.applyBtn}
           />
           <Button
             disabled={busy}
-            label="aiAssistant.card.discard"
+            label="aiAssistant:card.discard"
             onClick={discard}
             testId={TestId.aiAssistant.discardBtn}
             variant="text"

@@ -47,7 +47,7 @@ const TitleField = (props: AccessRequestInputFieldProps) => {
   return (
     <Dropdown
       className="dropdown-user-title"
-      itemLabel={(item) => i18n.t(`user.titleValues.${item.value}`)}
+      itemLabel={(item) => i18n.t(`usersView:user.titleValues.${item.value}`)}
       itemValue="value"
       items={titleItems}
       onChange={(item) => onChange({ name, value: item?.value ?? null })}

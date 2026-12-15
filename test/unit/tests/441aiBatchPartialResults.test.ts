@@ -8,8 +8,8 @@ import { runTranslateAllLabels } from '@webapp/ai/workflows/translateAllLabels'
 import * as SB from '../../utils/surveyBuilder'
 import { LANGUAGES, namespaceByLanguage } from '../utils/i18nParity'
 
-const commonByLang = namespaceByLanguage('common')
-const en = commonByLang.en
+const aiByLang = namespaceByLanguage('ai')
+const en = aiByLang.en
 
 const noGuard = async () => {}
 const generateText = async () => ''
@@ -290,11 +290,11 @@ describe('AI batch partial results (441)', () => {
     const placeholders = (text: string): string[] => (text.match(/\{\{\w+\}\}/g) ?? []).sort()
 
     test.each(LANGUAGES)('%s tells that the run stopped and what is kept', (lang) => {
-      const texts = commonByLang[lang].aiBatch
+      const texts = aiByLang[lang].batch
       for (const key of ['stop', 'stopping', 'confirmStop', 'keepRunning', 'stoppedCancelled', 'stoppedError']) {
         expect([key, typeof texts[key]]).toEqual([key, 'string'])
       }
-      expect(placeholders(texts.stoppedCancelled)).toEqual(placeholders(en.aiBatch.stoppedCancelled))
+      expect(placeholders(texts.stoppedCancelled)).toEqual(placeholders(en.batch.stoppedCancelled))
       expect(placeholders(texts.stoppedError)).toEqual(['{{done}}', '{{message}}', '{{total}}'])
     })
   })

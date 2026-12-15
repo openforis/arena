@@ -153,7 +153,7 @@ export const AssistantSuggestions = ({
       {list}
       {total > shown.length && (
         <Button
-          label="aiAssistant.start.seeAllSuggestions"
+          label="aiAssistant:start.seeAllSuggestions"
           labelParams={{ count: total }}
           onClick={assistantPanelStore.showSuggestions}
           size="small"

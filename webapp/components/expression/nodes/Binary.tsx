@@ -53,7 +53,7 @@ const Binary = (props: ExpressionNodeComponentProps) => {
           <Dropdown
             className="operator"
             items={Expression.operators.binaryValues}
-            placeholder={i18n.t('expressionEditor.operator')}
+            placeholder={i18n.t('expressionEditor:operator')}
             selection={binaryOperator}
             onChange={(item) => onChange(A.assoc('operator', item?.value ?? '', node))}
           />

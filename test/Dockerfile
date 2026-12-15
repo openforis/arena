@@ -2,13 +2,13 @@
 # to make this work faster when there have been changes.
 ############################################################
 
-FROM node:24.22.3 AS test
+FROM node:24.24.0 AS test
 
 # Install git, netcat and PM2 (cross-env is a project dependency)
 RUN apt-get update; \
     apt-get install -y --no-install-recommends git netcat-openbsd; \
     apt-get autoremove; apt-get clean; rm -rf /var/lib/apt/lists/*; \
-    npm install -g --ignore-scripts pm2@7.0.4
+    npm install -g --ignore-scripts pm2@7.1.4
 
 WORKDIR /app
 

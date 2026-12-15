@@ -1,0 +1,18 @@
+.import-template {
+  .modal-content {
+    width: 42rem;
+    max-width: 95vw;
+  }
+
+  .modal-body {
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+  }
+
+  .form-item {
+    display: grid;
+    grid-template-columns: 10rem auto;
+    align-items: center;
+  }
+}

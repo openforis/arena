@@ -8,7 +8,7 @@ import type {
 import { useI18n } from '@webapp/store/system'
 import { TestId } from '@webapp/utils/testId'
 
-const PREFIX = 'mapWorkspace.screenshot'
+const PREFIX = 'map:mapWorkspace.screenshot'
 
 type ScreenshotAttachFieldsProps = {
   candidates: ScreenshotPlotCandidate[]

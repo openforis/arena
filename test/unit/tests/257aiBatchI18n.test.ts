@@ -1,6 +1,6 @@
 import { CYRILLIC, CYRILLIC_LANGUAGES, LANGUAGES, namespaceByLanguage, pluralFormsOf } from '../utils/i18nParity'
 
-const commonByLang = namespaceByLanguage('common')
+const aiByLang = namespaceByLanguage('ai')
 const formByLang = namespaceByLanguage('surveyForm')
 
 /**
@@ -28,7 +28,7 @@ describe('AI batch texts (257)', () => {
   })
 
   test.each(CYRILLIC_LANGUAGES)('%s texts are written in Cyrillic', (lang) => {
-    const texts = [...Object.values(commonByLang[lang].aiBatch), ...failedTexts(lang)]
+    const texts = [...Object.values(aiByLang[lang].batch), ...failedTexts(lang)]
     for (const text of texts) {
       expect([text, CYRILLIC.test(text as string)]).toEqual([text, true])
     }

@@ -34,7 +34,7 @@ export const ValueType = {
 
 const valueTypeItems = Object.keys(ValueType).map((valueType) => ({
   key: valueType,
-  label: `expressionEditor.valueType.${valueType}`,
+  label: `expressionEditor:valueType.${valueType}`,
 }))
 
 const extractConstantValue = ({ values }) => {

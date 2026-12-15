@@ -59,7 +59,7 @@ const LevelDetails = (props: LevelDetailsProps) => {
       {!single && (
         <>
           <div className="category__level-header">
-            <h4 className="label">{i18n.t('categoryEdit.level.title', { levelPosition: levelIndex + 1 })}</h4>
+            <h4 className="label">{i18n.t('category:categoryEdit.level.title', { levelPosition: levelIndex + 1 })}</h4>
             {!readOnly && canBeDeleted && (
               <ButtonIconDelete
                 onClick={() => Actions.deleteLevel({ category, level })}
@@ -102,7 +102,9 @@ const LevelDetails = (props: LevelDetailsProps) => {
       </div>
 
       {levelIndex > 0 && !canShowItems && (
-        <div className="category__level-items-message">{i18n.t('categoryEdit.level.selectItemFromPreviousLevel')}</div>
+        <div className="category__level-items-message">
+          {i18n.t('category:categoryEdit.level.selectItemFromPreviousLevel')}
+        </div>
       )}
 
       {canShowItems &&

@@ -90,7 +90,7 @@ const ScenesMessage = ({ message, showRetry, onRetry }: ScenesMessageProps): Rea
       <span data-testid={TestId.mapWorkspace.scenesMessage}>{t(message.key, message.params)}</span>
       {showRetry && (
         <Button variant="text" size="small" onClick={onRetry} data-testid={TestId.mapWorkspace.scenesRetry}>
-          {t('mapWorkspace.scenes.messages.retry')}
+          {t('map:mapWorkspace.scenes.messages.retry')}
         </Button>
       )}
     </output>
@@ -145,7 +145,7 @@ export const ScenesPanel = (): React.ReactElement => {
 
   return (
     <div className="scenes-panel" data-testid={TestId.mapWorkspace.scenesPanel}>
-      <p className="scenes-panel__intro">{t('mapWorkspace.scenes.intro')}</p>
+      <p className="scenes-panel__intro">{t('map:mapWorkspace.scenes.intro')}</p>
       <ScenesAreaControl
         areaKey={area.areaKey}
         plotAvailable={area.plotAvailable}

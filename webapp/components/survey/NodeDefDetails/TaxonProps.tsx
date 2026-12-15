@@ -94,7 +94,7 @@ const TaxonProps = (props: TaxonPropsProps) => {
 
   return (
     <>
-      <FormItem label="taxonomy.header">
+      <FormItem label="taxonomy:header">
         <div className="taxonomy-selector">
           <TaxonomySelector
             disabled={readOnly || !canUpdateTaxonomy}
@@ -131,7 +131,7 @@ const TaxonProps = (props: TaxonPropsProps) => {
       <ItemImagesDisplayFormItem state={state} Actions={Actions} readOnly={readOnly} />
 
       <LabelsEditor
-        formLabelKey="taxonomy.vernacularNameLabel"
+        formLabelKey="taxonomy:vernacularNameLabel"
         placeholder="surveyForm:nodeDefTaxon.vernacularName"
         labels={NodeDef.getVernacularNameLabels(nodeDef)}
         onChange={(value) => Actions.setProp({ state, key: NodeDef.propKeys.vernacularNameLabels, value })}
@@ -189,7 +189,7 @@ const TaxonProps = (props: TaxonPropsProps) => {
         )}
 
         {taxonomyToEdit && (
-          <PanelRight width="100vw" onClose={onTaxonomyEditPanelClose} header={i18n.t('taxonomy.header')}>
+          <PanelRight width="100vw" onClose={onTaxonomyEditPanelClose} header={i18n.t('taxonomy:header')}>
             <TaxonomyDetails
               onNameDuplicateChange={setEditedNameDuplicate}
               showClose={false}

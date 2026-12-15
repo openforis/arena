@@ -172,7 +172,12 @@ export const CategorySelector = (props: CategorySelectorProps) => {
         </PanelRight>
       )}
       {categoryToEdit && (
-        <PanelRight width="100vw" onClose={onCategoryEditPanelClose} header={i18n.t('categoryEdit.header')} showFooter>
+        <PanelRight
+          width="100vw"
+          onClose={onCategoryEditPanelClose}
+          header={i18n.t('category:categoryEdit.header')}
+          showFooter
+        >
           <CategoryDetails
             categoryUuid={Category.getUuid(categoryToEdit)}
             onCategoryUpdate={onCategoryUpdate}

@@ -8,7 +8,7 @@ import { DialogActions } from '@webapp/components/ui'
 import { useI18n } from '@webapp/store/system'
 import { TestId } from '@webapp/utils/testId'
 
-const PREFIX = 'mapWorkspace.screenshot'
+const PREFIX = 'map:mapWorkspace.screenshot'
 
 /**
  * Renders the preview of the image that will be saved or downloaded.

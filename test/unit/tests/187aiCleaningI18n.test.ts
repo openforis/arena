@@ -34,13 +34,13 @@ const errorKeys = [
 
 describe('cleaning translations', () => {
   test('en has exactly the aiCleaning keys used by the code', () => {
-    expect(leafPaths(en.common.aiCleaning)).toEqual(cleaningKeys)
+    expect(leafPaths(en.ai.cleaning)).toEqual(cleaningKeys)
   })
 
   test('every language labels the four cleaning tools', () => {
     for (const lang of LANGUAGES) {
       for (const name of toolNames) {
-        const label = RESOURCES[lang].common.aiAssistant?.tools?.[name]
+        const label = RESOURCES[lang].aiAssistant?.tools?.[name]
         expect([lang, name, typeof label === 'string' && label.trim().length > 0]).toEqual([lang, name, true])
       }
     }
@@ -66,7 +66,7 @@ describe('cleaning translations', () => {
       'attributeName',
       'type',
     ])
-    expect(placeholders(resolveKey('en', 'aiCleaning.card.counts'))).toEqual(['applied', 'conflict', 'failed'])
-    expect(placeholders(resolveKey('en', 'aiCleaning.card.applying'))).toEqual(['done', 'total'])
+    expect(placeholders(resolveKey('en', 'ai:cleaning.card.counts'))).toEqual(['applied', 'conflict', 'failed'])
+    expect(placeholders(resolveKey('en', 'ai:cleaning.card.applying'))).toEqual(['done', 'total'])
   })
 })

@@ -114,6 +114,14 @@ export const JobsHeader = ({ onRefresh, highlighted = false }: Props) => {
 - Every UI text goes through i18next. The texts are in `core/i18n/resources/<lang>/<namespace>.ts`, and
   each namespace is registered in `core/i18n/resources/<lang>/index.ts`. Missing texts fall back to English.
   Recent PRs add new keys to every language, and big features get their own namespace (e.g. `systemLogsView.ts`).
+- The default `common` namespace (`common.ts`) holds only texts shared by several views: generic labels
+  (`common.*`), the app layout (`appModules`, `header`, `sidebar`), shared components (`confirm`, `dropzone`,
+  `itemsTable`, `itemImages`, `importTemplate`, `extraProp`, `nodeDefsTypes`, `geo`, `files`, `surveyDefsLoader`),
+  `urls`/`links` and the `expression` and `record` messages of `core`. Texts of a single view or area go in that
+  area's namespace: e.g. `analysis` (chain view), `map` (map view and workspace), `category`, `taxonomy`, `ai` (AI
+  features), `aiAssistant`, `expressionEditor`, `helpView`, `surveysView`, `recordView`.
+- In every namespace file the top-level keys are sorted alphabetically (in `common.ts`, the `common` group comes first):
+  add a new key in its place.
 - Only English is always loaded: the other languages are separate chunks, loaded the first time they are used, in
   the webapp (`webapp/store/system/i18n/i18nInstance.ts`, downloaded by the browser) and in the server
   (`createI18nAsync(lang)` in `core/i18n/i18nFactory.ts`, so the job threads load only the languages they use).

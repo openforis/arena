@@ -272,7 +272,7 @@ export const fetchTaxonomiesBySurveyId = async (
     : taxonomies
 }
 
-export const { countTaxonomiesBySurveyId, countTaxaBySurveyId, countTaxaByTaxonomyUuid } = TaxonomyRepository
+export const { countTaxonomiesBySurveyId, countTaxaBySurveyId, countTaxaByTaxonomyUuid, countTaxa } = TaxonomyRepository
 
 const validateTaxonomy = async (
   surveyId: number,

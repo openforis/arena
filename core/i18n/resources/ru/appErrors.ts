@@ -1,4 +1,90 @@
 export default {
+  aggregateFunctionInvalid: `Пользовательская агрегатная функция "{{name}}" недействительна: отредактируйте её, чтобы исправить`,
+  aiApiKeyMissing: 'Для провайдера {{provider}} требуется ключ API.',
+  aiApiKeyUnreadable:
+    'Сохранённый ключ API этого провайдера больше не читается (изменился секрет шифрования сервера). Измените провайдера в настройках ИИ и введите ключ снова.',
+  aiApplyTimeout:
+    'Сервер не ответил вовремя. Некоторые изменения могли быть применены: перезагрузите страницу, чтобы проверить.',
+  aiAssistantContextFull:
+    'Контекст модели заполнился до того, как ассистент смог ответить. Начните новый разговор, задайте более узкий вопрос или используйте модель с большим контекстом.',
+  aiAssistantNoAnswer: 'Ассистент завершил работу, не написав ответ. Повторите попытку или задайте более узкий вопрос.',
+  aiAssistantToolCallText:
+    'Модель записала вызов инструмента как текст вместо того, чтобы вызвать инструмент. Повторите попытку или используйте более крупную модель.',
+  aiBaseUrlMissing: 'Для провайдера, совместимого с OpenAI, требуется базовый URL.',
+  aiBaseUrlNotAllowed:
+    'Этот базовый URL указывает на внутренний адрес, к которому сервер Arena не обращается. Для модели на вашем компьютере используйте Локальный сервер ИИ. Для сервера вашей организации попросите администратора добавить его в серверы моделей организации.',
+  aiCallInvalid: 'Недопустимый запрос к ИИ ({{reason}}).',
+  aiDailyBudgetExceeded:
+    'Вы достигли сегодняшнего лимита ИИ-провайдера Arena по умолчанию. Он обнуляется в полночь по UTC. Вы можете продолжить работу со своим провайдером в настройках ИИ.',
+  aiDataDictionaryInvalid: 'ИИ не вернул пригодные описания полей.',
+  aiDataQueryDescriptionMissing: 'Опишите обычным языком данные, которые вы хотите увидеть.',
+  aiDataQueryEmpty: 'Сначала выберите сущность и атрибуты (или измерения и меры).',
+  aiDataQueryInvalid: 'ИИ не удалось сформировать корректный запрос по этому описанию: {{errors}}',
+  aiDataQueryNoEntities: 'В этом опросе нет сущностей, по которым можно выполнить запрос.',
+  aiDataQuerySummaryInvalid: 'ИИ не удалось предложить название и описание для этого запроса. Попробуйте ещё раз.',
+  aiDescriptionsInvalid: 'Описания полей от ИИ, отправленные с экспортом, недействительны.',
+  aiEncryptionMissing:
+    'Ключи API нельзя сохранить: на сервере нет секрета шифрования. Попросите администратора задать AI_USER_KEY_ENCRYPTION_SECRET.',
+  aiExpressionDescriptionMissing: 'Опишите нужное выражение простыми словами.',
+  aiExpressionExpressionMissing: 'Невозможно объяснить пустое выражение.',
+  aiExpressionNodeDefMissing: 'Невозможно сгенерировать выражение без целевого поля.',
+  aiExpressionNodeDefNotFound: 'Не удалось найти целевое поле (uuid {{nodeDefUuid}}).',
+  aiExpressionTypeInvalid: 'Неизвестный тип выражения: {{expressionType}}.',
+  aiFeatureDisabled: 'Функция ИИ "{{feature}}" отключена.',
+  aiFeaturesDisabled: 'Функции ИИ отключены в этом развертывании.',
+  aiFeatureUnknown: 'Неизвестная функция ИИ «{{feature}}».',
+  aiIncludeAiDescriptionsRemoved: 'Эта страница устарела. Перезагрузите её и повторите экспорт.',
+  aiInputTooLong: 'Поле ввода ИИ "{{field}}" превышает лимит в {{limit}} символов.',
+  aiLocalServerConsentCancelled: 'Запрос отменён.',
+  aiLocalServerContextExceeded:
+    'Запрос слишком длинный для размера контекста локальной модели. Загрузите модель с большим контекстом в LM Studio или сократите запрос.',
+  aiLocalServerError: 'Локальный сервер ИИ вернул ошибку (HTTP {{status}}).',
+  aiLocalServerModelMissing:
+    'Модель «{{modelId}}» недоступна на локальном сервере ИИ. Загрузите её в LM Studio или выберите другую модель в настройках ИИ.',
+  aiLocalServerUnreachable:
+    'Не удалось подключиться к серверу ИИ по адресу {{baseUrl}}. Запущен ли он с включённым CORS? Не заблокировал ли браузер доступ к устройствам локальной сети?',
+  aiModelListFailed: 'Не удалось получить список моделей от провайдера.',
+  aiModelMissing: 'Требуется идентификатор модели ИИ.',
+  aiNoEngineAvailable: 'Для этого запроса нельзя использовать ни один движок ИИ.',
+  aiNotAuthorized: 'У вас нет прав на использование этой функции ИИ здесь.',
+  aiNotConfigured:
+    'ИИ не настроен. Укажите личного провайдера в настройках ИИ или попросите администратора настроить провайдера по умолчанию.',
+  aiPolicyAboveCeiling:
+    'Уровень «$t(ai:policy.level.{{level}})» не разрешён на этом экземпляре Arena: нельзя передавать ИИ $t(ai:policy.dataClass.{{dataClass}}) (максимум: «$t(ai:policy.level.{{ceiling}})»).',
+  aiPolicyDataAboveSchema:
+    'Данные записей не могут быть менее строгими, чем структура опроса (структура: «$t(ai:policy.level.{{schema}})», данные записей: «$t(ai:policy.level.{{data}})»).',
+  aiPolicyInvalid: 'Недопустимая политика ИИ: выберите уровень для структуры опроса и для данных записей.',
+  aiPolicyRefused:
+    'Политика ИИ этого опроса не разрешает отправлять $t(ai:policy.dataClass.{{dataClass}}) $t(ai:policy.hostingClass.{{hostingClass}}).',
+  aiPromptTooLarge: 'Запрос к ИИ слишком большой ({{size}} символов; лимит {{limit}}).',
+  aiProviderAuth:
+    'Поставщик ИИ отклонил учётные данные. Проверьте ключ API в настройках ИИ или обратитесь к администратору.',
+  aiProviderChanged:
+    'Этот провайдер ИИ был изменён или удалён во время проверки. Перезагрузите настройки ИИ и повторите попытку.',
+  aiProviderChooseAnother: 'Запрос не отправлен. Выберите другого поставщика ИИ.',
+  aiProviderFieldNames: { model: 'Модель', baseUrl: 'Базовый URL', apiKey: 'Ключ API' },
+  aiProviderFieldTooLong:
+    'Значение провайдера слишком длинное: $t(appErrors:aiProviderFieldNames.{{field}}) может содержать не более {{max}} символов.',
+  aiProviderInvalid: 'Неподдерживаемый провайдер ИИ: {{provider}}.',
+  aiProviderLimitReached: 'Можно сохранить не более {{max}} провайдеров ИИ. Удалите один, чтобы добавить другой.',
+  aiProviderNotFound: 'Этот провайдер ИИ не существует или не принадлежит вам. Выберите другого провайдера.',
+  aiProviderNotGateway: 'Провайдер, сохранённый в этом браузере, вызывается из браузера, а не через сервер Arena.',
+  aiProviderRateLimited: 'Поставщик ИИ ограничивает запросы. Повторите попытку чуть позже.',
+  aiProviderRejected: 'Поставщик ИИ отклонил запрос (проверьте название модели в настройках ИИ).',
+  aiProviderResponseTooLarge:
+    'ИИ-провайдер прислал слишком большой ответ, и он был прерван. Повторите попытку или выберите другого провайдера.',
+  aiProviderUnavailable: 'Не удалось связаться с поставщиком ИИ. Повторите попытку позже.',
+  aiRateLimited: 'Слишком много запросов к ИИ. Подождите минуту и повторите попытку.',
+  aiRequestTimeout: 'ИИ слишком долго отвечал. Повторите попытку.',
+  aiSessionExpired: 'Сеанс истёк. Войдите снова.',
+  aiSurveyChanged: 'Опрос изменился, пока ассистент работал. Задайте вопрос ещё раз, чтобы использовать текущий опрос.',
+  aiToolNotOffered:
+    'ИИ запросил инструмент, который ему не разрешено использовать, поэтому ответ отброшен. Повторите попытку.',
+  aiTranslationInvalid: 'ИИ не вернул пригодный перевод. Попробуйте ещё раз.',
+  aiTranslationItemsMissing: 'Нечего переводить.',
+  aiTranslationSourceLangMissing: 'Для перевода требуется исходный язык.',
+  aiTranslationTargetLangsMissing: 'Для перевода требуется хотя бы один целевой язык.',
+  aiTranslationTooManyItems: 'Слишком много элементов в одном пакете ({{count}}); лимит — {{limit}}.',
   authProvider: {
     notFound: 'Провайдер входа не найден',
     readOnly: 'Этот провайдер задан в конфигурации сервера и не может быть изменён здесь',
@@ -18,51 +104,6 @@ export default {
     emailDomainInvalid: 'Недопустимый домен эл. почты',
     clientSecretRequired: 'Требуется секрет клиента',
   },
-  mapCustomLayers: {
-    urlInvalid: 'Недопустимый URL сервиса',
-    urlNotAllowed: 'Можно использовать только публичные адреса http и https',
-    hostNotFound: 'Хост не найден: {{host}}',
-    redirectNotFollowed: 'Сервис перенаправляет на {{location}}: используйте этот URL',
-    responseTooLarge: 'Ответ сервиса больше {{limitMb}} МБ',
-    timeout: 'Сервис не ответил за {{seconds}} с',
-    fetchFailed: 'Сервис ответил с HTTP-статусом {{status}}',
-    unreachable: 'Сервис недоступен',
-    notCapabilities: 'По этому URL не найдены capabilities WMS или WMTS',
-    noLayers: 'У сервиса нет слоёв, которые можно показать',
-    invalidLayers: 'Недопустимые слои карты',
-    tooManyLayers: 'Можно добавить не более {{max}} пользовательских слоёв карты',
-    busy: 'Сервер занят загрузкой других сервисов: повторите попытку чуть позже',
-  },
-  aiDataQueryDescriptionMissing: 'Опишите обычным языком данные, которые вы хотите увидеть.',
-  aiDataQueryEmpty: 'Сначала выберите сущность и атрибуты (или измерения и меры).',
-  aiAssistantNoAnswer: 'Ассистент завершил работу, не написав ответ. Повторите попытку или задайте более узкий вопрос.',
-  aiAssistantContextFull:
-    'Контекст модели заполнился до того, как ассистент смог ответить. Начните новый разговор, задайте более узкий вопрос или используйте модель с большим контекстом.',
-  aiAssistantToolCallText:
-    'Модель записала вызов инструмента как текст вместо того, чтобы вызвать инструмент. Повторите попытку или используйте более крупную модель.',
-  aiLocalServerUnreachable:
-    'Не удалось подключиться к серверу ИИ по адресу {{baseUrl}}. Запущен ли он с включённым CORS? Не заблокировал ли браузер доступ к устройствам локальной сети?',
-  aiLocalServerModelMissing:
-    'Модель «{{modelId}}» недоступна на локальном сервере ИИ. Загрузите её в LM Studio или выберите другую модель в настройках ИИ.',
-  aiLocalServerContextExceeded:
-    'Запрос слишком длинный для размера контекста локальной модели. Загрузите модель с большим контекстом в LM Studio или сократите запрос.',
-  aiLocalServerError: 'Локальный сервер ИИ вернул ошибку (HTTP {{status}}).',
-  aiNoEngineAvailable: 'Для этого запроса нельзя использовать ни один движок ИИ.',
-  aiLocalServerConsentCancelled: 'Запрос отменён.',
-  aiProviderChooseAnother: 'Запрос не отправлен. Выберите другого поставщика ИИ.',
-  aiDataQueryInvalid: 'ИИ не удалось сформировать корректный запрос по этому описанию: {{errors}}',
-  aiDataQueryNoEntities: 'В этом опросе нет сущностей, по которым можно выполнить запрос.',
-  aiDataQuerySummaryInvalid: 'ИИ не удалось предложить название и описание для этого запроса. Попробуйте ещё раз.',
-  aiApplyTimeout:
-    'Сервер не ответил вовремя. Некоторые изменения могли быть применены: перезагрузите страницу, чтобы проверить.',
-  userCannotDeleteHasMessages:
-    'Этого пользователя нельзя удалить: он является автором сообщений ({{count}}); сначала удалите или переназначьте их',
-  userCannotDeleteLastSystemAdmin: 'Этого пользователя нельзя удалить: он последний системный администратор',
-  userCannotDeleteOwnsSurveys:
-    'Этого пользователя нельзя удалить: он является владельцем опросов ({{count}}); сначала передайте права владения',
-  userCannotDeleteSelf: 'Вы не можете удалить собственную учетную запись',
-  userEmailInvalid: 'Не удалось доставить письмо с приглашением на адрес {{email}}; проверьте правильность адреса',
-  aggregateFunctionInvalid: `Пользовательская агрегатная функция "{{name}}" недействительна: отредактируйте её, чтобы исправить`,
   cannotGetChild: "Не удается получить дочерний элемент '{{childName}}' из атрибута {{name}}",
   cannotImportFilesExceedingQuota: 'Невозможно импортировать файлы записей: будет превышена квота хранения файлов',
   cannotInsertFileExceedingQuota: 'Невозможно вставить файл: будет превышена квота хранения файлов',
@@ -104,30 +145,41 @@ export default {
   functionHasTooFewArguments: 'Функция {{fnName}} требует как минимум {{minArity}} (получено {{numArgs}})',
   functionHasTooManyArguments: 'Функция {{fnName}} принимает не более {{maxArity}} (получено {{numArgs}})',
   generic: 'Неожиданная ошибка: {{text}}',
-  unexpectedServerError: 'На сервере произошла непредвиденная ошибка.',
-  tooManyRequests: 'Слишком много запросов. Подождите несколько минут и повторите попытку.',
   geoWhispApiError: 'Сервис Whisp временно недоступен.',
   geoWhispSamplingPointDataCategoryMissing: 'Категория данных точек выборки не найдена.',
   geoWhispSamplingPointDataLocationsMissing:
     'Не найдено ни одного элемента данных точек выборки с допустимым местоположением.',
   importingDataIntoWrongCollectSurvey: 'Импорт данных в неверный опрос Collect. Ожидаемый URI: {{collectSurveyUri}}',
   invalidParams: 'Неверные параметры запроса.',
+  invalidSyntax: 'Недопустимый синтаксис выражения',
   invalidType: 'Неверный тип {{type}}',
   jobCanceledOrErrorsFound: 'Задача отменена или обнаружены ошибки; откат транзакции',
   jobOrphanedOnRestart: 'Задача была прервана из-за перезапуска сервера. Повторите попытку.',
+  jobOutputFileNotFoundOrExpired:
+    'Файл для загрузки больше не найден; возможно, срок его хранения истёк. Запустите экспорт снова.',
+  mapCustomLayers: {
+    urlInvalid: 'Недопустимый URL сервиса',
+    urlNotAllowed: 'Можно использовать только публичные адреса http и https',
+    hostNotFound: 'Хост не найден: {{host}}',
+    redirectNotFollowed: 'Сервис перенаправляет на {{location}}: используйте этот URL',
+    responseTooLarge: 'Ответ сервиса больше {{limitMb}} МБ',
+    timeout: 'Сервис не ответил за {{seconds}} с',
+    fetchFailed: 'Сервис ответил с HTTP-статусом {{status}}',
+    unreachable: 'Сервис недоступен',
+    notCapabilities: 'По этому URL не найдены capabilities WMS или WMTS',
+    noLayers: 'У сервиса нет слоёв, которые можно показать',
+    invalidLayers: 'Недопустимые слои карты',
+    tooManyLayers: 'Можно добавить не более {{max}} пользовательских слоёв карты',
+    busy: 'Сервер занят загрузкой других сервисов: повторите попытку чуть позже',
+  },
   mobileAppVersionNotSupported:
     'Эта версия Arena Mobile не поддерживается сервером: обновите её до версии {{minVersion}} или более поздней',
-  paramIsRequired: 'Параметр {{param}} обязателен',
-  paramMustBeInteger: 'Параметр {{param}} должен быть целым числом',
-  propUpdateNotAllowed: 'Свойство "{{key}}" нельзя изменить',
-  unableToFindParent: 'Не удается найти родителя {{name}}',
-  unableToFindNode: 'Не удается найти узел с именем {{name}}',
-  unableToFindSibling: 'Не удается найти родственный элемент с именем {{name}}',
-  undefinedFunction: "Неопределенная функция '{{fnName}}' или неверные типы параметров",
-  invalidSyntax: 'Недопустимый синтаксис выражения',
   networkError: 'Ошибка связи с сервером',
   nodeDefConversionNotAllowed: `'{{name}}' нельзя преобразовать в {{toType}}`,
   nodeDefTypeInvalid: 'Недопустимый тип определения узла: {{type}}',
+  paramIsRequired: 'Параметр {{param}} обязателен',
+  paramMustBeInteger: 'Параметр {{param}} должен быть целым числом',
+  propUpdateNotAllowed: 'Свойство "{{key}}" нельзя изменить',
   record: {
     errorUpdating: 'Ошибка при обновлении записи',
     entityNotFound: 'Сущность "{{entityName}}" с ключами "{{keyValues}}" не найдена',
@@ -150,17 +202,6 @@ export default {
     qrTokenMismatch: 'Не удалось завершить экспорт с QR-кодом; повторите попытку',
   },
   sessionExpiredRefreshPage: 'Срок действия сеанса мог истечь.\nПопробуйте обновить страницу.',
-  taxonomyEdit: {
-    vernacularLanguagePublishedInUse:
-      'Язык {{lang}} нельзя удалить: его используют опубликованные местные названия ({{count}})',
-    extraPropNameReserved:
-      'Имя дополнительного свойства «{{name}}» зарезервировано: это столбец файла таксонов (code, family, genus, scientific_name) или код языка',
-    vernacularLanguageInUse: 'Язык {{lang}} нельзя удалить: его используют местные названия ({{count}})',
-    invalidSortBy: 'Недопустимое поле сортировки: {{sortBy}}',
-    predefinedTaxonNotEditable: 'Предопределённые таксоны (Неизвестный, Не в списке) нельзя изменить или удалить',
-    publishedTaxonNotDeletable: 'Опубликованный таксон нельзя удалить',
-    taxonNotFound: 'Таксон не найден',
-  },
   survey: {
     nodeDefNameNotFound: 'Определение узла не найдено: {{name}}',
     dataMigrationInProgress: 'Это анкетирование обновляется; повторите попытку через некоторое время.',
@@ -173,70 +214,33 @@ export default {
     itemImageTooBig: 'Изображение слишком большое ({{size}}): максимальный размер {{maxSize}}',
     filesSpaceExceeded: 'Недостаточно места для файлов обследования',
   },
+  surveyCompareFileTooLarge:
+    'Файл опроса слишком большой (макс. {{maxSize}} МБ): экспортируйте опрос без данных, записи и их файлы не нужны для сравнения опросов',
+  taxonomyEdit: {
+    vernacularLanguagePublishedInUse:
+      'Язык {{lang}} нельзя удалить: его используют опубликованные местные названия ({{count}})',
+    extraPropNameReserved:
+      'Имя дополнительного свойства «{{name}}» зарезервировано: это столбец файла таксонов (code, family, genus, scientific_name) или код языка',
+    vernacularLanguageInUse: 'Язык {{lang}} нельзя удалить: его используют местные названия ({{count}})',
+    invalidSortBy: 'Недопустимое поле сортировки: {{sortBy}}',
+    predefinedTaxonNotEditable: 'Предопределённые таксоны (Неизвестный, Не в списке) нельзя изменить или удалить',
+    publishedTaxonNotDeletable: 'Опубликованный таксон нельзя удалить',
+    taxonNotFound: 'Таксон не найден',
+  },
+  tooManyRequests: 'Слишком много запросов. Подождите несколько минут и повторите попытку.',
+  unableToFindNode: 'Не удается найти узел с именем {{name}}',
+  unableToFindParent: 'Не удается найти родителя {{name}}',
+  unableToFindSibling: 'Не удается найти родственный элемент с именем {{name}}',
+  undefinedFunction: "Неопределенная функция '{{fnName}}' или неверные типы параметров",
+  unexpectedServerError: 'На сервере произошла непредвиденная ошибка.',
   unsupportedFunctionType: 'Неподдерживаемый тип функции: {{exprType}}',
-  aiSessionExpired: 'Сеанс истёк. Войдите снова.',
-  aiNotAuthorized: 'У вас нет прав на использование этой функции ИИ здесь.',
-  aiNotConfigured:
-    'ИИ не настроен. Укажите личного провайдера в настройках ИИ или попросите администратора настроить провайдера по умолчанию.',
-  aiPolicyRefused:
-    'Политика ИИ этого опроса не разрешает отправлять $t(common:aiPolicy.dataClass.{{dataClass}}) $t(common:aiPolicy.hostingClass.{{hostingClass}}).',
-  aiPolicyDataAboveSchema:
-    'Данные записей не могут быть менее строгими, чем структура опроса (структура: «$t(common:aiPolicy.level.{{schema}})», данные записей: «$t(common:aiPolicy.level.{{data}})»).',
-  aiPolicyInvalid: 'Недопустимая политика ИИ: выберите уровень для структуры опроса и для данных записей.',
-  aiPolicyAboveCeiling:
-    'Уровень «$t(common:aiPolicy.level.{{level}})» не разрешён на этом экземпляре Arena: нельзя передавать ИИ $t(common:aiPolicy.dataClass.{{dataClass}}) (максимум: «$t(common:aiPolicy.level.{{ceiling}})»).',
-  aiFeaturesDisabled: 'Функции ИИ отключены в этом развертывании.',
-  aiFeatureDisabled: 'Функция ИИ "{{feature}}" отключена.',
-  aiPromptTooLarge: 'Запрос к ИИ слишком большой ({{size}} символов; лимит {{limit}}).',
-  aiInputTooLong: 'Поле ввода ИИ "{{field}}" превышает лимит в {{limit}} символов.',
-  aiFeatureUnknown: 'Неизвестная функция ИИ «{{feature}}».',
-  aiCallInvalid: 'Недопустимый запрос к ИИ ({{reason}}).',
-  aiRateLimited: 'Слишком много запросов к ИИ. Подождите минуту и повторите попытку.',
-  aiDailyBudgetExceeded:
-    'Вы достигли сегодняшнего лимита ИИ-провайдера Arena по умолчанию. Он обнуляется в полночь по UTC. Вы можете продолжить работу со своим провайдером в настройках ИИ.',
-  aiRequestTimeout: 'ИИ слишком долго отвечал. Повторите попытку.',
-  aiToolNotOffered:
-    'ИИ запросил инструмент, который ему не разрешено использовать, поэтому ответ отброшен. Повторите попытку.',
-  aiProviderAuth:
-    'Поставщик ИИ отклонил учётные данные. Проверьте ключ API в настройках ИИ или обратитесь к администратору.',
-  aiProviderRateLimited: 'Поставщик ИИ ограничивает запросы. Повторите попытку чуть позже.',
-  aiProviderRejected: 'Поставщик ИИ отклонил запрос (проверьте название модели в настройках ИИ).',
-  aiDataDictionaryInvalid: 'ИИ не вернул пригодные описания полей.',
-  aiDescriptionsInvalid: 'Описания полей от ИИ, отправленные с экспортом, недействительны.',
-  aiIncludeAiDescriptionsRemoved: 'Эта страница устарела. Перезагрузите её и повторите экспорт.',
-  aiProviderInvalid: 'Неподдерживаемый провайдер ИИ: {{provider}}.',
-  aiModelMissing: 'Требуется идентификатор модели ИИ.',
-  aiApiKeyMissing: 'Для провайдера {{provider}} требуется ключ API.',
-  aiBaseUrlMissing: 'Для провайдера, совместимого с OpenAI, требуется базовый URL.',
-  aiBaseUrlNotAllowed:
-    'Этот базовый URL указывает на внутренний адрес, к которому сервер Arena не обращается. Для модели на вашем компьютере используйте Локальный сервер ИИ. Для сервера вашей организации попросите администратора добавить его в серверы моделей организации.',
-  aiProviderUnavailable: 'Не удалось связаться с поставщиком ИИ. Повторите попытку позже.',
-  aiProviderResponseTooLarge:
-    'ИИ-провайдер прислал слишком большой ответ, и он был прерван. Повторите попытку или выберите другого провайдера.',
-  aiSurveyChanged: 'Опрос изменился, пока ассистент работал. Задайте вопрос ещё раз, чтобы использовать текущий опрос.',
-  aiModelListFailed: 'Не удалось получить список моделей от провайдера.',
-  aiProviderNotFound: 'Этот провайдер ИИ не существует или не принадлежит вам. Выберите другого провайдера.',
-  aiProviderNotGateway: 'Провайдер, сохранённый в этом браузере, вызывается из браузера, а не через сервер Arena.',
-  aiApiKeyUnreadable:
-    'Сохранённый ключ API этого провайдера больше не читается (изменился секрет шифрования сервера). Измените провайдера в настройках ИИ и введите ключ снова.',
-  aiEncryptionMissing:
-    'Ключи API нельзя сохранить: на сервере нет секрета шифрования. Попросите администратора задать AI_USER_KEY_ENCRYPTION_SECRET.',
-  aiProviderChanged:
-    'Этот провайдер ИИ был изменён или удалён во время проверки. Перезагрузите настройки ИИ и повторите попытку.',
-  aiProviderFieldTooLong:
-    'Значение провайдера слишком длинное: $t(appErrors:aiProviderFieldNames.{{field}}) может содержать не более {{max}} символов.',
-  aiProviderFieldNames: { model: 'Модель', baseUrl: 'Базовый URL', apiKey: 'Ключ API' },
-  aiProviderLimitReached: 'Можно сохранить не более {{max}} провайдеров ИИ. Удалите один, чтобы добавить другой.',
-  aiExpressionDescriptionMissing: 'Опишите нужное выражение простыми словами.',
-  aiExpressionTypeInvalid: 'Неизвестный тип выражения: {{expressionType}}.',
-  aiExpressionNodeDefMissing: 'Невозможно сгенерировать выражение без целевого поля.',
-  aiExpressionNodeDefNotFound: 'Не удалось найти целевое поле (uuid {{nodeDefUuid}}).',
-  aiExpressionExpressionMissing: 'Невозможно объяснить пустое выражение.',
-  aiTranslationSourceLangMissing: 'Для перевода требуется исходный язык.',
-  aiTranslationTargetLangsMissing: 'Для перевода требуется хотя бы один целевой язык.',
-  aiTranslationItemsMissing: 'Нечего переводить.',
-  aiTranslationInvalid: 'ИИ не вернул пригодный перевод. Попробуйте ещё раз.',
-  aiTranslationTooManyItems: 'Слишком много элементов в одном пакете ({{count}}); лимит — {{limit}}.',
+  userCannotDeleteHasMessages:
+    'Этого пользователя нельзя удалить: он является автором сообщений ({{count}}); сначала удалите или переназначьте их',
+  userCannotDeleteLastSystemAdmin: 'Этого пользователя нельзя удалить: он последний системный администратор',
+  userCannotDeleteOwnsSurveys:
+    'Этого пользователя нельзя удалить: он является владельцем опросов ({{count}}); сначала передайте права владения',
+  userCannotDeleteSelf: 'Вы не можете удалить собственную учетную запись',
+  userEmailInvalid: 'Не удалось доставить письмо с приглашением на адрес {{email}}; проверьте правильность адреса',
   userHasPendingInvitation:
     "У пользователя с адресом электронной почты '{{email}}' уже есть ожидающее приглашение; его/ее нельзя пригласить в этот опрос, пока оно не будет принято",
   userHasRole: 'Данный пользователь уже имеет роль в этом опросе',
@@ -246,16 +250,12 @@ export default {
   userInvalid: 'Неверный пользователь',
   userInvitationLinkNotAvailable:
     'Только системный администратор может скопировать ссылку-приглашение этого пользователя, так как у пользователя есть роли или приглашения вне этого опроса',
-  surveyCompareFileTooLarge:
-    'Файл опроса слишком большой (макс. {{maxSize}} МБ): экспортируйте опрос без данных, записи и их файлы не нужны для сравнения опросов',
   userIsAdmin: 'Данный пользователь уже является системным администратором',
   userNotAllowedToChangePref: 'Пользователю не разрешено изменять настройки',
-  userPrefsInvalid: 'Настройки пользователя недопустимы',
   userNotAuthorized: 'Пользователь {{userName}} не авторизован',
-  jobOutputFileNotFoundOrExpired:
-    'Файл для загрузки больше не найден; возможно, срок его хранения истёк. Запустите экспорт снова.',
   userNotFound: 'Пользователь не найден: {{userUuid}}',
   userNotInvitedToSurvey: 'У пользователя нет ожидающего приглашения в этот опрос',
+  userPrefsInvalid: 'Настройки пользователя недопустимы',
   usersBackupImport: {
     invalidFile: 'Файл не является корректной резервной копией пользователей Arena',
   },

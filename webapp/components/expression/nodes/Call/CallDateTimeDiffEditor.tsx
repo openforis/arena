@@ -14,7 +14,7 @@ const dateVariablesFilterFn = (variable) => variable.root || variable.nodeDefTyp
 const timeVariablesFilterFn = (variable) => variable.root || variable.nodeDefType === NodeDef.nodeDefType.time
 
 const callee = Expression.functionNames.dateTimeDiff
-const labelPrefix = 'expressionEditor.dateTimeDiffEditor.'
+const labelPrefix = 'expressionEditor:dateTimeDiffEditor.'
 
 const labelByParameterIndex = [
   'firstDateAttribute',

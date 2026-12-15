@@ -8,7 +8,7 @@ const appErrorsNamespace = 'appErrors:'
 const _navigateToModuleDataHome = (navigate) => navigate(appModuleUri(appModules.data))
 
 export const sessionExpired = (navigate) => (dispatch) => {
-  dispatch(NotificationActions.notifyInfo({ key: 'recordView.sessionExpired' }))
+  dispatch(NotificationActions.notifyInfo({ key: 'recordView:sessionExpired' }))
   _navigateToModuleDataHome(navigate)
 }
 

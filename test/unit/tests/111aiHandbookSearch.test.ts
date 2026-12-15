@@ -1,4 +1,4 @@
-import en from '@core/i18n/resources/en/common'
+import aiAssistant from '@core/i18n/resources/en/aiAssistant'
 import { createToolContext } from '@test/unit/utils/assistantTestUtils'
 import { buildHandbookIndex, getHandbookOutline, searchHandbook, tokenize } from '@webapp/ai/help/handbookSearch'
 import type { Handbook } from '@webapp/ai/help/handbookSplitter'
@@ -138,7 +138,7 @@ describe('all assistant tools', () => {
     expect(new Set(names).size).toBe(names.length)
     for (const name of names) {
       expect([name, AI_TOOL_NAME_PATTERN.test(name)]).toEqual([name, true])
-      expect([name, typeof (en.aiAssistant.tools as Record<string, string>)[name]]).toEqual([name, 'string'])
+      expect([name, typeof (aiAssistant.tools as Record<string, string>)[name]]).toEqual([name, 'string'])
     }
     expect(names).toContain('docs_search')
   })

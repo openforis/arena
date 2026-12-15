@@ -12,7 +12,7 @@ export const getVernacularLanguageLabel = ({
   i18n: { t: (key: string) => string }
 }): string => {
   const languageLabel = Taxonomy.isVernacularLanguageCodeSynonym(lang)
-    ? i18n.t('taxonomy.edit.synonym')
+    ? i18n.t('taxonomy:edit.synonym')
     : getLanguageISO639part2Label(lang)
   return `${languageLabel} (${lang})`
 }

@@ -37,14 +37,14 @@ export const getDisplayMenuSections = ({
    */
   const toItem = (key: DisplayOptionKey): DisplayMenuItem => ({
     key,
-    labelKey: `mapWorkspace.display.${key}`,
+    labelKey: `map:mapWorkspace.display.${key}`,
     checked: Boolean(options[key]),
     disabled: key === 'showMarkersLabels' && !options.showLocationMarkers,
   })
   const sections: DisplayMenuSection[] = [{ headerKey: null, items: GENERAL_KEYS.map(toItem) }]
   if (sampleBasedImageInterpretationEnabled) {
     sections.push({
-      headerKey: 'mapWorkspace.display.imageInterpretation',
+      headerKey: 'map:mapWorkspace.display.imageInterpretation',
       items: IMAGE_INTERPRETATION_KEYS.map(toItem),
     })
   }

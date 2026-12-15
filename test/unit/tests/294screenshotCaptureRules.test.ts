@@ -98,7 +98,7 @@ describe('Screenshot capture rules (294)', () => {
 
   test('still produces the PNG with a "tiles left out" notice when tiles failed', () => {
     expect(getCaptureNotice({ failedImages: 3, maplibre: false })).toEqual({
-      key: 'mapWorkspace.screenshot.notices.tilesMissing',
+      key: 'map:mapWorkspace.screenshot.notices.tilesMissing',
       params: { count: 3 },
       blocking: false,
     })
@@ -107,14 +107,14 @@ describe('Screenshot capture rules (294)', () => {
 
   test('blocks the capture of the Equal Earth (MapLibre) base map', () => {
     expect(getCaptureNotice({ failedImages: 0, maplibre: true })).toEqual({
-      key: 'mapWorkspace.screenshot.notices.equalEarth',
+      key: 'map:mapWorkspace.screenshot.notices.equalEarth',
       blocking: true,
     })
   })
 
   test('blocks the capture of a hidden (0 px) map with a notice instead of a canvas error', () => {
     expect(getCaptureNotice({ failedImages: 0, maplibre: false, hidden: true })).toEqual({
-      key: 'mapWorkspace.screenshot.notices.mapHidden',
+      key: 'map:mapWorkspace.screenshot.notices.mapHidden',
       blocking: true,
     })
   })

@@ -27,8 +27,8 @@ type SectionProps = { state: WmsDialogFormState; dispatch: (action: WmsDialogFor
 
 const roles: MapCustomLayerRole[] = ['overlay', 'baseMap']
 const formatLabelKeys: Record<MapImageFormat, string> = {
-  'image/png': 'mapWorkspace.wms.formatPng',
-  'image/jpeg': 'mapWorkspace.wms.formatJpeg',
+  'image/png': 'map:mapWorkspace.wms.formatPng',
+  'image/jpeg': 'map:mapWorkspace.wms.formatJpeg',
 }
 
 /**
@@ -63,7 +63,7 @@ export const WmsLayersChecklist = ({ state, dispatch }: SectionProps): React.Rea
   if (!capabilities || state.source !== 'capabilities' || layers.length === 0) return null
   return (
     <fieldset className="map-wms-dialog__section">
-      <legend>{t('mapWorkspace.wms.layersToAdd')}</legend>
+      <legend>{t('map:mapWorkspace.wms.layersToAdd')}</legend>
       <div className="map-wms-dialog__layers">
         {layers.map((layer) => (
           <Checkbox
@@ -77,7 +77,7 @@ export const WmsLayersChecklist = ({ state, dispatch }: SectionProps): React.Rea
               <span className="map-wms-dialog__layer-label">
                 <span>{layer.title}</span>
                 <span className="map-wms-dialog__layer-name">
-                  {layer.webMercator ? layer.name : t('mapWorkspace.wms.layerNotWebMercator')}
+                  {layer.webMercator ? layer.name : t('map:mapWorkspace.wms.layerNotWebMercator')}
                 </span>
               </span>
             }
@@ -98,10 +98,10 @@ export const WmsLayersChecklist = ({ state, dispatch }: SectionProps): React.Rea
 export const WmsAddAsField = ({ state, dispatch }: SectionProps): React.ReactElement => {
   const t = useI18nT()
   const labelKey = (role: MapCustomLayerRole) =>
-    role === 'overlay' ? 'mapWorkspace.wms.addAsOverlay' : 'mapWorkspace.wms.addAsBaseMap'
+    role === 'overlay' ? 'map:mapWorkspace.wms.addAsOverlay' : 'map:mapWorkspace.wms.addAsBaseMap'
   return (
     <fieldset className="map-wms-dialog__section">
-      <legend>{t('mapWorkspace.wms.addAs')}</legend>
+      <legend>{t('map:mapWorkspace.wms.addAs')}</legend>
       <RadioButtonGroup
         row
         size="small"
@@ -132,8 +132,8 @@ export const WmsDisplayFields = ({
   return (
     <div className="map-wms-dialog__fields">
       <SimpleTextInput
-        label="mapWorkspace.wms.displayName"
-        placeholder={single ? undefined : 'mapWorkspace.wms.displayNameMultiple'}
+        label="map:mapWorkspace.wms.displayName"
+        placeholder={single ? undefined : 'map:mapWorkspace.wms.displayNameMultiple'}
         value={single ? state.name : ''}
         disabled={!single}
         maxLength={MAP_CUSTOM_LAYER_NAME_MAX_LENGTH}
@@ -144,14 +144,14 @@ export const WmsDisplayFields = ({
         <Dropdown
           clearable={false}
           items={formatItems}
-          label="mapWorkspace.wms.imageFormat"
+          label="map:mapWorkspace.wms.imageFormat"
           onChange={(item) => dispatch({ type: 'setFormat', format: item.value as MapImageFormat })}
           searchable={false}
           selection={formatItems.find((item) => item.value === state.format)}
         />
       )}
       <div className="map-wms-dialog__opacity">
-        <span id="map-wms-opacity-label">{t('mapWorkspace.wms.opacity')}</span>
+        <span id="map-wms-opacity-label">{t('map:mapWorkspace.wms.opacity')}</span>
         <SliderBase
           size="small"
           aria-labelledby="map-wms-opacity-label"
@@ -165,7 +165,7 @@ export const WmsDisplayFields = ({
         />
       </div>
       <SimpleTextInput
-        label="mapWorkspace.wms.attribution"
+        label="map:mapWorkspace.wms.attribution"
         value={state.attribution}
         maxLength={MAP_CUSTOM_LAYER_ATTRIBUTION_MAX_LENGTH}
         onChange={(attribution) => dispatch({ type: 'setAttribution', attribution })}
@@ -191,15 +191,15 @@ export const WmsScopeField = ({
   const t = useI18nT()
   return (
     <fieldset className="map-wms-dialog__section">
-      <legend>{t('mapWorkspace.wms.whoSeesIt')}</legend>
+      <legend>{t('map:mapWorkspace.wms.whoSeesIt')}</legend>
       <RadioButtonGroup
         row
         size="small"
         value={state.scope}
         onChange={(scope: MapCustomLayerScope) => dispatch({ type: 'setScope', scope })}
         items={[
-          { key: 'survey', label: 'mapWorkspace.wms.scopeSurvey', disabled: !canEditSurvey },
-          { key: 'user', label: 'mapWorkspace.wms.scopeUser' },
+          { key: 'survey', label: 'map:mapWorkspace.wms.scopeSurvey', disabled: !canEditSurvey },
+          { key: 'user', label: 'map:mapWorkspace.wms.scopeUser' },
         ]}
       />
     </fieldset>

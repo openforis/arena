@@ -28,17 +28,17 @@ export const AssistantSuggestionList = ({
         <Button
           iconName="arrowBack"
           iconSize={18}
-          label="aiAssistant.back"
+          label="aiAssistant:back"
           onClick={assistantPanelStore.showHome}
           showLabel={false}
           size="small"
           testId={TestId.aiAssistant.suggestionListBackBtn}
           variant="text"
         />
-        <h3 className="ai-assistant-panel__bar-title">{t('aiAssistant.start.suggestions')}</h3>
+        <h3 className="ai-assistant-panel__bar-title">{t('aiAssistant:start.suggestions')}</h3>
       </div>
       <div className="ai-assistant-panel__history-body">
-        {suggestions.length === 0 && <p className="ai-assistant-panel__empty">{t('aiAssistant.noSuggestions')}</p>}
+        {suggestions.length === 0 && <p className="ai-assistant-panel__empty">{t('aiAssistant:noSuggestions')}</p>}
         <AssistantSuggestions api={api} suggestions={suggestions} />
       </div>
     </div>

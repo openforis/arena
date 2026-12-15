@@ -28,7 +28,7 @@ export const CustomOverlayRow = ({ overlay }: { overlay: MapCustomOverlay }): Re
       </label>
       <IconButton
         size="small"
-        aria-label={t('mapWorkspace.layers.remove', nameParams)}
+        aria-label={t('map:mapWorkspace.layers.remove', nameParams)}
         onClick={() => removeOverlay(id)}
       >
         <AppIcon name="close" size={12} aria-hidden="true" />
@@ -40,7 +40,7 @@ export const CustomOverlayRow = ({ overlay }: { overlay: MapCustomOverlay }): Re
         max={100}
         step={5}
         value={Math.round(opacity * 100)}
-        aria-label={t('mapWorkspace.layers.opacity', nameParams)}
+        aria-label={t('map:mapWorkspace.layers.opacity', nameParams)}
         onChange={(event) => updateOverlay(id, { opacity: Number(event.target.value) / 100 })}
       />
     </div>

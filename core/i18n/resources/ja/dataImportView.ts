@@ -22,10 +22,8 @@ export default {
     label: 'ファイルアップロードのチャンクサイズ',
   },
   forceImportFromAnotherSurvey: '別の調査からのインポートを強制する',
-
   importFromArena: 'Arena / Arena Mobile',
   importFromCollect: 'Collect / Collect Mobile',
-  importFromOdk: 'ODK / ODK Collect',
   importFromCsvExcel: 'CSV/Excel',
   importFromCsvStepsInfo: `### インポートの手順
 1. 対象の項目を選択
@@ -36,6 +34,7 @@ export default {
 6. ファイルを検証
 7. インポートを開始
 `,
+  importFromOdk: 'ODK / ODK Collect',
   importIntoCycle: 'インポート先のサイクル',
   importIntoMultipleEntityOrAttribute: '複数項目または属性へのインポート',
   importPreview: {
@@ -147,14 +146,6 @@ $t(dataImportView:jobs.DataImportJob.importCompleteSummary)`,
     startImport: 'インポートを開始',
   },
   templateForImport: 'インポート用テンプレート',
-  templateFor_specificDataImport_csv: 'インポート用テンプレート（CSV）',
-  templateFor_specificDataImport_xlsx: 'インポート用テンプレート（Excel）',
-  templateFor_genericDataImport_csv: 'インポート用テンプレート（汎用、CSV）',
-  templateFor_genericDataImport_xlsx: 'インポート用テンプレート（汎用、Excel）',
-  templateFor_specificDataImport_withImages_csv: '画像付きインポート用テンプレート（ZIP、CSV）',
-  templateFor_specificDataImport_withImages_xlsx: '画像付きインポート用テンプレート（ZIP、Excel）',
-  templateFor_genericDataImport_withImages_csv: '画像付きインポート用テンプレート（汎用、ZIP、CSV）',
-  templateFor_genericDataImport_withImages_xlsx: '画像付きインポート用テンプレート（汎用、ZIP、Excel）',
   validateFile: 'ファイルを検証',
   validateFileInfo: '検証処理では、各属性のデータ型に従って、ファイルに有効なデータが含まれているかを確認します。',
 }

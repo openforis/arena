@@ -22,10 +22,8 @@ export default {
     label: 'Blockgröße beim Datei-Upload',
   },
   forceImportFromAnotherSurvey: 'Import aus einer anderen Erhebung erzwingen',
-
   importFromArena: 'Arena/Arena Mobile',
   importFromCollect: 'Collect / Collect Mobile',
-  importFromOdk: 'ODK / ODK Collect',
   importFromCsvExcel: 'CSV/Excel',
   importFromCsvStepsInfo: `### Importschritte
 1. Zielentität auswählen
@@ -36,6 +34,7 @@ export default {
 6. Datei validieren
 7. Import starten
 `,
+  importFromOdk: 'ODK / ODK Collect',
   importIntoCycle: 'In Zyklus importieren',
   importIntoMultipleEntityOrAttribute: 'In Mehrfachentität oder -attribut importieren',
   importPreview: {
@@ -148,14 +147,6 @@ Möchten Sie wirklich fortfahren?`,
     startImport: 'Import starten',
   },
   templateForImport: 'Importvorlage',
-  templateFor_specificDataImport_csv: 'Importvorlage (CSV)',
-  templateFor_specificDataImport_xlsx: 'Importvorlage (Excel)',
-  templateFor_genericDataImport_csv: 'Importvorlage (generisch, CSV)',
-  templateFor_genericDataImport_xlsx: 'Importvorlage (generisch, Excel)',
-  templateFor_specificDataImport_withImages_csv: 'Importvorlage mit Bildern (ZIP, CSV)',
-  templateFor_specificDataImport_withImages_xlsx: 'Importvorlage mit Bildern (ZIP, Excel)',
-  templateFor_genericDataImport_withImages_csv: 'Importvorlage mit Bildern (generisch, ZIP, CSV)',
-  templateFor_genericDataImport_withImages_xlsx: 'Importvorlage mit Bildern (generisch, ZIP, Excel)',
   validateFile: 'Datei validieren',
   validateFileInfo: 'Die Validierung prüft, ob die Datei für den Datentyp jedes Attributs gültige Daten enthält.',
 }

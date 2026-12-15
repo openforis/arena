@@ -75,7 +75,7 @@ export const SignInSecuritySection = (props: Props) => {
             <UserEditSectionRow icon={<PasswordIcon />} title="usersView:signInMethods.password">
               <Button
                 className="btn-s"
-                label="userPasswordChangeView.changePassword"
+                label="usersView:userPasswordChangeView.changePassword"
                 onClick={onChangePasswordClick}
                 variant="outlined"
               />
@@ -85,11 +85,11 @@ export const SignInSecuritySection = (props: Props) => {
             <UserEditSectionRow
               description="usersView:profile.twoFactorDescription"
               icon={<AppIcon className="user-edit-section__row-icon" name="shield" size={20} />}
-              title="userView.manageTwoFactorDevices.title"
+              title="usersView:userView.manageTwoFactorDevices.title"
             >
               <Button
                 className="btn-s"
-                label="userView.manageTwoFactorDevices.label"
+                label="usersView:userView.manageTwoFactorDevices.label"
                 onClick={onManage2FADevicesClick}
                 variant="outlined"
               />

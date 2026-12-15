@@ -79,7 +79,7 @@ const useStoredMapCustomLayers = () => {
       .catch(() => {
         if (cancelled) return
         setFailedKey(key)
-        notifyError({ key: 'mapWorkspace.wms.errors.fetchLayersFailed' })
+        notifyError({ key: 'map:mapWorkspace.wms.errors.fetchLayersFailed' })
       })
     return () => {
       cancelled = true
@@ -134,7 +134,7 @@ export const MapCustomLayersProvider = ({ children }: { children: React.ReactNod
         setHiddenLayerIds((prev) => [...prev, layer.id])
         // the notice must be visible: app notifications render outside the full screen workspace
         exitFullScreen()
-        notifyInfo({ key: 'mapWorkspace.wms.hiddenForSession' })
+        notifyInfo({ key: 'map:mapWorkspace.wms.hiddenForSession' })
         return
       }
       try {
@@ -143,7 +143,7 @@ export const MapCustomLayersProvider = ({ children }: { children: React.ReactNod
       } catch {
         // removed from the rail, maybe in full screen: app notifications render outside the workspace
         exitFullScreen()
-        notifyError({ key: 'mapWorkspace.wms.errors.removeFailed' })
+        notifyError({ key: 'map:mapWorkspace.wms.errors.removeFailed' })
         // a new object makes the overlay registrar add the overlay back
         setStored((prev) => ({ ...prev }))
       }

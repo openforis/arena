@@ -45,7 +45,7 @@ const RecordEditModalTitle = () => {
 
   const keyValues = NodeValueFormatter.getFormattedRecordKeys({ survey, record, lang })
 
-  const title = i18n.t('recordView.recordEditModalTitle', { keyValues })
+  const title = i18n.t('recordView:recordEditModalTitle', { keyValues })
 
   return <span>{title}</span>
 }

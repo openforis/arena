@@ -3,7 +3,6 @@ import './CategoryDetails.scss'
 import classNames from 'classnames'
 import { useParams } from 'react-router'
 
-import { FileFormats } from '@core/fileFormats'
 import * as StringUtils from '@core/stringUtils'
 import * as Category from '@core/survey/category'
 import * as CategoryLevel from '@core/survey/categoryLevel'
@@ -11,7 +10,7 @@ import * as ItemImageUtils from '@core/survey/itemImage'
 import { isMetaItemNameDuplicate } from '@core/survey/metaItemNameValidator'
 import * as Survey from '@core/survey/survey'
 import * as Validation from '@core/validation/validation'
-import { Button, ButtonDownload, ButtonMenu } from '@webapp/components'
+import { Button } from '@webapp/components'
 import { OpenFileUploadDialogButton } from '@webapp/components/buttons'
 import { ButtonMenuExport } from '@webapp/components/buttons/ButtonMenuExport'
 import { FormItem, Input } from '@webapp/components/form/Input'
@@ -22,6 +21,7 @@ import { useAuthCanEditSurvey } from '@webapp/store/user'
 import { FileUtils } from '@webapp/utils/fileUtils'
 import { TestId } from '@webapp/utils/testId'
 import { ExtraPropDefsEditorPanel } from '../ExtraPropDefsEditor'
+import { ImportTemplateButton, ImportTemplateOptions, ImportTemplateType } from '../ImportTemplateButton'
 import { ItemImagesSettingsEditor } from '../ItemImages'
 import { metaItemTypes, newNameDuplicateValidation, useNotifyNameDuplicateNotSaved } from '../MetaItemCreateDialog'
 import { MetaItemEditorHeader } from '../MetaItemEditorHeader'
@@ -37,28 +37,27 @@ const MAX_LEVELS = 5
 // ZIP: table file (CSV or Excel) with the item images
 const allowedImportExtensions = '.csv,.xlsx,.zip'
 
-const templateFileFormats = [FileFormats.csv, FileFormats.xlsx]
-
 const templateTypes = {
-  specificDataImport: 'specificDataImport',
-  genericDataImport: 'genericDataImport',
-  samplingPointDataImport: 'samplingPointDataImport',
+  specific: 'specific',
+  generic: 'generic',
+  samplingPointData: 'samplingPointData',
 }
 
-const templateVariants = [
-  { templateType: templateTypes.specificDataImport, withImages: false },
-  { templateType: templateTypes.specificDataImport, withImages: true },
-  { templateType: templateTypes.genericDataImport, withImages: false },
-  { templateType: templateTypes.genericDataImport, withImages: true },
-  { templateType: templateTypes.samplingPointDataImport, withImages: false },
-]
+const importTemplateTypes: ImportTemplateType[] = [
+  { key: templateTypes.specific, withImagesAvailable: true },
+  { key: templateTypes.generic, withImagesAvailable: true },
+  { key: templateTypes.samplingPointData, withImagesAvailable: false },
+].map((templateType) => ({
+  ...templateType,
+  label: `category:categoryEdit.importTemplate.templateTypes.${templateType.key}`,
+}))
 
-const getTemplateLabel = ({ templateType, withImages, fileFormat }) => {
-  if (templateType === templateTypes.samplingPointDataImport) {
-    return `categoryEdit.templateFor_${templateType}_${fileFormat}`
-  }
-  return `dataImportView:templateFor_${templateType}${withImages ? '_withImages' : ''}_${fileFormat}`
-}
+const getImportTemplateRequestParams = ({ fileFormat, templateType, withImages }: ImportTemplateOptions) => ({
+  fileFormat,
+  generic: templateType === templateTypes.generic,
+  samplingPointData: templateType === templateTypes.samplingPointData,
+  withImages,
+})
 
 type CategoryDetailsProps = {
   categoryUuid?: string
@@ -138,8 +137,8 @@ const CategoryDetails = (props: CategoryDetailsProps) => {
       DialogConfirmActions.showDialogConfirm({
         key:
           templateType === 'samplingPointData'
-            ? 'categoryEdit.convertToSamplingPointDataCategory.confirmMessage'
-            : 'categoryEdit.convertToGeoPackageCategory.confirmMessage',
+            ? 'category:categoryEdit.convertToSamplingPointDataCategory.confirmMessage'
+            : 'category:categoryEdit.convertToGeoPackageCategory.confirmMessage',
         onOk: () => action({ categoryUuid, onCategoryUpdate }),
       })
     )
@@ -149,14 +148,14 @@ const CategoryDetails = (props: CategoryDetailsProps) => {
     if (isSamplingPointData) {
       return {
         key: 'convert-sampling-point-data-category-to-simple',
-        label: 'categoryEdit.convertSamplingPointDataCategoryToSimple.buttonLabel',
+        label: 'category:categoryEdit.convertSamplingPointDataCategoryToSimple.buttonLabel',
         onClick: () => Actions.convertSamplingPointDataCategoryToSimple(categoryUuid),
       }
     }
     if (isLocationExtraPropLocked) {
       return {
         key: 'convert-geopackage-category-to-simple',
-        label: 'categoryEdit.convertGeoPackageCategoryToSimple.buttonLabel',
+        label: 'category:categoryEdit.convertGeoPackageCategoryToSimple.buttonLabel',
         onClick: () => Actions.convertGeoPackageCategoryToSimple(categoryUuid),
       }
     }
@@ -171,7 +170,7 @@ const CategoryDetails = (props: CategoryDetailsProps) => {
       : [
           {
             key: 'convert-to-report-data-category',
-            label: 'categoryEdit.convertToReportingDataCategory.buttonLabel',
+            label: 'category:categoryEdit.convertToReportingDataCategory.buttonLabel',
             onClick: () => Actions.convertToReportingDataCategory({ categoryUuid, onCategoryUpdate }),
           },
         ]),
@@ -180,7 +179,7 @@ const CategoryDetails = (props: CategoryDetailsProps) => {
       : [
           {
             key: 'convert-to-sampling-point-data-category',
-            label: 'categoryEdit.convertToSamplingPointDataCategory.buttonLabel',
+            label: 'category:categoryEdit.convertToSamplingPointDataCategory.buttonLabel',
             onClick: () => confirmConvertCategory('samplingPointData'),
           },
         ]),
@@ -189,7 +188,7 @@ const CategoryDetails = (props: CategoryDetailsProps) => {
       : [
           {
             key: 'convert-to-geopackage-category',
-            label: 'categoryEdit.convertToGeoPackageCategory.buttonLabel',
+            label: 'category:categoryEdit.convertToGeoPackageCategory.buttonLabel',
             onClick: () => confirmConvertCategory('geoPackage'),
           },
         ]),
@@ -203,7 +202,7 @@ const CategoryDetails = (props: CategoryDetailsProps) => {
           className="category__header"
           fields={
             <>
-              <FormItem label="categoryEdit.categoryName">
+              <FormItem label="category:categoryEdit.categoryName">
                 <Input
                   autoFocus
                   id={TestId.categoryDetails.categoryName}
@@ -257,30 +256,12 @@ const CategoryDetails = (props: CategoryDetailsProps) => {
                       })
                     }
                   />
-                  <ButtonMenu
-                    className="date-import-template-menu-btn"
-                    label="dataImportView:templateForImport"
-                    iconName="download"
-                    iconSize={16}
-                    items={templateVariants.flatMap(({ templateType, withImages }) =>
-                      templateFileFormats.map((fileFormat) => ({
-                        key: `data-import-template-${templateType}${withImages ? '-with-images' : ''}-${fileFormat}`,
-                        content: (
-                          <ButtonDownload
-                            href={`/api/survey/${surveyId}/categories/${categoryUuid}/import-template/`}
-                            requestParams={{
-                              fileFormat,
-                              generic: templateType === templateTypes.genericDataImport,
-                              samplingPointData: templateType === templateTypes.samplingPointDataImport,
-                              withImages,
-                            }}
-                            label={getTemplateLabel({ templateType, withImages, fileFormat })}
-                            variant="text"
-                          />
-                        ),
-                      }))
-                    )}
-                    variant="outlined"
+                  <ImportTemplateButton
+                    getRequestParams={getImportTemplateRequestParams}
+                    href={`/api/survey/${surveyId}/categories/${categoryUuid}/import-template/`}
+                    templateTypeInfo="category:categoryEdit.importTemplate.templateTypeInfo"
+                    templateTypes={importTemplateTypes}
+                    testId={TestId.categoryDetails.importTemplateBtn}
                   />
                 </>
               )}
@@ -298,7 +279,7 @@ const CategoryDetails = (props: CategoryDetailsProps) => {
                   className="export-geopackage-btn"
                   iconName="download"
                   iconSize={16}
-                  label="categoryEdit.exportToGeoPackage"
+                  label="category:categoryEdit.exportToGeoPackage"
                   onClick={() => Actions.exportToGeoPackage({ categoryUuid })}
                   variant="outlined"
                 />
@@ -363,7 +344,7 @@ const CategoryDetails = (props: CategoryDetailsProps) => {
                   onClick={() => Actions.createLevel({ category })}
                   iconName="add"
                   iconSize={16}
-                  label="categoryEdit.addLevel"
+                  label="category:categoryEdit.addLevel"
                 />
               </div>
             )}

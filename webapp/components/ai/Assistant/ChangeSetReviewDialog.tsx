@@ -132,7 +132,7 @@ const ReviewRow = ({
       </td>
       <td className="ai-change-review__kind">
         {t(kind.key, kind.params)}
-        {conflict && <span className="ai-change-review__badge">{t('aiAssistant.card.status.conflict')}</span>}
+        {conflict && <span className="ai-change-review__badge">{t('aiAssistant:card.status.conflict')}</span>}
         {conflict && <ChangeItemConflict conflict={conflict} />}
       </td>
       {columns.original && (
@@ -205,7 +205,7 @@ const ReviewGroupRows = ({
         <td className="ai-change-review__check">
           {selection.pendingIds.length > 0 && (
             <GroupCheckbox
-              label={t('aiAssistant.card.review.selectGroup', { name })}
+              label={t('aiAssistant:card.review.selectGroup', { name })}
               onChange={onToggle}
               state={state}
             />
@@ -332,10 +332,10 @@ export const ChangeSetReviewDialog = ({
   }
 
   const filterOptions: { value: ReviewFilter; label: string }[] = [
-    { value: 'all', label: t('aiAssistant.card.review.all', { count: items.length }) },
-    { value: 'selected', label: t('aiAssistant.card.review.selected', { count: selectedIds.length }) },
+    { value: 'all', label: t('aiAssistant:card.review.all', { count: items.length }) },
+    { value: 'selected', label: t('aiAssistant:card.review.selected', { count: selectedIds.length }) },
     ...(conflictIds.length > 0
-      ? [{ value: 'conflicts' as const, label: t('aiAssistant.card.review.conflicts', { count: conflictIds.length }) }]
+      ? [{ value: 'conflicts' as const, label: t('aiAssistant:card.review.conflicts', { count: conflictIds.length }) }]
       : []),
   ]
 
@@ -352,41 +352,41 @@ export const ChangeSetReviewDialog = ({
         tabIndex={-1}
       >
         <div className="ai-change-review__header">
-          <h2 id={titleId}>{t('aiAssistant.card.review.title')}</h2>
+          <h2 id={titleId}>{t('aiAssistant:card.review.title')}</h2>
           <span className="ai-change-review__summary">{cardState.changeSet.summary}</span>
           <ButtonIconClose onClick={onClose} testId={TestId.aiAssistant.reviewCloseBtn} />
         </div>
-        {conflictIds.length > 0 && <output className="ai-change-item__stale">{t('aiAssistant.card.stale')}</output>}
+        {conflictIds.length > 0 && <output className="ai-change-item__stale">{t('aiAssistant:card.stale')}</output>}
         <div className="ai-change-review__toolbar">
           <input
-            aria-label={t('aiAssistant.card.review.search')}
+            aria-label={t('aiAssistant:card.review.search')}
             className="ai-change-review__search"
             data-testid={TestId.aiAssistant.reviewSearch}
             onChange={(event) => setSearch(event.target.value)}
-            placeholder={t('aiAssistant.card.review.search')}
+            placeholder={t('aiAssistant:card.review.search')}
             type="search"
             value={search}
           />
           <Segmented<ReviewGroupBy>
-            label={t('aiAssistant.card.review.groupBy')}
+            label={t('aiAssistant:card.review.groupBy')}
             onChange={onGroupByChange}
             options={[
-              { value: 'entity', label: t('aiAssistant.card.review.byEntity') },
-              { value: 'field', label: t('aiAssistant.card.review.byField') },
+              { value: 'entity', label: t('aiAssistant:card.review.byEntity') },
+              { value: 'field', label: t('aiAssistant:card.review.byField') },
             ]}
             value={groupBy}
           />
           <Segmented<ReviewFilter>
-            label={t('aiAssistant.card.review.show')}
+            label={t('aiAssistant:card.review.show')}
             onChange={setFilter}
             options={filterOptions}
             value={filter}
           />
         </div>
         <div className="ai-change-review__main">
-          <nav aria-label={t('aiAssistant.card.review.groups')} className="ai-change-review__side">
+          <nav aria-label={t('aiAssistant:card.review.groups')} className="ai-change-review__side">
             <button aria-pressed={activeGroupKey === null} onClick={() => setActiveGroupKey(null)} type="button">
-              <span>{t('aiAssistant.card.review.allChanges')}</span>
+              <span>{t('aiAssistant:card.review.allChanges')}</span>
               <span>{items.length}</span>
             </button>
             {allGroups.map((group) => (
@@ -408,28 +408,28 @@ export const ChangeSetReviewDialog = ({
                   <th className="ai-change-review__check">
                     {pendingIds.length > 0 && (
                       <GroupCheckbox
-                        label={t('aiAssistant.card.review.selectShown')}
+                        label={t('aiAssistant:card.review.selectShown')}
                         onChange={onToggleShown}
                         state={shownState}
                         testId={TestId.aiAssistant.reviewSelectShown}
                       />
                     )}
                   </th>
-                  <th>{t('aiAssistant.card.review.item')}</th>
-                  <th>{t('aiAssistant.card.review.change')}</th>
+                  <th>{t('aiAssistant:card.review.item')}</th>
+                  <th>{t('aiAssistant:card.review.change')}</th>
                   {columns.original && (
                     <th>
-                      {t('aiAssistant.card.review.original')}
+                      {t('aiAssistant:card.review.original')}
                       {columns.original.lang && <LangTag lang={columns.original.lang} />}
                     </th>
                   )}
-                  {columns.current && <th>{t('aiAssistant.card.review.current')}</th>}
+                  {columns.current && <th>{t('aiAssistant:card.review.current')}</th>}
                   <th>
-                    {t('aiAssistant.card.review.proposed')}
+                    {t('aiAssistant:card.review.proposed')}
                     {columns.proposedLang && <LangTag lang={columns.proposedLang} />}
                   </th>
                   <th>
-                    <span className="ai-change-review__sr-only">{t('aiAssistant.card.review.status')}</span>
+                    <span className="ai-change-review__sr-only">{t('aiAssistant:card.review.status')}</span>
                   </th>
                 </tr>
               </thead>
@@ -447,30 +447,30 @@ export const ChangeSetReviewDialog = ({
               </tbody>
             </table>
             {shownGroups.length === 0 && (
-              <p className="ai-change-review__empty">{t('aiAssistant.card.review.noMatch')}</p>
+              <p className="ai-change-review__empty">{t('aiAssistant:card.review.noMatch')}</p>
             )}
           </div>
         </div>
         <div className="ai-change-review__footer">
           <span className="ai-change-review__selected">
             {pendingIds.length > 0 &&
-              t('aiAssistant.card.review.selectedOf', { selected: selectedIds.length, total: pendingIds.length })}
-            {pendingIds.length > 0 && dirty && ` · ${t('aiAssistant.card.saveCurrentEditFirst')}`}
+              t('aiAssistant:card.review.selectedOf', { selected: selectedIds.length, total: pendingIds.length })}
+            {pendingIds.length > 0 && dirty && ` · ${t('aiAssistant:card.saveCurrentEditFirst')}`}
           </span>
           {pendingIds.length > 0 && (
             <Button
               disabled={busy}
-              label="aiAssistant.card.review.discardAll"
+              label="aiAssistant:card.review.discardAll"
               onClick={selection.discard}
               testId={TestId.aiAssistant.reviewDiscardBtn}
               variant="text"
             />
           )}
-          <Button label="aiAssistant.card.review.close" onClick={onClose} />
+          <Button label="aiAssistant:card.review.close" onClick={onClose} />
           {pendingIds.length > 0 && (
             <Button
               disabled={busy || dirty || selectedIds.length === 0}
-              label="aiAssistant.card.applySelectedCount"
+              label="aiAssistant:card.applySelectedCount"
               labelParams={{ count: selectedIds.length }}
               onClick={() => void selection.apply()}
               primary

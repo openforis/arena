@@ -1,4 +1,17 @@
 export default {
+  collectImportReport: {
+    excludeResolvedItems: 'Gelöste Elemente ausschließen',
+    expression: 'Ausdruck',
+    resolved: 'Gelöst',
+    exprType: {
+      applicable: '$t(nodeDefEdit:advancedProps.relevantIf)',
+      codeParent: 'Übergeordneter Code',
+      defaultValue: 'Standardwert',
+      requiredIf: 'Erforderlich, wenn',
+      validationRule: 'Validierungsregel',
+    },
+    title: 'Collect-Importbericht',
+  },
   dashboard: {
     activeSurveyNotSelected: `<title>Keine aktive Erhebung ausgewählt</title>
       <p><label>Wählen Sie eine Erhebung aus der</label><linkToSurveys>Erhebungsliste</linkToSurveys> aus oder <linkToNewSurvey>erstellen Sie eine neue</linkToNewSurvey></p>`,
@@ -80,10 +93,32 @@ export default {
     selectUsers: 'Benutzer auswählen ...',
     noRecordsAddedInSelectedPeriod: 'Im ausgewählten Zeitraum wurden keine Datensätze hinzugefügt',
   },
-  surveyDeleted: 'Erhebung {{surveyName}} wurde gelöscht',
+  deleteSurveyDialog: {
+    confirmDelete: 'Möchten Sie diese Erhebung wirklich löschen?',
+    deleteWarning: `Beim Löschen der Erhebung **{{surveyName}}** werden alle zugehörigen Daten gelöscht.\n\n
+
+$t(common.cantUndoWarning)`,
+    confirmName: 'Geben Sie zur Bestätigung den Namen dieser Erhebung ein:',
+  },
   landing: {
     openDashboard: 'Dashboard öffnen',
   },
+  languagesEditor: {
+    languages: 'Sprache(n)',
+  },
+  recordsSummary: {
+    recordsAddedInTheLast: 'Hinzugefügte Datensätze in den letzten:',
+    fromToPeriod: 'von {{from}} bis {{to}}',
+    record: '{{count}} Datensatz',
+    record_other: '{{count}} Datensätze',
+    week: '{{count}} Woche',
+    week_other: '{{count}} Wochen',
+    month: '{{count}} Monat',
+    month_other: '{{count}} Monate',
+    year: '{{count}} Jahr',
+    year_other: '{{count}} Jahre',
+  },
+  surveyDeleted: 'Erhebung {{surveyName}} wurde gelöscht',
   surveyInfo: {
     basic: 'Grundinformationen',
     branding: {
@@ -246,40 +281,8 @@ Diese Eigenschaften können in Standardwerten, Validierungsregeln und Relevanzau
 Beispiel: *userProp('property_name') == 'some_value'*`,
     },
   },
-  deleteSurveyDialog: {
-    confirmDelete: 'Möchten Sie diese Erhebung wirklich löschen?',
-    deleteWarning: `Beim Löschen der Erhebung **{{surveyName}}** werden alle zugehörigen Daten gelöscht.\n\n
-
-$t(common.cantUndoWarning)`,
-    confirmName: 'Geben Sie zur Bestätigung den Namen dieser Erhebung ein:',
-  },
   surveyList: {
     active: '$t(common.active)',
     activate: 'Aktivieren',
-  },
-  collectImportReport: {
-    excludeResolvedItems: 'Gelöste Elemente ausschließen',
-    expression: 'Ausdruck',
-    resolved: 'Gelöst',
-    exprType: {
-      applicable: '$t(nodeDefEdit:advancedProps.relevantIf)',
-      codeParent: 'Übergeordneter Code',
-      defaultValue: 'Standardwert',
-      requiredIf: 'Erforderlich, wenn',
-      validationRule: 'Validierungsregel',
-    },
-    title: 'Collect-Importbericht',
-  },
-  recordsSummary: {
-    recordsAddedInTheLast: 'Hinzugefügte Datensätze in den letzten:',
-    fromToPeriod: 'von {{from}} bis {{to}}',
-    record: '{{count}} Datensatz',
-    record_other: '{{count}} Datensätze',
-    week: '{{count}} Woche',
-    week_other: '{{count}} Wochen',
-    month: '{{count}} Monat',
-    month_other: '{{count}} Monate',
-    year: '{{count}} Jahr',
-    year_other: '{{count}} Jahre',
   },
 }

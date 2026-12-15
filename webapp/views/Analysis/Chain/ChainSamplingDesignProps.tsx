@@ -93,7 +93,7 @@ export const ChainSamplingDesignProps = (props: ChainSamplingDesignPropsProps) =
       </div>
       <div className="form form-right">
         {ChainSamplingDesign.getClusteringNodeDefUuid(samplingDesign) && (
-          <FormItem className="clustering-only-variances" label="chainView.clusteringOnlyVariances">
+          <FormItem className="clustering-only-variances" label="analysis:chainView.clusteringOnlyVariances">
             <Checkbox
               checked={ChainStatisticalAnalysis.isClusteringOnlyVariances(chainStatisticalAnalysis)}
               validation={Validation.getFieldValidation(ChainStatisticalAnalysis.keys.clusteringOnlyVariances)(
@@ -105,7 +105,10 @@ export const ChainSamplingDesignProps = (props: ChainSamplingDesignPropsProps) =
           </FormItem>
         )}
 
-        <FormItem label="chainView.nonResponseBiasCorrection" info="chainView.nonResponseBiasCorrectionInfo">
+        <FormItem
+          label="analysis:chainView.nonResponseBiasCorrection"
+          info="analysis:chainView.nonResponseBiasCorrectionInfo"
+        >
           <Checkbox
             checked={ChainStatisticalAnalysis.isNonResponseBiasCorrection(chainStatisticalAnalysis)}
             validation={Validation.getFieldValidation(ChainStatisticalAnalysis.keys.nonResponseBiasCorrection)(
@@ -118,8 +121,8 @@ export const ChainSamplingDesignProps = (props: ChainSamplingDesignPropsProps) =
 
         <FormItem
           className="reporting-area"
-          label="chainView.statisticalAnalysis.reportingArea"
-          info="chainView.statisticalAnalysis.reportingAreaInfo"
+          label="analysis:chainView.statisticalAnalysis.reportingArea"
+          info="analysis:chainView.statisticalAnalysis.reportingAreaInfo"
         >
           <Input
             numberFormat={NumberFormats.decimal()}

@@ -176,10 +176,10 @@ export const getCaptureNotice = ({
   maplibre: boolean
   hidden?: boolean
 }): ScreenshotNotice | null => {
-  if (hidden) return { key: 'mapWorkspace.screenshot.notices.mapHidden', blocking: true }
-  if (maplibre) return { key: 'mapWorkspace.screenshot.notices.equalEarth', blocking: true }
+  if (hidden) return { key: 'map:mapWorkspace.screenshot.notices.mapHidden', blocking: true }
+  if (maplibre) return { key: 'map:mapWorkspace.screenshot.notices.equalEarth', blocking: true }
   if (failedImages > 0) {
-    return { key: 'mapWorkspace.screenshot.notices.tilesMissing', params: { count: failedImages }, blocking: false }
+    return { key: 'map:mapWorkspace.screenshot.notices.tilesMissing', params: { count: failedImages }, blocking: false }
   }
   return null
 }

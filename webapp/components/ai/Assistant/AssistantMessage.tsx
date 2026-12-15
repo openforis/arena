@@ -50,8 +50,8 @@ const ToolRow = ({ part, interrupted }: { part: ConversationToolPart; interrupte
       data-testid={TestId.aiAssistant.toolRow(part.toolName)}
     >
       <span>{getToolRowLabel(part, t)}</span>
-      {part.state === 'failed' && <span className="ai-assistant-tool__failed">{t('aiAssistant.tools.failed')}</span>}
-      {interrupted && <span className="ai-assistant-tool__interrupted">{t('aiAssistant.tools.interrupted')}</span>}
+      {part.state === 'failed' && <span className="ai-assistant-tool__failed">{t('aiAssistant:tools.failed')}</span>}
+      {interrupted && <span className="ai-assistant-tool__interrupted">{t('aiAssistant:tools.interrupted')}</span>}
     </div>
   )
 }
@@ -73,7 +73,7 @@ const ThinkingSection = ({ part, active }: { part: ConversationReasoningPart; ac
       data-testid={TestId.aiAssistant.thinking}
       onToggle={(event) => setOpen(event.currentTarget.open)}
     >
-      <summary>{t(active ? 'aiAssistant.thinkingActive' : 'aiAssistant.thinking')}</summary>
+      <summary>{t(active ? 'aiAssistant:thinkingActive' : 'aiAssistant:thinking')}</summary>
       <div className="ai-assistant-thinking__text">{open && <AssistantMarkdown text={part.text} />}</div>
     </details>
   )
@@ -168,7 +168,7 @@ const AnswerFooter = ({
   const t = useI18nT({ unescapeHtml: true })
   // with the record-data notice the conversation can't continue, so no Retry
   const capabilities = useAiCapabilities()
-  if (message.status === 'stopped') return <p className="ai-assistant-message__stopped">{t('aiAssistant.stopped')}</p>
+  if (message.status === 'stopped') return <p className="ai-assistant-message__stopped">{t('aiAssistant:stopped')}</p>
   if (message.status !== 'error') return null
   // engine errors get their own Retry / Open settings buttons
   const engineError = { key: message.errorKey }
@@ -183,7 +183,7 @@ const AnswerFooter = ({
       {isLast && !recordDataNotice && canChooseProvider && isProviderChoiceError(message.errorKey) && (
         <Button
           disabled={api.busy}
-          label="aiAssistant.providerChip.chooseAnother"
+          label="aiAssistant:providerChip.chooseAnother"
           onClick={() => api.setProviderChooserOpen(true)}
           size="small"
           testId={TestId.aiAssistant.chooseProviderBtn}
@@ -193,7 +193,7 @@ const AnswerFooter = ({
       {isLast && !recordDataNotice && !hasEngineRetry && (
         <Button
           disabled={api.busy}
-          label="aiAssistant.retry"
+          label="aiAssistant:retry"
           onClick={api.retry}
           size="small"
           testId={TestId.aiAssistant.retryBtn}

@@ -18,11 +18,11 @@ type ScenesBandsControlProps = { bandMix: SceneBandMix; onChange: (bandMix: Scen
  */
 export const ScenesBandsControl = ({ bandMix, onChange }: ScenesBandsControlProps): React.ReactElement => {
   const t = useI18nT()
-  const items = SCENE_BAND_MIXES.map((mix) => ({ value: mix, label: t(`mapWorkspace.scenes.bands.${mix}`) }))
+  const items = SCENE_BAND_MIXES.map((mix) => ({ value: mix, label: t(`map:mapWorkspace.scenes.bands.${mix}`) }))
   return (
     <div className="scenes-panel__field scenes-panel__bands">
       <label className="scenes-panel__label" htmlFor="scenes-panel-bands">
-        {t('mapWorkspace.scenes.bands.label')}
+        {t('map:mapWorkspace.scenes.bands.label')}
       </label>
       <Dropdown
         className="scenes-panel__select"
@@ -34,7 +34,7 @@ export const ScenesBandsControl = ({ bandMix, onChange }: ScenesBandsControlProp
         selection={items.find((item) => item.value === bandMix)}
         testId={TestId.mapWorkspace.scenesBands}
       />
-      <p className="scenes-panel__note">{t('mapWorkspace.scenes.bands.note')}</p>
+      <p className="scenes-panel__note">{t('map:mapWorkspace.scenes.bands.note')}</p>
     </div>
   )
 }

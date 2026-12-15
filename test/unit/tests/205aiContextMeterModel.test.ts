@@ -109,14 +109,14 @@ describe('context meter model (205)', () => {
   test('text: the window key, the assumed note and the estimate prefix', () => {
     const withWindow = meterOf(usage())!
     expect(getContextMeterText({ meter: withWindow, t: fakeT })).toBe(
-      'aiAssistant.context.tokensOfWindow {"used":"12.4K","window":"120K"}'
+      'aiAssistant:context.tokensOfWindow {"used":"12.4K","window":"120K"}'
     )
     const assumed = meterOf(usage({ contextTokens: 6000, windowTokens: 8192, windowAssumed: true, estimated: true }))!
     expect(getContextMeterText({ meter: assumed, t: fakeT })).toBe(
-      '≈ aiAssistant.context.tokensOfWindow {"used":"6K","window":"8.2K"} aiAssistant.context.assumed'
+      '≈ aiAssistant:context.tokensOfWindow {"used":"6K","window":"8.2K"} aiAssistant:context.assumed'
     )
     const cloud = meterOf(usage({ windowTokens: null }))!
-    expect(getContextMeterText({ meter: cloud, t: fakeT })).toBe('aiAssistant.context.tokens {"used":"12.4K"}')
+    expect(getContextMeterText({ meter: cloud, t: fakeT })).toBe('aiAssistant:context.tokens {"used":"12.4K"}')
   })
 
   test('ring: the filled arc is the share of the window; no arc without a window', () => {

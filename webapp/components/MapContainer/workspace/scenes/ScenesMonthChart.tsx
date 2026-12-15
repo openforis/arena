@@ -42,7 +42,7 @@ export const ScenesMonthChart = ({
   return (
     <div className="scenes-panel__chart">
       <div className="scenes-panel__label-row">
-        <span className="scenes-panel__label">{t('mapWorkspace.scenes.chart.title')}</span>
+        <span className="scenes-panel__label">{t('map:mapWorkspace.scenes.chart.title')}</span>
         <button
           type="button"
           className="scenes-panel__link"
@@ -50,7 +50,7 @@ export const ScenesMonthChart = ({
           onClick={() => onSelectMonth(null)}
           data-testid={TestId.mapWorkspace.scenesAllMonths}
         >
-          {t('mapWorkspace.scenes.chart.allMonths')}
+          {t('map:mapWorkspace.scenes.chart.allMonths')}
         </button>
       </div>
       <div className="scenes-panel__bars">
@@ -61,7 +61,7 @@ export const ScenesMonthChart = ({
               key={bucket.key}
               type="button"
               className={classNames('scenes-panel__bar', { 'scenes-panel__bar--active': active })}
-              aria-label={t('mapWorkspace.scenes.chart.bar', {
+              aria-label={t('map:mapWorkspace.scenes.chart.bar', {
                 month: formatMonthLabel(bucket.key, lang, true),
                 count: bucket.count,
               })}

@@ -83,8 +83,8 @@ const ApplyConfirmation = ({
       ref={setRoot}
       role="alertdialog"
     >
-      <strong id={titleId}>{t('aiAssistant.card.confirm.title')}</strong>
-      <p id={textId}>{t('aiAssistant.card.confirm.text', { count: selectedIds.length })}</p>
+      <strong id={titleId}>{t('aiAssistant:card.confirm.title')}</strong>
+      <p id={textId}>{t('aiAssistant:card.confirm.text', { count: selectedIds.length })}</p>
       <ul className="ai-assistant-card__chips">
         {kinds.map(({ label, count }) => (
           <li className="ai-assistant-card__chip" key={JSON.stringify(label)}>
@@ -93,17 +93,17 @@ const ApplyConfirmation = ({
         ))}
       </ul>
       <div className="ai-assistant-card__footer">
-        <Button label="aiAssistant.card.confirm.review" onClick={onReview} onKeyDown={onKeyDown} />
+        <Button label="aiAssistant:card.confirm.review" onClick={onReview} onKeyDown={onKeyDown} />
         <Button
           disabled={disabled}
-          label="aiAssistant.card.confirm.apply"
+          label="aiAssistant:card.confirm.apply"
           labelParams={{ count: selectedIds.length }}
           onClick={onApply}
           onKeyDown={onKeyDown}
           primary
           testId={TestId.aiAssistant.applyConfirmBtn}
         />
-        <Button label="aiAssistant.card.confirm.cancel" onClick={onCancel} onKeyDown={onKeyDown} variant="text" />
+        <Button label="aiAssistant:card.confirm.cancel" onClick={onCancel} onKeyDown={onKeyDown} variant="text" />
       </div>
     </div>
   )
@@ -184,14 +184,14 @@ export const ChangeSetCompactCard = ({
 
   return (
     <fieldset
-      aria-label={t('aiAssistant.card.title')}
+      aria-label={t('aiAssistant:card.title')}
       className="ai-assistant-card ai-assistant-card--compact"
       data-testid={TestId.aiAssistant.changeSetCard}
     >
       <div className="ai-assistant-card__header">
         <div className="ai-assistant-card__title-row">
-          <strong>{t('aiAssistant.card.title')}</strong>
-          <span className="ai-assistant-card__count">{t('aiAssistant.card.changes', { count: items.length })}</span>
+          <strong>{t('aiAssistant:card.title')}</strong>
+          <span className="ai-assistant-card__count">{t('aiAssistant:card.changes', { count: items.length })}</span>
         </div>
         <span>{cardState.changeSet.summary}</span>
       </div>
@@ -203,7 +203,7 @@ export const ChangeSetCompactCard = ({
         ))}
         {kinds.length > MAX_KIND_CHIPS && (
           <li className="ai-assistant-card__chip">
-            {t('aiAssistant.card.more', { count: kinds.length - MAX_KIND_CHIPS })}
+            {t('aiAssistant:card.more', { count: kinds.length - MAX_KIND_CHIPS })}
           </li>
         )}
         {conflictIds.length > 0 && (
@@ -211,7 +211,7 @@ export const ChangeSetCompactCard = ({
             className="ai-assistant-card__chip ai-assistant-card__chip--conflict"
             data-testid={TestId.aiAssistant.stale}
           >
-            {`${t('aiAssistant.card.status.conflict')}: ${conflictIds.length}`}
+            {`${t('aiAssistant:card.status.conflict')}: ${conflictIds.length}`}
           </li>
         )}
       </ul>
@@ -224,7 +224,7 @@ export const ChangeSetCompactCard = ({
         ))}
       </ul>
       <span className="ai-assistant-card__hint">
-        {t('aiAssistant.card.more', { count: items.length - PREVIEW_ROWS })}
+        {t('aiAssistant:card.more', { count: items.length - PREVIEW_ROWS })}
       </span>
       {conflictItems.length > 0 && (
         <ul className="ai-assistant-card__conflicts">
@@ -238,7 +238,7 @@ export const ChangeSetCompactCard = ({
           ))}
           {conflictItems.length > PREVIEW_ROWS && (
             <li className="ai-assistant-card__hint">
-              {t('aiAssistant.card.more', { count: conflictItems.length - PREVIEW_ROWS })}
+              {t('aiAssistant:card.more', { count: conflictItems.length - PREVIEW_ROWS })}
             </li>
           )}
         </ul>
@@ -248,7 +248,7 @@ export const ChangeSetCompactCard = ({
       </output>
       {unselectedBehaviourIds.length > 0 && (
         <p className="ai-assistant-card__hint">
-          {t('aiAssistant.card.behaviourUnselected', { count: unselectedBehaviourIds.length })}
+          {t('aiAssistant:card.behaviourUnselected', { count: unselectedBehaviourIds.length })}
         </p>
       )}
       {showConfirmation && (
@@ -265,14 +265,14 @@ export const ChangeSetCompactCard = ({
       <div className="ai-assistant-card__footer">
         {selection.progress && (
           <p className="ai-assistant-card__hint" data-testid={TestId.aiAssistant.applyProgress}>
-            {t('aiAssistant.card.applying', selection.progress)}
+            {t('aiAssistant:card.applying', selection.progress)}
           </p>
         )}
         {pendingIds.length > 0 && dirty && (
-          <p className="ai-assistant-card__hint">{t('aiAssistant.card.saveCurrentEditFirst')}</p>
+          <p className="ai-assistant-card__hint">{t('aiAssistant:card.saveCurrentEditFirst')}</p>
         )}
         <Button
-          label="aiAssistant.card.reviewAll"
+          label="aiAssistant:card.reviewAll"
           labelParams={{ count: items.length }}
           onClick={onReview}
           primary={pendingIds.length > 0}
@@ -283,7 +283,7 @@ export const ChangeSetCompactCard = ({
             <Button
               aria-expanded={showConfirmation}
               disabled={busy || dirty || selectedIds.length === 0}
-              label={allSelected ? 'aiAssistant.card.applyAll' : 'aiAssistant.card.applySelectedCount'}
+              label={allSelected ? 'aiAssistant:card.applyAll' : 'aiAssistant:card.applySelectedCount'}
               labelParams={{ count: selectedIds.length }}
               onClick={onApplyClick}
               ref={setApplyButton}
@@ -291,7 +291,7 @@ export const ChangeSetCompactCard = ({
             />
             <Button
               disabled={busy}
-              label="aiAssistant.card.discard"
+              label="aiAssistant:card.discard"
               onClick={discard}
               testId={TestId.aiAssistant.discardBtn}
               variant="text"

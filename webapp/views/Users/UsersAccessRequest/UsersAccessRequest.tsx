@@ -32,13 +32,17 @@ const getDisplayStatus = (item: UserAccessRequestItem): string =>
 
 const iconByStatus = ({ i18n }: { i18n: any }): Partial<Record<string, ReactNode>> => ({
   [selfRegisteredStatus]: (
-    <AppIcon name="user" className="accepted" title={i18n.t(`usersAccessRequestView.status.${selfRegisteredStatus}`)} />
+    <AppIcon
+      name="user"
+      className="accepted"
+      title={i18n.t(`usersView:usersAccessRequestView.status.${selfRegisteredStatus}`)}
+    />
   ),
   [UserAccessRequest.status.ACCEPTED]: (
-    <AppIcon name="check" className="accepted" title={i18n.t('usersAccessRequestView.status.ACCEPTED')} />
+    <AppIcon name="check" className="accepted" title={i18n.t('usersView:usersAccessRequestView.status.ACCEPTED')} />
   ),
   [UserAccessRequest.status.CREATED]: (
-    <AppIcon name="time" className="pending" title={i18n.t('usersAccessRequestView.status.CREATED')} />
+    <AppIcon name="time" className="pending" title={i18n.t('usersView:usersAccessRequestView.status.CREATED')} />
   ),
 })
 
@@ -78,7 +82,7 @@ export const UsersAccessRequest = () => {
 
   const columnContentRendererByFieldName: Record<string, FieldRenderer> = {
     [`props.${UserAccessRequest.keysProps.title}`]: ({ fieldValue, i18n }) =>
-      fieldValue ? i18n.t(`user.titleValues.${fieldValue}`) : '',
+      fieldValue ? i18n.t(`usersView:user.titleValues.${fieldValue}`) : '',
     [`props.${UserAccessRequest.keysProps.country}`]: ({ fieldValue }) =>
       Countries.getCountryName({ code: fieldValue }),
     [`props.${UserAccessRequest.keysProps.templateUuid}`]: ({ fieldValue, i18n }) => {
@@ -121,7 +125,7 @@ export const UsersAccessRequest = () => {
     },
     {
       key: 'registrationComplete',
-      header: 'usersAccessRequestView.registrationComplete',
+      header: 'usersView:usersAccessRequestView.registrationComplete',
       hidden: isMobile,
       renderItem: ({ item }: { item: UserAccessRequestItem }) =>
         UserAccessRequest.isUserRegistered(item) ? (
@@ -131,13 +135,13 @@ export const UsersAccessRequest = () => {
     },
     {
       key: 'acceptedBy',
-      header: 'usersAccessRequestView.acceptedBy',
+      header: 'usersView:usersAccessRequestView.acceptedBy',
       hidden: isMobile,
       renderItem: ({ item }: { item: UserAccessRequestItem }) => (
         <LabelWithTooltip
           label={
             UserAccessRequest.isSelfRegistered(item)
-              ? i18n.t(`usersAccessRequestView.status.${selfRegisteredStatus}`)
+              ? i18n.t(`usersView:usersAccessRequestView.status.${selfRegisteredStatus}`)
               : UserAccessRequest.getAcceptedByName(item) || UserAccessRequest.getAcceptedByEmail(item)
           }
         />
@@ -146,7 +150,7 @@ export const UsersAccessRequest = () => {
     },
     {
       key: 'dateAccepted',
-      header: 'usersAccessRequestView.dateAccepted',
+      header: 'usersView:usersAccessRequestView.dateAccepted',
       hidden: true,
       renderItem: ({ item }: { item: UserAccessRequestItem }) => {
         const dateAccepted = getDateAccepted(item)
@@ -156,7 +160,7 @@ export const UsersAccessRequest = () => {
     },
     {
       key: 'createdSurvey',
-      header: 'usersAccessRequestView.createdSurvey',
+      header: 'usersView:usersAccessRequestView.createdSurvey',
       hidden: true,
       renderItem: ({ item }: { item: UserAccessRequestItem }) => (
         <LabelWithTooltip label={UserAccessRequest.getCreatedSurveyName(item)} />
@@ -169,7 +173,7 @@ export const UsersAccessRequest = () => {
       renderItem: ({ item }: { item: UserAccessRequestItem }) =>
         UserAccessRequest.getStatus(item) === UserAccessRequest.status.CREATED ? (
           <Button
-            label="usersAccessRequestView.acceptRequest.accept"
+            label="usersView:usersAccessRequestView.acceptRequest.accept"
             onClick={() => setCurrentUserAccessRequest(item)}
           />
         ) : null,
@@ -206,7 +210,7 @@ export const UsersAccessRequest = () => {
       {currentUserAccessRequest && (
         <PanelRight
           onClose={() => setCurrentUserAccessRequest(null)}
-          header={i18n.t('usersAccessRequestView.acceptRequest.acceptRequestAndCreateSurvey')}
+          header={i18n.t('usersView:usersAccessRequestView.acceptRequest.acceptRequestAndCreateSurvey')}
           width="600px"
         >
           <AcceptRequestPanel

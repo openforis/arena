@@ -20,7 +20,7 @@ export const SamplingDesignStrategySelector = (props: SamplingDesignStrategySele
 
   const samplingStrategyCodeToItem = (samplingStrategyCode) => ({
     value: samplingStrategyCode,
-    label: i18n.t(`chainView.samplingStrategy.${samplingStrategyCode}`),
+    label: i18n.t(`analysis:chainView.samplingStrategy.${samplingStrategyCode}`),
   })
 
   const emptyItem = { value: null, label: i18n.t('common.notSpecified') }
@@ -32,7 +32,7 @@ export const SamplingDesignStrategySelector = (props: SamplingDesignStrategySele
   const selectedItem = samplingStrategy ? samplingStrategyCodeToItem(samplingStrategy) : emptyItem
 
   return (
-    <FormItem label="chainView.samplingStrategyLabel">
+    <FormItem label="analysis:chainView.samplingStrategyLabel">
       <Dropdown
         items={items}
         selection={selectedItem}

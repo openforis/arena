@@ -45,7 +45,7 @@ export const ChangeItemStatus = ({ result, testId }: { result: OperationResult; 
       data-testid={testId}
       title={getResultTitle(result, t)}
     >
-      {t(`aiAssistant.card.status.${result.status}`)}
+      {t(`aiAssistant:card.status.${result.status}`)}
     </span>
   )
 }
@@ -83,7 +83,7 @@ export const ChangeItemReplaces = ({ value }: { value: CardValue | null }) => {
   if (!value || !hasCardValue(value)) return null
   return (
     <span className="ai-change-item__replaces">
-      {t('aiAssistant.card.replaces')}:{' '}
+      {t('aiAssistant:card.replaces')}:{' '}
       <s>
         <CardValueView value={value} />
       </s>
@@ -223,7 +223,7 @@ export const ChangeItemRow = ({
   const translation = Boolean(item.source)
   const lang = getItemLang(item)
   const title = category
-    ? t('aiAssistant.card.categoryItem', { ref: item.name, level: item.detail ?? '' })
+    ? t('aiAssistant:card.categoryItem', { ref: item.name, level: item.detail ?? '' })
     : t(item.field.key, item.field.params)
   const testId = category
     ? TestId.aiAssistant.categoryLabelRow(getCategoryUuid(item), item.name, lang)

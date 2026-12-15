@@ -110,7 +110,7 @@ describe('nodeDef_proposeUpdate with categoryName / taxonomyName (225)', () => {
     const published = withNodeDef(survey, 'region', (nodeDef) => ({ ...nodeDef, published: true }))
     const refused = await propose([{ nodeDefName: 'region', prop: 'categoryName', value: 'land_use' }], published)
     expect(refused.result.error.code).toBe('invalidProposal')
-    expect(refused.result.error.issues[0].message).toContain('aiAssistant.issues.refEditDisabled')
+    expect(refused.result.error.issues[0].message).toContain('aiAssistant:issues.refEditDisabled')
     const template = await propose([{ nodeDefName: 'region', prop: 'categoryName', value: 'land_use' }], {
       ...published,
       template: true,
@@ -148,7 +148,7 @@ describe('nodeDef_proposeUpdate with categoryName / taxonomyName (225)', () => {
     })
     expect(rows[0]).toMatchObject({
       nodeDefName: 'region',
-      titleKey: 'aiAssistant.card.props.categoryUuid',
+      titleKey: 'aiAssistant:card.props.categoryUuid',
       from: { kind: 'text', text: 'countries' },
       to: { kind: 'text', text: 'land_use' },
     })
@@ -160,7 +160,7 @@ describe('nodeDef_proposeUpdate with categoryName / taxonomyName (225)', () => {
       lang: 'en',
     })
     expect(taxonomyRows[0]).toMatchObject({
-      titleKey: 'aiAssistant.card.props.taxonomyUuid',
+      titleKey: 'aiAssistant:card.props.taxonomyUuid',
       from: { kind: 'text', text: null },
       to: { kind: 'text', text: 'trees' },
     })

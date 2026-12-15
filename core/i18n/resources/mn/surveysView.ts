@@ -1,0 +1,21 @@
+export default {
+  chains: 'Гинжүүд',
+  confirmUpdateSurveyOwner: `Судалгаа "{{surveyName}}"-ийн эзэмшигчийг "{{ownerName}}" болгож өөрчлөх үү?`,
+  cycles: 'Мөчлөгүүд',
+  datePublished: 'Нийтэлсэн огноо',
+  editUserExtraProps: 'Хэрэглэгчийн нэмэлт шинж чанаруудыг засах',
+  editUserExtraPropsForSurvey: 'Судалгаа "{{surveyName}}"-ийн хэрэглэгчийн нэмэлт шинж чанаруудыг засах',
+  filter: 'Шүүх',
+  filterPlaceholder: 'Нэр, шошго эсвэл эзэмшигчээр шүүх',
+  languages: 'Хэлнүүд',
+  nodes: 'Зангилаанууд',
+  noSurveysMatchingFilter: 'Заасан шүүлтүүрт тохирох судалгаа байхгүй',
+  onlyOwn: 'Зөвхөн өөрийн судалгаанууд',
+  records: 'Бичлэгүүд',
+  recordsCreatedWithMoreApps: 'Илүү олон програмаар үүсгэсэн бичлэгүүд:',
+  status: {
+    published: 'Нийтэлсэн',
+    draft: 'Ноорог',
+    'published-draft': 'Нийтэлсэн/Ноорог',
+  },
+}

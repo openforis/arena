@@ -1,48 +1,4 @@
 export default {
-  title: 'Fournisseurs de connexion',
-  subtitle:
-    'Options de connexion externes affichées sur la page de connexion, dans cet ordre. Les utilisateurs peuvent aussi se connecter avec leur e-mail et leur mot de passe.',
-  addProvider: 'Ajouter un fournisseur',
-  continue: 'Continuer',
-  encryptionKeyMissing:
-    "La clé de chiffrement des secrets client n'est pas configurée : définissez AUTH_PROVIDER_SECRET_ENCRYPTION_KEY (64 caractères hexadécimaux) sur le serveur et redémarrez Arena pour ajouter des fournisseurs.",
-  empty: {
-    title: 'Aucun fournisseur de connexion',
-    description:
-      "Permettez aux utilisateurs de se connecter avec Google, Microsoft ou l'authentification unique de votre organisation, en plus de l'e-mail et du mot de passe.",
-  },
-  columns: {
-    provider: 'Fournisseur',
-    type: 'Type',
-    status: 'Statut',
-    loginPage: 'Page de connexion',
-    linkedUsers: 'Utilisateurs liés',
-    actions: 'Actions',
-  },
-  passwordAlwaysAvailable:
-    'La connexion par e-mail et mot de passe est toujours disponible. Les modifications atteignent toutes les instances du serveur en une minute.',
-  status: {
-    enabled: 'Activé',
-    disabled: 'Désactivé',
-  },
-  source: {
-    env: 'configuration du serveur',
-  },
-  types: {
-    google: 'Google',
-    microsoft: 'Microsoft',
-    oidc: 'OpenID Connect',
-  },
-  loginPage: {
-    shown: 'Affiché',
-    directLinkOnly: 'Lien direct uniquement',
-  },
-  moveUp: 'Monter',
-  moveDown: 'Descendre',
-  enable: 'Activer',
-  disable: 'Désactiver',
-  deleteConfirm:
-    'Supprimer le fournisseur de connexion « {{provider}} » ? Les liens de ses {{linkedUsersCount}} utilisateurs seront supprimés (pour bloquer les connexions tout en gardant les liens, désactivez-le plutôt).\n\nUtilisateurs qui resteront sans aucune méthode de connexion (ils recevront un e-mail expliquant comment définir un mot de passe) : {{usersWithoutOtherMethod}}',
   addDialog: {
     description: "Choisissez le type de fournisseur. Vous pourrez modifier le libellé et l'icône ensuite.",
     typeDescription: {
@@ -52,6 +8,27 @@ export default {
     },
     notSupportedYet: 'Facebook, GitHub et Apple ne sont pas encore pris en charge.',
   },
+  addProvider: 'Ajouter un fournisseur',
+  columns: {
+    provider: 'Fournisseur',
+    type: 'Type',
+    status: 'Statut',
+    loginPage: 'Page de connexion',
+    linkedUsers: 'Utilisateurs liés',
+    actions: 'Actions',
+  },
+  continue: 'Continuer',
+  deleteConfirm:
+    'Supprimer le fournisseur de connexion « {{provider}} » ? Les liens de ses {{linkedUsersCount}} utilisateurs seront supprimés (pour bloquer les connexions tout en gardant les liens, désactivez-le plutôt).\n\nUtilisateurs qui resteront sans aucune méthode de connexion (ils recevront un e-mail expliquant comment définir un mot de passe) : {{usersWithoutOtherMethod}}',
+  disable: 'Désactiver',
+  empty: {
+    title: 'Aucun fournisseur de connexion',
+    description:
+      "Permettez aux utilisateurs de se connecter avec Google, Microsoft ou l'authentification unique de votre organisation, en plus de l'e-mail et du mot de passe.",
+  },
+  enable: 'Activer',
+  encryptionKeyMissing:
+    "La clé de chiffrement des secrets client n'est pas configurée : définissez AUTH_PROVIDER_SECRET_ENCRYPTION_KEY (64 caractères hexadécimaux) sur le serveur et redémarrez Arena pour ajouter des fournisseurs.",
   form: {
     errors: "Impossible d'enregistrer le fournisseur : {{errors}}",
     newTitle: 'Nouveau fournisseur {{type}}',
@@ -129,6 +106,23 @@ export default {
     testConnectionOk: 'Connexion réussie : {{keysCount}} clés de signature chargées en {{durationMs}} ms.',
     testConnectionFailed: 'La connexion a échoué : {{error}}',
   },
+  loginPage: {
+    shown: 'Affiché',
+    directLinkOnly: 'Lien direct uniquement',
+  },
+  moveDown: 'Descendre',
+  moveUp: 'Monter',
+  passwordAlwaysAvailable:
+    'La connexion par e-mail et mot de passe est toujours disponible. Les modifications atteignent toutes les instances du serveur en une minute.',
+  source: {
+    env: 'configuration du serveur',
+  },
+  status: {
+    enabled: 'Activé',
+    disabled: 'Désactivé',
+  },
+  subtitle:
+    'Options de connexion externes affichées sur la page de connexion, dans cet ordre. Les utilisateurs peuvent aussi se connecter avec leur e-mail et leur mot de passe.',
   testResult: {
     title: 'Résultat du test de connexion',
     success: "Connexion réussie : le jeton d'identité a été validé. Personne n'a été connecté et rien n'a été modifié.",
@@ -142,5 +136,11 @@ export default {
     outcome: 'À la connexion',
     alreadyLinked: "Déjà lié : l'utilisateur serait connecté.",
     wouldLink: "Le compte serait lié à l'utilisateur par e-mail.",
+  },
+  title: 'Fournisseurs de connexion',
+  types: {
+    google: 'Google',
+    microsoft: 'Microsoft',
+    oidc: 'OpenID Connect',
   },
 }

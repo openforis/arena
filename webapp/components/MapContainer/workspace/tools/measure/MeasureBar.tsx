@@ -66,7 +66,7 @@ export const MeasureBar = (props: MeasureBarProps): ReactElement => {
 
   const unitItems = unitOptions.map((option) => ({
     value: option,
-    label: t(`mapWorkspace.measure.unitOptions.${option}`),
+    label: t(`map:mapWorkspace.measure.unitOptions.${option}`),
   }))
 
   /**
@@ -121,15 +121,15 @@ export const MeasureBar = (props: MeasureBarProps): ReactElement => {
         exclusive
         size="small"
         value={mode}
-        aria-label={t('mapWorkspace.measure.barLabel')}
+        aria-label={t('map:mapWorkspace.measure.barLabel')}
         onChange={onToggleChange}
         sx={toggleSx}
       >
         <ToggleButton value="distance" data-testid={TestId.mapWorkspace.measureModeDistance}>
-          {t('mapWorkspace.measure.modes.distance')}
+          {t('map:mapWorkspace.measure.modes.distance')}
         </ToggleButton>
         <ToggleButton value="area" data-testid={TestId.mapWorkspace.measureModeArea}>
-          {t('mapWorkspace.measure.modes.area')}
+          {t('map:mapWorkspace.measure.modes.area')}
         </ToggleButton>
       </ToggleButtonGroup>
 
@@ -148,7 +148,7 @@ export const MeasureBar = (props: MeasureBarProps): ReactElement => {
           data-testid={TestId.mapWorkspace.measurePerimeter}
           sx={{ fontSize: 12, color: 'text.secondary', flexShrink: 0 }}
         >
-          {t('mapWorkspace.measure.perimeter', { value: perimeter })}
+          {t('map:mapWorkspace.measure.perimeter', { value: perimeter })}
         </Typography>
       )}
 
@@ -157,13 +157,13 @@ export const MeasureBar = (props: MeasureBarProps): ReactElement => {
           component="span"
           sx={{ fontSize: 12, color: 'text.secondary', minWidth: 0, overflow: 'hidden', textOverflow: 'ellipsis' }}
         >
-          {t('mapWorkspace.measure.hint')}
+          {t('map:mapWorkspace.measure.hint')}
         </Typography>
       )}
 
       <Box sx={{ minWidth: 130, flexShrink: 0, fontSize: 12 }}>
         <Dropdown
-          ariaLabel={t('mapWorkspace.measure.units')}
+          ariaLabel={t('map:mapWorkspace.measure.units')}
           clearable={false}
           items={unitItems}
           menuPosition="absolute"
@@ -181,7 +181,7 @@ export const MeasureBar = (props: MeasureBarProps): ReactElement => {
         data-testid={TestId.mapWorkspace.measureDone}
         onClick={onDone}
       >
-        {t('mapWorkspace.measure.done')}
+        {t('map:mapWorkspace.measure.done')}
       </Button>
     </Paper>
   )

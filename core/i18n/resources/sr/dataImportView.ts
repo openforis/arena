@@ -22,10 +22,8 @@ export default {
     label: 'Veličina dijela fajla pri otpremanju',
   },
   forceImportFromAnotherSurvey: 'Prisilno uvezi iz drugog istraživanja',
-
   importFromArena: 'Arena/Arena Mobile',
   importFromCollect: 'Collect / Collect Mobile',
-  importFromOdk: 'ODK / ODK Collect',
   importFromCsvExcel: 'CSV/Excel',
   importFromCsvStepsInfo: `### Koraci uvoza
 1. Izaberite ciljni entitet
@@ -36,6 +34,7 @@ export default {
 6. Validirajte fajl
 7. Pokrenite uvoz
 `,
+  importFromOdk: 'ODK / ODK Collect',
   importIntoCycle: 'Uvezi u ciklus',
   importIntoMultipleEntityOrAttribute: 'Uvezi u višestruki entitet ili atribut',
   importPreview: {
@@ -148,14 +147,6 @@ Da li ste sigurni da želite da nastavite?`,
     startImport: 'Pokreni uvoz',
   },
   templateForImport: 'Šablon za uvoz',
-  templateFor_specificDataImport_csv: 'Šablon za uvoz (CSV)',
-  templateFor_specificDataImport_xlsx: 'Šablon za uvoz (Excel)',
-  templateFor_genericDataImport_csv: 'Šablon za uvoz (generički, CSV)',
-  templateFor_genericDataImport_xlsx: 'Šablon za uvoz (generički, Excel)',
-  templateFor_specificDataImport_withImages_csv: 'Šablon za uvoz sa slikama (ZIP, CSV)',
-  templateFor_specificDataImport_withImages_xlsx: 'Šablon za uvoz sa slikama (ZIP, Excel)',
-  templateFor_genericDataImport_withImages_csv: 'Šablon za uvoz sa slikama (generički, ZIP, CSV)',
-  templateFor_genericDataImport_withImages_xlsx: 'Šablon za uvoz sa slikama (generički, ZIP, Excel)',
   validateFile: 'Validiraj fajl',
   validateFileInfo:
     'Proces validacije provjerava da li fajl sadrži ispravne podatke u skladu sa tipom podataka svakog atributa.',

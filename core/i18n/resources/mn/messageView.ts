@@ -24,15 +24,15 @@ export default {
     push_notification: 'Апп доторх мэдэгдэл',
   },
   preview: 'Урьдчилан харах',
+  sendMessage: {
+    label: 'Мессеж илгээх',
+    confirmTitle: 'Та энэ мессежийг илгээхдээ итгэлтэй байна уу?',
+  },
   severity: {
     label: 'Ач холбогдлын түвшин',
     info: 'Мэдээлэл',
     warning: 'Анхааруулга',
     critical: 'Ноцтой',
-  },
-  sendMessage: {
-    label: 'Мессеж илгээх',
-    confirmTitle: 'Та энэ мессежийг илгээхдээ итгэлтэй байна уу?',
   },
   status: {
     label: 'Төлөв',

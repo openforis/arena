@@ -41,7 +41,7 @@ export const Phase2JoinEntitySelector = () => {
   )
 
   return (
-    <FormItem label="chainView.phase2JoinEntity.label" info="chainView.phase2JoinEntity.info">
+    <FormItem label="analysis:chainView.phase2JoinEntity.label" info="analysis:chainView.phase2JoinEntity.info">
       <EntitySelector
         hierarchy={hierarchy}
         nodeDefUuidEntity={selectedEntityUuid}

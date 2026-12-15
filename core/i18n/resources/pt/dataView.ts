@@ -21,6 +21,55 @@ Refine sua consulta (por exemplo, adicionando um filtro) para reduzir o número 
       scatter: 'Gráfico de dispersão',
     },
   },
+  dataExplorerView: {
+    customAggregateFunction: {
+      confirmDelete: 'Excluir esta função agregada personalizada?',
+      sqlExpression: 'Expressão SQL',
+    },
+    editRecord: 'Editar registro',
+  },
+  dataExport: {
+    source: {
+      label: 'Origem',
+      allRecords: 'Todos os registros',
+      filteredRecords: 'Somente registros filtrados',
+      selectedRecord: 'Somente registro selecionado',
+      selectedRecord_other: 'Somente {{count}} registros selecionados',
+    },
+    title: 'Exportar dados',
+  },
+  dataMatrixExport: {
+    intro: `Exporte os dados de **{{entity}}** como uma tabela com:
+
+- uma **linha** para cada valor diferente dos atributos de linha (p. ex. cada espécie e estrato);
+- uma **coluna** para cada registro, com o nome da sua chave ({{keys}});
+- nas células, o valor do atributo de valor (p. ex. cobertura).
+
+Este é o formato usado por ferramentas de análise de vegetação como Turboveg, Juice e Synbiosys.`,
+    layout: {
+      dataMatrix: 'Matriz de dados',
+      info: 'Tabela: linhas e colunas como mostradas no Explorador de dados. Matriz de dados: uma linha por espécie (ou outro atributo) e uma coluna por registro, como exigido por ferramentas de análise de vegetação como o Turboveg.',
+      label: 'Exportar como',
+      table: 'Tabela',
+    },
+    preview: 'Pré-visualização',
+    previewRecord: '{{keys}} do registro {{number}}',
+    recordKeys: 'Atributos-chave usados para nomear as colunas dos registros',
+    recordKeysInfo:
+      'Cada registro se torna uma coluna, com o nome formado pelos valores dos atributos-chave selecionados (p. ex. apenas o número da parcela). Por padrão, são usados os atributos-chave selecionados no Explorador de dados, ou todos eles se nenhum estiver selecionado. É necessário pelo menos um.',
+    recordsAll:
+      'São exportados os dados de todos os registros: defina um filtro no Explorador de dados para exportar apenas alguns.',
+    recordsFiltered: 'Apenas os dados que correspondem ao filtro atual do Explorador de dados são exportados.',
+    rowAttribute: 'Linhas (nome do atributo de táxon, p. ex. espécie)',
+    rowAttributeInfo:
+      'Cada valor diferente deste atributo torna-se uma linha da tabela. Os atributos de táxon são exportados com o nome científico, porque todos os táxons não listados têm o mesmo código.',
+    secondRowAttribute: 'Segundo atributo de linha, opcional (p. ex. estrato)',
+    secondRowAttributeInfo:
+      'Use-o quando a mesma espécie puder aparecer mais de uma vez num registro (p. ex. em estratos diferentes): cada combinação torna-se uma linha separada.',
+    valueAttribute: 'Valores (p. ex. cobertura)',
+    valueAttributeInfo:
+      'O valor mostrado nas células. Os atributos de código são exportados com o código, não com o rótulo. Se uma linha aparecer mais de uma vez num registro com valores diferentes, a célula contém todos eles.',
+  },
   dataQuery: {
     aggregateFunctionsOf: 'Funções de agregação de {{name}}',
     ai: {
@@ -57,10 +106,35 @@ Refine sua consulta (por exemplo, adicionando um filtro) para reduzir o número 
     total: 'Total',
     viewOptions: 'Visualização',
   },
+  dataVis: {
+    errorLoadingData: 'Erro ao carregar dados',
+    noData: 'Esta consulta não retornou dados',
+    noSelection:
+      'Faça sua seleção usando o painel esquerdo ou selecione uma consulta existente em "Gerenciar consultas"',
+  },
   editSelectedRecord: 'Editar registro selecionado',
-  filterAttributeTypes: 'Filtrar tipos de atributo',
   filterAttributes: 'Filtrar atributos',
+  filterAttributeTypes: 'Filtrar tipos de atributo',
   filterMessages: 'Filtrar mensagens',
+  filterRecords: {
+    buttonTitle: 'Filtrar registros',
+    expressionEditorHeader: 'Expressão para filtrar registros',
+  },
+  invalidRecord: 'Registro inválido',
+  mapView: {
+    layersControl: {
+      areasOfInterest: 'Áreas de interesse',
+      baseLayers: 'Camadas base',
+      inputData: 'Dados de entrada',
+      preloadedLayers: 'Camadas pré-carregadas',
+      samplingPointData: 'Dados de pontos de amostragem',
+    },
+    layersPanel: {
+      markers: '{{count}} marcadores',
+      markers_one: '{{count}} marcador',
+      markers_other: '{{count}} marcadores',
+    },
+  },
   messageTypeFilter: {
     valueRequired: 'Valor obrigatório',
     valueInvalid: 'Valor inválido',
@@ -70,17 +144,14 @@ Refine sua consulta (por exemplo, adicionando um filtro) para reduzir o número 
     recordKeyDuplicate: 'Chave de registro duplicada',
     nodesCount: 'Contagem de nós',
   },
-  filterRecords: {
-    buttonTitle: 'Filtrar registros',
-    expressionEditorHeader: 'Expressão para filtrar registros',
-  },
-  invalidRecord: 'Registro inválido',
   nodeDefsSelector: {
     hide: 'Ocultar seletor de definições de nó',
     show: 'Mostrar seletor de definições de nó',
     nodeDefFrequency: `{{nodeDefLabel}} (frequência)`,
     searchPlaceholder: 'Pesquisar variável por nome',
   },
+  recordDeleted_one: `Registro excluído com sucesso!`,
+  recordDeleted_other: `{{count}} registros excluídos com sucesso!`,
   records: {
     clone: 'Clonar',
     confirmDeleteRecord: `Excluir o registro "{{keyValues}}"?`,
@@ -152,8 +223,6 @@ A mesclagem não pode ser realizada.`,
       selectedRecords: 'Somente os {{selectedRecordsCount}} registros selecionados',
     },
   },
-  recordDeleted_one: `Registro excluído com sucesso!`,
-  recordDeleted_other: `{{count}} registros excluídos com sucesso!`,
   recordsSource: {
     label: 'Origem',
   },
@@ -162,70 +231,8 @@ A mesclagem não pode ser realizada.`,
   selectedAttributes: 'Atributos selecionados:',
   selectedDimensions: 'Dimensões selecionadas',
   selectedMeasures: 'Medidas selecionadas',
-  sortableItemsInfo: 'Arraste e solte para ordenar',
   showValidationReport: 'Mostrar relatório de validação',
   sort: 'Ordenar',
-  dataExport: {
-    source: {
-      label: 'Origem',
-      allRecords: 'Todos os registros',
-      filteredRecords: 'Somente registros filtrados',
-      selectedRecord: 'Somente registro selecionado',
-      selectedRecord_other: 'Somente {{count}} registros selecionados',
-    },
-    title: 'Exportar dados',
-  },
-  dataMatrixExport: {
-    intro: `Exporte os dados de **{{entity}}** como uma tabela com:
-
-- uma **linha** para cada valor diferente dos atributos de linha (p. ex. cada espécie e estrato);
-- uma **coluna** para cada registro, com o nome da sua chave ({{keys}});
-- nas células, o valor do atributo de valor (p. ex. cobertura).
-
-Este é o formato usado por ferramentas de análise de vegetação como Turboveg, Juice e Synbiosys.`,
-    layout: {
-      dataMatrix: 'Matriz de dados',
-      info: 'Tabela: linhas e colunas como mostradas no Explorador de dados. Matriz de dados: uma linha por espécie (ou outro atributo) e uma coluna por registro, como exigido por ferramentas de análise de vegetação como o Turboveg.',
-      label: 'Exportar como',
-      table: 'Tabela',
-    },
-    preview: 'Pré-visualização',
-    previewRecord: '{{keys}} do registro {{number}}',
-    recordKeys: 'Atributos-chave usados para nomear as colunas dos registros',
-    recordKeysInfo:
-      'Cada registro se torna uma coluna, com o nome formado pelos valores dos atributos-chave selecionados (p. ex. apenas o número da parcela). Por padrão, são usados os atributos-chave selecionados no Explorador de dados, ou todos eles se nenhum estiver selecionado. É necessário pelo menos um.',
-    recordsAll:
-      'São exportados os dados de todos os registros: defina um filtro no Explorador de dados para exportar apenas alguns.',
-    recordsFiltered: 'Apenas os dados que correspondem ao filtro atual do Explorador de dados são exportados.',
-    rowAttribute: 'Linhas (nome do atributo de táxon, p. ex. espécie)',
-    rowAttributeInfo:
-      'Cada valor diferente deste atributo torna-se uma linha da tabela. Os atributos de táxon são exportados com o nome científico, porque todos os táxons não listados têm o mesmo código.',
-    secondRowAttribute: 'Segundo atributo de linha, opcional (p. ex. estrato)',
-    secondRowAttributeInfo:
-      'Use-o quando a mesma espécie puder aparecer mais de uma vez num registro (p. ex. em estratos diferentes): cada combinação torna-se uma linha separada.',
-    valueAttribute: 'Valores (p. ex. cobertura)',
-    valueAttributeInfo:
-      'O valor mostrado nas células. Os atributos de código são exportados com o código, não com o rótulo. Se uma linha aparecer mais de uma vez num registro com valores diferentes, a célula contém todos eles.',
-  },
-  dataVis: {
-    errorLoadingData: 'Erro ao carregar dados',
-    noData: 'Esta consulta não retornou dados',
-    noSelection:
-      'Faça sua seleção usando o painel esquerdo ou selecione uma consulta existente em "Gerenciar consultas"',
-  },
+  sortableItemsInfo: 'Arraste e solte para ordenar',
   viewSelectedRecord: 'Visualizar registro selecionado',
-  mapView: {
-    layersControl: {
-      areasOfInterest: 'Áreas de interesse',
-      baseLayers: 'Camadas base',
-      inputData: 'Dados de entrada',
-      preloadedLayers: 'Camadas pré-carregadas',
-      samplingPointData: 'Dados de pontos de amostragem',
-    },
-    layersPanel: {
-      markers: '{{count}} marcadores',
-      markers_one: '{{count}} marcador',
-      markers_other: '{{count}} marcadores',
-    },
-  },
 }

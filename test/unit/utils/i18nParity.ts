@@ -159,7 +159,7 @@ const groupByBaseKey = (texts: Record<string, string>): Map<string, string[]> =>
  * Compares a group of texts of a language with the same group in English, by base key (a language has the plural
  * forms of its own language): the keys that are missing or extra, and the keys with a text whose placeholders differ
  * from the English ones.
- * @param {string} group - Dotted path of the group in the resources, with its namespace first (e.g. "common.aiBatch").
+ * @param {string} group - Dotted path of the group in the resources, with its namespace first (e.g. "ai.batch").
  * @returns {{ missing: string[], extra: string[], placeholders: string[] }} The differences (all empty: same keys and
  *   placeholders).
  */

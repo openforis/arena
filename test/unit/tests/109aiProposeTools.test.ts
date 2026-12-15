@@ -155,7 +155,7 @@ describe('labels_proposeSet', () => {
     const result: any = await runTool(labelsProposeSetTool, input, ctxWithSurvey())
     expect(result.error.code).toBe('invalidProposal')
     expect(result.error.issues).toEqual([
-      { operation: 0, field: 'labels.fr', message: 'aiAssistant.issues.languageNotInSurvey {"lang":"fr"}' },
+      { operation: 0, field: 'labels.fr', message: 'aiAssistant:issues.languageNotInSurvey {"lang":"fr"}' },
     ])
   })
 })

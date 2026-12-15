@@ -135,7 +135,7 @@ describe('translation source of a proposed label (543)', () => {
       name: 'tree_height',
       detail: null,
       nodeDefUuid: 'uuid-1',
-      field: { key: 'aiAssistant.card.label', params: { lang } },
+      field: { key: 'aiAssistant:card.label', params: { lang } },
       from: { kind: 'text', text: from },
       to: { kind: 'text', text: 'Hauteur' },
       source: { lang: sourceLang, text: 'Height' },
@@ -145,7 +145,7 @@ describe('translation source of a proposed label (543)', () => {
     })
     const readOnly: ReviewItem = {
       ...translation('ro', 'fr', 'en'),
-      field: { key: 'aiAssistant.card.props.readOnly', params: {} },
+      field: { key: 'aiAssistant:card.props.readOnly', params: {} },
       from: { kind: 'boolean', value: false },
       to: { kind: 'boolean', value: true },
       source: null,
@@ -175,17 +175,17 @@ describe('translation source of a proposed label (543)', () => {
     })
 
     test('the kind of a label change has no language; other changes keep their title', () => {
-      expect(getItemKind(translation('a', 'fr', 'en'))).toEqual({ key: 'aiAssistant.card.kind.label', params: {} })
+      expect(getItemKind(translation('a', 'fr', 'en'))).toEqual({ key: 'aiAssistant:card.kind.label', params: {} })
       expect(
-        getItemKind({ ...translation('a', 'fr', 'en'), field: { key: 'aiAssistant.card.description', params: {} } })
-      ).toEqual({ key: 'aiAssistant.card.kind.description', params: {} })
-      expect(getItemKind(readOnly)).toEqual({ key: 'aiAssistant.card.props.readOnly', params: {} })
+        getItemKind({ ...translation('a', 'fr', 'en'), field: { key: 'aiAssistant:card.description', params: {} } })
+      ).toEqual({ key: 'aiAssistant:card.kind.description', params: {} })
+      expect(getItemKind(readOnly)).toEqual({ key: 'aiAssistant:card.props.readOnly', params: {} })
     })
 
     test('consecutive changes of the same item show its name once', () => {
       const description = {
         ...translation('d', 'fr', 'en'),
-        field: { key: 'aiAssistant.card.description', params: {} },
+        field: { key: 'aiAssistant:card.description', params: {} },
       }
       const other = { ...translation('o', 'fr', 'en'), nodeDefUuid: 'uuid-2', name: 'tree_id' }
       const items = [translation('a', 'fr', 'en'), description, other]

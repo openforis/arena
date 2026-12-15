@@ -1,7 +1,5 @@
 export default {
-  title: 'Auftragsüberwachung',
   activeOnly: 'Nur aktive Aufträge',
-  noSurvey: '—',
   columns: {
     type: 'Typ',
     status: 'Status',
@@ -10,6 +8,9 @@ export default {
     progress: 'Fortschritt',
     startedAt: 'Gestartet am',
   },
+  confirmCancelJob: 'Möchten Sie diesen Auftrag wirklich abbrechen?',
+  jobCanceledByAdmin: 'Dieser Auftrag wurde von einem Administrator abgebrochen.',
+  noSurvey: '—',
   status: {
     pending: 'Ausstehend',
     running: 'Wird ausgeführt',
@@ -17,6 +18,5 @@ export default {
     failed: 'Fehlgeschlagen',
     canceled: 'Abgebrochen',
   },
-  confirmCancelJob: 'Möchten Sie diesen Auftrag wirklich abbrechen?',
-  jobCanceledByAdmin: 'Dieser Auftrag wurde von einem Administrator abgebrochen.',
+  title: 'Auftragsüberwachung',
 }

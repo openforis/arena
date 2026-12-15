@@ -5,10 +5,15 @@ export default {
   },
   createSurvey: 'Criar inventário',
   createTemplate: 'Criar modelo',
+  error: 'Erro ao criar novo inventário',
+  errorMaxSurveysCountExceeded: `Erro ao criar inventário; você atingiu o número máximo de inventários que pode criar ({{maxSurveysCount}}).`,
   newSurvey: 'Novo inventário',
   newSurveyFromScratch: 'Novo inventário do zero',
   newTemplate: 'Novo modelo',
   newTemplateFromScratch: 'Novo modelo do zero',
+  options: {
+    includeData: 'Incluir dados',
+  },
   source: {
     label: 'Origem',
     arena: 'Arena (.zip)',
@@ -20,9 +25,4 @@ export default {
   survey_other: 'Inventários',
   template: 'Modelo',
   template_other: 'Modelos',
-  error: 'Erro ao criar novo inventário',
-  errorMaxSurveysCountExceeded: `Erro ao criar inventário; você atingiu o número máximo de inventários que pode criar ({{maxSurveysCount}}).`,
-  options: {
-    includeData: 'Incluir dados',
-  },
 }

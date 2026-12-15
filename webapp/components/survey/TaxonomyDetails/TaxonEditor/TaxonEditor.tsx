@@ -150,11 +150,11 @@ export const TaxonEditor = (props: TaxonEditorProps) => {
       className="taxon-editor"
       onClose={onClose}
       showCloseButton
-      title={isNew ? 'taxonomy.edit.taxonEditor.titleNew' : 'taxonomy.edit.taxonEditor.title'}
+      title={isNew ? 'taxonomy:edit.taxonEditor.titleNew' : 'taxonomy:edit.taxonEditor.title'}
     >
       <ModalBody>
         {!isNew && (
-          <FormItem label="taxonomy.edit.taxonEditor.position">
+          <FormItem label="taxonomy:edit.taxonEditor.position">
             <Input
               numberFormat={NumberFormats.integer({ allowNegative: false, allowZero: false })}
               onChange={onPositionChange}
@@ -168,12 +168,12 @@ export const TaxonEditor = (props: TaxonEditorProps) => {
             autoFocus={isNew}
             onChange={onFieldChange('code')}
             readOnly={codeReadOnly}
-            title={codeReadOnly && !readOnly ? i18n.t('taxonomy.edit.taxonEditor.codePublished') : undefined}
+            title={codeReadOnly && !readOnly ? i18n.t('taxonomy:edit.taxonEditor.codePublished') : undefined}
             validation={getFieldValidation(Taxon.propKeys.code)}
             value={form.code}
           />
         </FormItem>
-        <FormItem label="taxonomy.edit.scientificName" required>
+        <FormItem label="taxonomy:edit.scientificName" required>
           <Input
             onChange={onScientificNameChange}
             readOnly={readOnly}
@@ -181,7 +181,7 @@ export const TaxonEditor = (props: TaxonEditorProps) => {
             value={form.scientificName}
           />
         </FormItem>
-        <FormItem label="taxonomy.edit.genus" required>
+        <FormItem label="taxonomy:edit.genus" required>
           <Input
             onChange={onFieldChange('genus')}
             readOnly={readOnly}
@@ -189,7 +189,7 @@ export const TaxonEditor = (props: TaxonEditorProps) => {
             value={form.genus}
           />
         </FormItem>
-        <FormItem label="taxonomy.edit.family" required>
+        <FormItem label="taxonomy:edit.family" required>
           <Input
             onChange={onFieldChange('family')}
             readOnly={readOnly}
@@ -199,7 +199,7 @@ export const TaxonEditor = (props: TaxonEditorProps) => {
         </FormItem>
         {vernacularLanguageCodes.length > 0 && (
           <fieldset className="taxon-editor__vernacular-names">
-            <legend>{i18n.t('taxonomy.edit.taxonEditor.vernacularNames')}</legend>
+            <legend>{i18n.t('taxonomy:edit.taxonEditor.vernacularNames')}</legend>
             {vernacularLanguageCodes.map((lang) => (
               <FormItem key={lang} label={getVernacularLanguageLabel({ lang, i18n })}>
                 <VernacularNamesEditor

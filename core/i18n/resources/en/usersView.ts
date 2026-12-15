@@ -12,33 +12,21 @@ you can copy the reset password link to the clipboard and share it with him in o
 
 Copy the reset password link to the clipboard?`,
   editSurveyUserExtraPropsForUser: 'Edit survey user extra properties for user "{{userName}}"',
-  inviteUser: 'Invite',
+  filterPlaceholder: 'Filter by name or email',
   invitationExpiredClickToSendAgainTheInvitation: 'Invitation expired: click to send again the invitation',
   invitationLinkCopiedToClipboard: 'Invitation link copied to your clipboard',
   invitedBy: 'Invited by',
   invitedDate: 'Invited date',
+  inviteUser: 'Invite',
   lastLogin: 'Last login',
   moreThan30DaysAgo: 'More than 30 days ago',
   notAcceptedYet: 'Invitation not accepted yet',
-  passwordResetLinkCopiedToClipboard: 'Password reset link copied to your clipboard',
   passwordResetLink: 'Password reset link',
-  registered: 'Registered',
-  registrationCompleted: 'Registration completed',
-  signInMethods: {
-    title: 'Sign-in methods',
-    password: 'Password',
-    passwordSet: 'Set',
-    passwordNotSet: 'Not set: signs in with an external provider',
-    setPassword: 'Set a password',
-    linkWith: 'Link {{provider}}',
-    unlink: 'Unlink',
-    lastUsed: 'last used {{date}}',
-    lastMethodHint: 'Set a password or link another provider before unlinking the last sign-in method.',
-    unlinkConfirm: 'Unlink {{provider}}? It can no longer be used to sign in to this account.',
-    unlinkLastMethodConfirm:
-      'Unlink {{provider}}? It is the last sign-in method of this user: they will be able to get back in only with "Forgot password?".',
-    linked: 'Provider linked to your account.',
-    unlinked: 'Provider unlinked.',
+  passwordResetLinkCopiedToClipboard: 'Password reset link copied to your clipboard',
+  prefs: {
+    title: 'Notification preferences',
+    notifyOnUserAccessRequest: 'New user access requests',
+    notifyOnUserSelfRegistration: 'New user self-registrations',
   },
   profile: {
     sectionsNav: 'Profile sections',
@@ -71,6 +59,10 @@ Copy the reset password link to the clipboard?`,
       activityDescription: 'Where and when your account is used: open sessions and sign-ins of the last 90 days.',
     },
   },
+  registered: 'Registered',
+  registrationCompleted: 'Registration completed',
+  roleInCurrentSurvey: 'Role in current survey',
+  roleInSurvey: 'Role in survey',
   signInActivity: {
     sessions: 'Open sessions ({{count}})',
     signIns: 'Latest sign-ins ({{count}})',
@@ -86,25 +78,46 @@ Copy the reset password link to the clipboard?`,
     retentionInfo: 'Sign-ins are kept for 90 days. Country estimated from the IP address.',
     ipGeolocationCredit: 'IP Geolocation by DB-IP',
   },
-  prefs: {
-    title: 'Notification preferences',
-    notifyOnUserAccessRequest: 'New user access requests',
-    notifyOnUserSelfRegistration: 'New user self-registrations',
+  signInMethods: {
+    title: 'Sign-in methods',
+    password: 'Password',
+    passwordSet: 'Set',
+    passwordNotSet: 'Not set: signs in with an external provider',
+    setPassword: 'Set a password',
+    linkWith: 'Link {{provider}}',
+    unlink: 'Unlink',
+    lastUsed: 'last used {{date}}',
+    lastMethodHint: 'Set a password or link another provider before unlinking the last sign-in method.',
+    unlinkConfirm: 'Unlink {{provider}}? It can no longer be used to sign in to this account.',
+    unlinkLastMethodConfirm:
+      'Unlink {{provider}}? It is the last sign-in method of this user: they will be able to get back in only with "Forgot password?".',
+    linked: 'Provider linked to your account.',
+    unlinked: 'Provider unlinked.',
   },
-  roleInCurrentSurvey: 'Role in current survey',
-  roleInSurvey: 'Role in survey',
-  filterPlaceholder: 'Filter by name or email',
-  surveyName: 'Survey name',
   surveyExtraProp: {
     label: 'Survey extra property',
     label_other: 'Survey extra properties',
   },
+  surveyName: 'Survey name',
   surveysDraft: 'Surveys (draft)',
   surveysPublished: 'Surveys (published)',
-  userRemovedFromSurveyGoToSurveysRequired: `You have been removed from this survey.  
-Press Go to surveys to open the surveys list.`,
-  userRoleUpdatedRefreshRequired: `Your role in this survey has been updated.  
-$t(common.pressRefreshToReloadPage)`,
+  updateUserConfirmation: 'User {{name}} has been updated',
+  user: {
+    mapApiKeys: {
+      title: 'Map API Keys',
+      mapProviders: {
+        planet: 'Planet',
+      },
+      keyIsCorrect: 'This API key is valid',
+      keyIsNotCorrect: 'This API key is NOT valid',
+    },
+    title: 'Title',
+    titleValues: {
+      mr: 'Mr',
+      ms: 'Ms',
+      preferNotToSay: 'Prefer not to say',
+    },
+  },
   userGroup: {
     new: 'New Group',
     edit: 'Edit Group',
@@ -143,9 +156,139 @@ $t(common.pressRefreshToReloadPage)`,
     readableGroupsInfo:
       'Members of this group can view, export and download (also in Arena Mobile) the records of the selected groups, but cannot edit them',
   },
-  updateUserConfirmation: 'User {{name}} has been updated',
+  userInviteView: {
+    confirmInviteSystemAdmin: 'Invite the user {{email}} as System Administrator?',
+    confirmInviteSystemAdmin_other: 'Invite the users {{email}} as System Administrators?',
+    emailSentConfirmationWithSkippedEmails: `$t(common.emailSentConfirmation)
+
+    $t(usersView:userInviteView.skippedEmailsNotice)`,
+    skippedEmailsNotice: `{{skppedEmailsCount}} addresses have been skipped (they have been already invited to this survey previously): {{skippedEmails}}`,
+    invalidEmailsWarning: `The email address {{emails}} could not be reached and may not exist. It has been kept in the list below: please correct it or remove it and try inviting again.`,
+    invalidEmailsWarning_other: `The email addresses {{emails}} could not be reached and may not exist. They have been kept in the list below: please correct or remove them and try inviting again.`,
+    groupPermissions: {
+      label: 'Permissions',
+      systemAdmin: `
+        <li>Full system access rights</li>`,
+      surveyManager: `
+        <li>Surveys: 
+          <ul>
+            <li>create</li>
+            <li>clone</li>
+            <li>edit own surveys</li>
+            <li>delete own surveys</li>
+          </ul>
+        </li>
+        <li>Users:
+          <ul>
+            <li>invite users to own surveys</li>
+          </ul>
+        </li>
+        $t(usersView:userInviteView.groupPermissions.dataAnalyst)`,
+      surveyAdmin: `
+        <li>Surveys: 
+          <ul>
+            <li>clone</li>
+            <li>edit own surveys</li>
+            <li>delete own surveys</li>
+          </ul>
+        </li>
+        <li>Users:
+          <ul>
+            <li>invite users to own surveys</li>
+          </ul>
+        </li>
+        $t(usersView:userInviteView.groupPermissions.dataAnalyst)`,
+      surveyEditor: `
+        <li>Surveys: 
+          <ul>
+            <li>edit own surveys</li>
+          </ul>
+        </li>
+        $t(usersView:userInviteView.groupPermissions.dataAnalyst)`,
+      dataAnalyst: `
+        <li>Data: 
+          <ul>
+            $t(usersView:userInviteView.groupPermissions.dataCleanserData)
+            <li>access Map tool</li>
+          </ul>
+        </li>
+        <li>Analysis:
+          <ul>
+            <li>full access rights to all tools</li>
+          </ul>
+        </li>`,
+      dataCleanser: `
+        <li>Data: 
+          <ul>
+            $t(usersView:userInviteView.groupPermissions.dataCleanserData)
+          </ul>
+        </li>`,
+      dataCleanserData: `
+        $t(usersView:userInviteView.groupPermissions.dataEditorData)
+        <li>access data Validation tools</li>
+        <li>submit records to “Analysis” phase</li>`,
+      dataEditor: `
+        <li>Data: 
+          <ul>$t(usersView:userInviteView.groupPermissions.dataEditorData)</ul>
+        </li>`,
+      dataEditorData: `
+        <li>add new records (own surveys)</li>
+        <li>edit existing records (own surveys)</li>
+        <li>submit records to “Cleansing” phase</li>`,
+      surveyGuest: `
+        <li>Data: 
+          <ul>
+            <li>view the records (own surveys), without editing them</li>
+          </ul>
+        </li>`,
+    },
+    messageOptional: 'Message (optional)',
+    messageInfo: `The message will appear in the email sent to the user. 
+It can be simple text or Markdown language (https://www.markdownguide.org).`,
+    sendInvitation: 'Send invitation',
+    surveyNotPublishedWarning: `**Warning**: survey is not published.
+      Users can be invited only with the roles of ***$t(auth:authGroups.systemAdmin.label)*** and ***$t(auth:authGroups.surveyAdmin.label)***.
+      If you want to invite users with other roles you should first publish the survey.`,
+    typeEmail: 'Type an email address, then press the Add button',
+  },
   userNotInvitedToAnySurvey: `User not invited to any survey`,
-  userSurveys: 'User Surveys',
+  userPasswordChangeView: {
+    changingPasswordForUser: 'Changing password for user: {{user}}',
+    oldPassword: 'Old password',
+    newPassword: 'New password',
+    confirmPassword: 'Confirm new password',
+    changePassword: 'Change password',
+    passwordChangedSuccessfully: 'Password changed successfully!',
+    notAuthorizedToChangePasswordOfAnotherUser: 'You are not authorized to change the password of another user',
+  },
+  userRemovedFromSurveyGoToSurveysRequired: `You have been removed from this survey.  
+Press Go to surveys to open the surveys list.`,
+  userRoleUpdatedRefreshRequired: `Your role in this survey has been updated.  
+$t(common.pressRefreshToReloadPage)`,
+  usersAccessRequestView: {
+    status: {
+      ACCEPTED: 'Accepted',
+      CREATED: 'Pending',
+      SELF_REGISTERED: 'Self-registered',
+    },
+    acceptedBy: 'Accepted by',
+    dateAccepted: 'Date accepted',
+    createdSurvey: 'Created survey',
+    registrationComplete: 'Registration complete',
+    acceptRequest: {
+      accept: 'Accept',
+      acceptRequestAndCreateSurvey: 'Accept request and create survey',
+      confirmAcceptRequestAndCreateSurvey:
+        'Accept the access request for **{{email}}** as **{{role}}** and create a new survey **{{surveyName}}**?',
+      error: 'Error accepting the access request: {{error}}',
+      requestAcceptedSuccessfully: 'Access request accepted successfully. $t(common.emailSentConfirmation)',
+      surveyLabelInitial: '(Change survey name and label as needed)',
+      surveyName: 'Survey Name',
+      newSurvey: 'New survey',
+      requestDetails: 'Request details',
+      template: 'Template',
+    },
+  },
   usersBackup: {
     menu: 'Backup / Restore',
     backup: 'Backup users',
@@ -211,5 +354,28 @@ $t(common.pressRefreshToReloadPage)`,
     },
     surveysNotFound: 'Surveys not found (roles ignored): {{names}}',
     userGroupsNotFound: 'User groups not found (memberships ignored): {{names}}',
+  },
+  userSurveys: 'User Surveys',
+  userView: {
+    scale: 'Scale',
+    rotate: 'Rotate',
+    dragAndDrop: 'Drop an image above or',
+    upload: 'Upload',
+    remove: 'Remove the profile picture?',
+    sendNewInvitation: 'Send new invitation',
+    removeFromSurvey: 'Remove from survey',
+    confirmRemove: 'Are you sure you want to revoke access to {{user}} from survey {{survey}}?',
+    removeUserConfirmation: 'User {{user}} has been removed from survey {{survey}}',
+    maxSurveysUserCanCreate: 'Max surveys user can create',
+    preferredUILanguage: {
+      label: 'Preferred UI language',
+      auto: 'Automatically detected ({{detectedLanguage}})',
+    },
+    newPassword: 'Password',
+    confirmPassword: 'Confirm password',
+    manageTwoFactorDevices: {
+      label: 'Manage 2FA',
+      title: 'Manage Two-Factor Authentication Devices',
+    },
   },
 }

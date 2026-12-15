@@ -113,13 +113,13 @@ describe('map WMS dialog form (273)', () => {
     ])
     expect(getSummary(state)).toEqual([
       { text: 'WMS 1.3.0' },
-      { key: 'mapWorkspace.wms.layersCount', params: { count: 3 } },
-      { key: 'mapWorkspace.wms.webMercatorSupported' },
+      { key: 'map:mapWorkspace.wms.layersCount', params: { count: 3 } },
+      { key: 'map:mapWorkspace.wms.webMercatorSupported' },
     ])
-    expect(getSubmitLabel(state)).toEqual({ key: 'mapWorkspace.wms.submitBaseMaps', params: { count: 2 } })
+    expect(getSubmitLabel(state)).toEqual({ key: 'map:mapWorkspace.wms.submitBaseMaps', params: { count: 2 } })
     expect(state.opacity).toBe(100)
     expect(getSummary(run([{ type: 'capabilitiesLoaded', capabilities: wmtsCapabilities }]))).toContainEqual({
-      key: 'mapWorkspace.wms.truncated',
+      key: 'map:mapWorkspace.wms.truncated',
       params: { max: 500 },
     })
   })
@@ -213,12 +213,12 @@ describe('map WMS dialog form (273)', () => {
 
   test('shows the server error key, or a fallback', () => {
     const serverError = { response: { data: { key: 'appErrors:mapCustomLayers.urlNotAllowed', params: {} } } }
-    expect(toErrorMessage(serverError, 'mapWorkspace.wms.errors.loadFailed')).toEqual({
+    expect(toErrorMessage(serverError, 'map:mapWorkspace.wms.errors.loadFailed')).toEqual({
       key: 'appErrors:mapCustomLayers.urlNotAllowed',
       params: {},
     })
-    expect(toErrorMessage(new Error('Network Error'), 'mapWorkspace.wms.errors.loadFailed')).toEqual({
-      key: 'mapWorkspace.wms.errors.loadFailed',
+    expect(toErrorMessage(new Error('Network Error'), 'map:mapWorkspace.wms.errors.loadFailed')).toEqual({
+      key: 'map:mapWorkspace.wms.errors.loadFailed',
     })
   })
 

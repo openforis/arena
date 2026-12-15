@@ -26,10 +26,10 @@ const DropdownUserTitle = (props: DropdownUserTitleProps) => {
       className="dropdown-user-title"
       disabled={disabled}
       label={label}
-      placeholder={label ? undefined : i18n.t('user.title')}
+      placeholder={label ? undefined : i18n.t('usersView:user.title')}
       onChange={(item) => onChange(User.assocTitle(item?.value)(user))}
       items={titleItems}
-      itemLabel={(item) => i18n.t(`user.titleValues.${item.value}`)}
+      itemLabel={(item) => i18n.t(`usersView:user.titleValues.${item.value}`)}
       selection={itemSelected}
       validation={validation}
     />

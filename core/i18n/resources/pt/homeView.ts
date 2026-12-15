@@ -1,4 +1,17 @@
 export default {
+  collectImportReport: {
+    excludeResolvedItems: 'Excluir itens resolvidos',
+    expression: 'Expressão',
+    resolved: 'Resolvido',
+    exprType: {
+      applicable: '$t(nodeDefEdit:advancedProps.relevantIf)',
+      codeParent: 'Código pai',
+      defaultValue: 'Valor padrão',
+      requiredIf: 'Obrigatório se',
+      validationRule: 'Regra de validação',
+    },
+    title: 'Relatório de Importação do Collect',
+  },
   dashboard: {
     activeSurveyNotSelected: `<title>Inventário ativo não selecionado</title>
       <p><label>Selecione um na</label><linkToSurveys>Lista de Inventários</linkToSurveys> ou <linkToNewSurvey>Crie um novo</linkToNewSurvey></p>`,
@@ -79,10 +92,32 @@ export default {
     selectUsers: 'Selecionar usuários...',
     noRecordsAddedInSelectedPeriod: 'Nenhum registro adicionado no período selecionado',
   },
-  surveyDeleted: 'O inventário {{surveyName}} foi excluído',
+  deleteSurveyDialog: {
+    confirmDelete: 'Tem certeza de que deseja excluir este inventário?',
+    deleteWarning: `Excluir o inventário **{{surveyName}}** apagará todos os seus dados.\n\n
+
+$t(common.cantUndoWarning)`,
+    confirmName: 'Digite o nome deste inventário para confirmar:',
+  },
   landing: {
     openDashboard: 'Abrir painel',
   },
+  languagesEditor: {
+    languages: 'Idioma(s)',
+  },
+  recordsSummary: {
+    recordsAddedInTheLast: 'Registros adicionados nos últimos:',
+    fromToPeriod: 'de {{from}} até {{to}}',
+    record: '{{count}} Registro',
+    record_other: '{{count}} Registros',
+    week: '{{count}} Semana',
+    week_other: '{{count}} Semanas',
+    month: '{{count}} Mês',
+    month_other: '{{count}} Meses',
+    year: '{{count}} Ano',
+    year_other: '{{count}} Anos',
+  },
+  surveyDeleted: 'O inventário {{surveyName}} foi excluído',
   surveyInfo: {
     basic: 'Informações básicas',
     branding: {
@@ -245,40 +280,8 @@ Essas propriedades podem ser usadas em valores padrão, regras de validação e 
 Ex.: *userProp('property_name') == 'some_value'*`,
     },
   },
-  deleteSurveyDialog: {
-    confirmDelete: 'Tem certeza de que deseja excluir este inventário?',
-    deleteWarning: `Excluir o inventário **{{surveyName}}** apagará todos os seus dados.\n\n
-
-$t(common.cantUndoWarning)`,
-    confirmName: 'Digite o nome deste inventário para confirmar:',
-  },
   surveyList: {
     active: '$t(common.active)',
     activate: 'Ativar',
-  },
-  collectImportReport: {
-    excludeResolvedItems: 'Excluir itens resolvidos',
-    expression: 'Expressão',
-    resolved: 'Resolvido',
-    exprType: {
-      applicable: '$t(nodeDefEdit:advancedProps.relevantIf)',
-      codeParent: 'Código pai',
-      defaultValue: 'Valor padrão',
-      requiredIf: 'Obrigatório se',
-      validationRule: 'Regra de validação',
-    },
-    title: 'Relatório de Importação do Collect',
-  },
-  recordsSummary: {
-    recordsAddedInTheLast: 'Registros adicionados nos últimos:',
-    fromToPeriod: 'de {{from}} até {{to}}',
-    record: '{{count}} Registro',
-    record_other: '{{count}} Registros',
-    week: '{{count}} Semana',
-    week_other: '{{count}} Semanas',
-    month: '{{count}} Mês',
-    month_other: '{{count}} Meses',
-    year: '{{count}} Ano',
-    year_other: '{{count}} Anos',
   },
 }

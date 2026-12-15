@@ -22,10 +22,8 @@ export default {
     label: 'Tamanho do bloco de upload de arquivo',
   },
   forceImportFromAnotherSurvey: 'Forçar importação de outro inventário',
-
   importFromArena: 'Arena/Arena Mobile',
   importFromCollect: 'Collect / Collect Mobile',
-  importFromOdk: 'ODK / ODK Collect',
   importFromCsvExcel: 'CSV/Excel',
   importFromCsvStepsInfo: `### Importando etapas
 1. Selecione a entidade alvo
@@ -35,6 +33,7 @@ export default {
 5. Carregue o arquivo CSV/Excel
 6. Valide o arquivo
 7. Inicie a importação`,
+  importFromOdk: 'ODK / ODK Collect',
   importIntoCycle: 'Importar para o ciclo',
   importIntoMultipleEntityOrAttribute: 'Importar para múltiplas entidades ou atributos',
   importPreview: {
@@ -146,14 +145,6 @@ Tem certeza de que deseja continuar?`,
     startImport: 'Iniciar importação',
   },
   templateForImport: 'Modelo para importação',
-  templateFor_specificDataImport_csv: 'Modelo para importação de dados (CSV)',
-  templateFor_specificDataImport_xlsx: 'Modelo para importação de dados (Excel)',
-  templateFor_genericDataImport_csv: 'Modelo para importação de dados (genérico, CSV)',
-  templateFor_genericDataImport_xlsx: 'Modelo para importação de dados (genérico, Excel)',
-  templateFor_specificDataImport_withImages_csv: 'Modelo para importação com imagens (ZIP, CSV)',
-  templateFor_specificDataImport_withImages_xlsx: 'Modelo para importação com imagens (ZIP, Excel)',
-  templateFor_genericDataImport_withImages_csv: 'Modelo para importação com imagens (genérico, ZIP, CSV)',
-  templateFor_genericDataImport_withImages_xlsx: 'Modelo para importação com imagens (genérico, ZIP, Excel)',
   validateFile: 'Validar arquivo',
   validateFileInfo:
     'O processo de validação verifica se o arquivo contém dados válidos de acordo com o tipo de dados de cada atributo.',

@@ -74,7 +74,7 @@ export const fromAvailability = (
   }
   if (status === 'policyBlocked') {
     return {
-      ...unavailable(area, reasonKeys.length > 0 ? reasonKeys : ['aiAssistant.unavailable.policy']),
+      ...unavailable(area, reasonKeys.length > 0 ? reasonKeys : ['aiAssistant:unavailable.policy']),
       engineAvailability,
     }
   }
@@ -127,11 +127,11 @@ export const getDesignAreaStatus = ({
   canSwitchProvider?: boolean
 }): AssistantAreaStatus => {
   if (!categoryEnabled) return hidden('design')
-  if (!surveyOpen) return unavailable('design', ['aiAssistant.unavailable.noSurvey'])
+  if (!surveyOpen) return unavailable('design', ['aiAssistant:unavailable.noSurvey'])
   // hidden like Analysis and Cleaning without their permission (a data editor sees only Help)
   if (!canEditSurvey) return hidden('design')
   // the designer loads the draft definitions for editors only (survey/actions/active.js)
-  if (!hasDraftSurvey) return unavailable('design', ['aiAssistant.unavailable.noSurvey'])
+  if (!hasDraftSurvey) return unavailable('design', ['aiAssistant:unavailable.noSurvey'])
   return fromAvailability('design', availability, canSwitchProvider)
 }
 

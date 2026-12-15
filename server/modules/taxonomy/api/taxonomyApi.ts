@@ -26,6 +26,13 @@ const sendTaxonomies = async (res: ExpressResponse, surveyId: number, draft: boo
 // props edited by the taxonomy editor: extra props and vernacular languages are updated through dedicated routes or import
 const taxonomyUpdatablePropKeys = [Taxonomy.keysProps.name, Taxonomy.keysProps.descriptions, ItemImage.settingsPropKey]
 
+// the request params parser turns "true" and "false" into booleans
+const toSearchText = (search: unknown): string | null => {
+  if (typeof search === 'string') return search
+  if (typeof search === 'boolean' || typeof search === 'number') return String(search)
+  return null
+}
+
 export const init = (app: Router) => {
   // ====== CREATE
   app.post('/survey/:surveyId/taxonomies', AuthMiddleware.requireSurveyEditPermission, async (req, res) => {
@@ -114,9 +121,9 @@ export const init = (app: Router) => {
     '/survey/:surveyId/taxonomies/:taxonomyUuid/taxa/count',
     AuthMiddleware.requireSurveyViewPermission,
     async (req, res) => {
-      const { surveyId, taxonomyUuid, draft } = Request.getParams(req)
+      const { surveyId, taxonomyUuid, draft, search } = Request.getParams(req)
 
-      const count = await TaxonomyService.countTaxaByTaxonomyUuid(surveyId, taxonomyUuid, draft)
+      const count = await TaxonomyService.countTaxa({ surveyId, taxonomyUuid, draft, search: toSearchText(search) })
 
       res.json({ count })
     }
@@ -136,6 +143,7 @@ export const init = (app: Router) => {
         offset = 0,
         includeUnlUnk = false,
         includeVerancularNameIfSingle = false,
+        search,
         vernacularNamesPublished = false,
       } = Request.getParams(req)
 
@@ -161,6 +169,7 @@ export const init = (app: Router) => {
           ...commonParams,
           limit,
           offset,
+          search: toSearchText(search),
           vernacularNamesPublished,
         })
       }

@@ -22,10 +22,8 @@ export default {
     label: 'Taille du fragment de téléversement',
   },
   forceImportFromAnotherSurvey: "Forcer l'importation depuis un autre formulaire",
-
   importFromArena: 'Arena/Arena Mobile',
   importFromCollect: 'Collect / Collect Mobile',
-  importFromOdk: 'ODK / ODK Collect',
   importFromCsvExcel: 'CSV/Excel',
   importFromCsvStepsInfo: `### Étapes d'importation
 1. Sélectionnez l'entité cible
@@ -36,6 +34,7 @@ export default {
 6. Validez le fichier
 7. Démarrez l'importation
 `,
+  importFromOdk: 'ODK / ODK Collect',
   importIntoCycle: 'Importer dans le cycle',
   importIntoMultipleEntityOrAttribute: 'Importer dans une entité multiple ou un attribut',
   importPreview: {
@@ -148,14 +147,6 @@ seront supprimés avant d'insérer les nouveaux.`,
     startImport: "Démarrer l'importation",
   },
   templateForImport: "Modèle pour l'importation",
-  templateFor_specificDataImport_csv: "Modèle pour l'importation (CSV)",
-  templateFor_specificDataImport_xlsx: "Modèle pour l'importation (Excel)",
-  templateFor_genericDataImport_csv: "Modèle pour l'importation (générique, CSV)",
-  templateFor_genericDataImport_xlsx: "Modèle pour l'importation (générique, Excel)",
-  templateFor_specificDataImport_withImages_csv: "Modèle pour l'importation avec images (ZIP, CSV)",
-  templateFor_specificDataImport_withImages_xlsx: "Modèle pour l'importation avec images (ZIP, Excel)",
-  templateFor_genericDataImport_withImages_csv: "Modèle pour l'importation avec images (générique, ZIP, CSV)",
-  templateFor_genericDataImport_withImages_xlsx: "Modèle pour l'importation avec images (générique, ZIP, Excel)",
   validateFile: 'Valider le fichier',
   validateFileInfo:
     'Le processus de validation vérifie que le fichier contient des données valides selon le type de données de chaque attribut.',

@@ -63,7 +63,7 @@ export const CallTaxonPropEditor = (props: CallEditorProps) => {
 
   return (
     <div className="function-editor">
-      <FormItem label="taxonomy.header">
+      <FormItem label="taxonomy:header">
         <TaxonomySelector
           filterFunction={Taxonomy.hasExtraDefs}
           onChange={(item) => {
@@ -93,7 +93,7 @@ export const CallTaxonPropEditor = (props: CallEditorProps) => {
         />
       </FormItem>
 
-      <FormItem label="expressionEditor.var">
+      <FormItem label="expressionEditor:var">
         <Identifier disabled={!taxonomyUuid} node={identifier} onChange={onIdentifierChange} variables={variables} />
       </FormItem>
 

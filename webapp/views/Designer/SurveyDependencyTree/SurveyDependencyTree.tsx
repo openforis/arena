@@ -94,13 +94,13 @@ const dependencyTypesShown = [
 
 const dependencyTypesItems = dependencyTypesShown.map((key) => ({
   key,
-  label: `surveyDependencyTreeView.dependencyTypes.${key}`,
+  label: `surveyDependencyTreeView:dependencyTypes.${key}`,
   icon: <span className="dependency-icon" style={{ backgroundColor: colorByDependencyType[key] }} />,
 }))
 
 const determineMessage = ({ hierarchy, dependencyTypes }) => {
-  if (!dependencyTypes?.length) return 'surveyDependencyTreeView.selectAtLeastOneDependencyType'
-  if (hierarchy.length <= 1) return 'surveyDependencyTreeView.noDependenciesToDisplay'
+  if (!dependencyTypes?.length) return 'surveyDependencyTreeView:selectAtLeastOneDependencyType'
+  if (hierarchy.length <= 1) return 'surveyDependencyTreeView:noDependenciesToDisplay'
   return null
 }
 
@@ -178,7 +178,7 @@ export const SurveyDependencyTree = () => {
   return (
     <div className="survey-dependency-tree">
       <div className="survey-dependency-tree__button-bar">
-        <FormItem label="surveyDependencyTreeView.dependencyTypesLabel">
+        <FormItem label="surveyDependencyTreeView:dependencyTypesLabel">
           <ButtonGroup
             className="survey-dependency-tree__dependency-types-group"
             multiple

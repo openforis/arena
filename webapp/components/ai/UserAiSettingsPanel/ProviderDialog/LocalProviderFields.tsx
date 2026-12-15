@@ -132,7 +132,7 @@ export const LocalProviderFields = ({
       </FormItem>
       {urlInvalid && (
         <div className="provider-dialog__hint provider-dialog__hint--error" role="alert">
-          {t('aiEngine.localAddressInvalid')}
+          {t('ai:engine.localAddressInvalid')}
         </div>
       )}
       {/* always rendered, so a screen reader announces the result when it appears */}

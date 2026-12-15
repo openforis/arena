@@ -19,7 +19,7 @@ export const AskAssistantButton = ({ row }: Props) => {
       iconName="forum"
       iconSize={14}
       showLabel={false}
-      title="aiCleaning.rowAction.askAssistant"
+      title="ai:cleaning.rowAction.askAssistant"
       variant="text"
       testId={TestId.validationReport.askAssistantBtn}
       onClick={(event: React.MouseEvent) => {

@@ -25,12 +25,12 @@ describe('failed save request (502)', () => {
 
   test('without a server key, the generic text carries the error message', () => {
     expect(getRequestFailure(axiosError({}))).toEqual({
-      message: 'aiAssistant.card.applyFailed',
+      message: 'aiAssistant:card.applyFailed',
       params: { message: 'Request failed with status code 400' },
     })
-    expect(getRequestFailure(axiosError({ key: '' })).message).toBe('aiAssistant.card.applyFailed')
-    expect(getRequestFailure('boom')).toEqual({ message: 'aiAssistant.card.applyFailed', params: { message: 'boom' } })
-    expect(getRequestFailure(undefined).message).toBe('aiAssistant.card.applyFailed')
+    expect(getRequestFailure(axiosError({ key: '' })).message).toBe('aiAssistant:card.applyFailed')
+    expect(getRequestFailure('boom')).toEqual({ message: 'aiAssistant:card.applyFailed', params: { message: 'boom' } })
+    expect(getRequestFailure(undefined).message).toBe('aiAssistant:card.applyFailed')
   })
 
   describe('a group whose save is refused', () => {
@@ -80,7 +80,7 @@ describe('failed save request (502)', () => {
       const [result] = await applyWithPutError(new Error('Network Error'))
       expect(result).toMatchObject({
         status: 'failed',
-        message: 'aiAssistant.card.applyFailed',
+        message: 'aiAssistant:card.applyFailed',
         params: { message: 'Network Error' },
       })
     })

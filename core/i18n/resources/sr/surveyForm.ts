@@ -1,10 +1,4 @@
 export default {
-  completion: '{{percent}}% završeno',
-  pagesValidationProgress: '{{valid}}/{{total}} ispravnih stranica ({{percent}}%)',
-  pageComplete: 'Završeno',
-  copyPath: 'Kopiraj putanju',
-  pathCopiedToClipboard: 'Putanja je kopirana u međuspremnik',
-  subPage: 'Podstranica',
   addChildTo: 'Dodaj u {{nodeDefLabel}}',
   addChildToTitle: 'Dodaj novi čvor u {{nodeDefLabel}}',
   addChildToTypes: {
@@ -23,45 +17,58 @@ export default {
     // layout elments
     formHeader: 'Zaglavlje obrasca',
   },
+  aiTranslateLabels: 'AI: Prevedi oznake',
   clone: `Kloniraj '{{nodeDefLabel}}'`,
+  cloneFromAnotherSurvey: {
+    title: 'Kloniraj čvor iz drugog istraživanja',
+    expandToLoadNodes: 'Proširite da učitate čvorove',
+    loadingSurveyNodes: 'Učitavanje čvorova istraživanja...',
+    errorLoadingSurveyNodes: 'Greška pri učitavanju čvorova istraživanja',
+    noNodesAvailable: 'Nema dostupnih čvorova',
+    loadingSurveys: 'Učitavanje istraživanja...',
+    noSurveysAvailable: 'Nema dostupnih istraživanja',
+    sourceNode: 'Izvorni čvor',
+    targetEntityCurrentSurvey: 'Ciljni entitet (trenutno istraživanje)',
+  },
+  completion: '{{percent}}% završeno',
   compressFormItems: `Sažmi stavke obrasca za '{{nodeDefLabel}}'`,
   confirmClearNonApplicableValues: `Sljedeća polja više neće biti primjenjiva i njihove vrijednosti će biti obrisane:
 
 {{nodeDefLabels}}
 
 Nastaviti?`,
+  confirmNodeDelete: 'Da li ste sigurni da želite da obrišete ovaj {{nodeDefType}} ({{nodeDefLabel}})?',
   confirmUpdateDependentEnumeratedEntities: `Ako nastavite, neki nabrojani entiteti ({{entityDefs}}) biće ponovo nabrojani,
 čime će se obrisati postojeće vrijednosti unesene u njih (ako ih ima).
 Nastaviti?`,
   convert: `Konvertuj '{{nodeDefLabel}}'`,
+  copyPath: 'Kopiraj putanju',
   delete: `Obriši '{{nodeDefLabel}}'`,
+  downloadPrintableDocument: 'Preuzmi dokument za štampu (Word)',
+  downloadPrintableDocumentPdf: 'Preuzmi dokument za štampu (PDF)',
   edit: `Uredi '{{nodeDefLabel}}'`,
-  schemaSummary_csv: 'Pregled šeme (CSV)',
-  schemaSummary_xlsx: 'Pregled šeme (Excel)',
-  schemaSummaryAiDescriptions_csv: 'Pregled šeme + AI opisi (CSV)',
-  schemaSummaryAiDescriptions_xlsx: 'Pregled šeme + AI opisi (Excel)',
-  schemaSummaryAiDescriptionsFailed_one: 'AI opis nije mogao biti generisan za {{count}} polje; ostavljeno je prazno.',
-  schemaSummaryAiDescriptionsFailed_few:
-    'AI opisi nisu mogli biti generisani za {{count}} polja; ostavljena su prazna.',
-  schemaSummaryAiDescriptionsFailed_other:
-    'AI opisi nisu mogli biti generisani za {{count}} polja; ostavljena su prazna.',
-  schemaSummaryAiDescriptionsNotDone_one:
-    'AI opis nije generisan za {{count}} polje jer je izvršavanje zaustavljeno; ostavljeno je prazno.',
-  schemaSummaryAiDescriptionsNotDone_few:
-    'AI opisi nisu generisani za {{count}} polja jer je izvršavanje zaustavljeno; ostavljena su prazna.',
-  schemaSummaryAiDescriptionsNotDone_other:
-    'AI opisi nisu generisani za {{count}} polja jer je izvršavanje zaustavljeno; ostavljena su prazna.',
-  hidePages: 'Sakrij stranice',
-  showPages: 'Prikaži stranice',
-  move: `Premjesti '{{nodeDefLabel}}'`,
-  movePageUp: 'Pomjeri stranicu gore',
-  movePageDown: 'Pomjeri stranicu dolje',
+  exportLabels_csv: 'Izvezi oznake (CSV)',
+  exportLabels_xlsx: 'Izvezi oznake (Excel)',
   formEditActions: {
     preview: 'Pregled',
     previewDesktop: 'Pregled (računar)',
     previewMobile: 'Pregled (mobilni)',
     previewOptions: 'Opcije pregleda',
   },
+  formEntryActions: {
+    confirmDemote: 'Da li ste sigurni da želite da vratite ovaj zapis na {{name}}?',
+    confirmPromote: `Da li ste sigurni da želite da **unaprijedite ovaj zapis na {{name}}**?
+Više nećete moći da ga uređujete`,
+    confirmPromoteWithErrors: `**Ovaj zapis sadrži greške**.
+$t(surveyForm:formEntryActions.confirmPromote)`,
+    confirmDelete: 'Da li ste sigurni da želite da obrišete ovaj zapis?\n\n$t(common.cantUndoWarning)',
+    closePreview: 'Zatvori pregled',
+    demoteTo: 'Vrati na {{stepPrev}}',
+    promoteTo: 'Unaprijedi na {{stepNext}}',
+    step: 'Korak {{id}} ({{name}})',
+  },
+  hidePages: 'Sakrij stranice',
+  importLabels: 'Uvezi oznake iz Excel ili CSV fajla',
   mobilePreview: {
     device: {
       phone: 'Telefon',
@@ -83,30 +90,9 @@ Nastaviti?`,
     reload: 'Ponovo učitaj',
     title: 'Mobilni pregled',
   },
-  formEntryActions: {
-    confirmDemote: 'Da li ste sigurni da želite da vratite ovaj zapis na {{name}}?',
-    confirmPromote: `Da li ste sigurni da želite da **unaprijedite ovaj zapis na {{name}}**?
-Više nećete moći da ga uređujete`,
-    confirmPromoteWithErrors: `**Ovaj zapis sadrži greške**.
-$t(surveyForm:formEntryActions.confirmPromote)`,
-    confirmDelete: 'Da li ste sigurni da želite da obrišete ovaj zapis?\n\n$t(common.cantUndoWarning)',
-    closePreview: 'Zatvori pregled',
-    demoteTo: 'Vrati na {{stepPrev}}',
-    promoteTo: 'Unaprijedi na {{stepNext}}',
-    step: 'Korak {{id}} ({{name}})',
-  },
-  nodeDefEditFormActions: {
-    columns: 'Kolone',
-    confirmConvert: 'Konvertovati atribut "{{name}}" u "{{toType}}"?',
-    confirmDelete:
-      'Da li ste sigurni da želite trajno da obrišete ovu definiciju čvora: {{ name }}?\n\n$t(common.cantUndoWarning)',
-  },
-  nodeDefCode: {
-    code: '$t(common.code)',
-    label: '$t(common.label)',
-    typeCodeOrLabel: 'Unesite šifru ili oznaku',
-    option: 'Opcija {{value}}',
-  },
+  move: `Premjesti '{{nodeDefLabel}}'`,
+  movePageDown: 'Pomjeri stranicu dolje',
+  movePageUp: 'Pomjeri stranicu gore',
   nodeDefBoolean: {
     labelValue: {
       trueFalse: {
@@ -119,6 +105,12 @@ $t(surveyForm:formEntryActions.confirmPromote)`,
       },
     },
   },
+  nodeDefCode: {
+    code: '$t(common.code)',
+    label: '$t(common.label)',
+    typeCodeOrLabel: 'Unesite šifru ili oznaku',
+    option: 'Opcija {{value}}',
+  },
   nodeDefCoordinate: {
     coordinate: 'Koordinata',
     latLong: 'Geo. širina, dužina',
@@ -130,16 +122,51 @@ $t(surveyForm:formEntryActions.confirmPromote)`,
     altitude: 'Nadmorska visina',
     altitudeAccuracy: 'Tačnost nadmorske visine',
   },
-  nodeDefGeo: {
-    confirmDelete: 'Obrisati ovu geoprostornu vrijednost?',
-    geoJSON: 'GeoJSON',
-    invalidGeoJsonFileUploaded: 'Otpremljen je neispravan GeoJSON fajl',
+  nodeDefEditFormActions: {
+    columns: 'Kolone',
+    confirmConvert: 'Konvertovati atribut "{{name}}" u "{{toType}}"?',
+    confirmDelete:
+      'Da li ste sigurni da želite trajno da obrišete ovu definiciju čvora: {{ name }}?\n\n$t(common.cantUndoWarning)',
   },
   nodeDefEntityForm: {
     addNewEntity: 'Dodaj novi: {{name}}',
     confirmDelete: 'Da li ste sigurni da želite da obrišete ovaj entitet?',
     select: 'Izaberite: {{name}}',
     selectedEntity: 'Izabrano: {{name}}',
+  },
+  nodeDefFile: {
+    errorLoadingPreview: 'Greška pri učitavanju pregleda',
+    fileUuid: 'UUID fajla',
+    fileName: 'Naziv fajla',
+    locationInformationNotFound: 'Informacije o lokaciji nisu pronađene u fajlu',
+  },
+  nodeDefGeo: {
+    confirmDelete: 'Obrisati ovu geoprostornu vrijednost?',
+    geoJSON: 'GeoJSON',
+    invalidGeoJsonFileUploaded: 'Otpremljen je neispravan GeoJSON fajl',
+  },
+  nodeDefsTranslation: {
+    apply: 'Primijeni prevode',
+    applySuccess: 'Prevodi su uspješno primijenjeni',
+    aiSuggestion: 'AI',
+    current: 'Trenutno',
+    custom: 'Prilagođeno',
+    defaultDescription: 'Podrazumijevani opis',
+    defaultLabel: 'Podrazumijevana oznaka',
+    failed_one: 'AI nije mogao da napravi {{count}} prevod; za njega nema AI prijedloga.',
+    failed_few: 'AI nije mogao da napravi {{count}} prevoda; za njih nema AI prijedloga.',
+    failed_other: 'AI nije mogao da napravi {{count}} prevoda; za njih nema AI prijedloga.',
+    notDone_one: 'Izvršavanje je zaustavljeno pre nego što je zatražen {{count}} prevod; za njega nema AI prijedloga.',
+    notDone_few: 'Izvršavanje je zaustavljeno pre nego što su zatražena {{count}} prevoda; za njih nema AI prijedloga.',
+    notDone_other:
+      'Izvršavanje je zaustavljeno pre nego što je zatraženo {{count}} prevoda; za njih nema AI prijedloga.',
+    path: 'Putanja',
+    showDescriptions: 'Prikaži opise',
+    title: 'Prevedi oznake definicija čvorova',
+  },
+  nodeDefsTreeSelectMode: {
+    allNodeDefs: 'Svi čvorovi',
+    onlyPages: 'Samo stranice',
   },
   nodeDefTaxon: {
     code: '$t(common.code)',
@@ -156,35 +183,9 @@ U aplikaciji Arena Mobile:
 - **Onemogućeno**: svi narodni nazivi taksona grupišu se i prikazuju uz takson (objedinjeni u jednoj stavci). Zbog toga lista automatskog dovršavanja sadrži manje stavki.`,
     visibleFields: 'Vidljiva polja',
   },
-  nodeDefFile: {
-    errorLoadingPreview: 'Greška pri učitavanju pregleda',
-    fileUuid: 'UUID fajla',
-    fileName: 'Naziv fajla',
-    locationInformationNotFound: 'Informacije o lokaciji nisu pronađene u fajlu',
-  },
-  nodeDefsTreeSelectMode: {
-    allNodeDefs: 'Svi čvorovi',
-    onlyPages: 'Samo stranice',
-  },
-  step: {
-    entry: 'Unos',
-    cleansing: 'Čišćenje',
-    analysis: 'Analiza',
-  },
-  cloneFromAnotherSurvey: {
-    title: 'Kloniraj čvor iz drugog istraživanja',
-    expandToLoadNodes: 'Proširite da učitate čvorove',
-    loadingSurveyNodes: 'Učitavanje čvorova istraživanja...',
-    errorLoadingSurveyNodes: 'Greška pri učitavanju čvorova istraživanja',
-    noNodesAvailable: 'Nema dostupnih čvorova',
-    loadingSurveys: 'Učitavanje istraživanja...',
-    noSurveysAvailable: 'Nema dostupnih istraživanja',
-    sourceNode: 'Izvorni čvor',
-    targetEntityCurrentSurvey: 'Ciljni entitet (trenutno istraživanje)',
-  },
-  confirmNodeDelete: 'Da li ste sigurni da želite da obrišete ovaj {{nodeDefType}} ({{nodeDefLabel}})?',
-  downloadPrintableDocument: 'Preuzmi dokument za štampu (Word)',
-  downloadPrintableDocumentPdf: 'Preuzmi dokument za štampu (PDF)',
+  pageComplete: 'Završeno',
+  pagesValidationProgress: '{{valid}}/{{total}} ispravnih stranica ({{percent}}%)',
+  pathCopiedToClipboard: 'Putanja je kopirana u međuspremnik',
   printableExport: {
     title: 'Izvezi dokument za štampu',
     exportDocument: 'Izvezi dokument',
@@ -210,27 +211,26 @@ U aplikaciji Arena Mobile:
     },
     download: 'Preuzmi',
   },
-  exportLabels_csv: 'Izvezi oznake (CSV)',
-  exportLabels_xlsx: 'Izvezi oznake (Excel)',
-  importLabels: 'Uvezi oznake iz Excel ili CSV fajla',
-  aiTranslateLabels: 'AI: Prevedi oznake',
-  nodeDefsTranslation: {
-    apply: 'Primijeni prevode',
-    applySuccess: 'Prevodi su uspješno primijenjeni',
-    aiSuggestion: 'AI',
-    current: 'Trenutno',
-    custom: 'Prilagođeno',
-    defaultDescription: 'Podrazumijevani opis',
-    defaultLabel: 'Podrazumijevana oznaka',
-    failed_one: 'AI nije mogao da napravi {{count}} prevod; za njega nema AI prijedloga.',
-    failed_few: 'AI nije mogao da napravi {{count}} prevoda; za njih nema AI prijedloga.',
-    failed_other: 'AI nije mogao da napravi {{count}} prevoda; za njih nema AI prijedloga.',
-    notDone_one: 'Izvršavanje je zaustavljeno pre nego što je zatražen {{count}} prevod; za njega nema AI prijedloga.',
-    notDone_few: 'Izvršavanje je zaustavljeno pre nego što su zatražena {{count}} prevoda; za njih nema AI prijedloga.',
-    notDone_other:
-      'Izvršavanje je zaustavljeno pre nego što je zatraženo {{count}} prevoda; za njih nema AI prijedloga.',
-    path: 'Putanja',
-    showDescriptions: 'Prikaži opise',
-    title: 'Prevedi oznake definicija čvorova',
+  schemaSummary_csv: 'Pregled šeme (CSV)',
+  schemaSummary_xlsx: 'Pregled šeme (Excel)',
+  schemaSummaryAiDescriptions_csv: 'Pregled šeme + AI opisi (CSV)',
+  schemaSummaryAiDescriptions_xlsx: 'Pregled šeme + AI opisi (Excel)',
+  schemaSummaryAiDescriptionsFailed_few:
+    'AI opisi nisu mogli biti generisani za {{count}} polja; ostavljena su prazna.',
+  schemaSummaryAiDescriptionsFailed_one: 'AI opis nije mogao biti generisan za {{count}} polje; ostavljeno je prazno.',
+  schemaSummaryAiDescriptionsFailed_other:
+    'AI opisi nisu mogli biti generisani za {{count}} polja; ostavljena su prazna.',
+  schemaSummaryAiDescriptionsNotDone_few:
+    'AI opisi nisu generisani za {{count}} polja jer je izvršavanje zaustavljeno; ostavljena su prazna.',
+  schemaSummaryAiDescriptionsNotDone_one:
+    'AI opis nije generisan za {{count}} polje jer je izvršavanje zaustavljeno; ostavljeno je prazno.',
+  schemaSummaryAiDescriptionsNotDone_other:
+    'AI opisi nisu generisani za {{count}} polja jer je izvršavanje zaustavljeno; ostavljena su prazna.',
+  showPages: 'Prikaži stranice',
+  step: {
+    entry: 'Unos',
+    cleansing: 'Čišćenje',
+    analysis: 'Analiza',
   },
+  subPage: 'Podstranica',
 }

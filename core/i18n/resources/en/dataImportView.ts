@@ -22,10 +22,8 @@ export default {
     label: 'File upload chunk size',
   },
   forceImportFromAnotherSurvey: 'Force import from another survey',
-
   importFromArena: 'Arena/Arena Mobile',
   importFromCollect: 'Collect / Collect Mobile',
-  importFromOdk: 'ODK / ODK Collect',
   importFromCsvExcel: 'CSV/Excel',
   importFromCsvStepsInfo: `### Importing steps
 1. Select the target entity
@@ -36,6 +34,7 @@ export default {
 6. Validate the file
 7. Start import
 `,
+  importFromOdk: 'ODK / ODK Collect',
   importIntoCycle: 'Import into cycle',
   importIntoMultipleEntityOrAttribute: 'Import into multiple entity or attribute',
   importPreview: {
@@ -148,14 +147,6 @@ Are you sure you want to continue?`,
     startImport: 'Start import',
   },
   templateForImport: 'Template for import',
-  templateFor_specificDataImport_csv: 'Template for import (CSV)',
-  templateFor_specificDataImport_xlsx: 'Template for import (Excel)',
-  templateFor_genericDataImport_csv: 'Template for import (generic, CSV)',
-  templateFor_genericDataImport_xlsx: 'Template for import (generic, Excel)',
-  templateFor_specificDataImport_withImages_csv: 'Template for import with images (ZIP, CSV)',
-  templateFor_specificDataImport_withImages_xlsx: 'Template for import with images (ZIP, Excel)',
-  templateFor_genericDataImport_withImages_csv: 'Template for import with images (generic, ZIP, CSV)',
-  templateFor_genericDataImport_withImages_xlsx: 'Template for import with images (generic, ZIP, Excel)',
   validateFile: 'Validate file',
   validateFileInfo:
     'The validation process checks that the file contains valid data according to the data type of each attribute.',

@@ -9,34 +9,21 @@ export default {
     'Si el usuario ha restablecido su contraseña pero no ha recibido ningún correo electrónico en la dirección {{email}}, \npuede copiar el enlace de restablecimiento de contraseña al portapapeles y compartirlo con él de otras maneras.\n\n¿Copiar el enlace de restablecimiento de contraseña al portapapeles?',
   editSurveyUserExtraPropsForUser:
     'Editar propiedades adicionales de usuario de la encuesta para el usuario "{{userName}}"',
-  inviteUser: 'Invitar',
+  filterPlaceholder: 'Filtrar por nombre o correo electrónico',
   invitationExpiredClickToSendAgainTheInvitation: 'Invitación caducada: haga clic para enviar la invitación de nuevo',
   invitationLinkCopiedToClipboard: 'Enlace de invitación copiado en el portapapeles',
   invitedBy: 'Invitado por',
   invitedDate: 'Fecha de invitación',
+  inviteUser: 'Invitar',
   lastLogin: 'Último inicio de sesión',
   moreThan30DaysAgo: 'Hace más de 30 días',
   notAcceptedYet: 'Invitación aún no aceptada',
-  passwordResetLinkCopiedToClipboard: 'Enlace de restablecimiento de contraseña copiado en el portapapeles',
   passwordResetLink: 'Enlace de restablecimiento de contraseña',
-  registered: 'Registrado',
-  registrationCompleted: 'Registro completado',
-  signInMethods: {
-    title: 'Métodos de inicio de sesión',
-    password: 'Contraseña',
-    passwordSet: 'Establecida',
-    passwordNotSet: 'No establecida: inicia sesión con un proveedor externo',
-    setPassword: 'Establecer una contraseña',
-    linkWith: 'Vincular {{provider}}',
-    unlink: 'Desvincular',
-    lastUsed: 'último uso {{date}}',
-    lastMethodHint:
-      'Establezca una contraseña o vincule otro proveedor antes de desvincular el último método de inicio de sesión.',
-    unlinkConfirm: '¿Desvincular {{provider}}? Ya no se podrá usar para iniciar sesión en esta cuenta.',
-    unlinkLastMethodConfirm:
-      '¿Desvincular {{provider}}? Es el último método de inicio de sesión de este usuario: solo podrá volver a entrar con "¿Olvidó su contraseña?".',
-    linked: 'Proveedor vinculado a su cuenta.',
-    unlinked: 'Proveedor desvinculado.',
+  passwordResetLinkCopiedToClipboard: 'Enlace de restablecimiento de contraseña copiado en el portapapeles',
+  prefs: {
+    title: 'Preferencias de notificación',
+    notifyOnUserAccessRequest: 'Nuevas solicitudes de acceso de usuarios',
+    notifyOnUserSelfRegistration: 'Nuevos autorregistros de usuarios',
   },
   profile: {
     sectionsNav: 'Secciones del perfil',
@@ -70,6 +57,10 @@ export default {
         'Dónde y cuándo se usa su cuenta: sesiones abiertas e inicios de sesión de los últimos 90 días.',
     },
   },
+  registered: 'Registrado',
+  registrationCompleted: 'Registro completado',
+  roleInCurrentSurvey: 'Rol en la encuesta actual',
+  roleInSurvey: 'Rol en la encuesta',
   signInActivity: {
     sessions: 'Sesiones abiertas ({{count}})',
     signIns: 'Últimos inicios de sesión ({{count}})',
@@ -85,25 +76,47 @@ export default {
     retentionInfo: 'Los inicios de sesión se conservan durante 90 días. País estimado a partir de la dirección IP.',
     ipGeolocationCredit: 'Geolocalización IP por DB-IP',
   },
-  prefs: {
-    title: 'Preferencias de notificación',
-    notifyOnUserAccessRequest: 'Nuevas solicitudes de acceso de usuarios',
-    notifyOnUserSelfRegistration: 'Nuevos autorregistros de usuarios',
+  signInMethods: {
+    title: 'Métodos de inicio de sesión',
+    password: 'Contraseña',
+    passwordSet: 'Establecida',
+    passwordNotSet: 'No establecida: inicia sesión con un proveedor externo',
+    setPassword: 'Establecer una contraseña',
+    linkWith: 'Vincular {{provider}}',
+    unlink: 'Desvincular',
+    lastUsed: 'último uso {{date}}',
+    lastMethodHint:
+      'Establezca una contraseña o vincule otro proveedor antes de desvincular el último método de inicio de sesión.',
+    unlinkConfirm: '¿Desvincular {{provider}}? Ya no se podrá usar para iniciar sesión en esta cuenta.',
+    unlinkLastMethodConfirm:
+      '¿Desvincular {{provider}}? Es el último método de inicio de sesión de este usuario: solo podrá volver a entrar con "¿Olvidó su contraseña?".',
+    linked: 'Proveedor vinculado a su cuenta.',
+    unlinked: 'Proveedor desvinculado.',
   },
-  roleInCurrentSurvey: 'Rol en la encuesta actual',
-  roleInSurvey: 'Rol en la encuesta',
-  filterPlaceholder: 'Filtrar por nombre o correo electrónico',
-  surveyName: 'Nombre de la encuesta',
   surveyExtraProp: {
     label: 'Propiedad extra de la encuesta',
     label_other: 'Propiedades extra de la encuesta',
   },
+  surveyName: 'Nombre de la encuesta',
   surveysDraft: 'Encuestas (borrador)',
   surveysPublished: 'Encuestas (publicadas)',
-  userRemovedFromSurveyGoToSurveysRequired: `Has sido eliminado de esta encuesta.  
-Pulsa Ir a encuestas para abrir la lista de encuestas.`,
-  userRoleUpdatedRefreshRequired: `Tu rol en esta encuesta se ha actualizado.  
-$t(common.pressRefreshToReloadPage)`,
+  updateUserConfirmation: 'El usuario {{name}} ha sido actualizado',
+  user: {
+    mapApiKeys: {
+      title: 'Claves API del mapa',
+      mapProviders: {
+        planet: 'Planet',
+      },
+      keyIsCorrect: 'Esta clave API es válida',
+      keyIsNotCorrect: 'Esta clave API NO es válida',
+    },
+    title: 'Título',
+    titleValues: {
+      mr: 'Sr',
+      ms: 'Sra',
+      preferNotToSay: 'Prefiero no decirlo',
+    },
+  },
   userGroup: {
     new: 'Nuevo grupo',
     edit: 'Editar grupo',
@@ -142,9 +155,85 @@ $t(common.pressRefreshToReloadPage)`,
     readableGroupsInfo:
       'Los miembros de este grupo pueden ver, exportar y descargar (también en Arena Mobile) los registros de los grupos seleccionados, pero no pueden editarlos',
   },
-  updateUserConfirmation: 'El usuario {{name}} ha sido actualizado',
+  userInviteView: {
+    confirmInviteSystemAdmin: '¿Invitar al usuario {{email}} como Administrador del Sistema?',
+    confirmInviteSystemAdmin_other: '¿Invitar a los usuarios {{email}} como Administradores del Sistema?',
+    emailSentConfirmationWithSkippedEmails:
+      '$t(common.emailSentConfirmation)\n\n    $t(usersView:userInviteView.skippedEmailsNotice)',
+    skippedEmailsNotice:
+      'Se han omitido {{skppedEmailsCount}} direcciones (ya fueron invitadas a esta encuesta anteriormente): {{skippedEmails}}',
+    invalidEmailsWarning:
+      'No se pudo contactar con la dirección de correo electrónico {{emails}} y es posible que no exista. Se ha mantenido en la lista de abajo: corríjala o elimínela e intente invitar de nuevo.',
+    invalidEmailsWarning_other:
+      'No se pudo contactar con las direcciones de correo electrónico {{emails}} y es posible que no existan. Se han mantenido en la lista de abajo: corríjalas o elimínelas e intente invitar de nuevo.',
+    groupPermissions: {
+      label: 'Permisos',
+      systemAdmin: '        <li>Derechos de acceso completos al sistema</li>',
+      surveyManager:
+        '        <li>Encuestas: \n          <ul>\n            <li>crear</li>\n            <li>clonar</li>\n            <li>editar encuestas propias</li>\n            <li>eliminar encuestas propias</li>\n          </ul>\n        </li>\n        <li>Usuarios:\n          <ul>\n            <li>invitar usuarios a encuestas propias</li>\n          </ul>\n        </li>\n        $t(usersView:userInviteView.groupPermissions.dataAnalyst)',
+      surveyAdmin:
+        '        <li>Encuestas: \n          <ul>\n            <li>clonar</li>\n            <li>editar encuestas propias</li>\n            <li>eliminar encuestas propias</li>\n          </ul>\n        </li>\n        <li>Usuarios:\n          <ul>\n            <li>invitar usuarios a encuestas propias</li>\n          </ul>\n        </li>\n        $t(usersView:userInviteView.groupPermissions.dataAnalyst)',
+      surveyEditor:
+        '        <li>Encuestas: \n          <ul>\n            <li>editar encuestas propias</li>\n          </ul>\n        </li>\n        $t(usersView:userInviteView.groupPermissions.dataAnalyst)',
+      dataAnalyst:
+        '        <li>Datos: \n          <ul>\n            $t(usersView:userInviteView.groupPermissions.dataCleanserData)\n            <li>acceso a la herramienta Mapa</li>\n          </ul>\n        </li>\n        <li>Análisis:\n          <ul>\n            <li>derechos de acceso completos a todas las herramientas</li>\n          </ul>\n        </li>',
+      dataCleanser:
+        '        <li>Datos: \n          <ul>\n            $t(usersView:userInviteView.groupPermissions.dataCleanserData)\n          </ul>\n        </li>',
+      dataCleanserData:
+        '        $t(usersView:userInviteView.groupPermissions.dataEditorData)\n        <li>acceso a las herramientas de validación de datos</li>\n        <li>enviar registros a la fase de “Análisis”</li>',
+      dataEditor:
+        '        <li>Datos: \n          <ul>$t(usersView:userInviteView.groupPermissions.dataEditorData)</ul>\n        </li>',
+      dataEditorData:
+        '        <li>añadir nuevos registros (encuestas propias)</li>\n        <li>editar registros existentes (encuestas propias)</li>\n        <li>enviar registros a la fase de “Limpieza”</li>',
+      surveyGuest:
+        '        <li>Datos: \n          <ul>\n            <li>ver los registros (encuestas propias), sin editarlos</li>\n          </ul>\n        </li>',
+    },
+    messageOptional: 'Mensaje (opcional)',
+    messageInfo:
+      'El mensaje aparecerá en el correo electrónico enviado al usuario. Puede ser texto simple o lenguaje Markdown (https://www.markdownguide.org).',
+    sendInvitation: 'Enviar invitación',
+    surveyNotPublishedWarning:
+      '**Advertencia**: la encuesta no está publicada. Los usuarios solo pueden ser invitados con los roles de ***$t(auth:authGroups.systemAdmin.label)*** y ***$t(auth:authGroups.surveyAdmin.label)***. Si desea invitar a usuarios con otros roles, primero debe publicar la encuesta.',
+    typeEmail: 'Escriba una dirección de correo electrónico y luego presione el botón Añadir',
+  },
   userNotInvitedToAnySurvey: 'Usuario no invitado a ninguna encuesta',
-  userSurveys: 'Encuestas de usuario',
+  userPasswordChangeView: {
+    changingPasswordForUser: 'Cambiando contraseña para el usuario: {{user}}',
+    oldPassword: 'Contraseña antigua',
+    newPassword: 'Nueva contraseña',
+    confirmPassword: 'Confirmar nueva contraseña',
+    changePassword: 'Cambiar contraseña',
+    passwordChangedSuccessfully: '¡Contraseña cambiada correctamente!',
+    notAuthorizedToChangePasswordOfAnotherUser: 'No está autorizado para cambiar la contraseña de otro usuario',
+  },
+  userRemovedFromSurveyGoToSurveysRequired: `Has sido eliminado de esta encuesta.  
+Pulsa Ir a encuestas para abrir la lista de encuestas.`,
+  userRoleUpdatedRefreshRequired: `Tu rol en esta encuesta se ha actualizado.  
+$t(common.pressRefreshToReloadPage)`,
+  usersAccessRequestView: {
+    status: {
+      ACCEPTED: 'Aceptado',
+      CREATED: 'Pendiente',
+      SELF_REGISTERED: 'Autorregistrado',
+    },
+    acceptedBy: 'Aceptada por',
+    dateAccepted: 'Fecha de aceptación',
+    createdSurvey: 'Encuesta creada',
+    registrationComplete: 'Registro completado',
+    acceptRequest: {
+      accept: 'Aceptar',
+      acceptRequestAndCreateSurvey: 'Aceptar solicitud y crear encuesta',
+      confirmAcceptRequestAndCreateSurvey:
+        '¿Aceptar la solicitud de acceso para **{{email}}** como **{{role}}** y crear una nueva encuesta **{{surveyName}}**?',
+      error: 'Error al aceptar la solicitud de acceso: {{error}}',
+      requestAcceptedSuccessfully: 'Solicitud de acceso aceptada correctamente. $t(common.emailSentConfirmation)',
+      surveyLabelInitial: '(Cambie el nombre y la etiqueta de la encuesta según sea necesario)',
+      surveyName: 'Nombre de la encuesta',
+      newSurvey: 'Nueva encuesta',
+      requestDetails: 'Detalles de la solicitud',
+      template: 'Plantilla',
+    },
+  },
   usersBackup: {
     menu: 'Copia de seguridad / Restaurar',
     backup: 'Copia de seguridad de usuarios',
@@ -211,5 +300,28 @@ $t(common.pressRefreshToReloadPage)`,
     },
     surveysNotFound: 'Encuestas no encontradas (roles ignorados): {{names}}',
     userGroupsNotFound: 'Grupos de usuarios no encontrados (pertenencias ignoradas): {{names}}',
+  },
+  userSurveys: 'Encuestas de usuario',
+  userView: {
+    scale: 'Escala',
+    rotate: 'Rotar',
+    dragAndDrop: 'Arrastre y suelte una imagen aquí o',
+    upload: 'haga clic aquí para subir',
+    remove: '¿Eliminar la foto de perfil?',
+    sendNewInvitation: 'Enviar nueva invitación',
+    removeFromSurvey: 'Eliminar de la encuesta',
+    confirmRemove: '¿Está seguro de que desea revocar el acceso de {{user}} a la encuesta {{survey}}?',
+    removeUserConfirmation: 'El usuario {{user}} ha sido eliminado de la encuesta {{survey}}',
+    maxSurveysUserCanCreate: 'Máximo de encuestas que el usuario puede crear',
+    preferredUILanguage: {
+      label: 'Idioma de interfaz de usuario preferido',
+      auto: 'Detectado automáticamente ({{detectedLanguage}})',
+    },
+    newPassword: 'Contraseña',
+    confirmPassword: 'Confirmar contraseña',
+    manageTwoFactorDevices: {
+      label: 'Gestionar 2FA',
+      title: 'Gestionar dispositivos de autenticación de dos factores',
+    },
   },
 }

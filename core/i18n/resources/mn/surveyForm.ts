@@ -1,11 +1,5 @@
 // mn.js
 export default {
-  completion: '{{percent}}% бөглөсөн',
-  pagesValidationProgress: '{{valid}}/{{total}} хуудас хүчинтэй ({{percent}}%)',
-  pageComplete: 'Бөглөсөн',
-  copyPath: 'Замыг хуулах',
-  pathCopiedToClipboard: 'Замыг түр санах ойд хууллаа',
-  subPage: 'Дэд хуудас',
   addChildTo: '{{nodeDefLabel}}-д нэмэх',
   addChildToTitle: '{{nodeDefLabel}}-д шинэ зангилаа нэмэх',
   addChildToTypes: {
@@ -24,40 +18,58 @@ export default {
     // layout elements
     formHeader: 'Толгой',
   },
+  aiTranslateLabels: 'AI: Шошгыг орчуулах',
   clone: `'{{nodeDefLabel}}' хуулах`,
+  cloneFromAnotherSurvey: {
+    title: 'Өөр судалгаанаас зангилааг хуулбарлах',
+    expandToLoadNodes: 'Зангилааг ачаалахын тулд дэлгэнэ үү',
+    loadingSurveyNodes: 'Судалгааны зангилааг ачаалж байна...',
+    errorLoadingSurveyNodes: 'Судалгааны зангилааг ачаалахад алдаа гарлаа',
+    noNodesAvailable: 'Зангилаа байхгүй байна',
+    loadingSurveys: 'Судалгаануудыг ачаалж байна...',
+    noSurveysAvailable: 'Судалгаа байхгүй байна',
+    sourceNode: 'Эх зангилаа',
+    targetEntityCurrentSurvey: 'Зорилтот нэгж (одоогийн судалгаа)',
+  },
+  completion: '{{percent}}% бөглөсөн',
   compressFormItems: `'{{nodeDefLabel}}'-н маягтын зүйлсийг шахах`,
   confirmClearNonApplicableValues: `Дараах талбарууд хамааралгүй болж, тэдгээрийн утгыг устгана:
 
 {{nodeDefLabels}}
 
 Үргэлжлүүлэх үү?`,
+  confirmNodeDelete: 'Та энэ {{nodeDefType}} ({{nodeDefLabel}})-г устгахыг хүсч байгаадаа итгэлтэй байна уу?',
   confirmUpdateDependentEnumeratedEntities: `Хэрэв та үргэлжлүүлбэл, зарим тоологдсон объектууд ({{entityDefs}}) дахин тоологдох болно, 
 тэдгээрт оруулсан одоо байгаа утгуудыг (хэрэв байгаа бол) устгана. 
 Үргэлжлүүлэх үү?`,
   convert: `'{{nodeDefLabel}}' хөрвүүлэх`,
+  copyPath: 'Замыг хуулах',
   delete: `'{{nodeDefLabel}}' устгах`,
+  downloadPrintableDocument: 'Хэвлэх баримт бичиг татах (Word)',
+  downloadPrintableDocumentPdf: 'Хэвлэх баримт бичиг татах (PDF)',
   edit: `'{{nodeDefLabel}}' засах`,
-  schemaSummary_csv: 'Схемийн хураангуй (CSV)',
-  schemaSummary_xlsx: 'Схемийн хураангуй (Excel)',
-  schemaSummaryAiDescriptions_csv: 'Схемийн хураангуй + ХОС тайлбар (CSV)',
-  schemaSummaryAiDescriptions_xlsx: 'Схемийн хураангуй + ХОС тайлбар (Excel)',
-  schemaSummaryAiDescriptionsFailed_one: '{{count}} талбарт AI тайлбар үүсгэж чадсангүй; хоосон үлдээлээ.',
-  schemaSummaryAiDescriptionsFailed_other: '{{count}} талбарт AI тайлбар үүсгэж чадсангүй; хоосон үлдээлээ.',
-  schemaSummaryAiDescriptionsNotDone_one:
-    'Ажиллагаа зогссон тул {{count}} талбарт AI тайлбар үүсгээгүй; хоосон үлдээлээ.',
-  schemaSummaryAiDescriptionsNotDone_other:
-    'Ажиллагаа зогссон тул {{count}} талбарт AI тайлбар үүсгээгүй; хоосон үлдээлээ.',
-  hidePages: 'Хуудсыг нуух',
-  showPages: 'Хуудсыг харуулах',
-  move: `'{{nodeDefLabel}}' зөөх`,
-  movePageUp: 'Хуудсыг дээш зөөх',
-  movePageDown: 'Хуудсыг доош зөөх',
+  exportLabels_csv: 'Шошгыг экспортлох (CSV)',
+  exportLabels_xlsx: 'Шошгыг экспортлох (Excel)',
   formEditActions: {
     preview: 'Урьдчилан харах',
     previewDesktop: 'Урьдчилан харах (компьютер)',
     previewMobile: 'Урьдчилан харах (гар утас)',
     previewOptions: 'Урьдчилан харах сонголтууд',
   },
+  formEntryActions: {
+    confirmDemote: 'Та энэ бичлэгийг {{name}}-д буулгахыг хүсч байгаадаа итгэлтэй байна уу?',
+    confirmPromote: `Та энэ бичлэгийг **{{name}}-д дэвшүүлэхийг** хүсч байгаадаа итгэлтэй байна уу? 
+Та үүнийг дахин засах боломжгүй болно`,
+    confirmPromoteWithErrors: `**Энэ бичлэг алдаатай байна**.  
+$t(surveyForm:formEntryActions.confirmPromote)`,
+    confirmDelete: 'Та энэ бичлэгийг устгахдаа итгэлтэй байна уу?\n\n$t(common.cantUndoWarning)',
+    closePreview: 'Урьдчилан харахыг хаах',
+    demoteTo: '{{stepPrev}}-д буулгах',
+    promoteTo: '{{stepNext}}-д дэвшүүлэх',
+    step: 'Алхам {{id}} ({{name}})',
+  },
+  hidePages: 'Хуудсыг нуух',
+  importLabels: 'Шошгыг Excel эсвэл CSV-ээс импортлох',
   mobilePreview: {
     device: {
       phone: 'Утас',
@@ -79,30 +91,9 @@ export default {
     reload: 'Дахин ачаалах',
     title: 'Гар утасны урьдчилсан харагдац',
   },
-  formEntryActions: {
-    confirmDemote: 'Та энэ бичлэгийг {{name}}-д буулгахыг хүсч байгаадаа итгэлтэй байна уу?',
-    confirmPromote: `Та энэ бичлэгийг **{{name}}-д дэвшүүлэхийг** хүсч байгаадаа итгэлтэй байна уу? 
-Та үүнийг дахин засах боломжгүй болно`,
-    confirmPromoteWithErrors: `**Энэ бичлэг алдаатай байна**.  
-$t(surveyForm:formEntryActions.confirmPromote)`,
-    confirmDelete: 'Та энэ бичлэгийг устгахдаа итгэлтэй байна уу?\n\n$t(common.cantUndoWarning)',
-    closePreview: 'Урьдчилан харахыг хаах',
-    demoteTo: '{{stepPrev}}-д буулгах',
-    promoteTo: '{{stepNext}}-д дэвшүүлэх',
-    step: 'Алхам {{id}} ({{name}})',
-  },
-  nodeDefEditFormActions: {
-    columns: 'Баганууд',
-    confirmConvert: 'Атрибут "{{name}}"-г "{{toType}}"-д хөрвүүлэх үү?',
-    confirmDelete:
-      'Та энэ зангилааны тодорхойлолтыг: {{ name }} бүрмөсөн устгахыг хүсч байгаадаа итгэлтэй байна уу?\n\nБуцаах боломжгүй анхааруулга',
-  },
-  nodeDefCode: {
-    code: 'Код',
-    label: 'Шошго',
-    typeCodeOrLabel: 'Код эсвэл шошго бичих',
-    option: 'Сонголт {{value}}',
-  },
+  move: `'{{nodeDefLabel}}' зөөх`,
+  movePageDown: 'Хуудсыг доош зөөх',
+  movePageUp: 'Хуудсыг дээш зөөх',
   nodeDefBoolean: {
     labelValue: {
       trueFalse: {
@@ -115,6 +106,12 @@ $t(surveyForm:formEntryActions.confirmPromote)`,
       },
     },
   },
+  nodeDefCode: {
+    code: 'Код',
+    label: 'Шошго',
+    typeCodeOrLabel: 'Код эсвэл шошго бичих',
+    option: 'Сонголт {{value}}',
+  },
   nodeDefCoordinate: {
     coordinate: 'Координат',
     latLong: 'Өргөрөг, Уртраг',
@@ -126,16 +123,48 @@ $t(surveyForm:formEntryActions.confirmPromote)`,
     altitude: 'Өндөр',
     altitudeAccuracy: 'Өндрийн нарийвчлал',
   },
-  nodeDefGeo: {
-    confirmDelete: 'Энэ Газарзүйн орон зайн утгыг устгах уу?',
-    geoJSON: 'GeoJSON',
-    invalidGeoJsonFileUploaded: 'Буруу GeoJSON файл байршуулсан',
+  nodeDefEditFormActions: {
+    columns: 'Баганууд',
+    confirmConvert: 'Атрибут "{{name}}"-г "{{toType}}"-д хөрвүүлэх үү?',
+    confirmDelete:
+      'Та энэ зангилааны тодорхойлолтыг: {{ name }} бүрмөсөн устгахыг хүсч байгаадаа итгэлтэй байна уу?\n\nБуцаах боломжгүй анхааруулга',
   },
   nodeDefEntityForm: {
     addNewEntity: 'Шинэ {{name}} нэмэх',
     confirmDelete: 'Та энэ объектыг устгахыг хүсч байгаадаа итгэлтэй байна уу?',
     select: '{{name}} сонгох:',
     selectedEntity: 'Сонгосон {{name}}:',
+  },
+  nodeDefFile: {
+    errorLoadingPreview: 'Урьдчилан харахыг ачаалахад алдаа гарлаа',
+    fileUuid: 'Файлын uuid',
+    fileName: 'Файлын нэр',
+    locationInformationNotFound: 'Байршлын мэдээлэл файл дотор олдсонгүй',
+  },
+  nodeDefGeo: {
+    confirmDelete: 'Энэ Газарзүйн орон зайн утгыг устгах уу?',
+    geoJSON: 'GeoJSON',
+    invalidGeoJsonFileUploaded: 'Буруу GeoJSON файл байршуулсан',
+  },
+  nodeDefsTranslation: {
+    apply: 'Орчуулга хэрэгжүүлэх',
+    applySuccess: 'Орчуулга амжилттай хэрэгжлээ',
+    aiSuggestion: 'AI',
+    current: 'Одоогийн',
+    custom: 'Захиалгат',
+    defaultDescription: 'Үндсэн тайлбар',
+    defaultLabel: 'Үндсэн шошго',
+    failed_one: 'AI {{count}} орчуулга гаргаж чадсангүй; тэдгээрт AI-ийн санал байхгүй.',
+    failed_other: 'AI {{count}} орчуулга гаргаж чадсангүй; тэдгээрт AI-ийн санал байхгүй.',
+    notDone_one: 'Ажиллагааг зогсоосон тул {{count}} орчуулгыг хүсээгүй; түүнд AI-ийн санал байхгүй.',
+    notDone_other: 'Ажиллагааг зогсоосон тул {{count}} орчуулгыг хүсээгүй; тэдгээрт AI-ийн санал байхгүй.',
+    path: 'Зам',
+    showDescriptions: 'Тайлбар харуулах',
+    title: 'Зангилааны тодорхойлолтын шошгыг орчуулах',
+  },
+  nodeDefsTreeSelectMode: {
+    allNodeDefs: 'Бүх зангилаа',
+    onlyPages: 'Зөвхөн хуудсууд',
   },
   nodeDefTaxon: {
     code: 'Код',
@@ -152,35 +181,9 @@ Arena Mobile дээр:
 - **Идэвхгүй**: таксоны бүх нутаг усны нэрийг бүлэглэн таксонтой хамт (нэг мөрөнд нэгтгэн) харуулна. Үүний үр дүнд автоматаар гүйцээх жагсаалтын элементүүдийн тоо цөөрнө.`,
     visibleFields: 'Харагдах талбарууд',
   },
-  nodeDefFile: {
-    errorLoadingPreview: 'Урьдчилан харахыг ачаалахад алдаа гарлаа',
-    fileUuid: 'Файлын uuid',
-    fileName: 'Файлын нэр',
-    locationInformationNotFound: 'Байршлын мэдээлэл файл дотор олдсонгүй',
-  },
-  nodeDefsTreeSelectMode: {
-    allNodeDefs: 'Бүх зангилаа',
-    onlyPages: 'Зөвхөн хуудсууд',
-  },
-  step: {
-    entry: 'Оролт',
-    cleansing: 'Цэвэрлэгээ',
-    analysis: 'Шинжилгээ',
-  },
-  cloneFromAnotherSurvey: {
-    title: 'Өөр судалгаанаас зангилааг хуулбарлах',
-    expandToLoadNodes: 'Зангилааг ачаалахын тулд дэлгэнэ үү',
-    loadingSurveyNodes: 'Судалгааны зангилааг ачаалж байна...',
-    errorLoadingSurveyNodes: 'Судалгааны зангилааг ачаалахад алдаа гарлаа',
-    noNodesAvailable: 'Зангилаа байхгүй байна',
-    loadingSurveys: 'Судалгаануудыг ачаалж байна...',
-    noSurveysAvailable: 'Судалгаа байхгүй байна',
-    sourceNode: 'Эх зангилаа',
-    targetEntityCurrentSurvey: 'Зорилтот нэгж (одоогийн судалгаа)',
-  },
-  confirmNodeDelete: 'Та энэ {{nodeDefType}} ({{nodeDefLabel}})-г устгахыг хүсч байгаадаа итгэлтэй байна уу?',
-  downloadPrintableDocument: 'Хэвлэх баримт бичиг татах (Word)',
-  downloadPrintableDocumentPdf: 'Хэвлэх баримт бичиг татах (PDF)',
+  pageComplete: 'Бөглөсөн',
+  pagesValidationProgress: '{{valid}}/{{total}} хуудас хүчинтэй ({{percent}}%)',
+  pathCopiedToClipboard: 'Замыг түр санах ойд хууллаа',
   printableExport: {
     title: 'Хэвлэх боломжтой баримт бичиг экспортлох',
     exportDocument: 'Баримт бичиг экспортлох',
@@ -205,24 +208,21 @@ Arena Mobile дээр:
     },
     download: 'Татах',
   },
-  exportLabels_csv: 'Шошгыг экспортлох (CSV)',
-  exportLabels_xlsx: 'Шошгыг экспортлох (Excel)',
-  importLabels: 'Шошгыг Excel эсвэл CSV-ээс импортлох',
-  aiTranslateLabels: 'AI: Шошгыг орчуулах',
-  nodeDefsTranslation: {
-    apply: 'Орчуулга хэрэгжүүлэх',
-    applySuccess: 'Орчуулга амжилттай хэрэгжлээ',
-    aiSuggestion: 'AI',
-    current: 'Одоогийн',
-    custom: 'Захиалгат',
-    defaultDescription: 'Үндсэн тайлбар',
-    defaultLabel: 'Үндсэн шошго',
-    failed_one: 'AI {{count}} орчуулга гаргаж чадсангүй; тэдгээрт AI-ийн санал байхгүй.',
-    failed_other: 'AI {{count}} орчуулга гаргаж чадсангүй; тэдгээрт AI-ийн санал байхгүй.',
-    notDone_one: 'Ажиллагааг зогсоосон тул {{count}} орчуулгыг хүсээгүй; түүнд AI-ийн санал байхгүй.',
-    notDone_other: 'Ажиллагааг зогсоосон тул {{count}} орчуулгыг хүсээгүй; тэдгээрт AI-ийн санал байхгүй.',
-    path: 'Зам',
-    showDescriptions: 'Тайлбар харуулах',
-    title: 'Зангилааны тодорхойлолтын шошгыг орчуулах',
+  schemaSummary_csv: 'Схемийн хураангуй (CSV)',
+  schemaSummary_xlsx: 'Схемийн хураангуй (Excel)',
+  schemaSummaryAiDescriptions_csv: 'Схемийн хураангуй + ХОС тайлбар (CSV)',
+  schemaSummaryAiDescriptions_xlsx: 'Схемийн хураангуй + ХОС тайлбар (Excel)',
+  schemaSummaryAiDescriptionsFailed_one: '{{count}} талбарт AI тайлбар үүсгэж чадсангүй; хоосон үлдээлээ.',
+  schemaSummaryAiDescriptionsFailed_other: '{{count}} талбарт AI тайлбар үүсгэж чадсангүй; хоосон үлдээлээ.',
+  schemaSummaryAiDescriptionsNotDone_one:
+    'Ажиллагаа зогссон тул {{count}} талбарт AI тайлбар үүсгээгүй; хоосон үлдээлээ.',
+  schemaSummaryAiDescriptionsNotDone_other:
+    'Ажиллагаа зогссон тул {{count}} талбарт AI тайлбар үүсгээгүй; хоосон үлдээлээ.',
+  showPages: 'Хуудсыг харуулах',
+  step: {
+    entry: 'Оролт',
+    cleansing: 'Цэвэрлэгээ',
+    analysis: 'Шинжилгээ',
   },
+  subPage: 'Дэд хуудас',
 }

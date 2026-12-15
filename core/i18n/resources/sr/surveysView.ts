@@ -1,0 +1,21 @@
+export default {
+  chains: 'Lanci',
+  confirmUpdateSurveyOwner: `Promijeniti vlasnika istraživanja "{{surveyName}}" u "{{ownerName}}"?`,
+  cycles: 'Ciklusi',
+  datePublished: 'Datum objavljivanja',
+  editUserExtraProps: 'Uredi dodatna svojstva korisnika',
+  editUserExtraPropsForSurvey: 'Uredi dodatna svojstva korisnika za istraživanje "{{surveyName}}"',
+  filter: 'Filter',
+  filterPlaceholder: 'Filtriraj po nazivu, oznaci ili vlasniku',
+  languages: 'Jezici',
+  nodes: 'Čvorovi',
+  noSurveysMatchingFilter: 'Nema istraživanja koja odgovaraju navedenom filteru',
+  onlyOwn: 'Samo sopstvena istraživanja',
+  records: 'Zapisi',
+  recordsCreatedWithMoreApps: 'Zapisi kreirani pomoću više aplikacija:',
+  status: {
+    published: 'Objavljeno',
+    draft: 'Nacrt',
+    'published-draft': 'Objavljeno/Nacrt',
+  },
+}

@@ -47,7 +47,7 @@ export const getPolicyBlockedReasonKeys = ({
   allowed: AiPolicyLevel
   surveyScoped: boolean
 }): string[] =>
-  surveyScoped ? [`aiPolicy.blocked.${dataClass}.${allowed}`] : [`aiPolicy.blockedByInstance.${dataClass}`]
+  surveyScoped ? [`ai:policy.blocked.${dataClass}.${allowed}`] : [`ai:policy.blockedByInstance.${dataClass}`]
 
 /**
  * Returns the policy a feature is checked against: the survey's effective policy, or the instance ceilings for the
@@ -101,13 +101,15 @@ export const getAiDataLocationText = ({
   const engine = location.engine && nameKey ? t(nameKey) : location.engine
   if (hostingClass === 'cloud') {
     const providerName = provider ? getDefaultProviderName(provider) : null
-    return providerName ? t('aiDataLocation.cloudWithProvider', { provider: providerName }) : t('aiDataLocation.cloud')
+    return providerName
+      ? t('ai:dataLocation.cloudWithProvider', { provider: providerName })
+      : t('ai:dataLocation.cloud')
   }
   if (hostingClass === 'orgHosted') {
-    return engine ? t('aiDataLocation.orgHostedWithEngine', { engine }) : t('aiDataLocation.orgHosted')
+    return engine ? t('ai:dataLocation.orgHostedWithEngine', { engine }) : t('ai:dataLocation.orgHosted')
   }
   if (hostingClass === 'onDevice') {
-    return engine ? t('aiDataLocation.onDeviceWithEngine', { engine }) : t('aiDataLocation.onDevice')
+    return engine ? t('ai:dataLocation.onDeviceWithEngine', { engine }) : t('ai:dataLocation.onDevice')
   }
   return null
 }

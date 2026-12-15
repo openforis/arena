@@ -36,7 +36,7 @@ const ImportSummary = (props: ImportSummaryProps) => {
       className="category__import-summary"
       onClose={Actions.hideImportSummary}
       showCloseButton
-      title="categoryEdit.importSummary.title"
+      title="category:categoryEdit.importSummary.title"
     >
       <ModalBody>
         <div className="table">
@@ -63,10 +63,10 @@ const ImportSummary = (props: ImportSummaryProps) => {
         {withImages && (
           <Typography className="category__import-summary-images-info" variant="body2">
             {imageColumnGroups.length > 0
-              ? i18n.t('categoryEdit.importSummary.imagesInfo', {
+              ? i18n.t('category:categoryEdit.importSummary.imagesInfo', {
                   count: CategoryImportSummary.getImageFilesCount(importSummary),
                 })
-              : i18n.t('categoryEdit.importSummary.imagesInfoNoColumns')}
+              : i18n.t('category:categoryEdit.importSummary.imagesInfoNoColumns')}
           </Typography>
         )}
       </ModalBody>

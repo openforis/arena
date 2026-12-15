@@ -8,16 +8,16 @@ import {
   namespaceByLanguage,
 } from '../utils/i18nParity'
 
-const commonByLang = namespaceByLanguage('common')
+const assistantByLang = namespaceByLanguage('aiAssistant')
 const settingsByLang = namespaceByLanguage('userAiSettings')
 
 describe('aiAssistant i18n', () => {
   test.each(LANGUAGES)('%s has every plural form of its language in aiAssistant', (lang) => {
-    expect(getPluralMismatches(lang, flatten(commonByLang[lang].aiAssistant))).toEqual([])
+    expect(getPluralMismatches(lang, flatten(assistantByLang[lang]))).toEqual([])
   })
 
   test.each(CYRILLIC_LANGUAGES)('%s is written in Cyrillic', (lang) => {
-    for (const [key, text] of Object.entries(flatten(commonByLang[lang].aiAssistant))) {
+    for (const [key, text] of Object.entries(flatten(assistantByLang[lang]))) {
       expect([key, CYRILLIC.test(text)]).toEqual([key, true])
     }
   })

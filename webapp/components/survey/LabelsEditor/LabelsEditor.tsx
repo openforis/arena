@@ -141,15 +141,15 @@ const LabelsEditor = (props: LabelsEditorProps) => {
       })
       if (sourceChanged) {
         // the translation is of a text that is no longer there
-        notifyWarning({ key: 'aiTranslation.sourceChanged' })
+        notifyWarning({ key: 'ai:translation.sourceChanged' })
         return
       }
       if (applied.length === 0) return
       current.onChange(merged)
-      notifyInfo({ key: 'aiTranslation.success', params: { count: applied.length } })
+      notifyInfo({ key: 'ai:translation.success', params: { count: applied.length } })
     } catch (error) {
       if (!controller.signal.aborted && !isAiAbortError(error)) {
-        notifyError({ key: 'aiTranslation.failed', params: { message: getAiErrorMessage({ error, i18n }) } })
+        notifyError({ key: 'ai:translation.failed', params: { message: getAiErrorMessage({ error, i18n }) } })
       }
     } finally {
       if (!controller.signal.aborted) setTranslating(false)
@@ -182,7 +182,7 @@ const LabelsEditor = (props: LabelsEditorProps) => {
                 iconName="globe"
                 iconSize={16}
                 onClick={onTranslate}
-                title="aiTranslation.translateButton"
+                title="ai:translation.translateButton"
                 titleParams={{ count: emptyLangs.length }}
               />
             </AiPolicyBlockedTooltip>

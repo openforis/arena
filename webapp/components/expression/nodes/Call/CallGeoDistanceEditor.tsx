@@ -56,7 +56,7 @@ export const CallGeoDistanceEditor = (props: CallEditorProps) => {
       {Arrays.fromNumberOfElements(2).map((v, index) => (
         <FormItem
           key={String(v)}
-          label="expressionEditor.coordinateAttributeWithPosition"
+          label="expressionEditor:coordinateAttributeWithPosition"
           labelParams={{ position: index + 1 }}
         >
           <Identifier

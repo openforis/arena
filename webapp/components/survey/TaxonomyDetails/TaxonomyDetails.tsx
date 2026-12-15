@@ -1,7 +1,7 @@
 import './TaxonomyDetails.scss'
 
 import classNames from 'classnames'
-import { useNavigate } from 'react-router'
+import { useNavigate, useSearchParams } from 'react-router'
 
 import * as A from '@core/arena'
 import * as Taxon from '@core/survey/taxon'
@@ -33,6 +33,9 @@ const TaxonomyDetails = (props: TaxonomyDetailsProps) => {
 
   const { state, Actions, nameDuplicate, checkCanLeave } = useLocalState(props)
   const navigate = useNavigate()
+  // filter text of the taxa table (kept in the URL by the table)
+  const [searchParams] = useSearchParams()
+  const search = searchParams.get('search') ?? ''
 
   const surveyId = useSurveyId()
   const canEdit = useAuthCanEditSurvey()
@@ -44,6 +47,7 @@ const TaxonomyDetails = (props: TaxonomyDetailsProps) => {
     taxonomyUuid,
     taxaVersion: State.getTaxaVersion(state),
     refreshTaxonomy: Actions.refreshTaxonomy,
+    searching: search.trim().length > 0,
   })
   const { taxaCount, taxonEditing, onAdd, onEdit, onEditorClose, onEditorSaved, onMove, onSort, onDelete } = taxaEdit
 
@@ -81,7 +85,8 @@ const TaxonomyDetails = (props: TaxonomyDetailsProps) => {
             }}
             rowHeaderComponent={TaxaTableRowHeader}
             rowComponent={TaxaTableRow}
-            noItemsLabelKey="taxonomy.edit.taxaNotImported"
+            noItemsLabelKey="taxonomy:edit.taxaNotImported"
+            noItemsLabelForSearchKey="taxonomy:edit.noTaxaMatchingFilter"
             onRowOpen={(taxon) => onEdit({ taxon, index: Taxon.getIndex(taxon) - 1 })}
             rowProps={{
               surveyId,
@@ -89,6 +94,7 @@ const TaxonomyDetails = (props: TaxonomyDetailsProps) => {
               vernacularLanguageCodes,
               extraPropsDefsArray,
               readOnly: !canEdit,
+              search,
               taxaCount,
               onEdit,
               onMove,

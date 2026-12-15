@@ -49,7 +49,7 @@ const SamplingPolygonEditor = (props: SamplingPolygonEditorProps) => {
   }
 
   return (
-    <Fieldset className="sampling-polygon" legend="samplingPolygonOptions.samplingPolygon">
+    <Fieldset className="sampling-polygon" legend="map:samplingPolygonOptions.samplingPolygon">
       <div className="props-editor-wrapper">
         <SamplingPolygonShapeEditor
           isCircle={samplingPolygonObject.isCircle}

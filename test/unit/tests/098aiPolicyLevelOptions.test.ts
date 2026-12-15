@@ -41,7 +41,7 @@ describe('policy level options', () => {
 
   test('labels and hints exist in English', () => {
     for (const option of getPolicyLevelOptions({ ceiling: 'cloud', readOnly: false })) {
-      expect(typeof getPath(en.common, option.label)).toBe('string')
+      expect(typeof getPath(en, option.label.replace(':', '.'))).toBe('string')
       expect(typeof getPath(en.homeView, option.title.replace('homeView:', ''))).toBe('string')
     }
   })

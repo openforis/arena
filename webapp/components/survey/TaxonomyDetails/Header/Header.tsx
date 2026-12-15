@@ -1,12 +1,11 @@
 import { DataImportTemplateTypes } from '@core/dataImport'
-import { FileFormats } from '@core/fileFormats'
 import * as StringUtils from '@core/stringUtils'
 import * as ItemImageUtils from '@core/survey/itemImage'
 import { isMetaItemNameDuplicate } from '@core/survey/metaItemNameValidator'
 import * as Survey from '@core/survey/survey'
 import * as Taxonomy from '@core/survey/taxonomy'
 import * as Validation from '@core/validation/validation'
-import { Button, ButtonDownload, ButtonMenu, ButtonMenuExport } from '@webapp/components/buttons'
+import { Button, ButtonMenuExport } from '@webapp/components/buttons'
 import UploadButton from '@webapp/components/buttons/UploadButton'
 import ErrorBadge from '@webapp/components/ErrorBadge'
 import { FormItem, Input } from '@webapp/components/form/Input'
@@ -15,18 +14,21 @@ import { useSurvey, useSurveyId } from '@webapp/store/survey'
 import { useAuthCanEditSurvey } from '@webapp/store/user'
 import { TestId } from '@webapp/utils/testId'
 import { ExtraPropDefsEditorPanel } from '../../ExtraPropDefsEditor'
+import { ImportTemplateButton, ImportTemplateType } from '../../ImportTemplateButton'
 import { ItemImagesSettingsEditor } from '../../ItemImages'
 import { metaItemTypes, newNameDuplicateValidation } from '../../MetaItemCreateDialog'
 import { MetaItemEditorHeader } from '../../MetaItemEditorHeader'
 import { State } from '../store'
 import { VernacularLanguagesEditorPanel } from '../VernacularLanguagesEditorPanel'
 
-const templateFileFormats = [FileFormats.csv, FileFormats.xlsx]
-
-const templateVariants = Object.values(DataImportTemplateTypes).flatMap((templateType) => [
-  { templateType, withImages: false },
-  { templateType, withImages: true },
-])
+const importTemplateTypes: ImportTemplateType[] = [
+  DataImportTemplateTypes.specific,
+  DataImportTemplateTypes.generic,
+].map((templateType) => ({
+  key: templateType,
+  label: `taxonomy:edit.importTemplate.templateTypes.${templateType}`,
+  withImagesAvailable: true,
+}))
 
 type HeaderProps = {
   state: Record<string, any>
@@ -66,7 +68,7 @@ const Header = (props: HeaderProps) => {
       <MetaItemEditorHeader
         fields={
           <>
-            <FormItem label="taxonomy.edit.taxonomyListName">
+            <FormItem label="taxonomy:edit.taxonomyListName">
               <Input
                 autoFocus
                 id={TestId.taxonomyDetails.taxonomyName}
@@ -110,25 +112,17 @@ const Header = (props: HeaderProps) => {
                   onChange={([file]) => Actions.upload({ state, file })}
                   title="common.importFromExcelOrCSVFile"
                 />
-                <ButtonMenu
-                  className="date-import-template-menu-btn"
-                  label="dataImportView:templateForImport"
-                  iconName="download"
-                  iconSize={16}
-                  items={templateVariants.flatMap(({ templateType, withImages }) =>
-                    templateFileFormats.map((fileFormat) => ({
-                      key: `taxonomy-import-template-${templateType}${withImages ? '-with-images' : ''}-${fileFormat}`,
-                      content: (
-                        <ButtonDownload
-                          href={`/api/survey/${surveyId}/taxonomies/${taxonomyUuid}/import-template/`}
-                          requestParams={{ draft: canEdit, fileFormat, templateType, withImages }}
-                          label={`dataImportView:templateFor_${templateType}DataImport${withImages ? '_withImages' : ''}_${fileFormat}`}
-                          variant="text"
-                        />
-                      ),
-                    }))
-                  )}
-                  variant="outlined"
+                <ImportTemplateButton
+                  getRequestParams={({ fileFormat, templateType, withImages }) => ({
+                    draft: canEdit,
+                    fileFormat,
+                    templateType,
+                    withImages,
+                  })}
+                  href={`/api/survey/${surveyId}/taxonomies/${taxonomyUuid}/import-template/`}
+                  templateTypeInfo="taxonomy:edit.importTemplate.templateTypeInfo"
+                  templateTypes={importTemplateTypes}
+                  testId={TestId.taxonomyDetails.importTemplateBtn}
                 />
               </>
             )}
@@ -151,7 +145,7 @@ const Header = (props: HeaderProps) => {
               <Button
                 iconName="translate"
                 iconSize={16}
-                label="taxonomy.edit.vernacularLanguages.title"
+                label="taxonomy:edit.vernacularLanguages.title"
                 onClick={Actions.toggleEditVernacularLanguagesPanel}
                 variant="outlined"
               />

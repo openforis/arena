@@ -53,7 +53,7 @@ export const Phase1JoinAttributeSelector = () => {
   )
 
   return (
-    <FormItem label="chainView.phase1JoinAttribute.label" info="chainView.phase1JoinAttribute.info">
+    <FormItem label="analysis:chainView.phase1JoinAttribute.label" info="analysis:chainView.phase1JoinAttribute.info">
       <Dropdown
         items={items}
         selection={selectedItem}

@@ -22,10 +22,8 @@ export default {
     label: 'Ukuran potongan unggahan file',
   },
   forceImportFromAnotherSurvey: 'Paksa impor dari survei lain',
-
   importFromArena: 'Arena/Arena Mobile',
   importFromCollect: 'Collect / Collect Mobile',
-  importFromOdk: 'ODK / ODK Collect',
   importFromCsvExcel: 'CSV/Excel',
   importFromCsvStepsInfo: `### Langkah-langkah impor
 1. Pilih entitas tujuan
@@ -36,6 +34,7 @@ export default {
 6. Validasi file
 7. Mulai impor
 `,
+  importFromOdk: 'ODK / ODK Collect',
   importIntoCycle: 'Impor ke siklus',
   importIntoMultipleEntityOrAttribute: 'Impor ke entitas atau atribut jamak',
   importPreview: {
@@ -148,14 +147,6 @@ Apakah Anda yakin ingin melanjutkan?`,
     startImport: 'Mulai impor',
   },
   templateForImport: 'Templat untuk impor',
-  templateFor_specificDataImport_csv: 'Templat untuk impor (CSV)',
-  templateFor_specificDataImport_xlsx: 'Templat untuk impor (Excel)',
-  templateFor_genericDataImport_csv: 'Templat untuk impor (generik, CSV)',
-  templateFor_genericDataImport_xlsx: 'Templat untuk impor (generik, Excel)',
-  templateFor_specificDataImport_withImages_csv: 'Templat untuk impor dengan gambar (ZIP, CSV)',
-  templateFor_specificDataImport_withImages_xlsx: 'Templat untuk impor dengan gambar (ZIP, Excel)',
-  templateFor_genericDataImport_withImages_csv: 'Templat untuk impor dengan gambar (generik, ZIP, CSV)',
-  templateFor_genericDataImport_withImages_xlsx: 'Templat untuk impor dengan gambar (generik, ZIP, Excel)',
   validateFile: 'Validasi file',
   validateFileInfo:
     'Proses validasi memeriksa apakah file berisi data yang valid sesuai dengan jenis data setiap atribut.',

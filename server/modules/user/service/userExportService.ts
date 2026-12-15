@@ -15,7 +15,7 @@ const exportUsersIntoStream = async ({ outputStream, fileFormat }: { outputStrea
         )
       : ''
 
-  const transformTitle = (title) => (title ? i18nInstance.t(`user.titleValues.${title}`) : '')
+  const transformTitle = (title) => (title ? i18nInstance.t(`usersView:user.titleValues.${title}`) : '')
 
   const transformCountry = (countryCode) => (countryCode ? Countries.getCountryName({ code: countryCode }) : '')
 

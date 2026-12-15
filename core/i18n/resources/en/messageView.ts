@@ -24,15 +24,15 @@ Some placeholder variables are also available:
     push_notification: 'In App Notification',
   },
   preview: 'Preview',
+  sendMessage: {
+    label: 'Send Message',
+    confirmTitle: 'Are you sure you want to send this message?',
+  },
   severity: {
     label: 'Severity',
     info: 'Information',
     warning: 'Warning',
     critical: 'Critical',
-  },
-  sendMessage: {
-    label: 'Send Message',
-    confirmTitle: 'Are you sure you want to send this message?',
   },
   status: {
     label: 'Status',

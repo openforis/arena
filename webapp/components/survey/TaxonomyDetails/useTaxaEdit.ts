@@ -22,10 +22,13 @@ export const useTaxaEdit = ({
   taxonomyUuid,
   taxaVersion,
   refreshTaxonomy,
+  searching = false,
 }: {
   taxonomyUuid: string
   taxaVersion: number
   refreshTaxonomy: (params: { taxonomyUuid: string }) => Promise<void>
+  // the taxa are filtered: the table pages don't follow the positions in the taxonomy
+  searching?: boolean
 }) => {
   const dispatch = useAppDispatch()
   const navigate = useNavigate()
@@ -54,10 +57,11 @@ export const useTaxaEdit = ({
   // shows the page of the table containing the taxon at the specified index
   const goToPageOfIndex = useCallback(
     (index: number) => {
+      if (searching) return
       const limit = limitInState ?? getLimit()
       updateQuery(navigate)({ offset: Math.floor(Math.max(0, index) / limit) * limit })
     },
-    [limitInState, navigate]
+    [limitInState, navigate, searching]
   )
 
   // runs a request changing the taxa; a failure is shown by the service errors notification
@@ -108,7 +112,7 @@ export const useTaxaEdit = ({
 
   const onSort = useCallback(
     async ({ sortBy }: { sortBy: string }) => {
-      const confirmed = await confirmAsync({ key: `taxonomy.edit.sortTaxaConfirm.${sortBy}` })
+      const confirmed = await confirmAsync({ key: `taxonomy:edit.sortTaxaConfirm.${sortBy}` })
       if (!confirmed) return
       if (await runTaxaChange(() => API.sortTaxa({ surveyId, taxonomyUuid, sortBy }))) {
         await onTaxaChanged()
@@ -120,7 +124,7 @@ export const useTaxaEdit = ({
   const onDelete = useCallback(
     ({ taxon }: { taxon: ArenaTaxon }) =>
       confirmDelete({
-        key: 'taxonomy.edit.deleteTaxonConfirm',
+        key: 'taxonomy:edit.deleteTaxonConfirm',
         params: { code: Taxon.getCode(taxon), scientificName: Taxon.getScientificName(taxon) },
         onOk: async () => {
           const deleted = await runTaxaChange(() =>

@@ -2,13 +2,13 @@
  * Sentinel-2 panel texts: every language has every English key with the same placeholders, adds only
  * plural forms, and Russian and Mongolian are written in Cyrillic.
  */
-import en from '@core/i18n/resources/en/common'
-import es from '@core/i18n/resources/es/common'
-import fr from '@core/i18n/resources/fr/common'
-import ja from '@core/i18n/resources/ja/common'
-import mn from '@core/i18n/resources/mn/common'
-import pt from '@core/i18n/resources/pt/common'
-import ru from '@core/i18n/resources/ru/common'
+import en from '@core/i18n/resources/en/map'
+import es from '@core/i18n/resources/es/map'
+import fr from '@core/i18n/resources/fr/map'
+import ja from '@core/i18n/resources/ja/map'
+import mn from '@core/i18n/resources/mn/map'
+import pt from '@core/i18n/resources/pt/map'
+import ru from '@core/i18n/resources/ru/map'
 import { PLURAL_SUFFIX, pluralCategoriesOf } from '../utils/i18nParity'
 
 type Messages = Record<string, unknown>
@@ -38,9 +38,9 @@ const flatten = (messages: Messages, prefix = ''): Record<string, string> => {
 }
 
 /**
- * Returns the flat `mapWorkspace.scenes` messages of a language.
+ * Returns the flat `map:mapWorkspace.scenes` messages of a language.
  *
- * @param {Messages} resources - Default export of common.js.
+ * @param {Messages} resources - Default export of the map namespace.
  * @returns {Record<string, string>} Flat messages.
  */
 const scenesOf = (resources: Messages): Record<string, string> => {

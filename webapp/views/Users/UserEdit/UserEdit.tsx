@@ -153,7 +153,7 @@ const UserEdit = (props: Props) => {
       visible: visible.aiFeatures && aiFeaturesAvailable,
     },
     { id: 'user-edit-notifications', label: 'usersView:prefs.title', visible: visible.notifications },
-    { id: 'user-edit-remove', label: 'userView.removeFromSurvey', visible: visible.removeFromSurvey },
+    { id: 'user-edit-remove', label: 'usersView:userView.removeFromSurvey', visible: visible.removeFromSurvey },
   ].filter((item) => item.visible)
 
   const saveBarVisible = canEdit && (newUser || dirty || aiSettingsDirty || notificationPrefs.dirty)

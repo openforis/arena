@@ -134,9 +134,9 @@ describe('choose another provider (270)', () => {
   })
 
   test.each(LANGUAGES)('%s has the texts', (lang) => {
-    const { appErrors, common } = resources[lang]
+    const { ai, appErrors } = resources[lang]
     expect(typeof appErrors.aiProviderChooseAnother).toBe('string')
-    expect(typeof common.aiEngine.consent.chooseOther).toBe('string')
-    expect(common.aiEngine.consent.useOther).toBeUndefined()
+    expect(typeof ai.engine.consent.chooseOther).toBe('string')
+    expect(ai.engine.consent.useOther).toBeUndefined()
   })
 })

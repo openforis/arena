@@ -58,7 +58,7 @@ describe('Apply re-runs the designer guards (380)', () => {
     expect(findConflicts(changeSet!, published)).toEqual([
       {
         id: changeSet!.operations[0].id,
-        reason: 'aiAssistant.issues.refEditDisabled',
+        reason: 'aiAssistant:issues.refEditDisabled',
         params: { name: 'region' },
       },
     ])
@@ -68,7 +68,7 @@ describe('Apply re-runs the designer guards (380)', () => {
       {
         id: changeSet!.operations[0].id,
         status: 'conflict',
-        message: 'aiAssistant.issues.refEditDisabled',
+        message: 'aiAssistant:issues.refEditDisabled',
         params: { name: 'region' },
       },
     ])
@@ -84,7 +84,7 @@ describe('Apply re-runs the designer guards (380)', () => {
     const { results, puts } = await applyWithFakeDeps(published, changeSet!)
     expect(results[0]).toMatchObject({
       status: 'conflict',
-      message: 'aiAssistant.issues.refEditDisabled',
+      message: 'aiAssistant:issues.refEditDisabled',
       params: { name: 'species' },
     })
     expect(puts).toEqual([])
@@ -105,7 +105,7 @@ describe('Apply re-runs the designer guards (380)', () => {
     const { results, puts } = await applyWithFakeDeps(publish(survey), changeSet!)
     expect(results[0]).toMatchObject({
       status: 'conflict',
-      message: 'aiAssistant.issues.multipleEditDisabled',
+      message: 'aiAssistant:issues.multipleEditDisabled',
       params: { name: 'country' },
     })
     expect(puts).toEqual([])
@@ -126,7 +126,7 @@ describe('Apply re-runs the designer guards (380)', () => {
     const [refOp, multipleOp, taxonOp] = changeSet!.operations
     const { results, puts } = await applyWithFakeDeps(partlyPublished, changeSet!)
     expect(results).toEqual([
-      { id: refOp.id, status: 'conflict', message: 'aiAssistant.issues.refEditDisabled', params: { name: 'region' } },
+      { id: refOp.id, status: 'conflict', message: 'aiAssistant:issues.refEditDisabled', params: { name: 'region' } },
       { id: multipleOp.id, status: 'applied' },
       { id: taxonOp.id, status: 'applied' },
     ])
@@ -145,7 +145,7 @@ describe('Apply re-runs the designer guards (380)', () => {
     const { results, posts } = await applyWithFakeDeps(asTable, changeSet!)
     expect(results[0]).toMatchObject({
       status: 'conflict',
-      message: 'aiAssistant.issues.entityUnderTable',
+      message: 'aiAssistant:issues.entityUnderTable',
       params: { name: 'cluster' },
     })
     expect(posts).toEqual([])
@@ -163,7 +163,7 @@ describe('Apply re-runs the designer guards (380)', () => {
     // the sync stale check does not run the validator; Apply does
     const { results, puts } = await applyWithFakeDeps(withoutRegion, changeSet!)
     expect(results[0].status).toBe('conflict')
-    expect(results[0].message).toBe('aiAssistant.issues.nodeDefInvalid')
+    expect(results[0].message).toBe('aiAssistant:issues.nodeDefInvalid')
     expect(results[0].params).toMatchObject({
       name: 'country',
       count: 2,

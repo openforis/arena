@@ -24,10 +24,10 @@ export default {
   forceImportFromAnotherSurvey: 'Forzar importación desde otra encuesta',
   importFromArena: 'Arena/Arena Mobile',
   importFromCollect: 'Collect / Collect Mobile',
-  importFromOdk: 'ODK / ODK Collect',
   importFromCsvExcel: 'CSV/Excel',
   importFromCsvStepsInfo:
     '### Pasos de importación\n1. Seleccione la entidad de destino\n2. Descargue una plantilla\n3. Rellene la plantilla y guárdela (si es CSV, use UTF-8 como codificación)\n4. Verifique las opciones\n5. Suba el archivo CSV/Excel\n6. Valide el archivo\n7. Inicie la importación\n',
+  importFromOdk: 'ODK / ODK Collect',
   importIntoCycle: 'Importar al ciclo',
   importIntoMultipleEntityOrAttribute: 'Importar a entidad o atributo múltiple',
   importPreview: {
@@ -123,14 +123,6 @@ export default {
     startImport: 'Iniciar importación',
   },
   templateForImport: 'Plantilla para importar',
-  templateFor_specificDataImport_csv: 'Plantilla para importación de datos (CSV)',
-  templateFor_specificDataImport_xlsx: 'Plantilla para importación de datos (Excel)',
-  templateFor_genericDataImport_csv: 'Plantilla para importación de datos (genérica, CSV)',
-  templateFor_genericDataImport_xlsx: 'Plantilla para importación de datos (genérica, Excel)',
-  templateFor_specificDataImport_withImages_csv: 'Plantilla para importación con imágenes (ZIP, CSV)',
-  templateFor_specificDataImport_withImages_xlsx: 'Plantilla para importación con imágenes (ZIP, Excel)',
-  templateFor_genericDataImport_withImages_csv: 'Plantilla para importación con imágenes (genérica, ZIP, CSV)',
-  templateFor_genericDataImport_withImages_xlsx: 'Plantilla para importación con imágenes (genérica, ZIP, Excel)',
   validateFile: 'Validar archivo',
   validateFileInfo:
     'El proceso de validación verifica que el archivo contenga datos válidos de acuerdo con el tipo de datos de cada atributo.',

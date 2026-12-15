@@ -43,7 +43,7 @@ export const AiDataLocationBadge = (props: Props) => {
   const text = getAiDataLocationText({ location: { hostingClass, provider, model, engine, nameKey }, t })
   if (!hostingClass || !text) return null
 
-  const title = model ? t('aiDataLocation.modelTitle', { location: text, model }) : text
+  const title = model ? t('ai:dataLocation.modelTitle', { location: text, model }) : text
 
   return (
     <span
@@ -54,7 +54,7 @@ export const AiDataLocationBadge = (props: Props) => {
         className
       )}
       role="note"
-      aria-label={t('aiDataLocation.ariaLabel', { location: text })}
+      aria-label={t('ai:dataLocation.ariaLabel', { location: text })}
       title={title}
       data-testid={TestId.ai.dataLocationBadge}
     >

@@ -1,18 +1,4 @@
 export default {
-  // Common
-  invalidEmail: 'Хүчингүй имэйл',
-  invalidField: '"{{field}}" хүчингүй байна',
-  invalidNumber: 'Хүчингүй тоо',
-  invalidDate: 'Хүчингүй огноо',
-  minLengthNotRespected: 'Хамгийн багадаа {{minLength}} тэмдэгтийн урт хангагдаагүй',
-  nameDuplicate: 'Нэр давхцсан',
-  nameCannotBeKeyword: `Нэр "{{value}}" ашиглах боломжгүй: энэ нь нөөцлөгдсөн үг юм`,
-  nameInvalid:
-    'Нэр "{{name}}" хүчингүй байна: энэ нь хамгийн ихдээ 40 тэмдэгтээс бүрдсэн, зөвхөн бага үсэг, тоо агуулсан, үсгээр эхэлсэн, зөвхөн "-" ба "_" тэмдэгттэй байх ёстой',
-  nameRequired: 'Нэр шаардлагатай',
-  requiredField: '{{field}} шаардлагатай',
-  rowsDuplicate: 'мөр: {{row}} давхцсан мөр: {{duplicateRow}}',
-
   aggregateFunction: {
     expressionFunctionNotAllowed: `"{{name}}" функцийг ашиглахыг зөвшөөрөхгүй`,
     expressionInvalid: `"{{text}}" илэрхийлэлд зөвшөөрөгдөхгүй`,
@@ -21,13 +7,15 @@ export default {
     expressionUnknownColumn: `"{{name}}" нь объектын багана биш`,
     expressionUnterminatedQuote: 'Хашилт хаагдаагүй байна',
   },
-
   analysis: {
     labelDefaultLangRequired: 'Судалгааны үндсэн хэл дээрх шошго шаардлагатай',
     analysisNodeDefsRequired: 'Наад зах нь нэг тооцоолсон шинж чанар шаардлагатай',
     nameDuplicate: 'Ижил нэртэй боловсруулах гинж аль хэдийн байна: {{name}}',
   },
-
+  category: {
+    samplingPointDataCategoryAlreadyExists:
+      'Энэ судалгаанд Дээж цэгийн өгөгдлийн ангилал аль хэдийн байна; зөвхөн нэг л байж болно.',
+  },
   categoryEdit: {
     childrenEmpty: '$t(common.childrenEmpty)',
     childrenInvalid: 'Наад зах нь нэг хүчингүй хүүхэд',
@@ -44,12 +32,6 @@ export default {
     levelsInvalid: 'Наад зах нь нэг хүчингүй түвшин',
     nameNotSpecified: 'Ангиллын нэр заагаагүй',
   },
-
-  category: {
-    samplingPointDataCategoryAlreadyExists:
-      'Энэ судалгаанд Дээж цэгийн өгөгдлийн ангилал аль хэдийн байна; зөвхөн нэг л байж болно.',
-  },
-
   categoryImport: {
     cannotDeleteItemsOfPublishedCategory:
       'Нийтлэгдсэн ангиллын элементүүдийг устгах боломжгүй. Импортлогдсон файлд дутуу элементүүд: {{deletedItemCodes}}',
@@ -69,7 +51,6 @@ export default {
     uuidDuplicate:
       'Энэ ангилал энэ судалгаанд аль хэдийн хуулагдсан байна (одоогийн нэр нь "{{name}}"). Дахин хуулах боломжгүй.',
   },
-
   dataImport: {
     emptyFile: 'Таны импортлох гэж буй файл хоосон байна',
     emptyFileName: '{{headers}} баганад файлын нэр хоосон байна',
@@ -93,7 +74,6 @@ export default {
     recordNotEditable: 'Түлхүүр "{{keyValues}}"-тэй бичлэгийг шинэчлэх боломжгүй: танд үүнийг засах эрх байхгүй',
     recordNotFound: 'Түлхүүр "{{keyValues}}"-тэй бичлэг олдсонгүй',
   },
-
   expressions: {
     cannotGetChildOfAttribute: 'шинж чанар {{parentName}}-ийн хүүхэд зангилаа {{childName}}-г авах боломжгүй',
     cannotUseCurrentNode: 'одоогийн зангилаа {{name}}-г энэ илэрхийлэлд ашиглах боломжгүй',
@@ -104,25 +84,37 @@ export default {
     unableToFindNodeParent: 'эцэг зангилаа олох боломжгүй: {{name}}',
     unableToFindNodeSibling: 'ах дүү зангилаа олох боломжгүй: {{name}}',
   },
-
   extraPropEdit: {
     nameInvalid: 'Нэр хүчингүй',
     nameRequired: 'Нэр шаардлагатай',
     dataTypeRequired: 'Өгөгдлийн төрөл шаардлагатай',
     valueRequired: 'Утга шаардлагатай',
   },
-
+  invalidDate: 'Хүчингүй огноо',
+  invalidEmail: 'Хүчингүй имэйл',
+  invalidField: '"{{field}}" хүчингүй байна',
+  invalidNumber: 'Хүчингүй тоо',
+  itemImagesImport: {
+    fileNotFound: 'ZIP файлд зургийн файл олдсонгүй: {{fileName}}',
+    fileTooBig: '{{fileName}} зураг хэт том байна ({{size}}): хамгийн их хэмжээ {{maxSize}}',
+    filesSpaceExceeded: 'Судалгааны файлуудад хангалттай зай байхгүй байна ({{fileName}} зураг)',
+    formatNotSupported: 'Зургийн формат дэмжигдээгүй ({{fileName}}): JPEG, PNG эсвэл WebP ашиглана уу',
+    invalidPictureType: '{{fileName}} зургийн "{{pictureType}}" төрөл буруу байна',
+    tableFileNotFound: 'ZIP файлын үндсэн хавтаст CSV эсвэл Excel файл олдсонгүй',
+    tooManyImages: 'Хэт олон зураг: хамгийн ихдээ {{maxCount}}',
+  },
   message: {
     bodyRequired: 'Үндсэн хэсэг шаардлагатай',
     subjectRequired: 'Сэдэв шаардлагатай',
     notificationTypeRequired: 'Мэдэгдлийн төрөл шаардлагатай',
     targetsRequired: 'Наад зах нь нэг зорилтот шаардлагатай',
   },
-
-  nodeValueParser: {
-    attributeNotEditable: '"{{attributeName}}"-г засах боломжгүй (зөвхөн унших эсвэл тооцоолсон).',
-    unsupportedType: '"{{attributeName}}": {{type}} төрлийн утгыг энд оноох боломжгүй.',
-  },
+  minLengthNotRespected: 'Хамгийн багадаа {{minLength}} тэмдэгтийн урт хангагдаагүй',
+  nameCannotBeKeyword: `Нэр "{{value}}" ашиглах боломжгүй: энэ нь нөөцлөгдсөн үг юм`,
+  nameDuplicate: 'Нэр давхцсан',
+  nameInvalid:
+    'Нэр "{{name}}" хүчингүй байна: энэ нь хамгийн ихдээ 40 тэмдэгтээс бүрдсэн, зөвхөн бага үсэг, тоо агуулсан, үсгээр эхэлсэн, зөвхөн "-" ба "_" тэмдэгттэй байх ёстой',
+  nameRequired: 'Нэр шаардлагатай',
   nodeDefEdit: {
     analysisParentEntityRequired: 'Объект шаардлагатай',
     applyIfDuplicate: '"$t(nodeDefEdit:expressionsProp.applyIf)" нөхцөл давхцсан',
@@ -163,7 +155,10 @@ export default {
     nameCannotBeRootKeyReservedWord:
       '"{{value}}" нэрийг үндсэн нэгжийн түлхүүр эсвэл квалификатор шинж чанарт ашиглах боломжгүй: энэ нь нөөцлөгдсөн үг юм',
   },
-
+  nodeValueParser: {
+    attributeNotEditable: '"{{attributeName}}"-г засах боломжгүй (зөвхөн унших эсвэл тооцоолсон).',
+    unsupportedType: '"{{attributeName}}": {{type}} төрлийн утгыг энд оноох боломжгүй.',
+  },
   record: {
     keyDuplicate: 'Бичлэгийн түлхүүр давхцсан',
     entityKeyDuplicate: 'Объектын түлхүүр давхцсан',
@@ -174,11 +169,22 @@ export default {
     valueInvalid: 'Хүчингүй утга',
     valueRequired: 'Шаардлагатай утга',
   },
-
   recordClone: {
     differentKeyAttributes: 'Түлхүүр шинж чанарууд {{cycleFrom}} мөчлөг болон {{cycleTo}} мөчлөгт ялгаатай байна',
   },
-
+  requiredField: '{{field}} шаардлагатай',
+  rowsDuplicate: 'мөр: {{row}} давхцсан мөр: {{duplicateRow}}',
+  surveyAreaOfInterest: {
+    fileRequired: 'Файл шаардлагатай',
+    nameDuplicate: 'Ижил нэртэй өөр сонирхсон бүс аль хэдийн байна',
+    nameRequired: 'Нэр шаардлагатай',
+  },
+  surveyDocImage: {
+    documentPlaceRequired: 'Баримт бичгийн байршил шаардлагатай',
+    fileRequired: 'Файл шаардлагатай',
+    fileNameDuplicate: 'Ижил нэртэй файл аль хэдийн орсон байна',
+    labelsRequired: 'Наад зах нь нэг шошго шаардлагатай',
+  },
   surveyInfoEdit: {
     langRequired: 'Хэл шаардлагатай',
     langInvalid: 'Хэлний код буруу байна: {{lang}}',
@@ -198,31 +204,15 @@ export default {
     fieldManualLinksInvalid: 'Талбайн гарын авлагын холбоос хүчингүй',
     areaOfInterestInvalid: 'Сонирхсон бүс нь WGS84 координаттай GeoJSON форматын олон өнцөгт байх ёстой',
   },
-
-  surveyAreaOfInterest: {
-    fileRequired: 'Файл шаардлагатай',
-    nameDuplicate: 'Ижил нэртэй өөр сонирхсон бүс аль хэдийн байна',
-    nameRequired: 'Нэр шаардлагатай',
+  surveyLabelsImport: {
+    invalidHeaders: 'Хүчингүй баганууд: {{invalidHeaders}}',
+    cannotFindNodeDef: "'{{name}}' нэртэй шинж чанар эсвэл объектын тодорхойлолтыг олох боломжгүй",
   },
-
   surveyPreloadedMapLayer: {
     fileRequired: 'Файл шаардлагатай',
     fileNameDuplicate: 'Ижил нэртэй файл аль хэдийн орсон байна',
     labelsRequired: 'Наад зах нь нэг шошго шаардлагатай',
   },
-
-  surveyDocImage: {
-    documentPlaceRequired: 'Баримт бичгийн байршил шаардлагатай',
-    fileRequired: 'Файл шаардлагатай',
-    fileNameDuplicate: 'Ижил нэртэй файл аль хэдийн орсон байна',
-    labelsRequired: 'Наад зах нь нэг шошго шаардлагатай',
-  },
-
-  surveyLabelsImport: {
-    invalidHeaders: 'Хүчингүй баганууд: {{invalidHeaders}}',
-    cannotFindNodeDef: "'{{name}}' нэртэй шинж чанар эсвэл объектын тодорхойлолтыг олох боломжгүй",
-  },
-
   taxonomyEdit: {
     codeInUse: '{{value}} кодыг өөр таксон ашиглаж байна',
     codeReserved: '{{value}} код урьдчилан тодорхойлсон таксонуудад зориулагдсан',
@@ -238,23 +228,11 @@ export default {
     taxaEmpty: 'Хоосон таксонууд',
     vernacularNamesDuplicate: `'{{name}}' гэсэн нутгийн нэр давхцсан '{{lang}}' хэлээр`,
   },
-
   taxonomyImport: {
     nameDuplicate: 'Ижил нэртэй таксоном аль хэдийн байна: {{name}}',
     uuidDuplicate:
       'Энэ таксоном энэ судалгаанд аль хэдийн хуулагдсан байна (одоогийн нэр нь "{{name}}"). Дахин хуулах боломжгүй.',
   },
-
-  itemImagesImport: {
-    fileNotFound: 'ZIP файлд зургийн файл олдсонгүй: {{fileName}}',
-    fileTooBig: '{{fileName}} зураг хэт том байна ({{size}}): хамгийн их хэмжээ {{maxSize}}',
-    filesSpaceExceeded: 'Судалгааны файлуудад хангалттай зай байхгүй байна ({{fileName}} зураг)',
-    formatNotSupported: 'Зургийн формат дэмжигдээгүй ({{fileName}}): JPEG, PNG эсвэл WebP ашиглана уу',
-    invalidPictureType: '{{fileName}} зургийн "{{pictureType}}" төрөл буруу байна',
-    tableFileNotFound: 'ZIP файлын үндсэн хавтаст CSV эсвэл Excel файл олдсонгүй',
-    tooManyImages: 'Хэт олон зураг: хамгийн ихдээ {{maxCount}}',
-  },
-
   taxonomyImportJob: {
     duplicateExtraPropsColumns: 'Нэмэлт мэдээллийн баганууд давхцсан: {{duplicateColumns}}',
     invalidExtraPropColumn:
@@ -263,7 +241,6 @@ export default {
     reservedScientificName:
       '"{{scientificName}}" шинжлэх ухааны нэр нь нөөцлөгдсөн тул ашиглах боломжгүй; энэ нь таксономид автоматаар нэмэгдэнэ.',
   },
-
   user: {
     emailDuplicate: 'Ижил имэйлтэй хэрэглэгч аль хэдийн байна',
     emailRequired: 'Имэйл шаардлагатай',
@@ -283,7 +260,10 @@ export default {
     passwordResetNotAllowedWithPendingInvitation: `Нууц үг сэргээхийг зөвшөөрөхгүй: хэрэглэгч судалгаанд уригдсан боловч урилгыг хараахан хүлээн аваагүй байна`,
     twoFactorTokenRequired: 'Баталгаажуулах код шаардлагатай',
   },
-
+  user2FADevice: {
+    nameDuplicate: 'Ижил нэртэй төхөөрөмж аль хэдийн байна',
+    nameRequired: 'Төхөөрөмжийн нэр шаардлагатай',
+  },
   userAccessRequest: {
     countryRequired: 'Улс шаардлагатай',
     emailRequired: '$t(validationErrors:user.emailRequired)',
@@ -301,7 +281,6 @@ export default {
     surveyNameAlreadyUsed: '{{surveyName}} нэртэй судалгаа аль хэдийн байна: өөр судалгааны нэр санал болгоно уу',
     registrationNotAvailable: 'Бүртгэл одоогоор боломжгүй байна; дараа дахин оролдоно уу',
   },
-
   userAccessRequestAccept: {
     accessRequestAlreadyProcessed: 'Хэрэглэгчийн хандалтын хүсэлт аль хэдийн боловсруулагдсан',
     accessRequestNotFound: 'Хэрэглэгчийн хандалтын хүсэлт олдсонгүй',
@@ -317,22 +296,15 @@ export default {
     qualifierNameInvalid: 'Тодотголын нэр хүчингүй',
     qualifierNameRequired: 'Тодотголын нэр шаардлагатай',
   },
-
+  userInvite: {
+    messageContainsLinks: 'Урилгын мессеж холбоос агуулж болохгүй',
+    messageTooLong: 'Урилгын мессеж хэт урт байна (хамгийн ихдээ {{maxLength}} тэмдэгт)',
+  },
   userPasswordChange: {
     oldPasswordRequired: 'Хуучин нууц үг шаардлагатай',
     oldPasswordWrong: 'Хуучин нууц үг буруу байна',
     newPasswordRequired: 'Шинэ нууц үг шаардлагатай',
     confirmPasswordRequired: 'Нууц үгээ баталгаажуулах шаардлагатай',
     confirmedPasswordNotMatching: 'Шинэ нууц үг болон баталгаажуулсан нууц үг таарахгүй байна',
-  },
-
-  userInvite: {
-    messageContainsLinks: 'Урилгын мессеж холбоос агуулж болохгүй',
-    messageTooLong: 'Урилгын мессеж хэт урт байна (хамгийн ихдээ {{maxLength}} тэмдэгт)',
-  },
-
-  user2FADevice: {
-    nameDuplicate: 'Ижил нэртэй төхөөрөмж аль хэдийн байна',
-    nameRequired: 'Төхөөрөмжийн нэр шаардлагатай',
   },
 }

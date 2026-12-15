@@ -23,7 +23,7 @@ const LanguagesEditor = (props: LanguagesEditorProps) => {
   return (
     <div className="form-item">
       <label className="form-label" htmlFor={idInput}>
-        {i18n.t('languagesEditor.languages')}
+        {i18n.t('homeView:languagesEditor.languages')}
       </label>
 
       <InputChips

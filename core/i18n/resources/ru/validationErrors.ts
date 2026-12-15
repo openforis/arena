@@ -1,18 +1,4 @@
 export default {
-  // Common
-  invalidEmail: 'Неверный адрес электронной почты',
-  invalidField: '"{{field}}" недействителен',
-  invalidNumber: 'Неверное число',
-  invalidDate: 'Неверная дата',
-  minLengthNotRespected: 'Минимальная длина {{minLength}} символов не соблюдена',
-  nameDuplicate: 'Имя повторяется',
-  nameCannotBeKeyword: `Имя "{{value}}" не может быть использовано: это зарезервированное слово`,
-  nameInvalid:
-    'Имя "{{name}}" недействительно: оно должно быть не более 40 символов и содержать только строчные буквы и цифры, начинаться с буквы, и содержать только символы "-" и "_"',
-  nameRequired: 'Имя обязательно',
-  requiredField: 'Поле {{field}} обязательно',
-  rowsDuplicate: 'строка: {{row}} дублирующая строка: {{duplicateRow}}',
-
   aggregateFunction: {
     expressionFunctionNotAllowed: `Функция "{{name}}" не разрешена`,
     expressionInvalid: `"{{text}}" не допускается в выражении`,
@@ -21,13 +7,15 @@ export default {
     expressionUnknownColumn: `"{{name}}" не является столбцом сущности`,
     expressionUnterminatedQuote: 'Незакрытые кавычки',
   },
-
   analysis: {
     labelDefaultLangRequired: 'Метка на языке по умолчанию для опроса обязательна',
     analysisNodeDefsRequired: 'Требуется хотя бы один вычисляемый атрибут',
     nameDuplicate: 'Цепочка обработки с таким же названием уже существует: {{name}}',
   },
-
+  category: {
+    samplingPointDataCategoryAlreadyExists:
+      'Категория данных точек выборки уже существует в этом опросе; может быть только одна.',
+  },
   categoryEdit: {
     childrenEmpty: '$t(common.childrenEmpty)',
     childrenInvalid: 'Хотя бы один неверный дочерний элемент',
@@ -44,12 +32,6 @@ export default {
     levelsInvalid: 'Хотя бы один неверный уровень',
     nameNotSpecified: 'Имя категории не указано',
   },
-
-  category: {
-    samplingPointDataCategoryAlreadyExists:
-      'Категория данных точек выборки уже существует в этом опросе; может быть только одна.',
-  },
-
   categoryImport: {
     cannotDeleteItemsOfPublishedCategory:
       'Невозможно удалить опубликованные элементы категории. Элементы, отсутствующие в импортированном файле: {{deletedItemCodes}}',
@@ -69,7 +51,6 @@ export default {
     uuidDuplicate:
       'Эта категория уже была клонирована в этот опрос (в настоящее время называется "{{name}}"). Её нельзя клонировать снова.',
   },
-
   dataImport: {
     emptyFile: 'Файл, который вы пытаетесь импортировать, пуст',
     emptyFileName: 'Пустое имя файла в столбце {{headers}}',
@@ -93,7 +74,6 @@ export default {
     recordNotEditable: 'Запись с ключами "{{keyValues}}" не может быть обновлена: у вас нет прав на ее редактирование',
     recordNotFound: 'Запись с ключами "{{keyValues}}" не найдена',
   },
-
   expressions: {
     cannotGetChildOfAttribute: 'невозможно получить дочерний узел {{childName}} атрибута {{parentName}}',
     cannotUseCurrentNode: 'невозможно использовать текущий узел {{name}} в этом выражении',
@@ -104,25 +84,37 @@ export default {
     unableToFindNodeParent: 'невозможно найти родительский узел: {{name}}',
     unableToFindNodeSibling: 'невозможно найти родственный узел: {{name}}',
   },
-
   extraPropEdit: {
     nameInvalid: 'Неверное имя',
     nameRequired: 'Имя обязательно',
     dataTypeRequired: 'Тип данных обязателен',
     valueRequired: 'Значение обязательно',
   },
-
+  invalidDate: 'Неверная дата',
+  invalidEmail: 'Неверный адрес электронной почты',
+  invalidField: '"{{field}}" недействителен',
+  invalidNumber: 'Неверное число',
+  itemImagesImport: {
+    fileNotFound: 'Файл изображения не найден в ZIP-файле: {{fileName}}',
+    fileTooBig: 'Изображение {{fileName}} слишком большое ({{size}}): максимальный размер {{maxSize}}',
+    filesSpaceExceeded: 'Недостаточно места для файлов обследования (изображение {{fileName}})',
+    formatNotSupported: 'Формат изображения не поддерживается ({{fileName}}): используйте JPEG, PNG или WebP',
+    invalidPictureType: 'Недопустимый тип изображения "{{pictureType}}" для изображения {{fileName}}',
+    tableFileNotFound: 'В корневой папке ZIP-файла не найден файл CSV или Excel',
+    tooManyImages: 'Слишком много изображений: допускается не более {{maxCount}}',
+  },
   message: {
     bodyRequired: 'Текст обязателен',
     subjectRequired: 'Тема обязательна',
     notificationTypeRequired: 'Тип уведомления обязателен',
     targetsRequired: 'Требуется как минимум одна целевая аудитория',
   },
-
-  nodeValueParser: {
-    attributeNotEditable: '«{{attributeName}}» нельзя изменить (только чтение или вычисляемый атрибут).',
-    unsupportedType: '«{{attributeName}}»: значения типа {{type}} нельзя задать здесь.',
-  },
+  minLengthNotRespected: 'Минимальная длина {{minLength}} символов не соблюдена',
+  nameCannotBeKeyword: `Имя "{{value}}" не может быть использовано: это зарезервированное слово`,
+  nameDuplicate: 'Имя повторяется',
+  nameInvalid:
+    'Имя "{{name}}" недействительно: оно должно быть не более 40 символов и содержать только строчные буквы и цифры, начинаться с буквы, и содержать только символы "-" и "_"',
+  nameRequired: 'Имя обязательно',
   nodeDefEdit: {
     analysisParentEntityRequired: 'Сущность обязательна',
     applyIfDuplicate: 'Условие "$t(nodeDefEdit:expressionsProp.applyIf)" повторяется',
@@ -164,7 +156,10 @@ export default {
     nameCannotBeRootKeyReservedWord:
       'Имя "{{value}}" нельзя использовать для ключевого атрибута или атрибута-квалификатора корневой сущности: это зарезервированное слово',
   },
-
+  nodeValueParser: {
+    attributeNotEditable: '«{{attributeName}}» нельзя изменить (только чтение или вычисляемый атрибут).',
+    unsupportedType: '«{{attributeName}}»: значения типа {{type}} нельзя задать здесь.',
+  },
   record: {
     keyDuplicate: 'Дубликат ключа записи',
     entityKeyDuplicate: 'Дубликат ключа сущности',
@@ -175,11 +170,22 @@ export default {
     valueInvalid: 'Неверное значение',
     valueRequired: 'Требуемое значение',
   },
-
   recordClone: {
     differentKeyAttributes: 'Ключевые атрибуты отличаются в Цикле {{cycleFrom}} и Цикле {{cycleTo}}',
   },
-
+  requiredField: 'Поле {{field}} обязательно',
+  rowsDuplicate: 'строка: {{row}} дублирующая строка: {{duplicateRow}}',
+  surveyAreaOfInterest: {
+    fileRequired: 'Файл обязателен',
+    nameDuplicate: 'Другая область интереса с таким же именем уже существует',
+    nameRequired: 'Имя обязательно',
+  },
+  surveyDocImage: {
+    documentPlaceRequired: 'Место в документе обязательно',
+    fileRequired: 'Файл обязателен',
+    fileNameDuplicate: 'Другой файл с таким же именем уже существует',
+    labelsRequired: 'Требуется хотя бы одна метка',
+  },
   surveyInfoEdit: {
     langRequired: 'Язык обязателен',
     langInvalid: 'Недопустимый код языка: {{lang}}',
@@ -198,31 +204,15 @@ export default {
     fieldManualLinksInvalid: 'Неверная ссылка на полевое руководство',
     areaOfInterestInvalid: 'Область интереса должна быть полигоном в формате GeoJSON с координатами WGS84',
   },
-
-  surveyAreaOfInterest: {
-    fileRequired: 'Файл обязателен',
-    nameDuplicate: 'Другая область интереса с таким же именем уже существует',
-    nameRequired: 'Имя обязательно',
+  surveyLabelsImport: {
+    invalidHeaders: 'Неверные столбцы: {{invalidHeaders}}',
+    cannotFindNodeDef: "Невозможно найти определение атрибута или сущности с именем '{{name}}'",
   },
-
   surveyPreloadedMapLayer: {
     fileRequired: 'Файл обязателен',
     fileNameDuplicate: 'Другой файл с таким же именем уже существует',
     labelsRequired: 'Требуется хотя бы одна метка',
   },
-
-  surveyDocImage: {
-    documentPlaceRequired: 'Место в документе обязательно',
-    fileRequired: 'Файл обязателен',
-    fileNameDuplicate: 'Другой файл с таким же именем уже существует',
-    labelsRequired: 'Требуется хотя бы одна метка',
-  },
-
-  surveyLabelsImport: {
-    invalidHeaders: 'Неверные столбцы: {{invalidHeaders}}',
-    cannotFindNodeDef: "Невозможно найти определение атрибута или сущности с именем '{{name}}'",
-  },
-
   taxonomyEdit: {
     codeInUse: 'Код {{value}} уже используется другим таксоном',
     codeReserved: 'Код {{value}} зарезервирован для предопределённых таксонов',
@@ -238,23 +228,11 @@ export default {
     taxaEmpty: 'Пустые таксоны',
     vernacularNamesDuplicate: `Дублирующее местное название '{{name}}' для языка '{{lang}}'`,
   },
-
   taxonomyImport: {
     nameDuplicate: 'Таксономия с таким именем уже существует: {{name}}',
     uuidDuplicate:
       'Эта таксономия уже была клонирована в этот опрос (в настоящее время называется "{{name}}"). Её нельзя клонировать снова.',
   },
-
-  itemImagesImport: {
-    fileNotFound: 'Файл изображения не найден в ZIP-файле: {{fileName}}',
-    fileTooBig: 'Изображение {{fileName}} слишком большое ({{size}}): максимальный размер {{maxSize}}',
-    filesSpaceExceeded: 'Недостаточно места для файлов обследования (изображение {{fileName}})',
-    formatNotSupported: 'Формат изображения не поддерживается ({{fileName}}): используйте JPEG, PNG или WebP',
-    invalidPictureType: 'Недопустимый тип изображения "{{pictureType}}" для изображения {{fileName}}',
-    tableFileNotFound: 'В корневой папке ZIP-файла не найден файл CSV или Excel',
-    tooManyImages: 'Слишком много изображений: допускается не более {{maxCount}}',
-  },
-
   taxonomyImportJob: {
     duplicateExtraPropsColumns: 'Дублирующие столбцы дополнительной информации: {{duplicateColumns}}',
     invalidExtraPropColumn:
@@ -263,7 +241,6 @@ export default {
     reservedScientificName:
       'Научное название "{{scientificName}}" зарезервировано и не может использоваться; оно будет автоматически добавлено в таксономию.',
   },
-
   user: {
     emailDuplicate: 'Пользователь с таким адресом электронной почты уже существует',
     emailRequired: 'Электронная почта обязательна',
@@ -283,7 +260,10 @@ export default {
     passwordResetNotAllowedWithPendingInvitation: `Сброс пароля не разрешен: пользователь был приглашен в опрос, но приглашение еще не принято`,
     twoFactorTokenRequired: 'Код подтверждения обязателен',
   },
-
+  user2FADevice: {
+    nameDuplicate: 'Устройство с таким именем уже существует',
+    nameRequired: 'Требуется имя устройства',
+  },
   userAccessRequest: {
     countryRequired: 'Страна обязательна',
     emailRequired: '$t(validationErrors:user.emailRequired)',
@@ -301,7 +281,6 @@ export default {
     surveyNameAlreadyUsed: 'Обследование с названием {{surveyName}} уже существует: предложите другое название',
     registrationNotAvailable: 'Регистрация сейчас недоступна; повторите попытку позже',
   },
-
   userAccessRequestAccept: {
     accessRequestAlreadyProcessed: 'Запрос на доступ пользователя уже обработан',
     accessRequestNotFound: 'Запрос на доступ пользователя не найден',
@@ -317,22 +296,15 @@ export default {
     qualifierNameInvalid: 'Недопустимое имя квалификатора',
     qualifierNameRequired: 'Имя квалификатора обязательно',
   },
-
+  userInvite: {
+    messageContainsLinks: 'Приглашение не может содержать ссылки',
+    messageTooLong: 'Сообщение приглашения слишком длинное (максимум {{maxLength}} символов)',
+  },
   userPasswordChange: {
     oldPasswordRequired: 'Старый пароль обязателен',
     oldPasswordWrong: 'Старый пароль неверен',
     newPasswordRequired: 'Новый пароль обязателен',
     confirmPasswordRequired: 'Подтверждение пароля обязательно',
     confirmedPasswordNotMatching: 'Новый пароль и подтверждение пароля не совпадают',
-  },
-
-  userInvite: {
-    messageContainsLinks: 'Приглашение не может содержать ссылки',
-    messageTooLong: 'Сообщение приглашения слишком длинное (максимум {{maxLength}} символов)',
-  },
-
-  user2FADevice: {
-    nameDuplicate: 'Устройство с таким именем уже существует',
-    nameRequired: 'Требуется имя устройства',
   },
 }

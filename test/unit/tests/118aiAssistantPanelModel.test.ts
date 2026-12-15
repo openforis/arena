@@ -16,12 +16,12 @@ import {
 const createdAt = '2026-10-06T10:00:00.000Z'
 
 const labels: Record<string, string> = {
-  'aiAssistant.tools.nodeDef_get': 'Looked up {{name}}',
-  'aiAssistant.tools.docs_search': 'Searched the manual for "{{query}}"',
-  'aiAssistant.tools.view_getCurrent': 'Checked the current view',
-  'aiAssistant.tools.missingTexts_translate': 'Translated the texts missing in {{name}}',
-  'aiAssistant.tools.missingTexts_translateRunning': 'Translating the texts missing in {{name}}',
-  'aiAssistant.tools.default': 'Used a tool',
+  'aiAssistant:tools.nodeDef_get': 'Looked up {{name}}',
+  'aiAssistant:tools.docs_search': 'Searched the manual for "{{query}}"',
+  'aiAssistant:tools.view_getCurrent': 'Checked the current view',
+  'aiAssistant:tools.missingTexts_translate': 'Translated the texts missing in {{name}}',
+  'aiAssistant:tools.missingTexts_translateRunning': 'Translating the texts missing in {{name}}',
+  'aiAssistant:tools.default': 'Used a tool',
 }
 
 // like i18next: a missing key comes back unchanged

@@ -19,7 +19,7 @@ const HeaderLeft = () => {
   return (
     <button data-testid={TestId.entities.addBtn} className="btn btn-s" onClick={createVirtualEntity} type="button">
       <AppIcon name="add" size={14} className="icon-left" />
-      {i18n.t('chainView.entities.new')}
+      {i18n.t('analysis:chainView.entities.new')}
     </button>
   )
 }

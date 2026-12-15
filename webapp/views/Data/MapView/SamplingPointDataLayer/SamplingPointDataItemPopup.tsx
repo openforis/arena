@@ -19,11 +19,13 @@ import type { FlyToPointFunction } from '../common/useFlyToPoint'
 
 const generateContent = ({ i18n, itemCodes, locationPoint, elevation }) => {
   const levelCodesList = itemCodes
-    .map((code, index) => `* **${i18n.t('mapView.samplingPointItemPopup.levelCode', { level: index + 1 })}**: ${code}`)
+    .map(
+      (code, index) => `* **${i18n.t('map:mapView.samplingPointItemPopup.levelCode', { level: index + 1 })}**: ${code}`
+    )
     .join('\n')
   const locationSummary = LocationSummaryGenerator.generateSummary({ i18n, point: locationPoint, elevation })
 
-  return `**${i18n.t('mapView.samplingPointItemPopup.title')}**
+  return `**${i18n.t('map:mapView.samplingPointItemPopup.title')}**
 ${levelCodesList}
 ${locationSummary}`
 }
@@ -94,12 +96,12 @@ export const SamplingPointDataItemPopup = (props: SamplingPointDataItemPopupProp
       <div className="button-bar">
         <ButtonPrevious className="prev-btn" onClick={onClickPrevious} showLabel={false} />
         {recordUuid && (
-          <ButtonIconEdit label="mapView.editRecord" showLabel onClick={() => onRecordEditClick({ recordUuid })} />
+          <ButtonIconEdit label="map:mapView.editRecord" showLabel onClick={() => onRecordEditClick({ recordUuid })} />
         )}
         {canCreateRecord && !recordUuid && (
           <ButtonAdd
             className="new-record-btn"
-            label="mapView.createRecord"
+            label="map:mapView.createRecord"
             showLabel
             onClick={() => createRecordFromSamplingPointDataItem({ itemUuid, callback: onRecordCreate })}
           />
