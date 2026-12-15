@@ -158,7 +158,7 @@ __metadata:
   languageName: node
   linkType: hard
 
-"@aws-sdk/client-s3@npm:^3.1185.0, @aws-sdk/client-s3@npm:^3.1189.0":
+"@aws-sdk/client-s3@npm:^3.1189.0":
   version: 3.1189.0
   resolution: "@aws-sdk/client-s3@npm:3.1189.0"
   dependencies:
@@ -3946,7 +3946,7 @@ __metadata:
   languageName: node
   linkType: hard
 
-"@openforis/arena-core@npm:^3.2.9, @openforis/arena-core@npm:^3.3.1":
+"@openforis/arena-core@npm:^3.3.1":
   version: 3.3.1
   resolution: "@openforis/arena-core@npm:3.3.1"
   dependencies:
@@ -3968,13 +3968,13 @@ __metadata:
   languageName: node
   linkType: hard
 
-"@openforis/arena-server@npm:^3.2.1":
-  version: 3.2.1
-  resolution: "@openforis/arena-server@npm:3.2.1"
+"@openforis/arena-server@npm:^3.2.3":
+  version: 3.2.3
+  resolution: "@openforis/arena-server@npm:3.2.3"
   dependencies:
-    "@aws-sdk/client-s3": "npm:^3.1185.0"
+    "@aws-sdk/client-s3": "npm:^3.1189.0"
     "@godaddy/terminus": "npm:^4.12.1"
-    "@openforis/arena-core": "npm:^3.2.9"
+    "@openforis/arena-core": "npm:^3.3.1"
     bcryptjs: "npm:^3.0.3"
     compression: "npm:^1.8.2"
     cookie-parser: "npm:^1.4.7"
@@ -3983,7 +3983,7 @@ __metadata:
     docx: "npm:^9.16.2"
     express: "npm:^5.3.0"
     express-fileupload: "npm:^1.6.0"
-    express-rate-limit: "npm:^8.7.5"
+    express-rate-limit: "npm:^8.7.6"
     image-size: "npm:^2.3.0"
     jsonwebtoken: "npm:^9.0.3"
     jszip: "npm:^3.10.2"
@@ -3997,7 +3997,7 @@ __metadata:
     pdfkit: "npm:^0.21.0"
     pg-promise: "npm:^12.9.0"
     socket.io: "npm:^4.8.4"
-  checksum: 10c0/65696b6301a7935040c8754622ec9d3a15edc102e4bb2e0c0b03a970a918d4d38626077532d9780553534c59172440e234ac6bcf28f8bb62d9cf2a9198c4c5f1
+  checksum: 10c0/36de3834c8de01ec772135217a41165c12fea4bf703480a3c252a68b1ea04341699a41eed6cdc3959646776303f0aba85f81cdc8c8dfb49025b11a86ec24f333
   languageName: node
   linkType: hard
 
@@ -10321,7 +10321,7 @@ __metadata:
   languageName: node
   linkType: hard
 
-"express-rate-limit@npm:^8.7.5, express-rate-limit@npm:^8.7.6":
+"express-rate-limit@npm:^8.7.6":
   version: 8.7.6
   resolution: "express-rate-limit@npm:8.7.6"
   dependencies:
@@ -14941,7 +14941,7 @@ __metadata:
     "@mui/x-tree-view": "npm:^9.19.0"
     "@ngageoint/geopackage": "npm:^4.2.10"
     "@openforis/arena-core": "npm:^3.3.1"
-    "@openforis/arena-server": "npm:^3.2.1"
+    "@openforis/arena-server": "npm:^3.2.3"
     "@playwright/test": "npm:1.66.0"
     "@pmmmwh/react-refresh-webpack-plugin": "npm:^0.6.3"
     "@react-leaflet/core": "npm:3.0.0"
