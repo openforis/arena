@@ -17,7 +17,21 @@ describe('nodeRepository.updateNode', () => {
 
     const query = queries[0].replaceAll(/\s+/g, ' ')
     expect(query).toContain(
-      `meta = (meta - array['hCode','defaultValueApplied','h']::text[]) || '{"qualifierValueApplied":true}'::jsonb`
+      `meta = (meta - array['h','hCode','defaultValueApplied','dV','qualifierValueApplied']::text[]) || '{"qV":true}'::jsonb`
+    )
+  })
+
+  it('stores an emptied dictionary by deleting both its legacy and its short key', async () => {
+    const queries: string[] = []
+    const client: any = {
+      query: async (query: string, params: unknown[]) => queries.push(pgp.as.format(query, params)),
+    }
+
+    const meta = { childApplicability: {}, cVis: { 'def-uuid': true } }
+    await updateNode({ surveyId: 1, nodeUuid: 'node-uuid', value: 'a', meta, draft: false, reloadNode: false }, client)
+
+    expect(queries[0].replaceAll(/\s+/g, ' ')).toContain(
+      `meta = (meta - array['h','childApplicability','cA','cVis','cV']::text[]) || '{}'::jsonb`
     )
   })
 

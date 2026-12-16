@@ -194,6 +194,15 @@ export const fetchNodeDefsBySurveyId = (
     client as Parameters<typeof NodeDefRepositoryServer.getNodeDefsBySurveyId>[1]
   )
 
+/**
+ * Fetches the ids (as strings) and the uuids of all the node definitions of the survey.
+ */
+export const fetchNodeDefIdsAndUuids = (
+  { surveyId }: { surveyId: number },
+  client: DbClient = DB
+): Promise<{ id: string; uuid: string }[]> =>
+  client.map(`SELECT id::text AS id, uuid::text AS uuid FROM ${getSchemaSurvey(surveyId)}.node_def`, [], (row) => row)
+
 export const fetchRootNodeDef = (surveyId: number, draft: boolean, client: DbClient = DB) =>
   client.one(
     `SELECT ${nodeDefSelectFields}
