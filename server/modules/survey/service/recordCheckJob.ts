@@ -478,7 +478,7 @@ export default class RecordCheckJob extends Job {
 
   async nodesBatchInsertHandler(nodesArray, tx) {
     const { user, surveyId } = this
-    await RecordManager.insertNodesInBulk({ user, surveyId, nodesArray }, tx)
+    await RecordManager.insertNodesInBatch({ user, surveyId, nodes: nodesArray }, tx)
   }
 
   async nodesBatchUpdateHandler(nodesArray, tx) {

@@ -40,7 +40,7 @@ import * as RecordUpdateManager from './_recordManager/recordUpdateManager'
 // ==== CREATE
 
 export { insertRecord, createRecordFromSamplingPointDataItem } from './_recordManager/recordCreationManager'
-export { insertNodesInBatch, insertNodesInBulk } from './_recordManager/nodeCreationManager'
+export { insertNodesInBatch } from './_recordManager/nodeCreationManager'
 
 export const { insertNode } = RecordUpdateManager
 export const { generateRdbUpates, persistNodesToRDB } = NodeRdbManager

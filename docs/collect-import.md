@@ -166,7 +166,7 @@ survives renames done in Arena after the import.
      (unknown ones become empty values), coordinate SRS `EPSG:xxxx` becomes `xxxx`, file contents are stored as survey
      files
    - single node defs missing in the Collect record still get an (empty) node
-4. Applicability is evaluated for the whole record, then all nodes are bulk-inserted (`RecordManager.insertNodesInBulk`,
+4. Applicability is evaluated for the whole record, then all nodes are bulk-inserted (`RecordManager.insertNodesInBatch`,
    batches of 2500). `onStart` runs `SET CONSTRAINTS ALL DEFERRED`, which applies to the rest of the shared
    transaction.
 
