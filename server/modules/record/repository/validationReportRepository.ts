@@ -10,6 +10,7 @@ import { DbOrder } from '@server/db'
 import { db, DbClient } from '@server/db/db'
 import * as DbUtils from '@server/db/dbUtils'
 
+import * as NodeRepository from './nodeRepository'
 import { buildQualifierFiltersSqlConditions, type RecordAccessFilters } from './qualifierFiltersSqlConditions'
 
 const { prefixValidationFieldChildrenCount: prefixChildrenCount } = RecordValidation
@@ -120,7 +121,7 @@ const query = ({
   const rootDataClause = getRootDataClause({ surveyRdbSchema, rootDataViewName, rootDataConditions })
   const filterByAttributeDefsClause = getSelectionFilterClause({
     values: attributeDefUuids,
-    clause: 'AND n.node_def_uuid IN ($/attributeDefUuids:csv/)',
+    clause: `AND ${NodeRepository.getNodeDefIdInUuidsCondition({ schema: surveySchema, uuidsParam: '$/attributeDefUuids:csv/' })}`,
   })
   const filterByMessageTypesClause = getSelectionFilterClause({
     values: messageTypeKeys,
@@ -193,7 +194,7 @@ const query = ({
       r.cycle = $/cycle/
       AND NOT r.preview
       -- exclude analysis variables
-      AND n.node_def_uuid NOT IN (SELECT uuid FROM ${surveySchema}.node_def WHERE analysis IS TRUE)
+      AND n.node_def_id NOT IN (SELECT id FROM ${surveySchema}.node_def WHERE analysis IS TRUE)
       ${recordUuid ? 'AND r.uuid = $/recordUuid/' : ''}
       ${ownerUuid ? 'AND r.owner_uuid = $/ownerUuid/' : ''}
       ${rootDataClause}

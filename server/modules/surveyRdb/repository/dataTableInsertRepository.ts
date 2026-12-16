@@ -53,7 +53,7 @@ const getSelectQuery = ({
     })
 
   const nodesSelect = `${getNodeSelectQuery({ nodeDefs: [nodeDef], ancestorDef: nodeDefAncestorMultipleEntity })}
-    WHERE n.node_def_uuid = $/nodeDefUuid/
+    WHERE ${NodeRepository.getNodeDefIdInUuidsCondition({ schema: Schemata.getSchemaSurvey(surveyId), uuidsParam: '$/nodeDefUuid/' })}
     ORDER BY n.id`
 
   if (NodeDef.isAttribute(nodeDef)) {
@@ -65,7 +65,7 @@ const getSelectQuery = ({
   const childrenNodesSelect =
     nodeDefColumnsUuids.length > 0
       ? `${getNodeSelectQuery({ nodeDefs: nodeDefColumns, ancestorDef: nodeDefContext })}
-        WHERE n.node_def_uuid IN ($/nodeDefColumnsUuids:csv/)`
+        WHERE ${NodeRepository.getNodeDefIdInUuidsCondition({ schema: Schemata.getSchemaSurvey(surveyId), uuidsParam: '$/nodeDefColumnsUuids:csv/' })}`
       : `${getNodeSelectQuery({ nodeDefs: [], ancestorDef: null })} WHERE FALSE`
 
   // join node table with node table itself to get children attribute values

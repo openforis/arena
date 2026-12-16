@@ -235,10 +235,17 @@ in two releases, and each one can be rolled back to the previous one:
 
 **Phase A (release N): expand**
 
-- arena-server survey migration: `ADD COLUMN node_def_id bigint` (nullable), foreign key to `node_def (id) ON DELETE CASCADE` (`NOT VALID`, validated after the fill), index on `node_def_id`.
-- A `BEFORE INSERT OR UPDATE` trigger sets `node_def_id` from `node_def_uuid` when it is null (and the reverse): rows written by the previous version after a rollback, or by any write path not converted yet, stay consistent.
-- Fill the existing rows in batches (arena survey data migration step, by `id` ranges, committing every batch) rather than in one `UPDATE`: the table grows (dead rows) until the `VACUUM FULL` of phase B; check that the disk has room for it.
-- The node repository and all the SQL in the table below switch to `node_def_id`; writes set both columns.
+- arena-server survey migration (`20261215100000-alter-table-node-add-node-def-id`, openforis/arena-server#253):
+  `ADD COLUMN node_def_id bigint`, filled from `node_def` with one `UPDATE`, then `NOT NULL`, foreign key to
+  `node_def (id) ON DELETE CASCADE` and index on `node_def_id`.
+- The fill runs in the migration, not in batches in arena: survey schemas are migrated one by one by
+  `AllSurveysDataMigrationJob` (the survey is blocked meanwhile), and the 3.1.3 `VACUUM FULL` of part 1 runs right
+  after, so the dead rows of the fill are returned at once and the extra disk needed is one `node` table at a time.
+- A `BEFORE INSERT` trigger (`WHEN node_def_id IS NULL`) sets it from `node_def_uuid`: rows inserted by the previous
+  version after a rollback stay consistent. No update path changes the node def of a node, so no `UPDATE` trigger.
+- The node repository writes both columns (`node_def_id` from the node def ids cache of part 1; null, filled by the
+  trigger, if the node def is not found) and filters by `node_def_id`; `node_def_id` is not read into the nodes.
+- Phase A makes the table **bigger** (8-byte column and its index): the saving comes with phase B.
 - Rollback to N-1: nothing to do, `node_def_uuid` is still complete.
 
 **Phase B (release N+1 or later, once N is stable): contract**
@@ -273,16 +280,16 @@ the same, on the new index.
 
 ### Steps
 
-- [ ] 2.1 arena-server: phase A survey migration (column, `NOT VALID` foreign key, index, trigger); release arena-server.
-- [ ] 2.2 arena: data migration step filling `node_def_id` in batches, validating the foreign key, recreating the RDB views.
-- [ ] 2.3 arena: node repository and the SQL above on `node_def_id`; writes set both columns.
+- [x] 2.1 arena-server: phase A survey migration (column filled, foreign key, index, trigger): openforis/arena-server#253; release arena-server and bump it in arena.
+- [x] 2.2 ~~arena: data migration step filling `node_def_id` in batches~~: done by the 2.1 migration; the RDB views and the output columns (`node_def_uuid` in the views, `massiveUpdateNodes`, `json_object_agg` keys, validation report output) stay on `node_def_uuid` until phase B.
+- [x] 2.3 arena: node repository writes both columns; filters on `node_def_id` in the node repository (file nodes, child nodes, deletes, hCode repair), validation report, data view duplicates check, data tables insert.
 - [ ] 2.4 Tests (below); release N.
 - [ ] 2.5 arena-server: phase B survey migration (table rebuild, trigger and `node_def_uuid` dropped, down migration); arena: remove the `node_def_uuid` writes; release N+1.
 
 ### Tests
 
-- [ ] Integration: insert, update, delete nodes; the raw rows have `node_def_id`, the fetched nodes `nodeDefUuid`.
-- [ ] Integration: a row inserted with only `node_def_uuid` (previous version) gets `node_def_id` from the trigger, and the reverse.
+- [x] Integration: insert, update, delete nodes; the raw rows have `node_def_id`, the fetched nodes `nodeDefUuid` (`076nodeMetaNodeDefIdsTest`; the whole suite runs on the new column).
+- [x] arena-server test: a row inserted with only `node_def_uuid` (previous version) gets `node_def_id` from the trigger; deleting a node def cascades.
 - [ ] Integration: survey backup export then import into a new survey, and survey clone: same records, node def ids of the target survey.
 - [ ] Integration: RDB data tables and views, data explorer queries, validation report, activity log keys, files of deleted nodes: same results before and after (the existing integration and e2e suites cover most of them).
 - [ ] Integration: R analysis results written back (`massiveUpdateNodes`).
