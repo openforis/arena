@@ -142,7 +142,7 @@ export const insertSurvey = async (
   } = params
 
   // Insert survey row on its own (not wrapped in a held-open transaction): DBMigrator.migrateSurveySchema
-  // below opens its own separate db connections (CREATE SCHEMA + db-migrate), so if it ran inside an open
+  // below opens its own separate db connections (CREATE SCHEMA + migrations), so if it ran inside an open
   // transaction here, that transaction's connection would sit idle while a second connection is acquired
   // from the same pool. Under concurrent survey creation this starves the pool (no connectionTimeoutMillis
   // is configured) and can hang the whole server, since every other request also needs a pool connection.

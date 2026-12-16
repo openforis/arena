@@ -173,6 +173,30 @@ describe('Node meta dictionaries stored by node def id', () => {
     expect(await NodeRepository.migrateNodeMetaToStoredKeys({ surveyId })).toBe(0)
   })
 
+  test('stores the node def id of the nodes, without exposing it when reading them', async () => {
+    const { recordUuid, rootNodeUuid } = await insertRecordWithRootNode({})
+    const schema = Schemata.getSchemaSurvey(surveyId)
+    const rootDefUuid = NodeDef.getUuid(Survey.getNodeDefRoot(survey))
+    const rootDefId = await db.one(
+      `SELECT id::text AS id FROM ${schema}.node_def WHERE uuid = $1`,
+      [rootDefUuid],
+      A.prop('id')
+    )
+
+    expect(
+      await db.one(`SELECT node_def_id::text AS id FROM ${schema}.node WHERE uuid = $1`, [rootNodeUuid], A.prop('id'))
+    ).toBe(rootDefId)
+
+    const rootNode = await fetchRootNode(recordUuid)
+    expect(Node.getNodeDefUuid(rootNode)).toBe(rootDefUuid)
+    expect(rootNode).not.toHaveProperty('nodeDefId')
+    expect(rootNode).not.toHaveProperty('node_def_id')
+
+    // filters by node def uuid use node_def_id
+    await NodeRepository.deleteNodesByNodeDefUuids(surveyId, [rootDefUuid])
+    expect(await db.oneOrNone(`SELECT 1 FROM ${schema}.node WHERE uuid = $1`, [rootNodeUuid])).toBeNull()
+  })
+
   test('down script restores the legacy dictionaries (indexed by node def uuid) and flags', async () => {
     const { recordUuid, rootNodeUuid } = await insertRecordWithRootNode({
       childApplicability: { [notesDefUuid]: false },
