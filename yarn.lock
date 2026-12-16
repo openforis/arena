@@ -3968,9 +3968,9 @@ __metadata:
   languageName: node
   linkType: hard
 
-"@openforis/arena-server@npm:^3.2.3":
-  version: 3.2.3
-  resolution: "@openforis/arena-server@npm:3.2.3"
+"@openforis/arena-server@npm:^3.2.4":
+  version: 3.2.4
+  resolution: "@openforis/arena-server@npm:3.2.4"
   dependencies:
     "@aws-sdk/client-s3": "npm:^3.1189.0"
     "@godaddy/terminus": "npm:^4.12.1"
@@ -3978,8 +3978,6 @@ __metadata:
     bcryptjs: "npm:^3.0.3"
     compression: "npm:^1.8.2"
     cookie-parser: "npm:^1.4.7"
-    db-migrate: "npm:^1.9.0"
-    db-migrate-pg: "npm:^1.7.1"
     docx: "npm:^9.16.2"
     express: "npm:^5.3.0"
     express-fileupload: "npm:^1.6.0"
@@ -3997,7 +3995,7 @@ __metadata:
     pdfkit: "npm:^0.21.0"
     pg-promise: "npm:^12.9.0"
     socket.io: "npm:^4.8.4"
-  checksum: 10c0/36de3834c8de01ec772135217a41165c12fea4bf703480a3c252a68b1ea04341699a41eed6cdc3959646776303f0aba85f81cdc8c8dfb49025b11a86ec24f333
+  checksum: 10c0/c554f718c98007a09fc041b9889503f5175d40acee39fddc8a851eaf6a3a0973d250b95fb203c66719a1cb5fb6cebfa81bf3bcddb4f106e1a1eb5bc061cba70f
   languageName: node
   linkType: hard
 
@@ -7356,7 +7354,7 @@ __metadata:
   languageName: node
   linkType: hard
 
-"bluebird@npm:^3.1.1, bluebird@npm:^3.7.2, bluebird@npm:~3.7.2":
+"bluebird@npm:~3.7.2":
   version: 3.7.2
   resolution: "bluebird@npm:3.7.2"
   checksum: 10c0/680de03adc54ff925eaa6c7bb9a47a0690e8b5de60f4792604aae8ed618c65e6b63a7893b57ca924beaf53eee69c5af4f8314148c08124c550fe1df1add897d2
@@ -8944,54 +8942,6 @@ __metadata:
   languageName: node
   linkType: hard
 
-"db-migrate-base@npm:^2.5.0":
-  version: 2.5.1
-  resolution: "db-migrate-base@npm:2.5.1"
-  dependencies:
-    bluebird: "npm:^3.1.1"
-  checksum: 10c0/e2c19a7b52615cb806d8579441ac823a14b5e01383979977bc079ba1f5f8698024787fd90d6b87af9162d51c523b0d2ef2407754dc854210cacbbb0a73e30f2a
-  languageName: node
-  linkType: hard
-
-"db-migrate-pg@npm:^1.7.1":
-  version: 1.7.1
-  resolution: "db-migrate-pg@npm:1.7.1"
-  dependencies:
-    bluebird: "npm:^3.1.1"
-    db-migrate-base: "npm:^2.5.0"
-    pg: "npm:^8.11.2"
-    semver: "npm:^7.5.4"
-  checksum: 10c0/180e4e5a7d1c21232180e4cfb23497dda5762004b51cec20ee66c5ebd1e9ee1793674391f00db2fb76884aa2d83e4b22a4d5094cd7c87cd8106ef73e2c350703
-  languageName: node
-  linkType: hard
-
-"db-migrate-shared@npm:^1.2.0":
-  version: 1.2.1
-  resolution: "db-migrate-shared@npm:1.2.1"
-  checksum: 10c0/1cc06ac93f3f8223d7b18d2349f341d72433f590bf4fbfbfe6cc2a911dac67a25c6d1014ee812377eae5c0adbb2ef293ab2b079c3d0449f6e6d1039506835c82
-  languageName: node
-  linkType: hard
-
-"db-migrate@npm:^1.9.0":
-  version: 1.9.0
-  resolution: "db-migrate@npm:1.9.0"
-  dependencies:
-    bluebird: "npm:^3.7.2"
-    db-migrate-shared: "npm:^1.2.0"
-    deep-extend: "npm:^0.6.0"
-    dotenv: "npm:^16.3.1"
-    final-fs: "npm:^1.6.0"
-    inflection: "npm:^1.10.0"
-    parse-database-url: "npm:~0.3.0"
-    rc: "npm:^1.2.8"
-    resolve: "npm:^1.19.0"
-    yargs: "npm:^17.5.1"
-  bin:
-    db-migrate: bin/db-migrate
-  checksum: 10c0/77c6b3d857043bcd2f5af5068dfdaa42481779033bfa017aa4d59d10b49c584e4975c70b94c09ccb9ec291abb6762a6e3e89b662c4840a63bf96669e214bff2d
-  languageName: node
-  linkType: hard
-
 "debounce@npm:^1.0.0":
   version: 1.2.1
   resolution: "debounce@npm:1.2.1"
@@ -9050,13 +9000,6 @@ __metadata:
     babel-plugin-macros:
       optional: true
   checksum: 10c0/acaff07cac355b93f17b1b17ebbb84d3cc55af6ab4b7814c3f505e061903e168bc6bf9ddce331552d64dee1525f0b4c549c9ade46aebfac6f69caaed74e90751
-  languageName: node
-  linkType: hard
-
-"deep-extend@npm:^0.6.0":
-  version: 0.6.0
-  resolution: "deep-extend@npm:0.6.0"
-  checksum: 10c0/1c6b0abcdb901e13a44c7d699116d3d4279fdb261983122a3783e7273844d5f2537dc2e1c454a23fcf645917f93fbf8d07101c1d03c015a87faa662755212566
   languageName: node
   linkType: hard
 
@@ -9358,13 +9301,6 @@ __metadata:
   version: 1.0.1
   resolution: "dot-parts@npm:1.0.1"
   checksum: 10c0/233736e348ef6f99861c0a9518cd7cd39859871d2f3e197dfa27ff2a54c210d47cca9ca6004166f7604d366d377cac5997b0aa581574bf7c72f5279fe70dd967
-  languageName: node
-  linkType: hard
-
-"dotenv@npm:^16.3.1":
-  version: 16.6.1
-  resolution: "dotenv@npm:16.6.1"
-  checksum: 10c0/15ce56608326ea0d1d9414a5c8ee6dcf0fffc79d2c16422b4ac2268e7e2d76ff5a572d37ffe747c377de12005f14b3cc22361e79fc7f1061cce81f77d2c973dc
   languageName: node
   linkType: hard
 
@@ -10628,16 +10564,6 @@ __metadata:
   dependencies:
     to-regex-range: "npm:^5.0.1"
   checksum: 10c0/b75b691bbe065472f38824f694c2f7449d7f5004aa950426a2c28f0306c60db9b880c0b0e4ed819997ffb882d1da02cfcfc819bddc94d71627f5269682edf018
-  languageName: node
-  linkType: hard
-
-"final-fs@npm:^1.6.0":
-  version: 1.6.1
-  resolution: "final-fs@npm:1.6.1"
-  dependencies:
-    node-fs: "npm:~0.1.5"
-    when: "npm:~2.0.1"
-  checksum: 10c0/497538fca2287711b5423af3ecaf71678de6a4cffc80ba35c285a53a7277f001ba00f9b3edb88fdc099a61f71c9b4c78b85a4f044b15b26eff6e50c164c3aab0
   languageName: node
   linkType: hard
 
@@ -11952,13 +11878,6 @@ __metadata:
   languageName: node
   linkType: hard
 
-"inflection@npm:^1.10.0":
-  version: 1.13.4
-  resolution: "inflection@npm:1.13.4"
-  checksum: 10c0/4c579b9ca0079d3f1ae5bca106f009553db3178e5ca46ff6872b270c07fa0a826787be6c50367a2186a578bc9a321d3071fcb5d8ca6d0c63eb8ecbb34f4fdee2
-  languageName: node
-  linkType: hard
-
 "inherits@npm:2.0.3":
   version: 2.0.3
   resolution: "inherits@npm:2.0.3"
@@ -11970,13 +11889,6 @@ __metadata:
   version: 2.0.4
   resolution: "inherits@npm:2.0.4"
   checksum: 10c0/4e531f648b29039fb7426fb94075e6545faa1eb9fe83c29f0b6d9e7263aceb4289d2d4557db0d428188eeb449cc7c5e77b0a0b2c4e248ff2a65933a0dee49ef2
-  languageName: node
-  linkType: hard
-
-"ini@npm:~1.3.0":
-  version: 1.3.8
-  resolution: "ini@npm:1.3.8"
-  checksum: 10c0/ec93838d2328b619532e4f1ff05df7909760b6f66d9c9e2ded11e5c1897d6f2f9980c54dd638f88654b00919ce31e827040631eab0a3969e4d1abefa0719516a
   languageName: node
   linkType: hard
 
@@ -14305,13 +14217,6 @@ __metadata:
   languageName: node
   linkType: hard
 
-"mongodb-uri@npm:>= 0.9.7":
-  version: 0.9.7
-  resolution: "mongodb-uri@npm:0.9.7"
-  checksum: 10c0/07b10d391b4046b67f804524e07dd6d9163918e36ba39384be3af9e355d8062ad30d406030fe13e6347d4db114e3e4ebfad29fb09ad7cf02024ef3664fbe5b33
-  languageName: node
-  linkType: hard
-
 "morgan@npm:^1.12.1":
   version: 1.12.1
   resolution: "morgan@npm:1.12.1"
@@ -14584,14 +14489,6 @@ __metadata:
     fetch-blob: "npm:^3.1.4"
     formdata-polyfill: "npm:^4.0.10"
   checksum: 10c0/f3d5e56190562221398c9f5750198b34cf6113aa304e34ee97c94fd300ec578b25b2c2906edba922050fce983338fde0d5d34fcb0fc3336ade5bd0e429ad7538
-  languageName: node
-  linkType: hard
-
-"node-fs@npm:~0.1.5":
-  version: 0.1.7
-  resolution: "node-fs@npm:0.1.7"
-  checksum: 10c0/3cc068c41856bc0d2c77fffa8c7ee0809801aaf1434ad6473bb148d54a5c511677f282b5f1d251d0d5379b46bb48b00cf7abbe6fd1c09cd28ee186fe49726ec5
-  conditions: (os=linux | os=darwin | os=freebsd | os=win32 | os=smartos | os=sunos)
   languageName: node
   linkType: hard
 
@@ -14941,7 +14838,7 @@ __metadata:
     "@mui/x-tree-view": "npm:^9.19.0"
     "@ngageoint/geopackage": "npm:^4.2.10"
     "@openforis/arena-core": "npm:^3.3.1"
-    "@openforis/arena-server": "npm:^3.2.3"
+    "@openforis/arena-server": "npm:^3.2.4"
     "@playwright/test": "npm:1.66.0"
     "@pmmmwh/react-refresh-webpack-plugin": "npm:^0.6.3"
     "@react-leaflet/core": "npm:3.0.0"
@@ -15287,15 +15184,6 @@ __metadata:
   languageName: node
   linkType: hard
 
-"parse-database-url@npm:~0.3.0":
-  version: 0.3.0
-  resolution: "parse-database-url@npm:0.3.0"
-  dependencies:
-    mongodb-uri: "npm:>= 0.9.7"
-  checksum: 10c0/f78d29c5fa59383508accb4007d25de5467fc66a7b2dbcd6bacac57c0dfeacd8c9cd1d42e9656809cff3b5cc170a44bf47fb0a89ce66200770f6ffd6cd8212e7
-  languageName: node
-  linkType: hard
-
 "parse-headers@npm:^2.0.2":
   version: 2.0.6
   resolution: "parse-headers@npm:2.0.6"
@@ -15621,7 +15509,7 @@ __metadata:
   languageName: node
   linkType: hard
 
-"pg@npm:8.23.1, pg@npm:^8.11.2, pg@npm:^8.23.1":
+"pg@npm:8.23.1, pg@npm:^8.23.1":
   version: 8.23.1
   resolution: "pg@npm:8.23.1"
   dependencies:
@@ -16624,20 +16512,6 @@ __metadata:
   dependencies:
     quickselect: "npm:^2.0.0"
   checksum: 10c0/55311586c30cdedaa2220de6f1da45fe1fa806263afbf7b6f4c0078983830c2abc7771187896d68bfc9078cb279079fb4c84971831da4b74384aab2c2c417758
-  languageName: node
-  linkType: hard
-
-"rc@npm:^1.2.8":
-  version: 1.2.8
-  resolution: "rc@npm:1.2.8"
-  dependencies:
-    deep-extend: "npm:^0.6.0"
-    ini: "npm:~1.3.0"
-    minimist: "npm:^1.2.0"
-    strip-json-comments: "npm:~2.0.1"
-  bin:
-    rc: ./cli.js
-  checksum: 10c0/24a07653150f0d9ac7168e52943cc3cb4b7a22c0e43c7dff3219977c2fdca5a2760a304a029c20811a0e79d351f57d46c9bde216193a0f73978496afc2b85b15
   languageName: node
   linkType: hard
 
@@ -18531,13 +18405,6 @@ __metadata:
   languageName: node
   linkType: hard
 
-"strip-json-comments@npm:~2.0.1":
-  version: 2.0.1
-  resolution: "strip-json-comments@npm:2.0.1"
-  checksum: 10c0/b509231cbdee45064ff4f9fd73609e2bcc4e84a4d508e9dd0f31f70356473fde18abfb5838c17d56fb236f5a06b102ef115438de0600b749e818a35fbbc48c43
-  languageName: node
-  linkType: hard
-
 "style-loader@npm:^4.0.0":
   version: 4.0.0
   resolution: "style-loader@npm:4.0.0"
@@ -19913,13 +19780,6 @@ __metadata:
   languageName: node
   linkType: hard
 
-"when@npm:~2.0.1":
-  version: 2.0.1
-  resolution: "when@npm:2.0.1"
-  checksum: 10c0/4b10d00cd5e014aa6cdf5514e20994370d80192ed34758ca8af22c85f48c8584c0f4f99ffa5428975081070f827c4157266e5df9e549f13f792a728c54f41cc4
-  languageName: node
-  linkType: hard
-
 "which-boxed-primitive@npm:^1.1.0, which-boxed-primitive@npm:^1.1.1":
   version: 1.1.1
   resolution: "which-boxed-primitive@npm:1.1.1"
@@ -20293,7 +20153,7 @@ __metadata:
   languageName: node
   linkType: hard
 
-"yargs@npm:^17.5.1, yargs@npm:^17.7.2":
+"yargs@npm:^17.7.2":
   version: 17.7.3
   resolution: "yargs@npm:17.7.3"
   dependencies:
