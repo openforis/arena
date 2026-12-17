@@ -11,7 +11,6 @@ import { infoKeys, keys } from './_record/recordKeys'
 import { RecordNodesUpdater } from './_record/recordNodesUpdater'
 import * as RecordReader from './_record/recordReader'
 import * as RecordUpdater from './_record/recordUpdater'
-import { RecordUserDependentStateUpdater } from './_record/recordUserDependentStateUpdater'
 import * as RecordStep from './recordStep'
 import type { RecordKeyValue } from './recordSummary'
 
@@ -128,7 +127,6 @@ export const {
   deleteNodesInEntityByNodeDefUuid,
 } = RecordNodesUpdater
 export { replaceUpdatedNodes, mergeRecords } from './_record/recordsCombiner'
-export const { recomputeUserDependentNodeState } = RecordUserDependentStateUpdater
 export const assocOwnerUuid =
   (ownerUuid: string): RecordUpdater =>
   (record) =>
