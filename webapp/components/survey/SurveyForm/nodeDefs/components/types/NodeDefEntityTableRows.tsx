@@ -3,14 +3,12 @@ import classNames from 'classnames'
 import { useSelector } from 'react-redux'
 
 import * as A from '@core/arena'
-import { debounce } from '@core/functionsDefer'
 import * as Node from '@core/record/node'
 import * as NodeDef from '@core/survey/nodeDef'
 import * as NodeDefLayout from '@core/survey/nodeDefLayout'
 import * as Survey from '@core/survey/survey'
 import { SurveyState, useSurveyPreferredLang } from '@webapp/store/survey'
 import { RecordState } from '@webapp/store/ui/record'
-import { elementOffset } from '@webapp/utils/domUtils'
 import { TestId } from '@webapp/utils/testId'
 
 import NodeDefEntityTableRow from './NodeDefEntityTableRow'
@@ -86,13 +84,6 @@ const NodeDefEntityTableRows = (props: NodeDefEntityTableRowsProps) => {
   const tableRowsHeaderRef = useRef(null)
   const tableDataRowsRef = useRef(null)
 
-  const [gridSize, setGridSize] = useState({
-    width: 0,
-    height: 0,
-    top: 0,
-    left: 0,
-  })
-
   const headerRowRendered = edit || !A.isEmpty(nodes)
   const { columnHeaderHeight, resizableCellHeight } = useColumnHeaderHeight({
     headerRef: tableRowsHeaderRef,
@@ -102,56 +93,18 @@ const NodeDefEntityTableRows = (props: NodeDefEntityTableRowsProps) => {
   const onScrollTableDataRows = () => {
     const headerEl = tableRowsHeaderRef.current
     const rowsEl = tableDataRowsRef.current
-
-    const onScroll = () => {
-      const { scrollLeft, scrollTop } = rowsEl
-      if (scrollLeft !== gridSize.left || scrollTop !== gridSize.top) {
-        setGridSize((gridSizePrev) => ({
-          ...gridSizePrev,
-          left: scrollLeft,
-          top: scrollTop,
-        }))
-      }
-    }
-
-    debounce(onScroll, 'scroll-table-data-rows', 100)()
-
     if (!headerEl || !rowsEl) return
 
     // adjust header row position
     headerEl.style.left = `${-rowsEl.scrollLeft}px`
   }
 
-  // NodeDef update effect entry mode
+  // Reset scrolls when the entity changes (entry mode)
   useEffect(() => {
     if (edit) return
-    // Reset scrolls and set grid size
-    const tableDataRowsRefEl = tableDataRowsRef.current
-    tableDataRowsRefEl.scrollLeft = 0
-    tableDataRowsRefEl.scrollTop = 0
-
-    const updateGridSize = () => {
-      const { height, width } = elementOffset(tableDataRowsRef.current)
-
-      setGridSize((gridSizePrev) => ({
-        ...gridSizePrev,
-        width,
-        height,
-      }))
-    }
-
-    updateGridSize()
-
-    // Add resize event listener
-    const onWindowResize = () => {
-      debounce(updateGridSize, 'upgrade-grid-size', 200)()
-    }
-
-    window.addEventListener('resize', onWindowResize)
-
-    return () => {
-      window.removeEventListener('resize', onWindowResize)
-    }
+    const tableDataRowsEl = tableDataRowsRef.current
+    tableDataRowsEl.scrollLeft = 0
+    tableDataRowsEl.scrollTop = 0
   }, [edit, nodeDefUuid])
 
   const createRow = ({ renderType, node = null, key = undefined, canDelete = true, index = undefined, ref = null }) => {
@@ -171,7 +124,6 @@ const NodeDefEntityTableRows = (props: NodeDefEntityTableRowsProps) => {
         columnHeaderHeight={resizableCellHeight}
         edit={edit}
         entry={entry}
-        gridSize={gridSize}
         i={index}
         node={node}
         nodeDef={nodeDef}
@@ -213,17 +165,15 @@ const NodeDefEntityTableRows = (props: NodeDefEntityTableRowsProps) => {
           onScroll={onScrollTableDataRows}
         >
           <div className="survey-form__node-def-entity-table-data-rows">
-            {gridSize.height > 0 &&
-              gridSize.width > 0 &&
-              sortedNodes.map((node, index) =>
-                createRow({
-                  renderType: NodeDefLayout.renderType.tableBody,
-                  node,
-                  key: `entity-table-row-${Node.getUuid(node)}`,
-                  canDelete: canDeleteNode,
-                  index,
-                })
-              )}
+            {sortedNodes.map((node, index) =>
+              createRow({
+                renderType: NodeDefLayout.renderType.tableBody,
+                node,
+                key: `entity-table-row-${Node.getUuid(node)}`,
+                canDelete: canDeleteNode,
+                index,
+              })
+            )}
           </div>
         </div>
       )}
