@@ -79,7 +79,9 @@ sequenceDiagram
 (`checkIn.js`). `RecordService.checkIn`:
 
 1. loads the record with `RecordManager.fetchRecordAndNodesByUuid`, passing the user so that
-   user-dependent applicability is recomputed in memory for the current viewer (not persisted);
+   the applicability, visibility, editability and default values depending on the user (`userProp`, `userEmail`...)
+   are recomputed in memory for the current viewer (arena-core `RecordUpdater.updateUserDependents`, not persisted;
+   Arena Mobile does the same when it opens a record);
 2. associates the request's socket with the record (`record_socket_association` table, see below);
 3. marks the record read-only if it doesn't match the qualifiers of the user's group (records of other
    groups the user may only read);

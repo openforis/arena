@@ -5,6 +5,7 @@ import {
   type ArenaSurvey,
   type ArenaUser,
   Authorizer,
+  RecordUpdater,
 } from '@openforis/arena-core'
 
 import * as ActivityLog from '@common/activityLog/activityLog'
@@ -263,7 +264,7 @@ const _fetchAndSetRecordOwner = async (
 // defs whose expressions depend on the given user (e.g. userProp), without persisting
 // anything: the DB keeps whatever was computed by the last editing user, and each fetch (for
 // a given user) recomputes it fresh in memory for that user. The pure recompute algorithm
-// lives in core (Record.recomputeUserDependentNodeState) - this only handles the DB-dependent
+// lives in arena-core (RecordUpdater.updateUserDependents) - this only handles the DB-dependent
 // parts: the cheap gate to skip survey-wide expression scanning, and loading node defs.
 const _recomputeUserDependentNodeState = async (
   { user, surveyId, draft, record }: { user: ArenaUser; surveyId: number; draft: boolean; record: ArenaRecord },
@@ -281,7 +282,7 @@ const _recomputeUserDependentNodeState = async (
     client
   )
 
-  return Record.recomputeUserDependentNodeState({ user, survey: surveyWithDefs, record })
+  return RecordUpdater.updateUserDependents({ user, survey: surveyWithDefs, record, sideEffect: true })
 }
 
 export const fetchRecordAndNodesByUuid = async (
