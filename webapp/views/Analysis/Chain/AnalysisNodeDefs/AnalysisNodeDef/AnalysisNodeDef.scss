@@ -100,7 +100,8 @@
 
 .analysis-node-def__area-based {
   .app-icon {
-    padding-left: 2rem;
+    // margin, not padding: with border-box sizing padding shrinks the icon
+    margin-left: 2rem;
   }
 }
 
