@@ -12,6 +12,8 @@ import { TestId } from '@webapp/utils/testId'
 import NodeDefSwitch from '../../NodeDefSwitch'
 import * as NodeDefUiProps from '../../nodeDefUIProps'
 
+const dataRowsWrapperClassName = 'survey-form__node-def-entity-table-data-rows-wrapper'
+
 type NodeDefEntityTableCellContentProps = {
   children: ReactNode
   fieldsLength: number
@@ -60,12 +62,6 @@ type NodeDefEntityTableCellProps = {
   nodeDef: ArenaAnyNodeDef
   parentNode?: ArenaRecordNode
   renderType: any
-  gridSize?: {
-    top?: number
-    left?: number
-    height?: number
-    width?: number
-  } // Coordinates of the grid size where it's contained
   windowed?: boolean // Used to load component only when visible in parent grid
   onDragStart: (...args: any[]) => any
   onDragOver: (...args: any[]) => any
@@ -79,7 +75,6 @@ const NodeDefEntityTableCell = (props: NodeDefEntityTableCellProps) => {
   const {
     columnHeaderHeight = null,
     draggable,
-    gridSize = {},
     nodeDef,
     onDragStart,
     onDragOver,
@@ -105,28 +100,23 @@ const NodeDefEntityTableCell = (props: NodeDefEntityTableCellProps) => {
   const widthValue = NodeDefLayout.getColumnWidthValue(cycle)(nodeDef)
   const totalWidthValue = fieldsLength * Number(widthValue)
 
+  // Render the field only when the cell is visible in the scrollable rows container (or close to it);
+  // the observer also reacts to container resizes and to cells moving (columns shown/hidden or resized)
   useEffect(() => {
-    if (isHeader || !windowed || !gridSize) {
-      return
-    }
+    if (isHeader || !windowed) return undefined
+
     const el = elementRef.current
-
-    const elemtTop = el.offsetParent.offsetTop
-    const elemBottom = elemtTop + el.offsetHeight
-    const elemLeft = el.offsetLeft
-    const elemRight = elemLeft + el.offsetWidth
-
-    const { top: gridTop, height: gridHeight, left: gridLeft, width: gridWidth } = gridSize
-    const gridBottom = gridHeight + gridTop
-    const gridRight = gridWidth + gridLeft
-
-    const elemVisible =
-      elemtTop <= gridBottom &&
-      elemBottom >= gridTop && // Vertical visibility
-      elemLeft <= gridRight &&
-      elemRight >= gridLeft // Horizontal visibility
-    setVisible(elemVisible)
-  }, [gridSize])
+    const root = el.closest(`.${dataRowsWrapperClassName}`)
+    const observer = new IntersectionObserver(
+      (entries) => {
+        const entry = entries[entries.length - 1]
+        setVisible(entry.isIntersecting)
+      },
+      { root, rootMargin: '100px' }
+    )
+    observer.observe(el)
+    return () => observer.disconnect()
+  }, [isHeader, windowed])
 
   const onResizeStop = (_e, { size }) => {
     const { width } = size
