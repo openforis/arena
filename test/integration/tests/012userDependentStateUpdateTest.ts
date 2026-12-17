@@ -1,4 +1,4 @@
-import type { ArenaUser } from '@openforis/arena-core'
+import { type ArenaUser, RecordUpdater } from '@openforis/arena-core'
 
 import * as Node from '@core/record/node'
 import * as Record from '@core/record/record'
@@ -41,14 +41,14 @@ describe('User dependent node state update', () => {
     const entityRole2DefUuid = NodeDef.getUuid(Survey.getNodeDefByName('entity_role2')(survey))
 
     // userA has role1: entity_role1 applicable, entity_role2 not
-    const recordForUserA = await Record.recomputeUserDependentNodeState({ user: userA, survey, record })
+    const recordForUserA = await RecordUpdater.updateUserDependents({ user: userA, survey, record })
     const rootAfterUserA = Record.getRootNode(recordForUserA)
     expect(Node.isChildApplicable(entityRole1DefUuid)(rootAfterUserA)).toBe(true)
     expect(Node.isChildApplicable(entityRole2DefUuid)(rootAfterUserA)).toBe(false)
 
     // userB has role2: entity_role2 applicable, entity_role1 not - recomputed fresh from the
     // SAME persisted-looking record, proving it doesn't just keep whatever userA last computed.
-    const recordForUserB = await Record.recomputeUserDependentNodeState({ user: userB, survey, record })
+    const recordForUserB = await RecordUpdater.updateUserDependents({ user: userB, survey, record })
     const rootAfterUserB = Record.getRootNode(recordForUserB)
     expect(Node.isChildApplicable(entityRole1DefUuid)(rootAfterUserB)).toBe(false)
     expect(Node.isChildApplicable(entityRole2DefUuid)(rootAfterUserB)).toBe(true)
@@ -81,7 +81,7 @@ describe('User dependent node state update', () => {
 
     // userA's level is 'admin': default value applied, and admin_only_flag becomes applicable
     // as a result - proving the default value change cascades to its real dependents.
-    const recordForUserA = await Record.recomputeUserDependentNodeState({ user: userA, survey, record })
+    const recordForUserA = await RecordUpdater.updateUserDependents({ user: userA, survey, record })
     const nodeLevelUserA = RecordUtils.findNodeByPath('root/level')(survey, recordForUserA)
     const rootAfterUserA = Record.getRootNode(recordForUserA)
     expect(Node.getValue(nodeLevelUserA)).toBe('admin')
@@ -90,7 +90,7 @@ describe('User dependent node state update', () => {
     // userB's level is 'other': re-applying the default value for a different user overwrites
     // the previously-applied default (it was never manually edited), and admin_only_flag
     // becomes non-applicable again as a consequence.
-    const recordForUserB = await Record.recomputeUserDependentNodeState({
+    const recordForUserB = await RecordUpdater.updateUserDependents({
       user: userB,
       survey,
       record: recordForUserA,
