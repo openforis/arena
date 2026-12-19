@@ -25,6 +25,7 @@ const {
   uploadFileContent,
   getFileContentAsStream: getFileContentAsStreamRaw,
   deleteFile,
+  listFiles,
 } = createS3BucketRepository({
   getFileKey,
 })
@@ -38,6 +39,17 @@ const deleteFiles = async ({
 }) => {
   for (const { fileUuid, recordUuid } of files) {
     await deleteFile({ surveyId, fileUuid, recordUuid }) // NOSONAR
+  }
+}
+
+// deletes every object of the survey (survey and record files, legacy keys included)
+const deleteAllSurveyFiles = async ({ surveyId }: { surveyId: number }) => {
+  const prefixes = [`surveys/${surveyId}/`, getLegacyFileKey({ surveyId, fileUuid: '' })]
+  for (const prefix of prefixes) {
+    const objects = await listFiles({ prefix }) // NOSONAR
+    for (const { Key } of objects) {
+      await deleteObjectFromS3({ key: Key }) // NOSONAR
+    }
   }
 }
 
@@ -75,4 +87,4 @@ export const migrateFileToNewKey = async ({
   return true
 }
 
-export { uploadFileContent, getFileContentAsStream, deleteFiles }
+export { uploadFileContent, getFileContentAsStream, deleteFiles, deleteAllSurveyFiles }
