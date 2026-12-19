@@ -23,7 +23,13 @@ const getFileKey = ({
   recordUuid?: string
 }) => `${getSurveyFolderKey({ surveyId })}${getSubfolder({ recordUuid })}/${fileUuid}`
 
-const getLegacyFileKey = ({ surveyId, fileUuid }: { surveyId: number; fileUuid: string }) => `${surveyId}_${fileUuid}`
+// legacy keys (before the survey folders): <surveyId>_<fileUuid>
+const legacyFileKeySeparator = '_'
+
+const getLegacySurveyKeyPrefix = ({ surveyId }: { surveyId: number }) => `${surveyId}${legacyFileKeySeparator}`
+
+const getLegacyFileKey = ({ surveyId, fileUuid }: { surveyId: number; fileUuid: string }) =>
+  `${getLegacySurveyKeyPrefix({ surveyId })}${fileUuid}`
 
 const {
   uploadFileContent,
@@ -48,7 +54,7 @@ const deleteFiles = async ({
 
 // deletes every object of the survey (survey and record files, legacy keys included)
 const deleteAllSurveyFiles = async ({ surveyId }: { surveyId: number }) => {
-  const prefixes = [getSurveyFolderKey({ surveyId }), getLegacyFileKey({ surveyId, fileUuid: '' })]
+  const prefixes = [getSurveyFolderKey({ surveyId }), getLegacySurveyKeyPrefix({ surveyId })]
   for (const prefix of prefixes) {
     const objects = await listFiles({ prefix }) // NOSONAR
     for (const { Key } of objects) {
