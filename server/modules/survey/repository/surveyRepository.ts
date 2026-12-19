@@ -391,10 +391,10 @@ export const fetchTemporarySurveyIds = (
  */
 export const fetchStaleSchemaSurveyIds = (client: DbClient = db): Promise<number[]> =>
   client.map(
-    `WITH schema_survey AS (
-       SELECT DISTINCT (regexp_match(nspname, '^survey_(\\d+)(_data)?$'))[1]::bigint AS survey_id
+    String.raw`WITH schema_survey AS (
+       SELECT DISTINCT (regexp_match(nspname, '^survey_(\d+)(_data)?$'))[1]::bigint AS survey_id
        FROM pg_namespace
-       WHERE nspname ~ '^survey_\\d+(_data)?$'
+       WHERE nspname ~ '^survey_\d+(_data)?$'
      )
      SELECT ss.survey_id
      FROM schema_survey ss
