@@ -7,6 +7,10 @@ import {
 
 export { checkCanAccessS3Bucket } from '@server/modules/file/repository/fileRepositoryS3BucketCommon'
 
+const surveysFolder = 'surveys'
+
+const getSurveyFolderKey = ({ surveyId }: { surveyId: number }) => `${surveysFolder}/${surveyId}/`
+
 const getSubfolder = ({ recordUuid }: { recordUuid: string }) => (recordUuid ? 'record_files' : 'survey_files')
 
 const getFileKey = ({
@@ -17,7 +21,7 @@ const getFileKey = ({
   surveyId: number
   fileUuid: string
   recordUuid?: string
-}) => `surveys/${surveyId}/${getSubfolder({ recordUuid })}/${fileUuid}`
+}) => `${getSurveyFolderKey({ surveyId })}${getSubfolder({ recordUuid })}/${fileUuid}`
 
 const getLegacyFileKey = ({ surveyId, fileUuid }: { surveyId: number; fileUuid: string }) => `${surveyId}_${fileUuid}`
 
@@ -44,7 +48,7 @@ const deleteFiles = async ({
 
 // deletes every object of the survey (survey and record files, legacy keys included)
 const deleteAllSurveyFiles = async ({ surveyId }: { surveyId: number }) => {
-  const prefixes = [`surveys/${surveyId}/`, getLegacyFileKey({ surveyId, fileUuid: '' })]
+  const prefixes = [getSurveyFolderKey({ surveyId }), getLegacyFileKey({ surveyId, fileUuid: '' })]
   for (const prefix of prefixes) {
     const objects = await listFiles({ prefix }) // NOSONAR
     for (const { Key } of objects) {
