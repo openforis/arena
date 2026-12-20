@@ -392,6 +392,25 @@ export const fetchTemporarySurveyIds = (
     A.prop('id')
   )
 
+/**
+ * Fetches the ids of the surveys whose DB schemas (survey_<id> or survey_<id>_data) exist but whose survey row
+ * doesn't (e.g. left behind by a failed survey creation or import).
+ */
+export const fetchStaleSchemaSurveyIds = (client: DbClient = db): Promise<number[]> =>
+  client.map(
+    String.raw`WITH schema_survey AS (
+       SELECT DISTINCT (regexp_match(nspname, '^survey_(\d+)(_data)?$'))[1]::bigint AS survey_id
+       FROM pg_namespace
+       WHERE nspname ~ '^survey_\d+(_data)?$'
+     )
+     SELECT ss.survey_id
+     FROM schema_survey ss
+     WHERE NOT EXISTS (SELECT 1 FROM survey s WHERE s.id = ss.survey_id)
+     ORDER BY ss.survey_id`,
+    [],
+    (row) => Number(row.survey_id)
+  )
+
 // ============== UPDATE
 /**
  * Marks the survey as draft (it has unpublished changes).
