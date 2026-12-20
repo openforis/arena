@@ -11,15 +11,15 @@ const lockName = 'scheduler-temporary-surveys-cleanup'
 const items = 'stale temporary surveys'
 const task = `deleting ${items}`
 
-// all the temporary surveys, or only the ones created more than 24 hours ago
-const deleteTemporarySurveys = async (olderThan24Hours = false): Promise<void> => {
+// only surveys created more than 24 hours ago, also at startup: newer ones may be in use by an import on another instance
+const deleteTemporarySurveys = async (): Promise<void> => {
   try {
     await runWithClusterLock({
       lockName,
       fn: async () => {
         Logger.debug(task)
 
-        const count = await SurveyService.deleteTemporarySurveys({ olderThan24Hours })
+        const count = await SurveyService.deleteTemporarySurveys({ olderThan24Hours: true })
 
         Logger.debug(`${count} ${items} deleted`)
       },
@@ -33,5 +33,5 @@ export const init = async (): Promise<void> => {
   await deleteTemporarySurveys()
 
   Logger.debug('Schedule job to be executed every day at 00:00')
-  schedule.scheduleJob('0 0 * * *', async () => deleteTemporarySurveys(true))
+  schedule.scheduleJob('0 0 * * *', deleteTemporarySurveys)
 }
