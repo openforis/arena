@@ -165,29 +165,37 @@ export class RecordsUpdateThread extends Thread {
       try {
         await this.processMessage(msg)
       } catch (error) {
-        // SystemError is an expected error type, e.g. when there's a problem with expressions.
-        // Unexpected error: Crash and burn
-        if (!(error instanceof SystemError)) throw error
-        const recordUuid = msg.recordUuid ?? msg.node?.recordUuid
-        const { key, params } = error
-        const nestedError = params.error
-        if (nestedError && nestedError instanceof SystemError) {
-          params.error = { key: nestedError.key, params: nestedError.params }
-        }
-        // no return: the queue goes on, a message behind this one must not wait for the next enqueue
-        this.postMessage({
-          type: WebSocketEvent.applicationError,
-          content: {
-            key,
-            params,
-            recordUuid,
-          },
-        })
+        // no rethrow: the queue goes on, a message behind this one must not wait for the next enqueue
+        this.postProcessingError({ msg, error })
       } finally {
         this.processing = false
       }
       await this.processNext()
     }
+  }
+
+  postProcessingError({ msg, error }) {
+    if (!(error instanceof SystemError)) {
+      // unexpected error: notified as Thread.messageHandler does
+      Logger.error(`Error processing message ${msg.type}: ${error}`, error?.stack)
+      this.postMessage({ type: Thread.messageTypes.error, user: msg.user, error: String(error) })
+      return
+    }
+    // SystemError is an expected error type, e.g. when there's a problem with expressions
+    const recordUuid = msg.recordUuid ?? msg.node?.recordUuid
+    const { key, params } = error
+    const nestedError = params.error
+    if (nestedError && nestedError instanceof SystemError) {
+      params.error = { key: nestedError.key, params: nestedError.params }
+    }
+    this.postMessage({
+      type: WebSocketEvent.applicationError,
+      content: {
+        key,
+        params,
+        recordUuid,
+      },
+    })
   }
 
   getSurveyDataKey(msg) {
