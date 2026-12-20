@@ -83,7 +83,9 @@ export function getSelect(this: TableNode, params: GetSelectParams): string {
 
   _addUuidEqualCondition(this.columnUuid, uuid)
   _addUuidEqualCondition(this.columnRecordUuid, recordUuid)
-  _addUuidEqualCondition(this.columnNodeDefUuid, nodeDefUuid)
+  if (nodeDefUuid) {
+    whereConditions.push(this.getNodeDefUuidCondition(isUuid(nodeDefUuid) ? `'${nodeDefUuid}'` : nodeDefUuid))
+  }
   _addParentNodeCondition()
 
   const _getColumnValueProp = (keyProp) => `${this.columnValue}->>'${keyProp}'`
@@ -91,7 +93,7 @@ export function getSelect(this: TableNode, params: GetSelectParams): string {
   const columnCategoryItemUuid = _getColumnValueProp(Node.valuePropsCode.itemUuid)
   const columnTaxonVernacularNameUuid = _getColumnValueProp(Node.valuePropsTaxon.vernacularNameUuid)
 
-  const query = `SELECT ${this.columns},
+  const query = `SELECT ${this.columns.filter((column) => column !== this.columnNodeDefId)}, ${this.columnNodeDefUuidSelect},
         CASE
             WHEN ${columnTaxonUuid} IS NOT NULL
             THEN json_build_object( 

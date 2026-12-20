@@ -250,16 +250,24 @@ in two releases, and each one can be rolled back to the previous one:
 
 **Phase B (release N+1 or later, once N is stable): contract**
 
-- arena-server survey migration: rebuild the table without `node_def_uuid`, with `node_def_id` after `id` (column
-  order matters for the alignment): `CREATE TABLE node_new (...)`, `INSERT INTO node_new SELECT ... ORDER BY id`,
-  recreate the indexes, foreign keys and dependent views, drop the old table and rename. This needs free disk for a
-  full copy of the biggest `node` table, but leaves no dead rows (no `VACUUM FULL` needed), and also returns the space
-  of parts 1 and 2 at once if part 1 ships before.
-- Drop the trigger.
-- New survey schemas: the arena-server survey migrations run in order on a new schema too, so the same migrations
-  create its `node` table in the final shape.
-- Down migration (arena-server `-down.sql`): add `node_def_uuid` back and fill it from `node_def`; needed only to
-  roll back to a release before N.
+- arena-server survey migration `20261220100000-rebuild-table-node-drop-node-def-uuid`: the table is rebuilt
+  without `node_def_uuid`, with `node_def_id` after `id` (`CREATE TABLE node_new`, `INSERT ... OVERRIDING SYSTEM
+VALUE ... ORDER BY id`, identity sequence restarted after the max id, `DROP TABLE node CASCADE`, rename, constraints
+  and indexes recreated with their names). The trigger and its function are dropped. Needs free disk for a copy of
+  the biggest `node` table, leaves no dead rows (no `VACUUM FULL`).
+- Measured on 500k synthetic rows: 143.7 bytes per row before phase A, 151.7 in phase A, 136.5 after the rebuild
+  (`ALTER TABLE ... DROP COLUMN` + `VACUUM FULL` would give 143.6: the dropped column keeps its slot).
+- `DROP TABLE node CASCADE` drops the RDB views reading it (`_node_hierarchy_disaggregated` and
+  `_node_keys_hierarchy`, built on it): survey data migration step 3.1.4 recreates them where the RDB has the node
+  keys view (`createNodeHierarchyViewsIfMissing`).
+- arena reads the node def uuid from `node_def` (`NodeRepository.getNodeDefUuidSelectField`,
+  `TableNode.columnNodeDefUuidSelect`, joins in the hierarchy view), so the node objects, the RDB views and the
+  validation report keep `nodeDefUuid` / `node_def_uuid`; inserts write only `node_def_id` (from the node def ids
+  cache: a node def not found is an error, as the foreign key was); `massiveUpdateNodes` matches on `node_def_id`.
+- No down migration in arena-server (its runner has none): `docs/node-def-uuid-drop-down.sql` restores the phase A
+  shape (column, foreign key, index, trigger) before starting a release of phase A.
+- Before releasing it, check on production that phase A is stable: every survey schema has `node_def_id`, and no
+  row has a `node_def_id` not matching its `node_def_uuid`.
 
 ### SQL to change (phase A)
 
@@ -283,8 +291,8 @@ the same, on the new index.
 - [x] 2.1 arena-server: phase A survey migration (column filled, foreign key, index, trigger): openforis/arena-server#253; release arena-server and bump it in arena.
 - [x] 2.2 ~~arena: data migration step filling `node_def_id` in batches~~: done by the 2.1 migration; the RDB views and the output columns (`node_def_uuid` in the views, `massiveUpdateNodes`, `json_object_agg` keys, validation report output) stay on `node_def_uuid` until phase B.
 - [x] 2.3 arena: node repository writes both columns; filters on `node_def_id` in the node repository (file nodes, child nodes, deletes, hCode repair), validation report, data view duplicates check, data tables insert.
-- [ ] 2.4 Tests (below); release N.
-- [ ] 2.5 arena-server: phase B survey migration (table rebuild, trigger and `node_def_uuid` dropped, down migration); arena: remove the `node_def_uuid` writes; release N+1.
+- [x] 2.4 Tests (below); release N (3.1.3).
+- [x] 2.5 arena-server: phase B survey migration (table rebuild, trigger and `node_def_uuid` dropped); arena: `node_def_uuid` no longer written nor read from `node`, data migration step 3.1.4 recreating the RDB views; down script in `docs/`; release N+1.
 
 ### Tests
 
@@ -294,7 +302,7 @@ the same, on the new index.
 - [ ] Integration: RDB data tables and views, data explorer queries, validation report, activity log keys, files of deleted nodes: same results before and after (the existing integration and e2e suites cover most of them).
 - [ ] Integration: R analysis results written back (`massiveUpdateNodes`).
 - [ ] Integration: Arena Mobile records import.
-- [ ] Phase B: the rebuilt table has the same rows, indexes, foreign keys and views; the down migration restores `node_def_uuid`.
+- [x] Phase B: arena-server test (rows, ids, identity sequence, cascades, trigger dropped); the whole arena integration suite runs on the rebuilt table.
 - [ ] Load test (`test/load`): record editing and data queries not slower.
 
 ### Risks

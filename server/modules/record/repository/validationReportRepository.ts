@@ -166,7 +166,7 @@ const query = ({
       u.name as record_owner_name,
       n.id AS node_id,
       n.uuid AS node_uuid,
-      n.node_def_uuid,
+      ${NodeRepository.getNodeDefUuidSelectField({ schema: surveySchema })},
       nv.validation_count_child_def_uuid,
       nv.validation,
       

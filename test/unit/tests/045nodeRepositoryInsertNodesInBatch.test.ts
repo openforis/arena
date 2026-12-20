@@ -17,7 +17,8 @@ const pgp = pgPromise()
 const newFakeClient = () => ({
   map: (query, params, cb) => {
     pgp.as.format(query, params)
-    const fakeRow = { id: 1 }
+    // node def ids lookup: nodes store only the node def id
+    const fakeRow = query.includes('.node_def') ? { id: '11', uuid: 'node-def-uuid-1' } : { id: 1 }
     cb(fakeRow, 0)
     return Promise.resolve([fakeRow])
   },

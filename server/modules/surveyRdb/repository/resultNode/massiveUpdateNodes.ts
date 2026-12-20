@@ -48,7 +48,7 @@ export default class MassiveUpdateNodes extends MassiveUpdate {
     // Adding '?' in front of a column name means it is only for a WHERE condition in this case the record_uuid
     const cols = [
       `?${TableNode.columnSet.recordUuid}`,
-      `?${TableNode.columnSet.nodeDefUuid}`,
+      `?${TableNode.columnSet.nodeDefId}`,
       `?${TableNode.columnSet.parentUuid}`,
 
       new Column({ name: TableNode.columnSet.value, cast: 'jsonb' }),
@@ -63,7 +63,7 @@ export default class MassiveUpdateNodes extends MassiveUpdate {
         cols,
         where: ` WHERE 
         t.${TableNode.columnSet.recordUuid}::uuid = v.${TableNode.columnSet.recordUuid}::uuid 
-        AND t.${TableNode.columnSet.nodeDefUuid}::uuid = v.${TableNode.columnSet.nodeDefUuid}::uuid
+        AND t.${TableNode.columnSet.nodeDefId}::bigint = v.${TableNode.columnSet.nodeDefId}::bigint
         AND t.${TableNode.columnSet.parentUuid}::uuid = v.${TableNode.columnSet.parentUuid}::uuid `,
       },
       tx
@@ -76,7 +76,7 @@ export default class MassiveUpdateNodes extends MassiveUpdate {
     const valuesList = Object.entries(this.nodeDefsByColumnName).map(([columnName, nodeDef]) => ({
       [TableNode.columnSet.parentUuid]: rowResult[TableNode.columnSet.parentUuid],
       [TableNode.columnSet.recordUuid]: rowResult[TableNode.columnSet.recordUuid],
-      [TableNode.columnSet.nodeDefUuid]: NodeDef.getUuid(nodeDef),
+      [TableNode.columnSet.nodeDefId]: NodeDef.getId(nodeDef),
       [TableNode.columnSet.value]: extractValueFromRowResult({ rowResult, nodeDef, columnName }),
     }))
     await super.push(...valuesList)

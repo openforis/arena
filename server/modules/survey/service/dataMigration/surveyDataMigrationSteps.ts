@@ -8,6 +8,7 @@ import { migrateCodeAttributesHierarchyCode } from '@server/modules/record/manag
 import * as NodeRepository from '@server/modules/record/repository/nodeRepository'
 import * as SurveyFileManager from '@server/modules/survey/manager/surveyFileManager'
 import { replaceNodeHierarchyDisaggregatedViewIfExists } from '@server/modules/surveyRdb/repository/nodeHierarchyDisaggregatedViewRepository'
+import { createNodeHierarchyViewsIfMissing } from '@server/modules/surveyRdb/repository/nodeKeysHierarchyViewRepository'
 import { migrateTaxaExcelCellValues } from '@server/modules/taxonomy/manager/taxaExcelCellValuesMigration'
 
 export type SurveyDataMigrationStep = {
@@ -99,6 +100,14 @@ export const surveyDataMigrationSteps: SurveyDataMigrationStep[] = [
     },
     migrateAfterCommit: async ({ surveyId }) => {
       await NodeRepository.vacuumFullNodeTable({ surveyId })
+    },
+  },
+  {
+    // node_def_uuid dropped from the node table (arena-server schema migration rebuilding it): recreate the RDB views
+    // reading the node table, dropped with it. The release with this version must include that arena-server version.
+    version: '3.1.4',
+    migrate: async ({ surveyId, client }) => {
+      await createNodeHierarchyViewsIfMissing({ surveyId }, client)
     },
   },
   // future per-survey migration steps are appended here, each with its own version threshold
