@@ -48,6 +48,11 @@ const contentDeleteFunctionByStorageType = {
   [fileContentStorageTypes.s3Bucket]: FileRepositoryS3Bucket.deleteFiles,
 }
 
+const allSurveyFilesDeleteFunctionByStorageType = {
+  [fileContentStorageTypes.fileSystem]: FileRepositoryFileSystem.deleteAllSurveyFiles,
+  [fileContentStorageTypes.s3Bucket]: FileRepositoryS3Bucket.deleteAllSurveyFiles,
+}
+
 export const fetchFileContentAsStream = (
   { surveyId, fileSummary }: { surveyId: number; fileSummary: SurveyFile.SurveyFile },
   client: DbClient = db
@@ -164,6 +169,15 @@ export const deleteFilesContentByUuids = async ({
     }))
     await deleteFn({ surveyId, files })
   }
+}
+
+/**
+ * Deletes the content of all the files of a survey from the file storage (file system or S3 bucket), registered in
+ * the survey "file" table or not. When the content is stored in the DB, it is deleted with the survey schema.
+ */
+export const deleteAllSurveyFilesContent = async ({ surveyId }: { surveyId: number }): Promise<void> => {
+  const deleteFn = allSurveyFilesDeleteFunctionByStorageType[getFileContentStorageType()]
+  await deleteFn?.({ surveyId })
 }
 
 export const deleteFilesAndContent = async (
