@@ -223,15 +223,17 @@ export const markFilesAsDeleted = (surveyId: number, uuids: string[], client: Db
         [uuids]
       )
 
-export const markRecordFilesAsDeleted = (surveyId: number, recordUuid: string, client: DbClient = db) =>
-  client.manyOrNone(
-    `
+export const markRecordsFilesAsDeleted = async (surveyId: number, recordUuids: string[], client: DbClient = db) =>
+  recordUuids.length === 0
+    ? []
+    : client.manyOrNone(
+        `
     UPDATE ${Schemata.getSchemaSurvey(surveyId)}.file
     SET props = jsonb_set(props, '{${SurveyFile.propKeys.deleted}}', 'true')
-    WHERE props ->> '${SurveyFile.propKeys.recordUuid}' = $1 
+    WHERE props ->> '${SurveyFile.propKeys.recordUuid}' IN ($1:csv)
     RETURNING ${SUMMARY_FIELDS_COMMA_SEPARATED}`,
-    [recordUuid]
-  )
+        [recordUuids]
+      )
 
 export const updateFileProps = (
   surveyId: number,
