@@ -1,10 +1,49 @@
+import fs from 'node:fs'
 import type { Readable } from 'node:stream'
+import zlib from 'node:zlib'
 import StreamZip from 'node-stream-zip'
 
 import * as Log from '@server/log/log'
 import * as FileUtils from '@server/utils/file/fileUtils'
 
 const hiddenFilePaths = ['__MACOSX']
+
+// entries read whole into memory: bigger ones (e.g. a zip bomb) are refused
+const maxEntryDataSize = 500 * 1024 * 1024
+const localFileHeaderSize = 30
+const compressionMethods = { stored: 0, deflated: 8 }
+
+/**
+ * Reads the data of a zip entry like node-stream-zip entryDataSync, but inflating at most the declared size:
+ * entryDataSync checks the size only after inflating everything, so a forged header can exhaust the memory.
+ */
+const readEntryDataSync = (file: string, entry: StreamZip.ZipEntry): Buffer => {
+  const { name, offset, size, compressedSize, method, crc } = entry
+  if (size > maxEntryDataSize || compressedSize > maxEntryDataSize) {
+    throw new Error(`Zip entry ${name} is too big`)
+  }
+  if (entry.encrypted) throw new Error(`Zip entry ${name} is encrypted`)
+  if (method !== compressionMethods.stored && method !== compressionMethods.deflated) {
+    throw new Error(`Zip entry ${name} has an unsupported compression method: ${method}`)
+  }
+  const fd = fs.openSync(file, 'r')
+  try {
+    const header = Buffer.alloc(localFileHeaderSize)
+    fs.readSync(fd, header, 0, localFileHeaderSize, offset)
+    // the local header has its own file name and extra field lengths
+    const dataOffset = offset + localFileHeaderSize + header.readUInt16LE(26) + header.readUInt16LE(28)
+    const compressedData = Buffer.alloc(compressedSize)
+    fs.readSync(fd, compressedData, 0, compressedSize, dataOffset)
+    const data =
+      method === compressionMethods.stored
+        ? compressedData
+        : zlib.inflateRawSync(compressedData, { maxOutputLength: Math.max(size, 1) })
+    if (data.length !== size || zlib.crc32(data) !== crc) throw new Error(`Zip entry ${name} is corrupted`)
+    return data
+  } finally {
+    fs.closeSync(fd)
+  }
+}
 
 type EntryNamesParams = {
   // entries in this folder (path prefix removed from the names)
@@ -59,7 +98,8 @@ export default class FileZip {
   }
 
   getEntryData(entryName: string): Buffer | null {
-    return this.hasEntry(entryName) ? this.streamZip.entryDataSync(entryName) : null
+    const entry = this.streamZip.entry(entryName)
+    return entry ? readEntryDataSync(this.file, entry) : null
   }
 
   getEntryAsText(entryName: string): string | null {
