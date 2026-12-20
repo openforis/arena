@@ -507,6 +507,7 @@ export const {
   updateSurveyOwner,
   // DELETE
   deleteTemporarySurveys,
+  deleteStaleSurveySchemas,
   // UTILS
   validateNewSurvey,
   validateSurveyClone,
