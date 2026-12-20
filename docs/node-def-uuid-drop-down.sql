@@ -22,17 +22,14 @@ BEGIN
     EXECUTE format('CREATE INDEX node_node_def_uuid_idx ON %I.node (node_def_uuid)', s);
     -- phase A fills node_def_id when a node is inserted with node_def_uuid only
     EXECUTE format(
-      'CREATE OR REPLACE FUNCTION %I.node_set_node_def_id() RETURNS trigger LANGUAGE plpgsql AS $body$
-      BEGIN
-        SELECT nd.id INTO NEW.node_def_id FROM %I.node_def nd WHERE nd.uuid = NEW.node_def_uuid;
-        RETURN NEW;
-      END
-      $body$',
+      'CREATE OR REPLACE FUNCTION %I.node_set_node_def_id() RETURNS trigger LANGUAGE plpgsql AS $body$ '
+        || 'BEGIN SELECT nd.id INTO NEW.node_def_id FROM %I.node_def nd WHERE nd.uuid = NEW.node_def_uuid; '
+        || 'RETURN NEW; END $body$',
       s, s
     );
     EXECUTE format(
-      'CREATE TRIGGER node_set_node_def_id_trigger BEFORE INSERT ON %I.node FOR EACH ROW
-      WHEN (NEW.node_def_id IS NULL) EXECUTE FUNCTION %I.node_set_node_def_id()',
+      'CREATE TRIGGER node_set_node_def_id_trigger BEFORE INSERT ON %I.node FOR EACH ROW '
+        || 'WHEN (NEW.node_def_id IS NULL) EXECUTE FUNCTION %I.node_set_node_def_id()',
       s, s
     );
   END LOOP;
