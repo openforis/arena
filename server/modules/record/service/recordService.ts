@@ -448,12 +448,15 @@ export const checkOut = async (socketId: string, user: ArenaUser, surveyId: numb
   if (recordSummary) {
     const cycle = Record.getCycle(recordSummary)
 
+    // the route is open to any survey user: only the preview owner, or a user who can edit the record, deletes it
     if (Record.isPreview(recordSummary)) {
-      RecordsUpdateThreadService.clearSurveyDataFromThread({ surveyId, cycle, draft: true })
-      await RecordManager.deleteRecordPreview(surveyId, recordUuid)
+      if (Record.getOwnerUuid(recordSummary) === user.uuid) {
+        RecordsUpdateThreadService.clearSurveyDataFromThread({ surveyId, cycle, draft: true })
+        await RecordManager.deleteRecordPreview(surveyId, recordUuid)
+      }
     } else {
       const record = await RecordManager.fetchRecordAndNodesByUuid({ surveyId, recordUuid, fetchForUpdate: false })
-      if (Record.isEmpty(record)) {
+      if (Record.isEmpty(record) && Authorizer.canEditRecord(user, record)) {
         await deleteRecord({ socketId, user, surveyId, recordUuid, notifySameUser: true })
       }
     }
