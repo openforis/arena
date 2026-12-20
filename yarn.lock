@@ -7772,10 +7772,18 @@ __metadata:
   languageName: node
   linkType: hard
 
-"codemirror@npm:^6.0.0, codemirror@npm:^6.0.2":
-  version: 6.65.7
-  resolution: "codemirror@npm:6.65.7"
-  checksum: 10c0/c448d85950beb23e4b9fcbe0a6be4165102dce14ef41b531bd4ae4e415bba29303b08222f13f9ed2c9e21926689793e6d7bbd307fa37c63e5e8db7fe09417e1e
+"codemirror@npm:6.0.2":
+  version: 6.0.2
+  resolution: "codemirror@npm:6.0.2"
+  dependencies:
+    "@codemirror/autocomplete": "npm:^6.0.0"
+    "@codemirror/commands": "npm:^6.0.0"
+    "@codemirror/language": "npm:^6.0.0"
+    "@codemirror/lint": "npm:^6.0.0"
+    "@codemirror/search": "npm:^6.0.0"
+    "@codemirror/state": "npm:^6.0.0"
+    "@codemirror/view": "npm:^6.0.0"
+  checksum: 10c0/8d198d8aebc32e56c966ac57b0fe8f832b7d601a2f62819ba3a294570233982bf4d5b499a764194b6b26dbc5313a156c2611cbc542234ea6eae6accf07a651ab
   languageName: node
   linkType: hard
 
@@ -14695,7 +14703,7 @@ __metadata:
     camelize: "npm:^1.0.1"
     classnames: "npm:^2.5.1"
     cluster: "npm:^0.7.7"
-    codemirror: "npm:^6.0.2"
+    codemirror: "npm:6.0.2"
     copy-webpack-plugin: "npm:^14.0.0"
     cross-env: "npm:^10.1.0"
     css-loader: "npm:^7.1.5"
