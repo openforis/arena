@@ -158,7 +158,7 @@ __metadata:
   languageName: node
   linkType: hard
 
-"@aws-sdk/client-s3@npm:^3.1189.0, @aws-sdk/client-s3@npm:^3.1194.0":
+"@aws-sdk/client-s3@npm:^3.1194.0":
   version: 3.1194.0
   resolution: "@aws-sdk/client-s3@npm:3.1194.0"
   dependencies:
@@ -3940,7 +3940,7 @@ __metadata:
   languageName: node
   linkType: hard
 
-"@openforis/arena-core@npm:^3.3.1, @openforis/arena-core@npm:^3.3.3":
+"@openforis/arena-core@npm:^3.3.3":
   version: 3.3.3
   resolution: "@openforis/arena-core@npm:3.3.3"
   dependencies:
@@ -3962,21 +3962,21 @@ __metadata:
   languageName: node
   linkType: hard
 
-"@openforis/arena-server@npm:^3.2.4":
-  version: 3.2.4
-  resolution: "@openforis/arena-server@npm:3.2.4"
+"@openforis/arena-server@npm:^3.2.5":
+  version: 3.2.5
+  resolution: "@openforis/arena-server@npm:3.2.5"
   dependencies:
-    "@aws-sdk/client-s3": "npm:^3.1189.0"
+    "@aws-sdk/client-s3": "npm:^3.1194.0"
     "@godaddy/terminus": "npm:^4.12.1"
-    "@openforis/arena-core": "npm:^3.3.1"
+    "@openforis/arena-core": "npm:^3.3.3"
     bcryptjs: "npm:^3.0.3"
     compression: "npm:^1.8.2"
     cookie-parser: "npm:^1.4.7"
-    docx: "npm:^9.16.2"
+    docx: "npm:^9.18.0"
     express: "npm:^5.3.0"
     express-fileupload: "npm:^1.6.0"
     express-rate-limit: "npm:^8.7.6"
-    image-size: "npm:^2.3.0"
+    image-size: "npm:^2.4.0"
     jsonwebtoken: "npm:^9.0.3"
     jszip: "npm:^3.10.2"
     log4js: "npm:^6.9.1"
@@ -3989,7 +3989,7 @@ __metadata:
     pdfkit: "npm:^0.21.0"
     pg-promise: "npm:^12.9.0"
     socket.io: "npm:^4.8.4"
-  checksum: 10c0/c554f718c98007a09fc041b9889503f5175d40acee39fddc8a851eaf6a3a0973d250b95fb203c66719a1cb5fb6cebfa81bf3bcddb4f106e1a1eb5bc061cba70f
+  checksum: 10c0/e4c6ee8e4520214f424a95cb76372d9420d7cd1f7c1ce582394ef8da8c42d511e74bad0405709a2694794f89e6885bb0f0b05d50e2681b97bba2b205a55fa6d0
   languageName: node
   linkType: hard
 
@@ -9040,14 +9040,14 @@ __metadata:
   languageName: node
   linkType: hard
 
-"docx@npm:^9.16.2":
-  version: 9.16.2
-  resolution: "docx@npm:9.16.2"
+"docx@npm:^9.18.0":
+  version: 9.18.0
+  resolution: "docx@npm:9.18.0"
   dependencies:
     "@types/node": "npm:^26.6.2"
     fflate: "npm:^0.8.3"
     nanoid: "npm:^6.0.1"
-  checksum: 10c0/bc9de95ac7ccf27e2d9eb41113e32dd5aa41e5d6321f14e32305916143ecfae31f8840dec8b898074bb0563d70c3e13d4ee6b8642726e80a012a84879feb5f85
+  checksum: 10c0/5bfa87a686e5774d12130a47deda5001dc095fb4f5240046ecb0841e29aef35705020725dc321b1516a31a2d3957d24f885661a1aa78f0f0122f893cdc3eb0b3
   languageName: node
   linkType: hard
 
@@ -11645,12 +11645,12 @@ __metadata:
   languageName: node
   linkType: hard
 
-"image-size@npm:^2.3.0":
-  version: 2.3.0
-  resolution: "image-size@npm:2.3.0"
+"image-size@npm:^2.4.0":
+  version: 2.4.0
+  resolution: "image-size@npm:2.4.0"
   bin:
     image-size: bin/image-size.js
-  checksum: 10c0/5b83f730b6e70b16ecc19dd07706ca0c75db834e9db5d86fea28d3a8406fc3966d6ed8d9edff3f81b5c77bed899098eb7e2c3a875ef2c77227f1c7637848cdaa
+  checksum: 10c0/68a1dbe6b58c63744045faa4bfbb85fdce930e6e7f70c6538f07f1ba7b65f85ab0b5e3419ef75f90c59ed21dcda55f6bad88cdfd9f70a228f35f1933059dd6ac
   languageName: node
   linkType: hard
 
@@ -14656,7 +14656,7 @@ __metadata:
     "@mui/x-tree-view": "npm:^9.20.0"
     "@ngageoint/geopackage": "npm:^4.2.10"
     "@openforis/arena-core": "npm:^3.3.3"
-    "@openforis/arena-server": "npm:^3.2.4"
+    "@openforis/arena-server": "npm:^3.2.5"
     "@playwright/test": "npm:1.66.1"
     "@pmmmwh/react-refresh-webpack-plugin": "npm:^0.6.3"
     "@react-leaflet/core": "npm:3.0.0"
