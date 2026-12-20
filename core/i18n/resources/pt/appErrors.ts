@@ -120,6 +120,7 @@ export default {
     'Esta categoria é grande demais para verificar os rótulos em falta; tente novamente mais tarde.',
   chainCannotBeSaved: 'A cadeia é inválida e não pode ser salva',
   csv: {
+    duplicateHeaders: 'Cabeçalhos duplicados encontrados: {{headers}}',
     emptyHeaderFound: 'Cabeçalho vazio encontrado na coluna {{columnPosition}}',
     emptyHeaders: 'Cabeçalhos vazios encontrados',
   },
