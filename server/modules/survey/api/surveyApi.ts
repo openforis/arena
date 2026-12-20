@@ -368,7 +368,7 @@ export const init = (app: Router) => {
       const fileName = SurveyFile.getName(summary)
       const fileSize = SurveyFile.getSize(summary)
       Response.setContentTypeFile({ res, fileName, fileSize })
-      contentStream.pipe(res)
+      Response.sendStream({ res, stream: contentStream })
     } catch (error) {
       // sendErr preserves the "file not found" status code and key (next(error) would not)
       sendRouteError({ res, error, context: 'survey file download' })
