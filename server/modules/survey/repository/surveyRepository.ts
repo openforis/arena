@@ -10,7 +10,14 @@ import * as Survey from '@core/survey/survey'
 import * as User from '@core/user/user'
 import * as DB from '@server/db'
 import { db, type DbClient } from '@server/db/db'
-import { newQueryParams, normalizeLimit, normalizeOffset, now as dbNow, selectDate } from '@server/db/dbUtils'
+import {
+  newQueryParams,
+  normalizeLimit,
+  normalizeOffset,
+  now as dbNow,
+  prepareParameterForFilter,
+  selectDate,
+} from '@server/db/dbUtils'
 
 const _getLabelColumn = (tableAlias?: string) => {
   const prefix = tableAlias ? `${tableAlias}.` : ''
@@ -222,7 +229,7 @@ export const fetchUserSurveys = (
   },
   client: DbClient = db
 ) => {
-  const search = StringUtils.isNotBlank(searchParam) ? `%${searchParam.toLowerCase()}%` : null
+  const search = StringUtils.isNotBlank(searchParam) ? prepareParameterForFilter(searchParam.toLowerCase()) : null
 
   return client.map(
     _getSurveysSelectQuery({
@@ -258,7 +265,7 @@ export const countUserSurveys = (
   }: { user: ArenaUser; draft?: boolean; template?: boolean; search?: string | null; lang?: string; onlyOwn?: boolean },
   client: DbClient = db
 ) => {
-  const search = StringUtils.isNotBlank(searchParam) ? `%${searchParam.toLowerCase()}%` : null
+  const search = StringUtils.isNotBlank(searchParam) ? prepareParameterForFilter(searchParam.toLowerCase()) : null
 
   return client.one(
     `
