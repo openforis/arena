@@ -220,7 +220,8 @@ HTTP response only means "queued": results and errors come back over the WebSock
    `nodesUpdateCompleted` is posted.
 
 A `SystemError` (e.g. an expression that cannot be evaluated) becomes an `applicationError` event for
-the record; any other error is reported to the user as `threadError`.
+the record; any other error is reported to the user as `threadError`. In both cases the thread goes on
+with the next queued message.
 
 This path doesn't use arena-core's higher level `RecordUpdater` (used by Arena Mobile, which updates
 dependents and validates in one call): it calls `updateNodesDependents` and `RecordValidator` separately,
