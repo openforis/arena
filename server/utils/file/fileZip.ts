@@ -8,14 +8,14 @@ import * as FileUtils from '@server/utils/file/fileUtils'
 
 const hiddenFilePaths = ['__MACOSX']
 
-// entries read whole into memory: bigger ones (e.g. a zip bomb) are refused
+// limit for entries read whole into memory
 const maxEntryDataSize = 500 * 1024 * 1024
 const localFileHeaderSize = 30
 const compressionMethods = { stored: 0, deflated: 8 }
 
 /**
- * Reads the data of a zip entry like node-stream-zip entryDataSync, but inflating at most the declared size:
- * entryDataSync checks the size only after inflating everything, so a forged header can exhaust the memory.
+ * Reads the data of a zip entry like node-stream-zip entryDataSync, but inflating at most the declared size
+ * (entryDataSync checks the size only after inflating the whole entry).
  */
 const readEntryDataSync = (file: string, entry: StreamZip.ZipEntry): Buffer => {
   const { name, offset, size, compressedSize, method, crc } = entry

@@ -40,7 +40,7 @@ describe('FileZip.getEntryData', () => {
     expect(data?.equals(content)).toBe(true)
   })
 
-  it('stops inflating at the declared size when the header is forged', async () => {
+  it('stops inflating at the declared size when it is wrong', async () => {
     const filePath = await writeZip(Buffer.alloc(entrySize), 1024)
     // zlib refuses to produce more than the declared size, instead of inflating everything and then checking the size
     await expect(readEntry(filePath)).rejects.toThrow(/larger than 1024 bytes/)
