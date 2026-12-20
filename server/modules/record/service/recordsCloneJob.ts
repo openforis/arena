@@ -49,11 +49,13 @@ export default class RecordsCloneJob extends Job {
   }
 
   async findRecordsToClone() {
-    const { context } = this
+    const { context, user } = this
     const { surveyId, cycleFrom, cycleTo, recordsUuids } = context
 
-    const { nodeDefKeys: nodeDefKeysCycleFrom, list: recordsCycleFrom } =
-      await RecordManager.fetchRecordsSummaryBySurveyId({ surveyId, cycle: cycleFrom })
+    // with the user, records of other user groups are excluded or flagged as read-only
+    const { nodeDefKeys: nodeDefKeysCycleFrom, list: recordsCycleFromAll } =
+      await RecordManager.fetchRecordsSummaryBySurveyId({ surveyId, cycle: cycleFrom, user })
+    const recordsCycleFrom = recordsCycleFromAll.filter((record) => !Record.isReadOnly(record))
     const { nodeDefKeys: nodeDefKeysCycleTo, list: recordsCycleTo } = await RecordManager.fetchRecordsSummaryBySurveyId(
       { surveyId, cycle: cycleTo }
     )

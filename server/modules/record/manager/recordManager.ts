@@ -448,14 +448,21 @@ export const updateRecordsStep = (
   client: DbClient = db
 ) =>
   client.tx(async (t) => {
+    const surveyInfo = await SurveyRepository.fetchSurveyById({ surveyId, draft: true }, t)
+    const draft = (Survey.isFromCollect(surveyInfo) || Survey.isFromOdk(surveyInfo)) && !Survey.isPublished(surveyInfo)
+    const survey = await SurveyManager.fetchSurveyAndNodeDefsBySurveyId({ surveyId, cycle, draft }, t)
+    // a user restricted to a user group moves only the records of that group
+    const { own: qualifierNodeDefFilters } = await SurveyManager.fetchUserGroupAccessFilters({ user, survey }, t)
     const recordsSummaryToMove = await RecordRepository.fetchRecordsSummaryBySurveyId(
       {
         surveyId,
+        nodeDefRoot: Survey.getNodeDefRoot(survey),
         cycle,
         step: stepFrom,
         recordUuids,
+        qualifierNodeDefFilters,
       },
-      client
+      t
     )
     await DbUtils.runQueries(
       t,
