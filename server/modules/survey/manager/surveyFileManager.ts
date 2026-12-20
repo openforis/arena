@@ -2,6 +2,7 @@ import type { Readable } from 'node:stream'
 
 import { NumberConversionUtils } from '@core/numberConversionUtils'
 import * as SurveyFile from '@core/survey/surveyFile'
+import { isUuid } from '@core/uuid'
 import { db, DbClient } from '@server/db/db'
 import * as Log from '@server/log/log'
 import { fileContentStorageTypes, getFileContentStorageType } from '@server/modules/file/manager/fileManagerCommon'
@@ -79,18 +80,30 @@ export const fetchSurveyFilesTotalSpace = async ({ surveyId }: { surveyId: numbe
   return NumberConversionUtils.dataStorageValueToBytes(NumberConversionUtils.dataStorageUnits.MB)(totalSpaceMB)
 }
 
+/**
+ * Inserts a file, storing its content in the configured storage (DB, file system or S3).
+ */
 export const insertFile = async (surveyId: number, file: SurveyFile.SurveyFile, client: DbClient = db) => {
+  const fileUuid = SurveyFile.getUuid(file)
+  // the uuid can come from a request and becomes a file path or an S3 key
+  if (!isUuid(String(fileUuid))) {
+    throw new Error('Invalid file uuid')
+  }
   const storageType = getFileContentStorageType()
   const contentStoreFunction = contentStoreFunctionByStorageType[storageType]
-  if (contentStoreFunction) {
-    const fileUuid = SurveyFile.getUuid(file)
-    const content = SurveyFile.getContent(file)
-    const recordUuid = SurveyFile.getRecordUuid(file)
-    await contentStoreFunction({ surveyId, fileUuid, content, recordUuid })
-    // clear content in file object so it won't be stored into DB
-    file.content = null
+  if (!contentStoreFunction) {
+    return FileRepository.insertFile(surveyId, file, client)
   }
-  return FileRepository.insertFile(surveyId, file, client)
+  const content = SurveyFile.getContent(file)
+  const recordUuid = SurveyFile.getRecordUuid(file)
+  // clear content in file object so it won't be stored into DB
+  file.content = null
+  // row first: a duplicate uuid fails before the content of an existing file is overwritten
+  return client.tx(async (tx) => {
+    const fileSummary = await FileRepository.insertFile(surveyId, file, tx)
+    await contentStoreFunction({ surveyId, fileUuid, content, recordUuid })
+    return fileSummary
+  })
 }
 
 export const checkCanAccessFilesStorage = async () => {
