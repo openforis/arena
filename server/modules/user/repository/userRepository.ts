@@ -618,7 +618,8 @@ export const deleteUsersPrefsSurvey = async (surveyId: number, client: DbClient 
     SET prefs = jsonb_set(prefs, ${surveyCurrentJsonbPath}, 'null')
     WHERE prefs #>> ${surveyCurrentJsonbPath} = $1
   `,
-    [surveyId]
+    // compared with text: a number would be formatted as an integer literal (text = integer error)
+    [String(surveyId)]
   )
   // Remove from surveys pref
   await client.query(`
