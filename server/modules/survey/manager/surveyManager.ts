@@ -892,6 +892,32 @@ export const deleteTemporarySurveys = ({ olderThan24Hours }: { olderThan24Hours?
     return surveyIds.length
   })
 
+/**
+ * Deletes the DB schemas of surveys that no longer exist (e.g. left behind by a failed survey creation or import),
+ * together with their files in the file storage.
+ * @returns The ids of the surveys whose schemas have been deleted.
+ */
+export const deleteStaleSurveySchemas = async (client: DbClient = db): Promise<number[]> => {
+  const surveyIds = await SurveyRepository.fetchStaleSchemaSurveyIds(client)
+  const deletedSurveyIds: number[] = []
+  for (const surveyId of surveyIds) {
+    try {
+      // files first: if their deletion fails, the schema is kept and the cleanup retried on the next run
+      await SurveyFileManager.deleteAllSurveyFilesContent({ surveyId }) // NOSONAR
+      // NOSONAR: one survey at a time, to limit the load on the DB and the file storage
+      await client.tx(async (t) => {
+        await SurveyRepository.dropSurveySchema(surveyId, t)
+        await SchemaRdbRepository.dropSchema(surveyId, t)
+      })
+      NodeDefIdsCache.clearNodeDefIds({ surveyId })
+      deletedSurveyIds.push(surveyId)
+    } catch (error) {
+      Logger.error(`error deleting stale schema of survey ${surveyId}: ${error.stack || error}`)
+    }
+  }
+  return deletedSurveyIds
+}
+
 export const deleteAllActivityLog = ({ surveyId }: { surveyId: number }, client: DbClient = db) =>
   ActivityLogRepository.deleteAll({ surveyId }, client)
 
