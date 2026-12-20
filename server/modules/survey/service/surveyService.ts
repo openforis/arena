@@ -84,8 +84,6 @@ export const startPublishJob = async ({
     }
   }
 
-  RecordsUpdateThreadService.clearSurveyDataFromThread({ surveyId })
-
   const job = new SurveyPublishJob({ user, surveyId, cleanupRecords, updateRecordValues, skipDataUpdate })
 
   JobManager.enqueueJob(job)
@@ -94,8 +92,6 @@ export const startPublishJob = async ({
 }
 
 export const startUnpublishJob = (user: ArenaUser, surveyId: number) => {
-  RecordsUpdateThreadService.clearSurveyDataFromThread({ surveyId })
-
   const job = new SurveyUnpublishJob({ user, surveyId })
 
   JobManager.enqueueJob(job)
@@ -104,8 +100,6 @@ export const startUnpublishJob = (user: ArenaUser, surveyId: number) => {
 }
 
 export const startDeleteActivityLogJob = (user: ArenaUser, surveyId: number) => {
-  RecordsUpdateThreadService.clearSurveyDataFromThread({ surveyId })
-
   const job = new SurveyActivityLogClearJob({ user, surveyId })
 
   JobManager.enqueueJob(job)
