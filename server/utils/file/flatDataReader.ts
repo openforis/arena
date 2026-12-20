@@ -1,4 +1,4 @@
-import { parse } from '@fast-csv/parse'
+import { parse } from 'fast-csv'
 import type { Readable } from 'node:stream'
 
 import { SystemError } from '@openforis/arena-core'
