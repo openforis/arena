@@ -563,7 +563,7 @@ export const init = (app: Router) => {
     }
   )
 
-  app.post('/survey/:surveyId/record/:recordUuid/checkout', async (req, res) => {
+  app.post('/survey/:surveyId/record/:recordUuid/checkout', requireRecordViewPermission, async (req, res) => {
     const user = Request.getUser(req)
     const { surveyId, recordUuid } = Request.getParams(req)
     const socketId = Request.getSocketId(req)
