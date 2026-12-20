@@ -13,6 +13,7 @@ import { ArrayUtils } from '@core/arrayUtils'
 import * as Category from '@core/survey/category'
 import * as CategoryItem from '@core/survey/categoryItem'
 import * as CategoryLevel from '@core/survey/categoryLevel'
+import SystemError, { StatusCodes } from '@core/systemError'
 import type { DbClient } from '@server/db/db'
 import {
   bulkUpdateSurveySchemaTableProp,
@@ -634,6 +635,9 @@ export const countItemsByLevelIndex = (
   )
 }
 
+// far more levels than any category has
+const maxLevelIndex = 100
+
 export const fetchItemsByLevelIndex = (
   {
     surveyId,
@@ -652,6 +656,10 @@ export const fetchItemsByLevelIndex = (
   },
   client: DbClient = db
 ) => {
+  // the query has one join per ancestor level: a huge index (from a request) would exhaust the memory
+  if (!Number.isInteger(levelIndex) || levelIndex < 0 || levelIndex > maxLevelIndex) {
+    throw new SystemError('appErrors:invalidParams', { levelIndex }, StatusCodes.BAD_REQUEST)
+  }
   const schema = Schemata.getSchemaSurvey(surveyId)
 
   // join category_item table to get ancestors codes
