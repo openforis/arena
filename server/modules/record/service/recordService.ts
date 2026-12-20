@@ -118,7 +118,12 @@ export const createRecord = ({
 }) => {
   Logger.debug('creating record: ', recordToCreate)
 
-  return RecordManager.insertRecord(user, surveyId, recordToCreate)
+  // only uuid, cycle and preview come from the client: owner, step, dates and merge state are the server's
+  const record = {
+    ...Record.newRecord(user, Record.getCycle(recordToCreate), Record.isPreview(recordToCreate)),
+    [Record.keys.uuid]: Record.getUuid(recordToCreate),
+  }
+  return RecordManager.insertRecord(user, surveyId, record)
 }
 
 export const createRecordFromSamplingPointDataItem = async ({
