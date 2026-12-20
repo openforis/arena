@@ -90,6 +90,10 @@ export const deleteFiles = ({
     files.map(({ fileUuid, recordUuid }) => deleteFileIfExists(getFilePath({ surveyId, fileUuid, recordUuid })))
   )
 
+// deletes the whole folder of the survey files (survey and record files, legacy paths included)
+export const deleteAllSurveyFiles = ({ surveyId }: { surveyId: number }) =>
+  FileUtils.rmdir(getSurveyFilesStorageFolderPath({ surveyId }))
+
 export const migrateFileToNewPath = async ({
   surveyId,
   fileUuid,
