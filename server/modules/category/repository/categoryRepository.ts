@@ -656,7 +656,7 @@ export const fetchItemsByLevelIndex = (
   },
   client: DbClient = db
 ) => {
-  // the query has one join per ancestor level: a huge index (from a request) would exhaust the memory
+  // the query has one join per ancestor level
   if (!Number.isInteger(levelIndex) || levelIndex < 0 || levelIndex > maxLevelIndex) {
     throw new SystemError('appErrors:invalidParams', { levelIndex }, StatusCodes.BAD_REQUEST)
   }
