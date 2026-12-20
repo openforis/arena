@@ -193,6 +193,7 @@ const query = ({
     WHERE 
       r.cycle = $/cycle/
       AND NOT r.preview
+      AND r.merged_into_record_uuid IS NULL
       -- exclude analysis variables
       AND n.node_def_id NOT IN (SELECT id FROM ${surveySchema}.node_def WHERE analysis IS TRUE)
       ${recordUuid ? 'AND r.uuid = $/recordUuid/' : ''}
