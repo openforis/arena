@@ -485,10 +485,13 @@ export class RecordsUpdateThread extends Thread {
     })
   }
 
-  async processRecordClearMsg(msg) {
+  processRecordClearMsg(msg) {
     const { recordUuid } = msg
 
-    const { recordsCache } = await this.getOrFetchSurveyData(msg)
+    // survey not cached: nothing to clear (don't fetch it, every dyno gets this message for every record)
+    const recordsCache = this.surveysDataCache.get(this.getSurveyDataKey(msg))?.recordsCache
+    if (!recordsCache) return
+
     recordsCache.delete(recordUuid)
 
     if (recordsCache.isEmpty()) {
