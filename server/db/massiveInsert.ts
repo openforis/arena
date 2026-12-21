@@ -9,14 +9,13 @@ const pgp = pgPromise()
 export default class MassiveInsert {
   readonly columnSet: pgPromise.ColumnSet
   readonly client: DbClient
-  readonly values: Record<string, unknown>[]
+  readonly values: Record<string, unknown>[] = []
   readonly bufferSize: number
 
   // cols: see http://vitaly-t.github.io/pg-promise/helpers.ColumnSet.html
   constructor(schema: string, table: string, cols: ColumnSetColumn[], client: DbClient = db, bufferSize = 100000) {
     this.columnSet = createColumnSet({ pgp, columns: cols, schema, table })
     this.client = client
-    this.values = []
     this.bufferSize = bufferSize
   }
 

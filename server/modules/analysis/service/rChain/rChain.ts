@@ -37,81 +37,47 @@ const FILE_R_STUDIO_PROJECT = FileUtils.join(__dirname, 'rFile', 'r_studio_proje
 
 class RChain {
   static readonly dirNames = { user: 'user', system: 'system', sampling: 'sampling' }
-  _analysisNodeDefs: ArenaAnyNodeDef[]
-  _chain: ArenaChain
+  _analysisNodeDefs: ArenaAnyNodeDef[] = []
+  _chain: ArenaChain = null
   _chainUuid: string
   _cycle: string
-  _dir: string
+  _dir: string = null
   _dirNames: { user: string; system: string; sampling: string }
-  _dirResults: string
-  _dirSampling: string
-  _dirSystem: string
-  _dirUser: string
-  _entities: ArenaNodeDefEntity[]
-  _entitiesWithActiveQuantitativeVariables: ArenaNodeDefEntity[]
-  _fileArena: string | null
-  _fileCalculateResults: RFile | null
-  _fileChainSummaryJsonPath: string | null
-  _fileClose: RFile | null
-  _fileCommon: RFile | null
-  _fileCommonEnd: RFile | null
-  _fileInit: RFile | null
-  _fileLogin: RFile | null
-  _filePersistResults: RFile | null
-  _filePersistUserScripts: RFile | null
+  _dirResults: string = null
+  _dirSampling: string = null
+  _dirSystem: string = null
+  _dirUser: string = null
+  _entities: ArenaNodeDefEntity[] = []
+  _entitiesWithActiveQuantitativeVariables: ArenaNodeDefEntity[] = []
+  _fileArena: string | null = null
+  _fileCalculateResults: RFile | null = null
+  _fileChainSummaryJsonPath: string | null = null
+  _fileClose: RFile | null = null
+  _fileCommon: RFile | null = null
+  _fileCommonEnd: RFile | null = null
+  _fileInit: RFile | null = null
+  _fileLogin: RFile | null = null
+  _filePersistResults: RFile | null = null
+  _filePersistUserScripts: RFile | null = null
   _fileRProfile: string | null
-  _fileRStudioProject: string | null
-  _fileReadData: RFile | null
-  _fileStatisticalAnalysis: RFile | null
-  _listCategories: ListCategories | null
-  _listTaxonomies: ListTaxonomies | null
+  _fileRStudioProject: string | null = null
+  _fileReadData: RFile | null = null
+  _fileStatisticalAnalysis: RFile | null = null
+  _listCategories: ListCategories | null = null
+  _listTaxonomies: ListTaxonomies | null = null
   _serverUrl: string
-  _survey: ArenaSurvey
+  _survey: ArenaSurvey = null
   _surveyId: number
   _token: string
 
   constructor({ surveyId, cycle, chainUuid, serverUrl, token }) {
     this._surveyId = surveyId
-    this._survey = null
     this._cycle = cycle
     this._chainUuid = chainUuid
-    this._chain = null
     this._serverUrl = serverUrl
     this._token = token
 
     this._dirNames = RChain.dirNames
-    this._dir = null
-    this._dirUser = null
-    this._dirSampling = null
-    this._dirSystem = null
-    this._dirResults = null
-
-    // Root files
-    this._fileArena = null
-    this._fileRStudioProject = null
-    this._fileChainSummaryJsonPath = null
-    // System files
-    this._fileInit = null
-    this._fileLogin = null
-    this._fileReadData = null
-    this._fileCalculateResults = null
-    this._filePersistResults = null
-    this._filePersistUserScripts = null
-    this._fileStatisticalAnalysis = null
-    this._fileCommonEnd = null
-    this._fileClose = null
-    // User files
-    this._fileCommon = null
-
-    // Categories
-    this._listCategories = null
-
-    // Taxonomies
-    this._listTaxonomies = null
-
-    this._entities = []
-    this._analysisNodeDefs = []
-    this._entitiesWithActiveQuantitativeVariables = []
   }
 
   get surveyId() {

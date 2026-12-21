@@ -36,25 +36,20 @@ const _insertNodeDefRecursively = (surveyId, survey, t) => async (nodeDef) => {
 class SurveyBuilder {
   user: ArenaUser
   name: string
-  label: string
-  lang: string
+  label: string = 'DO NOT USE! Test'
+  lang: string = 'en'
   rootDefBuilder: NodeDefEntityBuilder
-  categoryBuilders: CategoryBuilder[]
-  taxonomyBuilders: TaxonomyBuilder[]
-  isTemplate: boolean
+  categoryBuilders: CategoryBuilder[] = []
+  taxonomyBuilders: TaxonomyBuilder[] = []
+  isTemplate: boolean = false
   extraProps: Record<string, any>
   langs: string[]
 
   constructor(user, rootDefBuilder) {
     this.user = user
     this.name = `do_not_use__test_${Date.now()}`
-    this.label = 'DO NOT USE! Test'
-    this.lang = 'en'
     this.rootDefBuilder = rootDefBuilder
 
-    this.categoryBuilders = []
-    this.taxonomyBuilders = []
-    this.isTemplate = false
     this.extraProps = {}
   }
 

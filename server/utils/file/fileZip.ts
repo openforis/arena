@@ -55,12 +55,11 @@ type EntryNamesParams = {
 
 export default class FileZip {
   readonly file: string
-  private streamZip: StreamZip | null
+  private streamZip: StreamZip | null = null // To be initialized in init method
   private readonly logger: Log.Logger
 
   constructor(file: string) {
     this.file = file
-    this.streamZip = null // To be initialized in init method
     this.logger = Log.getLogger('FileZip')
   }
 
