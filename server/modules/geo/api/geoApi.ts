@@ -53,7 +53,7 @@ export const init = (app: Router) => {
         res.set('Cache-Control', 'private, max-age=31536000')
         const url = getMapTileForwardUrl(req)
         const { data: dataStream } = await axios.get(url, { responseType: 'stream' })
-        dataStream.pipe(res)
+        Response.sendStream({ res, stream: dataStream })
       } catch {
         // remote service not reachable: return an empty result
         res.json({})

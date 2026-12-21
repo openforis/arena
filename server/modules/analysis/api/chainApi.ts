@@ -249,7 +249,7 @@ export const init = (app: Router) => {
       const fileName = SurveyFile.getName(summary)
       const fileSize = SurveyFile.getSize(summary)
       Response.setContentTypeFile({ res, fileName, fileSize, contentType: Response.contentTypes.zip })
-      contentStream.pipe(res)
+      Response.sendStream({ res, stream: contentStream })
     }
   )
 
