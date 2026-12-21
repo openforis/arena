@@ -2,17 +2,12 @@ import { elementOffset } from '../domUtils'
 
 // ResizeObserver polyfill
 export default class ResizeObserver {
-  observables: { el: any; size: { height: number; width: number; x?: number; y?: number } }[]
+  // observed elements with their last size
+  observables: { el: any; size: { height: number; width: number; x?: number; y?: number } }[] = []
   callback: (...args: any[]) => any
   af: number
 
   constructor(callback) {
-    this.observables = []
-    // Array of observed elements that looks like this:
-    // [{
-    //   el: domNode,
-    //   size: {height: x, width: y}
-    // }]
     this.checkSize = this.checkSize.bind(this)
     this.callback = callback
 

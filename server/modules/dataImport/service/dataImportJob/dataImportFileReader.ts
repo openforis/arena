@@ -9,13 +9,12 @@ const pathSeparator = '/'
 
 export class DataImportFileReader {
   filePath: string
-  fileZip: FileZip
+  fileZip: FileZip = null
   includeFiles: boolean
 
   constructor({ filePath, includeFiles }) {
     this.filePath = filePath
     this.includeFiles = includeFiles
-    this.fileZip = null
   }
 
   async init() {
