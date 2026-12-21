@@ -1,4 +1,4 @@
-import { format } from '@fast-csv/format'
+import { format } from 'fast-csv'
 import type { Readable, Writable } from 'node:stream'
 
 import { StreamUtils } from '../streamUtils'

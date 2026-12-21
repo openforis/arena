@@ -1,4 +1,4 @@
-import { parse } from '@fast-csv/parse'
+import { parse } from 'fast-csv'
 import { Writable } from 'node:stream'
 
 import { FileFormats } from '@core/fileFormats'
