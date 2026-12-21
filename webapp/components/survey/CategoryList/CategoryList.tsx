@@ -79,6 +79,13 @@ const CategoryList = (props: CategoryListProps) => {
         Category.getItemExtraDefsArray(category).length > 0 ? <AppIcon name="check" /> : null,
       width: '8rem',
     },
+    // Item images
+    {
+      key: 'itemImages',
+      header: 'itemImages.listColumn',
+      renderItem: ({ item: category }) => (Category.hasItemImages(category) ? <AppIcon name="check" /> : null),
+      width: '8rem',
+    },
     // STRUCTURE (flat / hierarchical)
     {
       key: 'structure',

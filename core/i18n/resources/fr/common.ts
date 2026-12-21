@@ -472,6 +472,7 @@ Réessayer ?`,
       originalTooBig: 'Le fichier est trop volumineux ({{size}}) : le maximum est {{maxSize}}',
       readError: "L'image n'a pas pu être lue",
     },
+    listColumn: 'Images des éléments',
     maxCount: 'Images max. par élément',
     pictureType: "Type d'image",
     pictureTypes: {

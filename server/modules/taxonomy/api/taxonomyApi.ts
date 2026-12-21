@@ -91,7 +91,7 @@ export const init = (app: Router) => {
       surveyId,
       draft,
       validate,
-
+      includeHasItemImages: true,
       offset,
       limit,
       search,

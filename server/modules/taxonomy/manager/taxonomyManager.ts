@@ -234,6 +234,7 @@ export const cloneTaxonomyFromSurvey = (
  * @param root0.draft
  * @param root0.validate
  * @param root0.backup
+ * @param root0.includeHasItemImages
  * @param root0.limit
  * @param root0.offset
  * @param root0.search
@@ -245,6 +246,7 @@ export const fetchTaxonomiesBySurveyId = async (
     draft = false,
     validate = false,
     backup = false,
+    includeHasItemImages = false,
     limit = null,
     offset = 0,
     search = null,
@@ -253,6 +255,7 @@ export const fetchTaxonomiesBySurveyId = async (
     draft?: boolean
     validate?: boolean
     backup?: boolean
+    includeHasItemImages?: boolean
     limit?: number | null
     offset?: number
     search?: string | null
@@ -260,7 +263,7 @@ export const fetchTaxonomiesBySurveyId = async (
   client: DbClient = db
 ) => {
   const taxonomies = await TaxonomyRepository.fetchTaxonomiesBySurveyId(
-    { surveyId, draft, backup, limit, offset, search },
+    { surveyId, draft, backup, includeHasItemImages, limit, offset, search },
     client
   )
 

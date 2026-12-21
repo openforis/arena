@@ -200,6 +200,12 @@ export const getPropColCombined = (
   return `(${getPropsCombined(draft, columnPrefix, null)})${asText ? '->>' : '->'}'${propName}'${aliasSql}`
 }
 
+// true if the prop (read from the props combining draft and published props, if draft) is a non-empty array
+export const getPropArrayNotEmptyCondition = (propName: string, draft: boolean, columnPrefix = ''): string => {
+  const propCol = getPropColCombined(propName, draft, columnPrefix, false)
+  return `(jsonb_typeof(${propCol}) = 'array' AND ${propCol} <> '[]'::jsonb)`
+}
+
 // LIKE condition on a prop, with the named parameter searchValue (e.g. lower(col) LIKE $/searchValue/)
 export const getPropFilterCondition = (propName: string, draft: boolean, columnPrefix = ''): string =>
   `lower(${getPropColCombined(propName, draft, columnPrefix)}) LIKE $/searchValue/`

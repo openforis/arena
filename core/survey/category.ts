@@ -19,6 +19,7 @@ export const keys = {
   itemsCount: 'itemsCount', // available only in data entry
   published: ObjectUtils.keys.published,
   levelsCount: 'levelsCount', // populated only on fetch
+  hasItemImages: 'hasItemImages', // populated only in the categories list
   validation: Validation.keys.validation,
 }
 
@@ -74,6 +75,8 @@ export const isHierarchical = (category: ArenaCategory): boolean => !isFlat(cate
 
 export const getLevelValidation = (levelIndex: number) =>
   A.pipe(getValidation, Validation.getFieldValidation(keys.levels), Validation.getFieldValidation(levelIndex))
+
+export const hasItemImages = (category: ArenaCategory): boolean => A.propOr(false, keys.hasItemImages)(category)
 
 export const getItemsCount = (category: ArenaCategory): number => A.propOr(-1, keys.itemsCount)(category)
 export const getItemsCountOrLevelsItemsCount = (category: ArenaCategory): number =>
