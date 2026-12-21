@@ -467,6 +467,7 @@ export default {
       originalTooBig: 'Файл хэт том байна ({{size}}): дээд хэмжээ {{maxSize}}',
       readError: 'Зургийг уншиж чадсангүй',
     },
+    listColumn: 'Зүйлсийн зураг',
     maxCount: 'Нэг зүйлд ногдох дээд зураг',
     pictureType: 'Зургийн төрөл',
     pictureTypes: {

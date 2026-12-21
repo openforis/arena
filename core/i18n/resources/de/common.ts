@@ -471,6 +471,7 @@ Erneut versuchen?`,
       originalTooBig: 'Die Datei ist zu groß ({{size}}): das Maximum ist {{maxSize}}',
       readError: 'Das Bild konnte nicht gelesen werden',
     },
+    listColumn: 'Elementbilder',
     maxCount: 'Max. Bilder pro Element',
     pictureType: 'Bildtyp',
     pictureTypes: {

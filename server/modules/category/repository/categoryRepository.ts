@@ -164,6 +164,7 @@ const _getFetchCategoriesAndLevelsQuery = ({
   draft,
   includeValidation,
   backup = false,
+  includeHasItemImages = false,
   offset = null,
   limit = null,
   search = null,
@@ -172,6 +173,7 @@ const _getFetchCategoriesAndLevelsQuery = ({
   draft: boolean
   includeValidation: boolean
   backup?: boolean
+  includeHasItemImages?: boolean
   offset?: number
   limit?: number | null
   search?: string | null
@@ -192,6 +194,11 @@ const _getFetchCategoriesAndLevelsQuery = ({
   }
 
   const nameColumn = DbUtils.getPropColCombined(Category.keysProps.name, draft)
+  const itemHasImagesCondition = DbUtils.getPropArrayNotEmptyCondition(CategoryItem.keysProps.images, draft, 'i.')
+  const levelHasItemImagesField = includeHasItemImages
+    ? `, COALESCE(BOOL_OR(${itemHasImagesCondition}), false) AS has_item_images`
+    : ''
+  const levelsHasItemImagesField = includeHasItemImages ? 'BOOL_OR(l.has_item_images) AS has_item_images,' : ''
 
   return `
     WITH
@@ -200,6 +207,7 @@ const _getFetchCategoriesAndLevelsQuery = ({
         SELECT
           l.*,
           COUNT (i.*) as items_count
+          ${levelHasItemImagesField}
         FROM
           ${schema}.category_level l
           LEFT JOIN ${schema}.category_item i 
@@ -211,6 +219,7 @@ const _getFetchCategoriesAndLevelsQuery = ({
       (
         SELECT
           l.category_uuid,
+          ${levelsHasItemImagesField}
           json_object_agg(l.index::text, json_build_object(
             'id', l.id, 
             'uuid', l.uuid, 
@@ -241,6 +250,7 @@ const _getFetchCategoriesAndLevelsQuery = ({
       ${propsFields('c')},
       'published', c.published, 
       'levels', l.levels
+      ${includeHasItemImages ? ", 'hasItemImages', l.has_item_images" : ''}
       ${includeValidation ? ", 'validation', c.validation" : ''}
       )) AS categories
     FROM c
@@ -312,6 +322,7 @@ export const fetchCategoriesAndLevelsBySurveyId = async (
     draft = false,
     includeValidation = false,
     backup = false,
+    includeHasItemImages = false,
     offset = 0,
     limit = null,
     search = null,
@@ -320,6 +331,7 @@ export const fetchCategoriesAndLevelsBySurveyId = async (
     draft?: boolean
     includeValidation?: boolean
     backup?: boolean
+    includeHasItemImages?: boolean
     offset?: number
     limit?: number | null
     search?: string | null
@@ -327,7 +339,16 @@ export const fetchCategoriesAndLevelsBySurveyId = async (
   client: DbClient = db
 ): Promise<Record<string, ArenaCategory>> => {
   const { categories } = await client.one(
-    _getFetchCategoriesAndLevelsQuery({ surveyId, draft, includeValidation, backup, offset, limit, search }),
+    _getFetchCategoriesAndLevelsQuery({
+      surveyId,
+      draft,
+      includeValidation,
+      backup,
+      includeHasItemImages,
+      offset,
+      limit,
+      search,
+    }),
     {
       offset,
       limit,
