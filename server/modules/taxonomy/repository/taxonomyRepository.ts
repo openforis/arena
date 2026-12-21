@@ -60,8 +60,7 @@ const getTaxaSearchCondition = ({ surveyId, draft }: { surveyId: number; draft: 
 }
 
 // LIKE pattern matching the search text anywhere: its wildcards are escaped
-const likeWildcardsEscapeReplacement = String.raw`\$&`
-const toSearchPattern = (search: string) => `%${search.trim().replaceAll(/[\\%_]/g, likeWildcardsEscapeReplacement)}%`
+const toSearchPattern = (search: string) => DbUtils.prepareParameterForFilter(search.trim())
 
 const getTaxonVernacularNameSelectFields = (draft: boolean) => `
   t.*,
@@ -337,7 +336,7 @@ export const fetchTaxonomiesBySurveyId = (
     {
       limit,
       offset,
-      search: `%${search}%`,
+      search: DbUtils.prepareParameterForFilter(search),
     },
     (record) => DB.transformCallback(record, draft, true, backup)
   )
@@ -691,7 +690,8 @@ const findTaxaByCondition = (
 
 const toSearchValue = (filterValue: string, searchType = searchTypes.equals) => {
   if (A.isEmpty(filterValue)) return null
-  let searchValue = String(filterValue).trim().toLowerCase().replaceAll('*', '%')
+  // * is the wildcard of the search text: the LIKE ones are matched literally
+  let searchValue = DbUtils.escapeLikeWildcards(String(filterValue).trim().toLowerCase()).replaceAll('*', '%')
   searchValue = searchValueProcessorByType[searchType](searchValue)
   return searchValue
 }
