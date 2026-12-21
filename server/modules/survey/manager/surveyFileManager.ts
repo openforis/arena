@@ -92,14 +92,14 @@ export const insertFile = async (surveyId: number, file: SurveyFile.SurveyFile, 
   const storageType = getFileContentStorageType()
   const contentStoreFunction = contentStoreFunctionByStorageType[storageType]
   if (!contentStoreFunction) {
-    return FileRepository.insertFile(surveyId, file, client)
+    return await FileRepository.insertFile(surveyId, file, client)
   }
   const content = SurveyFile.getContent(file)
   const recordUuid = SurveyFile.getRecordUuid(file)
   // clear content in file object so it won't be stored into DB
   file.content = null
   // row first: a duplicate uuid fails before the content of an existing file is overwritten
-  return client.tx(async (tx) => {
+  return await client.tx(async (tx) => {
     const fileSummary = await FileRepository.insertFile(surveyId, file, tx)
     await contentStoreFunction({ surveyId, fileUuid, content, recordUuid })
     return fileSummary
