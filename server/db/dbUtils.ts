@@ -210,18 +210,24 @@ export const filterTypes = {
   endsWith: 'endsWith',
 } as const
 
+/**
+ * Escapes the LIKE wildcards (and the escape char) of a search text, so it matches literally.
+ */
+export const escapeLikeWildcards = (value: string): string => value.replaceAll(/[\\%_]/g, String.raw`\$&`)
+
 export const prepareParameterForFilter = (
   value: string | number | null | undefined,
   filterType: string = filterTypes.includes
 ): string | null => {
   if (Objects.isEmpty(value)) return null
+  const escaped = escapeLikeWildcards(String(value))
   switch (filterType) {
     case filterTypes.includes:
-      return `%${value}%`
+      return `%${escaped}%`
     case filterTypes.startsWith:
-      return `%${value}`
+      return `${escaped}%`
     default:
-      return `${value}%`
+      return `%${escaped}`
   }
 }
 
