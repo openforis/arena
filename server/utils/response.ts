@@ -1,6 +1,7 @@
 import { ZipArchive } from 'archiver'
 import type { Response as ExpressResponse } from 'express'
 import path from 'node:path'
+import { pipeline, type Readable } from 'node:stream'
 
 import { SystemError as CoreSystemError } from '@openforis/arena-core'
 
@@ -120,6 +121,36 @@ export const sendFileContent = ({
   res.end(null, 'binary')
 }
 
+/**
+ * Sends a stream to the response; a stream error is logged and closes the response.
+ */
+export const sendStream = ({
+  res,
+  stream,
+  onEnd = null,
+}: {
+  res: ExpressResponse
+  stream: Readable | NodeJS.ReadableStream
+  onEnd?: (() => unknown) | null
+}): void => {
+  pipeline(stream, res, async (error) => {
+    // the client closing the connection early is not an error of the server
+    if (error?.['code'] === 'ERR_STREAM_PREMATURE_CLOSE') {
+      logger.debug(`Stream not completely sent: ${error}`)
+    } else if (error) {
+      logger.error(`Error sending stream: ${error}`)
+    }
+    // e.g. deletes the sent file: not after an interrupted download, so it can be downloaded again
+    if (error || !onEnd) return
+    try {
+      await onEnd()
+    } catch (onEndError) {
+      // a rejection here would be unhandled (the callback runs after the route handler returned)
+      logger.error(`Error after sending stream: ${onEndError}`)
+    }
+  })
+}
+
 export const sendFile = ({
   res,
   path: filePath,
@@ -139,11 +170,7 @@ export const sendFile = ({
   const fileName = name || path.basename(filePath)
   const finalContentType = contentType ?? getContentTypeByFormat(fileFormat)
   setContentTypeFile({ res, fileName, fileSize, contentType: finalContentType })
-  FileUtils.createReadStream(filePath)
-    .on('end', async () => {
-      if (onEnd) await onEnd()
-    })
-    .pipe(res, { end: true })
+  sendStream({ res, stream: FileUtils.createReadStream(filePath), onEnd })
 }
 
 export const sendDirAsZip = ({
@@ -193,7 +220,7 @@ export const sendFilesAsZip = (
 ): void => {
   setContentTypeFile({ res, fileName, contentType: contentTypes.zip })
   const zip = new ZipArchive()
-  zip.pipe(res)
+  sendStream({ res, stream: zip })
   files.forEach(({ data, name }) => {
     zip.append(data, { name })
   })

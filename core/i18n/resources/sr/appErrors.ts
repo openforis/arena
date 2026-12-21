@@ -116,6 +116,7 @@ export default {
     'Ova kategorija je prevelika za provjeru oznaka koje nedostaju; pokušajte ponovo kasnije ili koristite manju kategoriju.',
   chainCannotBeSaved: 'Lanac obrade nije ispravan i ne može se sačuvati',
   csv: {
+    duplicateHeaders: 'Pronađena su duplirana zaglavlja: {{headers}}',
     emptyHeaderFound: 'Pronađeno je prazno zaglavlje u koloni {{columnPosition}}',
     emptyHeaders: 'Pronađena su prazna zaglavlja',
   },
