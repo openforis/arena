@@ -31,7 +31,7 @@ arena.errorMessagesByKey <- list(
     'and run the new command.'
   ),
   'appErrors:userNotAuthorized' = 'User not authorized',
-  'appErrors.userNotAuthorized' = 'User not authorized' # sent by arena-server
+  appErrors.userNotAuthorized = 'User not authorized' # sent by arena-server
 )
 
 arena.isNotBlankText = function(value) {
@@ -46,7 +46,7 @@ arena.getErrorMessage = function(respJson, defaultMessage = 'Unknown server erro
   messageByKey <- if (arena.isNotBlankText(key)) arena.errorMessagesByKey[[key]] else NULL
   params <- respJson[['params']]
   paramsText <- if (is.list(params)) params[['text']] else NULL
-  for (message in list(respJson[['error']], paramsText, messageByKey, respJson[['message']], key)) {
+  for (message in list(respJson[['error']], paramsText, messageByKey, respJson$message, key)) {
     if (arena.isNotBlankText(message)) return(message)
   }
   return(defaultMessage)
@@ -60,7 +60,7 @@ arena.checkResponse = function(resp) {
   # the body can be not JSON (e.g. error page of a proxy)
   respJson <- tryCatch(
     jsonlite::fromJSON(httr::content(resp, as = "text", encoding = "UTF-8")),
-    error = function(e) NULL
+    error = function(e) list(message = 'Unexpected response from the server (not JSON)')
   )
   message <- arena.getErrorMessage(respJson, defaultMessage = 'Request failed')
   stop(paste0(message, ' (HTTP status ', status, ')'), call. = FALSE)
