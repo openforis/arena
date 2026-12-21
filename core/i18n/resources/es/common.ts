@@ -446,6 +446,7 @@ Para publicar sin actualizar los datos existentes, marque "Omitir actualización
       originalTooBig: 'El archivo es demasiado grande ({{size}}): el máximo es {{maxSize}}',
       readError: 'No se pudo leer la imagen',
     },
+    listColumn: 'Imágenes de los elementos',
     maxCount: 'Máx. imágenes por elemento',
     pictureType: 'Tipo de imagen',
     pictureTypes: {

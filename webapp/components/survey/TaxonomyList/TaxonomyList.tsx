@@ -44,7 +44,7 @@ const TaxonomyList = (props: TaxonomyListProps) => {
     [inTaxonomiesPath, navigate, onTaxonomyOpen]
   )
 
-  let gridTemplateColumns = 'repeat(2, 1fr) 8rem 8rem repeat(2, 6rem)'
+  let gridTemplateColumns = 'repeat(2, 1fr) repeat(3, 8rem) repeat(2, 6rem)'
   if (canSelect) {
     // select button
     gridTemplateColumns += ' 6rem'

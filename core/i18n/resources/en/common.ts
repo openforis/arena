@@ -462,6 +462,7 @@ Try again?`,
       originalTooBig: 'The file is too big ({{size}}): the maximum is {{maxSize}}',
       readError: 'The image could not be read',
     },
+    listColumn: 'Item images',
     maxCount: 'Max images per item',
     pictureType: 'Picture type',
     pictureTypes: {

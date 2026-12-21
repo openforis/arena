@@ -287,6 +287,7 @@ export const fetchTaxonomiesBySurveyId = (
     surveyId,
     draft = false,
     backup = false,
+    includeHasItemImages = false,
     limit = null,
     offset = 0,
     search = null,
@@ -294,6 +295,7 @@ export const fetchTaxonomiesBySurveyId = (
     surveyId: number
     draft?: boolean
     backup?: boolean
+    includeHasItemImages?: boolean
     limit?: number | null
     offset?: number
     search?: string | null
@@ -323,8 +325,12 @@ export const fetchTaxonomiesBySurveyId = (
     )
   }
 
+  const hasItemImagesField = includeHasItemImages
+    ? `, COALESCE(BOOL_OR(${DbUtils.getPropArrayNotEmptyCondition(Taxon.propKeys.images, draft, 'tt.')}), false) AS has_item_images`
+    : ''
+
   return client.map(
-    `SELECT t.*, COUNT(tt.*) AS taxa_count
+    `SELECT t.*, COUNT(tt.*) AS taxa_count${hasItemImagesField}
      FROM ${schema}.taxonomy t
      LEFT JOIN ${schema}.taxon tt 
        ON tt.taxonomy_uuid = t.uuid

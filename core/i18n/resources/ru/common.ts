@@ -528,6 +528,7 @@ export default {
       originalTooBig: 'Файл слишком большой ({{size}}): максимум {{maxSize}}',
       readError: 'Не удалось прочитать изображение',
     },
+    listColumn: 'Изображения элементов',
     maxCount: 'Макс. изображений на элемент',
     pictureType: 'Тип изображения',
     pictureTypes: {
