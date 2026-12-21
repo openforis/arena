@@ -4,5 +4,8 @@
   "description": "pm2 runtime for the Arena Docker image",
   "dependencies": {
     "pm2": "7.1.4"
+  },
+  "overrides": {
+    "semver": "^7.8.6"
   }
 }
