@@ -113,6 +113,7 @@ export default {
   categoryItemLabelsTooLarge: 'Энэ ангилал хэт том тул дутуу шошгыг шалгаж чадсангүй; дараа дахин оролдоно уу.',
   chainCannotBeSaved: 'Сүлжээ буруу тул хадгалах боломжгүй',
   csv: {
+    duplicateHeaders: 'Давхардсан гарчгууд олдсон: {{headers}}',
     emptyHeaderFound: '{{columnPosition}} баганад хоосон гарчиг олдсон',
     emptyHeaders: 'Хоосон гарчгууд олдсон',
   },

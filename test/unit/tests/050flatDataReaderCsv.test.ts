@@ -39,6 +39,13 @@ describe('FlatDataReader (csv)', () => {
     await expect(readCsv('a,,c\n1,2,3\n')).rejects.toMatchObject({ key: 'appErrors:csv.emptyHeaderFound' })
   })
 
+  test('fails when a header is repeated', async () => {
+    await expect(readCsv('code,label_en,code\n1,a,2\n')).rejects.toMatchObject({
+      key: 'appErrors:csv.duplicateHeaders',
+      params: { headers: 'code' },
+    })
+  })
+
   test('ignores rows with only empty cells, even when they come first (the next row is used as headers)', async () => {
     const { headers, rows } = await readCsv(',,\na,b\n1,2\n')
     expect(headers).toEqual(['a', 'b'])
