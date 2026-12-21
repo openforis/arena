@@ -127,6 +127,7 @@ export default {
     'Diese Kategorie ist zu groß, um fehlende Bezeichnungen zu prüfen; versuchen Sie es später erneut oder verwenden Sie eine kleinere Kategorie.',
   chainCannotBeSaved: 'Die Verarbeitungskette ist ungültig und kann nicht gespeichert werden',
   csv: {
+    duplicateHeaders: 'Doppelte Spaltenüberschriften gefunden: {{headers}}',
     emptyHeaderFound: 'Leere Spaltenüberschrift an Position {{columnPosition}} gefunden',
     emptyHeaders: 'Leere Spaltenüberschriften gefunden',
   },

@@ -123,6 +123,7 @@ export default {
     'Esta categoría es demasiado grande para comprobar las etiquetas que faltan; inténtelo más tarde o use una categoría más pequeña.',
   chainCannotBeSaved: 'La cadena no es válida y no se puede guardar',
   csv: {
+    duplicateHeaders: 'Encabezados duplicados encontrados: {{headers}}',
     emptyHeaderFound: 'Encabezado vacío encontrado en la columna {{columnPosition}}',
     emptyHeaders: 'Encabezados vacíos encontrados',
   },

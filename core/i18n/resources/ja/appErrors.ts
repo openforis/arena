@@ -115,6 +115,7 @@ export default {
     'このカテゴリは大きすぎるため、不足しているラベルを確認できません。後でもう一度お試しください。',
   chainCannotBeSaved: '処理チェーンが無効なため保存できません',
   csv: {
+    duplicateHeaders: '重複したヘッダーが見つかりました: {{headers}}',
     emptyHeaderFound: '列{{columnPosition}}に空のヘッダーが見つかりました',
     emptyHeaders: '空のヘッダーが見つかりました',
   },
