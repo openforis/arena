@@ -77,5 +77,5 @@ export const {
   // READ
   fetchNonDeletedFileUuidsByRecordUuids,
   // UPDATE
-  markRecordFilesAsDeleted,
+  markRecordsFilesAsDeleted,
 } = FileRepository

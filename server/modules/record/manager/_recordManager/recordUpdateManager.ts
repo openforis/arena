@@ -252,7 +252,7 @@ export const deleteRecord = (user: ArenaUser, survey: ArenaSurvey, record: Arena
     const surveyId = Survey.getId(survey)
     await DbUtils.runQueries(t, [
       () => RecordRepository.deleteRecord(surveyId, uuid, t),
-      () => RecordFileManager.markRecordFilesAsDeleted(surveyId, uuid, t),
+      () => RecordFileManager.markRecordsFilesAsDeleted(surveyId, [uuid], t),
       () => RecordPrintableExportShareService.deleteByRecordUuid({ surveyId, recordUuid: uuid }, t),
       () => ActivityLogRepository.insert(user, surveyId, ActivityLog.type.recordDelete, logContent, false, t),
     ])
@@ -279,6 +279,8 @@ export const deleteRecordsByCycles = async (surveyId: number, cycles: string[], 
   const recordUuids = await RecordRepository.deleteRecordsByCycles(surveyId, cycles, client)
   if (!A.isEmpty(recordUuids)) {
     await RecordPrintableExportShareService.deleteByRecordUuids({ surveyId, recordUuids }, client)
+    // soft delete, as for a single record: the content is not removed inside a transaction that may roll back
+    await RecordFileManager.markRecordsFilesAsDeleted(surveyId, recordUuids, client)
   }
   return recordUuids
 }
