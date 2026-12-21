@@ -251,7 +251,7 @@ records update thread. Edits to the same record are kept consistent by:
   equals the one in the DB, so a change committed by another instance forces a reload;
 - **cache clear events**: `clearSurveyDataFromThread` / `clearRecordDataFromThread` publish
   `surveyClear` / `recordClear` on the `ClusterBus` (Postgres `LISTEN/NOTIFY`), handled by the thread of
-  every instance, e.g. when a survey is published or a record is deleted;
+  every instance, e.g. when a survey is published (after the publish job has committed) or a record is deleted;
 - the socket associations being stored in the DB rather than in memory.
 
 ## Records edited offline in Arena Mobile
