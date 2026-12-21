@@ -20,8 +20,11 @@ Ils ne peuvent être consultés que maintenant, alors assurez-vous de **les sauv
 $t(user2FADevice:backupCodesRegenerated.message)`,
   },
   deletion: {
+    code: "Code d'authentification ou code de sauvegarde",
+    codeInfo: "Requis pour supprimer un appareil tant que l'authentification à deux facteurs est active",
     confirm: 'Êtes-vous sûr(e) de vouloir supprimer l\'appareil "{{deviceName}}" ?',
     error: "Erreur lors de la suppression de l'appareil : {{message}}",
+    invalidCode: 'Code non valide',
     successful: 'Appareil supprimé avec succès',
   },
   deviceName: "Nom de l'appareil",
