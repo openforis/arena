@@ -102,7 +102,7 @@ export default class TreeChart {
   data: any
   extraLinksGroups: any
   i18n: any
-  nodeWrapperClassName: string
+  nodeWrapperClassName: string = 'node'
   nodeClassFunction: TreeChartNodeFunctions['nodeClassFunction']
   nodeFilterFunction: TreeChartNodeFunctions['nodeFilterFunction']
   nodeIconFunction: TreeChartNodeFunctions['nodeIconFunction']
@@ -142,7 +142,6 @@ export default class TreeChart {
     this.data = data
     this.extraLinksGroups = extraLinksGroups
     this.i18n = i18n
-    this.nodeWrapperClassName = 'node'
     this.nodeClassFunction = nodeClassFunction
     this.nodeFilterFunction = nodeFilterFunction
     this.nodeIconFunction = nodeIconFunction
