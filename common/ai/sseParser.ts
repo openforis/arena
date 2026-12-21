@@ -56,10 +56,20 @@ export const createSseParser = ({
   }
 
   const handleFrame = (frame: string) => {
-    for (const line of frame.split('\n')) {
+    const payloads = frame
+      .split('\n')
+      .filter((line) => line.startsWith(DATA_PREFIX))
+      .map((line) => line.slice(DATA_PREFIX.length).trim())
+    if (payloads.length > 1) {
+      // the SSE spec joins the data lines of an event; some providers send one JSON per line instead
+      const joined = parseJson(payloads.join('\n'))
+      if (joined.ok) {
+        onEvent(joined.value)
+        return
+      }
+    }
+    for (const payload of payloads) {
       if (terminated) return
-      if (!line.startsWith(DATA_PREFIX)) continue
-      const payload = line.slice(DATA_PREFIX.length).trim()
       if (payload === DONE_TOKEN) {
         terminate(true)
         return
