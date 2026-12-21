@@ -24,6 +24,13 @@ export const regenerateBackupCodes = async ({ deviceUuid }) => {
   return data.backupCodes
 }
 
-export const removeDevice = async (deviceUuid) => {
-  await axios.delete(`/api/2fa/device/${deviceUuid}/remove`)
+/**
+ * Removes a device; twoFactorToken (authenticator or backup code) is required when the user has an enabled device.
+ */
+export const removeDevice = async ({ deviceUuid, twoFactorToken }: { deviceUuid: string; twoFactorToken?: string }) => {
+  await axios.delete(`/api/2fa/device/${deviceUuid}/remove`, {
+    data: { twoFactorToken },
+    // a wrong code is shown in the device form
+    errorHandledLocally: true,
+  })
 }

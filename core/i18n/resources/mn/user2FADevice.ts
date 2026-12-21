@@ -20,8 +20,11 @@ export default {
 $t(user2FADevice:backupCodesRegenerated.message)`,
   },
   deletion: {
+    code: 'Баталгаажуулагчийн код эсвэл нөөц код',
+    codeInfo: 'Хоёр шатлалт баталгаажуулалт идэвхтэй үед төхөөрөмж устгахад шаардлагатай',
     confirm: '"{{deviceName}}" төхөөрөмжийг устгахдаа итгэлтэй байна уу?',
     error: 'Төхөөрөмж устгах үед алдаа гарлаа: {{message}}',
+    invalidCode: 'Код буруу байна',
     successful: 'Төхөөрөмж амжилттай устгав',
   },
   deviceName: 'Төхөөрөмжийн нэр',
