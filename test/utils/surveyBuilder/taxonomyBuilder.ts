@@ -7,7 +7,7 @@ import type { TaxonBuilder } from './taxonBuilder'
 export class TaxonomyBuilder {
   name: string
   _extraProps: Record<string, any>
-  _itemImagesSettings: ItemImagesSettings | null
+  _itemImagesSettings: ItemImagesSettings | null = null
   _descriptions: Record<string, any>
   taxonBuilders: TaxonBuilder[]
   _built: Record<string, any>
@@ -15,7 +15,6 @@ export class TaxonomyBuilder {
   constructor(name) {
     this.name = name
     this._extraProps = {}
-    this._itemImagesSettings = null
     this._descriptions = {}
   }
 

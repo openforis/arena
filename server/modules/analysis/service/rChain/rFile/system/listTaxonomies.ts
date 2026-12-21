@@ -7,16 +7,13 @@ import type RChain from '../../rChain'
 import { arenaGet, dfVar, setVar } from '../../rFunctions'
 
 export default class ListTaxonomies {
-  _name: string
+  _name: string = 'taxonomies'
   _rChain: RChain
-  _scripts: string[]
-  _taxonomies: ArenaTaxonomy[]
+  _scripts: string[] = []
+  _taxonomies: ArenaTaxonomy[] = []
 
   constructor(rChain: RChain) {
     this._rChain = rChain
-    this._scripts = []
-    this._name = 'taxonomies'
-    this._taxonomies = []
 
     this.initList()
   }
