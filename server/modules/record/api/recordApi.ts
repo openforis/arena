@@ -367,7 +367,7 @@ export const init = (app: Router) => {
 
       const { fileName, file, contentStream } = await fetchRecordNodeFileAsStream({ surveyId, recordUuid, nodeUuid })
       setContentTypeFile({ res, fileName, fileSize: SurveyFile.getSize(file) })
-      contentStream.pipe(res)
+      Response.sendStream({ res, stream: contentStream })
     }
   )
 
