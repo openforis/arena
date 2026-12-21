@@ -164,10 +164,10 @@ export const SignInMethodsPanel = (props: Props) => {
 
   const onLink = useCallback(
     async (provider: LoginProvider) => {
-      const ticket = await fetchExternalLoginTicket({ providerId: provider.id, mode: 'link' })
+      const mode = await fetchExternalLoginTicket({ providerId: provider.id, mode: 'link' })
       // full page navigation to the provider; it redirects back to this page
       globalThis.location.assign(
-        getExternalLoginStartUrl({ providerId: provider.id, query: { ticket, returnTo: location.pathname } })
+        getExternalLoginStartUrl({ providerId: provider.id, query: { mode, returnTo: location.pathname } })
       )
     },
     [location.pathname]
