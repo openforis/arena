@@ -223,9 +223,9 @@ export const markFilesAsDeleted = (surveyId: number, uuids: string[], client: Db
         [uuids]
       )
 
-export const markRecordsFilesAsDeleted = async (surveyId: number, recordUuids: string[], client: DbClient = db) =>
+export const markRecordsFilesAsDeleted = (surveyId: number, recordUuids: string[], client: DbClient = db) =>
   recordUuids.length === 0
-    ? []
+    ? Promise.resolve([])
     : client.manyOrNone(
         `
     UPDATE ${Schemata.getSchemaSurvey(surveyId)}.file
