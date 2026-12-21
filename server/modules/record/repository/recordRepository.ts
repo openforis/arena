@@ -312,7 +312,7 @@ const buildRecordsSummarySearchCondition = ({
   const searchConditions = []
   if (nodeDefKeysWhereConditions) searchConditions.push(`(${nodeDefKeysWhereConditions})`)
   if (summaryDefsWhereConditions) searchConditions.push(`(${summaryDefsWhereConditions})`)
-  searchConditions.push(`(owner_name ilike '%$/search:value/%')`)
+  searchConditions.push(`(owner_name ilike $/search/)`)
   return searchConditions.join(' OR ')
 }
 
@@ -431,9 +431,7 @@ export const fetchRecordsSummaryBySurveyId = (
   const getWhereConditionsByKeysOrSummaryDefs = ({ nodeDefs, objAlias }) =>
     nodeDefs
       ?.flatMap((nodeDef) =>
-        NodeDefTable.getColumnNames(nodeDef).map(
-          (colName) => ` (${objAlias} ->> '${colName}') ilike '%$/search:value/%'`
-        )
+        NodeDefTable.getColumnNames(nodeDef).map((colName) => ` (${objAlias} ->> '${colName}') ilike $/search/`)
       )
       .join(' OR ')
 
@@ -528,7 +526,7 @@ export const fetchRecordsSummaryBySurveyId = (
       surveyId,
       cycle,
       step,
-      search,
+      search: DbUtils.prepareParameterForFilter(search),
       limit: DbUtils.normalizeLimit(limit),
       offset: DbUtils.normalizeOffset(offset),
       recordUuids,

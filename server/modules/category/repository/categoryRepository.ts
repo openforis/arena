@@ -300,7 +300,7 @@ export const fetchCategoriesBySurveyId = (
     {
       offset,
       limit,
-      search: `%${search}%`,
+      search: DbUtils.prepareParameterForFilter(search),
     },
     (row) => DB.transformCallback(row, draft, true)
   )
@@ -331,7 +331,7 @@ export const fetchCategoriesAndLevelsBySurveyId = async (
     {
       offset,
       limit,
-      search: `%${search}%`,
+      search: DbUtils.prepareParameterForFilter(search),
     }
   )
   return categories || {}
@@ -530,7 +530,7 @@ const _getCategoryItemSearchCondition = ({
 }
 
 const _getSearchQueryParam = ({ searchValue }: { searchValue: string | null }) =>
-  `%${String(searchValue).toLocaleLowerCase().trim().replaceAll(' ', '%')}%`
+  `%${DbUtils.escapeLikeWildcards(String(searchValue).toLocaleLowerCase().trim()).replaceAll(' ', '%')}%`
 
 const _getSelectItemsByParentId = ({
   surveyId,
