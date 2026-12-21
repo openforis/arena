@@ -141,7 +141,13 @@ export const sendStream = ({
       logger.error(`Error sending stream: ${error}`)
     }
     // e.g. deletes the sent file: not after an interrupted download, so it can be downloaded again
-    if (!error && onEnd) await onEnd()
+    if (error || !onEnd) return
+    try {
+      await onEnd()
+    } catch (onEndError) {
+      // a rejection here would be unhandled (the callback runs after the route handler returned)
+      logger.error(`Error after sending stream: ${onEndError}`)
+    }
   })
 }
 

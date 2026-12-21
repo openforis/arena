@@ -35,4 +35,21 @@ describe('Response.sendStream', () => {
     await new Promise(setImmediate)
     expect(onEnd).not.toHaveBeenCalled()
   })
+
+  it('logs an onEnd error instead of rejecting', async () => {
+    const res = new PassThrough()
+    const onEnd = jest.fn().mockRejectedValue(new Error('file already deleted'))
+    const onUnhandledRejection = jest.fn()
+    process.on('unhandledRejection', onUnhandledRejection)
+    try {
+      sendStream({ res: res as unknown as ExpressResponse, stream: Readable.from(['a']), onEnd })
+      res.resume()
+      await finished(res)
+      await new Promise((resolve) => setTimeout(resolve, 10))
+      expect(onEnd).toHaveBeenCalledTimes(1)
+      expect(onUnhandledRejection).not.toHaveBeenCalled()
+    } finally {
+      process.off('unhandledRejection', onUnhandledRejection)
+    }
+  })
 })
