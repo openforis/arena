@@ -113,6 +113,7 @@ export default {
     'This category is too large to check the missing labels; try again later or use a smaller category.',
   chainCannotBeSaved: 'Chain is invalid and cannot be saved',
   csv: {
+    duplicateHeaders: 'Duplicate headers found: {{headers}}',
     emptyHeaderFound: 'Empty header found at column {{columnPosition}}',
     emptyHeaders: 'Empty headers found',
   },
