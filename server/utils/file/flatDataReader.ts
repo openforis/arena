@@ -30,7 +30,12 @@ const _extractValidHeaders = (row: unknown[]): string[] => {
     }
   }
   if (!nonEmptyHeaderFound) {
-    throw new SystemError('appErrors:csv.emptyHeadersFound')
+    throw new SystemError('appErrors:csv.emptyHeaders')
+  }
+  // a repeated header would silently overwrite the values of the previous column with the same name
+  const duplicateHeaders = headers.filter((header, index) => headers.indexOf(header) !== index)
+  if (duplicateHeaders.length > 0) {
+    throw new SystemError('appErrors:csv.duplicateHeaders', { headers: [...new Set(duplicateHeaders)].join(', ') })
   }
   return headers
 }
