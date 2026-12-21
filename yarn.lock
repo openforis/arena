@@ -3940,9 +3940,9 @@ __metadata:
   languageName: node
   linkType: hard
 
-"@openforis/arena-core@npm:^3.3.3":
-  version: 3.3.3
-  resolution: "@openforis/arena-core@npm:3.3.3"
+"@openforis/arena-core@npm:^3.3.22":
+  version: 3.3.22
+  resolution: "@openforis/arena-core@npm:3.3.22"
   dependencies:
     "@jsep-plugin/regex": "npm:^1.1.0"
     "@turf/bearing": "npm:^7.5.1"
@@ -3958,17 +3958,17 @@ __metadata:
     n2words: "npm:^6.4.0"
     proj4: "npm:^2.23.0"
     uuid: "npm:^14.0.3"
-  checksum: 10c0/86976e86dd38f8869e644f9cb900809caa7c9f5525142fc1ecf2e7cc78a1d048d68b3d8402fa0be83fb1e96e66ccedeb122089e5ab7835295691e6926fa26bfb
+  checksum: 10c0/e45239a3a050e04d1776c713c72a7bf2362c4a2e43862b4a49c8d9d21da340a1359dd03485eca03d1576389d725841c423dc51650ae02706882eb38c0e5e005c
   languageName: node
   linkType: hard
 
-"@openforis/arena-server@npm:^3.2.5":
-  version: 3.2.5
-  resolution: "@openforis/arena-server@npm:3.2.5"
+"@openforis/arena-server@npm:^3.2.9":
+  version: 3.2.9
+  resolution: "@openforis/arena-server@npm:3.2.9"
   dependencies:
     "@aws-sdk/client-s3": "npm:^3.1194.0"
     "@godaddy/terminus": "npm:^4.12.1"
-    "@openforis/arena-core": "npm:^3.3.3"
+    "@openforis/arena-core": "npm:^3.3.22"
     bcryptjs: "npm:^3.0.3"
     compression: "npm:^1.8.2"
     cookie-parser: "npm:^1.4.7"
@@ -3989,7 +3989,7 @@ __metadata:
     pdfkit: "npm:^0.21.0"
     pg-promise: "npm:^12.9.0"
     socket.io: "npm:^4.8.4"
-  checksum: 10c0/e4c6ee8e4520214f424a95cb76372d9420d7cd1f7c1ce582394ef8da8c42d511e74bad0405709a2694794f89e6885bb0f0b05d50e2681b97bba2b205a55fa6d0
+  checksum: 10c0/d27062269c079a5d04164c2cff3598152fa20464386af65c7005d5f5cb18aca0ca01b0b9b0fe898460c99cbab88b73e2ae59cb907570d51c43356bef5f2f3ed2
   languageName: node
   linkType: hard
 
@@ -14155,8 +14155,8 @@ __metadata:
     "@mui/x-date-pickers": "npm:^9.20.0"
     "@mui/x-tree-view": "npm:^9.20.0"
     "@ngageoint/geopackage": "npm:^4.2.10"
-    "@openforis/arena-core": "npm:^3.3.3"
-    "@openforis/arena-server": "npm:^3.2.5"
+    "@openforis/arena-core": "npm:^3.3.22"
+    "@openforis/arena-server": "npm:^3.2.9"
     "@playwright/test": "npm:1.66.1"
     "@pmmmwh/react-refresh-webpack-plugin": "npm:^0.6.3"
     "@react-leaflet/core": "npm:3.0.0"
