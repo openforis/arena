@@ -20,7 +20,7 @@ import { createRecordEvaluationContext } from '@server/modules/record/manager/re
 import * as RecordManager from '@server/modules/record/manager/recordManager'
 import type { QualifierFilter } from '@server/modules/record/repository/qualifierFiltersSqlConditions'
 
-import type { TableImportDestination } from '../tableImportDestination'
+import { resolveTableImportDestination, type TableImportDestination } from '../tableImportDestination'
 
 import { DataImportRecordPermissions } from './dataImportRecordPermissions'
 
@@ -43,6 +43,9 @@ type RecordProviderContext = {
   recordsSummary: RecordSummaryItem[]
   recordsSummaryIndex?: RecordsSummaryIndex | null
   tableImportDestination?: TableImportDestination | null
+  recordUuid?: string
+  parentNodeUuid?: string
+  nodeDefUuid?: string
 }
 
 const checkRootKeysSpecified = ({
@@ -215,10 +218,11 @@ const fetchOrCreateRecord = async ({
     recordsSummary,
     survey,
     surveyId,
-    tableImportDestination,
     updateRecordsInAnalysis,
     user,
   } = context
+
+  const tableImportDestination = resolveTableImportDestination(context)
 
   if (tableImportDestination) {
     const recordUuid = tableImportDestination.recordUuid

@@ -127,6 +127,7 @@ export const tableImportTemplateOmitsAncestorKeysTest = async ({ user, fileForma
   const chunks: Buffer[] = []
   outputStream.on('data', (chunk) => chunks.push(chunk))
   const res = Object.assign(outputStream, {
+    set: () => res,
     setHeader: () => res,
     getHeader: () => undefined,
   })

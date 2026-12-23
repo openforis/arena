@@ -4,6 +4,7 @@ import * as NodeDef from '@core/survey/nodeDef'
 import {
   assertTableImportAllowed,
   parseTableImportDestination,
+  resolveTableImportDestination,
 } from '@server/modules/dataImport/service/tableImportDestination'
 
 describe('tableImportDestination', () => {
@@ -29,6 +30,36 @@ describe('tableImportDestination', () => {
     expect(() =>
       parseTableImportDestination({ recordUuid: 'record-uuid', nodeDefUuid: 'table-uuid' })
     ).toThrow('Table import requires both recordUuid and parentNodeUuid')
+  })
+
+  test('resolveTableImportDestination parses destination fields from job context', () => {
+    expect(
+      resolveTableImportDestination({
+        recordUuid: 'record-uuid',
+        parentNodeUuid: 'parent-uuid',
+        nodeDefUuid: 'table-uuid',
+      })
+    ).toEqual({
+      recordUuid: 'record-uuid',
+      parentNodeUuid: 'parent-uuid',
+      nodeDefUuid: 'table-uuid',
+    })
+  })
+
+  test('resolveTableImportDestination prefers the cached value on context', () => {
+    const cached = {
+      recordUuid: 'cached-record',
+      parentNodeUuid: 'cached-parent',
+      nodeDefUuid: 'cached-table',
+    }
+    expect(
+      resolveTableImportDestination({
+        tableImportDestination: cached,
+        recordUuid: 'other-record',
+        parentNodeUuid: 'other-parent',
+        nodeDefUuid: 'other-table',
+      })
+    ).toBe(cached)
   })
 
   test('rejects an Enumerate table', () => {

@@ -29,7 +29,7 @@ import { DataImportFileReader } from './dataImportFileReader'
 import { DataImportFlatDataFileReader } from './dataImportFlatDataFileReader'
 import {
   assertTableImportAllowed,
-  parseTableImportDestination,
+  resolveTableImportDestination,
   type TableImportDestination,
 } from '../tableImportDestination'
 
@@ -180,11 +180,11 @@ export default class FlatDataImportJob extends DataImportBaseJob {
   async onStart() {
     await super.onStart()
     const survey = await this.fetchSurvey()
-    const { includeFiles, filePath, nodeDefUuid, recordUuid, parentNodeUuid, insertNewRecords } = this.context
+    const { includeFiles, filePath, insertNewRecords, nodeDefUuid } = this.context
 
-    const tableImportDestination = parseTableImportDestination({ recordUuid, parentNodeUuid, nodeDefUuid })
+    const tableImportDestination = resolveTableImportDestination({ ...this.params, ...this.context })
     if (tableImportDestination) {
-      assertTableImportAllowed({ nodeDef: Survey.getNodeDefByUuid(nodeDefUuid)(survey) })
+      assertTableImportAllowed({ nodeDef: Survey.getNodeDefByUuid(tableImportDestination.nodeDefUuid)(survey) })
       if (insertNewRecords) {
         throw new Error('Table import cannot insert new root records')
       }
@@ -406,7 +406,7 @@ export default class FlatDataImportJob extends DataImportBaseJob {
       }
 
       const evaluationContext = this.getRecordEvaluationContext()
-      const { tableImportDestination } = context
+      const tableImportDestination = resolveTableImportDestination(context)
       const entityLookup = tableImportDestination
         ? await getOrCreateTableImportEntity({
             record: this.currentRecord,

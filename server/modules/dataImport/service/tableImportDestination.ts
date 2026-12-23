@@ -24,6 +24,29 @@ export const parseTableImportDestination = ({
   return { recordUuid, parentNodeUuid, nodeDefUuid }
 }
 
+type TableImportDestinationContext = {
+  tableImportDestination?: TableImportDestination | null
+  recordUuid?: string
+  parentNodeUuid?: string
+  nodeDefUuid?: string
+}
+
+/** Resolves destination from the cached value or job context params (inner jobs share context with the parent). */
+export const resolveTableImportDestination = (
+  context: TableImportDestinationContext
+): TableImportDestination | null => {
+  if (context.tableImportDestination != null) {
+    return context.tableImportDestination
+  }
+  const nodeDefUuid = context.nodeDefUuid
+  if (!nodeDefUuid) return null
+  return parseTableImportDestination({
+    recordUuid: context.recordUuid,
+    parentNodeUuid: context.parentNodeUuid,
+    nodeDefUuid,
+  })
+}
+
 export const assertTableImportAllowed = ({ nodeDef }: { nodeDef: ArenaAnyNodeDef }) => {
   if (NodeDef.isEnumerate(nodeDef)) {
     throw new Error('Table import is not allowed on Enumerate tables')
