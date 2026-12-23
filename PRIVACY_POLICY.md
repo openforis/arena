@@ -1,8 +1,8 @@
 # Open Foris Arena – Privacy Policy
 
-_Last updated: 24 November 2026_
+_Last updated: 23 December 2026_
 
-This Privacy Policy explains how personal data is collected, used, shared and protected when you use Open Foris Arena ("Arena", "the platform", "we", "us"), the cloud-based platform for the collection, management, validation and analysis of data from field inventories and questionnaires.
+This Privacy Policy explains how personal data is collected, used, shared and protected when you use Open Foris Arena ("Arena", "the platform", "we", "us"), a digital solution owned and managed by the Open Foris Initiative of the Food and Agriculture Organization of the United Nations ("FAO") for the collection, management, validation and analysis of data from field inventories and questionnaires.
 
 By accessing or using Arena you acknowledge that you have read and understood this Privacy Policy. If you do not agree with it, please do not use the platform.
 
@@ -122,7 +122,7 @@ You have the following rights over your personal data. They are granted by many 
 - **Portability**: you can receive your data in a format that other software can read. You can export survey data from the platform yourself (e.g. as CSV files); for your account data, ask us.
 - **Complaint**: if you think that your personal data has been handled incorrectly, contact us first, so that we can fix the problem. You may also have the right to complain to the data protection authority of your country.
 
-To exercise these rights, contact us as described in section 11. We answer within 30 days. We may ask you to confirm your identity first (e.g. by writing from the email address of your account), to make sure we do not disclose or delete someone else's data.
+To exercise these rights, contact us as described in section 11. We answer within 5 days. We may ask you to confirm your identity first (e.g. by writing from the email address of your account), to make sure we do not disclose or delete someone else's data.
 
 Personal data contained in a survey (e.g. data about interviewees) is controlled by the owner of that survey: send requests about that data to the survey owner, who can correct or delete it directly in Arena. If you cannot reach the survey owner, contact us.
 
