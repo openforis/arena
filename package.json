@@ -70,7 +70,6 @@
     "adm-zip": "^0.6.1",
     "babel-jest": "^30.5.2",
     "babel-loader": "^10.1.1",
-    "cache-loader": "^4.1.0",
     "copy-webpack-plugin": "^14.0.0",
     "cross-env": "^10.1.0",
     "css-loader": "^7.1.5",
@@ -139,8 +138,8 @@
     "@mui/x-date-pickers": "^9.20.0",
     "@mui/x-tree-view": "^9.20.0",
     "@ngageoint/geopackage": "^4.2.10",
-    "@openforis/arena-core": "^3.3.23",
-    "@openforis/arena-server": "^3.2.14",
+    "@openforis/arena-core": "^3.4.1",
+    "@openforis/arena-server": "^3.3.1",
     "@react-leaflet/core": "3.0.0",
     "@reduxjs/toolkit": "^2.16.0",
     "@sendgrid/mail": "^8.1.6",
@@ -259,7 +258,11 @@
     "codemirror": "6.0.2"
   },
   "browserslist": [
-    "last 2 versions"
+    "chrome >= 112",
+    "edge >= 112",
+    "firefox >= 116",
+    "safari >= 17",
+    "ios_saf >= 17"
   ],
   "lint-staged": {
     "{common,core,server,test,webapp}/**/*.{ts,tsx,mts}": "eslint --cache --fix"

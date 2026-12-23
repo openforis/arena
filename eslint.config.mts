@@ -68,7 +68,7 @@ export default defineConfig([
   {
     files: ['**/*.ts', '**/*.tsx', '**/*.mts', '**/*.cts'],
     languageOptions: {
-      ecmaVersion: 2022,
+      ecmaVersion: 2024,
       sourceType: 'module',
       parser: parserTypeScript,
       parserOptions: {
