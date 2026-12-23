@@ -5,6 +5,7 @@ import { UUIDs } from '@openforis/arena-core'
 import type { ArenaAnyNodeDef } from '@openforis/arena-core'
 
 import * as JobSerialized from '@common/job/jobSerialized'
+import { NodeValueFormatter } from '@core/record/nodeValueFormatter'
 import * as NodeDef from '@core/survey/nodeDef'
 import * as Record from '@core/record/record'
 import { Button, Dropzone } from '@webapp/components'
@@ -14,7 +15,7 @@ import { Typography } from '@webapp/components/ui'
 import * as API from '@webapp/service/api'
 import { useAppDispatch } from '@webapp/store'
 import { JobActions } from '@webapp/store/app'
-import { useSurveyCycleKey, useSurveyId } from '@webapp/store/survey'
+import { useSurvey, useSurveyCycleKey, useSurveyId, useSurveyPreferredLang } from '@webapp/store/survey'
 import { ImportStartButton } from '@webapp/views/Data/DataImport/ImportStartButton'
 import { useI18n } from '@webapp/store/system'
 import { RecordActions, useRecord } from '@webapp/store/ui/record'
@@ -57,8 +58,13 @@ const TableImportDialog = (props: TableImportDialogProps) => {
   const dispatch = useAppDispatch()
   const i18n = useI18n()
   const surveyId = useSurveyId()
+  const survey = useSurvey()
   const cycle = useSurveyCycleKey()
+  const lang = useSurveyPreferredLang()
   const record = useRecord()
+  const recordPath = record
+    ? NodeValueFormatter.getFormattedRecordKeys({ survey, record, lang }).join(', ')
+    : recordUuid
 
   const [file, setFile] = useState<File | null>(null)
   const [fileFormat, setFileFormat] = useState<string | null>(null)
@@ -152,7 +158,7 @@ const TableImportDialog = (props: TableImportDialogProps) => {
     <Modal className="modal--centered" onClose={onClose} showCloseButton title="surveyForm:tableImportDialogTitle">
       <ModalBody>
         <Typography variant="body2">
-          {i18n.t('surveyForm:tableImportDestination', { tableLabel })}
+          {i18n.t('surveyForm:tableImportDestination', { recordPath, tableLabel })}
         </Typography>
         <Dropzone
           accept={fileAccept}

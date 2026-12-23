@@ -1,5 +1,7 @@
 import type { Router } from 'express'
 
+import * as Survey from '@core/survey/survey'
+import SystemError, { StatusCodes } from '@core/systemError'
 import * as JobUtils from '@server/job/jobUtils'
 import {
   processChunkedFileForBackgroundMerge,
@@ -10,9 +12,10 @@ import {
   requireRecordCreatePermission,
   requireRecordEditPermission,
 } from '../../auth/authApiMiddleware'
+import * as SurveyManager from '../../survey/manager/surveyManager'
 import * as DataImportService from '../service/dataImportService'
 import { DataImportTemplateService } from '../service/dataImportTemplateService'
-import { parseTableImportDestination } from '../service/tableImportDestination'
+import { assertTableImportAllowed, parseTableImportDestination } from '../service/tableImportDestination'
 
 const uriPrefix = '/survey/:surveyId/data-import'
 
@@ -104,7 +107,16 @@ export const init = (app: Router) => {
 
   app.get(`${uriPrefix}/flat-data/table-template`, requireRecordEditPermission, async (req, res) => {
     const { surveyId, nodeDefUuid, cycle, fileFormat, recordUuid, parentNodeUuid } = Request.getParams(req)
-    parseTableImportDestination({ recordUuid, parentNodeUuid, nodeDefUuid })
+    const destination = parseTableImportDestination({ recordUuid, parentNodeUuid, nodeDefUuid })
+    if (!destination) {
+      throw new SystemError(
+        'Table import requires both recordUuid and parentNodeUuid',
+        {},
+        StatusCodes.BAD_REQUEST
+      )
+    }
+    const survey = await SurveyManager.fetchSurveyAndNodeDefsBySurveyId({ surveyId, cycle })
+    assertTableImportAllowed({ nodeDef: Survey.getNodeDefByUuid(destination.nodeDefUuid)(survey) })
     await DataImportTemplateService.exportDataImportTemplate({
       surveyId,
       cycle,

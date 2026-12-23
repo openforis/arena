@@ -86,7 +86,7 @@ export const deleteRecordTableNodes = async ({
       lang,
       ...(clearNonApplicableValuesConfirmed ? { clearNonApplicableValuesConfirmed } : {}),
     },
-  })
+  }).then((response) => response.data)
 
 // ==== DATA IMPORT
 export const startCollectRecordsImportJob = async ({

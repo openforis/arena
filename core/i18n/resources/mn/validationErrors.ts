@@ -73,6 +73,8 @@ export default {
     recordKeyMissingOrInvalid: 'Түлхүүр шинж чанар "{{keyName}}"-д дутуу эсвэл хүчингүй утга',
     recordNotEditable: 'Түлхүүр "{{keyValues}}"-тэй бичлэгийг шинэчлэх боломжгүй: танд үүнийг засах эрх байхгүй',
     recordNotFound: 'Түлхүүр "{{keyValues}}"-тэй бичлэг олдсонгүй',
+    tableImportDuplicateKey: 'Duplicate table key in the import file',
+    tableImportDestinationMismatch: 'The import destination does not match the open table',
   },
   expressions: {
     cannotGetChildOfAttribute: 'шинж чанар {{parentName}}-ийн хүүхэд зангилаа {{childName}}-г авах боломжгүй',

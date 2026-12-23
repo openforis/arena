@@ -37,7 +37,11 @@ const TableDeleteSelectedDialog = (props: TableDeleteSelectedDialogProps) => {
     dispatch(LoaderActions.showLoader())
 
     try {
-      await dispatch(RecordActions.removeTableNodes(nodeDef, nodeUuids))
+      const result = await dispatch(RecordActions.removeTableNodes(nodeDef, nodeUuids))
+      if (result?.confirmationRequired) {
+        onClose()
+        return
+      }
       dispatch(
         RecordActions.checkInRecord({
           draft: Record.isPreview(record),

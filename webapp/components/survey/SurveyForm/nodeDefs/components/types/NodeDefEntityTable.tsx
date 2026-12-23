@@ -2,6 +2,8 @@ import './NodeDefEntityTable.scss'
 
 import { useCallback, useEffect, useMemo, useState } from 'react'
 
+import { Objects, RecordNodes } from '@openforis/arena-core'
+
 import * as Node from '@core/record/node'
 import * as NodeDef from '@core/survey/nodeDef'
 import { ButtonIconAdd } from '@webapp/components'
@@ -17,6 +19,7 @@ import TableImportExportMenu from './TableImportExportMenu'
 const NodeDefEntityTable = (props) => {
   const {
     canAddNode,
+    canDeleteNode,
     canEditRecord,
     edit,
     entry,
@@ -51,6 +54,13 @@ const NodeDefEntityTable = (props) => {
     () => (nodes ?? []).filter((node) => !Node.isPlaceholder(node)).map((node) => Node.getUuid(node)),
     [nodes]
   )
+
+  const minCount = RecordNodes.getChildrenMinCount({ parentNode, nodeDef })
+  const remainingAfterDelete = nodeUuids.length - selectedNodeUuids.length
+  const canDeleteSelectedRows =
+    Boolean(canDeleteNode) &&
+    selectedNodeUuids.length > 0 &&
+    (Objects.isEmpty(minCount) || remainingAfterDelete >= Number(minCount))
 
   useEffect(() => {
     setSelectedNodeUuids((prev) => prev.filter((uuid) => nodeUuids.includes(uuid)))
@@ -90,7 +100,7 @@ const NodeDefEntityTable = (props) => {
                 onImportDataClick={() => setImportDialogOpen(true)}
                 parentNodeUuid={parentNodeUuid}
                 recordUuid={recordUuid}
-                selectedRowCount={selectedNodeUuids.length}
+                selectedRowCount={canDeleteSelectedRows ? selectedNodeUuids.length : 0}
               />
             )}
             {canAddNode && (

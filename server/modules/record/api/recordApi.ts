@@ -682,7 +682,7 @@ export const init = (app: Router) => {
       const socketId = Request.getSocketId(req)
       const nodeUuidList = (Array.isArray(nodeUuids) ? nodeUuids : []) as string[]
 
-      await RecordService.deleteNodes({
+      const result = await RecordService.deleteNodes({
         socketId,
         user,
         surveyId,
@@ -695,6 +695,11 @@ export const init = (app: Router) => {
         lang,
         clearNonApplicableValuesConfirmed,
       })
+
+      if (result?.confirmationRequired) {
+        res.json({ status: 'ok', confirmationRequired: true })
+        return
+      }
 
       sendOk(res)
     }

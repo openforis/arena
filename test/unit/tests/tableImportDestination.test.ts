@@ -1,6 +1,7 @@
 import type { ArenaAnyNodeDef } from '@openforis/arena-core'
 
 import * as NodeDef from '@core/survey/nodeDef'
+import SystemError from '@core/systemError'
 import {
   assertTableImportAllowed,
   parseTableImportDestination,
@@ -29,7 +30,7 @@ describe('tableImportDestination', () => {
   test('throws when only one destination field is present', () => {
     expect(() =>
       parseTableImportDestination({ recordUuid: 'record-uuid', nodeDefUuid: 'table-uuid' })
-    ).toThrow('Table import requires both recordUuid and parentNodeUuid')
+    ).toThrow(SystemError)
   })
 
   test('resolveTableImportDestination parses destination fields from job context', () => {
@@ -67,6 +68,6 @@ describe('tableImportDestination', () => {
       props: { enumerate: true, multiple: true },
       type: NodeDef.nodeDefType.entity,
     } as unknown as ArenaAnyNodeDef
-    expect(() => assertTableImportAllowed({ nodeDef })).toThrow('Table import is not allowed on Enumerate tables')
+    expect(() => assertTableImportAllowed({ nodeDef })).toThrow(SystemError)
   })
 })

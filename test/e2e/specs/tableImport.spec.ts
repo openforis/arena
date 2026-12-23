@@ -29,7 +29,7 @@ const selectImportFile = async ({ page, rows }: { page: Page; rows: string[][] }
 const openPlotImportDialog = async (page: Page) => {
   await page.getByTestId(TestId.surveyForm.tableImportExportBtn(plot.name)).click()
   await page.getByRole('menuitem', { name: 'Import data' }).click()
-  await expect(page.getByText('Import into table Plot')).toBeVisible()
+  await expect(page.getByText(/Import into .+ \/ Plot/)).toBeVisible()
 }
 
 test.use({
@@ -67,7 +67,7 @@ test('imports rows into the open table without parent keys', async ({ page, samp
 
   await page.getByTestId(TestId.surveyForm.tableImportConfirmBtn).click()
   await expect(page.locator('.app-job-monitor')).toBeHidden({ timeout: jobTimeout })
-  await expect(page.getByText('Import into table Plot')).toBeHidden({ timeout: jobTimeout })
+  await expect(page.getByText(/Import into .+ \/ Plot/)).toBeHidden({ timeout: jobTimeout })
   await new RecordForm(page).waitForHeaderLoader()
   await expect(plotDataRows(page)).toHaveCount(2, { timeout: jobTimeout })
   await expect(page.locator(`input[value="${newPlotText}"]`)).toBeVisible()

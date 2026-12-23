@@ -232,7 +232,7 @@ En Arena Mobile:
   tableDeleteSelectedRows: 'Eliminar filas seleccionadas',
   tableImportConfirm: 'Importar',
   tableImportData: 'Importar datos',
-  tableImportDestination: 'Importar en la tabla {{tableLabel}}',
+  tableImportDestination: 'Importar en {{recordPath}} / {{tableLabel}}',
   tableImportDialogTitle: 'Importar datos',
   tableImportDryRunAdd: '{{count}} a añadir',
   tableImportDryRunErrors: '{{count}} errores',

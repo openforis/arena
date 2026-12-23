@@ -253,3 +253,103 @@ export const tableImportBatchDeleteSelectedRowsTest = async ({ user, fileFormat 
     })
   ).rejects.toBeInstanceOf(SystemError)
 }
+
+const _openImportedPlotTable = async ({ user, fileFormat }) => {
+  const survey = await _buildSurvey({ user })
+  const surveyId = Survey.getId(survey)
+
+  _expectJobSucceeded(
+    await _runImport({
+      user,
+      survey,
+      fileFormat,
+      entityName: clusterName,
+      rows: [[clusterIdName], [1]],
+      insertNewRecords: true,
+    })
+  )
+  _expectJobSucceeded(
+    await _runImport({
+      user,
+      survey,
+      fileFormat,
+      rows: [
+        [clusterIdName, plotIdName, plotSizeName],
+        [1, 1, 10],
+      ],
+      insertMissingNodes: true,
+    })
+  )
+
+  const recordSummary = (
+    await RecordManager.fetchRecordsSummaryBySurveyId({ surveyId, cycle: Survey.cycleOneKey, offset: 0, limit: null })
+  ).list[0]
+  const recordUuid = Record.getUuid(recordSummary)
+  const record = await RecordManager.fetchRecordAndNodesByUuid({ surveyId, recordUuid })
+  return {
+    survey,
+    recordUuid,
+    parentNodeUuid: Node.getUuid(Record.getRootNode(record)),
+  }
+}
+
+export const tableImportSkipUnchangedRowTest = async ({ user, fileFormat }) => {
+  const { survey, recordUuid, parentNodeUuid } = await _openImportedPlotTable({ user, fileFormat })
+  const jobDryRun = await _runImport({
+    user,
+    survey,
+    fileFormat,
+    recordUuid,
+    parentNodeUuid,
+    insertMissingNodes: true,
+    dryRun: true,
+    JobClass: DataImportValidationJob,
+    rows: [
+      ['plot_id', 'plot_size'],
+      [1, 10],
+    ],
+  })
+  _expectJobSucceeded(jobDryRun)
+  expect(jobDryRun.result.skippedRows).toBe(1)
+  expect(jobDryRun.result.addedRows).toBe(0)
+  expect(jobDryRun.result.updatedRows).toBe(0)
+}
+
+export const tableImportDuplicateKeyIsErrorTest = async ({ user, fileFormat }) => {
+  const { survey, recordUuid, parentNodeUuid } = await _openImportedPlotTable({ user, fileFormat })
+  const jobDryRun = await _runImport({
+    user,
+    survey,
+    fileFormat,
+    recordUuid,
+    parentNodeUuid,
+    insertMissingNodes: true,
+    dryRun: true,
+    JobClass: DataImportValidationJob,
+    rows: [
+      ['plot_id', 'plot_size'],
+      [2, 20],
+      [2, 30],
+    ],
+  })
+  expect(JSON.stringify(jobDryRun.errors)).toContain('validationErrors:dataImport.tableImportDuplicateKey')
+  expect((await _fetchRecordsSummaries({ survey }))[0].plots).toEqual({ 1: { size: 10, sizeDouble: 20 } })
+}
+
+export const tableImportFailedValidationWritesNothingTest = async ({ user, fileFormat }) => {
+  const { survey, recordUuid, parentNodeUuid } = await _openImportedPlotTable({ user, fileFormat })
+  const job = await _runImport({
+    user,
+    survey,
+    fileFormat,
+    recordUuid,
+    parentNodeUuid,
+    insertMissingNodes: true,
+    rows: [
+      ['plot_id', 'plot_size'],
+      [2, 'not-a-number'],
+    ],
+  })
+  expect(job.isSucceeded()).toBe(false)
+  expect((await _fetchRecordsSummaries({ survey }))[0].plots).toEqual({ 1: { size: 10, sizeDouble: 20 } })
+}

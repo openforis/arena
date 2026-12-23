@@ -74,6 +74,8 @@ export default {
     recordNotEditable:
       'Datensatz mit den Schlüsseln „{{keyValues}}“ kann nicht aktualisiert werden: Sie dürfen ihn nicht bearbeiten',
     recordNotFound: 'Datensatz mit den Schlüsseln „{{keyValues}}“ nicht gefunden',
+    tableImportDuplicateKey: 'Duplicate table key in the import file',
+    tableImportDestinationMismatch: 'The import destination does not match the open table',
   },
   expressions: {
     cannotGetChildOfAttribute: 'Unterknoten {{childName}} des Attributs {{parentName}} kann nicht abgerufen werden',

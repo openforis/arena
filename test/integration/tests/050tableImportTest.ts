@@ -12,4 +12,13 @@ describe.each(fileFormats)('Table import (%s)', (fileFormat) => {
 
   test('Batch delete removes selected table rows in the open record', () =>
     TableImportTest.tableImportBatchDeleteSelectedRowsTest({ user: getContextUser(), fileFormat }))
+
+  test('Dry-run skips an unchanged table row', () =>
+    TableImportTest.tableImportSkipUnchangedRowTest({ user: getContextUser(), fileFormat }))
+
+  test('Duplicate table keys in the file are errors and write nothing', () =>
+    TableImportTest.tableImportDuplicateKeyIsErrorTest({ user: getContextUser(), fileFormat }))
+
+  test('Failed validation writes nothing', () =>
+    TableImportTest.tableImportFailedValidationWritesNothingTest({ user: getContextUser(), fileFormat }))
 })

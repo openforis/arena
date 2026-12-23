@@ -17,7 +17,8 @@ import {
   SurveyDocImages,
   SurveyDocPlace,
 } from '@openforis/arena-core'
-import { SurveyDocxGenerator, type SurveyDocxOptions, SurveyPdfGenerator } from '@openforis/arena-server'
+import { SurveyDocxGenerator, type SurveyDocxOptions, SurveyPdfGenerator, WebSocketServer } from '@openforis/arena-server'
+import { WebSocketEvents } from '@common/webSocket/webSocketEvents'
 
 import * as ActivityLog from '@common/activityLog/activityLog'
 import { ExportFileNameGenerator } from '@common/dataExport/exportFileNameGenerator'
@@ -758,9 +759,49 @@ export const deleteNodes = async ({
   lang: string
   clearNonApplicableValuesConfirmed?: boolean
 }) => {
-  if (nodeUuids.length === 0) return
+  if (nodeUuids.length === 0) return { confirmationRequired: false }
 
   await assertTableRowNodeUuidsInRecord({ surveyId, recordUuid, nodeDefUuid, nodeUuids })
+
+  if (!clearNonApplicableValuesConfirmed && socketId) {
+    const survey = await SurveyManager.fetchSurveyAndNodeDefsBySurveyId({ surveyId, draft })
+    if (!Survey.isKeepNonApplicableValues(Survey.getSurveyInfo(survey))) {
+      const record = await RecordManager.fetchRecordAndNodesByUuid({ surveyId, recordUuid })
+      const nodeDefUuidsToClear = new Set<string>()
+      const nodesToRestore: ArenaRecordNode[] = []
+      for (const nodeUuid of nodeUuids) {
+        const defsToClear = await RecordManager.findNodeDefUuidsToClearOnNodeDelete({
+          user,
+          survey,
+          record,
+          nodeUuid,
+          timezoneOffset,
+          lang,
+        })
+        if (defsToClear.length === 0) continue
+        defsToClear.forEach((defUuid) => nodeDefUuidsToClear.add(defUuid))
+        const node = Record.getNodeByUuid(nodeUuid)(record)
+        if (!node) continue
+        Record.getNodesArray(record)
+          .filter((candidate) => Node.getUuid(candidate) === nodeUuid || Records.isNodeDescendantOf(candidate, node)(record))
+          .forEach((candidate) => nodesToRestore.push(candidate))
+      }
+      if (nodeDefUuidsToClear.size > 0) {
+        WebSocketServer.notifySocket(socketId, WebSocketEvents.nodesUpdateClearNonApplicableValuesConfirm, {
+          recordUuid,
+          socketId,
+          nodeDelete: true,
+          nodeUuid: nodeUuids[0],
+          nodeUuids,
+          nodeDefUuid,
+          nodeDefUuidsToClear: [...nodeDefUuidsToClear],
+          nodesToRestore,
+          nodeUuidsToRemove: [],
+        })
+        return { confirmationRequired: true }
+      }
+    }
+  }
 
   for (const nodeUuid of nodeUuids) {
     await deleteNode({
@@ -776,6 +817,7 @@ export const deleteNodes = async ({
       clearNonApplicableValuesConfirmed,
     })
   }
+  return { confirmationRequired: false }
 }
 
 // generates the record file name in this format: file_SURVEYNAME_KEYVALUES_ATTRIBUTENAME_POSITION.EXTENSION

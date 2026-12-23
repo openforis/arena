@@ -74,6 +74,8 @@ export default {
     recordNotEditable:
       'L\'enregistrement avec les clés "{{keyValues}}" ne peut pas être mis à jour : vous n\'êtes pas autorisé à le modifier',
     recordNotFound: 'Enregistrement avec les clés "{{keyValues}}" introuvable',
+    tableImportDuplicateKey: 'Clé de tableau en double dans le fichier d\'import',
+    tableImportDestinationMismatch: 'La destination de l\'import ne correspond pas au tableau ouvert',
   },
   expressions: {
     cannotGetChildOfAttribute: "impossible d'obtenir le nœud enfant {{childName}} de l'attribut {{parentName}}",

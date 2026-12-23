@@ -8,6 +8,7 @@ import {
   SystemError,
 } from '@openforis/arena-core'
 
+import * as Node from '@core/record/node'
 import { NodeValueFormatter } from '@core/record/nodeValueFormatter'
 import { NodeValues } from '@core/record/nodeValues'
 import * as Record from '@core/record/record'
@@ -89,6 +90,26 @@ const checkCanUpdateRecord = ({
     })
   ) {
     throw new SystemError(Validation.messageKeys.dataImport.recordNotEditable, { keyValues })
+  }
+}
+
+const assertTableImportParent = ({
+  survey,
+  record,
+  destination,
+}: {
+  survey: ArenaSurvey
+  record: ArenaRecord
+  destination: TableImportDestination
+}) => {
+  const parentNode = Record.getNodeByUuid(destination.parentNodeUuid)(record)
+  const tableDef = Survey.getNodeDefByUuid(destination.nodeDefUuid)(survey)
+  if (
+    !parentNode ||
+    !tableDef ||
+    Node.getNodeDefUuid(parentNode) !== NodeDef.getParentUuid(tableDef)
+  ) {
+    throw new SystemError(Validation.messageKeys.dataImport.tableImportDestinationMismatch)
   }
 }
 
@@ -243,6 +264,7 @@ const fetchOrCreateRecord = async ({
         .join(', ')
 
       checkCanUpdateRecord({ context, record, keyValues: keyNameValuePairs })
+      assertTableImportParent({ survey, record, destination: tableImportDestination })
 
       return {
         newRecord: false,

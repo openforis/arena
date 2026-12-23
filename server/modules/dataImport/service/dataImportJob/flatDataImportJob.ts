@@ -9,6 +9,7 @@ import {
 } from '@openforis/arena-core'
 
 import * as Node from '@core/record/node'
+import { NodeValues } from '@core/record/nodeValues'
 import * as Record from '@core/record/record'
 import * as NodeDef from '@core/survey/nodeDef'
 import * as Survey from '@core/survey/survey'
@@ -109,7 +110,7 @@ const getOrCreateTableImportEntity = async ({
     return { entity, updateResult: new RecordUpdateResult({ record }) }
   }
 
-  return Record.getOrCreateEntityByKeys({
+  const created = await Record.getOrCreateEntityByKeys({
     ...evaluationContext,
     entityDefUuid: ancestorMultipleEntityDefUuid,
     valuesByDefUuid: appendParentEntityKeyValues({ survey, record, parentNode, valuesByDefUuid }),
@@ -119,6 +120,48 @@ const getOrCreateTableImportEntity = async ({
     updateDependents: false,
     entityKeysIndexCache,
   })(record)
+
+  if (Node.getParentUuid(created.entity) !== parentNodeUuid) {
+    const mismatch = new Error(Validation.messageKeys.dataImport.tableImportDestinationMismatch) as Error & {
+      key: string
+    }
+    mismatch.key = Validation.messageKeys.dataImport.tableImportDestinationMismatch
+    throw mismatch
+  }
+  return created
+}
+
+const buildTableImportKey = ({
+  survey,
+  nodeDefUuid,
+  valuesByDefUuid,
+}: {
+  survey: ArenaSurvey
+  nodeDefUuid: string
+  valuesByDefUuid: Record<string, unknown>
+}) => {
+  const tableDef = Survey.getNodeDefByUuid(nodeDefUuid)(survey)
+  return Survey.getNodeDefKeys(tableDef)(survey)
+    .map((keyDef) => JSON.stringify(valuesByDefUuid[NodeDef.getUuid(keyDef)] ?? null))
+    .join('|')
+}
+
+const areTableImportValuesEqual = ({
+  survey,
+  tableDefUuid,
+  key,
+  left,
+  right,
+}: {
+  survey: ArenaSurvey
+  tableDefUuid: string
+  key: string
+  left: unknown
+  right: unknown
+}) => {
+  const nodeDef = Survey.getNodeDefByName(key)(survey)
+  if (!nodeDef || NodeDef.getParentUuid(nodeDef) !== tableDefUuid) return left === right
+  return NodeValues.isValueEqual({ survey, nodeDef, value: left, valueSearch: right })
 }
 
 const determineAncestorMultipleEntityDefUuid = ({
@@ -160,6 +203,7 @@ export default class FlatDataImportJob extends DataImportBaseJob {
   updatedFilesByName: { [fileName: string]: SurveyFile.SurveyFile }
   updatedFilesByUuid: { [fileUuid: string]: SurveyFile.SurveyFile }
   tableImportAddedRows: number
+  tableImportSeenKeys: Set<string>
   tableImportSkippedRows: number
   tableImportUpdatedRows: number
 
@@ -186,6 +230,7 @@ export default class FlatDataImportJob extends DataImportBaseJob {
     this.tableImportAddedRows = 0
     this.tableImportUpdatedRows = 0
     this.tableImportSkippedRows = 0
+    this.tableImportSeenKeys = new Set<string>()
   }
 
   getImportContext() {
@@ -426,7 +471,15 @@ export default class FlatDataImportJob extends DataImportBaseJob {
         })
       : null
 
-    switch (classifyTableImportRow({ existingValues, incomingValues, errors })) {
+    switch (
+      classifyTableImportRow({
+        existingValues,
+        incomingValues,
+        errors,
+        areValuesEqual: (key, left, right) =>
+          areTableImportValuesEqual({ survey, tableDefUuid: nodeDefUuid, key, left, right }),
+      })
+    ) {
       case 'add':
         this.tableImportAddedRows += 1
         break
@@ -478,6 +531,31 @@ export default class FlatDataImportJob extends DataImportBaseJob {
 
     const tableImportDestination = resolveTableImportDestination(this.getImportContext())
     const { dryRun } = this.context
+
+    if (tableImportDestination && !hasInvalidKeys) {
+      const survey = this.context.survey
+      const tableKey = buildTableImportKey({
+        survey,
+        nodeDefUuid: tableImportDestination.nodeDefUuid,
+        valuesByDefUuid,
+      })
+      if (this.tableImportSeenKeys.has(tableKey)) {
+        const duplicateError = { key: Validation.messageKeys.dataImport.tableImportDuplicateKey }
+        this._addError(duplicateError.key)
+        if (dryRun) {
+          this.recordTableImportDryRunClassification({
+            existingEntity: null,
+            record: this.currentRecord ?? ({} as ArenaRecord),
+            tableImportDestination,
+            valuesByDefUuid,
+            rowErrors: [duplicateError],
+            hasInvalidKeys,
+          })
+        }
+        return
+      }
+      this.tableImportSeenKeys.add(tableKey)
+    }
 
     // the row cannot be matched with a record or entity: trying it would only add misleading "key not specified" errors
     if (hasInvalidKeys) {

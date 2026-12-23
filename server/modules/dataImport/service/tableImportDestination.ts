@@ -1,6 +1,7 @@
 import type { ArenaAnyNodeDef } from '@openforis/arena-core'
 
 import * as NodeDef from '@core/survey/nodeDef'
+import SystemError, { StatusCodes } from '@core/systemError'
 
 export type TableImportDestination = {
   recordUuid: string
@@ -19,7 +20,11 @@ export const parseTableImportDestination = ({
 }): TableImportDestination | null => {
   if (!recordUuid && !parentNodeUuid) return null
   if (!recordUuid || !parentNodeUuid) {
-    throw new Error('Table import requires both recordUuid and parentNodeUuid')
+    throw new SystemError(
+      'Table import requires both recordUuid and parentNodeUuid',
+      {},
+      StatusCodes.BAD_REQUEST
+    )
   }
   return { recordUuid, parentNodeUuid, nodeDefUuid }
 }
@@ -49,6 +54,6 @@ export const resolveTableImportDestination = (
 
 export const assertTableImportAllowed = ({ nodeDef }: { nodeDef: ArenaAnyNodeDef }) => {
   if (NodeDef.isEnumerate(nodeDef)) {
-    throw new Error('Table import is not allowed on Enumerate tables')
+    throw new SystemError('Table import is not allowed on Enumerate tables', {}, StatusCodes.BAD_REQUEST)
   }
 }
