@@ -1,5 +1,7 @@
 import { Transform } from 'node:stream'
 
+import type { ArenaUuid } from '@openforis/arena-core'
+
 import { Schemata } from '@common/model/db'
 import * as SchemaRdb from '@common/surveyRdb/schemaRdb'
 import * as A from '@core/arena'
@@ -100,7 +102,7 @@ const query = ({
   sortOrder,
 }: {
   surveyId: number
-  recordUuid: string
+  recordUuid: ArenaUuid
   rootDataViewName?: string | null
   filterBySurveyAttrs?: Record<string, any>
   recordAccessFilters?: RecordAccessFilters | null
@@ -234,7 +236,7 @@ export const fetchValidationReport = (
     cycle: string
     offset?: number
     limit?: number | null
-    recordUuid?: string
+    recordUuid?: ArenaUuid
     rootDataViewName?: string | null
     filterBySurveyAttrs?: Record<string, any>
     recordAccessFilters?: RecordAccessFilters | null
@@ -272,7 +274,7 @@ export const countValidationReportItems = (
   }: {
     surveyId: number
     cycle: string
-    recordUuid?: string
+    recordUuid?: ArenaUuid
     rootDataViewName?: string | null
     filterBySurveyAttrs?: Record<string, any>
     recordAccessFilters?: RecordAccessFilters | null
@@ -295,7 +297,7 @@ export const getValidationReportAsStream = (
   }: {
     surveyId: number
     cycle: string
-    recordUuid?: string
+    recordUuid?: ArenaUuid
     rootDataViewName?: string | null
     filterBySurveyAttrs?: Record<string, any>
     recordAccessFilters?: RecordAccessFilters | null

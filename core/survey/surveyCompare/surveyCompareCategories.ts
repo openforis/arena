@@ -1,3 +1,5 @@
+import type { ArenaUuid } from '@openforis/arena-core'
+
 import * as Category from '@core/survey/category'
 import * as CategoryItem from '@core/survey/categoryItem'
 import * as CategoryLevel from '@core/survey/categoryLevel'
@@ -22,8 +24,8 @@ export interface CategoryMatch {
   matchedBy?: string
 }
 
-export const categoryChangeId = (uuid: string): string => `category:${uuid}`
-export const categoryRemovalChangeId = (uuid: string): string => `categoryRemoval:${uuid}`
+export const categoryChangeId = (uuid: ArenaUuid): string => `category:${uuid}`
+export const categoryRemovalChangeId = (uuid: ArenaUuid): string => `categoryRemoval:${uuid}`
 
 /**
  * Matches the categories of two surveys: by uuid first, then by name.
@@ -89,7 +91,7 @@ export const indexItemsByCodePath = (items: any[] = []): Record<string, { item: 
   for (const item of items) {
     itemsByUuid[CategoryItem.getUuid(item)] = item
   }
-  const codePathByUuid: Record<string, string[]> = {}
+  const codePathByUuid: Record<ArenaUuid, string[]> = {}
   const getCodePath = (item: any): string[] => {
     const uuid = CategoryItem.getUuid(item)
     const cached = codePathByUuid[uuid]

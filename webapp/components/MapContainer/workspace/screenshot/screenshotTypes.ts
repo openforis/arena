@@ -1,3 +1,5 @@
+import type { ArenaUuid } from '@openforis/arena-core'
+
 export type ScreenshotCaptureMode = 'view' | 'plot'
 
 export type ScreenshotTarget = 'record' | 'file'
@@ -21,9 +23,9 @@ export type LatLngLiteral = { lat: number; lng: number }
 
 export type ScreenshotPlotCandidate = {
   key: string // `${recordUuid}-${parentUuid}`: one entry per plot
-  recordUuid: string
-  parentUuid: string // node uuid of the entity holding the location attribute
-  entityDefUuid: string // the plot entity: nearest multiple entity ancestor of the location attribute (or the root)
+  recordUuid: ArenaUuid
+  parentUuid: ArenaUuid // node uuid of the entity holding the location attribute
+  entityDefUuid: ArenaUuid // the plot entity: nearest multiple entity ancestor of the location attribute (or the root)
   entityName: string
   keys: string[]
   label: string
@@ -32,12 +34,12 @@ export type ScreenshotPlotCandidate = {
 }
 
 export type ScreenshotImageAttributeOption = {
-  uuid: string
-  parentUuid: string // node def uuid of the entity holding the attribute
+  uuid: ArenaUuid
+  parentUuid: ArenaUuid // node def uuid of the entity holding the attribute
   label: string
   multiple: boolean
   maxFileSizeMb: number
-  rowParentDefUuid: string | null // set when the parent is a multiple entity: the image goes in a new row under it
+  rowParentDefUuid: ArenaUuid | null // set when the parent is a multiple entity: the image goes in a new row under it
 }
 
 export type ScreenshotNotice = {

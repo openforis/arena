@@ -1,5 +1,7 @@
 import { IDBFactory } from 'fake-indexeddb'
 
+import type { ArenaUuid } from '@openforis/arena-core'
+
 import { createConversation, toConversationTitle } from '@webapp/ai/conversations/conversationModel'
 import { type ConversationStore, openConversationStore } from '@webapp/ai/conversations/conversationStore'
 import type { Conversation } from '@webapp/ai/conversations/types'
@@ -13,7 +15,7 @@ const conversation = ({
   surveyId = 7 as number | null,
 }: {
   seconds: number
-  userUuid?: string
+  userUuid?: ArenaUuid
   surveyId?: number | null
 }): Conversation => {
   counter += 1

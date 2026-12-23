@@ -1,10 +1,4 @@
-import {
-  ArenaValidation,
-  ArenaValidationFields,
-  ArenaValidationResult,
-  ValidationFactory,
-  Validations,
-} from '@openforis/arena-core'
+import { ArenaValidationFields, ArenaValidationResult, ValidationFactory, Validations } from '@openforis/arena-core'
 
 // Const objectInvalid = {
 //   [keys.valid]: false,
@@ -56,12 +50,10 @@ export const {
   updateCounts,
   setValid,
   setFieldValidation: setField,
-  setFieldValidations,
   setErrors,
   setWarnings,
   assocFieldValidation,
   dissocFieldValidation,
-  dissocFieldValidationsStartingWith,
   mergeValidation,
   mergeFieldValidations,
   getValidation,
@@ -70,8 +62,3 @@ export const {
   assocValidation,
   dissocValidation,
 } = Validations
-
-export const deleteFieldValidation =
-  (field: string) =>
-  (validation: ArenaValidation): ArenaValidation =>
-    Validations.dissocFieldValidation(field, { sideEffect: true })(validation)

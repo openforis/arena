@@ -34,11 +34,6 @@ export const startCollectImportJob = ({
   return job
 }
 
-// REPORT ITEMS
-
-// CREATE
-export const insertReportItem = CollectImportReportManager.insertItem
-
 // READ
 export const fetchReportItems = CollectImportReportManager.fetchItems
 export const countReportItems = CollectImportReportManager.countItems

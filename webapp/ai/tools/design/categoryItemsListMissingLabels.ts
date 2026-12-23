@@ -4,6 +4,8 @@
  */
 import { z } from 'zod'
 
+import type { ArenaUuid } from '@openforis/arena-core'
+
 import {
   CATEGORY_ITEM_LABEL_TEXT_MAX,
   type MissingLabelsItem,
@@ -63,10 +65,10 @@ type PageState = { items: ListedCategoryItem[]; size: number; lastConsumed: stri
 type PageParams = {
   refs: CategoryItemRefs
   surveyId: number
-  categoryUuid: string
+  categoryUuid: ArenaUuid
   lang: string
   languages: string[]
-  pendingItemUuids: Set<string>
+  pendingItemUuids: Set<ArenaUuid>
   limit: number
   maxChars: number
 }
@@ -85,7 +87,7 @@ export const requireCategory = (survey: any, categoryName: string): any => {
 /**
  * Fails when a conversation started by Do it on this suggestion asks for another category.
  */
-export const checkScope = (ctx: AiToolContext, categoryUuid: string, categoryName: string): void => {
+export const checkScope = (ctx: AiToolContext, categoryUuid: ArenaUuid, categoryName: string): void => {
   const scope = ctx.suggestionScope
   if (scope?.kind !== 'categoryItemTranslations' || scope.targetKeys.includes(categoryUuid)) return
   throw new AiToolFailure(
@@ -111,7 +113,7 @@ const requireSurveyLanguage = (survey: any, lang: string): string[] => {
 /**
  * Returns the items whose label in lang is in a pending card (not applied nor discarded yet).
  */
-const getPendingItemUuids = (ctx: AiToolContext, categoryUuid: string, lang: string): Set<string> => {
+const getPendingItemUuids = (ctx: AiToolContext, categoryUuid: ArenaUuid, lang: string): Set<ArenaUuid> => {
   const result = new Set<string>()
   for (const changeSet of ctx.getPendingChangeSets?.() ?? []) {
     for (const op of changeSet.operations) {

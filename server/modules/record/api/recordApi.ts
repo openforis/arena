@@ -1,7 +1,7 @@
 import exifr from 'exifr'
 import type { Router } from 'express'
 
-import { Authorizer, Objects } from '@openforis/arena-core'
+import { ArenaUuid, Authorizer, Objects } from '@openforis/arena-core'
 import { Requests } from '@openforis/arena-server'
 
 import { ExportFileNameGenerator } from '@common/dataExport/exportFileNameGenerator'
@@ -64,8 +64,8 @@ const fetchRecordNodeFileAsStream = async ({
   nodeUuid,
 }: {
   surveyId: number
-  recordUuid: string
-  nodeUuid: string
+  recordUuid: ArenaUuid
+  nodeUuid: ArenaUuid
 }) => {
   const node = await RecordService.fetchNodeByUuid(surveyId, nodeUuid)
   // permissions are checked on recordUuid: the node must belong to that record

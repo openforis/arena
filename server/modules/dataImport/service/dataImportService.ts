@@ -1,4 +1,4 @@
-import type { ArenaUser } from '@openforis/arena-core'
+import type { ArenaUser, ArenaUuid } from '@openforis/arena-core'
 import { Authorizer } from '@openforis/arena-core'
 
 import * as Survey from '@core/survey/survey'
@@ -125,9 +125,9 @@ export const startFlatDataImportJob = ({
   totalFileSize?: number
   fileFormat: string
   cycle: string
-  nodeDefUuid: string
-  recordUuid?: string
-  parentNodeUuid?: string
+  nodeDefUuid: ArenaUuid
+  recordUuid?: ArenaUuid
+  parentNodeUuid?: ArenaUuid
   dryRun?: boolean
   insertNewRecords?: boolean
   insertMissingNodes?: boolean

@@ -1,5 +1,7 @@
 import './CategoryList.scss'
 
+import type { ArenaUuid } from '@openforis/arena-core'
+
 import * as Category from '@core/survey/category'
 import * as CategoryLevel from '@core/survey/categoryLevel'
 import * as Survey from '@core/survey/survey'
@@ -29,7 +31,7 @@ type CategoryListProps = {
   onCategoryCreated?: (...args: any[]) => any
   onCategoryOpen?: (...args: any[]) => any
   onSelect?: (...args: any[]) => any
-  selectedItemUuid?: string
+  selectedItemUuid?: ArenaUuid
 }
 
 const CategoryList = (props: CategoryListProps) => {

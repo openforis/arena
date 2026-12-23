@@ -1,3 +1,5 @@
+import type { ArenaUuid } from '@openforis/arena-core'
+
 import * as Survey from '@core/survey/survey'
 import { SurveyState } from '@webapp/store/survey'
 import { DialogConfirmActions } from '@webapp/store/ui/dialogConfirm'
@@ -9,15 +11,15 @@ import { deleteNodeClearNonApplicableValuesConfirmed, deleteTableNodesClearNonAp
 import { persistNodeClearNonApplicableValuesConfirmed } from './update'
 
 export type ClearNonApplicableValuesConfirmContent = {
-  recordUuid: string
+  recordUuid: ArenaUuid
   nodeDelete: boolean
   node?: any
-  nodeUuid?: string
-  nodeUuids?: string[]
-  nodeDefUuid?: string
-  nodeDefUuidsToClear: string[]
+  nodeUuid?: ArenaUuid
+  nodeUuids?: ArenaUuid[]
+  nodeDefUuid?: ArenaUuid
+  nodeDefUuidsToClear: ArenaUuid[]
   nodesToRestore: any[]
-  nodeUuidsToRemove: string[]
+  nodeUuidsToRemove: ArenaUuid[]
 }
 
 // restores the nodes as stored on the server, replacing the ones updated or deleted locally before sending the request

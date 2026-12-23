@@ -1,3 +1,5 @@
+import type { ArenaUuid } from '@openforis/arena-core'
+
 import * as ProcessUtils from '@core/processUtils'
 import * as FileUtils from '@server/utils/file/fileUtils'
 
@@ -6,9 +8,9 @@ export const getStorageFolderPath = () => ProcessUtils.ENV.fileStoragePath
 export const getSurveyFilesStorageFolderPath = ({ surveyId }: { surveyId: number }) =>
   FileUtils.join(ProcessUtils.ENV.fileStoragePath, String(surveyId))
 
-const getSubfolder = ({ recordUuid }: { recordUuid: string }) => (recordUuid ? 'record_files' : 'survey_files')
+const getSubfolder = ({ recordUuid }: { recordUuid: ArenaUuid }) => (recordUuid ? 'record_files' : 'survey_files')
 
-const getSubfolderPath = ({ surveyId, recordUuid }: { surveyId: number; recordUuid: string }) =>
+const getSubfolderPath = ({ surveyId, recordUuid }: { surveyId: number; recordUuid: ArenaUuid }) =>
   FileUtils.join(ProcessUtils.ENV.fileStoragePath, String(surveyId), getSubfolder({ recordUuid }))
 
 const getFilePath = ({
@@ -17,11 +19,11 @@ const getFilePath = ({
   recordUuid = null,
 }: {
   surveyId: number
-  fileUuid: string
-  recordUuid?: string
+  fileUuid: ArenaUuid
+  recordUuid?: ArenaUuid
 }) => FileUtils.join(getSubfolderPath({ surveyId, recordUuid }), fileUuid)
 
-const getLegacyFilePath = ({ surveyId, fileUuid }: { surveyId: number; fileUuid: string }) =>
+const getLegacyFilePath = ({ surveyId, fileUuid }: { surveyId: number; fileUuid: ArenaUuid }) =>
   FileUtils.join(ProcessUtils.ENV.fileStoragePath, String(surveyId), fileUuid)
 
 export const checkCanAccessStorageFolder = async () => {
@@ -42,9 +44,9 @@ export const writeFileContent = async ({
   recordUuid = null,
 }: {
   surveyId: number
-  fileUuid: string
+  fileUuid: ArenaUuid
   content: Parameters<typeof FileUtils.writeFile>[1]
-  recordUuid?: string
+  recordUuid?: ArenaUuid
 }) => {
   const subfolderPath = getSubfolderPath({ surveyId, recordUuid })
   await FileUtils.mkdir(subfolderPath)
@@ -58,8 +60,8 @@ export const getFileContentAsStream = ({
   recordUuid = null,
 }: {
   surveyId: number
-  fileUuid: string
-  recordUuid?: string
+  fileUuid: ArenaUuid
+  recordUuid?: ArenaUuid
 }) => {
   const filePath = getFilePath({ surveyId, fileUuid, recordUuid })
   if (!FileUtils.exists(filePath)) {
@@ -84,7 +86,7 @@ export const deleteFiles = ({
   files,
 }: {
   surveyId: number
-  files: { fileUuid: string; recordUuid?: string | null }[]
+  files: { fileUuid: ArenaUuid; recordUuid?: ArenaUuid | null }[]
 }) =>
   Promise.all(
     files.map(({ fileUuid, recordUuid }) => deleteFileIfExists(getFilePath({ surveyId, fileUuid, recordUuid })))
@@ -100,8 +102,8 @@ export const migrateFileToNewPath = async ({
   recordUuid,
 }: {
   surveyId: number
-  fileUuid: string
-  recordUuid: string
+  fileUuid: ArenaUuid
+  recordUuid: ArenaUuid
 }) => {
   const legacyPath = getLegacyFilePath({ surveyId, fileUuid })
   if (!FileUtils.exists(legacyPath)) {

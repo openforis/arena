@@ -1,6 +1,6 @@
 import { useMemo } from 'react'
 
-import type { ArenaValidation } from '@openforis/arena-core'
+import type { ArenaUuid, ArenaValidation } from '@openforis/arena-core'
 
 import * as Taxonomy from '@core/survey/taxonomy'
 import { Dropdown } from '@webapp/components/form'
@@ -10,7 +10,7 @@ type TaxonomySelectorProps = {
   disabled?: boolean
   filterFunction?: (...args: any[]) => any
   onChange: (...args: any[]) => any
-  selectedTaxonomyUuid?: string
+  selectedTaxonomyUuid?: ArenaUuid
   validation?: ArenaValidation
   testId?: string
 }

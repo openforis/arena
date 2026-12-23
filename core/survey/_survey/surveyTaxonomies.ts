@@ -1,4 +1,4 @@
-import type { ArenaSurvey, ArenaTaxonomy } from '@openforis/arena-core'
+import type { ArenaSurvey, ArenaTaxonomy, ArenaUuid } from '@openforis/arena-core'
 import { Surveys } from '@openforis/arena-core'
 
 import * as A from '@core/arena'
@@ -6,7 +6,7 @@ import * as Taxonomy from '../taxonomy'
 
 import * as SurveyNodeDefs from './surveyNodeDefs'
 
-type TaxonomiesByUuid = Record<string, ArenaTaxonomy>
+type TaxonomiesByUuid = Record<ArenaUuid, ArenaTaxonomy>
 
 const taxonomiesKey = 'taxonomies'
 
@@ -17,7 +17,7 @@ export const getTaxonomies = (survey: ArenaSurvey): TaxonomiesByUuid =>
 export const getTaxonomiesArray = (survey: ArenaSurvey): ArenaTaxonomy[] => Object.values(getTaxonomies(survey))
 
 export const getTaxonomyByUuid =
-  (uuid: string) =>
+  (uuid: ArenaUuid) =>
   (survey: ArenaSurvey): ArenaTaxonomy | undefined =>
     Surveys.getTaxonomyByUuid({ survey, taxonomyUuid: uuid })
 

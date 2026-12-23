@@ -4,6 +4,7 @@ import {
   type ArenaRecord,
   type ArenaRecordNode,
   type ArenaSurvey,
+  ArenaUuid,
   Objects,
   RecordUpdateResult,
 } from '@openforis/arena-core'
@@ -169,7 +170,7 @@ const determineAncestorMultipleEntityDefUuid = ({
   nodeDefUuid,
 }: {
   survey: ArenaSurvey
-  nodeDefUuid: string
+  nodeDefUuid: ArenaUuid
 }) => {
   const nodeDef = Survey.getNodeDefByUuid(nodeDefUuid)(survey)
   const ancestorMultipleEntityDef = NodeDef.isMultipleAttribute(nodeDef)
@@ -190,18 +191,18 @@ type FlatDataFileReader = Awaited<ReturnType<typeof DataImportFlatDataFileReader
 
 export default class FlatDataImportJob extends DataImportBaseJob {
   static readonly type: string = 'DataImportJob'
-  ancestorMultipleEntityDefUuid: string
+  ancestorMultipleEntityDefUuid: ArenaUuid
   dataImportFileReader: DataImportFileReader | null
   entitiesCreated: number
-  entitiesWithMultipleAttributesClearedByUuid: { [entityUuid: string]: boolean }
+  entitiesWithMultipleAttributesClearedByUuid: { [entityUuid: ArenaUuid]: boolean }
   entityKeysIndexCache: Record.EntityKeysIndexCache
-  entityUuidTouchedByRecordUuid: { [recordUuid: string]: { [entityUuid: string]: boolean } }
-  filesToDeleteByUuid: { [fileUuid: string]: SurveyFile.SurveyFile }
+  entityUuidTouchedByRecordUuid: { [recordUuid: ArenaUuid]: { [entityUuid: ArenaUuid]: boolean } }
+  filesToDeleteByUuid: { [fileUuid: ArenaUuid]: SurveyFile.SurveyFile }
   flatDataReader: FlatDataFileReader | null
   lastEventLoopYieldTime: number
-  nodesPendingDependentsUpdateByUuid: Map<string, ArenaRecordNode>
+  nodesPendingDependentsUpdateByUuid: Map<ArenaUuid, ArenaRecordNode>
   updatedFilesByName: { [fileName: string]: SurveyFile.SurveyFile }
-  updatedFilesByUuid: { [fileUuid: string]: SurveyFile.SurveyFile }
+  updatedFilesByUuid: { [fileUuid: ArenaUuid]: SurveyFile.SurveyFile }
   tableImportAddedRows: number
   tableImportSeenKeys: Set<string>
   tableImportSkippedRows: number

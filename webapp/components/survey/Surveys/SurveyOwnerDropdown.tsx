@@ -1,6 +1,6 @@
 import { useEffect, useMemo, useState } from 'react'
 
-import { Objects } from '@openforis/arena-core'
+import { ArenaUuid, Objects } from '@openforis/arena-core'
 
 import * as User from '@core/user/user'
 import { Dropdown } from '@webapp/components/form'
@@ -12,7 +12,7 @@ const ownerLabelFunction = (user) =>
   [User.getName(user), User.getEmail(user)].filter((part) => Objects.isNotEmpty(part)).join(' - ')
 
 type SurveyOwnerDropdownProps = {
-  selectedUuid?: string
+  selectedUuid?: ArenaUuid
   onChange: (...args: any[]) => any
 }
 

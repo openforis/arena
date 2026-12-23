@@ -1,6 +1,6 @@
 import { useCallback, useMemo, useState } from 'react'
 
-import { type ArenaCategoryLevel, Objects, Strings } from '@openforis/arena-core'
+import { type ArenaCategoryLevel, ArenaUuid, Objects, Strings } from '@openforis/arena-core'
 
 import * as A from '@core/arena'
 import * as Expression from '@core/expressionParser/expression'
@@ -23,7 +23,7 @@ type CategoryLevelVariableProps = {
   hierarchicalCategory?: boolean
   level: ArenaCategoryLevel
   onChange: (...args: any[]) => any
-  selectedAttributeUuid?: string
+  selectedAttributeUuid?: ArenaUuid
   variables: any[]
 }
 
@@ -66,7 +66,7 @@ const CategoryLevelVariable = (props: CategoryLevelVariableProps) => {
 }
 
 const createInitialState = ({ initialCategory, initialCategoryPropKey, initialAttributeDefs }) => {
-  const initialAttributeUuidsByLevelUuid: Record<string, string> = {}
+  const initialAttributeUuidsByLevelUuid: Record<ArenaUuid, ArenaUuid> = {}
   for (const [index, level] of Category.getLevelsArray(initialCategory).entries()) {
     initialAttributeUuidsByLevelUuid[CategoryLevel.getUuid(level)] = NodeDef.getUuid(initialAttributeDefs[index])
   }

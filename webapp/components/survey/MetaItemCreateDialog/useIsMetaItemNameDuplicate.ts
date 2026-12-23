@@ -1,3 +1,5 @@
+import type { ArenaUuid } from '@openforis/arena-core'
+
 import { isMetaItemNameDuplicate } from '@core/survey/metaItemNameValidator'
 import { useSurvey } from '@webapp/store/survey'
 
@@ -15,8 +17,8 @@ export const useIsMetaItemNameDuplicate = ({
 }: {
   metaItemType: MetaItemType
   name: string
-  uuid?: string | null
-  items?: { uuid?: string }[] | null
+  uuid?: ArenaUuid | null
+  items?: { uuid?: ArenaUuid }[] | null
 }): boolean => {
   const survey = useSurvey()
   const { getItems, getName } = metaItemConfigByType[metaItemType]

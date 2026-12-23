@@ -1,6 +1,6 @@
 import axios, { type AxiosProgressEvent } from 'axios'
 
-import { FileProcessor } from '@openforis/arena-core'
+import { ArenaUuid, FileProcessor } from '@openforis/arena-core'
 
 import { Query } from '@common/model/query'
 import * as Node from '@core/record/node'
@@ -39,8 +39,6 @@ export const fetchRecordAndNodes = async ({ surveyId, recordUuid, errorHandledLo
 }
 export {
   getRecordPrintableExportUrl,
-  getRecordDocxExportUrl,
-  getRecordPdfExportUrl,
   PrintableExportFormats,
   PrintableExportScopes,
   PrintOrientations,
@@ -212,7 +210,7 @@ export const startDataImportFromArenaJob = ({
   skipMissingFiles?: boolean
   startFromChunk?: number
   reuseUploadedFile?: boolean
-  selectedRecordsUuids?: string[]
+  selectedRecordsUuids?: ArenaUuid[]
 }) => {
   const commonParameters = {
     fileId,
@@ -432,10 +430,10 @@ export const startValidationReportGeneration = async ({
 }: {
   surveyId: number
   cycle?: string
-  recordUuid?: string
+  recordUuid?: ArenaUuid
   lang?: string
   query?: unknown
-  attributeDefUuids?: string[]
+  attributeDefUuids?: ArenaUuid[]
   messageTypeKeys?: string[]
 }) => {
   const { data } = await axios.post(`/api/survey/${surveyId}/validationReport/start-export`, {

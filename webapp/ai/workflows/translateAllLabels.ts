@@ -3,6 +3,8 @@
  * the label and description of every node def, in the default language, translated into the other survey languages
  * with the model of resolveModel. The result is the review data of NodeDefsTranslationModal.
  */
+import type { ArenaUuid } from '@openforis/arena-core'
+
 import { AiLimits } from '@common/ai/limits'
 import type { AiGenerateText } from '@common/ai/llm'
 import { type AiTranslationItem, type AiTranslationResult, translateItems } from '@common/ai/tasks/translation'
@@ -25,14 +27,14 @@ import {
 // local models truncate bigger answers
 export const TRANSLATION_BATCH_SIZE = 20
 
-type ItemInfo = { uuid: string; field: 'label' | 'description' }
+type ItemInfo = { uuid: ArenaUuid; field: 'label' | 'description' }
 
 type TranslationItems = { items: AiTranslationItem[]; itemInfoById: Record<string, ItemInfo>; skippedCount: number }
 
 type AiTranslationsByNodeDef = Record<string, { aiLabels: Record<string, string>; aiDescs: Record<string, string> }>
 
 export type NodeDefsTranslationItem = {
-  nodeDefUuid: string
+  nodeDefUuid: ArenaUuid
   path: string
   defaultLangLabel: string
   defaultLangDescription: string

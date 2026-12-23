@@ -1,3 +1,5 @@
+import type { ArenaUuid } from '@openforis/arena-core'
+
 import * as ActivityLog from '@common/activityLog/activityLog'
 import * as ActivityLogCategories from '@common/activityLog/activityLogCategories'
 import { Schemata } from '@common/model/db'
@@ -28,17 +30,17 @@ describe('Category item labels update (053)', () => {
     .levels('color')
     .items(...COLORS.map((label, index) => SB.categoryItem(String(index + 1)).label(label)))
   let surveyId: number
-  let categoryUuid: string
-  let uuidByCode: Map<string, string>
+  let categoryUuid: ArenaUuid
+  let uuidByCode: Map<string, ArenaUuid>
 
   const update = (items: unknown) => CategoryItemLabelsManager.updateItemsLabels({ user, surveyId, items })
 
-  const fetchStoredProps = (itemUuid: string): Promise<{ props: any; props_draft: any }> =>
+  const fetchStoredProps = (itemUuid: ArenaUuid): Promise<{ props: any; props_draft: any }> =>
     db.one(`SELECT props, props_draft FROM ${Schemata.getSchemaSurvey(surveyId)}.category_item WHERE uuid = $1`, [
       itemUuid,
     ])
 
-  const countLabelActivities = async (itemUuid: string): Promise<number> => {
+  const countLabelActivities = async (itemUuid: ArenaUuid): Promise<number> => {
     const activities = await ActivityLogRepository.fetchSimple({ surveyId, limit: 1000, offset: 0 })
     return activities.filter(
       (activity: any) =>

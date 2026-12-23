@@ -1,6 +1,6 @@
 import type { Readable } from 'node:stream'
 
-import { type ArenaAnyNodeDef, type ArenaSurvey, FlatDataExportModel, Objects } from '@openforis/arena-core'
+import { type ArenaAnyNodeDef, type ArenaSurvey, ArenaUuid, FlatDataExportModel, Objects } from '@openforis/arena-core'
 
 import * as Node from '@core/record/node'
 import {
@@ -110,11 +110,11 @@ const createReaderFromStream = ({
   categoryItemProvider: CategoryItemProvider
   taxonProvider?: TaxonProvider
   cycle: string
-  nodeDefUuid: string
+  nodeDefUuid: ArenaUuid
   onRowItem: (item: {
     row: { [header: string]: unknown }
-    valuesByDefUuid: { [nodeDefUuid: string]: unknown }
-    refDataByDefUuid: { [nodeDefUuid: string]: unknown }
+    valuesByDefUuid: { [nodeDefUuid: ArenaUuid]: unknown }
+    refDataByDefUuid: { [nodeDefUuid: ArenaUuid]: unknown }
     errors: unknown[]
     hasInvalidKeys: boolean
   }) => Promise<void> | void
@@ -154,7 +154,7 @@ const createReaderFromStream = ({
       // combine several columns into single values for every attribute definition
       const valuesByDefUuidTemp: Record<string, Record<string, any>> = {}
       // kept apart from the values: removing them from the values later would need a delete
-      const headersByDefUuid: Record<string, string[]> = {}
+      const headersByDefUuid: Record<ArenaUuid, string[]> = {}
       for (const column of columns) {
         const { header, nodeDef, valueProp = VALUE_PROP_DEFAULT } = column
         if (!nodeDef) continue

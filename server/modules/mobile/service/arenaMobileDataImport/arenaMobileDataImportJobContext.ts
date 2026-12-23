@@ -1,4 +1,4 @@
-import type { ArenaJobContext } from '@openforis/arena-core'
+import type { ArenaJobContext, ArenaUuid } from '@openforis/arena-core'
 
 import type * as RecordManager from '@server/modules/record/manager/recordManager'
 import type FileZip from '@server/utils/file/fileZip'
@@ -15,7 +15,7 @@ export interface ArenaMobileDataImportJobContext extends ArenaJobContext {
   arenaSurveyFileZip?: FileZip
   existingRecordsSummary?: RecordsSummaryList
   conflictResolutionStrategy?: string
-  selectedRecordsUuids?: string[]
+  selectedRecordsUuids?: ArenaUuid[]
   reuseUploadedFile?: boolean
   notifyAdmins?: boolean
   serverUrl?: string

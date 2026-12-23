@@ -1,12 +1,14 @@
+import type { ArenaUuid } from '@openforis/arena-core'
+
 import * as NodeDef from '@core/survey/nodeDef'
 import * as Survey from '@core/survey/survey'
 
 export interface NodeDefsIndex {
   survey: any
   root: any
-  byUuid: Record<string, any>
-  childrenByParentUuid: Record<string, any[]>
-  pathByUuid: Record<string, string>
+  byUuid: Record<ArenaUuid, any>
+  childrenByParentUuid: Record<ArenaUuid, any[]>
+  pathByUuid: Record<ArenaUuid, string>
 }
 
 // analysis node defs belong to processing chains, out of the comparison scope
@@ -25,8 +27,8 @@ const compareByIdOrName = (nodeDefA: any, nodeDefB: any): number => {
  */
 export const buildNodeDefsIndex = (survey: any): NodeDefsIndex => {
   const nodeDefs = Survey.getNodeDefsArray(survey).filter(isComparable)
-  const byUuid: Record<string, any> = {}
-  const childrenByParentUuid: Record<string, any[]> = {}
+  const byUuid: Record<ArenaUuid, any> = {}
+  const childrenByParentUuid: Record<ArenaUuid, any[]> = {}
   let root = null
   for (const nodeDef of nodeDefs) {
     byUuid[NodeDef.getUuid(nodeDef)] = nodeDef
@@ -42,7 +44,7 @@ export const buildNodeDefsIndex = (survey: any): NodeDefsIndex => {
   for (const children of Object.values(childrenByParentUuid)) {
     children.sort(compareByIdOrName)
   }
-  const pathByUuid: Record<string, string> = {}
+  const pathByUuid: Record<ArenaUuid, string> = {}
   const visit = (nodeDef: any, parentPath: string | null): void => {
     const path = parentPath === null ? NodeDef.getName(nodeDef) : `${parentPath}/${NodeDef.getName(nodeDef)}`
     const uuid = NodeDef.getUuid(nodeDef)
@@ -56,10 +58,10 @@ export const buildNodeDefsIndex = (survey: any): NodeDefsIndex => {
   return { survey, root, byUuid, childrenByParentUuid, pathByUuid }
 }
 
-export const getChildren = (index: NodeDefsIndex, nodeDefUuid: string): any[] =>
+export const getChildren = (index: NodeDefsIndex, nodeDefUuid: ArenaUuid): any[] =>
   index.childrenByParentUuid[nodeDefUuid] ?? []
 
-export const getNameByUuid = (index: NodeDefsIndex, uuid: string): string => {
+export const getNameByUuid = (index: NodeDefsIndex, uuid: ArenaUuid): string => {
   const nodeDef = index.byUuid[uuid]
   return nodeDef ? NodeDef.getName(nodeDef) : uuid
 }

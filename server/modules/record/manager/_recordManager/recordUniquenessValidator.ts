@@ -1,4 +1,11 @@
-import type { ArenaAnyNodeDef, ArenaRecord, ArenaRecordNode, ArenaSurvey, ArenaValidation } from '@openforis/arena-core'
+import type {
+  ArenaAnyNodeDef,
+  ArenaRecord,
+  ArenaRecordNode,
+  ArenaSurvey,
+  ArenaUuid,
+  ArenaValidation,
+} from '@openforis/arena-core'
 
 import * as A from '@core/arena'
 import * as Node from '@core/record/node'
@@ -31,8 +38,10 @@ const validateRecordKeysUniqueness = async (
   tx: DbClient
 ) => {
   const rootNode = Record.getRootNode(record)
-  const unique = await DataViewRepository.isRecordUniqueByKeys({ survey, record }, tx)
   const nodes = Record.getEntityKeyNodes(survey, rootNode)(record)
+  if (nodes.length === 0) return {}
+
+  const unique = await DataViewRepository.isRecordUniqueByKeys({ survey, record }, tx)
   return createNodesRecordUniqueValidation({ nodes, unique, errorKey: Validation.messageKeys.record.keyDuplicate })
 }
 
@@ -41,7 +50,6 @@ const validateRecordUniqueNodesUniqueness = async (
   tx: DbClient
 ) => {
   const rootNode = Record.getRootNode(record)
-  const unique = await DataViewRepository.isRecordUniqueByUniqueNodes({ survey, record }, tx)
   const nodeDefsUnique = Survey.getNodeDefsRootUnique(survey)
   const nodes = nodeDefsUnique.reduce((nodesAcc, nodeDefUnique) => {
     const nodeUnique = Record.getNodeChildByDefUuid(rootNode, NodeDef.getUuid(nodeDefUnique))(record)
@@ -50,6 +58,9 @@ const validateRecordUniqueNodesUniqueness = async (
     }
     return nodesAcc
   }, [])
+  if (nodes.length === 0) return {}
+
+  const unique = await DataViewRepository.isRecordUniqueByUniqueNodes({ survey, record }, tx)
   return createNodesRecordUniqueValidation({
     nodes,
     unique,
@@ -80,18 +91,18 @@ export const validateRecordsUniqueness = async (
     cycle: string
     nodeDefsUnique: ArenaAnyNodeDef[]
     nodesUnique: ArenaRecordNode[]
-    recordUuidsExcluded: string[]
+    recordUuidsExcluded: ArenaUuid[]
     errorKey: string
   },
   tx: DbClient
-): Promise<{ [recordUuid: string]: ArenaValidation }> => {
+): Promise<{ [recordUuid: ArenaUuid]: ArenaValidation }> => {
   const recordsCountRows = await DataViewRepository.fetchRecordsCountByRootNodesValue(
     { survey, cycle, nodeDefs: nodeDefsUnique, nodes: nodesUnique, recordUuidsExcluded },
     tx
   )
   if (A.isEmpty(recordsCountRows)) return {}
 
-  const result: { [recordUuid: string]: ArenaValidation } = {}
+  const result: { [recordUuid: ArenaUuid]: ArenaValidation } = {}
   for (const { recordUuid, count, nodesKeyUuids } of recordsCountRows) {
     const unique = Number(count) === 1
     const validationNodesKeyFields = {}

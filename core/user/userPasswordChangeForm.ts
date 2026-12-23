@@ -1,4 +1,4 @@
-import { Objects } from '@openforis/arena-core'
+import { ArenaUuid, Objects } from '@openforis/arena-core'
 
 import * as A from '@core/arena'
 
@@ -13,7 +13,7 @@ export type UserPasswordChangeFormData = {
   oldPassword?: string
   newPassword?: string
   confirmPassword?: string
-  userUuid?: string
+  userUuid?: ArenaUuid
 }
 
 const newForm = () => Object.values(keys).reduce<Record<string, string>>((acc, key) => ({ ...acc, [key]: '' }), {})

@@ -2,7 +2,7 @@ import './DataMatrixExportForm.scss'
 
 import { useState } from 'react'
 
-import type { ArenaNodeDefEntity } from '@openforis/arena-core'
+import type { ArenaNodeDefEntity, ArenaUuid } from '@openforis/arena-core'
 
 import { getDataMatrixAttributeDefs } from '@common/dataExport/dataMatrixExport'
 import { Query } from '@common/model/query'
@@ -52,8 +52,8 @@ const AttributeDropdown = ({ info, items, label, onChange, testId, value }: Attr
 type RecordKeysCheckboxesProps = {
   keyDefs: any[]
   lang: string
-  onChange: (keyDefUuid: string, selected: boolean) => void
-  selectedKeyDefUuids: string[]
+  onChange: (keyDefUuid: ArenaUuid, selected: boolean) => void
+  selectedKeyDefUuids: ArenaUuid[]
 }
 
 const RecordKeysCheckboxes = ({ keyDefs, lang, onChange, selectedKeyDefUuids }: RecordKeysCheckboxesProps) => (
@@ -136,15 +136,15 @@ export const DataMatrixExportForm = (props: Props) => {
   const entityDefUuid = Query.getEntityDefUuid(query)
   const filter = Query.getFilter(query)
 
-  const [rowDefUuid, setRowDefUuid] = useState<string | null>(null)
-  const [secondRowDefUuid, setSecondRowDefUuid] = useState<string | null>(null)
-  const [valueDefUuid, setValueDefUuid] = useState<string | null>(null)
+  const [rowDefUuid, setRowDefUuid] = useState<ArenaUuid | null>(null)
+  const [secondRowDefUuid, setSecondRowDefUuid] = useState<ArenaUuid | null>(null)
+  const [valueDefUuid, setValueDefUuid] = useState<ArenaUuid | null>(null)
   const [fileFormat, setFileFormat] = useState(FileFormats.xlsx)
 
   const rootKeyDefs = Survey.getNodeDefRootKeys(survey)
-  const rootKeyDefUuids: string[] = rootKeyDefs.map(NodeDef.getUuid)
+  const rootKeyDefUuids: ArenaUuid[] = rootKeyDefs.map(NodeDef.getUuid)
   // the keys selected in Data Explorer, or all of them when none is selected
-  const [recordKeyDefUuids, setRecordKeyDefUuids] = useState<string[]>(() => {
+  const [recordKeyDefUuids, setRecordKeyDefUuids] = useState<ArenaUuid[]>(() => {
     const queryAttributeDefUuids = Query.getAttributeDefUuids(query)
     const queryKeyDefUuids = rootKeyDefUuids.filter((uuid) => queryAttributeDefUuids.includes(uuid))
     return queryKeyDefUuids.length > 0 ? queryKeyDefUuids : rootKeyDefUuids
@@ -159,7 +159,7 @@ export const DataMatrixExportForm = (props: Props) => {
     .join(' - ')
 
   // keeps the keys in the survey order, used in the record column names
-  const onRecordKeyChange = (keyDefUuid: string, selected: boolean) =>
+  const onRecordKeyChange = (keyDefUuid: ArenaUuid, selected: boolean) =>
     setRecordKeyDefUuids((prevUuids) =>
       rootKeyDefUuids.filter((uuid) => (uuid === keyDefUuid ? selected : prevUuids.includes(uuid)))
     )
@@ -169,7 +169,7 @@ export const DataMatrixExportForm = (props: Props) => {
     label: NodeDef.getLabel(nodeDef, lang),
   }))
 
-  const getAttributeLabel = (nodeDefUuid: string | null, defaultLabelKey: string): string =>
+  const getAttributeLabel = (nodeDefUuid: ArenaUuid | null, defaultLabelKey: string): string =>
     attributeItems.find((item) => item.value === nodeDefUuid)?.label ?? i18n.t(defaultLabelKey)
 
   const previewRowLabels = [getAttributeLabel(rowDefUuid, 'dataView:dataMatrixExport.rowAttribute')]

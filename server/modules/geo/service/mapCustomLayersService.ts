@@ -1,3 +1,5 @@
+import type { ArenaUuid } from '@openforis/arena-core'
+
 import {
   MAP_CUSTOM_LAYERS_MAX,
   type MapCustomLayer,
@@ -10,12 +12,12 @@ import {
 } from '@server/modules/geo/repository/mapCustomLayersRepository'
 import { newMapCustomLayersError } from '@server/modules/geo/service/mapCustomLayersErrors'
 
-type ScopeParams = { surveyId: number; userUuid: string; scope: MapCustomLayerScope }
+type ScopeParams = { surveyId: number; userUuid: ArenaUuid; scope: MapCustomLayerScope }
 
 export type MapCustomLayersService = {
   fetchMapCustomLayers: (params: {
     surveyId: number
-    userUuid: string
+    userUuid: ArenaUuid
   }) => Promise<{ surveyLayers: MapCustomLayer[]; userLayers: MapCustomLayer[] }>
   addMapCustomLayers: (params: ScopeParams & { layers: unknown }) => Promise<MapCustomLayer[]>
   removeMapCustomLayer: (params: ScopeParams & { layerId: string }) => Promise<MapCustomLayer[]>
@@ -30,7 +32,7 @@ export const createMapCustomLayersService = (repository: MapCustomLayersReposito
    * Fetches the survey layers and the layers the user added in the survey.
    * @returns {Promise<object>} The survey layers and the user layers.
    */
-  const fetchMapCustomLayers = async ({ surveyId, userUuid }: { surveyId: number; userUuid: string }) => {
+  const fetchMapCustomLayers = async ({ surveyId, userUuid }: { surveyId: number; userUuid: ArenaUuid }) => {
     const [surveyLayers, userLayers] = await Promise.all([
       repository.fetchSurveyMapCustomLayers({ surveyId }),
       repository.fetchUserMapCustomLayers({ userUuid, surveyId }),

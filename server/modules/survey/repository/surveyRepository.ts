@@ -1,6 +1,12 @@
 import camelize from 'camelize'
 
-import type { ArenaSurvey, ArenaSurveyDependencyGraph, ArenaSurveyProps, ArenaUser } from '@openforis/arena-core'
+import type {
+  ArenaSurvey,
+  ArenaSurveyDependencyGraph,
+  ArenaSurveyProps,
+  ArenaUser,
+  ArenaUuid,
+} from '@openforis/arena-core'
 
 import { Schemata } from '@common/model/db'
 import * as A from '@core/arena'
@@ -435,7 +441,7 @@ export const updateSurveyProp = (surveyId: number, key: string, value: unknown, 
 }
 
 export const updateSurveyOwner = (
-  { surveyId, ownerUuid }: { surveyId: number; ownerUuid: string },
+  { surveyId, ownerUuid }: { surveyId: number; ownerUuid: ArenaUuid },
   client: DbClient = db
 ) =>
   client.none(

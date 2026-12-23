@@ -81,13 +81,3 @@ export const throttle = <TArgs extends unknown[]>(func: (...args: TArgs) => void
     }
   }
 }
-
-export const cancelThrottle = (id: string): void => {
-  const timeout = throttleTimeouts[id]
-  if (timeout) {
-    clearTimeout(timeout)
-    delete throttleTimeouts[id]
-  }
-
-  delete throttleLastRan[id]
-}

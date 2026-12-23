@@ -1,6 +1,5 @@
 import {
   type ArenaAnyNodeDef,
-  type ArenaCategoryItem,
   type ArenaSurvey,
   FlatDataExportModel,
   Objects,
@@ -23,21 +22,20 @@ type ExportField = string | { name: string; type: string }
 
 const maxExpandedCategoryItems = 20
 
-const visitCategoryItems = ({
+// columns of the expanded category items (none for big categories)
+const getExpandedCategoryItemColumns = ({
   survey,
   nodeDef,
-  itemVisitor,
 }: {
   survey: ArenaSurvey
   nodeDef: ArenaAnyNodeDef
-  itemVisitor: (item: ArenaCategoryItem) => void
-}) => {
+}): { code: string; columnName: string }[] => {
   const items = Survey.getNodeDefCategoryItems(nodeDef)(survey)
-  if (items.length <= maxExpandedCategoryItems) {
-    for (const item of items) {
-      itemVisitor(item)
-    }
-  }
+  if (items.length > maxExpandedCategoryItems) return []
+  return items.map((item) => {
+    const code = CategoryItem.getCode(item)
+    return { code, columnName: FlatDataExportModel.getExpandedCategoryItemColumnHeader({ nodeDef, code }) }
+  })
 }
 
 const fieldsExtractorByNodeDefType: Record<string, (params: Record<string, any>) => string[]> = {
@@ -60,15 +58,7 @@ const fieldsExtractorByNodeDefType: Record<string, (params: Record<string, any>)
       }
       if (expandCategoryItems) {
         // add expanded category items columns
-        visitCategoryItems({
-          survey,
-          nodeDef,
-          itemVisitor: (item) => {
-            result.push(
-              FlatDataExportModel.getExpandedCategoryItemColumnHeader({ nodeDef, code: CategoryItem.getCode(item) })
-            )
-          },
-        })
+        result.push(...getExpandedCategoryItemColumns({ survey, nodeDef }).map(({ columnName }) => columnName))
       }
       return result
     }
@@ -175,19 +165,17 @@ const getCsvObjectTransformerExpandCategoryItems = ({
 }) => {
   const nodeDefUuidCols = Query.getAttributeDefUuids(query)
   const nodeDefCols = Survey.getNodeDefsByUuids(nodeDefUuidCols)(survey)
-  const nodeDefCodeCols = nodeDefCols.filter(NodeDef.isCode)
+  const expandedAttributes = nodeDefCols.filter(NodeDef.isCode).map((nodeDef) => ({
+    name: NodeDef.getName(nodeDef),
+    columns: getExpandedCategoryItemColumns({ survey, nodeDef }),
+  }))
+  // called for every row
   return (obj) => {
-    for (const nodeDef of nodeDefCodeCols) {
-      const values = obj[NodeDef.getName(nodeDef)]
-      visitCategoryItems({
-        survey,
-        nodeDef,
-        itemVisitor: (item) => {
-          const code = CategoryItem.getCode(item)
-          const colName = FlatDataExportModel.getExpandedCategoryItemColumnHeader({ nodeDef, code })
-          obj[colName] = values?.includes(code)
-        },
-      })
+    for (const { name, columns } of expandedAttributes) {
+      const values = obj[name]
+      for (const { code, columnName } of columns) {
+        obj[columnName] = values?.includes(code)
+      }
     }
     return obj
   }

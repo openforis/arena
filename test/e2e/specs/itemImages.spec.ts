@@ -1,6 +1,7 @@
 import { Page } from '@playwright/test'
 import path from 'node:path'
 
+import type { ArenaUuid } from '@openforis/arena-core'
 import { DB } from '@openforis/arena-server'
 
 import { TestId } from '@webapp/utils/testId'
@@ -17,7 +18,7 @@ const fetchUuidByName = (survey: TestSurvey, table: string, name: string): Promi
     `SELECT uuid FROM survey_${survey.id}.${table}
     WHERE COALESCE(props_draft ->> 'name', props ->> 'name') = $1`,
     [name],
-    (row: { uuid: string }) => row.uuid
+    (row: { uuid: ArenaUuid }) => row.uuid
   )
 
 const imagesInput = (page: Page) => page.locator('.item-images-editor input[type="file"]')
@@ -47,7 +48,7 @@ test.describe('Category item and taxon images', () => {
       `SELECT props_draft -> 'images' AS images FROM survey_${sampleSurvey.id}.category_item
       WHERE props_draft -> 'images' IS NOT NULL`,
       [],
-      (row: { images: { fileUuid: string; name: string; width: number }[] }) => row.images
+      (row: { images: { fileUuid: ArenaUuid; name: string; width: number }[] }) => row.images
     )
     expect(images).toHaveLength(1)
     expect(images[0].name).toMatch(/^item_image\.(webp|jpg)$/)

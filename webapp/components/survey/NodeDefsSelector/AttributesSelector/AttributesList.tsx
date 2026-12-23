@@ -2,7 +2,7 @@ import './AttributesList.scss'
 
 import { useMemo } from 'react'
 
-import type { ArenaAnyNodeDef } from '@openforis/arena-core'
+import type { ArenaAnyNodeDef, ArenaUuid } from '@openforis/arena-core'
 
 import * as ObjectUtils from '@core/objectUtils'
 import * as NodeDef from '@core/survey/nodeDef'
@@ -39,7 +39,7 @@ export const AttributesList = (props: AttributesListProps) => {
     [attributeDefs]
   )
 
-  return Object.entries(childDefsByParentUuid as Record<string, ArenaAnyNodeDef[]>).map(
+  return Object.entries(childDefsByParentUuid as Record<ArenaUuid, ArenaAnyNodeDef[]>).map(
     ([parentDefUuid, childDefs]) => {
       const childDefParentDef = Survey.getNodeDefByUuid(parentDefUuid)(survey)
 

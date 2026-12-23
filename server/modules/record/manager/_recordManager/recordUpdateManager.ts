@@ -5,6 +5,7 @@ import {
   type ArenaRecordNodePointer,
   type ArenaSurvey,
   type ArenaUser,
+  ArenaUuid,
   type ArenaValidation,
   RecordNodePointers,
   Records,
@@ -38,7 +39,7 @@ import { NodeRdbManager } from './nodeRDBManager'
 import * as NodeUpdateManager from './nodeUpdateManager'
 import * as RecordValidationManager from './recordValidationManager'
 
-type NodesByUuid = { [nodeUuid: string]: ArenaRecordNode }
+type NodesByUuid = { [nodeUuid: ArenaUuid]: ArenaRecordNode }
 
 /**
  * =======.
@@ -258,7 +259,7 @@ export const deleteRecord = (user: ArenaUser, survey: ArenaSurvey, record: Arena
     ])
   })
 
-export const deleteRecordPreview = async (surveyId: number, recordUuid: string) =>
+export const deleteRecordPreview = async (surveyId: number, recordUuid: ArenaUuid) =>
   await db.tx(async (t) => {
     await RecordRepository.deleteRecord(surveyId, recordUuid, t)
     await RecordPrintableExportShareService.deleteByRecordUuid({ surveyId, recordUuid }, t)
@@ -374,7 +375,7 @@ export const deleteNode = (
     user: ArenaUser
     survey: ArenaSurvey
     record: ArenaRecord
-    nodeUuid: string
+    nodeUuid: ArenaUuid
     timezoneOffset?: number
     lang?: string
     appInfo?: ArenaAppInfo
@@ -477,7 +478,7 @@ export const updateAppInfoDependents = (
 export const { deleteNodesByUuids } = NodeUpdateManager
 
 export const deleteNodesByNodeDefUuids = (
-  { user, surveyId, nodeDefUuids }: { user: ArenaUser; surveyId: number; nodeDefUuids: string[] },
+  { user, surveyId, nodeDefUuids }: { user: ArenaUser; surveyId: number; nodeDefUuids: ArenaUuid[] },
   client: DbClient = db
 ) => NodeUpdateManager.deleteNodesByNodeDefUuids(user, surveyId, nodeDefUuids, client)
 
@@ -742,10 +743,7 @@ const validateNodesAndPersistToRDB = async (
   t: DbClient
 ) => {
   const nodesArray = Object.values(nodes)
-  const nodesToValidate = nodesArray.reduce(
-    (nodesAcc, node) => (Node.isDeleted(node) ? nodesAcc : { ...nodesAcc, [Node.getUuid(node)]: node }),
-    {}
-  )
+  const nodesToValidate = ObjectUtils.toUuidIndexedObj(nodesArray.filter((node) => !Node.isDeleted(node)))
   const { nodesValidation: validations } = await RecordValidationManager.validateNodesAndPersistValidation(
     { user, survey, record, nodes: nodesToValidate, validateRecordUniqueness: true },
     t

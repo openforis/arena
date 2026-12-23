@@ -1,5 +1,7 @@
 import axios from 'axios'
 
+import type { ArenaUuid } from '@openforis/arena-core'
+
 import {
   analysisRequestTimeoutMs,
   axiosAnalysisHttp,
@@ -10,8 +12,8 @@ import {
 export type ValidationReportFilter = {
   surveyId: number
   cycle: string
-  recordUuid?: string | null
-  attributeDefUuids?: string[] | null
+  recordUuid?: ArenaUuid | null
+  attributeDefUuids?: ArenaUuid[] | null
   messageTypeKeys?: string[] | null
 }
 
@@ -23,22 +25,22 @@ export type CleaningApi = {
   ) => Promise<any[]>
   countValidationReportRows: (params: ValidationReportFilter & WithSignal) => Promise<number>
   // null when the user may not see the record (403, group qualifiers) or it doesn't exist (404)
-  fetchRecordAndNodes: (params: { surveyId: number; recordUuid: string } & WithSignal) => Promise<any>
+  fetchRecordAndNodes: (params: { surveyId: number; recordUuid: ArenaUuid } & WithSignal) => Promise<any>
   searchRecordsSummary: (
     params: { surveyId: number; cycle: string; search: string; limit?: number; offset?: number } & WithSignal
   ) => Promise<any[]>
   fetchCategoryItems: (
     params: {
       surveyId: number
-      categoryUuid: string
-      parentUuid: string | null
+      categoryUuid: ArenaUuid
+      parentUuid: ArenaUuid | null
       search: string
     } & WithSignal
   ) => Promise<any[]>
   findTaxa: (
     params: {
       surveyId: number
-      taxonomyUuid: string
+      taxonomyUuid: ArenaUuid
       filterProp: 'code' | 'scientificName'
       filterValue: string
     } & WithSignal

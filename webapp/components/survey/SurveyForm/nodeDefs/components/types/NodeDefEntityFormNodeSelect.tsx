@@ -1,5 +1,7 @@
 import { useCallback, useMemo } from 'react'
 
+import type { ArenaUuid } from '@openforis/arena-core'
+
 import * as Node from '@core/record/node'
 import * as NodeDef from '@core/survey/nodeDef'
 import { Button, ButtonDelete } from '@webapp/components/buttons'
@@ -22,7 +24,7 @@ import { TestId } from '@webapp/utils/testId'
  * @returns {ReactElement} Option label row
  */
 type EntitySelectOptionLabelProps = {
-  nodeUuid: string
+  nodeUuid: ArenaUuid
   label: string
 }
 
@@ -45,7 +47,7 @@ const renderEntityLabel = ({ data }) => <EntitySelectOptionLabel nodeUuid={data.
 
 type EntitySelectWithStatusProps = {
   selectedValue: string | null
-  onChange: (nodeUuid: string) => void
+  onChange: (nodeUuid: ArenaUuid) => void
   nodes: any[]
   nodeKeysLabelValues: string[]
   placeholderLabel: string

@@ -1,1 +1,0 @@
-export { useFetchCategoryByUuid } from './useFetchCategoryByUuid'

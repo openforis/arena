@@ -1,4 +1,4 @@
-import { Records } from '@openforis/arena-core'
+import { ArenaUuid, Records } from '@openforis/arena-core'
 
 import * as Node from '@core/record/node'
 import * as Record from '@core/record/record'
@@ -37,7 +37,7 @@ export const getRecordValues = ({
   record: any
   nodeDefs: any[]
   i18n: CleaningI18n
-  parentNodeUuid?: string | null
+  parentNodeUuid?: ArenaUuid | null
   max?: number
 }) => {
   const parentNode = parentNodeUuid ? Record.getNodeByUuid(parentNodeUuid)(record) : null

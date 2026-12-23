@@ -1,3 +1,5 @@
+import type { ArenaUuid } from '@openforis/arena-core'
+
 import * as Node from '@core/record/node'
 import * as Record from '@core/record/record'
 import * as NodeDef from '@core/survey/nodeDef'
@@ -55,7 +57,7 @@ export const newCleaningSurveyUser = ({
 }: {
   survey: any
   groupName: string
-  uuid?: string
+  uuid?: ArenaUuid
 }) => {
   const user = newSurveyUser({ survey, groupName })
   // the default group brings the permissions and record steps the Authorizer reads

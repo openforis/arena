@@ -1,12 +1,14 @@
 import AdmZip from 'adm-zip'
 import crypto from 'node:crypto'
 
+import type { ArenaUuid } from '@openforis/arena-core'
+
 export interface SampleSurveyUuids {
-  surveyUuid: string
-  ownerUuid: string
-  rootEntityUuid: string
-  idAttributeUuid: string
-  notesAttributeUuid: string
+  surveyUuid: ArenaUuid
+  ownerUuid: ArenaUuid
+  rootEntityUuid: ArenaUuid
+  idAttributeUuid: ArenaUuid
+  notesAttributeUuid: ArenaUuid
 }
 
 // Minimal set of permissions/steps for a single surveyAdmin auth group, copied from

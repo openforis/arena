@@ -1,6 +1,8 @@
 import fs from 'node:fs'
 import path from 'node:path'
 
+import type { ArenaUuid } from '@openforis/arena-core'
+
 import { Schemata } from '@common/model/db'
 import * as A from '@core/arena'
 import * as Node from '@core/record/node'
@@ -20,24 +22,24 @@ const { nodeDefType } = NodeDef
 describe('Node meta dictionaries stored by node def id', () => {
   let survey
   let surveyId: number
-  let notesDefUuid: string
-  let plotCountDefUuid: string
+  let notesDefUuid: ArenaUuid
+  let plotCountDefUuid: ArenaUuid
   let notesDefId: string
   let plotCountDefId: string
 
-  const fetchStoredMeta = (nodeUuid: string) =>
+  const fetchStoredMeta = (nodeUuid: ArenaUuid) =>
     db.one(`SELECT meta FROM ${Schemata.getSchemaSurvey(surveyId)}.node WHERE uuid = $1`, [nodeUuid], (row) => row.meta)
 
-  const setStoredMeta = (nodeUuid: string, meta: object) =>
+  const setStoredMeta = (nodeUuid: ArenaUuid, meta: object) =>
     db.none(`UPDATE ${Schemata.getSchemaSurvey(surveyId)}.node SET meta = $1::jsonb WHERE uuid = $2`, [meta, nodeUuid])
 
-  const fetchRootNode = async (recordUuid: string) => {
+  const fetchRootNode = async (recordUuid: ArenaUuid) => {
     const record = await RecordManager.fetchRecordAndNodesByUuid({ surveyId, recordUuid })
     return Record.getRootNode(record)
   }
 
   // meta of the root node read from the db, without the hierarchy (rebuilt when reading the nodes)
-  const fetchRootNodeMeta = async (recordUuid: string) =>
+  const fetchRootNodeMeta = async (recordUuid: ArenaUuid) =>
     A.dissoc(Node.metaKeys.hierarchy, Node.getMeta(await fetchRootNode(recordUuid)))
 
   const insertRecordWithRootNode = async (meta: object) => {

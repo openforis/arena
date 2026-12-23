@@ -2,6 +2,8 @@
  * Pure helpers on change set operations: target, current value, and applying one operation to a node definition or
  * to a survey copy.
  */
+import type { ArenaUuid } from '@openforis/arena-core'
+
 import * as Category from '@core/survey/category'
 import * as NodeDef from '@core/survey/nodeDef'
 import { isLockedByPublication } from '@core/survey/nodeDefEditGuards'
@@ -28,7 +30,7 @@ type AnyOperation = NodeDefOperation | NodeDefOperationDraft
 /**
  * Returns the uuid of the node definition the operation works on.
  */
-export const getOperationNodeDefUuid = (op: AnyOperation): string =>
+export const getOperationNodeDefUuid = (op: AnyOperation): ArenaUuid =>
   op.type === 'nodeDef.create' ? NodeDef.getUuid(op.nodeDef) : op.nodeDefUuid
 
 /**
@@ -74,7 +76,7 @@ export const canUpdateNodeDefRef = (survey: any, nodeDef: any, prop: NodeDefRefP
  * @param {string} uuid - Category or taxonomy uuid.
  * @returns {object|null} The category or taxonomy; null when it is not in the survey.
  */
-export const findNodeDefRef = (survey: any, prop: NodeDefRefProp, uuid: string): any =>
+export const findNodeDefRef = (survey: any, prop: NodeDefRefProp, uuid: ArenaUuid): any =>
   (prop === 'categoryUuid' ? Survey.getCategoryByUuid(uuid)(survey) : Survey.getTaxonomyByUuid(uuid)(survey)) ?? null
 
 /**
@@ -83,7 +85,7 @@ export const findNodeDefRef = (survey: any, prop: NodeDefRefProp, uuid: string):
  * @param {string|null} uuid - Category or taxonomy uuid.
  * @returns {string|null} The name; the uuid when it is not in the survey; null when not set.
  */
-export const getNodeDefRefName = (survey: any, prop: NodeDefRefProp, uuid: string | null): string | null => {
+export const getNodeDefRefName = (survey: any, prop: NodeDefRefProp, uuid: ArenaUuid | null): string | null => {
   if (!uuid) return null
   const ref = findNodeDefRef(survey, prop, uuid)
   if (!ref) return uuid

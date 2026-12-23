@@ -1,4 +1,4 @@
-import type { ArenaAnyNodeDef, ArenaChain, ArenaNodeDefEntity, ArenaSurvey } from '@openforis/arena-core'
+import type { ArenaAnyNodeDef, ArenaChain, ArenaNodeDefEntity, ArenaSurvey, ArenaUuid } from '@openforis/arena-core'
 
 import * as Chain from '@common/analysis/chain'
 import { ChainSamplingDesign } from '@common/analysis/chainSamplingDesign'
@@ -16,7 +16,7 @@ const isInChainAndEntity = ({
   nodeDef: ArenaAnyNodeDef
   chain?: ArenaChain | null
   entity?: ArenaAnyNodeDef | null
-  entityDefUuid?: string | null
+  entityDefUuid?: ArenaUuid | null
 }): boolean => {
   if (chain && NodeDef.getPropOrDraftAdvanced(NodeDef.keysPropsAdvanced.chainUuid)(nodeDef) !== Chain.getUuid(chain))
     return false
@@ -46,7 +46,7 @@ const isActiveResultVariable = ({ survey, nodeDef }: { survey: ArenaSurvey; node
 type AnalysisNodeDefsParams = {
   chain?: ArenaChain | null
   entity?: ArenaAnyNodeDef | null
-  entityDefUuid?: string | null
+  entityDefUuid?: ArenaUuid | null
   showSamplingNodeDefs?: boolean
   hideSamplingNodeDefsWithoutSiblings?: boolean
   hideAreaBasedEstimate?: boolean
@@ -122,41 +122,4 @@ export const getBaseUnitNodeDef =
     const baseUnitNodeDefUuid = ChainSamplingDesign.getBaseUnitNodeDefUuid(samplingDesign)
     // the base unit is an entity
     return SurveyNodeDefs.getNodeDefByUuid(baseUnitNodeDefUuid)(survey) as ArenaNodeDefEntity | null
-  }
-
-export const getSamplingNodeDefChild =
-  ({ nodeDefParent, chainUuid }: { nodeDefParent: ArenaNodeDefEntity; chainUuid: string }) =>
-  (survey: ArenaSurvey): ArenaAnyNodeDef | undefined =>
-    SurveyNodeDefs.getNodeDefChildren({ nodeDef: nodeDefParent })(survey).find(
-      (nodeDefChild) =>
-        NodeDef.isSampling(nodeDefChild) &&
-        NodeDef.getChainUuid(nodeDefChild) === chainUuid &&
-        !NodeDef.isDeleted(nodeDefChild)
-    )
-
-/**
- * Returns the available reporting data node defs
- * (code attribute definitions belonging to the base unit or its ancestors).
- * @returns Function returning the available reporting data node defs of the specified survey.
- */
-export const getAvailableReportingDataNodeDefs =
-  ({ chain }: { chain: ArenaChain }) =>
-  (survey: ArenaSurvey): ArenaAnyNodeDef[] => {
-    const baseUnitNodeDef = getBaseUnitNodeDef({ chain })(survey)
-
-    const availableReportingDataNodeDefs: ArenaAnyNodeDef[] = []
-    if (baseUnitNodeDef) {
-      SurveyNodeDefs.visitAncestorsAndSelf(baseUnitNodeDef, (nodeDefAncestor) => {
-        const descendantAttributes = SurveyNodeDefs.getNodeDefDescendantAttributesInSingleEntities({
-          nodeDef: nodeDefAncestor,
-          includeAnalysis: true,
-        })(survey)
-        for (const nodeDef of descendantAttributes) {
-          if (NodeDef.isSingleAttribute(nodeDef) && NodeDef.isCode(nodeDef)) {
-            availableReportingDataNodeDefs.push(nodeDef)
-          }
-        }
-      })(survey)
-    }
-    return availableReportingDataNodeDefs
   }

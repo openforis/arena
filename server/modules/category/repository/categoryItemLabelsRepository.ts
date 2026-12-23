@@ -2,6 +2,8 @@
  * SQL of the category item labels endpoints (assistant suggestion 6). Labels are read from the combined draft props
  * (props || props_draft, merged at the top level).
  */
+import type { ArenaUuid } from '@openforis/arena-core'
+
 import type { MissingLabelsCounts, MissingLabelsItem } from '@common/ai/categoryItemLabels'
 import { Schemata } from '@common/model/db'
 import SystemError, { StatusCodes } from '@core/systemError'
@@ -87,7 +89,7 @@ export const countItemsMissingLabels = async (
   client: DbClient = db
 ): Promise<MissingLabelsCounts> => {
   const schema = Schemata.getSchemaSurvey(surveyId)
-  const rows: { categoryUuid: string; lang: string; count: number }[] = await runBounded(client, (t) =>
+  const rows: { categoryUuid: ArenaUuid; lang: string; count: number }[] = await runBounded(client, (t) =>
     t.any(
       `WITH items AS (
        SELECT l.category_uuid, ${combinedLabels('i')} AS labels
@@ -113,7 +115,7 @@ export const countItemsMissingLabels = async (
  * @returns {Promise<boolean>} True when it exists.
  */
 export const categoryExists = (
-  { surveyId, categoryUuid }: { surveyId: number | string; categoryUuid: string },
+  { surveyId, categoryUuid }: { surveyId: number | string; categoryUuid: ArenaUuid },
   client: DbClient = db
 ): Promise<boolean> =>
   client.one(
@@ -123,7 +125,7 @@ export const categoryExists = (
   )
 
 type MissingLabelsRow = {
-  uuid: string
+  uuid: ArenaUuid
   level_index: number
   level_name: string | null
   code_path: string[]
@@ -150,7 +152,7 @@ export const fetchItemsMissingLabels = async (
     limit,
   }: {
     surveyId: number | string
-    categoryUuid: string
+    categoryUuid: ArenaUuid
     lang: string
     langs: string[]
     cursor: string | null
@@ -223,9 +225,9 @@ export const fetchItemsMissingLabels = async (
 }
 
 export type ItemLabelsRow = {
-  uuid: string
-  categoryUuid: string
-  levelUuid: string
+  uuid: ArenaUuid
+  categoryUuid: ArenaUuid
+  levelUuid: ArenaUuid
   code: string
   labels: Record<string, string>
 }
@@ -236,7 +238,7 @@ export type ItemLabelsRow = {
  * @returns {Promise<ItemLabelsRow[]>} The rows of the existing items.
  */
 export const fetchItemsLabelsByUuids = (
-  { surveyId, itemUuids }: { surveyId: number | string; itemUuids: string[] },
+  { surveyId, itemUuids }: { surveyId: number | string; itemUuids: ArenaUuid[] },
   client: DbClient
 ): Promise<ItemLabelsRow[]> => {
   const schema = Schemata.getSchemaSurvey(surveyId)

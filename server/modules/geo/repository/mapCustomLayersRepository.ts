@@ -1,3 +1,5 @@
+import type { ArenaUuid } from '@openforis/arena-core'
+
 import { type MapCustomLayer, sanitizeMapCustomLayers } from '@core/map/customLayers/mapCustomLayer'
 import * as Survey from '@core/survey/survey'
 import * as User from '@core/user/user'
@@ -28,15 +30,15 @@ export type MapCustomLayersRepository = {
     client?: MapCustomLayersDbClient
   ) => Promise<MapCustomLayer[] | null>
   fetchUserMapCustomLayers: (
-    params: { userUuid: string; surveyId: number },
+    params: { userUuid: ArenaUuid; surveyId: number },
     client?: MapCustomLayersDbClient
   ) => Promise<MapCustomLayer[]>
   appendUserMapCustomLayers: (
-    params: { userUuid: string; surveyId: number; layers: MapCustomLayer[]; max: number },
+    params: { userUuid: ArenaUuid; surveyId: number; layers: MapCustomLayer[]; max: number },
     client?: MapCustomLayersDbClient
   ) => Promise<MapCustomLayer[] | null>
   removeUserMapCustomLayer: (
-    params: { userUuid: string; surveyId: number; layerId: string },
+    params: { userUuid: ArenaUuid; surveyId: number; layerId: string },
     client?: MapCustomLayersDbClient
   ) => Promise<MapCustomLayer[] | null>
 }
@@ -139,7 +141,7 @@ const removeSurveyMapCustomLayer = async (
  * Fetches the layers a user added for themselves in a survey.
  */
 const fetchUserMapCustomLayers = async (
-  { userUuid, surveyId }: { userUuid: string; surveyId: number },
+  { userUuid, surveyId }: { userUuid: ArenaUuid; surveyId: number },
   client: MapCustomLayersDbClient = defaultClient
 ): Promise<MapCustomLayer[]> =>
   (await client.oneOrNone<LayersRow>(
@@ -156,7 +158,7 @@ const fetchUserMapCustomLayers = async (
  * @returns {Promise<MapCustomLayer[]|null>} All the user layers of the survey, or null when the limit would be exceeded.
  */
 const appendUserMapCustomLayers = async (
-  { userUuid, surveyId, layers, max }: { userUuid: string; surveyId: number; layers: MapCustomLayer[]; max: number },
+  { userUuid, surveyId, layers, max }: { userUuid: ArenaUuid; surveyId: number; layers: MapCustomLayer[]; max: number },
   client: MapCustomLayersDbClient = defaultClient
 ): Promise<MapCustomLayer[] | null> => {
   const stored = `coalesce(prefs #> $/path/::text[], '[]'::jsonb)`
@@ -181,7 +183,7 @@ const appendUserMapCustomLayers = async (
  * @returns {Promise<MapCustomLayer[]|null>} The remaining layers, or null when the user has none in the survey.
  */
 const removeUserMapCustomLayer = async (
-  { userUuid, surveyId, layerId }: { userUuid: string; surveyId: number; layerId: string },
+  { userUuid, surveyId, layerId }: { userUuid: ArenaUuid; surveyId: number; layerId: string },
   client: MapCustomLayersDbClient = defaultClient
 ): Promise<MapCustomLayer[] | null> =>
   (await client.oneOrNone<LayersRow>(

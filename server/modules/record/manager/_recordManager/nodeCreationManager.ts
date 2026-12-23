@@ -4,6 +4,7 @@ import {
   type ArenaRecordNode,
   type ArenaSurvey,
   type ArenaUser,
+  ArenaUuid,
   Objects,
   RecordNodesUpdater,
 } from '@openforis/arena-core'
@@ -19,7 +20,7 @@ import * as ActivityLogRepository from '@server/modules/activityLog/repository/a
 import { createRecordEvaluationContext } from '@server/modules/record/manager/recordEvaluationContextDefault'
 import * as NodeRepository from '../../repository/nodeRepository'
 
-type NodesByUuid = { [nodeUuid: string]: ArenaRecordNode }
+type NodesByUuid = { [nodeUuid: ArenaUuid]: ArenaRecordNode }
 
 const _createUpdateResult = ({
   record,

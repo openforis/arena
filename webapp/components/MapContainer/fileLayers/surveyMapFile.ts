@@ -1,9 +1,11 @@
+import type { ArenaUuid } from '@openforis/arena-core'
+
 import * as API from '@webapp/service/api'
 
 import type { MapFile } from './MapFileLayers'
 
 export type SurveyFileRef = {
-  fileUuid: string
+  fileUuid: ArenaUuid
   // its extension tells how the file is read
   fileName: string
   label?: string
@@ -20,7 +22,7 @@ export const fetchSurveyFileAsFile = async ({
   fileName,
 }: {
   surveyId: number
-  fileUuid: string
+  fileUuid: ArenaUuid
   fileName: string
 }): Promise<File> => {
   const { data } = await API.fetchSurveyFile({ surveyId, fileUuid, errorHandledLocally: true })

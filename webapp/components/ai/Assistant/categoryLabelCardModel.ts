@@ -1,6 +1,8 @@
 /**
  * Card model of category item label operations: one group per category, in proposal order.
  */
+import type { ArenaUuid } from '@openforis/arena-core'
+
 import * as Category from '@core/survey/category'
 import * as Survey from '@core/survey/survey'
 import {
@@ -25,12 +27,12 @@ export type CategoryLabelRow = {
   currentText: string | null
 }
 
-export type CategoryLabelGroup = { categoryUuid: string; categoryName: string; rows: CategoryLabelRow[] }
+export type CategoryLabelGroup = { categoryUuid: ArenaUuid; categoryName: string; rows: CategoryLabelRow[] }
 
 /**
  * Returns the name of a category, or its uuid when it was deleted.
  */
-const getCategoryName = (survey: any, categoryUuid: string): string => {
+const getCategoryName = (survey: any, categoryUuid: ArenaUuid): string => {
   const category = Survey.getCategoryByUuid(categoryUuid)(survey)
   return category ? Category.getName(category) : categoryUuid
 }

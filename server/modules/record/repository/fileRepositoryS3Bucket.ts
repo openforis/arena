@@ -1,3 +1,5 @@
+import type { ArenaUuid } from '@openforis/arena-core'
+
 import {
   checkFileExistsInS3,
   copyObjectInS3,
@@ -11,7 +13,7 @@ const surveysFolder = 'surveys'
 
 const getSurveyFolderKey = ({ surveyId }: { surveyId: number }) => `${surveysFolder}/${surveyId}/`
 
-const getSubfolder = ({ recordUuid }: { recordUuid: string }) => (recordUuid ? 'record_files' : 'survey_files')
+const getSubfolder = ({ recordUuid }: { recordUuid: ArenaUuid }) => (recordUuid ? 'record_files' : 'survey_files')
 
 const getFileKey = ({
   surveyId,
@@ -19,8 +21,8 @@ const getFileKey = ({
   recordUuid = null,
 }: {
   surveyId: number
-  fileUuid: string
-  recordUuid?: string
+  fileUuid: ArenaUuid
+  recordUuid?: ArenaUuid
 }) => `${getSurveyFolderKey({ surveyId })}${getSubfolder({ recordUuid })}/${fileUuid}`
 
 // legacy keys (before the survey folders): <surveyId>_<fileUuid>
@@ -28,7 +30,7 @@ const legacyFileKeySeparator = '_'
 
 const getLegacySurveyKeyPrefix = ({ surveyId }: { surveyId: number }) => `${surveyId}${legacyFileKeySeparator}`
 
-const getLegacyFileKey = ({ surveyId, fileUuid }: { surveyId: number; fileUuid: string }) =>
+const getLegacyFileKey = ({ surveyId, fileUuid }: { surveyId: number; fileUuid: ArenaUuid }) =>
   `${getLegacySurveyKeyPrefix({ surveyId })}${fileUuid}`
 
 const {
@@ -45,7 +47,7 @@ const deleteFiles = async ({
   files,
 }: {
   surveyId: number
-  files: { fileUuid: string; recordUuid?: string | null }[]
+  files: { fileUuid: ArenaUuid; recordUuid?: ArenaUuid | null }[]
 }) => {
   for (const { fileUuid, recordUuid } of files) {
     await deleteFile({ surveyId, fileUuid, recordUuid }) // NOSONAR
@@ -83,8 +85,8 @@ export const migrateFileToNewKey = async ({
   recordUuid,
 }: {
   surveyId: number
-  fileUuid: string
-  recordUuid: string
+  fileUuid: ArenaUuid
+  recordUuid: ArenaUuid
 }) => {
   const legacyKey = getLegacyFileKey({ surveyId, fileUuid })
   const exists = await checkFileExistsInS3({ key: legacyKey })

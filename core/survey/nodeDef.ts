@@ -18,6 +18,7 @@ import {
   type ArenaNodeDefText,
   type ArenaNodeDefTime,
   type ArenaNodeDefValidations,
+  ArenaUuid,
   NodeDefs,
   NodeDefType,
   Objects,
@@ -305,10 +306,6 @@ export const isEntityOrMultiple = (nodeDef: ArenaAnyNodeDef): boolean => isEntit
 export const isAttribute = (nodeDef: ArenaAnyNodeDef): boolean => !isEntity(nodeDef)
 export const isSingleAttribute = (nodeDef: ArenaAnyNodeDef): boolean => isAttribute(nodeDef) && isSingle(nodeDef)
 export const isMultipleAttribute = (nodeDef: ArenaAnyNodeDef): boolean => isAttribute(nodeDef) && isMultiple(nodeDef)
-export const isAttributeComposite = (nodeDef: ArenaAnyNodeDef): boolean =>
-  [nodeDefType.coordinate, nodeDefType.date, nodeDefType.file, nodeDefType.taxon, nodeDefType.time].includes(
-    getType(nodeDef)
-  )
 
 export const isBoolean = isType<ArenaNodeDefBoolean>(NodeDefType.boolean)
 export const isCode = isType<ArenaNodeDefCode>(NodeDefType.code)
@@ -343,7 +340,7 @@ export const getLabelValue = (nodeDef: ArenaAnyNodeDef): string =>
 export const isBooleanLabelYesNo = (nodeDef: ArenaAnyNodeDef): boolean =>
   isBoolean(nodeDef) && getLabelValue(nodeDef) === booleanLabelValues.yesNo
 // code
-export const getCategoryUuid = (nodeDef: ArenaAnyNodeDef): string | null =>
+export const getCategoryUuid = (nodeDef: ArenaAnyNodeDef): ArenaUuid | null =>
   getProp<string | null>(propKeys.categoryUuid)(nodeDef)
 // coordinate
 export const isAllowOnlyDeviceCoordinate: NodeDefPredicate = ObjectUtils.isPropTrue(propKeys.allowOnlyDeviceCoordinate)
@@ -373,7 +370,7 @@ export const isPositionTracking: NodeDefPredicate = ObjectUtils.isPropTrue(propK
 // time
 export const isSecondsIncluded: NodeDefPredicate = ObjectUtils.isPropTrue(propKeys.includeSeconds)
 // taxon
-export const getTaxonomyUuid = (nodeDef: ArenaAnyNodeDef): string | null =>
+export const getTaxonomyUuid = (nodeDef: ArenaAnyNodeDef): ArenaUuid | null =>
   getProp<string | null>(propKeys.taxonomyUuid)(nodeDef)
 export const getVernacularNameLabels = (nodeDef: ArenaAnyNodeDef): ArenaLabels =>
   getProp<ArenaLabels>(propKeys.vernacularNameLabels, {})(nodeDef)
@@ -490,15 +487,15 @@ export const getPropsAdvanced = (nodeDef: ArenaAnyNodeDef): ArenaNodeDefPropsAdv
 export const getPropsAdvancedDraft = (nodeDef: ArenaAnyNodeDef): ArenaNodeDefPropsAdvanced & PropsObject =>
   A.propOr({}, keys.propsAdvancedDraft)(nodeDef) as PropsObject
 
-export const getPropAdvanced =
-  <T = any>(prop: string, defaultTo: T = null) =>
-  (nodeDef: ArenaAnyNodeDef): T =>
-    A.pathOr(defaultTo, prop.split('.'))(getPropsAdvanced(nodeDef))
+export const getPropAdvanced = <T = any>(prop: string, defaultTo: T = null): ((nodeDef: ArenaAnyNodeDef) => T) => {
+  const path = prop.split('.')
+  return (nodeDef) => A.pathOr(defaultTo, path, getPropsAdvanced(nodeDef))
+}
 
-export const getPropAdvancedDraft =
-  <T = any>(prop: string, defaultTo: T = null) =>
-  (nodeDef: ArenaAnyNodeDef): T =>
-    A.pathOr(defaultTo, prop.split('.'))(getPropsAdvancedDraft(nodeDef))
+export const getPropAdvancedDraft = <T = any>(prop: string, defaultTo: T = null): ((nodeDef: ArenaAnyNodeDef) => T) => {
+  const path = prop.split('.')
+  return (nodeDef) => A.pathOr(defaultTo, path, getPropsAdvancedDraft(nodeDef))
+}
 
 export const getPropOrDraftAdvanced =
   <T = any>(prop: string, defaultTo: T = null) =>
@@ -730,10 +727,10 @@ export const getEnumeratingItemsExpression = (nodeDef: ArenaAnyNodeDef): string 
 // Advanced props - Analysis
 export const getFormula = getExpressionsPropAdvanced(keysPropsAdvanced.formula)
 
-export const getParentCodeDefUuid = (nodeDef: ArenaAnyNodeDef): string | null =>
+export const getParentCodeDefUuid = (nodeDef: ArenaAnyNodeDef): ArenaUuid | null =>
   getProp<string | null>(propKeys.parentCodeDefUuid)(nodeDef)
 
-export const getChainUuid = (nodeDef: ArenaAnyNodeDef): string | null =>
+export const getChainUuid = (nodeDef: ArenaAnyNodeDef): ArenaUuid | null =>
   getPropOrDraftAdvanced<string | null>(keysPropsAdvanced.chainUuid, null)(nodeDef)
 
 export const getChainIndex = (nodeDef: ArenaAnyNodeDef): number =>
@@ -747,7 +744,7 @@ export const getScript = (nodeDef: ArenaAnyNodeDef): string =>
 export const getAggregateFunctions = (nodeDef: ArenaAnyNodeDef): Record<string, any> =>
   getPropOrDraftAdvanced<Record<string, any>>(keysPropsAdvanced.aggregateFunctions, {})(nodeDef)
 export const getAggregateFunctionByUuid =
-  (uuid: string) =>
+  (uuid: ArenaUuid) =>
   (nodeDef: ArenaAnyNodeDef): any =>
     A.propOr(null, uuid)(getAggregateFunctions(nodeDef))
 
@@ -1020,11 +1017,6 @@ export const canHaveDefaultValue = (nodeDef: ArenaAnyNodeDef): boolean =>
     nodeDefType.text,
     nodeDefType.time,
   ])
-
-export const belongsToAllCycles =
-  (cycles: string[]) =>
-  (nodeDef: ArenaAnyNodeDef): boolean =>
-    A.isEmpty(A.difference(cycles, getCycles(nodeDef)))
 export const canBeExcludedInClone = (nodeDef: ArenaAnyNodeDef): boolean => !isRoot(nodeDef) && !isKey(nodeDef)
 
 const isEntityAndNotRoot = (nodeDef: ArenaAnyNodeDef): boolean => isEntity(nodeDef) && !isRoot(nodeDef)

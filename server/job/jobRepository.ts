@@ -1,3 +1,5 @@
+import type { ArenaUuid } from '@openforis/arena-core'
+
 import { db, DbClient } from '@server/db/db'
 
 import { jobStatus } from './jobUtils'
@@ -34,7 +36,7 @@ const rowToJob = (row: Record<string, any>) => ({
 export const getAll = ({ limit = 200 }: { limit?: number } = {}) => db.map(selectAllJobs, [limit], rowToJob)
 
 // marks still active jobs as alive (see the stale jobs cleanup scheduler)
-export const touchActiveJobs = async ({ uuids }: { uuids: string[] }, client: DbClient = db): Promise<void> => {
+export const touchActiveJobs = async ({ uuids }: { uuids: ArenaUuid[] }, client: DbClient = db): Promise<void> => {
   if (uuids.length === 0) return
   await client.none(
     `UPDATE job

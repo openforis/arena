@@ -13,7 +13,6 @@ export {
   ButtonIconEditOrView,
   ButtonIconExpandToggle,
   ButtonIconFilter,
-  ButtonIconGear,
   ButtonIconInfo,
   ButtonIconMap,
   ButtonIconView,
@@ -40,7 +39,6 @@ export { Alert } from './Alert'
 export { ColorInput } from './form/ColorInput'
 export { Fieldset } from './form/Fieldset'
 export { Link } from './Link'
-export { MapContainer } from './MapContainer'
 export { Modal, ModalBody, ModalHeader, ModalFooter } from './Modal'
 export { QRCode } from './QRCode'
 export { RadioButton } from './form/RadioButton'

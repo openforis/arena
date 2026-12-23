@@ -1,13 +1,15 @@
+import type { ArenaUuid } from '@openforis/arena-core'
+
 import * as SurveyFile from '@core/survey/surveyFile'
 import SystemError from '@core/systemError'
 import Job, { type JobParams } from '@server/job/job'
 import * as SurveyFileService from '@server/modules/survey/service/surveyFileService'
 
 export class FileImportBaseJob extends Job {
-  deletedFileUuids: string[]
-  insertedFileUuids: string[]
+  deletedFileUuids: ArenaUuid[]
+  insertedFileUuids: ArenaUuid[]
   missingFileSummaries: SurveyFile.SurveyFile[]
-  updatedFileUuids: string[]
+  updatedFileUuids: ArenaUuid[]
 
   constructor(type: string, params?: Partial<JobParams>) {
     super(type, params)

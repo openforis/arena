@@ -1,5 +1,7 @@
 import React from 'react'
 
+import type { ArenaUuid } from '@openforis/arena-core'
+
 import * as User from '@core/user/user'
 import ProfilePicture from '@webapp/components/ProfilePicture'
 
@@ -23,7 +25,7 @@ type Props = {
  */
 const UserCard = (props: Props): React.ReactElement => {
   const { user, draggable, pending = false } = props
-  const userUuid = User.getUuid(user) as string
+  const userUuid = User.getUuid(user) as ArenaUuid
 
   const className = ['user-card', draggable && 'user-card--draggable', pending && 'user-card--pending']
     .filter(Boolean)

@@ -1,4 +1,4 @@
-import type { ArenaUserGroup } from '@openforis/arena-core'
+import type { ArenaUserGroup, ArenaUuid } from '@openforis/arena-core'
 
 import * as A from '@core/arena'
 import * as ObjectUtils from '@core/objectUtils'
@@ -33,5 +33,5 @@ export const assocName = (name: string) => ObjectUtils.setProp(keysProps.name, n
 export const { assocLabels } = ObjectUtils
 export const assocQualifiers = (qualifiers: Array<{ name: string; value: string }>) =>
   ObjectUtils.setProp(keysProps.qualifiers, qualifiers)
-export const assocReadableGroupUuids = (readableGroupUuids: string[]) =>
+export const assocReadableGroupUuids = (readableGroupUuids: ArenaUuid[]) =>
   ObjectUtils.setProp(keysProps.readableGroupUuids, readableGroupUuids)

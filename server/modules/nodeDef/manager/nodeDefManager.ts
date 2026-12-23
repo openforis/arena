@@ -6,6 +6,7 @@ import {
   type ArenaNodeDefPropsWithLayout,
   type ArenaSurvey,
   type ArenaUser,
+  ArenaUuid,
   NodeDefsFixer,
   type NodeDefType,
   Objects,
@@ -273,7 +274,7 @@ const _assertRefPropsCanChange = ({
   props,
 }: {
   survey: ArenaSurvey
-  nodeDefUuid: string
+  nodeDefUuid: ArenaUuid
   props: Record<string, any>
 }): void => {
   const nodeDef = Survey.getNodeDefByUuid(nodeDefUuid)(survey)
@@ -304,7 +305,7 @@ export const assertNodeDefsRefPropsCanChange = ({
   nodeDefs,
 }: {
   survey: ArenaSurvey
-  nodeDefs: { nodeDefUuid: string; props?: Record<string, any> }[]
+  nodeDefs: { nodeDefUuid: ArenaUuid; props?: Record<string, any> }[]
 }): void => {
   for (const { nodeDefUuid, props = {} } of nodeDefs) {
     _assertRefPropsCanChange({ survey, nodeDefUuid, props })
@@ -324,8 +325,8 @@ export const updateNodeDefProps = (
   }: {
     user: ArenaUser
     survey: ArenaSurvey
-    nodeDefUuid: string
-    parentUuid: string
+    nodeDefUuid: ArenaUuid
+    parentUuid: ArenaUuid
     props?: Record<string, any>
     propsAdvanced?: ArenaNodeDefPropsAdvanced
     system?: boolean
@@ -566,7 +567,7 @@ export const moveNodeDef = (
     survey,
     nodeDefUuid,
     targetParentNodeDefUuid,
-  }: { user: ArenaUser; survey: ArenaSurvey; nodeDefUuid: string; targetParentNodeDefUuid: string },
+  }: { user: ArenaUser; survey: ArenaSurvey; nodeDefUuid: ArenaUuid; targetParentNodeDefUuid: ArenaUuid },
   client: DbClient = db
 ) =>
   client.tx(async (t) => {
@@ -623,7 +624,7 @@ export const convertNodeDef = (
     survey,
     nodeDefUuid,
     toType,
-  }: { user: ArenaUser; survey: ArenaSurvey; nodeDefUuid: string; toType: NodeDefType },
+  }: { user: ArenaUser; survey: ArenaSurvey; nodeDefUuid: ArenaUuid; toType: NodeDefType },
   client: DbClient = db
 ) =>
   client.tx(async (t) => {
@@ -695,7 +696,7 @@ export const markNodeDefDeleted = (
     survey,
     nodeDefUuid,
     cycle = null,
-  }: { user: ArenaUser; survey: ArenaSurvey; nodeDefUuid: string; cycle?: string },
+  }: { user: ArenaUser; survey: ArenaSurvey; nodeDefUuid: ArenaUuid; cycle?: string },
   client: DbClient = db
 ) =>
   client.tx(async (t) => {

@@ -1,5 +1,7 @@
 import { useCallback, useMemo, useState } from 'react'
 
+import type { ArenaUuid } from '@openforis/arena-core'
+
 import * as ObjectUtils from '@core/objectUtils'
 import { RecordSummary } from '@core/record/recordSummary'
 import * as Survey from '@core/survey/survey'
@@ -11,7 +13,7 @@ type RecordsDropdownProps = {
   disabled?: boolean
   onChange: (...args: any[]) => any
   readOnly?: boolean
-  selectedUuids?: string[]
+  selectedUuids?: ArenaUuid[]
   testId?: string
 }
 

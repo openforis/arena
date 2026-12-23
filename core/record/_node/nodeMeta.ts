@@ -1,4 +1,4 @@
-import type { ArenaRecordNode, ArenaRecordNodeMeta } from '@openforis/arena-core'
+import type { ArenaRecordNode, ArenaRecordNodeMeta, ArenaUuid } from '@openforis/arena-core'
 import { RecordNodes } from '@openforis/arena-core'
 
 import * as A from '@core/arena'
@@ -41,7 +41,7 @@ const metaKeysOmittedWhenFalsy = new Set<string>([metaKeys.defaultValue, metaKey
 const getMeta = (node: ArenaRecordNode): ArenaRecordNodeMeta => A.propOr({}, keys.meta)(node) as ArenaRecordNodeMeta
 
 const isChildApplicable =
-  (childDefUuid: string) =>
+  (childDefUuid: ArenaUuid) =>
   (node: ArenaRecordNode): boolean =>
     A.pathOr(true, [keys.meta, metaKeys.childApplicability, childDefUuid])(node)
 const isDefaultValueApplied = (node: ArenaRecordNode): boolean => RecordNodes.isDefaultValueApplied(node)
@@ -50,17 +50,17 @@ const isQualifierValueApplied = (node: ArenaRecordNode): boolean => RecordNodes.
 const getHierarchy = (node: ArenaRecordNode): string[] => A.pathOr([], [keys.meta, metaKeys.hierarchy])(node)
 
 const isChildEditable =
-  (childDefUuid: string) =>
+  (childDefUuid: ArenaUuid) =>
   (node: ArenaRecordNode): boolean =>
     RecordNodes.isChildEditable(node, childDefUuid)
 
 const isChildVisible =
-  (childDefUuid: string) =>
+  (childDefUuid: ArenaUuid) =>
   (node: ArenaRecordNode): boolean =>
     RecordNodes.isChildVisible(node, childDefUuid)
 
 const isChildRequired =
-  (childDefUuid: string) =>
+  (childDefUuid: ArenaUuid) =>
   (node: ArenaRecordNode): boolean =>
     RecordNodes.isChildRequired(node, childDefUuid)
 
@@ -120,7 +120,7 @@ const assocChildApplicability = ({
   nodeDefUuid,
   applicable,
 }: {
-  nodeDefUuid: string
+  nodeDefUuid: ArenaUuid
   applicable: boolean
 }): NodeUpdater =>
   _updateMeta((metaOld) => {

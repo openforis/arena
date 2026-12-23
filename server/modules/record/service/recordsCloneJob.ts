@@ -1,4 +1,4 @@
-import { Objects, RecordCloner, SystemError } from '@openforis/arena-core'
+import { ArenaUuid, Objects, RecordCloner, SystemError } from '@openforis/arena-core'
 
 import * as Node from '@core/record/node'
 import * as Record from '@core/record/record'
@@ -67,14 +67,15 @@ export default class RecordsCloneJob extends Job {
     const getKeyValues = (recordSummary) =>
       nodeDefKeysCycleFrom.map((nodeDefKey) => RecordSummary.getKeyValueFromKeysObj(nodeDefKey)(recordSummary))
 
+    const recordsUuidsToClone = Objects.isEmpty(recordsUuids) ? null : new Set<ArenaUuid>(recordsUuids)
+    const keyValuesRecordsCycleTo = recordsCycleTo.map(getKeyValues)
+
     const recordsToClone = recordsCycleFrom.filter((recordCycleFrom) => {
-      if (!Objects.isEmpty(recordsUuids) && !recordsUuids.includes(Record.getUuid(recordCycleFrom))) {
+      if (recordsUuidsToClone && !recordsUuidsToClone.has(Record.getUuid(recordCycleFrom))) {
         return false
       }
       const keyValuesRecordCycleFrom = getKeyValues(recordCycleFrom)
-      return !recordsCycleTo.some((recordCycleTo) =>
-        Objects.isEqual(keyValuesRecordCycleFrom, getKeyValues(recordCycleTo))
-      )
+      return !keyValuesRecordsCycleTo.some((keyValues) => Objects.isEqual(keyValuesRecordCycleFrom, keyValues))
     })
     return recordsToClone
   }
@@ -122,9 +123,9 @@ export default class RecordsCloneJob extends Job {
     newNodeUuidsByOldUuid,
     newRecordUuid,
   }: {
-    newFileUuidsByOldUuid: { [oldUuid: string]: string }
-    newNodeUuidsByOldUuid: { [oldUuid: string]: string }
-    newRecordUuid: string
+    newFileUuidsByOldUuid: { [oldUuid: ArenaUuid]: ArenaUuid }
+    newNodeUuidsByOldUuid: { [oldUuid: ArenaUuid]: ArenaUuid }
+    newRecordUuid: ArenaUuid
   }) {
     const { context, tx } = this
     const { surveyId } = context

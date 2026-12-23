@@ -3,6 +3,7 @@ import {
   type ArenaRecord,
   type ArenaSurvey,
   type ArenaUser,
+  ArenaUuid,
   Objects,
   RecordUpdater,
   SystemError,
@@ -178,7 +179,7 @@ const findRecordSummariesMatchingKeysByIndex = ({
 }: {
   survey: ArenaSurvey
   rootKeyDefs: ArenaAnyNodeDef[]
-  valuesByDefUuid: Record<string, any>
+  valuesByDefUuid: Record<ArenaUuid, any>
   index: RecordsSummaryIndex
 }) => {
   const { key: bucketKey } = NodeValues.getFastEqualityCompositeKey({
@@ -202,7 +203,7 @@ const findRecordSummariesMatchingKeysByScan = ({
 }: {
   survey: ArenaSurvey
   rootKeyDefs: ArenaAnyNodeDef[]
-  valuesByDefUuid: Record<string, any>
+  valuesByDefUuid: Record<ArenaUuid, any>
   recordsSummary: RecordSummaryItem[]
 }): RecordSummaryItem[] =>
   recordsSummary.filter((record) =>
@@ -226,7 +227,7 @@ const fetchOrCreateRecord = async ({
   flushCallback,
   currentRecord = null,
 }: {
-  valuesByDefUuid: Record<string, any>
+  valuesByDefUuid: Record<ArenaUuid, any>
   context: RecordProviderContext
   tx: DbClient
   flushCallback: () => Promise<void>

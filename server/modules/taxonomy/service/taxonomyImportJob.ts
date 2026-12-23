@@ -1,4 +1,4 @@
-import type { ArenaTaxonomy } from '@openforis/arena-core'
+import type { ArenaTaxonomy, ArenaUuid } from '@openforis/arena-core'
 
 import * as ActivityLog from '@common/activityLog/activityLog'
 import { languageCodesISO639part2 } from '@core/app/languages'
@@ -49,7 +49,7 @@ export default class TaxonomyImportJob extends Job {
   // set when importing a ZIP file with the taxon images
   imagesImporter: ItemImagesImporter | null = null
   imagesZip: ItemImagesImportZip | null = null
-  taxonomyUuid: string
+  taxonomyUuid: ArenaUuid
   vernacularLanguageCodes: string[]
 
   static readonly maxMissingPublishedTaxaCodesPreview = 10

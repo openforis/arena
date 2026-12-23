@@ -1,5 +1,7 @@
 import camelize from 'camelize'
 
+import type { ArenaUuid } from '@openforis/arena-core'
+
 import * as A from '@core/arena'
 import { db, type DbClient } from '@server/db/db'
 
@@ -12,7 +14,7 @@ const surveyNameField = `COALESCE(s.props ->> 'name', s.props_draft ->> 'name')`
 const camelizeMembershipRow = A.camelizePartial({ skip: ['props'] })
 
 export type UserBackupRow = {
-  uuid: string
+  uuid: ArenaUuid
   email: string
   name: string | null
   status: string
@@ -22,27 +24,27 @@ export type UserBackupRow = {
 }
 
 export type AuthGroupMembershipRow = {
-  userUuid: string
+  userUuid: ArenaUuid
   groupName: string
   surveyName: string | null
   props: Record<string, any> | null
 }
 
 export type UserGroupMembershipRow = {
-  userUuid: string
+  userUuid: ArenaUuid
   groupName: string
   surveyName: string
 }
 
 export type AuthGroupRow = {
-  uuid: string
+  uuid: ArenaUuid
   name: string
-  surveyUuid: string | null
+  surveyUuid: ArenaUuid | null
   surveyName: string | null
 }
 
 export type UserGroupRow = {
-  uuid: string
+  uuid: ArenaUuid
   name: string
   surveyName: string
 }
@@ -94,18 +96,18 @@ export const fetchUserUuidByEmail = ({ email }: { email: string }, client: DbCli
   client.oneOrNone(
     `SELECT uuid FROM "user" WHERE email = $1`,
     [email],
-    (row: { uuid: string } | null) => row?.uuid ?? null
+    (row: { uuid: ArenaUuid } | null) => row?.uuid ?? null
   )
 
 export const fetchUserUuidsByEmails = (
   { emails }: { emails: string[] },
   client: DbClient = db
-): Promise<{ email: string; uuid: string }[]> =>
+): Promise<{ email: string; uuid: ArenaUuid }[]> =>
   emails.length === 0
     ? Promise.resolve([])
     : client.map(`SELECT email, uuid FROM "user" WHERE email IN ($1:csv)`, [emails], camelize)
 
-export const existsUserByUuid = ({ uuid }: { uuid: string }, client: DbClient = db): Promise<boolean> =>
+export const existsUserByUuid = ({ uuid }: { uuid: ArenaUuid }, client: DbClient = db): Promise<boolean> =>
   client.one(`SELECT EXISTS (SELECT 1 FROM "user" WHERE uuid = $1)`, [uuid], (row: { exists: boolean }) => row.exists)
 
 export const fetchAuthGroups = (client: DbClient = db): Promise<AuthGroupRow[]> =>
@@ -128,18 +130,24 @@ export const fetchUserGroups = (client: DbClient = db): Promise<UserGroupRow[]> 
     camelize
   )
 
-export const fetchUserAuthGroupUuids = ({ userUuid }: { userUuid: string }, client: DbClient = db): Promise<string[]> =>
+export const fetchUserAuthGroupUuids = (
+  { userUuid }: { userUuid: ArenaUuid },
+  client: DbClient = db
+): Promise<ArenaUuid[]> =>
   client.map(
     `SELECT group_uuid FROM auth_group_user WHERE user_uuid = $1`,
     [userUuid],
-    (row: { group_uuid: string }) => row.group_uuid
+    (row: { group_uuid: ArenaUuid }) => row.group_uuid
   )
 
-export const fetchUserUserGroupUuids = ({ userUuid }: { userUuid: string }, client: DbClient = db): Promise<string[]> =>
+export const fetchUserUserGroupUuids = (
+  { userUuid }: { userUuid: ArenaUuid },
+  client: DbClient = db
+): Promise<ArenaUuid[]> =>
   client.map(
     `SELECT group_uuid FROM user_group_user WHERE user_uuid = $1`,
     [userUuid],
-    (row: { group_uuid: string }) => row.group_uuid
+    (row: { group_uuid: ArenaUuid }) => row.group_uuid
   )
 
 // CREATE
@@ -154,7 +162,7 @@ export const insertUser = (
     props,
     profilePicture,
   }: {
-    uuid: string
+    uuid: ArenaUuid
     email: string
     name: string | null
     password: string | null
@@ -172,7 +180,7 @@ export const insertUser = (
   )
 
 export const insertAuthGroupUser = (
-  { userUuid, groupUuid, props }: { userUuid: string; groupUuid: string; props: Record<string, any> | null },
+  { userUuid, groupUuid, props }: { userUuid: ArenaUuid; groupUuid: ArenaUuid; props: Record<string, any> | null },
   client: DbClient = db
 ): Promise<void> =>
   client.none(
@@ -184,7 +192,7 @@ export const insertAuthGroupUser = (
   )
 
 export const insertUserGroupUser = (
-  { userUuid, groupUuid }: { userUuid: string; groupUuid: string },
+  { userUuid, groupUuid }: { userUuid: ArenaUuid; groupUuid: ArenaUuid },
   client: DbClient = db
 ): Promise<void> =>
   client.none(
@@ -207,7 +215,7 @@ export const updateUser = (
     props,
     profilePicture,
   }: {
-    uuid: string
+    uuid: ArenaUuid
     name: string | null
     password: string | null
     status: string
@@ -231,7 +239,7 @@ export const updateUser = (
 // DELETE
 
 export const deleteAuthGroupUsers = (
-  { userUuid, groupUuids }: { userUuid: string; groupUuids: string[] },
+  { userUuid, groupUuids }: { userUuid: ArenaUuid; groupUuids: ArenaUuid[] },
   client: DbClient = db
 ): Promise<void> =>
   client.none(`DELETE FROM auth_group_user WHERE user_uuid = $1 AND group_uuid IN ($2:csv)`, [userUuid, groupUuids])

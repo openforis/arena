@@ -1,4 +1,4 @@
-import { type ArenaCategory, type ArenaCategoryItem, Objects } from '@openforis/arena-core'
+import { type ArenaCategory, type ArenaCategoryItem, ArenaUuid, Objects } from '@openforis/arena-core'
 
 import * as Category from '@core/survey/category'
 import * as CategoryItem from '@core/survey/categoryItem'
@@ -44,7 +44,7 @@ const calculateIndexesByItemUuid = ({
   itemsByParentUuid,
   draft,
 }: {
-  itemsByParentUuid: Record<string, any>
+  itemsByParentUuid: Record<ArenaUuid, any>
   draft: boolean
 }) => {
   const indexByItemUuid = {}

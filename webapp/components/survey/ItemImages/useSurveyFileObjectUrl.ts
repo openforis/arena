@@ -1,5 +1,7 @@
 import { useEffect, useState } from 'react'
 
+import type { ArenaUuid } from '@openforis/arena-core'
+
 import { ApiConstants } from '@webapp/service/api/utils/apiConstants'
 import { useSurveyId } from '@webapp/store/survey'
 
@@ -15,7 +17,7 @@ const fetchObjectUrl = async (url: string): Promise<string | null> => {
   return URL.createObjectURL(await response.blob())
 }
 
-export const getSurveyFileObjectUrl = ({ surveyId, fileUuid }: { surveyId: number; fileUuid: string }) => {
+export const getSurveyFileObjectUrl = ({ surveyId, fileUuid }: { surveyId: number; fileUuid: ArenaUuid }) => {
   const key = `${surveyId}/${fileUuid}`
   let promise = objectUrlPromisesByKey.get(key)
   if (!promise) {
@@ -36,7 +38,7 @@ export const putSurveyFileObjectUrl = ({
   blob,
 }: {
   surveyId: number
-  fileUuid: string
+  fileUuid: ArenaUuid
   blob: Blob
 }) => {
   objectUrlPromisesByKey.set(`${surveyId}/${fileUuid}`, Promise.resolve(URL.createObjectURL(blob)))
@@ -45,7 +47,7 @@ export const putSurveyFileObjectUrl = ({
 /**
  * Returns an object URL of the survey file with the given uuid (fetched with the auth token), null while loading.
  */
-export const useSurveyFileObjectUrl = (fileUuid: string | null | undefined): string | null => {
+export const useSurveyFileObjectUrl = (fileUuid: ArenaUuid | null | undefined): string | null => {
   const surveyId = useSurveyId()
   const [state, setState] = useState<{ key: string | null; url: string | null }>({ key: null, url: null })
   const key = fileUuid ? `${surveyId}/${fileUuid}` : null

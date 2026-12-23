@@ -1,3 +1,5 @@
+import type { ArenaUuid } from '@openforis/arena-core'
+
 import * as NodeDef from '@core/survey/nodeDef'
 import { getMapLayerCardModel } from '@webapp/components/ai/Assistant/analysis/mapLayerCardModel'
 import { fitLayerBounds } from '@webapp/views/Data/MapView/GeoAttributeDataLayer/fitLayerBounds'
@@ -13,7 +15,7 @@ beforeAll(async () => {
 })
 
 describe('map layer card model', () => {
-  const model = (attributeUuid: string | null, canUseMap = true, search: string | null = null) =>
+  const model = (attributeUuid: ArenaUuid | null, canUseMap = true, search: string | null = null) =>
     getMapLayerCardModel({
       proposed: { attributeUuid, attribute: 'x', search, explanation: 'Why', shownToUser: true },
       survey,

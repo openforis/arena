@@ -1,5 +1,7 @@
 import { createContext, ReactNode, useCallback, useContext, useMemo, useState } from 'react'
 
+import type { ArenaUuid } from '@openforis/arena-core'
+
 import { SortOrder } from '@core/sortOrder'
 import type { MapPointProperties } from '../common/mapPointTypes'
 
@@ -8,9 +10,9 @@ export type MapLayerPoint = {
   geometry: { coordinates: number[] }
   properties: MapPointProperties & {
     ancestorsKeys: string[]
-    parentUuid?: string
-    recordUuid?: string
-    recordOwnerUuid?: string
+    parentUuid?: ArenaUuid
+    recordUuid?: ArenaUuid
+    recordOwnerUuid?: ArenaUuid
   }
 }
 

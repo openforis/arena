@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'react'
 import axios from 'axios'
 
-import { ArenaUserGroup } from '@openforis/arena-core'
+import { ArenaUserGroup, ArenaUuid } from '@openforis/arena-core'
 
 import * as AuthGroup from '@core/auth/authGroup'
 import * as Survey from '@core/survey/survey'
@@ -17,11 +17,11 @@ interface SurveyUsersResponse {
 
 export interface UserGroupTableRow {
   id: string
-  groupUuid: string
+  groupUuid: ArenaUuid
   groupName: string
   groupLabel: string
   qualifiers: string
-  memberUuid: string | null
+  memberUuid: ArenaUuid | null
   memberName: string
   memberEmail: string
   memberRole: string
@@ -35,10 +35,10 @@ interface UseUserGroupsTableResult {
 
 const EMPTY_MEMBER_KEY = 'empty'
 
-type UsersByUuid = Record<string, Record<string, unknown>>
+type UsersByUuid = Record<ArenaUuid, Record<string, unknown>>
 
 interface GroupInfo {
-  groupUuid: string
+  groupUuid: ArenaUuid
   groupName: string
   groupLabel: string
   qualifiers: string
@@ -48,13 +48,13 @@ const fetchUsersByUuid = async (surveyId: string): Promise<UsersByUuid> => {
   const { data: usersRes } = await axios.get<SurveyUsersResponse>(`/api/survey/${surveyId}/users`)
   const usersByUuid: UsersByUuid = {}
   usersRes.list.forEach((user) => {
-    usersByUuid[User.getUuid(user) as string] = user
+    usersByUuid[User.getUuid(user) as ArenaUuid] = user
   })
   return usersByUuid
 }
 
 const getGroupInfo = (group: ArenaUserGroup, preferredLang: string): GroupInfo => ({
-  groupUuid: UserGroup.getUuid(group) as string,
+  groupUuid: UserGroup.getUuid(group) as ArenaUuid,
   groupName: UserGroup.getName(group),
   groupLabel: UserGroup.getLabel(preferredLang)(group),
   qualifiers: UserGroup.getQualifiers(group)
@@ -78,10 +78,10 @@ const buildMemberRow = (params: {
   groupInfo: GroupInfo
   member: Record<string, unknown>
   usersByUuid: UsersByUuid
-  surveyUuid: string
+  surveyUuid: ArenaUuid
 }): UserGroupTableRow => {
   const { groupInfo, member, usersByUuid, surveyUuid } = params
-  const memberUuid = member.uuid as string
+  const memberUuid = member.uuid as ArenaUuid
   const fullUser = usersByUuid[memberUuid]
   const authGroup = fullUser ? User.getAuthGroupBySurveyUuid({ surveyUuid, defaultToMainGroup: true })(fullUser) : null
 
@@ -100,7 +100,7 @@ const buildGroupRows = (params: {
   group: ArenaUserGroup
   members: Record<string, unknown>[]
   usersByUuid: UsersByUuid
-  surveyUuid: string
+  surveyUuid: ArenaUuid
   preferredLang: string
 }): UserGroupTableRow[] => {
   const { group, members, usersByUuid, surveyUuid, preferredLang } = params
@@ -113,7 +113,7 @@ const buildGroupRows = (params: {
 
 const fetchUserGroupsTableRows = async (params: {
   surveyId: string
-  surveyUuid: string
+  surveyUuid: ArenaUuid
   preferredLang: string
 }): Promise<UserGroupTableRow[]> => {
   const { surveyId, surveyUuid, preferredLang } = params
@@ -122,7 +122,7 @@ const fetchUserGroupsTableRows = async (params: {
 
   const membersByGroup = await Promise.all(
     groups.map((group: ArenaUserGroup) =>
-      API.fetchUserGroupMembers({ surveyId, groupUuid: UserGroup.getUuid(group) as string })
+      API.fetchUserGroupMembers({ surveyId, groupUuid: UserGroup.getUuid(group) as ArenaUuid })
     )
   )
 

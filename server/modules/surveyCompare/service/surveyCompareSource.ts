@@ -1,3 +1,5 @@
+import type { ArenaUuid } from '@openforis/arena-core'
+
 import { uuidv4 } from '@core/uuid'
 import { db, type DbClient } from '@server/db/db'
 import * as ArenaSurveyFileZip from '@server/modules/arenaImport/service/arenaImport/model/arenaSurveyFileZip'
@@ -18,7 +20,7 @@ export interface SurveyCompareSourceRef {
 }
 
 export interface SurveyCompareSource extends SurveyCompareSourceSurvey {
-  readSurveyFileContent: (fileUuid: string) => Promise<Buffer | null>
+  readSurveyFileContent: (fileUuid: ArenaUuid) => Promise<Buffer | null>
 }
 
 // with S3 storage the kept file is downloaded into a local copy for every use

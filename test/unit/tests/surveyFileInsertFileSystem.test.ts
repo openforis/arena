@@ -2,6 +2,8 @@ import fs from 'node:fs'
 import os from 'node:os'
 import path from 'node:path'
 
+import type { ArenaUuid } from '@openforis/arena-core'
+
 import * as ProcessUtils from '@core/processUtils'
 import * as SurveyFile from '@core/survey/surveyFile'
 import type { DbClient } from '@server/db/db'
@@ -22,7 +24,7 @@ describe('SurveyFileManager.insertFile with file system storage', () => {
     fs.rmSync(storagePath, { recursive: true, force: true })
   })
 
-  const newFile = (uuid: string) =>
+  const newFile = (uuid: ArenaUuid) =>
     SurveyFile.createFile({ uuid, name: 'photo.jpg', size: 4, content: Buffer.from('data'), recordUuid: 'r' })
 
   const newClient = (one: jest.Mock) => {

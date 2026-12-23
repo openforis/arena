@@ -1,5 +1,7 @@
 import { useEffect, useMemo, useState } from 'react'
 
+import type { ArenaUuid } from '@openforis/arena-core'
+
 import * as NodeDef from '@core/survey/nodeDef'
 import * as Survey from '@core/survey/survey'
 import * as API from '@webapp/service/api'
@@ -19,8 +21,8 @@ export const useNodeDefKeyAndSummaryCategoryItemsInLevel = () => {
   }, [cycle, survey])
 
   useEffect(() => {
-    const categoryItemsByCodeDefUuid: { [codeDefUuid: string]: any[] } = {}
-    const requestCancelByNodeDefUuid: { [nodeDefUuid: string]: () => void } = {}
+    const categoryItemsByCodeDefUuid: { [codeDefUuid: ArenaUuid]: any[] } = {}
+    const requestCancelByNodeDefUuid: { [nodeDefUuid: ArenaUuid]: () => void } = {}
 
     const surveyId = Survey.getId(survey)
 

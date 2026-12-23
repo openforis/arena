@@ -4,6 +4,8 @@
  */
 import axios from 'axios'
 
+import type { ArenaUuid } from '@openforis/arena-core'
+
 import { Query } from '@common/model/query'
 import type { QueryItem } from '@common/model/query/query/query'
 import SystemError from '@core/systemError'
@@ -30,8 +32,8 @@ export type AnalysisApi = {
   ) => Promise<{ date: string; count: number | string }[]>
   fetchCategoryItems: (params: {
     surveyId: number
-    categoryUuid: string
-    parentUuid?: string | null
+    categoryUuid: ArenaUuid
+    parentUuid?: ArenaUuid | null
     search: string
     lang?: string
     draft: boolean

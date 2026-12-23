@@ -1,6 +1,6 @@
 import './EntitySelector.scss'
 
-import type { ArenaValidation } from '@openforis/arena-core'
+import type { ArenaUuid, ArenaValidation } from '@openforis/arena-core'
 
 import * as StringUtils from '@core/stringUtils'
 import * as NodeDef from '@core/survey/nodeDef'
@@ -44,7 +44,7 @@ const getDropdownItems = ({
 
 type EntitySelectorProps = {
   hierarchy: Record<string, any> // Survey hierarchy
-  nodeDefUuidEntity?: string // Selected entity def uuid
+  nodeDefUuidEntity?: ArenaUuid // Selected entity def uuid
   showSingleEntities?: boolean
   disabled?: boolean
   useNameAsLabel?: boolean

@@ -1,6 +1,8 @@
 /**
  * Pure helpers of the panel: tool row labels, Retry, Apply / Discard results stored in the conversation.
  */
+import type { ArenaUuid } from '@openforis/arena-core'
+
 import { CONVERSATION_TITLE_TOOL_NAME } from '@common/ai/prompts/assistantConversationTitle'
 import { uuidv4 } from '@core/uuid'
 import { mergeOperationResults } from '@webapp/ai/changeSets/operationResults'
@@ -221,7 +223,7 @@ export const decideLoadedConversation = ({
   loaded: Conversation | null
   conversationId: string
   runningId: string | null
-  scope: { userUuid: string; area: string; surveyId: number | null }
+  scope: { userUuid: ArenaUuid; area: string; surveyId: number | null }
 }): LoadedConversationDecision => {
   // the running answer is saved after its first update: its id is valid before the store has it
   if (!loaded) return runningId === conversationId ? 'keep' : 'forget'

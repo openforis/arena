@@ -63,12 +63,22 @@ const uiLibraryWrapperFiles = [
   'webapp/components/form/Switch/**',
 ]
 
+// UUIDs are typed with ArenaUuid (an alias of string): variables, parameters and properties
+const uuidStringTypeSelector = [
+  'Identifier[name=/(^u|U)uids?$/] > TSTypeAnnotation',
+  ':matches(TSPropertySignature, PropertyDefinition)[key.name=/(^u|U)uids?$/] > TSTypeAnnotation',
+]
+  .flatMap((annotation) =>
+    ['', ' > TSUnionType', ' > TSArrayType'].map((type) => `${annotation}${type} > TSStringKeyword`)
+  )
+  .join(', ')
+
 export default defineConfig([
   // 1. TypeScript Configuration
   {
     files: ['**/*.ts', '**/*.tsx', '**/*.mts', '**/*.cts'],
     languageOptions: {
-      ecmaVersion: 2022,
+      ecmaVersion: 2024,
       sourceType: 'module',
       parser: parserTypeScript,
       parserOptions: {
@@ -93,6 +103,10 @@ export default defineConfig([
       'prefer-const': 'error',
       '@typescript-eslint/no-unused-vars': ['error', { argsIgnorePattern: '^_' }],
       '@typescript-eslint/no-explicit-any': 'off', // Allow 'any' type (can be relaxed later if needed)
+      'no-restricted-syntax': [
+        'error',
+        { selector: uuidStringTypeSelector, message: 'Use ArenaUuid (@openforis/arena-core) as type of the UUIDs.' },
+      ],
     },
   },
 

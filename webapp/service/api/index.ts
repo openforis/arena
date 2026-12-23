@@ -90,8 +90,6 @@ export {
   fetchRecordsSummary,
   fetchRecordAndNodes,
   deleteRecordTableNodes,
-  getRecordDocxExportUrl,
-  getRecordPdfExportUrl,
   startExportDataJob,
   startExportDataMatrixJob,
   startExportDataSummaryJob,

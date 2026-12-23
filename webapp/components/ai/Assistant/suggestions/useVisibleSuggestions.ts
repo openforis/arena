@@ -4,6 +4,8 @@
  */
 import { useEffect, useMemo, useState } from 'react'
 
+import type { ArenaUuid } from '@openforis/arena-core'
+
 import { AiFeatureCategory } from '@common/ai/features'
 import * as User from '@core/user/user'
 import { suggestionStore } from '@webapp/ai/suggestions/suggestionStore'
@@ -26,7 +28,7 @@ import {
  */
 export const useVisibleSuggestions = (): { all: AssistantSuggestion[]; byArea: SuggestionsByArea } => {
   const user = useUser()
-  const userUuid: string | null = user ? User.getUuid(user) : null
+  const userUuid: ArenaUuid | null = user ? User.getUuid(user) : null
   const surveyId: number | null = useSurveyId() ?? null
   const cycle: string | null = useSurveyCycleKey() ?? null
   const enabled: boolean = useAiFeatureEnabled(AiFeatureCategory.assistantSuggestions)

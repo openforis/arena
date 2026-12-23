@@ -6,20 +6,20 @@ type InsertHandler<T> = (entries: [string, T][], tx: DbClient | null) => Promise
 export default class UniqueItemsBatchPersister<T = any> {
   readonly insertHandler: InsertHandler<T>
   readonly bufferSize: number
-  itemsToInsertByKey: Record<string, T>
+  itemsToInsertByKey: Map<string, T>
   readonly tx: DbClient | null
 
   constructor(insertHandler: InsertHandler<T>, bufferSize = 1000, tx: DbClient | null = null) {
     this.insertHandler = insertHandler
     this.bufferSize = bufferSize
-    this.itemsToInsertByKey = {}
+    this.itemsToInsertByKey = new Map()
     this.tx = tx
   }
 
   async addItem(key: string, item: T): Promise<void> {
-    this.itemsToInsertByKey[key] = item
+    this.itemsToInsertByKey.set(key, item)
 
-    if (Object.keys(this.itemsToInsertByKey).length === this.bufferSize) {
+    if (this.itemsToInsertByKey.size === this.bufferSize) {
       await this.flush()
     }
   }
@@ -31,10 +31,9 @@ export default class UniqueItemsBatchPersister<T = any> {
   }
 
   async flush(): Promise<void> {
-    const entries = Object.entries(this.itemsToInsertByKey)
-    if (entries.length > 0) {
-      await this.insertHandler(entries, this.tx)
-      this.itemsToInsertByKey = {}
+    if (this.itemsToInsertByKey.size > 0) {
+      await this.insertHandler([...this.itemsToInsertByKey], this.tx)
+      this.itemsToInsertByKey = new Map()
     }
   }
 }

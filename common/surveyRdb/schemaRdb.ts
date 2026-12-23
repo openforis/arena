@@ -1,5 +1,3 @@
-export const resultTablePrefix = '_res'
-
 /**
  * @deprecated - Use common/model/db.getSchemaSurveyRdb.
  */

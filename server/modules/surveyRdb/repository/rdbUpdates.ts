@@ -1,3 +1,5 @@
+import type { ArenaUuid } from '@openforis/arena-core'
+
 export const RdbUpdateTypes = { insert: 'insert', update: 'update', delete: 'delete' }
 
 // insert, update or delete of a row of a data table
@@ -5,9 +7,9 @@ export type RdbUpdate = {
   type: string
   schema: string
   table: string
-  nodeDefUuid: string
+  nodeDefUuid: ArenaUuid
   nodeDefHierarchyLevel: number
-  rowUuid: string
+  rowUuid: ArenaUuid
   valuesByColumnName?: { [columnName: string]: unknown }
 }
 
@@ -90,31 +92,30 @@ export class RdbUpdates {
 
 export class RdbUpdatesForTable {
   nodeDefHierarchyLevel: number
-  nodeDefUuid: string
-  updatesByRowUuid: { [rowUuid: string]: RdbUpdate }
+  nodeDefUuid: ArenaUuid
+  updatesByRowUuid: Map<ArenaUuid, RdbUpdate>
 
-  constructor({ nodeDefUuid, nodeDefHierarchyLevel }: { nodeDefUuid: string; nodeDefHierarchyLevel: number }) {
+  constructor({ nodeDefUuid, nodeDefHierarchyLevel }: { nodeDefUuid: ArenaUuid; nodeDefHierarchyLevel: number }) {
     this.nodeDefUuid = nodeDefUuid
     this.nodeDefHierarchyLevel = nodeDefHierarchyLevel
-    this.updatesByRowUuid = {}
+    this.updatesByRowUuid = new Map()
   }
 
   get size() {
-    return Object.keys(this.updatesByRowUuid).length
+    return this.updatesByRowUuid.size
   }
 
   getAll(): RdbUpdate[] {
-    return Object.values(this.updatesByRowUuid)
+    return [...this.updatesByRowUuid.values()]
   }
 
   addUpdate(update: RdbUpdate): void {
     const { rowUuid } = update
-    const oldUpdate = this.updatesByRowUuid[rowUuid]
+    const oldUpdate = this.updatesByRowUuid.get(rowUuid)
     if (oldUpdate) {
       this._mergeUpdates(oldUpdate, update)
-      this.updatesByRowUuid[rowUuid] = oldUpdate
     } else {
-      this.updatesByRowUuid[rowUuid] = update
+      this.updatesByRowUuid.set(rowUuid, update)
     }
   }
 

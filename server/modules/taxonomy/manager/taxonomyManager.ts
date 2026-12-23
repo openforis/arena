@@ -1,4 +1,4 @@
-import type { ArenaTaxon, ArenaTaxonomy, ArenaUser } from '@openforis/arena-core'
+import type { ArenaTaxon, ArenaTaxonomy, ArenaUser, ArenaUuid } from '@openforis/arena-core'
 
 import * as ActivityLog from '@common/activityLog/activityLog'
 import { languageCodesISO639part2 } from '@core/app/languages'
@@ -65,7 +65,7 @@ export const checkTaxonomy = (taxonomy: ArenaTaxonomy) => {
  * Throws a bad request error if another taxonomy in the survey has the same (draft) name; blank names are not checked.
  */
 export const checkTaxonomyNameNotDuplicate = async (
-  { surveyId, taxonomyUuid, name }: { surveyId: number; taxonomyUuid: string; name: unknown },
+  { surveyId, taxonomyUuid, name }: { surveyId: number; taxonomyUuid: ArenaUuid; name: unknown },
   client: DbClient = db
 ): Promise<void> => {
   // blank names are not checked: no need to fetch the items
@@ -181,7 +181,7 @@ export const cloneTaxonomyFromSurvey = (
     sourceSurveyId,
     sourceTaxonomyUuid,
     targetSurveyId,
-  }: { user: ArenaUser; sourceSurveyId: number; sourceTaxonomyUuid: string; targetSurveyId: number },
+  }: { user: ArenaUser; sourceSurveyId: number; sourceTaxonomyUuid: ArenaUuid; targetSurveyId: number },
   client: DbClient = db
 ) =>
   client.tx(async (t) => {
@@ -299,7 +299,7 @@ const validateTaxonomy = async (
 
 export const fetchTaxonomyByUuid = async (
   surveyId: number,
-  taxonomyUuid: string,
+  taxonomyUuid: ArenaUuid,
   draft: boolean = false,
   validate = false,
   client: DbClient = db
@@ -320,7 +320,7 @@ const associateSingleVernacularNamesToTaxa = async (
     taxonomyUuid,
     taxa,
     draft,
-  }: { surveyId: number; taxonomyUuid: string; taxa: ArenaTaxon[]; draft: boolean },
+  }: { surveyId: number; taxonomyUuid: ArenaUuid; taxa: ArenaTaxon[]; draft: boolean },
   client: DbClient
 ) => {
   const result = []
@@ -346,7 +346,7 @@ const prepareTaxaAsResult = ({
   client,
 }: {
   surveyId: number
-  taxonomyUuid: string
+  taxonomyUuid: ArenaUuid
   taxa: ArenaTaxon[]
   includeUnlUnk: boolean
   includeVerancularNameIfSingle: boolean
@@ -375,7 +375,7 @@ export const findTaxaByCode = async (
     includeVerancularNameIfSingle = false,
   }: {
     surveyId: number
-    taxonomyUuid: string
+    taxonomyUuid: ArenaUuid
     filterValue: string
     draft?: boolean
     includeUnlUnk?: boolean
@@ -405,7 +405,7 @@ export const findTaxaByScientificName = async (
     includeVerancularNameIfSingle = false,
   }: {
     surveyId: number
-    taxonomyUuid: string
+    taxonomyUuid: ArenaUuid
     filterValue: string
     draft?: boolean
     includeUnlUnk?: boolean
@@ -435,7 +435,7 @@ export const findTaxaByCodeOrScientificName = async (
     includeVerancularNameIfSingle = false,
   }: {
     surveyId: number
-    taxonomyUuid: string
+    taxonomyUuid: ArenaUuid
     filterValue: string
     draft?: boolean
     includeUnlUnk?: boolean
@@ -471,7 +471,7 @@ export const findTaxaByVernacularName = async (
     includeVerancularNameIfSingle = false,
   }: {
     surveyId: number
-    taxonomyUuid: string
+    taxonomyUuid: ArenaUuid
     filterValue: string
     draft?: boolean
     includeUnlUnk?: boolean
@@ -494,7 +494,7 @@ export const findTaxaByVernacularName = async (
 export const { fetchTaxonByUuid, fetchTaxonByCode, fetchTaxonVernacularNameByUuid, fetchTaxaWithVernacularNames } =
   TaxonomyRepository
 
-export const fetchTaxaWithVernacularNamesStream = async (surveyId: number, taxonomyUuid: string, draft: boolean) => {
+export const fetchTaxaWithVernacularNamesStream = async (surveyId: number, taxonomyUuid: ArenaUuid, draft: boolean) => {
   const taxonomy = await fetchTaxonomyByUuid(surveyId, taxonomyUuid, draft)
   const vernacularLangCodes = Taxonomy.getVernacularLanguageCodes(taxonomy)
   const extraPropsDefs = Taxonomy.getExtraPropsDefs(taxonomy)
@@ -533,7 +533,7 @@ export const unpublishTaxonomiesProps = (surveyId: number, client: DbClient = db
 export const updateTaxonomyProp = async (
   user: ArenaUser,
   surveyId: number,
-  taxonomyUuid: string,
+  taxonomyUuid: ArenaUuid,
   key: string,
   value: unknown,
   system = false,
@@ -603,7 +603,7 @@ const _updateTaxaExtraDefProp = async (
     deleted,
   }: {
     surveyId: number
-    taxonomyUuid: string
+    taxonomyUuid: ArenaUuid
     propName: string
     extraPropDef: ExtraPropDefItem | null
     deleted: boolean
@@ -639,7 +639,7 @@ export const updateTaxonomyExtraPropDef = (
   }: {
     user: ArenaUser
     surveyId: number
-    taxonomyUuid: string
+    taxonomyUuid: ArenaUuid
     propName: string
     extraPropDef?: ExtraPropDefItem | null
     deleted?: boolean
@@ -684,7 +684,7 @@ export const deleteTaxonomy = (
     surveyId,
     taxonomyUuid,
     onlyIfEmpty = false,
-  }: { user: ArenaUser; surveyId: number; taxonomyUuid: string; onlyIfEmpty?: boolean },
+  }: { user: ArenaUser; surveyId: number; taxonomyUuid: ArenaUuid; onlyIfEmpty?: boolean },
   client: DbClient = db
 ) =>
   client.tx(async (t) => {
@@ -708,7 +708,12 @@ export const deleteTaxonomy = (
     return true
   })
 
-export const deleteDraftTaxaByTaxonomyUuid = (user: ArenaUser, surveyId: number, taxonomyUuid: string, t: DbClient) =>
+export const deleteDraftTaxaByTaxonomyUuid = (
+  user: ArenaUser,
+  surveyId: number,
+  taxonomyUuid: ArenaUuid,
+  t: DbClient
+) =>
   DbUtils.runQueries(t, [
     () => TaxonomyRepository.deleteDraftTaxaByTaxonomyUuid(surveyId, taxonomyUuid, t),
     () =>

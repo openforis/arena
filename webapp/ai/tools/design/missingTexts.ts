@@ -2,6 +2,8 @@
  * The missing-texts rule shared by the missing translations suggestion and survey_listMissingTexts: a text is
  * missing in a language when it is blank there and filled in another survey language.
  */
+import type { ArenaUuid } from '@openforis/arena-core'
+
 import * as NodeDef from '@core/survey/nodeDef'
 import * as Survey from '@core/survey/survey'
 import { getLabelValue } from '@webapp/ai/changeSets/operations'
@@ -53,4 +55,4 @@ export const getTextNodeDefs = (survey: any): any[] =>
  * @param {LabelKind} kind - Labels or descriptions.
  * @returns {string} `<uuid>:<kind>`.
  */
-export const toTextTargetKey = (nodeDefUuid: string, kind: LabelKind): string => `${nodeDefUuid}:${kind}`
+export const toTextTargetKey = (nodeDefUuid: ArenaUuid, kind: LabelKind): string => `${nodeDefUuid}:${kind}`

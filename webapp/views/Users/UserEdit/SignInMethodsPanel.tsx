@@ -3,6 +3,8 @@ import './SignInMethodsPanel.scss'
 import { useCallback, useEffect, useState } from 'react'
 import { useLocation, useSearchParams } from 'react-router'
 
+import type { ArenaUuid } from '@openforis/arena-core'
+
 import { Button } from '@webapp/components'
 import { AppIcon } from '@webapp/components/AppIcon'
 import { AuthProviderIcon } from '@webapp/components/authProvider/AuthProviderIcon'
@@ -40,7 +42,7 @@ interface LoginProvider {
 }
 
 type Props = {
-  userUuid: string
+  userUuid: ArenaUuid
   // own profile: providers can be linked (the sign-in happens in the browser of the user)
   editingLoggedInUser: boolean
   // system admin editing another user: can remove the last sign-in method after confirmation

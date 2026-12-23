@@ -1,4 +1,4 @@
-import type { ArenaCategory, ArenaCategoryItem, ArenaCategoryLevel } from '@openforis/arena-core'
+import type { ArenaCategory, ArenaCategoryItem, ArenaCategoryLevel, ArenaUuid } from '@openforis/arena-core'
 
 import * as A from '@core/arena'
 import * as ObjectUtils from '@core/objectUtils'
@@ -59,7 +59,7 @@ const getLevelsValues = (category: ArenaCategory): ArenaCategoryLevel[] => Objec
 export const getLevelsArray = (category: ArenaCategory): ArenaCategoryLevel[] =>
   A.sortBy(A.prop('index'))(getLevelsValues(category))
 export const getLevelByUuid =
-  (uuid: string) =>
+  (uuid: ArenaUuid) =>
   (category: ArenaCategory): ArenaCategoryLevel | undefined =>
     getLevelsValues(category).find((level) => CategoryLevel.getUuid(level) === uuid)
 export const getLevelsSize = (category: ArenaCategory): number => getLevelsValues(category).length

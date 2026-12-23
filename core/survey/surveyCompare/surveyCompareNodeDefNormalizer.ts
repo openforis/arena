@@ -1,3 +1,5 @@
+import type { ArenaUuid } from '@openforis/arena-core'
+
 import * as Category from '@core/survey/category'
 import * as NodeDef from '@core/survey/nodeDef'
 import * as NodeDefLayout from '@core/survey/nodeDefLayout'
@@ -32,7 +34,7 @@ const normalizeCycleLayout = ({ index, cycleLayout }: { index: NodeDefsIndex; cy
     ...otherProps,
     ownPage: Boolean(pageUuid),
     layoutChildren: layoutChildren?.map(mapLayoutChild(index)),
-    indexChildren: indexChildren?.map((uuid: string) => getNameByUuid(index, uuid)),
+    indexChildren: indexChildren?.map((uuid: ArenaUuid) => getNameByUuid(index, uuid)),
   })
 }
 

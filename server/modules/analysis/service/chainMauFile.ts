@@ -1,3 +1,5 @@
+import type { ArenaUuid } from '@openforis/arena-core'
+
 import * as SurveyFile from '@core/survey/surveyFile'
 import type { DbClient } from '@server/db/db'
 import * as SurveyFileService from '@server/modules/survey/service/surveyFileService'
@@ -12,12 +14,12 @@ const matchesChainAndCycle = ({
   cycle,
 }: {
   summary: SurveyFile.SurveyFile
-  chainUuid: string
+  chainUuid: ArenaUuid
   cycle?: string
 }) => SurveyFile.getChainUuid(summary) === chainUuid && (cycle === undefined || SurveyFile.getCycle(summary) === cycle)
 
 export const fetchChainMauFileSummary = async (
-  { surveyId, chainUuid, cycle }: { surveyId: number; chainUuid: string; cycle?: string },
+  { surveyId, chainUuid, cycle }: { surveyId: number; chainUuid: ArenaUuid; cycle?: string },
   client?: DbClient
 ) => {
   const summaries = await SurveyFileService.fetchFileSummariesByType(
@@ -28,7 +30,7 @@ export const fetchChainMauFileSummary = async (
 }
 
 export const deleteChainMauFile = async (
-  { surveyId, chainUuid, cycle }: { surveyId: number; chainUuid: string; cycle?: string },
+  { surveyId, chainUuid, cycle }: { surveyId: number; chainUuid: ArenaUuid; cycle?: string },
   client?: DbClient
 ) => {
   const summaries = await SurveyFileService.fetchFileSummariesByType(
@@ -50,7 +52,7 @@ export const uploadChainMauFile = async ({
   fileSize,
 }: {
   surveyId: number
-  chainUuid: string
+  chainUuid: ArenaUuid
   cycle?: string
   filePath: string
   fileName: string
@@ -81,7 +83,7 @@ export const fetchChainMauFileContent = async ({
   cycle,
 }: {
   surveyId: number
-  chainUuid: string
+  chainUuid: ArenaUuid
   cycle?: string
 }) => {
   const summary = await fetchChainMauFileSummary({ surveyId, chainUuid, cycle })

@@ -3,6 +3,8 @@ import './ProfilePictureEditor.scss'
 import { useCallback, useRef, useState } from 'react'
 import AvatarEditor from 'react-avatar-editor'
 
+import type { ArenaUuid } from '@openforis/arena-core'
+
 import { ButtonIconDelete } from '@webapp/components'
 import UploadButton from '@webapp/components/buttons/UploadButton'
 import { useConfirm, useFileDrop, useOnValueChange } from '@webapp/components/hooks'
@@ -32,7 +34,7 @@ const ProfilePicturePlaceholder = () => (
 )
 
 type ProfilePictureEditorProps = {
-  userUuid?: string
+  userUuid?: ArenaUuid
   onPictureUpdate: (...args: any[]) => any
 }
 

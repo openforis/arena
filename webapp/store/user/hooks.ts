@@ -57,7 +57,6 @@ export const useOnNewSurveyClick = ({ onAfterClick }: { onAfterClick?: () => voi
 export const useAuthCanEditSurvey = () => Authorizer.canEditSurvey(useUser(), useSurveyInfo())
 export const useAuthCanExportSurvey = () => Authorizer.canExportSurvey(useUser(), useSurveyInfo())
 export const useAuthCanExportSurveyData = () => canExportSurveyData(useUser(), useSurveyInfo())
-export const useAuthCanViewTemplates = () => Authorizer.canViewTemplates(useUser())
 export const useAuthCanCreateTemplate = () => Authorizer.canCreateTemplate(useUser())
 export const useAuthCanEditTemplates = () => Authorizer.canEditTemplates(useUser())
 export const useAuthCanExportSurveysList = () => Authorizer.canExportSurveysList(useUser())
@@ -88,7 +87,6 @@ export const useAuthCanEditRecords = (records) => {
 }
 export const useAuthCanEditRecord = (record) => useAuthCanEditRecords(record ? [record] : [])
 export const useAuthCanDeleteRecords = (records) => useAuthCanEditRecords(records)
-export const useAuthCanDeleteRecord = (record) => useAuthCanDeleteRecords([record])
 export const useAuthCanCleanseRecords = () => Authorizer.canCleanseRecords(useUser(), useSurveyInfo())
 export const useAuthCanPromoteRecord = (record) =>
   useAuthCanEditRecord(record) && RecordStep.getNextStep(Record.getStep(record))
@@ -124,7 +122,6 @@ export const useAuthCanViewOtherUsersName = () =>
   Authorizer.canViewOtherUsersNameInSameSurvey(useUser(), useSurveyInfo())
 export const useAuthCanViewOtherUsersEmail = () =>
   Authorizer.canViewOtherUsersEmail({ user: useUser(), surveyInfo: useSurveyInfo() })
-export const useAuthCanViewUsersAccessRequests = () => Authorizer.canViewUsersAccessRequests(useUser())
 export const useAuthCanViewAllUsers = () => Authorizer.canViewAllUsers(useUser())
 
 // ====== Profile picture

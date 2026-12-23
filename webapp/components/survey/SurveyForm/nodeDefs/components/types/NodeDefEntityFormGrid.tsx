@@ -5,7 +5,7 @@ import { cloneLayout, getCompactor, Responsive, useContainerWidth } from 'react-
 import { absoluteStrategy } from 'react-grid-layout/core'
 import { useSelector } from 'react-redux'
 
-import type { ArenaNodeDefEntityChildPosition, ArenaRecordNode } from '@openforis/arena-core'
+import type { ArenaNodeDefEntityChildPosition, ArenaRecordNode, ArenaUuid } from '@openforis/arena-core'
 
 import * as Node from '@core/record/node'
 import * as NodeDef from '@core/survey/nodeDef'
@@ -30,7 +30,7 @@ const rowMinHeight = 5 // in "rem" unit
 type NodeDefEntityFormGridProps = {
   nodeDef: any
   childDefs?: any[]
-  recordUuid?: string
+  recordUuid?: ArenaUuid
   node?: ArenaRecordNode
   edit?: boolean
   entry?: boolean

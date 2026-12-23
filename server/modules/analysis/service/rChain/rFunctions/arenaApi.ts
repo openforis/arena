@@ -14,18 +14,11 @@ const arenaFunction = (funcName: string, ...args: (RExpression | null)[]) => {
 
 export const arenaGet = (url: string, params = {}) => arenaFunction('arena.get', quote(url), toQueryArg(params))
 
-export const arenaGetToFile = (url: string, file: string, params = {}) =>
-  arenaFunction('arena.getToFile', quote(url), toQueryArg(params), `file = ${file}`)
-
 export const arenaGetCSV = (url: string, params = {}) => arenaFunction('arena.getCSV', quote(url), toQueryArg(params))
-
-export const arenaPost = (url: string, params = {}) => arenaFunction('arena.post', quote(url), toBodyArg(params))
 
 export const arenaPut = (url: string, params = {}) => arenaFunction('arena.put', quote(url), toBodyArg(params))
 
 export const arenaPutFile = (url: string, filePath: string, params = {}) =>
   arenaFunction('arena.putFile', quote(url), toBodyArg(params), `filePath = ${quote(filePath)}`)
-
-export const arenaDelete = (url: string, params = {}) => arenaFunction('arena.delete', quote(url), toBodyArg(params))
 
 export const arenaWaitForJobToComplete = (jobVarName: string) => arenaFunction('arena.waitForJobToComplete', jobVarName)

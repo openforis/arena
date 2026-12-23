@@ -1,4 +1,4 @@
-import type { ArenaAuthGroup } from '@openforis/arena-core'
+import type { ArenaAuthGroup, ArenaUuid } from '@openforis/arena-core'
 
 import * as A from '@core/arena'
 import * as AuthGroup from '@core/auth/authGroup'
@@ -44,7 +44,7 @@ export const insertUserGroup = (
     groupUuid,
     userUuid,
     props = null,
-  }: { groupUuid: string; userUuid: string; props?: Record<string, unknown> | null },
+  }: { groupUuid: ArenaUuid; userUuid: ArenaUuid; props?: Record<string, unknown> | null },
   client: DbClient = db
 ) =>
   client.one(
@@ -69,7 +69,7 @@ export const fetchGroupByName = ({ name }: { name: string }, client: DbClient = 
     dbTransformCallback
   )
 
-export const fetchGroupByUuid = (groupUuid: string, client: DbClient = db): Promise<ArenaAuthGroup | null> =>
+export const fetchGroupByUuid = (groupUuid: ArenaUuid, client: DbClient = db): Promise<ArenaAuthGroup | null> =>
   client.one(
     `
     SELECT auth_group.*
@@ -79,7 +79,7 @@ export const fetchGroupByUuid = (groupUuid: string, client: DbClient = db): Prom
     dbTransformCallback
   )
 
-export const fetchGroupsByUuids = (groupUuids: string[], client: DbClient = db): Promise<ArenaAuthGroup[]> =>
+export const fetchGroupsByUuids = (groupUuids: ArenaUuid[], client: DbClient = db): Promise<ArenaAuthGroup[]> =>
   client.map(
     `
     SELECT g.*, s.id as survey_id
@@ -103,7 +103,7 @@ export const fetchSurveyGroups = (surveyId: number, client: DbClient = db): Prom
     dbTransformCallback
   )
 
-export const fetchUserGroups = (userUuid: string, client: DbClient = db): Promise<ArenaAuthGroup[]> =>
+export const fetchUserGroups = (userUuid: ArenaUuid, client: DbClient = db): Promise<ArenaAuthGroup[]> =>
   client.map(
     `
     SELECT g.*, gu.props
@@ -117,7 +117,7 @@ export const fetchUserGroups = (userUuid: string, client: DbClient = db): Promis
     dbTransformCallback
   )
 
-export const fetchUsersGroups = (userUuids: string[], client: DbClient = db) =>
+export const fetchUsersGroups = (userUuids: ArenaUuid[], client: DbClient = db) =>
   client.map(
     `
     SELECT gu.user_uuid, gu.props, g.*
@@ -188,7 +188,7 @@ export const updateUserGroup = async (
     userUuid,
     groupUuid,
     props = null,
-  }: { surveyId: number; userUuid: string; groupUuid: string; props?: Record<string, unknown> | null },
+  }: { surveyId: number; userUuid: ArenaUuid; groupUuid: ArenaUuid; props?: Record<string, unknown> | null },
   client: DbClient = db
 ) => {
   await client.one(
@@ -211,7 +211,7 @@ export const updateUserGroup = async (
 }
 
 export const updateUserGroupExtraProps = (
-  { surveyId, userUuid, extraProps }: { surveyId: number; userUuid: string; extraProps: Record<string, unknown> },
+  { surveyId, userUuid, extraProps }: { surveyId: number; userUuid: ArenaUuid; extraProps: Record<string, unknown> },
   client: DbClient = db
 ) =>
   client.one(
@@ -230,7 +230,7 @@ export const updateUserGroupExtraProps = (
 
 // ==== DELETE
 
-export const deleteAllUserGroups = (userUuid: string, client: DbClient = db) =>
+export const deleteAllUserGroups = (userUuid: ArenaUuid, client: DbClient = db) =>
   client.query(
     `
     DELETE FROM auth_group_user
@@ -240,7 +240,7 @@ export const deleteAllUserGroups = (userUuid: string, client: DbClient = db) =>
 
 // ==== DELETE
 
-export const deleteUserGroupBySurveyAndUser = (surveyId: number, userUuid: string, client: DbClient = db) =>
+export const deleteUserGroupBySurveyAndUser = (surveyId: number, userUuid: ArenaUuid, client: DbClient = db) =>
   client.query(
     `
     DELETE
@@ -269,7 +269,7 @@ export const deleteUserGroupBySurveyAndUser = (surveyId: number, userUuid: strin
   )
 
 export const deleteUserGroupByUserAndGroupUuid = (
-  { userUuid, groupUuid }: { userUuid: string; groupUuid: string },
+  { userUuid, groupUuid }: { userUuid: ArenaUuid; groupUuid: ArenaUuid },
   client: DbClient = db
 ) =>
   client.query(

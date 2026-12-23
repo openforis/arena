@@ -1,5 +1,7 @@
 import axios from 'axios'
 
+import type { ArenaUuid } from '@openforis/arena-core'
+
 export const getDevices = async () => {
   const { data } = await axios.get('/api/2fa/devices')
   return data.list
@@ -27,7 +29,13 @@ export const regenerateBackupCodes = async ({ deviceUuid }) => {
 /**
  * Removes a device; twoFactorToken (authenticator or backup code) is required when the user has an enabled device.
  */
-export const removeDevice = async ({ deviceUuid, twoFactorToken }: { deviceUuid: string; twoFactorToken?: string }) => {
+export const removeDevice = async ({
+  deviceUuid,
+  twoFactorToken,
+}: {
+  deviceUuid: ArenaUuid
+  twoFactorToken?: string
+}) => {
   await axios.delete(`/api/2fa/device/${deviceUuid}/remove`, {
     data: { twoFactorToken },
     // a wrong code is shown in the device form

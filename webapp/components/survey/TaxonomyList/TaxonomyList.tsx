@@ -1,6 +1,8 @@
 import { useCallback } from 'react'
 import { useNavigate } from 'react-router'
 
+import type { ArenaUuid } from '@openforis/arena-core'
+
 import * as Taxonomy from '@core/survey/taxonomy'
 import { appModuleUri, designerModules } from '@webapp/app/appModules'
 import { useIsTaxonomiesRoute } from '@webapp/components/hooks'
@@ -16,7 +18,7 @@ type TaxonomyListProps = {
   onSelect?: (...args: any[]) => any
   onTaxonomyOpen?: (...args: any[]) => any
   onTaxonomyCreated?: (...args: any[]) => any
-  selectedItemUuid?: string
+  selectedItemUuid?: ArenaUuid
 }
 
 const TaxonomyList = (props: TaxonomyListProps) => {

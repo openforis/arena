@@ -1,4 +1,4 @@
-import type { ArenaMessage, ArenaUser } from '@openforis/arena-core'
+import type { ArenaMessage, ArenaUser, ArenaUuid } from '@openforis/arena-core'
 import { MessageNotificationType, Messages, MessageStatus } from '@openforis/arena-core'
 import { ServerServiceType } from '@openforis/arena-server'
 
@@ -12,8 +12,8 @@ import { markdownToSanitizedHtml } from '@server/utils/markdownSanitizedHtml'
 
 // the methods of the arena-server message service used here
 interface MessageService {
-  getByUuid(uuid: string, client?: unknown): Promise<ArenaMessage | null>
-  update(uuid: string, message: ArenaMessage, client?: unknown): Promise<unknown>
+  getByUuid(uuid: ArenaUuid, client?: unknown): Promise<ArenaMessage | null>
+  update(uuid: ArenaUuid, message: ArenaMessage, client?: unknown): Promise<unknown>
 }
 
 const getMessageService = (): MessageService => {
@@ -27,7 +27,7 @@ export default class MessageSendJob extends Job {
 
   private canceling: boolean
 
-  constructor(params: { user: ArenaUser; messageUuid: string }) {
+  constructor(params: { user: ArenaUser; messageUuid: ArenaUuid }) {
     super(MessageSendJob.type, params)
     this.canceling = false
   }

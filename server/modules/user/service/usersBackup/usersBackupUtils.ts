@@ -1,4 +1,6 @@
-export const groupByUserUuid = <T extends { userUuid: string }>(items: T[]): Record<string, T[]> => {
+import type { ArenaUuid } from '@openforis/arena-core'
+
+export const groupByUserUuid = <T extends { userUuid: ArenaUuid }>(items: T[]): Record<ArenaUuid, T[]> => {
   const result: Record<string, T[]> = {}
   for (const item of items) {
     const userItems = result[item.userUuid] ?? []

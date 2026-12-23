@@ -1,3 +1,5 @@
+import type { ArenaUuid } from '@openforis/arena-core'
+
 // messages exchanged with the Arena Mobile web preview (keep in sync with arena-mobile src/preview/previewProtocol.ts)
 const prefix = 'arenaMobilePreview/'
 
@@ -14,7 +16,7 @@ export const MobilePreviewMessageType = {
 type MobilePreviewIncomingMessage =
   | { type: typeof MobilePreviewMessageType.ready }
   | { type: typeof MobilePreviewMessageType.error; message: string }
-  | { type: typeof MobilePreviewMessageType.itemImageRequest; fileUuid: string }
+  | { type: typeof MobilePreviewMessageType.itemImageRequest; fileUuid: ArenaUuid }
 
 const isNonEmptyString = (value: unknown): value is string => typeof value === 'string' && value.length > 0
 

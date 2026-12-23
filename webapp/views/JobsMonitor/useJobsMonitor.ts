@@ -1,10 +1,12 @@
 import { useCallback, useEffect, useState } from 'react'
 
+import type { ArenaUuid } from '@openforis/arena-core'
+
 import useInterval from '@webapp/components/hooks/useInterval'
 import * as API from '@webapp/service/api'
 
 export type JobMonitorSummary = {
-  uuid: string
+  uuid: ArenaUuid
   type: string
   status: string
   pending: boolean
@@ -17,7 +19,7 @@ export type JobMonitorSummary = {
   processed: number
   progressPercent: number
   elapsedMillis: number
-  userUuid: string
+  userUuid: ArenaUuid
   userName: string | null
   userEmail: string | null
   surveyId: number | null

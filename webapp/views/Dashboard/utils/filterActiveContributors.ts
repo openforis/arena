@@ -1,5 +1,7 @@
+import type { ArenaUuid } from '@openforis/arena-core'
+
 export type UserCountRow = {
-  owner_uuid?: string
+  owner_uuid?: ArenaUuid
   owner_name?: string
   owner_email?: string
   count?: string | number

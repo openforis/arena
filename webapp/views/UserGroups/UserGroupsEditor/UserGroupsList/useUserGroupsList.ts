@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react'
 
-import { ArenaUserGroup } from '@openforis/arena-core'
+import { ArenaUserGroup, ArenaUuid } from '@openforis/arena-core'
 
 import * as UserGroup from '@core/user/userGroup/userGroup'
 import * as API from '@webapp/service/api'
@@ -20,7 +20,7 @@ const fetchUserGroupsListRows = async (surveyId: string): Promise<UserGroupListR
 
   const membersCounts = await Promise.all(
     groups.map((group) =>
-      API.fetchUserGroupMembers({ surveyId, groupUuid: UserGroup.getUuid(group) as string }).then(
+      API.fetchUserGroupMembers({ surveyId, groupUuid: UserGroup.getUuid(group) as ArenaUuid }).then(
         (members) => members.length
       )
     )

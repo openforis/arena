@@ -4,6 +4,7 @@ import type {
   ArenaNodeDefEntityChildPosition,
   ArenaNodeDefMap,
   ArenaSurvey,
+  ArenaUuid,
 } from '@openforis/arena-core'
 
 import * as A from '@core/arena'
@@ -90,7 +91,7 @@ const _removeChildFromLayoutChildren = ({
 }: {
   surveyCycleKey: string
   nodeDef: ArenaAnyNodeDef
-  childDefUuid: string
+  childDefUuid: ArenaUuid
 }): ArenaAnyNodeDef => {
   const layoutChildrenPrev = NodeDefLayout.getLayoutChildrenItems(surveyCycleKey)(nodeDef)
   const layoutChildrenUpdated = layoutChildrenPrev.filter((layoutChildrenItem) => layoutChildrenItem.i !== childDefUuid)
@@ -158,7 +159,7 @@ export const updateLayout = ({
   nodeDefPrev = null,
 }: {
   survey: ArenaSurvey
-  nodeDefUuid: string
+  nodeDefUuid: ArenaUuid
   layout: Record<string, LayoutCycle>
   nodeDefPrev?: ArenaAnyNodeDef | null
 }): ArenaNodeDefMap => {
@@ -385,7 +386,7 @@ export const updateLayoutOnCyclesUpdate = ({
   cyclesPrev,
 }: {
   survey: ArenaSurvey
-  nodeDefUuid: string
+  nodeDefUuid: ArenaUuid
   cycles: string[]
   cyclesPrev: string[]
 }): ArenaNodeDefMap => {

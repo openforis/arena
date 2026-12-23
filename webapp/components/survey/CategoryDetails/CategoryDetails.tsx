@@ -3,6 +3,8 @@ import './CategoryDetails.scss'
 import classNames from 'classnames'
 import { useParams } from 'react-router'
 
+import type { ArenaUuid } from '@openforis/arena-core'
+
 import * as StringUtils from '@core/stringUtils'
 import * as Category from '@core/survey/category'
 import * as CategoryLevel from '@core/survey/categoryLevel'
@@ -60,7 +62,7 @@ const getImportTemplateRequestParams = ({ fileFormat, templateType, withImages }
 })
 
 type CategoryDetailsProps = {
-  categoryUuid?: string
+  categoryUuid?: ArenaUuid
   onCategoryUpdate?: (...args: any[]) => any
   // called with the name typed in the editor when it's a duplicate (not saved), with null otherwise
   onNameDuplicateChange?: (nameDuplicate: string | null) => void

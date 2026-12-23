@@ -12,12 +12,6 @@ export const jobStatus = {
   failed: 'failed',
 }
 
-export const jobEvents = {
-  created: 'created',
-  statusChange: 'statusChange', // Job has changed its status
-  progress: 'progress', // Job is running and the processed items changed
-}
-
 export const jobThreadMessageTypes = {
   fetchJob: 'fetchJob',
   cancelJob: 'cancelJob',
