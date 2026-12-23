@@ -2,6 +2,14 @@
 
 Benchmarks run directly with Jest (no webpack bundle, no database). They are not part of `yarn test`.
 
+`yarn test` includes other performance tests, that measure the work done instead of the time elapsed, so they give the
+same result on every machine. They check that creating and editing big records does not require more work than expected:
+
+- `test/unit/tests/616recordPerformance.test.ts`: nodes read, scans and copies of all the nodes of the record
+- `test/integration/tests/081recordUpdatePerformanceTest.ts`: DB queries and rows read
+
+They do not detect code doing the same work more slowly: run these benchmarks before and after a change to check it.
+
 ## Record update (`recordUpdate.perf.ts`)
 
 Builds a survey (`cluster` → multiple `plot` → multiple `tree`) and a record in memory, then measures the record
