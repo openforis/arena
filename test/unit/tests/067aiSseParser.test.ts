@@ -16,6 +16,12 @@ describe('createSseParser', () => {
     expect(events).toEqual([{ a: 1 }, { b: 2 }, { c: 3 }])
   })
 
+  test('joins the data lines of a frame holding one JSON spread over several lines', () => {
+    const { parser, events } = collect()
+    parser.push('data: {"type":"text-delta",\ndata: "delta":"Hello"}\n\ndata: {"type":"finish"}\n\n')
+    expect(events).toEqual([{ type: 'text-delta', delta: 'Hello' }, { type: 'finish' }])
+  })
+
   test('stops at [DONE] and calls onDone once', () => {
     const { parser, events, doneCount } = collect()
     parser.push('data: {"a":1}\n\ndata: [DONE]\n\ndata: {"late":true}\n\n')

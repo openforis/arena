@@ -1,5 +1,7 @@
 import type { Response as ExpressResponse, Router } from 'express'
 
+import type { ArenaUuid } from '@openforis/arena-core'
+
 import { ExportFileNameGenerator } from '@common/dataExport/exportFileNameGenerator'
 import { getExtensionByFileFormat } from '@core/fileFormats'
 import * as AuthMiddleware from '@server/modules/auth/authApiMiddleware'
@@ -16,7 +18,7 @@ export const sendTempFileToResponse = async ({
   outputFileName,
 }: {
   res: ExpressResponse
-  tempFileUuid?: string | null
+  tempFileUuid?: ArenaUuid | null
   // used instead of the uuid when specified
   tempFileName?: string | null
   fileFormat: Parameters<typeof getExtensionByFileFormat>[0]

@@ -1,3 +1,5 @@
+import type { ArenaUuid } from '@openforis/arena-core'
+
 import * as NodeDef from '@core/survey/nodeDef'
 
 import { normalizeNodeDef } from './surveyCompareNodeDefNormalizer'
@@ -14,13 +16,13 @@ import { areNormalizedValuesEqual, getDifferentKeys } from './surveyCompareValue
 
 export interface NodeDefMatches {
   /** Target node def uuid by source node def uuid. */
-  targetUuidBySourceUuid: Record<string, string>
-  matchedByBySourceUuid: Record<string, SurveyCompareMatchTypeValue>
+  targetUuidBySourceUuid: Record<ArenaUuid, ArenaUuid>
+  matchedByBySourceUuid: Record<ArenaUuid, SurveyCompareMatchTypeValue>
   /** Source node def uuid by target node def uuid. */
-  sourceUuidByTargetUuid: Record<string, string>
+  sourceUuidByTargetUuid: Record<ArenaUuid, ArenaUuid>
 }
 
-export const nodeDefChangeId = (uuid: string): string => `nodeDef:${uuid}`
+export const nodeDefChangeId = (uuid: ArenaUuid): string => `nodeDef:${uuid}`
 
 const addMatch = ({ matches, sourceUuid, targetUuid, matchedBy }) => {
   matches.targetUuidBySourceUuid[sourceUuid] = targetUuid

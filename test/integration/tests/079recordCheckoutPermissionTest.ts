@@ -1,3 +1,5 @@
+import type { ArenaUuid } from '@openforis/arena-core'
+
 import * as AuthGroup from '@core/auth/authGroup'
 import * as Record from '@core/record/record'
 import * as NodeDef from '@core/survey/nodeDef'
@@ -30,7 +32,7 @@ const insertEmptyRecord = async ({ preview = false } = {}) => {
   return Record.getUuid(record)
 }
 
-const recordExists = async (recordUuid: string) =>
+const recordExists = async (recordUuid: ArenaUuid) =>
   Boolean(
     await RecordManager.fetchRecordSummary({ surveyId, recordUuid, includeRootKeyValues: false, includePreview: true })
   )

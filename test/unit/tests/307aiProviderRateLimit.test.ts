@@ -1,3 +1,5 @@
+import type { ArenaUuid } from '@openforis/arena-core'
+
 import {
   createProviderRateLimit,
   limitProviderCalls,
@@ -9,7 +11,7 @@ import { createFakeResponse } from '@test/unit/utils/fakeExpress'
 import { collectRoutes } from '@test/utils/routeUtils'
 
 /** Builds a caller of the middleware for a user uuid; returns the response. */
-const callOf = (middleware: ReturnType<typeof createProviderRateLimit>, next: jest.Mock) => (uuid: string) => {
+const callOf = (middleware: ReturnType<typeof createProviderRateLimit>, next: jest.Mock) => (uuid: ArenaUuid) => {
   const res = createFakeResponse()
   middleware({ user: { uuid } }, res, next)
   return res

@@ -1,4 +1,4 @@
-import type { ArenaRecord, ArenaRecordNode, ArenaSurvey } from '@openforis/arena-core'
+import type { ArenaRecord, ArenaRecordNode, ArenaSurvey, ArenaUuid } from '@openforis/arena-core'
 
 import * as Node from '@core/record/node'
 import * as Record from '@core/record/record'
@@ -11,13 +11,13 @@ import * as SurveyFileManager from '@server/modules/survey/manager/surveyFileMan
 
 const logger = Log.getLogger('NodeFilesRemover')
 
-export type FileToRemove = { fileUuid: string; recordUuid: string }
+export type FileToRemove = { fileUuid: ArenaUuid; recordUuid: ArenaUuid }
 
 const _isFileAttribute = ({ survey, node }: { survey: ArenaSurvey; node: ArenaRecordNode }): boolean =>
   NodeDef.isFile(Survey.getNodeDefByUuid(Node.getNodeDefUuid(node))(survey))
 
 // the value of a node deleted because it became not applicable is cleared before the deletion: use the stored one
-const _getFileUuidToRemove = ({ record, node }: { record: ArenaRecord; node: ArenaRecordNode }): string | null => {
+const _getFileUuidToRemove = ({ record, node }: { record: ArenaRecord; node: ArenaRecordNode }): ArenaUuid | null => {
   const nodeStored = Record.getNodeByUuid(Node.getUuid(node))(record)
   const fileUuidStored = nodeStored ? Node.getFileUuid(nodeStored) : null
   const fileUuid = Node.getFileUuid(node)

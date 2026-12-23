@@ -1,3 +1,5 @@
+import type { ArenaUuid } from '@openforis/arena-core'
+
 import * as NodeDef from '@core/survey/nodeDef'
 import * as NodeDefLayout from '@core/survey/nodeDefLayout'
 import * as NodeDefLayoutUpdater from '@core/survey/nodeDefLayoutUpdater'
@@ -17,8 +19,8 @@ import {
 } from './surveyCompareTypes'
 
 export interface NodeDefUpdate {
-  nodeDefUuid: string
-  parentUuid: string
+  nodeDefUuid: ArenaUuid
+  parentUuid: ArenaUuid
   type?: string
   props: Record<string, any>
   propsAdvanced: Record<string, any>
@@ -30,25 +32,25 @@ export interface SurveyCompareApplyPlan extends CategoriesApplyPlan, TaxonomiesA
   nodeDefsToInsert: any[]
   nodeDefsToUpdate: NodeDefUpdate[]
   /** Node defs to mark as deleted (their descendants are deleted with them). */
-  nodeDefUuidsToDelete: string[]
+  nodeDefUuidsToDelete: ArenaUuid[]
   appliedIds: string[]
   skippedIds: string[]
 }
 
 interface PlanContext extends SurveyCompareParams {
   result: SurveyCompareResult
-  usedNodeDefUuids: Set<string>
+  usedNodeDefUuids: Set<ArenaUuid>
   targetCycleKeys: string[]
-  nodeDefUuidMap: Record<string, string>
-  categoryUuidMap: Record<string, string>
-  taxonomyUuidMap: Record<string, string>
+  nodeDefUuidMap: Record<ArenaUuid, ArenaUuid>
+  categoryUuidMap: Record<ArenaUuid, ArenaUuid>
+  taxonomyUuidMap: Record<ArenaUuid, ArenaUuid>
   /** Parent uuid of every node def of the target survey once the changes are applied (deleted ones excluded). */
-  parentUuidByUuid: Record<string, string | null>
+  parentUuidByUuid: Record<ArenaUuid, ArenaUuid | null>
   /** Target node defs deleted (descendants of deleted node defs included). */
-  deletedUuids: Set<string>
+  deletedUuids: Set<ArenaUuid>
   /** New parent uuid of the moved node defs. */
-  newParentUuidByMovedUuid: Record<string, string>
-  insertedByUuid: Record<string, any>
+  newParentUuidByMovedUuid: Record<ArenaUuid, ArenaUuid>
+  insertedByUuid: Record<ArenaUuid, any>
 }
 
 const isApplicable = (diff: { applicability?: { status: string } }): boolean =>
@@ -128,12 +130,13 @@ const mapRefs = ({ context, props }: { context: PlanContext; props: Record<strin
   return result
 }
 
-const getTargetNodeDef = (context: PlanContext, uuid: string): any =>
+const getTargetNodeDef = (context: PlanContext, uuid: ArenaUuid): any =>
   context.insertedByUuid[uuid] ?? Survey.getNodeDefByUuid(uuid)(context.targetSurvey)
 
-const mapLayoutChildUuid = (context: PlanContext, uuid: string): string | undefined => context.nodeDefUuidMap[uuid]
+const mapLayoutChildUuid = (context: PlanContext, uuid: ArenaUuid): ArenaUuid | undefined =>
+  context.nodeDefUuidMap[uuid]
 
-const getLayoutChildUuid = (child: any): string => (typeof child === 'string' ? child : child?.i)
+const getLayoutChildUuid = (child: any): ArenaUuid => (typeof child === 'string' ? child : child?.i)
 
 const nextGridY = (layoutChildren: any[]): number =>
   layoutChildren.reduce((max, child) => Math.max(max, (child.y ?? 0) + (child.h ?? 1)), 0)
@@ -171,7 +174,7 @@ const mapCycleLayout = ({ context, cycle, cycleLayout, children, targetCycleLayo
   if (!cycleLayout) return cycleLayout
   const result = { ...cycleLayout }
   const childUuidsSet = new Set(children.map(NodeDef.getUuid))
-  const isKnown = (uuid: string) => Boolean(uuid) && childUuidsSet.has(uuid)
+  const isKnown = (uuid: ArenaUuid) => Boolean(uuid) && childUuidsSet.has(uuid)
   const layoutChildren = cycleLayout[NodeDefLayout.keys.layoutChildren]
   if (Array.isArray(layoutChildren)) {
     result[NodeDefLayout.keys.layoutChildren] = layoutChildren
@@ -185,14 +188,14 @@ const mapCycleLayout = ({ context, cycle, cycleLayout, children, targetCycleLayo
   const indexChildren = cycleLayout[NodeDefLayout.keys.indexChildren]
   if (Array.isArray(indexChildren)) {
     result[NodeDefLayout.keys.indexChildren] = indexChildren
-      .map((uuid: string) => mapLayoutChildUuid(context, uuid))
+      .map((uuid: ArenaUuid) => mapLayoutChildUuid(context, uuid))
       .filter(isKnown)
   }
   return appendMissingChildren({ cycle, cycleLayout: result, children, targetCycleLayout })
 }
 
 // children of a node def once the changes are applied (inserted, moved and deleted node defs considered)
-const getTargetChildren = ({ context, targetUuid }: { context: PlanContext; targetUuid: string }) =>
+const getTargetChildren = ({ context, targetUuid }: { context: PlanContext; targetUuid: ArenaUuid }) =>
   Object.entries(context.parentUuidByUuid)
     .filter(([, parentUuid]) => parentUuid === targetUuid)
     .map(([uuid]) => getTargetNodeDef(context, uuid))
@@ -245,7 +248,13 @@ const getRawPropValue = ({ context, sourceNodeDef, group, key }) => {
   return props[key] ?? null
 }
 
-const newNodeDefUpdate = ({ context, nodeDefUuid }: { context: PlanContext; nodeDefUuid: string }): NodeDefUpdate => ({
+const newNodeDefUpdate = ({
+  context,
+  nodeDefUuid,
+}: {
+  context: PlanContext
+  nodeDefUuid: ArenaUuid
+}): NodeDefUpdate => ({
   nodeDefUuid,
   parentUuid: context.parentUuidByUuid[nodeDefUuid],
   props: {},
@@ -295,8 +304,8 @@ const planNodeDefUpdate = ({ context, diff, plan, layoutUpdatedUuids }) => {
 interface ParentLayoutsContext {
   context: PlanContext
   plan: SurveyCompareApplyPlan
-  layoutUpdatedUuids: Set<string>
-  updatesByUuid: Record<string, NodeDefUpdate>
+  layoutUpdatedUuids: Set<ArenaUuid>
+  updatesByUuid: Record<ArenaUuid, NodeDefUpdate>
   survey: any
 }
 
@@ -333,7 +342,7 @@ const setParentLayout = ({ parentsContext, parentUpdated }) => {
 }
 
 // parent layouts already built from the source layout (or of deleted parents) are not changed
-const canUpdateParentLayout = (parentsContext: ParentLayoutsContext, parentUuid: string): boolean =>
+const canUpdateParentLayout = (parentsContext: ParentLayoutsContext, parentUuid: ArenaUuid): boolean =>
   Boolean(parentUuid) &&
   !parentsContext.layoutUpdatedUuids.has(parentUuid) &&
   !parentsContext.context.deletedUuids.has(parentUuid)
@@ -385,7 +394,7 @@ const updateParentLayouts = ({
 
 // ===== HIERARCHY
 
-const computeHierarchy = (context: PlanContext, uuid: string, cache: Record<string, string[]>): string[] => {
+const computeHierarchy = (context: PlanContext, uuid: ArenaUuid, cache: Record<string, string[]>): string[] => {
   const cached = cache[uuid]
   if (cached) return cached
   const parentUuid = context.parentUuidByUuid[uuid]
@@ -455,7 +464,7 @@ const buildParentUuidByUuid = (context: PlanContext) => {
 
 const planNodeDefs = ({ context, appliedIds, plan }) => {
   const sourceUuidByInsertedUuid = {}
-  const layoutUpdatedUuids = new Set<string>()
+  const layoutUpdatedUuids = new Set<ArenaUuid>()
   const nodeDefDiffs = context.result.nodeDefs as SurveyCompareNodeDefDiff[]
   planDeletionsAndMoves({ context, appliedIds, plan })
   // diffs are in hierarchical order: parents are inserted before their children
@@ -506,7 +515,7 @@ export const buildApplyPlan = ({
 }: SurveyCompareParams & {
   result: SurveyCompareResult
   selectedIds: string[]
-  usedNodeDefUuids?: string[]
+  usedNodeDefUuids?: ArenaUuid[]
 }): SurveyCompareApplyPlan => {
   const { appliedIds, skippedIds } = expandSelection({ result, selectedIds })
   const { targetSurvey } = params

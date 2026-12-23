@@ -155,10 +155,6 @@ describe('A functions (Ramda replacements)', () => {
     expect(A.pipe(A.prop('a'), inc)({ a: 1 })).toBe(2)
   })
 
-  it('supports the placeholder', () => {
-    expect(A.assoc('a', A.__, {})(1)).toEqual({ a: 1 })
-  })
-
   it('does not mutate the inputs', () => {
     const input = { a: [1, 2] }
     A.assocPath(['a', 0], 9, input)

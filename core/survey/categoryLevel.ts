@@ -1,4 +1,4 @@
-import type { ArenaCategoryItem, ArenaCategoryLevel } from '@openforis/arena-core'
+import type { ArenaCategoryItem, ArenaCategoryLevel, ArenaUuid } from '@openforis/arena-core'
 
 import * as A from '@core/arena'
 import * as ObjectUtils from '@core/objectUtils'
@@ -23,13 +23,13 @@ export const { getProps, getPropsDraft, getPropsAndPropsDraft, getUuid, isPublis
 export const getIndex = (level: ArenaCategoryLevel): number => A.prop(keys.index)(level)
 export const getName: (level: ArenaCategoryLevel) => string | null = ObjectUtils.getProp(keysProps.name)
 // also used with category items loaded as ref data (they include the category uuid)
-export const getCategoryUuid = (level: ArenaCategoryLevel | ArenaCategoryItem): string =>
+export const getCategoryUuid = (level: ArenaCategoryLevel | ArenaCategoryItem): ArenaUuid =>
   A.prop(keys.categoryUuid)(level)
 export const getItemsCount = (level: ArenaCategoryLevel): number | undefined => A.prop(keys.itemsCount)(level)
 
 // UPDATE
 export const assocProp = ({ key, value }: { key: string; value: unknown }) => ObjectUtils.setProp(key, value)
 export const assocCategoryUuid =
-  (categoryUuid: string) =>
+  (categoryUuid: ArenaUuid) =>
   (level: ArenaCategoryLevel): ArenaCategoryLevel =>
     A.assoc(keys.categoryUuid, categoryUuid)(level)

@@ -20,8 +20,11 @@ Eles só podem ser visualizados agora, então certifique-se de **salvá-los agor
 $t(user2FADevice:backupCodesRegenerated.message)`,
   },
   deletion: {
+    code: 'Código do autenticador ou código de backup',
+    codeInfo: 'Necessário para excluir um dispositivo enquanto a autenticação de dois fatores estiver ativa',
     confirm: 'Tem certeza de que deseja excluir o dispositivo "{{deviceName}}"?',
     error: 'Erro ao excluir dispositivo: {{message}}',
+    invalidCode: 'Código inválido',
     successful: 'Dispositivo excluído com sucesso',
   },
   deviceName: 'Nome do dispositivo',

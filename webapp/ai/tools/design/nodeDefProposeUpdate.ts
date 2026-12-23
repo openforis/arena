@@ -1,5 +1,7 @@
 import { z } from 'zod'
 
+import type { ArenaUuid } from '@openforis/arena-core'
+
 import * as ObjectUtils from '@core/objectUtils'
 import * as NodeDef from '@core/survey/nodeDef'
 import * as Survey from '@core/survey/survey'
@@ -112,7 +114,7 @@ const toRefDraft = (survey: any, nodeDef: any, change: UpdateChange): ChangeOper
     nodeDefUuid: NodeDef.getUuid(nodeDef),
     prop: target.prop,
     from: getUpdatePropValue(nodeDef, target.prop),
-    to: ObjectUtils.getUuid(ref) as string, // found in the survey: it has a uuid
+    to: ObjectUtils.getUuid(ref) as ArenaUuid, // found in the survey: it has a uuid
   }
 }
 

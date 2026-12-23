@@ -96,17 +96,6 @@ export const permissionsByGroupName = {
   [groupNames.surveyGuest]: [permissions.recordView],
 }
 
-const sortedGroupNames = [
-  groupNames.systemAdmin,
-  groupNames.surveyManager,
-  groupNames.surveyAdmin,
-  groupNames.surveyEditor,
-  groupNames.dataAnalyst,
-  groupNames.dataCleanser,
-  groupNames.dataEditor,
-  groupNames.surveyGuest,
-]
-
 export const getUuid = A.prop(keys.uuid)
 
 export const getName = A.prop(keys.name)
@@ -130,13 +119,3 @@ export const isSurveyGroup = (group: ArenaUserAuthGroup): boolean =>
   !isSystemAdminGroup(group) && !isSurveyManagerGroup(group)
 
 export const { isEqual } = ObjectUtils
-
-export const sortGroups = (groups: ArenaUserAuthGroup[]): ArenaUserAuthGroup[] => {
-  const sortedGroups = [...groups]
-  sortedGroups.sort((group1, group2) => {
-    const sortOrder1 = sortedGroupNames.indexOf(getName(group1) as (typeof sortedGroupNames)[number])
-    const sortOrder2 = sortedGroupNames.indexOf(getName(group2) as (typeof sortedGroupNames)[number])
-    return sortOrder1 - sortOrder2
-  })
-  return sortedGroups
-}

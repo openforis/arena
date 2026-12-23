@@ -3,6 +3,7 @@ import {
   type ArenaRecord,
   type ArenaRecordNode,
   type ArenaSurvey,
+  ArenaUuid,
   Dates,
   Objects,
   Records,
@@ -62,13 +63,13 @@ export const getRecordFormattedKeyValuesByDefUuid = async ({
 }: {
   survey: ArenaSurvey
   record: ArenaRecord
-}): Promise<{ [nodeDefUuid: string]: string | null }> => {
+}): Promise<{ [nodeDefUuid: ArenaUuid]: string | null }> => {
   const rootDef = Surveys.getNodeDefRoot({ survey })
   const recordRootEntity = Records.getRoot(record)
   const recordKeyValuesByDefUuid = Records.getEntityKeyValuesByDefUuid(survey, recordRootEntity)(record)
   const keyDefs = Surveys.getNodeDefKeys({ survey, nodeDef: rootDef })
   const cycle = Record.getCycle(record)
-  const keyValuesFormatted: { [nodeDefUuid: string]: string | null } = {}
+  const keyValuesFormatted: { [nodeDefUuid: ArenaUuid]: string | null } = {}
   for (const keyDef of keyDefs) {
     const nodeDefUuid = NodeDef.getUuid(keyDef)
     const value = recordKeyValuesByDefUuid[nodeDefUuid]
@@ -88,6 +89,33 @@ export const getRecordFormattedKeyValues = async ({
   record: ArenaRecord
 }): Promise<(string | null)[]> => Object.values(await getRecordFormattedKeyValuesByDefUuid({ survey, record }))
 
+// every imported record is compared with all the existing ones: their key values are formatted only once
+const formattedKeyValuesBySummary = new WeakMap<RecordSummaryItem, unknown[]>()
+
+const getSummaryFormattedKeyValues = ({
+  survey,
+  keyDefs,
+  recordSummary,
+}: {
+  survey: ArenaSurvey
+  keyDefs: ArenaAnyNodeDef[]
+  recordSummary: RecordSummaryItem
+}): unknown[] => {
+  let keyValues = formattedKeyValuesBySummary.get(recordSummary)
+  if (!keyValues) {
+    // formatted like the record key values: the summary values are JSON values (e.g. numbers)
+    keyValues = keyDefs.map((keyDef) =>
+      NodeValueFormatter.format({
+        survey,
+        nodeDef: keyDef,
+        value: RecordSummary.getKeyValueFromKeysObj(keyDef)(recordSummary),
+      })
+    )
+    formattedKeyValuesBySummary.set(recordSummary, keyValues)
+  }
+  return keyValues
+}
+
 const findExistingRecordSummaryWithSameKeys = async ({
   survey,
   record,
@@ -100,17 +128,9 @@ const findExistingRecordSummaryWithSameKeys = async ({
   const rootDef = Surveys.getNodeDefRoot({ survey })
   const keyDefs = Surveys.getNodeDefKeys({ survey, nodeDef: rootDef })
   const recordKeyValues = await getRecordFormattedKeyValues({ survey, record })
-  return existingRecordsSummary.find((recordSummary) => {
-    // formatted like the record key values: the summary values are JSON values (e.g. numbers)
-    const recordSummaryKeyValues = keyDefs.map((keyDef: ArenaAnyNodeDef) =>
-      NodeValueFormatter.format({
-        survey,
-        nodeDef: keyDef,
-        value: RecordSummary.getKeyValueFromKeysObj(keyDef)(recordSummary),
-      })
-    )
-    return Objects.isEqual(recordKeyValues, recordSummaryKeyValues)
-  })
+  return existingRecordsSummary.find((recordSummary) =>
+    Objects.isEqual(recordKeyValues, getSummaryFormattedKeyValues({ survey, keyDefs, recordSummary }))
+  )
 }
 
 /**
@@ -158,7 +178,7 @@ export const determineRecordAction = async ({
   record: ArenaRecord
   existingRecordSummary: RecordSummaryItem | null | undefined
   conflictResolutionStrategy: string
-}): Promise<{ action: RecordImportActionType; existingRecordUuid: string | null }> => {
+}): Promise<{ action: RecordImportActionType; existingRecordUuid: ArenaUuid | null }> => {
   if (!existingRecordSummary) {
     return { action: RecordImportAction.insert, existingRecordUuid: null }
   }

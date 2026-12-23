@@ -220,7 +220,8 @@ HTTP response only means "queued": results and errors come back over the WebSock
    `nodesUpdateCompleted` is posted.
 
 A `SystemError` (e.g. an expression that cannot be evaluated) becomes an `applicationError` event for
-the record; any other error is reported to the user as `threadError`.
+the record; any other error is reported to the user as `threadError`. In both cases the thread goes on
+with the next queued message.
 
 This path doesn't use arena-core's higher level `RecordUpdater` (used by Arena Mobile, which updates
 dependents and validates in one call): it calls `updateNodesDependents` and `RecordValidator` separately,
@@ -250,7 +251,7 @@ records update thread. Edits to the same record are kept consistent by:
   equals the one in the DB, so a change committed by another instance forces a reload;
 - **cache clear events**: `clearSurveyDataFromThread` / `clearRecordDataFromThread` publish
   `surveyClear` / `recordClear` on the `ClusterBus` (Postgres `LISTEN/NOTIFY`), handled by the thread of
-  every instance, e.g. when a survey is published or a record is deleted;
+  every instance, e.g. when a survey is published (after the publish job has committed) or a record is deleted;
 - the socket associations being stored in the DB rather than in memory.
 
 ## Records edited offline in Arena Mobile

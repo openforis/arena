@@ -1,3 +1,5 @@
+import type { ArenaUuid } from '@openforis/arena-core'
+
 /**
  * Admission control of the batch record edits: one records update thread serves every survey of a process, so a few
  * batches in flight are enough to stall data entry for everyone. A batch needs a slot for its whole duration.
@@ -25,7 +27,7 @@ export type NodesBatchSlotScope = 'user' | 'survey' | 'server'
 export type NodesBatchSlotResult = { ok: true; release: () => void } | { ok: false; scope: NodesBatchSlotScope }
 
 export type NodesBatchSlots = {
-  tryAcquire: (params: { userUuid: string; surveyId: number }) => NodesBatchSlotResult
+  tryAcquire: (params: { userUuid: ArenaUuid; surveyId: number }) => NodesBatchSlotResult
   // number of batches in flight
   size: () => number
 }
@@ -49,13 +51,13 @@ export const createNodesBatchSlots = (limits: NodesBatchSlotLimits = defaultNode
   const bySurvey = new Map<number, number>()
   let total = 0
 
-  const findRefusedScope = (userUuid: string, surveyId: number): NodesBatchSlotScope | null => {
+  const findRefusedScope = (userUuid: ArenaUuid, surveyId: number): NodesBatchSlotScope | null => {
     if ((byUser.get(userUuid) ?? 0) >= limits.perUser) return 'user'
     if ((bySurvey.get(surveyId) ?? 0) >= limits.perSurvey) return 'survey'
     return total >= limits.total ? 'server' : null
   }
 
-  const tryAcquire = ({ userUuid, surveyId }: { userUuid: string; surveyId: number }): NodesBatchSlotResult => {
+  const tryAcquire = ({ userUuid, surveyId }: { userUuid: ArenaUuid; surveyId: number }): NodesBatchSlotResult => {
     const scope = findRefusedScope(userUuid, surveyId)
     if (scope) return { ok: false, scope }
     addToCounter(byUser, userUuid, 1)

@@ -2,6 +2,8 @@ import './DataQueryScatterChartTooltip.scss'
 
 import { type ReactNode, useCallback, useEffect, useState } from 'react'
 
+import type { ArenaUuid } from '@openforis/arena-core'
+
 import { debounce } from '@core/functionsDefer'
 import * as Record from '@core/record/record'
 import * as Survey from '@core/survey/survey'
@@ -27,7 +29,7 @@ const FormItem = ({ label, children }: FormItemProps) => {
 }
 
 type RecordInfoFormItemsProps = {
-  recordUuid: string
+  recordUuid: ArenaUuid
 }
 
 const RecordInfoFormItems = ({ recordUuid }: RecordInfoFormItemsProps) => {

@@ -2,6 +2,8 @@
  * Daily budget of the Arena default provider: every call is charged to the user before it reaches the provider,
  * so the key of the instance cannot be drained by one account.
  */
+import type { ArenaUuid } from '@openforis/arena-core'
+
 import { ENV } from '@core/processUtils'
 import SystemError from '@core/systemError'
 import * as AiUsageRepository from '@server/modules/ai/repository/aiUsageRepository'
@@ -10,7 +12,7 @@ const TOO_MANY_REQUESTS = 429
 
 export type DailyBudgetLimits = { calls: number; chars: number }
 
-export type DailyBudgetCharger = (params: { userUuid: string; chars: number }) => Promise<void>
+export type DailyBudgetCharger = (params: { userUuid: ArenaUuid; chars: number }) => Promise<void>
 
 // 0, a negative number or anything that is not a number means unlimited
 const toLimit = (value: number): number => (Number.isFinite(value) && value > 0 ? value : 0)

@@ -22,29 +22,34 @@ describe('getPendingSurveyDataMigrationSteps', () => {
     ])
   })
 
-  it('returns the 3.0.3, 3.1.1, 3.1.2, 3.1.3 and 3.1.4 steps for a survey stamped with the 3.0.2 release', () => {
+  it('returns the 3.0.3, 3.1.1, 3.1.2, 3.1.3 and 3.1.5 steps for a survey stamped with the 3.0.2 release', () => {
     const steps = getPendingSurveyDataMigrationSteps({ surveyAppVersion: '3.0.2' })
-    expect(steps.map((step) => step.version)).toEqual(['3.0.3', '3.1.1', '3.1.2', '3.1.3', '3.1.3', '3.1.4'])
+    expect(steps.map((step) => step.version)).toEqual(['3.0.3', '3.1.1', '3.1.2', '3.1.3', '3.1.3', '3.1.5'])
   })
 
-  it('returns the 3.1.1, 3.1.2, 3.1.3 and 3.1.4 steps for a survey stamped with the 3.1.0 release', () => {
+  it('returns the 3.1.1, 3.1.2, 3.1.3 and 3.1.5 steps for a survey stamped with the 3.1.0 release', () => {
     const steps = getPendingSurveyDataMigrationSteps({ surveyAppVersion: '3.1.0' })
-    expect(steps.map((step) => step.version)).toEqual(['3.1.1', '3.1.2', '3.1.3', '3.1.3', '3.1.4'])
+    expect(steps.map((step) => step.version)).toEqual(['3.1.1', '3.1.2', '3.1.3', '3.1.3', '3.1.5'])
   })
 
-  it('returns the 3.1.2, 3.1.3 and 3.1.4 steps for a survey stamped with the 3.1.1 release', () => {
+  it('returns the 3.1.2, 3.1.3 and 3.1.5 steps for a survey stamped with the 3.1.1 release', () => {
     const steps = getPendingSurveyDataMigrationSteps({ surveyAppVersion: '3.1.1' })
-    expect(steps.map((step) => step.version)).toEqual(['3.1.2', '3.1.3', '3.1.3', '3.1.4'])
+    expect(steps.map((step) => step.version)).toEqual(['3.1.2', '3.1.3', '3.1.3', '3.1.5'])
   })
 
-  it('returns the two 3.1.3 steps and the 3.1.4 step for a survey stamped with the 3.1.2 release', () => {
+  it('returns the two 3.1.3 steps and the 3.1.5 step for a survey stamped with the 3.1.2 release', () => {
     const steps = getPendingSurveyDataMigrationSteps({ surveyAppVersion: '3.1.2' })
-    expect(steps.map((step) => step.version)).toEqual(['3.1.3', '3.1.3', '3.1.4'])
+    expect(steps.map((step) => step.version)).toEqual(['3.1.3', '3.1.3', '3.1.5'])
   })
 
-  it('returns the 3.1.4 step for a survey stamped with the 3.1.3 release', () => {
+  it('returns the 3.1.5 step for a survey stamped with the 3.1.3 release', () => {
     const steps = getPendingSurveyDataMigrationSteps({ surveyAppVersion: '3.1.3' })
-    expect(steps.map((step) => step.version)).toEqual(['3.1.4'])
+    expect(steps.map((step) => step.version)).toEqual(['3.1.5'])
+  })
+
+  it('returns the 3.1.5 step for a survey stamped with the 3.1.4 release', () => {
+    const steps = getPendingSurveyDataMigrationSteps({ surveyAppVersion: '3.1.4' })
+    expect(steps.map((step) => step.version)).toEqual(['3.1.5'])
   })
 
   it('returns all steps when the survey app version is older than every step', () => {

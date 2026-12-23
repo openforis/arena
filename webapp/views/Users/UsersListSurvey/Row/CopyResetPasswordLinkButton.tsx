@@ -1,5 +1,7 @@
 import { useCallback } from 'react'
 
+import type { ArenaUuid } from '@openforis/arena-core'
+
 import { Button } from '@webapp/components'
 import * as API from '@webapp/service/api'
 import { useAppDispatch } from '@webapp/store'
@@ -16,7 +18,7 @@ type MessageType = (typeof messageTypes)[keyof typeof messageTypes]
 
 type CopyPasswordResetLinkButtonProps = {
   email: string
-  userUuid: string
+  userUuid: ArenaUuid
   messageType?: MessageType
 }
 

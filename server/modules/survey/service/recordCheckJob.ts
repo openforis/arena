@@ -4,6 +4,7 @@ import {
   type ArenaRecordNode,
   type ArenaSurvey,
   type ArenaUser,
+  ArenaUuid,
   Objects,
 } from '@openforis/arena-core'
 
@@ -215,7 +216,7 @@ export default class RecordCheckJob extends Job {
     const nodeDefValidationUpdatedUuids = []
     const nodeDefDeletedUuids = []
     // published node defs whose "required if" condition changed: their "required if" flags must be recomputed
-    const nodeDefRequiredIfUpdatedUuids: string[] = []
+    const nodeDefRequiredIfUpdatedUuids: ArenaUuid[] = []
 
     for (const def of nodeDefs) {
       const nodeDefUuid = NodeDef.getUuid(def)
@@ -348,7 +349,7 @@ export default class RecordCheckJob extends Job {
     this.logDebugOptional(`record fetched (${Object.keys(Record.getNodes(record) ?? {}).length} nodes)`)
 
     const nodesInsertedByUuid = {}
-    const allUpdatedNodesByUuid: { [nodeUuid: string]: ArenaRecordNode } = {}
+    const allUpdatedNodesByUuid: { [nodeUuid: ArenaUuid]: ArenaRecordNode } = {}
 
     // 3. insert missing nodes
     const nodeDefToCheckForMissingNodesUuids = forceFullCheck ? allNotDeletedNodeDefUuids : nodeDefAddedUuids
@@ -367,7 +368,7 @@ export default class RecordCheckJob extends Job {
     }
 
     // 4. apply default values and recalculate applicability
-    const nodeDefAddedOrUpdatedUuidsUnique = new Set<string>(A.concat(nodeDefAddedUuids, nodeDefUpdatedUuids))
+    const nodeDefAddedOrUpdatedUuidsUnique = new Set<ArenaUuid>(A.concat(nodeDefAddedUuids, nodeDefUpdatedUuids))
     for (const nodeInserted of Object.values(nodesInsertedByUuid)) {
       nodeDefAddedOrUpdatedUuidsUnique.add(Node.getNodeDefUuid(nodeInserted))
     }
@@ -496,7 +497,7 @@ export default class RecordCheckJob extends Job {
 // Inserts a missing single node in a specified parent node.
 // Returns an indexed object with all the inserted nodes.
 // result of a record update: the updated record and nodes
-type RecordUpdateResult = { record?: ArenaRecord; nodes?: { [nodeUuid: string]: ArenaRecordNode } }
+type RecordUpdateResult = { record?: ArenaRecord; nodes?: { [nodeUuid: ArenaUuid]: ArenaRecordNode } }
 
 const _insertMissingSingleNode = ({
   survey,
@@ -534,9 +535,9 @@ const _insertMissingSingleNode = ({
 
 const _applyDefaultValuesAndApplicability = (
   survey: ArenaSurvey,
-  nodeDefUpdatedUuids: string[],
+  nodeDefUpdatedUuids: ArenaUuid[],
   record: ArenaRecord,
-  newNodes: { [nodeUuid: string]: ArenaRecordNode },
+  newNodes: { [nodeUuid: ArenaUuid]: ArenaRecordNode },
   tx: DbClient
 ): Promise<RecordUpdateResult> => {
   const nodesToUpdate = { ...newNodes }
@@ -569,7 +570,7 @@ const _clearRecordKeysValidation = (record: ArenaRecord) => {
   return record
 }
 
-const _getRequiredIfNodeDefUuids = ({ survey, nodeDefUuids }: { survey: ArenaSurvey; nodeDefUuids: string[] }) =>
+const _getRequiredIfNodeDefUuids = ({ survey, nodeDefUuids }: { survey: ArenaSurvey; nodeDefUuids: ArenaUuid[] }) =>
   nodeDefUuids.filter((nodeDefUuid) =>
     NodeDefValidations.isRequiredIfDefined(NodeDef.getValidations(Survey.getNodeDefByUuid(nodeDefUuid)(survey)))
   )
@@ -584,9 +585,9 @@ const _validateNodes = async (
   }: {
     user: ArenaUser
     survey: ArenaSurvey
-    nodeDefUuids: string[]
+    nodeDefUuids: ArenaUuid[]
     record: ArenaRecord
-    nodes: { [nodeUuid: string]: ArenaRecordNode }
+    nodes: { [nodeUuid: ArenaUuid]: ArenaRecordNode }
   },
   tx: DbClient
 ) => {

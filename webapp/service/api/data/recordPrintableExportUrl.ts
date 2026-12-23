@@ -1,6 +1,7 @@
+import type { ArenaUuid } from '@openforis/arena-core'
+
 import {
   type PrintableExportFormat,
-  PrintableExportFormats,
   type PrintableExportScope,
   PrintableExportScopes,
   type PrintOrientation,
@@ -8,16 +9,17 @@ import {
 } from '@common/record/printableExport'
 
 export type { PrintableExportFormat, PrintableExportScope, PrintOrientation }
-export { PrintableExportFormats, PrintableExportScopes, PrintOrientations }
+export { PrintableExportScopes, PrintOrientations }
+export { PrintableExportFormats } from '@common/record/printableExport'
 
 export type RecordPrintableExportUrlParams = {
   surveyId: number | string
-  recordUuid: string
+  recordUuid: ArenaUuid
   lang: string
   format: PrintableExportFormat
   exportScope?: PrintableExportScope
-  entityDefUuid?: string
-  entityNodeUuid?: string
+  entityDefUuid?: ArenaUuid
+  entityNodeUuid?: ArenaUuid
   orientation?: PrintOrientation
   includeQrCode?: boolean
 }
@@ -43,9 +45,3 @@ export const getRecordPrintableExportUrl = ({
   }
   return `/api/survey/${surveyId}/record/${recordUuid}/export/${format}?${query}`
 }
-
-export const getRecordPdfExportUrl = (params: Omit<RecordPrintableExportUrlParams, 'format'>): string =>
-  getRecordPrintableExportUrl({ ...params, format: PrintableExportFormats.pdf })
-
-export const getRecordDocxExportUrl = (params: Omit<RecordPrintableExportUrlParams, 'format'>): string =>
-  getRecordPrintableExportUrl({ ...params, format: PrintableExportFormats.docx })

@@ -4,7 +4,6 @@ import zlib from 'node:zlib'
 import StreamZip from 'node-stream-zip'
 
 import * as Log from '@server/log/log'
-import * as FileUtils from '@server/utils/file/fileUtils'
 
 const hiddenFilePaths = ['__MACOSX']
 
@@ -55,12 +54,11 @@ type EntryNamesParams = {
 
 export default class FileZip {
   readonly file: string
-  private streamZip: StreamZip | null
+  private streamZip: StreamZip | null = null // To be initialized in init method
   private readonly logger: Log.Logger
 
   constructor(file: string) {
     this.file = file
-    this.streamZip = null // To be initialized in init method
     this.logger = Log.getLogger('FileZip')
   }
 
@@ -141,20 +139,5 @@ export default class FileZip {
 
   close(): void {
     this.streamZip?.close()
-  }
-}
-
-export const extractZip = async (src: string, extractedPath: string): Promise<void> => {
-  // clean and create the destination folder
-  await FileUtils.rmdir(extractedPath)
-  await FileUtils.mkdir(extractedPath)
-
-  let fileZip: FileZip | null = null
-  try {
-    fileZip = new FileZip(src)
-    await fileZip.init()
-    await fileZip.extract(extractedPath)
-  } finally {
-    fileZip?.close()
   }
 }

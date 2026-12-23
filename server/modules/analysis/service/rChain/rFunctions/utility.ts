@@ -45,12 +45,7 @@ export const rm = (obj: RExpression) => `rm(${obj})`
 
 export const sqldf = (query: RExpression) => `sqldf('${query}')`
 
-// this is r with (reserved keyword)
-export const withDF = (dfName: RExpression, body: RExpression) => `with(${dfName}, ${body})`
-
 export const ifElse = (test: RExpression, yes: RExpression, no: RExpression) => `ifelse(${test}, ${yes}, ${no})`
-
-export const isNa = (x: RExpression) => `is.na(${x})`
 
 // == files and directories
 
@@ -79,8 +74,6 @@ export const asNumeric = (value: RExpression, units = null) => {
 // == strings
 
 export const paste = (parts: RExpression[], separator = ' ') => `paste(${parts.join(', ')}, sep='${separator}')`
-
-export const paste0 = (parts: RExpression[]) => paste(parts, '')
 
 // == system
 

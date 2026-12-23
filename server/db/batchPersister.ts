@@ -6,13 +6,12 @@ type InsertHandler<T> = (items: T[], tx: DbClient | null) => Promise<unknown>
 export default class BatchPersister<T = any> {
   readonly insertHandler: InsertHandler<T>
   readonly bufferSize: number
-  readonly insertBuffer: T[]
+  readonly insertBuffer: T[] = []
   readonly tx: DbClient | null
 
   constructor(insertHandler: InsertHandler<T>, bufferSize = 1000, tx: DbClient | null = null) {
     this.insertHandler = insertHandler
     this.bufferSize = bufferSize
-    this.insertBuffer = []
     this.tx = tx
   }
 

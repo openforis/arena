@@ -1,23 +1,23 @@
-import type { ArenaAnyNodeDef, ArenaRecord, ArenaSurvey } from '@openforis/arena-core'
+import type { ArenaAnyNodeDef, ArenaRecord, ArenaSurvey, ArenaUuid } from '@openforis/arena-core'
 
 import * as Node from '@core/record/node'
 import * as RecordCore from '@core/record/record'
 import * as NodeDef from '@core/survey/nodeDef'
 import * as Survey from '@core/survey/survey'
 
-export type PagesUuidMap = Record<string, string>
+export type PagesUuidMap = Record<ArenaUuid, ArenaUuid>
 
 type GetPageEntityParams = {
   survey: ArenaSurvey
   record: ArenaRecord
   pagesUuidMap?: PagesUuidMap
-  pageNodeDefUuid: string
+  pageNodeDefUuid: ArenaUuid
 }
 
 type GetPageEntityFromParentParams = {
   pageNodeDef: ArenaAnyNodeDef
-  pageNodeDefUuid: string
-  parentDefUuid: string
+  pageNodeDefUuid: ArenaUuid
+  parentDefUuid: ArenaUuid
   pagesUuidMap?: PagesUuidMap
   record: ArenaRecord
   survey: ArenaSurvey
@@ -132,7 +132,7 @@ export const getMultiplePageScopeEntityUuid = ({
   record: ArenaRecord
   pagesUuidMap?: PagesUuidMap
   pageNodeDef: ArenaAnyNodeDef
-}): string | null => {
+}): ArenaUuid | null => {
   const parentDefUuid = NodeDef.getParentUuid(pageNodeDef)
   if (!parentDefUuid) return null
 

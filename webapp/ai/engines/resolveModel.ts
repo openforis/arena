@@ -4,6 +4,8 @@
  */
 import type { LanguageModel } from 'ai'
 
+import type { ArenaUuid } from '@openforis/arena-core'
+
 import {
   type AiDataClass,
   type AiFeatureKey,
@@ -63,7 +65,7 @@ export type ResolveModelParams = {
 export type ResolvedModel = { model: LanguageModel; engine: AiSelectedEngine; policy: AiPolicy }
 
 export type ModelResolverDeps = {
-  getUserUuid: () => string | null
+  getUserUuid: () => ArenaUuid | null
   // the instance switch (system config); the user's own switches come from getSettings
   isInstanceEnabled: () => boolean
   // the AI settings of the loaded capabilities (null: not loaded or failed to load)
@@ -86,7 +88,7 @@ export type ModelResolverDeps = {
 }
 
 type Context = {
-  userUuid: string | null
+  userUuid: ArenaUuid | null
   signal?: AbortSignal
   options: AiEngineModelOptions
   capabilities: AiCapabilities

@@ -4,6 +4,7 @@ import {
   type ArenaRecordNode,
   type ArenaSurvey,
   type ArenaUser,
+  ArenaUuid,
   Authorizer,
   RecordUpdater,
 } from '@openforis/arena-core'
@@ -73,8 +74,8 @@ export const fetchRecordsSummaryBySurveyId = async (
     cycle?: string
     search?: string | null
     step?: string
-    recordUuid?: string
-    ownerUuid?: string
+    recordUuid?: ArenaUuid
+    ownerUuid?: ArenaUuid
     includeRootKeyValues?: boolean
     includePreview?: boolean
     includeCounts?: boolean
@@ -177,7 +178,7 @@ export const fetchRecordSummary = async (
     recordUuid,
     includeRootKeyValues = true,
     includePreview = false,
-  }: { surveyId: number; recordUuid: string; includeRootKeyValues?: boolean; includePreview?: boolean },
+  }: { surveyId: number; recordUuid: ArenaUuid; includeRootKeyValues?: boolean; includePreview?: boolean },
   client: DbClient = db
 ) => {
   const { list } = await fetchRecordsSummaryBySurveyId(
@@ -194,7 +195,7 @@ export const countRecordsBySurveyId = async (
     search,
     ownerUuid,
     user = null,
-  }: { surveyId: number; cycle: string; search: string | null; ownerUuid: string; user?: ArenaUser },
+  }: { surveyId: number; cycle: string; search: string | null; ownerUuid: ArenaUuid; user?: ArenaUser },
   client: DbClient = db
 ) => {
   const surveyInfo = await SurveyRepository.fetchSurveyById({ surveyId, draft: true }, client)
@@ -243,13 +244,12 @@ export {
   fetchRecordCreatedCountsByDatesAndUser,
   fetchRecordCreatedCountsByUser,
   fetchRecordCountsByStep,
-  insertRecordsInBatch,
   updateRecordDateModifiedFromValues,
   updateRecordMergedInto,
 } from '../repository/recordRepository'
 
 const _fetchAndSetRecordOwner = async (
-  { ownerUuid, record }: { ownerUuid: string; record: ArenaRecord },
+  { ownerUuid, record }: { ownerUuid: ArenaUuid; record: ArenaRecord },
   client: DbClient = db
 ) => {
   const owner = await UserManager.fetchUserByUuid(ownerUuid, client)
@@ -297,7 +297,7 @@ export const fetchRecordAndNodesByUuid = async (
     user = null,
   }: {
     surveyId: number
-    recordUuid: string
+    recordUuid: ArenaUuid
     draft?: boolean
     fetchForUpdate?: boolean
     includeRefData?: boolean
@@ -444,18 +444,25 @@ export const updateRecordsStep = (
     stepFrom,
     stepTo,
     recordUuids,
-  }: { user: ArenaUser; surveyId: number; cycle: string; stepFrom: string; stepTo: string; recordUuids: string[] },
+  }: { user: ArenaUser; surveyId: number; cycle: string; stepFrom: string; stepTo: string; recordUuids: ArenaUuid[] },
   client: DbClient = db
 ) =>
   client.tx(async (t) => {
+    const surveyInfo = await SurveyRepository.fetchSurveyById({ surveyId, draft: true }, t)
+    const draft = (Survey.isFromCollect(surveyInfo) || Survey.isFromOdk(surveyInfo)) && !Survey.isPublished(surveyInfo)
+    const survey = await SurveyManager.fetchSurveyAndNodeDefsBySurveyId({ surveyId, cycle, draft }, t)
+    // a user restricted to a user group moves only the records of that group
+    const { own: qualifierNodeDefFilters } = await SurveyManager.fetchUserGroupAccessFilters({ user, survey }, t)
     const recordsSummaryToMove = await RecordRepository.fetchRecordsSummaryBySurveyId(
       {
         surveyId,
+        nodeDefRoot: Survey.getNodeDefRoot(survey),
         cycle,
         step: stepFrom,
         recordUuids,
+        qualifierNodeDefFilters,
       },
-      client
+      t
     )
     await DbUtils.runQueries(
       t,
@@ -494,7 +501,7 @@ export const updateRecordOwner = (
     surveyId,
     recordUuid,
     ownerUuid,
-  }: { user: ArenaUser; surveyId: number; recordUuid: string; ownerUuid: string },
+  }: { user: ArenaUser; surveyId: number; recordUuid: ArenaUuid; ownerUuid: ArenaUuid },
   client: DbClient = db
 ) =>
   client.tx(async (t) => {

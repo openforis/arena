@@ -1,5 +1,7 @@
-import { parse } from '@fast-csv/parse'
+import { parse } from 'fast-csv'
 import { Writable } from 'node:stream'
+
+import type { ArenaUuid } from '@openforis/arena-core'
 
 import { FileFormats } from '@core/fileFormats'
 import * as ObjectUtils from '@core/objectUtils'
@@ -30,8 +32,8 @@ const taxonomyName = 'trees'
 
 let survey: any = null
 let surveyId: number = null
-let categoryUuid: string = null
-let taxonomyUuid: string = null
+let categoryUuid: ArenaUuid = null
+let taxonomyUuid: ArenaUuid = null
 
 const exportToCsv = async (exportFn: (outputStream: Writable) => Promise<unknown>) => {
   const chunks: Buffer[] = []

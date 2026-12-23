@@ -3,6 +3,8 @@ import './NodeDefsSelector.scss'
 import { useCallback, useMemo, useState } from 'react'
 import classNames from 'classnames'
 
+import type { ArenaUuid } from '@openforis/arena-core'
+
 import * as A from '@core/arena'
 import { ArrayUtils } from '@core/arrayUtils'
 import * as NodeDef from '@core/survey/nodeDef'
@@ -19,8 +21,8 @@ import NodeDefsSelectorSearch from './NodeDefsSelectorSearch'
 import { getNodeDefSearchFilterFunction } from './nodeDefsSelectorSearchUtils'
 
 type NodeDefsSelectorProps = {
-  nodeDefUuidEntity?: string
-  nodeDefUuidsAttributes?: string[]
+  nodeDefUuidEntity?: ArenaUuid
+  nodeDefUuidsAttributes?: ArenaUuid[]
   hierarchy?: Record<string, any>
   canSelectAttributes?: boolean
   showAnalysisAttributes?: boolean

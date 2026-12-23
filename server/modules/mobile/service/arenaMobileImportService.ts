@@ -1,4 +1,4 @@
-import type { ArenaUser } from '@openforis/arena-core'
+import type { ArenaUser, ArenaUuid } from '@openforis/arena-core'
 
 import * as JobManager from '@server/job/jobManager'
 import ArenaMobileDataImportJob from '@server/modules/mobile/service/arenaMobileDataImport/arenaMobileDataImportJob'
@@ -17,7 +17,7 @@ export interface ArenaMobileImportSummaryParams {
 export interface ArenaMobileImportParams extends ArenaMobileImportSummaryParams {
   skipMissingFiles?: boolean
   reuseUploadedFile?: boolean
-  selectedRecordsUuids?: string[]
+  selectedRecordsUuids?: ArenaUuid[]
   serverUrl?: string
 }
 

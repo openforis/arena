@@ -5,6 +5,8 @@
 import { useEffect, useMemo, useState } from 'react'
 import { useSelector } from 'react-redux'
 
+import type { ArenaUuid } from '@openforis/arena-core'
+
 import * as User from '@core/user/user'
 import {
   createGenerationTracker,
@@ -21,7 +23,7 @@ import { useAuthCanEditSurvey, useUser } from '@webapp/store/user'
 export const useSuggestionGeneration = (): SuggestionGeneration | null => {
   const [tracker] = useState(createGenerationTracker)
   const user = useUser()
-  const userUuid: string | null = user ? User.getUuid(user) : null
+  const userUuid: ArenaUuid | null = user ? User.getUuid(user) : null
   const surveyId: number | null = useSurveyId() ?? null
   const cycle: string | null = useSurveyCycleKey() ?? null
   const fetched: boolean = useSelector((state: any) => SurveyStatusState.isFetched(state))

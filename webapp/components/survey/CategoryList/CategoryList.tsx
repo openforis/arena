@@ -1,5 +1,7 @@
 import './CategoryList.scss'
 
+import type { ArenaUuid } from '@openforis/arena-core'
+
 import * as Category from '@core/survey/category'
 import * as CategoryLevel from '@core/survey/categoryLevel'
 import * as Survey from '@core/survey/survey'
@@ -29,7 +31,7 @@ type CategoryListProps = {
   onCategoryCreated?: (...args: any[]) => any
   onCategoryOpen?: (...args: any[]) => any
   onSelect?: (...args: any[]) => any
-  selectedItemUuid?: string
+  selectedItemUuid?: ArenaUuid
 }
 
 const CategoryList = (props: CategoryListProps) => {
@@ -77,6 +79,13 @@ const CategoryList = (props: CategoryListProps) => {
       header: 'extraProp.label_other',
       renderItem: ({ item: category }) =>
         Category.getItemExtraDefsArray(category).length > 0 ? <AppIcon name="check" /> : null,
+      width: '8rem',
+    },
+    // Item images
+    {
+      key: 'itemImages',
+      header: 'itemImages.listColumn',
+      renderItem: ({ item: category }) => (Category.hasItemImages(category) ? <AppIcon name="check" /> : null),
       width: '8rem',
     },
     // STRUCTURE (flat / hierarchical)

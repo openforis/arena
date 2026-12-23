@@ -2,6 +2,8 @@
  * What the suggestion cards do. Do it builds a scoped request that the chat of its area claims once and sends; the
  * suggestion is then put in progress (or removed) only when a turn was created. Dismiss hides the visible targets.
  */
+import type { ArenaUuid } from '@openforis/arena-core'
+
 import { uuidv4 } from '@core/uuid'
 import { type AiLog, logAiWarning } from '@webapp/ai/log/aiLog'
 import type { AssistantArea } from '@webapp/components/ai/Assistant/assistantAreas'
@@ -16,7 +18,7 @@ export type { SuggestionDefinitions }
 
 // where a request may be sent: the chat's user, survey, cycle and area
 export type SuggestionRequestScope = {
-  userUuid: string
+  userUuid: ArenaUuid
   surveyId: number | null
   cycle: string | null
   area: AssistantArea
@@ -78,7 +80,7 @@ export const buildSuggestionRequest = ({
   log = logAiWarning,
 }: {
   suggestion: AssistantSuggestion
-  userUuid: string
+  userUuid: ArenaUuid
   surveyId: number | null
   cycle: string | null
   describeContext: SuggestionDescribeContext
@@ -192,7 +194,7 @@ export const dismissSuggestion = ({
   definitions = SUGGESTION_DEFINITIONS,
 }: {
   suggestion: AssistantSuggestion
-  userUuid: string
+  userUuid: ArenaUuid
   store?: SuggestionStore
   definitions?: SuggestionDefinitions
 }): void => {

@@ -4,6 +4,8 @@ import { useCallback } from 'react'
 import classNames from 'classnames'
 import { Link } from 'react-router'
 
+import type { ArenaUuid } from '@openforis/arena-core'
+
 import * as NodeDef from '@core/survey/nodeDef'
 import * as Survey from '@core/survey/survey'
 import { analysisModules, appModuleUri } from '@webapp/app/appModules'
@@ -16,7 +18,7 @@ import { useI18n } from '@webapp/store/system'
 import { useChainEditable } from '@webapp/store/ui/chain'
 
 type AnalysisNodeDefProps = {
-  nodeDefUuid: string
+  nodeDefUuid: ArenaUuid
   dataCount?: number
 }
 

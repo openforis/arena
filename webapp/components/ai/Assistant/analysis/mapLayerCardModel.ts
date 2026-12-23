@@ -1,3 +1,5 @@
+import type { ArenaUuid } from '@openforis/arena-core'
+
 import * as NodeDef from '@core/survey/nodeDef'
 import * as Survey from '@core/survey/survey'
 import { isMapLayerDef, type ProposedMapLayer } from '@webapp/ai/tools/analysis/proposeMapLayer'
@@ -6,7 +8,7 @@ export type MapLayerCardModel = {
   status: 'ok' | 'missing' | 'noPermission'
   label: string | null
   explanation: string
-  uuid: string | null
+  uuid: ArenaUuid | null
   search: string | null
 }
 

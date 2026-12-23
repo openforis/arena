@@ -1,5 +1,7 @@
 import path from 'node:path'
 
+import type { ArenaUuid } from '@openforis/arena-core'
+
 import * as StringUtils from '@core/stringUtils'
 import * as Validation from '@core/validation/validation'
 import * as Validator from '@core/validation/validator'
@@ -22,7 +24,7 @@ export const getChainDirName = ({
 }: {
   chainName?: string | null
   chainLabel?: string | null
-  chainUuid: string
+  chainUuid: ArenaUuid
 }): string => {
   if (isNameValid(chainName)) return chainName
   const labelPart = StringUtils.normalizeName(typeof chainLabel === 'string' ? chainLabel : '')
@@ -69,7 +71,7 @@ export const getChainDirPath = ({
   surveyName: string
   chainName?: string | null
   chainLabel?: string | null
-  chainUuid: string
+  chainUuid: ArenaUuid
 }): string => {
   if (!StringUtils.isNotBlank(outputDir)) {
     throw new Error('ANALYSIS_OUTPUT_DIR environment variable not set')

@@ -1,4 +1,4 @@
-import type { ArenaRecord } from '@openforis/arena-core'
+import type { ArenaRecord, ArenaUuid } from '@openforis/arena-core'
 
 import SurveyForm from '@webapp/components/survey/SurveyForm'
 import { useI18n } from '@webapp/store/system'
@@ -11,9 +11,9 @@ type RecordProps = {
   editable?: boolean
   locked?: boolean
   noHeader?: boolean
-  pageNodeUuid?: string
+  pageNodeUuid?: ArenaUuid
   record?: ArenaRecord
-  recordUuid?: string
+  recordUuid?: ArenaUuid
 }
 
 const Record = (props: RecordProps) => {

@@ -1,8 +1,10 @@
+import type { ArenaUuid } from '@openforis/arena-core'
+
 import type TableChain from './table'
 
 export type GetSelectParams = {
   // uuid to filter by (passed as `chainUuid` query parameter)
-  chainUuid?: string | null
+  chainUuid?: ArenaUuid | null
   count?: boolean
   // include the R scripts
   includeScript?: boolean

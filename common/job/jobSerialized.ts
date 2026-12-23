@@ -1,4 +1,4 @@
-import type { ArenaJobSerialized } from '@openforis/arena-core'
+import type { ArenaJobSerialized, ArenaUuid } from '@openforis/arena-core'
 
 import * as A from '@core/arena'
 
@@ -36,7 +36,7 @@ export const keys = {
 }
 
 // ===== READ
-export const getUuid: JobGetter<string | undefined> = A.prop(keys.uuid)
+export const getUuid: JobGetter<ArenaUuid | undefined> = A.prop(keys.uuid)
 export const getType: JobGetter<string | undefined> = A.prop(keys.type)
 export const getInnerJobs: JobGetter<Job[]> = A.propOr([], keys.innerJobs)
 export const getCurrentInnerJobIndex: JobGetter<number> = A.propOr(-1, keys.currentInnerJobIndex)

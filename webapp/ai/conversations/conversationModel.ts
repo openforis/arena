@@ -1,3 +1,5 @@
+import type { ArenaUuid } from '@openforis/arena-core'
+
 import { uuidv4 } from '@core/uuid'
 import type { AiToolArea } from '@webapp/ai/tools/types'
 
@@ -26,7 +28,7 @@ export const createConversation = ({
   now = new Date(),
   idFactory = uuidv4,
 }: {
-  userUuid: string
+  userUuid: ArenaUuid
   surveyId: number | null
   area: AiToolArea
   now?: Date

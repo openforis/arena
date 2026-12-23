@@ -1,5 +1,7 @@
 import { useCallback, useMemo } from 'react'
 
+import type { ArenaUuid } from '@openforis/arena-core'
+
 import { Dropdown } from '@webapp/components/form'
 import { useI18n } from '@webapp/store/system'
 
@@ -7,8 +9,8 @@ import type { DashboardMapOwner } from './useDashboardMapOwners'
 
 type DashboardMapOwnerFilterProps = {
   owners: DashboardMapOwner[]
-  selectedOwnerUuid: string | null
-  onOwnerSelect: (ownerUuid: string | null) => void
+  selectedOwnerUuid: ArenaUuid | null
+  onOwnerSelect: (ownerUuid: ArenaUuid | null) => void
 }
 
 /**

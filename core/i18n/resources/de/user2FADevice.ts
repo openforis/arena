@@ -20,8 +20,11 @@ Die Codes werden nur jetzt angezeigt. Stellen Sie daher sicher, dass Sie sie **j
 $t(user2FADevice:backupCodesRegenerated.message)`,
   },
   deletion: {
+    code: 'Authenticator-Code oder Backup-Code',
+    codeInfo: 'Erforderlich, um ein Gerät zu löschen, solange die Zwei-Faktor-Authentifizierung aktiv ist',
     confirm: 'Möchten Sie das Gerät "{{deviceName}}" wirklich löschen?',
     error: 'Fehler beim Löschen des Geräts: {{message}}',
+    invalidCode: 'Ungültiger Code',
     successful: 'Gerät erfolgreich gelöscht',
   },
   deviceName: 'Gerätename',

@@ -1,4 +1,4 @@
-import type { ArenaAnyNodeDef, ArenaSurvey, ArenaValidation } from '@openforis/arena-core'
+import type { ArenaAnyNodeDef, ArenaSurvey, ArenaUuid, ArenaValidation } from '@openforis/arena-core'
 
 import * as A from '@core/arena'
 import * as NodeKeys from '@core/record/nodeKeys'
@@ -88,7 +88,7 @@ export const getPath =
     return NodeKeys.getKeysHierarchyPath({ survey, lang, includeRootKeys: true, labelType })(keys)
   }
 
-export const getNodeContextUuid: ItemGetter<string> = A.ifElse(
+export const getNodeContextUuid: ItemGetter<ArenaUuid> = A.ifElse(
   isValidationCount,
   getNodeUuid, // Node has a validation count, the context will be the node itself (an entity)
   A.pipe(
@@ -99,7 +99,7 @@ export const getNodeContextUuid: ItemGetter<string> = A.ifElse(
   )
 )
 
-export const getNodeDefContextUuid: ItemGetter<string> = A.ifElse(
+export const getNodeDefContextUuid: ItemGetter<ArenaUuid> = A.ifElse(
   isValidationCount,
   getValidationCountChildDefUuid,
   getNodeDefUuid

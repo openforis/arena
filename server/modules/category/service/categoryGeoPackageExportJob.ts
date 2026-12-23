@@ -2,7 +2,7 @@ import type { GeoPackage } from '@ngageoint/geopackage'
 import { FeatureColumn, GeometryColumns, GeometryType, GeoPackageAPI, GeoPackageDataType } from '@ngageoint/geopackage'
 import type { Readable } from 'node:stream'
 
-import type { ArenaCategory, ArenaJobContext } from '@openforis/arena-core'
+import type { ArenaCategory, ArenaJobContext, ArenaUuid } from '@openforis/arena-core'
 
 import { FileFormats, getExtensionByFileFormat } from '@core/fileFormats'
 import * as ProcessUtils from '@core/processUtils'
@@ -31,7 +31,7 @@ const sanitizeTableName = (name: string): string => (name || 'category').replace
  * and counted in the job result (skippedItems) instead of making the whole export fail.
  */
 interface CategoryGeoPackageExportJobContext extends ArenaJobContext {
-  categoryUuid: string
+  categoryUuid: ArenaUuid
   draft?: boolean
   tempFileName?: string
 }

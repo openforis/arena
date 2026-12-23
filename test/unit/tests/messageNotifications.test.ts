@@ -1,12 +1,13 @@
-import type { ArenaMessage, ArenaUser } from '@openforis/arena-core'
+import type { ArenaMessage, ArenaUser, ArenaUuid } from '@openforis/arena-core'
 
 import * as MessageNotificationsSeen from '@core/message/messageNotificationsSeen'
 import * as User from '@core/user/user'
 import { helpModules } from '@webapp/app/appModules'
 import * as SideBarModule from '@webapp/layouts/AppLayout/SideBar/Modules/utils'
 
-const message = (uuid: string) => ({ uuid }) as ArenaMessage
-const userWithSeen = (uuids: string[]) => ({ prefs: { messageNotificationsSeenUuids: uuids } }) as unknown as ArenaUser
+const message = (uuid: ArenaUuid) => ({ uuid }) as ArenaMessage
+const userWithSeen = (uuids: ArenaUuid[]) =>
+  ({ prefs: { messageNotificationsSeenUuids: uuids } }) as unknown as ArenaUser
 
 describe('Message notifications: seen messages', () => {
   // the key is persisted in the user prefs (JSONB): renaming it would show the dismissed messages again

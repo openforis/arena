@@ -1,4 +1,10 @@
-import type { ArenaAnyNodeDef, ArenaNodeDefEntity, ArenaNodeDefMap, NodeDefType } from '@openforis/arena-core'
+import type {
+  ArenaAnyNodeDef,
+  ArenaNodeDefEntity,
+  ArenaNodeDefMap,
+  ArenaUuid,
+  NodeDefType,
+} from '@openforis/arena-core'
 
 import * as A from '@core/arena'
 import * as StringUtils from '@core/stringUtils'
@@ -54,7 +60,7 @@ const _extractTextProps = (collectNodeDef: CollectSurvey.CollectNodeDef) =>
     : {}
 
 // info (uuid and Collect field) of the node defs created for every Collect node def path
-type NodeDefsInfoByCollectPath = { [collectNodeDefPath: string]: { uuid: string; field?: string }[] }
+type NodeDefsInfoByCollectPath = { [collectNodeDefPath: string]: { uuid: ArenaUuid; field?: string }[] }
 
 const _updateVisibilityLayoutProps = ({
   collectNodeDef,
@@ -84,7 +90,7 @@ const _addNodeDefInfoToCache = ({
 }: {
   nodeDefsInfoByCollectPath: NodeDefsInfoByCollectPath
   collectNodeDefPath: string
-  nodeDefUuid: string
+  nodeDefUuid: ArenaUuid
   field: string | null
 }) => {
   let nodeDefsInfo = nodeDefsInfoByCollectPath[collectNodeDefPath]

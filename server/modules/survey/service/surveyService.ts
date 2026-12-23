@@ -5,6 +5,7 @@ import {
   type ArenaSurveyDocImage,
   type ArenaSurveyFile,
   type ArenaUser,
+  ArenaUuid,
   NodeDefExpressionEvaluator,
   SurveyDocImages,
   SurveyDocPlace,
@@ -84,8 +85,6 @@ export const startPublishJob = async ({
     }
   }
 
-  RecordsUpdateThreadService.clearSurveyDataFromThread({ surveyId })
-
   const job = new SurveyPublishJob({ user, surveyId, cleanupRecords, updateRecordValues, skipDataUpdate })
 
   JobManager.enqueueJob(job)
@@ -94,8 +93,6 @@ export const startPublishJob = async ({
 }
 
 export const startUnpublishJob = (user: ArenaUser, surveyId: number) => {
-  RecordsUpdateThreadService.clearSurveyDataFromThread({ surveyId })
-
   const job = new SurveyUnpublishJob({ user, surveyId })
 
   JobManager.enqueueJob(job)
@@ -104,8 +101,6 @@ export const startUnpublishJob = (user: ArenaUser, surveyId: number) => {
 }
 
 export const startDeleteActivityLogJob = (user: ArenaUser, surveyId: number) => {
-  RecordsUpdateThreadService.clearSurveyDataFromThread({ surveyId })
-
   const job = new SurveyActivityLogClearJob({ user, surveyId })
 
   JobManager.enqueueJob(job)
@@ -332,7 +327,7 @@ const exportSurveyDocument = async ({
     cycle,
     lang: langToUse,
     i18n,
-    fileProvider: async (fileUuid: string) => {
+    fileProvider: async (fileUuid: ArenaUuid) => {
       const fileSummary = await SurveyFileService.fetchFileSummaryByUuid(surveyId, fileUuid)
       return SurveyFileService.fetchFileContentAsBuffer({ surveyId, fileSummary })
     },
@@ -484,7 +479,7 @@ const isRecordFile = (summary: ArenaSurveyFile): boolean =>
  * @returns {Promise<{summary: object, contentStream: object}>} The file summary and its content stream.
  * @throws {SystemError} 404 fileNotFound when the file does not exist or is a record attachment.
  */
-export const fetchSurveyFile = async ({ surveyId, fileUuid }: { surveyId: number; fileUuid: string }) => {
+export const fetchSurveyFile = async ({ surveyId, fileUuid }: { surveyId: number; fileUuid: ArenaUuid }) => {
   const fileSummary = await SurveyFileService.fetchFileSummaryByUuid(surveyId, fileUuid)
   const summary = fileSummary && !isRecordFile(fileSummary) ? fileSummary : null
   const contentStream = summary

@@ -1,5 +1,7 @@
 import { z } from 'zod'
 
+import type { ArenaUuid } from '@openforis/arena-core'
+
 import * as NodeDef from '@core/survey/nodeDef'
 import {
   expandMessageTypeFilterCategoriesToKeys,
@@ -54,7 +56,7 @@ const common: Pick<AiTool, 'area' | 'dataClass' | 'requires'> = {
  * @param {string[]} [params.attributes] - Attribute names.
  * @returns {string[]} The UUIDs (empty: all attributes).
  */
-const resolveAttributeDefUuids = ({ survey, attributes = [] }: { survey: any; attributes?: string[] }): string[] => {
+const resolveAttributeDefUuids = ({ survey, attributes = [] }: { survey: any; attributes?: string[] }): ArenaUuid[] => {
   const { nodeDefs, unknownNames } = resolveAttributeDefs({ survey, names: attributes })
   if (unknownNames.length > 0) {
     throw new AiToolFailure(

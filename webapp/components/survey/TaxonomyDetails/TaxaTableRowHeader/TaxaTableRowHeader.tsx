@@ -1,3 +1,5 @@
+import type { ArenaUuid } from '@openforis/arena-core'
+
 import { ExtraPropDef } from '@core/survey/extraPropDef'
 import { LabelWithTooltip } from '@webapp/components/form/LabelWithTooltip'
 import { useI18n } from '@webapp/store/system'
@@ -5,7 +7,7 @@ import { getVernacularLanguageLabel } from '../vernacularLanguageLabel'
 
 type TaxaTableRowHeaderProps = {
   extraPropsDefsArray: any[]
-  taxonomyUuid: string
+  taxonomyUuid: ArenaUuid
   vernacularLanguageCodes: any[]
 }
 

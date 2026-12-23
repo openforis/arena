@@ -49,5 +49,5 @@ BEGIN
 END
 $$;
 
--- surveys stamped 3.1.4 are migrated again (step 3.1.4) by the next upgrade
-UPDATE survey SET app_version = '3.1.3' WHERE app_version = '3.1.4';
+-- surveys stamped with the phase B release (data migration step 3.1.5) are migrated again by the next upgrade
+UPDATE survey SET app_version = '3.1.4' WHERE string_to_array(app_version, '.')::int[] >= '{3,1,5}';

@@ -1,7 +1,9 @@
+import type { ArenaUuid } from '@openforis/arena-core'
+
 export const UsersBackupFile = {
   info: 'info.json',
   users: 'users.json',
-  profilePicture: ({ userUuid }: { userUuid: string }) => `profilePictures/${userUuid}`,
+  profilePicture: ({ userUuid }: { userUuid: ArenaUuid }) => `profilePictures/${userUuid}`,
 }
 
 // identifies the content of the zip file
@@ -33,7 +35,7 @@ export type UsersBackupUserGroup = {
 }
 
 export type UsersBackupUser = {
-  uuid: string
+  uuid: ArenaUuid
   email: string
   name?: string | null
   status: string
@@ -53,7 +55,7 @@ export type UsersBackupInfo = {
   dateExported: string
   // email identifies the user across servers (uuids can differ)
   exportedByUserEmail: string
-  exportedByUserUuid: string
+  exportedByUserUuid: ArenaUuid
   includePasswords: boolean
   usersCount: number
 }

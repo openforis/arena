@@ -4,6 +4,7 @@ import {
   type ArenaRecordNode,
   type ArenaSurvey,
   type ArenaUser,
+  ArenaUuid,
   type ArenaValidation,
   RecordValidator,
 } from '@openforis/arena-core'
@@ -21,7 +22,7 @@ import * as RecordRepository from '../../repository/recordRepository'
 
 import * as RecordUniquenessValidator from './recordUniquenessValidator'
 
-type NodesByUuid = { [nodeUuid: string]: ArenaRecordNode }
+type NodesByUuid = { [nodeUuid: ArenaUuid]: ArenaRecordNode }
 
 export const persistValidation = ({ survey, record }: { survey: ArenaSurvey; record: ArenaRecord }, tx: DbClient) =>
   RecordRepository.updateValidation(Survey.getId(survey), Record.getUuid(record), Record.getValidation(record), tx)
@@ -176,7 +177,7 @@ export const validateRecordsUniquenessAndPersistValidation = async (
     cycle: string
     nodeDefsUnique: ArenaAnyNodeDef[]
     nodesUnique: ArenaRecordNode[]
-    recordUuidsExcluded: string[]
+    recordUuidsExcluded: ArenaUuid[]
     errorKey: string
   },
   t: DbClient
@@ -225,7 +226,7 @@ export const validateRecordUniqueNodesUniquenessAndPersistValidation = (
     record,
     nodeDefUniqueUuid,
     excludeRecordFromCount = false,
-  }: { survey: ArenaSurvey; record: ArenaRecord; nodeDefUniqueUuid: string; excludeRecordFromCount?: boolean },
+  }: { survey: ArenaSurvey; record: ArenaRecord; nodeDefUniqueUuid: ArenaUuid; excludeRecordFromCount?: boolean },
   t: DbClient
 ) => {
   const rootNode = Record.getRootNode(record)

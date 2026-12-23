@@ -1,7 +1,9 @@
+import type { ArenaUuid } from '@openforis/arena-core'
+
 import * as SurveyFile from '@core/survey/surveyFile'
 import { SurveyMobilePackage } from '@core/survey/surveyMobilePackage'
 
-const layer = (uuid: string, deleted = false) => ({
+const layer = (uuid: ArenaUuid, deleted = false) => ({
   uuid,
   props: { name: `${uuid}.geojson`, size: 10, type: SurveyFile.SurveyFileType.preloadedMapLayer, deleted },
 })

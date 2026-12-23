@@ -3,12 +3,20 @@
  */
 import { z } from 'zod'
 
+import type { ArenaUuid } from '@openforis/arena-core'
+
 import SystemError, { StatusCodes } from '@core/systemError'
 import type { AiGenerateText } from '../llm'
 import { safeParseJsonResponse } from '../parsing'
 import { buildDataDictionaryPrompt } from '../prompts/dataDictionary'
 
-export type AiDataDictionaryNodeDef = { uuid: string; name: string; label?: string; type: string; parentPath?: string }
+export type AiDataDictionaryNodeDef = {
+  uuid: ArenaUuid
+  name: string
+  label?: string
+  type: string
+  parentPath?: string
+}
 
 const DescriptionsSchema = z.object({
   descriptions: z.array(z.object({ id: z.string(), description: z.string() })),
@@ -34,7 +42,7 @@ export const generateDataDictionaryDescriptions = async ({
   nodeDefs: AiDataDictionaryNodeDef[]
   language?: string
   signal?: AbortSignal
-}): Promise<{ descriptions: { uuid: string; description: string }[] }> => {
+}): Promise<{ descriptions: { uuid: ArenaUuid; description: string }[] }> => {
   // short ids keep the prompt and the answer small; the answer is mapped back to the uuids
   const shortNodeDefs = nodeDefs.map((nodeDef, index) => ({ ...nodeDef, id: String(index + 1) }))
   const { system, prompt } = buildDataDictionaryPrompt({ surveyName, nodeDefs: shortNodeDefs, language })

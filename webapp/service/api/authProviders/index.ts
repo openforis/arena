@@ -1,5 +1,7 @@
 import axios from 'axios'
 
+import type { ArenaUuid } from '@openforis/arena-core'
+
 const adminPath = '/api/admin/auth-providers'
 
 // ===== login page (public)
@@ -11,7 +13,7 @@ export const fetchLoginProviders = async () => {
 /**
  * Start URL of a sign-in with an external provider (a full page navigation, not an API call).
  * @param {object} params - The parameters.
- * @param {Record<string, string>} [params.query] - Query params (invitation, name, ticket, returnTo).
+ * @param {Record<string, string>} [params.query] - Query params (invitation, name, mode, returnTo).
  */
 export const getExternalLoginStartUrl = ({
   providerId,
@@ -34,9 +36,18 @@ export const submitExternalLoginTwoFactorToken = async ({ twoFactorToken, appInf
 }
 
 // ===== link and test (logged-in user)
-export const fetchExternalLoginTicket = async ({ providerId, mode }: { providerId: string; mode: 'link' | 'test' }) => {
+/**
+ * Requests the ticket of a link or test sign-in: the server sets it in a cookie and returns the mode to start the flow with.
+ */
+export const fetchExternalLoginTicket = async ({
+  providerId,
+  mode,
+}: {
+  providerId: string
+  mode: 'link' | 'test'
+}): Promise<string> => {
   const { data } = await axios.post(`/auth/oidc/${encodeURIComponent(providerId)}/ticket`, { mode })
-  return data.ticket
+  return data.mode
 }
 
 export const fetchTestSignInResult = async () => {
@@ -45,7 +56,7 @@ export const fetchTestSignInResult = async () => {
 }
 
 // ===== sign-in methods of a user
-export const fetchUserSignInMethods = async ({ userUuid }: { userUuid: string }) => {
+export const fetchUserSignInMethods = async ({ userUuid }: { userUuid: ArenaUuid }) => {
   const { data } = await axios.get(`/api/user/${userUuid}/sign-in-methods`)
   return data
 }
@@ -55,7 +66,7 @@ export const unlinkUserIdentity = async ({
   identityId,
   allowLastMethod = false,
 }: {
-  userUuid: string
+  userUuid: ArenaUuid
   identityId: string
   allowLastMethod?: boolean
 }) => {

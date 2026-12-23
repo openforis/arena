@@ -1,3 +1,5 @@
+import type { ArenaUuid } from '@openforis/arena-core'
+
 import * as NodeDef from '@core/survey/nodeDef'
 import * as Survey from '@core/survey/survey'
 
@@ -20,8 +22,8 @@ export interface ApplicabilityContext {
   sourceIndex: NodeDefsIndex
   targetIndex: NodeDefsIndex
   matches: NodeDefMatches
-  categoryDiffBySourceUuid: Record<string, SurveyCompareCategoryDiff>
-  taxonomyDiffBySourceUuid: Record<string, SurveyCompareTaxonomyDiff>
+  categoryDiffBySourceUuid: Record<ArenaUuid, SurveyCompareCategoryDiff>
+  taxonomyDiffBySourceUuid: Record<ArenaUuid, SurveyCompareTaxonomyDiff>
   targetTemplate: boolean
   targetCycleKeys: string[]
   /** Id of the survey info change adding the missing cycles (if any). */
@@ -161,7 +163,7 @@ const checkChanged = ({ check, context, diff }) => {
   checkReferences({ check, context, sourceNodeDef })
 }
 
-const getTargetDependentUuids = ({ context, targetUuid }): string[] => {
+const getTargetDependentUuids = ({ context, targetUuid }): ArenaUuid[] => {
   try {
     return Survey.getNodeDefDependentsUuids(targetUuid)(context.targetSurvey)
   } catch {
@@ -226,7 +228,7 @@ const checkNodeDefDiff = ({
 const addExpressionDependencies = ({ context, diffsById }) => {
   for (const diff of Object.values(diffsById) as SurveyCompareNodeDefDiff[]) {
     if (diff.status !== SurveyCompareStatus.added) continue
-    let dependentUuids: string[] = []
+    let dependentUuids: ArenaUuid[] = []
     try {
       dependentUuids = Survey.getNodeDefDependentsUuids(diff.sourceUuid)(context.sourceSurvey)
     } catch {

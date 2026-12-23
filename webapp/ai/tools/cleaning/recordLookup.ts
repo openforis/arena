@@ -1,3 +1,5 @@
+import type { ArenaUuid } from '@openforis/arena-core'
+
 import * as NodeDefTable from '@common/surveyRdb/nodeDefTable'
 import * as NodeDef from '@core/survey/nodeDef'
 import * as Survey from '@core/survey/survey'
@@ -113,5 +115,5 @@ export const findRecordUuidByKeys = async ({
     )
   }
   if (matching.length === 0) throw new AiToolFailure('recordNotFound', 'No record of the current cycle has these keys.')
-  return { recordUuid: matching[0].uuid as string }
+  return { recordUuid: matching[0].uuid as ArenaUuid }
 }

@@ -1,5 +1,7 @@
 import { IDBFactory } from 'fake-indexeddb'
 
+import type { ArenaUuid } from '@openforis/arena-core'
+
 import { createConversation } from '@webapp/ai/conversations/conversationModel'
 import { type ConversationStore, openConversationStore } from '@webapp/ai/conversations/conversationStore'
 import { createOpenConversations, type OpenConversationsStorage } from '@webapp/ai/conversations/openConversations'
@@ -10,7 +12,7 @@ import type { AssistantSuggestion } from '@webapp/ai/suggestions/types'
 const noLog = () => undefined
 
 let counter = 0
-const conversation = ({ userUuid, surveyId }: { userUuid: string; surveyId: number | null }) => {
+const conversation = ({ userUuid, surveyId }: { userUuid: ArenaUuid; surveyId: number | null }) => {
   counter += 1
   return createConversation({ userUuid, surveyId, area: 'design', idFactory: () => `c${counter}` })
 }

@@ -1,3 +1,5 @@
+import type { ArenaUuid } from '@openforis/arena-core'
+
 export type FetchImpl = (url: string, options?: RequestInit) => Promise<Response>
 export type SleepImpl = (ms: number) => Promise<void>
 
@@ -10,7 +12,7 @@ export const LOGIN_RATE_LIMIT_DEFAULT_RETRY_MS = 2000
 export const LOGIN_RATE_LIMIT_MAX_RETRY_MS = 30000
 
 export interface Job {
-  uuid: string
+  uuid: ArenaUuid
   status: string
   surveyId?: number | null
   errors?: unknown
@@ -182,7 +184,7 @@ export const getJobStatus = async ({
 }: {
   baseUrl: string
   authToken: string
-  jobUuid: string
+  jobUuid: ArenaUuid
   fetchImpl?: FetchImpl
 }): Promise<Job | null> => {
   const response = await fetchImpl(`${baseUrl}/api/jobs/${jobUuid}`, {
@@ -321,7 +323,7 @@ export const deleteUser = async ({
 }: {
   baseUrl: string
   authToken: string
-  userUuid: string
+  userUuid: ArenaUuid
   fetchImpl?: FetchImpl
 }): Promise<void> => {
   const response = await fetchImpl(`${baseUrl}/api/user/${userUuid}`, {

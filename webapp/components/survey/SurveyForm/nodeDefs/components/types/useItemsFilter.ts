@@ -1,11 +1,11 @@
-import { useState } from 'react'
+import { useEffect, useState } from 'react'
 import { useSelector } from 'react-redux'
 
 import { Objects, RecordExpressionEvaluator } from '@openforis/arena-core'
 
 import * as NodeDef from '@core/survey/nodeDef'
 import * as Survey from '@core/survey/survey'
-import { SurveyState } from '@webapp/store/survey'
+import { useSurvey } from '@webapp/store/survey'
 import { RecordState } from '@webapp/store/ui/record'
 import { useUser } from '@webapp/store/user'
 
@@ -33,30 +33,32 @@ const filterItems = async ({
 
 export const useItemsFilter = ({ nodeDef, parentNode, items, alwaysIncludeItemFunction = null }) => {
   const user = useUser()
+  const survey = useSurvey()
   const [itemsFiltered, setItemsFiltered] = useState([])
 
-  return useSelector((state) => {
-    const itemsFilter = NodeDef.getItemsFilter(nodeDef)
+  const itemsFilter = NodeDef.getItemsFilter(nodeDef)
+  const filterNeeded = Array.isArray(items) && items.length > 0 && !Objects.isEmpty(itemsFilter)
+  // subscribe to the record changes only when the items depend on it
+  const record = useSelector((state) => (filterNeeded ? RecordState.getRecord(state) : null))
 
-    if (!Array.isArray(items) || items.length === 0 || Objects.isEmpty(itemsFilter)) return items
+  useEffect(() => {
+    if (!filterNeeded) return undefined
 
-    const survey = SurveyState.getSurvey(state)
-
-    const record = RecordState.getRecord(state)
-
-    void filterItems({
-      user,
-      survey,
-      record,
-      parentNode,
-      items,
-      alwaysIncludeItemFunction,
-      itemsFilter,
-    }).then((_itemsFiltered) => {
-      if (!Objects.isEqual(itemsFiltered, _itemsFiltered)) {
-        setItemsFiltered(_itemsFiltered)
+    // the result of an outdated evaluation is ignored
+    let canceled = false
+    void filterItems({ user, survey, record, parentNode, items, alwaysIncludeItemFunction, itemsFilter }).then(
+      (itemsFilteredNext) => {
+        if (!canceled) {
+          setItemsFiltered((itemsFilteredPrev) =>
+            Objects.isEqual(itemsFilteredPrev, itemsFilteredNext) ? itemsFilteredPrev : itemsFilteredNext
+          )
+        }
       }
-    })
-    return itemsFiltered
-  }, Objects.isEqual)
+    )
+    return () => {
+      canceled = true
+    }
+  }, [alwaysIncludeItemFunction, filterNeeded, items, itemsFilter, parentNode, record, survey, user])
+
+  return filterNeeded ? itemsFiltered : items
 }

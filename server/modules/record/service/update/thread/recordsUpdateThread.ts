@@ -1,4 +1,12 @@
-import { type ArenaRecord, type ArenaSurvey, Objects, Queue, Records, SystemError } from '@openforis/arena-core'
+import {
+  type ArenaRecord,
+  type ArenaSurvey,
+  ArenaUuid,
+  Objects,
+  Queue,
+  Records,
+  SystemError,
+} from '@openforis/arena-core'
 import { WebSocketEvent } from '@openforis/arena-server'
 
 import { WebSocketEvents } from '@common/webSocket/webSocketEvents'
@@ -38,7 +46,7 @@ const isClearNonApplicableValuesConfirmationNeeded = ({
   survey: ArenaSurvey
 }) => isClearNonApplicableValuesEnabled(survey) && !msg.clearNonApplicableValuesConfirmed && Boolean(msg.socketId)
 
-const getNodeAndDescendants = ({ record, nodeUuid }: { record: ArenaRecord; nodeUuid: string }) => {
+const getNodeAndDescendants = ({ record, nodeUuid }: { record: ArenaRecord; nodeUuid: ArenaUuid }) => {
   const node = Record.getNodeByUuid(nodeUuid)(record)
   if (!node) return []
   return Record.getNodesArray(record).filter(
@@ -57,7 +65,7 @@ const pgErrorCodeLockNotAvailable = '55P03'
 // Serializes record mutations across dynos: acquires a transaction-scoped Postgres advisory
 // lock keyed by recordUuid, runs fn with that transaction's client, and lets the lock be
 // auto-released on commit/rollback.
-const acquireRecordLockAndRun = <T>({ recordUuid, fn }: { recordUuid: string; fn: (t: DbClient) => Promise<T> }) =>
+const acquireRecordLockAndRun = <T>({ recordUuid, fn }: { recordUuid: ArenaUuid; fn: (t: DbClient) => Promise<T> }) =>
   db.tx(async (t) => {
     await t.none('SET LOCAL lock_timeout = $1', [`${recordLockTimeoutMs}ms`])
     try {
@@ -165,29 +173,37 @@ export class RecordsUpdateThread extends Thread {
       try {
         await this.processMessage(msg)
       } catch (error) {
-        // SystemError is an expected error type, e.g. when there's a problem with expressions.
-        // Unexpected error: Crash and burn
-        if (!(error instanceof SystemError)) throw error
-        const recordUuid = msg.recordUuid ?? msg.node?.recordUuid
-        const { key, params } = error
-        const nestedError = params.error
-        if (nestedError && nestedError instanceof SystemError) {
-          params.error = { key: nestedError.key, params: nestedError.params }
-        }
-        // no return: the queue goes on, a message behind this one must not wait for the next enqueue
-        this.postMessage({
-          type: WebSocketEvent.applicationError,
-          content: {
-            key,
-            params,
-            recordUuid,
-          },
-        })
+        // no rethrow: the queue goes on, a message behind this one must not wait for the next enqueue
+        this.postProcessingError({ msg, error })
       } finally {
         this.processing = false
       }
       await this.processNext()
     }
+  }
+
+  postProcessingError({ msg, error }) {
+    if (!(error instanceof SystemError)) {
+      // unexpected error: notified as Thread.messageHandler does
+      Logger.error(`Error processing message ${msg.type}: ${error}`, error?.stack)
+      this.postMessage({ type: Thread.messageTypes.error, user: msg.user, error: String(error) })
+      return
+    }
+    // SystemError is an expected error type, e.g. when there's a problem with expressions
+    const recordUuid = msg.recordUuid ?? msg.node?.recordUuid
+    const { key, params } = error
+    const nestedError = params.error
+    if (nestedError && nestedError instanceof SystemError) {
+      params.error = { key: nestedError.key, params: nestedError.params }
+    }
+    this.postMessage({
+      type: WebSocketEvent.applicationError,
+      content: {
+        key,
+        params,
+        recordUuid,
+      },
+    })
   }
 
   getSurveyDataKey(msg) {
@@ -477,10 +493,13 @@ export class RecordsUpdateThread extends Thread {
     })
   }
 
-  async processRecordClearMsg(msg) {
+  processRecordClearMsg(msg) {
     const { recordUuid } = msg
 
-    const { recordsCache } = await this.getOrFetchSurveyData(msg)
+    // survey not cached: nothing to clear (don't fetch it, every dyno gets this message for every record)
+    const recordsCache = this.surveysDataCache.get(this.getSurveyDataKey(msg))?.recordsCache
+    if (!recordsCache) return
+
     recordsCache.delete(recordUuid)
 
     if (recordsCache.isEmpty()) {

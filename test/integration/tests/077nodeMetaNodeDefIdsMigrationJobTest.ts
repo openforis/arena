@@ -1,3 +1,5 @@
+import type { ArenaUuid } from '@openforis/arena-core'
+
 import { Schemata } from '@common/model/db'
 import * as A from '@core/arena'
 import * as Node from '@core/record/node'
@@ -21,22 +23,22 @@ describe('Node meta dictionaries by node def id: survey data migration job', () 
   let surveyId: number
   let schema: string
   const records = []
-  const defUuidByName: Record<string, string> = {}
+  const defUuidByName: Record<string, ArenaUuid> = {}
   const defIdByName: Record<string, string> = {}
 
   const getNodes = (record, name: string) => Record.getNodesByDefUuid(defUuidByName[name])(record)
 
-  const setStoredMeta = (nodeUuid: string, meta: object) =>
+  const setStoredMeta = (nodeUuid: ArenaUuid, meta: object) =>
     db.none(`UPDATE ${schema}.node SET meta = $1::jsonb WHERE uuid = $2`, [meta, nodeUuid])
 
-  const fetchStoredMetaByUuid = async (): Promise<Record<string, object>> =>
+  const fetchStoredMetaByUuid = async (): Promise<Record<ArenaUuid, object>> =>
     Object.fromEntries(await db.map(`SELECT uuid, meta FROM ${schema}.node`, [], (row) => [row.uuid, row.meta]))
 
   const fetchNodeTableFileNode = () =>
     db.one(`SELECT pg_relation_filenode($1::regclass)::text AS filenode`, [`${schema}.node`], A.prop('filenode'))
 
   // meta of a node read back through the record, without the hierarchy (rebuilt when reading the nodes)
-  const fetchNodeMeta = async (recordUuid: string, nodeUuid: string) => {
+  const fetchNodeMeta = async (recordUuid: ArenaUuid, nodeUuid: ArenaUuid) => {
     const record = await RecordManager.fetchRecordAndNodesByUuid({ surveyId, recordUuid })
     return A.dissoc(Node.metaKeys.hierarchy, Node.getMeta(Record.getNodeByUuid(nodeUuid)(record)))
   }

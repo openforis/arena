@@ -1,4 +1,4 @@
-import { UUIDs } from '@openforis/arena-core'
+import { ArenaUuid, UUIDs } from '@openforis/arena-core'
 
 import * as A from '@core/arena'
 
@@ -23,7 +23,7 @@ export interface ExtraPropDefItem {
   dataType?: ExtraPropDataType
   index?: number
   locked?: boolean
-  uuid?: string
+  uuid?: ArenaUuid
   name?: string
 }
 

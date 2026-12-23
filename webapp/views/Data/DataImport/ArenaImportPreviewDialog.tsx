@@ -2,6 +2,8 @@ import './ArenaImportPreviewDialog.scss'
 
 import { useMemo, useState } from 'react'
 
+import type { ArenaUuid } from '@openforis/arena-core'
+
 import { RecordImportAction } from '@common/dataImport'
 import * as DateUtils from '@core/dateUtils'
 import * as NodeDef from '@core/survey/nodeDef'
@@ -12,10 +14,10 @@ import { useNodeDefRootKeys, useSurveyCycleKeys, useSurveyPreferredLang } from '
 import { useI18n } from '@webapp/store/system'
 
 type PreviewItem = {
-  recordUuid: string
+  recordUuid: ArenaUuid
   cycle: string
-  keyValues: { [nodeDefUuid: string]: any }
-  existingRecordUuid: string | null
+  keyValues: { [nodeDefUuid: ArenaUuid]: any }
+  existingRecordUuid: ArenaUuid | null
   action: string
   dateModified: string | null
   existingDateModified: string | null
@@ -24,7 +26,7 @@ type PreviewItem = {
 type Props = {
   items: PreviewItem[]
   onCancel: () => void
-  onConfirm: (selectedRecordsUuids: string[]) => void
+  onConfirm: (selectedRecordsUuids: ArenaUuid[]) => void
 }
 
 const formatDate = (date: string | null) => (date ? DateUtils.formatDateTimeDisplay(date) : '')

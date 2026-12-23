@@ -9,6 +9,7 @@ import {
   type ArenaSurvey,
   type ArenaSurveyDocImage,
   type ArenaUser,
+  ArenaUuid,
   Authorizer,
   Objects,
   RecordExpressionEvaluator,
@@ -79,7 +80,7 @@ const Logger = Log.getLogger('RecordService')
 // It is DB-backed (socket_id is NOT NULL and a FK to connected_socket), so a missing socket id
 // (e.g. a request sent while the client WebSocket is reconnecting) or an already-disconnected one
 // would otherwise throw where the previous in-memory implementation silently tolerated it.
-const _assocSocketBestEffort = async ({ recordUuid, socketId }: { recordUuid: string; socketId: string }) => {
+const _assocSocketBestEffort = async ({ recordUuid, socketId }: { recordUuid: ArenaUuid; socketId: string }) => {
   if (!socketId) return
   try {
     await RecordsUpdateThreadService.assocSocket({ recordUuid, socketId })
@@ -88,7 +89,7 @@ const _assocSocketBestEffort = async ({ recordUuid, socketId }: { recordUuid: st
   }
 }
 
-const _dissocSocketBestEffort = async ({ recordUuid, socketId }: { recordUuid: string; socketId: string }) => {
+const _dissocSocketBestEffort = async ({ recordUuid, socketId }: { recordUuid: ArenaUuid; socketId: string }) => {
   if (!socketId) return
   try {
     await RecordsUpdateThreadService.dissocSocket({ recordUuid, socketId })
@@ -118,7 +119,12 @@ export const createRecord = ({
 }) => {
   Logger.debug('creating record: ', recordToCreate)
 
-  return RecordManager.insertRecord(user, surveyId, recordToCreate)
+  // only uuid, cycle and preview come from the client: owner, step, dates and merge state are the server's
+  const record = {
+    ...Record.newRecord(user, Record.getCycle(recordToCreate), Record.isPreview(recordToCreate)),
+    [Record.keys.uuid]: Record.getUuid(recordToCreate),
+  }
+  return RecordManager.insertRecord(user, surveyId, record)
 }
 
 export const createRecordFromSamplingPointDataItem = async ({
@@ -130,7 +136,7 @@ export const createRecordFromSamplingPointDataItem = async ({
   user: ArenaUser
   surveyId: number
   cycle: string
-  itemUuid: string
+  itemUuid: ArenaUuid
 }) => {
   const survey = await SurveyManager.fetchSurveyAndNodeDefsAndRefDataBySurveyId({ surveyId, advanced: true })
   return RecordManager.createRecordFromSamplingPointDataItem({
@@ -153,7 +159,7 @@ export const fetchFileUuidsByRecordUuid = async ({
   recordUuids,
 }: {
   surveyId: number
-  recordUuids: string[]
+  recordUuids: ArenaUuid[]
 }) => {
   const files = await RecordFileManager.fetchNonDeletedFileUuidsByRecordUuids({ surveyId, recordUuids })
   const fileUuidsByRecordUuid = {}
@@ -213,7 +219,7 @@ export const exportRecordsSummary = async ({
   surveyId: number
   cycle: string
   fileFormat: string
-  ownerUuid?: string
+  ownerUuid?: ArenaUuid
   user: ArenaUser
 }) => {
   const { list, nodeDefKeys } = await RecordManager.fetchRecordsSummaryBySurveyId({
@@ -292,15 +298,15 @@ export const startRecordsExportJob = ({
 }: {
   user: ArenaUser
   surveyId: number
-  recordUuids: string[]
-  excludedFileUuids?: string[]
+  recordUuids: ArenaUuid[]
+  excludedFileUuids?: ArenaUuid[]
 }) => {
   const job = new SelectedRecordsExportJob({ user, surveyId, recordUuids, excludedFileUuids })
   JobManager.enqueueJob(job)
   return job
 }
 
-export const updateRecordStep = async (user: ArenaUser, surveyId: number, recordUuid: string, stepId: string) => {
+export const updateRecordStep = async (user: ArenaUser, surveyId: number, recordUuid: ArenaUuid, stepId: string) => {
   const record = await RecordManager.fetchRecordByUuid(surveyId, recordUuid)
   return await RecordManager.updateRecordStepInTransaction({ user, surveyId, record, stepId })
 }
@@ -315,7 +321,7 @@ export const deleteRecord = async ({
   socketId: string
   user: ArenaUser
   surveyId: number
-  recordUuid: string
+  recordUuid: ArenaUuid
   notifySameUser?: boolean
 }) => {
   Logger.debug('delete record. surveyId:', surveyId, 'recordUuid:', recordUuid)
@@ -338,7 +344,7 @@ export const deleteRecords = async ({
   socketId: string
   user: ArenaUser
   surveyId: number
-  recordUuids: string[]
+  recordUuids: ArenaUuid[]
 }) => {
   Logger.debug('deleting records - surveyId:', surveyId, 'recordUuids:', recordUuids)
 
@@ -389,7 +395,7 @@ export const checkIn = async ({
   socketId: string
   user: ArenaUser
   surveyId: number
-  recordUuid: string
+  recordUuid: ArenaUuid
   draft: boolean
   timezoneOffset: number
   lang: string
@@ -433,7 +439,7 @@ export const checkIn = async ({
   return readOnly ? Record.assocReadOnly(true)(record) : record
 }
 
-export const checkOut = async (socketId: string, user: ArenaUser, surveyId: number, recordUuid: string) => {
+export const checkOut = async (socketId: string, user: ArenaUser, surveyId: number, recordUuid: ArenaUuid) => {
   const recordSummary = await RecordManager.fetchRecordSummary({
     surveyId,
     recordUuid,
@@ -480,9 +486,9 @@ export const fetchValidationReport = async ({
   cycle: string
   offset: number
   limit: number | null
-  recordUuid: string
+  recordUuid: ArenaUuid
   query: Query.QueryItem | null
-  attributeDefUuids?: string[]
+  attributeDefUuids?: ArenaUuid[]
   messageTypeKeys?: string[] | null
   sortBy: string | null
   sortOrder: string | null
@@ -521,9 +527,9 @@ export const countValidationReportItems = async ({
   user: ArenaUser
   surveyId: number
   cycle: string
-  recordUuid: string
+  recordUuid: ArenaUuid
   query: Query.QueryItem | null
-  attributeDefUuids?: string[]
+  attributeDefUuids?: ArenaUuid[]
   messageTypeKeys?: string[] | null
 }) => {
   const { rootDataViewName, filterBySurveyAttrs, recordAccessFilters } = await resolveValidationReportParams({
@@ -556,7 +562,7 @@ export const startRecordsCloneJob = ({
   surveyId: number
   cycleFrom: string
   cycleTo: string
-  recordsUuids: string[]
+  recordsUuids: ArenaUuid[]
 }) => {
   const job = new RecordsCloneJob({ user, surveyId, cycleFrom, cycleTo, recordsUuids })
   JobManager.enqueueJob(job)
@@ -579,9 +585,9 @@ export const startValidationReportGenerationJob = ({
   surveyId: number
   cycle: string
   lang: string
-  recordUuid: string
+  recordUuid: ArenaUuid
   query: Query.QueryItem | null
-  attributeDefUuids: string[]
+  attributeDefUuids: ArenaUuid[]
   messageTypeKeys: string[] | null
   fileFormat: string
 }) => {
@@ -613,7 +619,7 @@ const _sendNodeUpdateMessage = async ({
   msg,
 }: {
   socketId: string
-  recordUuid: string
+  recordUuid: ArenaUuid
   msg: { [key: string]: unknown }
 }) => {
   await _assocSocketBestEffort({ recordUuid, socketId })
@@ -703,8 +709,8 @@ export const deleteNode = ({
   surveyId: number
   cycle: string
   draft: boolean
-  recordUuid: string
-  nodeUuid: string
+  recordUuid: ArenaUuid
+  nodeUuid: ArenaUuid
   timezoneOffset: number
   lang: string
   clearNonApplicableValuesConfirmed?: boolean
@@ -734,7 +740,7 @@ export const generateNodeFileNameForDownload = async ({
   file,
 }: {
   surveyId: number
-  nodeUuid: string
+  nodeUuid: ArenaUuid
   file: SurveyFile.SurveyFile
 }) => {
   const node = await fetchNodeByUuid(surveyId, nodeUuid)
@@ -856,7 +862,7 @@ export const mergeRecords = (
     sourceRecordUuid,
     targetRecordUuid,
     dryRun = false,
-  }: { user: ArenaUser; surveyId: number; sourceRecordUuid: string; targetRecordUuid: string; dryRun?: boolean },
+  }: { user: ArenaUser; surveyId: number; sourceRecordUuid: ArenaUuid; targetRecordUuid: ArenaUuid; dryRun?: boolean },
   client: DbClient = db
 ) =>
   client.tx(async (tx) => {
@@ -913,8 +919,8 @@ const assertCurrentPageEntity = ({
 }: {
   survey: ArenaSurvey
   record: ArenaRecord
-  entityDefUuid: string
-  entityNodeUuid: string
+  entityDefUuid: ArenaUuid
+  entityNodeUuid: ArenaUuid
 }) => {
   if (!entityDefUuid || !entityNodeUuid) {
     throw new SystemError('appErrors:recordPrintableExport.missingEntityParams', {}, StatusCodes.BAD_REQUEST)
@@ -938,9 +944,9 @@ const generateDocumentWithQrCode = async ({
   extension,
 }: {
   surveyId: number
-  recordUuid: string
-  entityDefUuid: string
-  entityNodeUuid: string
+  recordUuid: ArenaUuid
+  entityDefUuid: ArenaUuid
+  entityNodeUuid: ArenaUuid
   serverUrl: string
   generatorOptions: SurveyDocxOptions
   generator: PrintableDocumentGenerator
@@ -999,15 +1005,15 @@ const exportRecordDocument = async ({
 }: {
   user: ArenaUser
   surveyId: number
-  recordUuid: string
+  recordUuid: ArenaUuid
   outputStream: ExpressResponse
   lang: string
   generator: PrintableDocumentGenerator
   extension: string
   contentType: string
   exportScope?: PrintableExportScope
-  entityDefUuid: string
-  entityNodeUuid: string
+  entityDefUuid: ArenaUuid
+  entityNodeUuid: ArenaUuid
   orientation?: PrintOrientation
   includeQrCode?: boolean
   serverUrl?: string
@@ -1134,12 +1140,12 @@ export const exportRecordDocx = ({
 }: {
   user: ArenaUser
   surveyId: number
-  recordUuid: string
+  recordUuid: ArenaUuid
   outputStream: ExpressResponse
   lang?: string
   exportScope: PrintableExportScope
-  entityDefUuid: string
-  entityNodeUuid: string
+  entityDefUuid: ArenaUuid
+  entityNodeUuid: ArenaUuid
   orientation: PrintOrientation
   includeQrCode: boolean
   serverUrl: string
@@ -1176,12 +1182,12 @@ export const exportRecordPdf = ({
 }: {
   user: ArenaUser
   surveyId: number
-  recordUuid: string
+  recordUuid: ArenaUuid
   outputStream: ExpressResponse
   lang?: string
   exportScope: PrintableExportScope
-  entityDefUuid: string
-  entityNodeUuid: string
+  entityDefUuid: ArenaUuid
+  entityNodeUuid: ArenaUuid
   orientation: PrintOrientation
   includeQrCode: boolean
   serverUrl: string

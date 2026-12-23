@@ -1,6 +1,7 @@
 import AdmZip from 'adm-zip'
 import * as fsp from 'node:fs/promises'
 
+import type { ArenaUuid } from '@openforis/arena-core'
 import { ArenaServer } from '@openforis/arena-server'
 
 import * as AuthGroup from '@core/auth/authGroup'
@@ -30,7 +31,7 @@ const sortNames = (names: string[]): string[] => [...names].sort((nameA, nameB) 
 const defaultGroupNames = sortNames(Survey.getDefaultAuthGroups().map((group) => AuthGroup.getName(group)))
 
 let sourceSurveyId: number
-let sourceSurveyUuid: string
+let sourceSurveyUuid: ArenaUuid
 let backupFilePath: string
 let importer: any
 const createdSurveyIds: number[] = []
@@ -82,7 +83,7 @@ const fetchSurveyGroupNames = async (surveyId: number): Promise<string[]> =>
     )
   )
 
-const fetchUserGroupNameInSurvey = ({ userUuid, surveyId }: { userUuid: string; surveyId: number }) =>
+const fetchUserGroupNameInSurvey = ({ userUuid, surveyId }: { userUuid: ArenaUuid; surveyId: number }) =>
   db.oneOrNone(
     `SELECT g.name FROM auth_group_user gu
     JOIN auth_group g ON g.uuid = gu.group_uuid

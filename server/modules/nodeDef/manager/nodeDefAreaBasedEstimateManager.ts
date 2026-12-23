@@ -1,4 +1,4 @@
-import type { ArenaAnyNodeDef, ArenaSurvey } from '@openforis/arena-core'
+import type { ArenaAnyNodeDef, ArenaSurvey, ArenaUuid } from '@openforis/arena-core'
 
 import { AreaBasedEstimatedOfNodeDef } from '@common/analysis/areaBasedEstimatedNodeDef'
 import * as NodeDef from '@core/survey/nodeDef'
@@ -11,7 +11,7 @@ const insertNodeDefAreaBasedEstimate = (
     survey,
     chainUuid,
     estimatedOfNodeDef,
-  }: { survey: ArenaSurvey; chainUuid: string; estimatedOfNodeDef: ArenaAnyNodeDef },
+  }: { survey: ArenaSurvey; chainUuid: ArenaUuid; estimatedOfNodeDef: ArenaAnyNodeDef },
   client: DbClient = db
 ) => {
   const nodeDef = AreaBasedEstimatedOfNodeDef.newNodeDef({

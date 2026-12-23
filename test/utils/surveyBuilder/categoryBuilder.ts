@@ -7,18 +7,15 @@ import type { ItemBuilder } from './categoryItemBuilder'
 
 export class CategoryBuilder {
   name: string
-  childItemBuilders: ItemBuilder[]
-  levelNames: string[]
+  childItemBuilders: ItemBuilder[] = []
+  levelNames: string[] = []
   _extraProps: Record<string, any>
-  _itemImagesSettings: ItemImagesSettings | null
+  _itemImagesSettings: ItemImagesSettings | null = null
   _built: Record<string, any>
 
   constructor(name) {
     this.name = name
-    this.childItemBuilders = []
-    this.levelNames = []
     this._extraProps = {}
-    this._itemImagesSettings = null
   }
 
   levels(...levelNames) {

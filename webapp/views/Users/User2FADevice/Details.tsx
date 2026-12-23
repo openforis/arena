@@ -31,6 +31,7 @@ export const User2FADeviceDetails = () => {
   const [existingDevices, setExistingDevices] = useState([])
   const [authenticatorCodeOne, setAuthenticatorCodeOne] = useState('')
   const [authenticatorCodeTwo, setAuthenticatorCodeTwo] = useState('')
+  const [deletionCode, setDeletionCode] = useState('')
   const [error, setError] = useState(null)
   const validation = useMemo(() => Validation.getValidation(device), [device])
   const deviceName = User2FADevice.getDeviceName(device)
@@ -41,16 +42,19 @@ export const User2FADeviceDetails = () => {
   const deviceUuid = deviceUuidParam || User2FADevice.getUuid(device)
   const deviceNameEditable = isNew && !deviceCreated
   const deviceNameFinal = User2FADevice.getDeviceNameFinal({ user })(device)
+  // with an enabled device, deleting a device requires a 2FA code
+  const deletionCodeRequired = existingDevices.some((existingDevice) => User2FADevice.isEnabled(existingDevice))
   const authenticatorCodesComplete =
     authenticatorCodeOne.length === authenticatorCodeLength && authenticatorCodeTwo.length === authenticatorCodeLength
 
   useEffect(() => {
     let isMounted = true
     if (deviceUuidParam) {
-      API.getDevice(deviceUuidParam)
-        .then((fetchedDevice) => {
+      Promise.all([API.getDevice(deviceUuidParam), API.getDevices()])
+        .then(([fetchedDevice, list]) => {
           if (isMounted) {
             setDevice(fetchedDevice)
+            setExistingDevices(list)
           }
         })
         .catch((error) => {
@@ -129,14 +133,18 @@ export const User2FADeviceDetails = () => {
     })
     if (!confirmed) return
     try {
-      await API.removeDevice(deviceUuid)
+      await API.removeDevice({ deviceUuid, twoFactorToken: deletionCodeRequired ? deletionCode.trim() : undefined })
       notifyInfo({ key: 'user2FADevice:deletion.successful' })
       // navigate back to the list after successful deletion
       navigate(-1)
     } catch (error) {
-      notifyError({ key: 'user2FADevice:deletion.error', params: { message: error.message } })
+      if (error.response?.status === 401) {
+        notifyError({ key: 'user2FADevice:deletion.invalidCode' })
+      } else {
+        notifyError({ key: 'user2FADevice:deletion.error', params: { message: error.message } })
+      }
     }
-  }, [confirm, deviceName, deviceUuid, notifyInfo, navigate, notifyError])
+  }, [confirm, deviceName, deviceUuid, deletionCodeRequired, deletionCode, notifyInfo, navigate, notifyError])
 
   const onAuthenticatorCodeOneChange = useCallback((value) => {
     setAuthenticatorCodeOne(value)
@@ -250,6 +258,12 @@ export const User2FADeviceDetails = () => {
         </ol>
       )}
 
+      {(!isNew || deviceCreated) && deletionCodeRequired && (
+        <FormItem label="user2FADevice:deletion.code" info="user2FADevice:deletion.codeInfo">
+          <Input onChange={setDeletionCode} value={deletionCode} />
+        </FormItem>
+      )}
+
       <div className="button-bar">
         <Button className="back btn" label="common.back" onClick={onBackClick} variant="outlined" />
         {isNew && (
@@ -274,7 +288,9 @@ export const User2FADeviceDetails = () => {
         {!isNew && !deviceCreated && (
           <Button label="user2FADevice:regenerateBackupCodes.label" onClick={onRegenerateBackupCodesClick} />
         )}
-        {(!isNew || deviceCreated) && <ButtonDelete onClick={onDeleteClick} />}
+        {(!isNew || deviceCreated) && (
+          <ButtonDelete disabled={deletionCodeRequired && !deletionCode.trim()} onClick={onDeleteClick} />
+        )}
       </div>
     </div>
   )

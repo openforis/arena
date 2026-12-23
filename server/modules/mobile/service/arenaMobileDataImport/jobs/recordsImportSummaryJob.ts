@@ -1,3 +1,5 @@
+import type { ArenaUuid } from '@openforis/arena-core'
+
 import * as Record from '@core/record/record'
 import SystemError from '@core/systemError'
 import Job, { type JobParams } from '@server/job/job'
@@ -19,10 +21,10 @@ export default class RecordsImportSummaryJob extends Job<ArenaMobileDataImportJo
   static readonly type = 'RecordsImportSummaryJob'
 
   items: {
-    recordUuid: string
+    recordUuid: ArenaUuid
     cycle: string
-    keyValues: { [nodeDefUuid: string]: string | null }
-    existingRecordUuid: string | null
+    keyValues: { [nodeDefUuid: ArenaUuid]: string | null }
+    existingRecordUuid: ArenaUuid | null
     action: string
     dateModified: Date | null
     existingDateModified: Date | null

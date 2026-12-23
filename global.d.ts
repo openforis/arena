@@ -1,4 +1,3 @@
-declare const __BUST__: string
 declare const __APP_VERSION__: string
 
 declare module '*.css' {

@@ -1,6 +1,7 @@
 import {
   type ArenaUser,
   type ArenaUserService,
+  ArenaUuid,
   RecordUpdater,
   ServiceRegistry,
   ServiceType,
@@ -30,7 +31,7 @@ import { getContextUser } from '../config/context'
 const prefix = `user_prop_${Date.now()}`
 const profilePropName = 'profile_acces'
 
-const userUuids: string[] = []
+const userUuids: ArenaUuid[] = []
 let survey: any
 
 const editableIf = (expression: string) =>
@@ -39,10 +40,10 @@ const editableIf = (expression: string) =>
 const profileIs = (profile: string) => `userProp('${profilePropName}') == '${profile}'`
 
 const insertSurveyUser = async ({ name, profile }: { name: string; profile: string }): Promise<string> => {
-  const userUuid: string = await db.one(
+  const userUuid: ArenaUuid = await db.one(
     `INSERT INTO "user" (name, email, status) VALUES ($1, $2, 'ACCEPTED') RETURNING uuid`,
     [name, `${prefix}_${name}@openforis-arena.org`],
-    (row: { uuid: string }) => row.uuid
+    (row: { uuid: ArenaUuid }) => row.uuid
   )
   userUuids.push(userUuid)
   await db.none(
@@ -60,12 +61,12 @@ const insertSurveyUser = async ({ name, profile }: { name: string; profile: stri
 }
 
 // the user as loaded by the server on login and on every authenticated request (sent to Arena Mobile)
-const fetchUserAsLoggedIn = async (userUuid: string): Promise<ArenaUser> => {
+const fetchUserAsLoggedIn = async (userUuid: ArenaUuid): Promise<ArenaUser> => {
   const userService = ServiceRegistry.getInstance().getService(ServiceType.user) as ArenaUserService
   return (await userService.get({ userUuid }))!
 }
 
-const getNodeDefUuid = (name: string): string => NodeDef.getUuid(Survey.getNodeDefByName(name)(survey))
+const getNodeDefUuid = (name: string): ArenaUuid => NodeDef.getUuid(Survey.getNodeDefByName(name)(survey))
 
 const isChildEditable = (record: any, parentName: string, childName: string): boolean => {
   const [parentNode] = Record.getNodesByDefUuid(getNodeDefUuid(parentName))(record)
@@ -75,7 +76,7 @@ const isChildEditable = (record: any, parentName: string, childName: string): bo
 describe('userProp: record created by another user', () => {
   let companyUser: ArenaUser
   let checkpointUser: ArenaUser
-  let recordUuid: string
+  let recordUuid: ArenaUuid
 
   beforeAll(async () => {
     ArenaServer.initServices()

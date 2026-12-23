@@ -1,3 +1,5 @@
+import type { ArenaUuid } from '@openforis/arena-core'
+
 import * as StringUtils from '@core/stringUtils'
 import SystemError, { StatusCodes } from '@core/systemError'
 import * as Validation from '@core/validation/validation'
@@ -5,7 +7,7 @@ import * as Validator from '@core/validation/validator'
 
 export type MetaItemNameValidationResult = { key: string; params?: Record<string, unknown> } | null
 
-type MetaItem = { uuid?: string }
+type MetaItem = { uuid?: ArenaUuid }
 
 /**
  * Returns true if another item (with a different uuid) has the given name.
@@ -19,7 +21,7 @@ export const isMetaItemNameDuplicate = <T extends MetaItem>({
   items: T[]
   getName: (item: T) => string
   name: string
-  uuid?: string | null
+  uuid?: ArenaUuid | null
 }): boolean => !StringUtils.isBlank(name) && items.some((item) => item.uuid !== uuid && getName(item) === name)
 
 /**
@@ -35,7 +37,7 @@ export const checkMetaItemNameNotDuplicate = <T extends MetaItem>({
   items: T[]
   getName: (item: T) => string
   name: string
-  uuid: string
+  uuid: ArenaUuid
   errorKey: string
 }): void => {
   if (isMetaItemNameDuplicate({ items, getName, name, uuid })) {

@@ -1,4 +1,4 @@
-import { ArenaI18n } from '@openforis/arena-core'
+import { ArenaI18n, ArenaUuid } from '@openforis/arena-core'
 
 import * as StringUtils from '@core/stringUtils'
 
@@ -10,7 +10,7 @@ export const UploadedRecordAction = {
 export type UploadedRecordAction = (typeof UploadedRecordAction)[keyof typeof UploadedRecordAction]
 
 export interface UploadedRecordInfo {
-  uuid: string
+  uuid: ArenaUuid
   action: UploadedRecordAction
   cycle: string
   keyValues: { label: string; value: string }[]

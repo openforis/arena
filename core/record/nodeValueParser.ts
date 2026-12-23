@@ -2,7 +2,7 @@
  * Isomorphic node value parser, shared by the flat-data import (layer 1: value props read from a file row)
  * and by the assistant (layer 2, parseNodeValueInput below: a single string or object written by the model).
  */
-import { Objects } from '@openforis/arena-core'
+import { ArenaUuid, Objects } from '@openforis/arena-core'
 
 import * as DateUtils from '@core/dateUtils'
 import * as Srs from '@core/geo/srs'
@@ -20,13 +20,13 @@ import SystemError from '@core/systemError'
 import { uuidv4 } from '@core/uuid'
 
 export type CategoryItemProvider = {
-  getItemByCodePaths: (params: { survey: any; categoryUuid: string; codePaths: string[] }) => Promise<any>
+  getItemByCodePaths: (params: { survey: any; categoryUuid: ArenaUuid; codePaths: string[] }) => Promise<any>
 }
 
 export type TaxonProvider = {
-  getTaxonByCode: (params: { survey: any; taxonomyUuid: string; taxonCode: string }) => Promise<any>
+  getTaxonByCode: (params: { survey: any; taxonomyUuid: ArenaUuid; taxonCode: string }) => Promise<any>
   // optional: only the browser provider can search taxa by scientific name
-  findTaxonByScientificName?: (params: { survey: any; taxonomyUuid: string; scientificName: string }) => Promise<any>
+  findTaxonByScientificName?: (params: { survey: any; taxonomyUuid: ArenaUuid; scientificName: string }) => Promise<any>
 }
 
 export type ParsedNodeValue = { value: any; refData: Record<string, unknown> | null }

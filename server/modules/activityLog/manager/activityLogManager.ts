@@ -1,4 +1,4 @@
-import type { ArenaUser } from '@openforis/arena-core'
+import type { ArenaUser, ArenaUuid } from '@openforis/arena-core'
 
 import * as ActivityLog from '@common/activityLog/activityLog'
 import * as AuthGroups from '@core/auth/authGroup'
@@ -50,7 +50,7 @@ const activityTypesByPermission: Record<string, string[]> = {
 }
 
 // null for system admins (all activity types)
-const _getAvailableActivityTypes = (surveyUuid: string, user: ArenaUser): string[] | null => {
+const _getAvailableActivityTypes = (surveyUuid: ArenaUuid, user: ArenaUser): string[] | null => {
   if (User.isSystemAdmin(user)) {
     return null
   }

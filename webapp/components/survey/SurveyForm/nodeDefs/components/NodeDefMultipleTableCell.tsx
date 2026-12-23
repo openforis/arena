@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react'
+import { useMemo, useState } from 'react'
 import ReactDOM from 'react-dom'
 
 import type { ArenaAnyNodeDef } from '@openforis/arena-core'
@@ -50,13 +50,7 @@ const NodeDefMultipleTableCell = (props: NodeDefMultipleTableCellProps) => {
   const { nodeDef, nodes, lang, canEditRecord } = props
 
   const [showEditDialog, setShowEditDialog] = useState(false)
-  const [nodeValues, setNodeValues] = useState('')
-
-  useEffect(() => {
-    const nodeValuesUpdate = getNodeValues(nodeDef, nodes, lang)
-    // eslint-disable-next-line react-hooks/set-state-in-effect -- keeps the derived values in sync with the nodes prop
-    setNodeValues(nodeValuesUpdate)
-  }, [nodes])
+  const nodeValues = useMemo(() => getNodeValues(nodeDef, nodes, lang), [lang, nodeDef, nodes])
 
   if (showEditDialog) {
     return ReactDOM.createPortal(

@@ -1,3 +1,5 @@
+import type { ArenaUuid } from '@openforis/arena-core'
+
 import SystemError from '@core/systemError'
 import FileZip from '@server/utils/file/fileZip'
 
@@ -34,7 +36,7 @@ const readInfo = (fileZip: FileZip): UsersBackupInfo => readJsonEntry(fileZip, U
 
 const readUsers = (fileZip: FileZip): UsersBackupUser[] => readJsonEntry(fileZip, UsersBackupFile.users) ?? []
 
-const readProfilePicture = (fileZip: FileZip, userUuid: string): Buffer | null =>
+const readProfilePicture = (fileZip: FileZip, userUuid: ArenaUuid): Buffer | null =>
   fileZip.getEntryData(UsersBackupFile.profilePicture({ userUuid }))
 
 export const UsersBackupFileReader = {

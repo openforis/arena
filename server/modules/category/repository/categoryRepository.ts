@@ -2,6 +2,7 @@ import {
   type ArenaCategory,
   type ArenaCategoryItem,
   type ArenaCategoryLevel,
+  ArenaUuid,
   type ArenaValidation,
   Objects,
   Strings,
@@ -119,7 +120,7 @@ export const cloneCategoryFromSurvey = async (
     sourceSurveyId,
     targetSurveyId,
     categoryUuid,
-  }: { sourceSurveyId: number; targetSurveyId: number; categoryUuid: string },
+  }: { sourceSurveyId: number; targetSurveyId: number; categoryUuid: ArenaUuid },
   client: DbClient = db
 ) => {
   const sourceSchema = Schemata.getSchemaSurvey(sourceSurveyId)
@@ -164,6 +165,7 @@ const _getFetchCategoriesAndLevelsQuery = ({
   draft,
   includeValidation,
   backup = false,
+  includeHasItemImages = false,
   offset = null,
   limit = null,
   search = null,
@@ -172,6 +174,7 @@ const _getFetchCategoriesAndLevelsQuery = ({
   draft: boolean
   includeValidation: boolean
   backup?: boolean
+  includeHasItemImages?: boolean
   offset?: number
   limit?: number | null
   search?: string | null
@@ -192,6 +195,11 @@ const _getFetchCategoriesAndLevelsQuery = ({
   }
 
   const nameColumn = DbUtils.getPropColCombined(Category.keysProps.name, draft)
+  const itemHasImagesCondition = DbUtils.getPropArrayNotEmptyCondition(CategoryItem.keysProps.images, draft, 'i.')
+  const levelHasItemImagesField = includeHasItemImages
+    ? `, COALESCE(BOOL_OR(${itemHasImagesCondition}), false) AS has_item_images`
+    : ''
+  const levelsHasItemImagesField = includeHasItemImages ? 'BOOL_OR(l.has_item_images) AS has_item_images,' : ''
 
   return `
     WITH
@@ -200,6 +208,7 @@ const _getFetchCategoriesAndLevelsQuery = ({
         SELECT
           l.*,
           COUNT (i.*) as items_count
+          ${levelHasItemImagesField}
         FROM
           ${schema}.category_level l
           LEFT JOIN ${schema}.category_item i 
@@ -211,6 +220,7 @@ const _getFetchCategoriesAndLevelsQuery = ({
       (
         SELECT
           l.category_uuid,
+          ${levelsHasItemImagesField}
           json_object_agg(l.index::text, json_build_object(
             'id', l.id, 
             'uuid', l.uuid, 
@@ -241,6 +251,7 @@ const _getFetchCategoriesAndLevelsQuery = ({
       ${propsFields('c')},
       'published', c.published, 
       'levels', l.levels
+      ${includeHasItemImages ? ", 'hasItemImages', l.has_item_images" : ''}
       ${includeValidation ? ", 'validation', c.validation" : ''}
       )) AS categories
     FROM c
@@ -300,7 +311,7 @@ export const fetchCategoriesBySurveyId = (
     {
       offset,
       limit,
-      search: `%${search}%`,
+      search: DbUtils.prepareParameterForFilter(search),
     },
     (row) => DB.transformCallback(row, draft, true)
   )
@@ -312,6 +323,7 @@ export const fetchCategoriesAndLevelsBySurveyId = async (
     draft = false,
     includeValidation = false,
     backup = false,
+    includeHasItemImages = false,
     offset = 0,
     limit = null,
     search = null,
@@ -320,6 +332,7 @@ export const fetchCategoriesAndLevelsBySurveyId = async (
     draft?: boolean
     includeValidation?: boolean
     backup?: boolean
+    includeHasItemImages?: boolean
     offset?: number
     limit?: number | null
     search?: string | null
@@ -327,11 +340,20 @@ export const fetchCategoriesAndLevelsBySurveyId = async (
   client: DbClient = db
 ): Promise<Record<string, ArenaCategory>> => {
   const { categories } = await client.one(
-    _getFetchCategoriesAndLevelsQuery({ surveyId, draft, includeValidation, backup, offset, limit, search }),
+    _getFetchCategoriesAndLevelsQuery({
+      surveyId,
+      draft,
+      includeValidation,
+      backup,
+      includeHasItemImages,
+      offset,
+      limit,
+      search,
+    }),
     {
       offset,
       limit,
-      search: `%${search}%`,
+      search: DbUtils.prepareParameterForFilter(search),
     }
   )
   return categories || {}
@@ -344,7 +366,7 @@ export const fetchCategoryAndLevelsByUuid = async (
     draft = false,
     includeValidation = false,
     backup = false,
-  }: { surveyId: number; categoryUuid: string; draft?: boolean; includeValidation?: boolean; backup?: boolean },
+  }: { surveyId: number; categoryUuid: ArenaUuid; draft?: boolean; includeValidation?: boolean; backup?: boolean },
   client: DbClient = db
 ) => {
   const { categories } = await client.one(
@@ -365,7 +387,7 @@ export const fetchItemsByCategoryUuid = async (
     offset = null,
   }: {
     surveyId: number
-    categoryUuid: string
+    categoryUuid: ArenaUuid
     draft?: boolean
     backup?: boolean
     limit?: number | null
@@ -399,34 +421,13 @@ const getWhereConditionItemsWithLevelParentAndCode = ({
   tableAlias = 'i',
 }: {
   draft: boolean
-  parentUuid?: string
+  parentUuid?: ArenaUuid
   tableAlias?: string
 }) => {
   const codeColumn = DbUtils.getPropColCombined(CategoryItem.keysProps.code, draft, `${tableAlias}.`, true)
   return `${tableAlias}.level_uuid = $/levelUuid/ 
     AND parent_uuid ${parentUuid ? '= $/parentUuid/' : ' IS NULL'} 
     AND COALESCE(${codeColumn}, '') = $/code/`
-}
-
-export const countItemsByLevelParentAndCode = async (
-  {
-    surveyId,
-    levelUuid,
-    parentUuid,
-    code,
-    draft = false,
-  }: { surveyId: number; levelUuid: string; parentUuid: string; code: string; draft?: boolean },
-  client: DbClient = db
-) => {
-  const schema = Schemata.getSchemaSurvey(surveyId)
-  const row = await client.one(
-    `SELECT COUNT(*) 
-     FROM ${schema}.category_item i
-     WHERE ${getWhereConditionItemsWithLevelParentAndCode({ parentUuid, draft })}
-  `,
-    { levelUuid, parentUuid, code: Strings.defaultIfEmpty('')(code) }
-  )
-  return Number(row.count)
 }
 
 export const fetchItemsByLevelParentAndCode = async (
@@ -436,7 +437,7 @@ export const fetchItemsByLevelParentAndCode = async (
     parentUuid,
     code,
     draft = false,
-  }: { surveyId: number; levelUuid: string; parentUuid: string; code: string; draft?: boolean },
+  }: { surveyId: number; levelUuid: ArenaUuid; parentUuid: ArenaUuid; code: string; draft?: boolean },
   client: DbClient = db
 ) => {
   const schema = Schemata.getSchemaSurvey(surveyId)
@@ -461,7 +462,7 @@ export const fetchItemByUuid = async (
     uuid,
     draft = false,
     backup = false,
-  }: { surveyId: number; uuid: string; draft?: boolean; backup?: boolean },
+  }: { surveyId: number; uuid: ArenaUuid; draft?: boolean; backup?: boolean },
   client: DbClient = db
 ) => {
   const item = await client.oneOrNone(
@@ -488,7 +489,7 @@ export const countItemsBySurveyId = ({ surveyId }: { surveyId: number }, client:
   )
 }
 
-export const countItemsByCategoryUuid = (surveyId: number, categoryUuid: string, client: DbClient = db) =>
+export const countItemsByCategoryUuid = (surveyId: number, categoryUuid: ArenaUuid, client: DbClient = db) =>
   client.one(
     `SELECT COUNT(*) 
     FROM ${Schemata.getSchemaSurvey(surveyId)}.category_item i
@@ -500,7 +501,7 @@ export const countItemsByCategoryUuid = (surveyId: number, categoryUuid: string,
   )
 
 export const countItemsByLevelUuid = (
-  { surveyId, levelUuid }: { surveyId: number; levelUuid: string },
+  { surveyId, levelUuid }: { surveyId: number; levelUuid: ArenaUuid },
   client: DbClient = db
 ) =>
   client.one(
@@ -530,7 +531,7 @@ const _getCategoryItemSearchCondition = ({
 }
 
 const _getSearchQueryParam = ({ searchValue }: { searchValue: string | null }) =>
-  `%${String(searchValue).toLocaleLowerCase().trim().replaceAll(' ', '%')}%`
+  `%${DbUtils.escapeLikeWildcards(String(searchValue).toLocaleLowerCase().trim()).replaceAll(' ', '%')}%`
 
 const _getSelectItemsByParentId = ({
   surveyId,
@@ -541,7 +542,7 @@ const _getSelectItemsByParentId = ({
   limit = Number.NaN,
 }: {
   surveyId: number
-  parentUuid: string
+  parentUuid: ArenaUuid
   draft: boolean
   searchValue: string | null
   lang: string
@@ -571,8 +572,8 @@ export const countItemsByParentUuid = (
     lang = null,
   }: {
     surveyId: number
-    categoryUuid: string
-    parentUuid?: string
+    categoryUuid: ArenaUuid
+    parentUuid?: ArenaUuid
     draft?: boolean
     search?: string | null
     lang?: string
@@ -599,8 +600,8 @@ export const fetchItemsByParentUuid = async (
     limit = Number.NaN,
   }: {
     surveyId: number
-    categoryUuid: string
-    parentUuid?: string
+    categoryUuid: ArenaUuid
+    parentUuid?: ArenaUuid
     draft?: boolean
     search?: string | null
     lang?: string
@@ -619,7 +620,7 @@ export const fetchItemsByParentUuid = async (
 }
 
 export const countItemsByLevelIndex = (
-  { surveyId, categoryUuid, levelIndex }: { surveyId: number; categoryUuid: string; levelIndex: number },
+  { surveyId, categoryUuid, levelIndex }: { surveyId: number; categoryUuid: ArenaUuid; levelIndex: number },
   client: DbClient = db
 ) => {
   const schema = Schemata.getSchemaSurvey(surveyId)
@@ -648,7 +649,7 @@ export const fetchItemsByLevelIndex = (
     draft = false,
   }: {
     surveyId: number
-    categoryUuid: string
+    categoryUuid: ArenaUuid
     levelIndex: number
     limit?: number | null
     offset?: number
@@ -701,7 +702,7 @@ export const fetchItemsByLevelIndex = (
 export const fetchItemsCountIndexedByCategoryUuid = async (
   { surveyId, draft = false }: { surveyId: number; draft?: boolean },
   client: DbClient = db
-): Promise<Record<string, number>> => {
+): Promise<Record<ArenaUuid, number>> => {
   const schema = Schemata.getSchemaSurvey(surveyId)
   const propsPublishedCondition = DbUtils.getPropsPublishedCondition({ draft, tableAlias: 'i' })
   const whereClause = propsPublishedCondition ? `WHERE ${propsPublishedCondition}` : ''
@@ -720,7 +721,7 @@ export const fetchItemsCountIndexedByCategoryUuid = async (
 }
 
 export const fetchChildrenItemsCountByItemUuid = async (
-  { surveyId, categoryUuid, draft = false }: { surveyId: number; categoryUuid: string; draft?: boolean },
+  { surveyId, categoryUuid, draft = false }: { surveyId: number; categoryUuid: ArenaUuid; draft?: boolean },
   client: DbClient = db
 ) => {
   const schema = Schemata.getSchemaSurvey(surveyId)
@@ -805,7 +806,7 @@ export const fetchItemByCode = (
     parentItemUuid,
     code,
     draft = false,
-  }: { surveyId: number; categoryUuid: string; parentItemUuid: string; code: string; draft?: boolean },
+  }: { surveyId: number; categoryUuid: ArenaUuid; parentItemUuid: ArenaUuid; code: string; draft?: boolean },
   client: DbClient = db
 ) => {
   const schema = Schemata.getSchemaSurvey(surveyId)
@@ -829,7 +830,7 @@ export const fetchItemByCodePaths = async (
     categoryUuid,
     codePaths,
     draft = false,
-  }: { surveyId: number; categoryUuid: string; codePaths: string[]; draft?: boolean },
+  }: { surveyId: number; categoryUuid: ArenaUuid; codePaths: string[]; draft?: boolean },
   client: DbClient = db
 ) => {
   let currentItem = null
@@ -847,7 +848,7 @@ export const fetchItemByCodePaths = async (
 
 export const updateCategoryProp = (
   surveyId: number,
-  categoryUuid: string,
+  categoryUuid: ArenaUuid,
   key: string,
   value: unknown,
   client: DbClient = db
@@ -855,7 +856,7 @@ export const updateCategoryProp = (
 
 export const updateCategoryValidation = (
   surveyId: number,
-  categoryUuid: string,
+  categoryUuid: ArenaUuid,
   validation: ArenaValidation,
   client: DbClient = db
 ) =>
@@ -882,7 +883,7 @@ export const markCategoriesUnpublishedBySurveyId = (surveyId: number, client: Db
 
 export const updateLevelProp = (
   surveyId: number,
-  levelUuid: string,
+  levelUuid: ArenaUuid,
   key: string,
   value: unknown,
   client: DbClient = db
@@ -890,7 +891,7 @@ export const updateLevelProp = (
 
 export const updateItemProp = (
   surveyId: number,
-  itemUuid: string,
+  itemUuid: ArenaUuid,
   key: string,
   value: unknown,
   client: DbClient = db
@@ -901,7 +902,7 @@ export const updateItemsIndexes = async (
     surveyId,
     indexByItemUuid,
     draftProps = true,
-  }: { surveyId: number; indexByItemUuid: Record<string, number>; draftProps?: boolean },
+  }: { surveyId: number; indexByItemUuid: Record<ArenaUuid, number>; draftProps?: boolean },
   client: DbClient = db
 ) => {
   const updates = Object.entries(indexByItemUuid).map(([uuid, index]) => ({
@@ -948,13 +949,13 @@ export const fetchCategoryItemsWithChangedExtraValues = ({ surveyId }: { surveyI
 
 // ============== DELETE
 
-export const deleteCategory = (surveyId: number, categoryUuid: string, client: DbClient = db) =>
+export const deleteCategory = (surveyId: number, categoryUuid: ArenaUuid, client: DbClient = db) =>
   deleteSurveySchemaTableRecord(surveyId, 'category', categoryUuid, client)
 
-export const deleteLevel = (surveyId: number, levelUuid: string, client: DbClient = db) =>
+export const deleteLevel = (surveyId: number, levelUuid: ArenaUuid, client: DbClient = db) =>
   deleteSurveySchemaTableRecord(surveyId, 'category_level', levelUuid, client)
 
-export const deleteLevelsByCategory = (surveyId: number, categoryUuid: string, client: DbClient = db) =>
+export const deleteLevelsByCategory = (surveyId: number, categoryUuid: ArenaUuid, client: DbClient = db) =>
   client.none(
     `
       DELETE FROM ${Schemata.getSchemaSurvey(surveyId)}.category_level 
@@ -963,7 +964,7 @@ export const deleteLevelsByCategory = (surveyId: number, categoryUuid: string, c
     [categoryUuid]
   )
 
-export const deleteLevelsEmptyByCategory = (surveyId: number, categoryUuid: string, client: DbClient = db) =>
+export const deleteLevelsEmptyByCategory = (surveyId: number, categoryUuid: ArenaUuid, client: DbClient = db) =>
   client.map(
     `
       DELETE FROM ${Schemata.getSchemaSurvey(surveyId)}.category_level l
@@ -980,10 +981,10 @@ export const deleteLevelsEmptyByCategory = (surveyId: number, categoryUuid: stri
     A.prop('uuid')
   )
 
-export const deleteItem = (surveyId: number, itemUuid: string, client: DbClient = db) =>
+export const deleteItem = (surveyId: number, itemUuid: ArenaUuid, client: DbClient = db) =>
   deleteSurveySchemaTableRecord(surveyId, 'category_item', itemUuid, client)
 
-export const deleteItems = (surveyId: number, itemUuids: string[], client: DbClient = db) =>
+export const deleteItems = (surveyId: number, itemUuids: ArenaUuid[], client: DbClient = db) =>
   deleteSurveySchemaTableRecords(surveyId, 'category_item', itemUuids, client)
 
 export const deleteItemLabels = (surveyId: number, langCode: string, client: DbClient = db) =>
@@ -1002,6 +1003,6 @@ export const fetchItemImageFileUuids = ({ surveyId }: { surveyId: number }, clie
       ) img
     `,
     [],
-    (row: { file_uuid: string }) => row.file_uuid
+    (row: { file_uuid: ArenaUuid }) => row.file_uuid
   )
 }

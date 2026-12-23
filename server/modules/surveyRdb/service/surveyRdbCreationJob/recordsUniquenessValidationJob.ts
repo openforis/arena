@@ -1,4 +1,4 @@
-import type { ArenaValidation } from '@openforis/arena-core'
+import type { ArenaUuid, ArenaValidation } from '@openforis/arena-core'
 
 import * as A from '@core/arena'
 import * as Node from '@core/record/node'
@@ -15,7 +15,7 @@ const recordValidationUpdateBatchSize = 1000
 
 const _updateNodeValidation = (
   validationRecord: ArenaValidation,
-  nodeUuid: string,
+  nodeUuid: ArenaUuid,
   validationNode: ArenaValidation
 ): ArenaValidation => {
   const validationNodeOld = Validation.getFieldValidation(nodeUuid)(validationRecord)
@@ -31,12 +31,12 @@ export default class RecordsUniquenessValidationJob extends Job {
   static readonly type = 'RecordsUniquenessValidationJob'
 
   // Cache of record validations
-  validationByRecordUuid: Record<string, ArenaValidation>
+  validationByRecordUuid: Map<ArenaUuid, ArenaValidation>
 
   constructor(params?: Partial<JobParams>) {
     super(RecordsUniquenessValidationJob.type, params)
 
-    this.validationByRecordUuid = {}
+    this.validationByRecordUuid = new Map()
   }
 
   async execute() {
@@ -93,7 +93,7 @@ export default class RecordsUniquenessValidationJob extends Job {
           nodeDefKeys.map((nd) => NodeDef.getUuid(nd)),
           this.tx
         )
-        const validationRecord = this.validationByRecordUuid[recordUuid] || validation
+        const validationRecord = this.validationByRecordUuid.get(recordUuid) || validation
 
         const validationRecordUpdated = A.pipe(
           A.reduce(
@@ -112,19 +112,19 @@ export default class RecordsUniquenessValidationJob extends Job {
     this.incrementProcessedItems()
   }
 
-  async addRecordValidationToBatchUpdate(recordUuid: string, validation: ArenaValidation): Promise<void> {
-    this.validationByRecordUuid[recordUuid] = validation
+  async addRecordValidationToBatchUpdate(recordUuid: ArenaUuid, validation: ArenaValidation): Promise<void> {
+    this.validationByRecordUuid.set(recordUuid, validation)
 
-    if (Object.keys(this.validationByRecordUuid).length === recordValidationUpdateBatchSize) {
+    if (this.validationByRecordUuid.size === recordValidationUpdateBatchSize) {
       await this.flushRecordValidationBatchUpdate()
     }
   }
 
   async flushRecordValidationBatchUpdate() {
-    if (Object.keys(this.validationByRecordUuid).length > 0) {
-      const recordAndValidationValues = Object.entries(this.validationByRecordUuid)
+    if (this.validationByRecordUuid.size > 0) {
+      const recordAndValidationValues = [...this.validationByRecordUuid]
       await RecordManager.updateRecordValidationsFromValues(this.surveyId, recordAndValidationValues, this.tx)
-      this.validationByRecordUuid = {}
+      this.validationByRecordUuid = new Map()
     }
   }
 

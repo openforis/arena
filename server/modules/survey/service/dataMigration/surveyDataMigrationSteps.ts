@@ -104,8 +104,9 @@ export const surveyDataMigrationSteps: SurveyDataMigrationStep[] = [
   },
   {
     // node_def_uuid dropped from the node table (arena-server schema migration rebuilding it): recreate the RDB views
-    // reading the node table, dropped with it. The release with this version must include that arena-server version.
-    version: '3.1.4',
+    // reading the node table, dropped with it. The release with this version must include that arena-server version
+    // (bump this version if an earlier release ships without it: surveys stamped with it would skip the step).
+    version: '3.1.5',
     migrate: async ({ surveyId, client }) => {
       await createNodeHierarchyViewsIfMissing({ surveyId }, client)
     },

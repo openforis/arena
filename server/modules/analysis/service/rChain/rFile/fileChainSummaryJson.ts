@@ -1,3 +1,5 @@
+import type { ArenaUuid } from '@openforis/arena-core'
+
 import * as AnalysisService from '@server/modules/analysis/service'
 import * as FileUtils from '@server/utils/file/fileUtils'
 
@@ -11,7 +13,7 @@ const initFile = async ({
 }: {
   dir: string
   surveyId: number
-  chainUuid: string
+  chainUuid: ArenaUuid
   cycle: string
 }) => {
   const chainSummary = await AnalysisService.generateChainSummary({ surveyId, chainUuid, cycle })

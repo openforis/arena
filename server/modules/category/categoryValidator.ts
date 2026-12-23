@@ -3,6 +3,7 @@ import {
   type ArenaCategoryItem,
   type ArenaCategoryLevel,
   type ArenaSurvey,
+  ArenaUuid,
   type ArenaValidation,
   Points,
 } from '@openforis/arena-core'
@@ -194,7 +195,7 @@ const _addChildrenValidation = ({
   itemChildren,
   validation,
 }: {
-  itemsValidationsByUuid: Record<string, any>
+  itemsValidationsByUuid: Record<ArenaUuid, any>
   itemChildren: ArenaCategoryItem[]
   validation: ArenaValidation
 }) => {
@@ -224,7 +225,7 @@ const _createItemsInvalidValidationResult = ({
 }: {
   errorsFound: boolean
   warningsFound: boolean
-  itemsValidationsByUuid: Record<string, any>
+  itemsValidationsByUuid: Record<ArenaUuid, any>
 }) => {
   const validationResult = ValidationResult.newInstance(Validation.messageKeys.categoryEdit.itemsInvalid)
   const errors = errorsFound ? [validationResult] : []
@@ -394,7 +395,7 @@ export const validateItems = async ({
 }: {
   category: ArenaCategory
   itemsToValidate: ArenaCategoryItem[]
-  itemsCountByItemUuid: Record<string, number>
+  itemsCountByItemUuid: Record<ArenaUuid, number>
 }) => {
   const prevValidation = Category.getValidation(category)
   const itemsByParentAndCode = groupItemsByParentAndCode(itemsToValidate)
@@ -421,8 +422,8 @@ export const validateItems = async ({
 
 class ItemsCache {
   items: ArenaCategoryItem[]
-  itemsByParentUuid: Record<string, any>
-  itemsByUuid: Record<string, any>
+  itemsByParentUuid: Record<ArenaUuid, any>
+  itemsByUuid: Record<ArenaUuid, any>
 
   constructor(items) {
     this.items = items

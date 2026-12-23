@@ -1,6 +1,8 @@
 import { useCallback } from 'react'
 import { useNavigate } from 'react-router'
 
+import type { ArenaUuid } from '@openforis/arena-core'
+
 import * as Taxonomy from '@core/survey/taxonomy'
 import { appModuleUri, designerModules } from '@webapp/app/appModules'
 import { useIsTaxonomiesRoute } from '@webapp/components/hooks'
@@ -16,7 +18,7 @@ type TaxonomyListProps = {
   onSelect?: (...args: any[]) => any
   onTaxonomyOpen?: (...args: any[]) => any
   onTaxonomyCreated?: (...args: any[]) => any
-  selectedItemUuid?: string
+  selectedItemUuid?: ArenaUuid
 }
 
 const TaxonomyList = (props: TaxonomyListProps) => {
@@ -44,7 +46,7 @@ const TaxonomyList = (props: TaxonomyListProps) => {
     [inTaxonomiesPath, navigate, onTaxonomyOpen]
   )
 
-  let gridTemplateColumns = 'repeat(2, 1fr) 8rem 8rem repeat(2, 6rem)'
+  let gridTemplateColumns = 'repeat(2, 1fr) repeat(3, 8rem) repeat(2, 6rem)'
   if (canSelect) {
     // select button
     gridTemplateColumns += ' 6rem'

@@ -1,3 +1,5 @@
+import type { ArenaUuid } from '@openforis/arena-core'
+
 import * as User from '@core/user/user'
 import { db } from '@server/db/db'
 import * as UserRepository from '@server/modules/user/repository/userRepository'
@@ -6,7 +8,7 @@ const surveyId = 987654
 const otherSurveyId = 987655
 
 describe('Users prefs: survey removal', () => {
-  let userUuid: string
+  let userUuid: ArenaUuid
 
   beforeAll(async () => {
     const name = `prefs_survey_delete_${Date.now()}`
@@ -21,7 +23,7 @@ describe('Users prefs: survey removal', () => {
       `INSERT INTO "user" (name, email, status, prefs) VALUES ($1, $2, '${User.userStatus.ACCEPTED}', $3::jsonb)
       RETURNING uuid`,
       [name, `${name}@openforis-arena.org`, JSON.stringify(prefs)],
-      (row: { uuid: string }) => row.uuid
+      (row: { uuid: ArenaUuid }) => row.uuid
     )
   })
 

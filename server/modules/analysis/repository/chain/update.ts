@@ -1,3 +1,5 @@
+import type { ArenaUuid } from '@openforis/arena-core'
+
 import type { DbClient } from '@server/db/db'
 import { TableChain } from '../../../../../common/model/db'
 import * as DB from '../../../../db'
@@ -14,7 +16,7 @@ import * as DB from '../../../../db'
 export const updateChain = async (
   params: {
     surveyId: number
-    chainUuid: string
+    chainUuid: ArenaUuid
     fields?: { [column: string]: unknown }
     dateExecuted?: boolean
     dateModified?: boolean

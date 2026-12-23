@@ -2,6 +2,8 @@ import AdmZip from 'adm-zip'
 import assert from 'node:assert/strict'
 import test from 'node:test'
 
+import type { ArenaUuid } from '@openforis/arena-core'
+
 import { buildSampleSurveyZipBuffer, generateSampleSurveyUuids, type SampleSurveyUuids } from './sampleSurveyZip.ts'
 
 const fixedUuids: SampleSurveyUuids = {
@@ -44,9 +46,9 @@ test('survey.json nodeDefs describe one root entity with two child attributes, o
   const buffer = buildSampleSurveyZipBuffer(fixedUuids)
   const survey = JSON.parse(readEntries(buffer).readAsText('survey.json'))
   const nodeDefs = Object.values(survey.nodeDefs) as Array<{
-    uuid: string
+    uuid: ArenaUuid
     type: string
-    parentUuid: string | null
+    parentUuid: ArenaUuid | null
     props: { name: string; key?: boolean }
   }>
 

@@ -1,3 +1,5 @@
+import type { ArenaUuid } from '@openforis/arena-core'
+
 export const SystemStatisticsConstants = {
   // daily active users and app versions in use: the last days, today included
   activeUsersDays: 30,
@@ -47,7 +49,7 @@ export type SystemStatisticsAppPlatform = {
 
 // user whose latest version of an app and platform is older than the latest one in use
 export type SystemStatisticsOutdatedUser = {
-  userUuid: string
+  userUuid: ArenaUuid
   userName: string | null
   userEmail: string
   appId: string
@@ -125,7 +127,7 @@ export type SystemStatistics = {
 
 // one row of the app usage table: use of an app version and platform by a user in a day
 export type SystemUserAppUsage = {
-  userUuid: string
+  userUuid: ArenaUuid
   userName: string | null
   userEmail: string
   date: string

@@ -2,7 +2,6 @@ import './ImagePreview.scss'
 
 import { useCallback, useEffect, useRef, useState } from 'react'
 import axios from 'axios'
-import { heicTo } from 'heic-to'
 
 import { AppIcon } from '@webapp/components/AppIcon'
 import LoadingBar from '@webapp/components/LoadingBar'
@@ -29,14 +28,16 @@ const fetchFile = async ({ file, path }) => {
 }
 
 // Ensures that HEIC images are converted to JPEG before being displayed, as HEIC is not widely supported by browsers.
-const ensureJpegConversion = ({ blob, contentType }: { blob: Blob; contentType: string }): Promise<Blob> => {
+const ensureJpegConversion = async ({ blob, contentType }: { blob: Blob; contentType: string }): Promise<Blob> => {
   if (contentType === mimeTypes.heic) {
+    // big library, loaded only when needed
+    const { heicTo } = await import('heic-to')
     return heicTo({
       blob,
       type: mimeTypes.jpeg as `image/${string}`,
     })
   }
-  return Promise.resolve(blob)
+  return blob
 }
 
 type ImagePreviewProps = {

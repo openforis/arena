@@ -1,5 +1,7 @@
 import type { Page } from '@playwright/test'
 
+import type { ArenaUuid } from '@openforis/arena-core'
+
 import { type DismissedTargets, toBucket } from '@webapp/ai/suggestions/state/types'
 import { TestId } from '@webapp/utils/testId'
 import { expect, test } from '../fixtures'
@@ -84,7 +86,7 @@ const openArea = async (page: Page, label: string): Promise<void> => {
  */
 const readStoredSuggestion = async (
   page: Page,
-  userUuid: string,
+  userUuid: ArenaUuid,
   surveyId: number,
   id: string
 ): Promise<{ pending: boolean; inProgress: boolean; dismissed: DismissedTargets } | null> => {
@@ -103,7 +105,7 @@ const readStoredSuggestion = async (
  * Waits until the store holds a suggestion as pending and not in progress (an absent state keeps waiting).
  * @param {string} id - Suggestion id.
  */
-const expectStoredPending = async (page: Page, userUuid: string, surveyId: number, id: string): Promise<void> => {
+const expectStoredPending = async (page: Page, userUuid: ArenaUuid, surveyId: number, id: string): Promise<void> => {
   await expect
     .poll(
       async () => {

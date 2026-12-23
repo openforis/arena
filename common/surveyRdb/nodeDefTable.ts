@@ -1,7 +1,6 @@
 import type { ArenaAnyNodeDef, ArenaNodeDefEntity } from '@openforis/arena-core'
 
 import ColumnNodeDef from '@common/model/db/tables/dataNodeDef/columnNodeDef'
-import * as A from '@core/arena'
 import * as NodeDef from '@core/survey/nodeDef'
 
 type NodeDefsColumnsParams = { nodeDefs: ArenaAnyNodeDef[]; includeExtendedCols?: boolean }
@@ -54,11 +53,3 @@ export const getNodeDefsByColumnNames = ({
   }
   return nodeDefsByColumnName
 }
-
-export const extractNodeDefNameFromViewName: (viewName: string | null | undefined) => string = A.pipe(
-  A.defaultTo(''),
-  A.split(tablePrefix),
-  A.last,
-  A.split(viewSuffix),
-  A.head
-)

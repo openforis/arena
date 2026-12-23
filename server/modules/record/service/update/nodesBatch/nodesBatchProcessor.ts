@@ -1,7 +1,14 @@
 /**
  * Applies the edits of one record inside the record lock (see RecordsUpdateThread.processNodesBatchPersistMsg).
  */
-import type { ArenaRecord, ArenaRecordNode, ArenaSurvey, ArenaUser, ArenaValidation } from '@openforis/arena-core'
+import type {
+  ArenaRecord,
+  ArenaRecordNode,
+  ArenaSurvey,
+  ArenaUser,
+  ArenaUuid,
+  ArenaValidation,
+} from '@openforis/arena-core'
 import { Authorizer } from '@openforis/arena-core'
 import { WebSocketEvent } from '@openforis/arena-server'
 
@@ -42,24 +49,24 @@ type NodeEditParams = {
 }
 
 type NodePersistParams = NodeEditParams & {
-  nodesUpdateListener?: (updatedNodes: { [nodeUuid: string]: ArenaRecordNode }) => void
+  nodesUpdateListener?: (updatedNodes: { [nodeUuid: ArenaUuid]: ArenaRecordNode }) => void
   nodesValidationListener?: (validation: ArenaValidation) => void
 }
 
 export type NodesBatchProcessorDeps = {
   getSurvey: (msg: NodesBatchPersistMessage) => Promise<ArenaSurvey>
-  runWithRecordLock: <T>(recordUuid: string, fn: (t: DbClient) => Promise<T>) => Promise<T>
+  runWithRecordLock: <T>(recordUuid: ArenaUuid, fn: (t: DbClient) => Promise<T>) => Promise<T>
   getOrFetchRecord: (params: {
     msg: NodesBatchPersistMessage
-    recordUuid: string
+    recordUuid: ArenaUuid
     t: DbClient
   }) => Promise<ArenaRecord | null>
   // step and owner as they are in the database: the thread cache does not see their changes
   fetchRecordStepAndOwner: (params: {
     msg: NodesBatchPersistMessage
-    recordUuid: string
+    recordUuid: ArenaUuid
     t: DbClient
-  }) => Promise<{ step: string; ownerUuid: string } | null>
+  }) => Promise<{ step: string; ownerUuid: ArenaUuid } | null>
   // the group qualifier filters of the user
   fetchQualifierFilters: (params: {
     msg: NodesBatchPersistMessage
@@ -76,19 +83,19 @@ export type NodesBatchProcessorDeps = {
   // uuid of the record owning the node, or null when the node does not exist (in any record)
   findNodeRecordUuid: (params: {
     msg: NodesBatchPersistMessage
-    nodeUuid: string
+    nodeUuid: ArenaUuid
     t: DbClient
-  }) => Promise<string | null>
+  }) => Promise<ArenaUuid | null>
   persistNode: (params: NodePersistParams, t: DbClient) => Promise<ArenaRecord>
   // uuids of the node defs whose values the edit would clear (they become non-applicable)
-  findNodeDefUuidsToClear: (params: NodeEditParams) => Promise<string[]>
+  findNodeDefUuidsToClear: (params: NodeEditParams) => Promise<ArenaUuid[]>
   cacheRecord: (params: {
     msg: NodesBatchPersistMessage
-    recordUuid: string
+    recordUuid: ArenaUuid
     record: ArenaRecord
     t: DbClient
   }) => Promise<void>
-  clearCachedRecord: (params: { msg: NodesBatchPersistMessage; recordUuid: string }) => Promise<void>
+  clearCachedRecord: (params: { msg: NodesBatchPersistMessage; recordUuid: ArenaUuid }) => Promise<void>
   postMessage: (message: ThreadMessage) => void
   logError: (message: string) => void
   // current time in epoch ms (injectable for tests)

@@ -33,8 +33,6 @@ export const getPublicServerUrl = (req: ExpressRequest) => {
   return getServerUrl(req)
 }
 
-export const getHost = (req: ExpressRequest) => req.header('host')
-
 export const getUrl = A.prop('url')
 
 // query, path and body params (body first), with 'true' / 'false' strings converted to booleans
@@ -110,8 +108,6 @@ export const getUpdatablePropKey = (req: ExpressRequest, updatablePropKeys) => {
 }
 
 export const getFile = A.pathOr(null, ['files', 'file'])
-// files uploaded with express-fileupload (files) or multer (file)
-export const getFiles = (req: ExpressRequest & { files?: unknown; file?: unknown }) => req?.files || req?.file || null
 export const getFilePath = (req: ExpressRequest) => getFile(req)?.tempFilePath || null
 
 export const getBody = A.propOr(null, 'body')
@@ -127,10 +123,6 @@ export const getSurveyCycleKey = A.pipe(getUser, User.getPrefSurveyCurrentCycle)
 const getHeader = (name: string) => A.path(['headers', name])
 
 export const getSocketId = getHeader('socketid')
-
-// HTTPS
-
-export const isHttps = (req: ExpressRequest) => req.secure || req.header('x-forwarded-proto') === 'https'
 
 // Download file name set by download auth middleware
 export const getDownloadFileName = A.prop('downloadFileName')

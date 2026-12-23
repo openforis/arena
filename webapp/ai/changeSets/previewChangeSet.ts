@@ -2,6 +2,8 @@
  * Validates a change set on a copy of the survey with the form designer's validators. A proposal that the designer
  * would refuse never reaches a card.
  */
+import type { ArenaUuid } from '@openforis/arena-core'
+
 import * as NodeDef from '@core/survey/nodeDef'
 import { isKeyEditDisabled, isMaxKeysCountReached, isMultipleEditDisabled } from '@core/survey/nodeDefEditGuards'
 import * as NodeDefExpression from '@core/survey/nodeDefExpression'
@@ -46,7 +48,7 @@ const issue = (t: Translate, field: string, key: string, params: Record<string, 
   { field, message: t(`aiAssistant:issues.${key}`, params) },
 ]
 
-const nodeDefNotFound = (t: Translate, uuid: string) => issue(t, 'nodeDefUuid', 'nodeDefNotFound', { name: uuid })
+const nodeDefNotFound = (t: Translate, uuid: ArenaUuid) => issue(t, 'nodeDefUuid', 'nodeDefNotFound', { name: uuid })
 
 // languages of a labels/descriptions map that the survey does not have
 const checkTextLanguages = (survey: any, nodeDef: any, t: Translate): FieldIssue[] => {
@@ -195,7 +197,7 @@ export const withDependencyGraphForRenames = async (changeSet: ChangeSet, survey
  */
 export const applyOperations = (changeSet: ChangeSet, survey: any, t: Translate) => {
   const issues: ChangeSetIssue[] = []
-  const firstOperationByUuid = new Map<string, number>()
+  const firstOperationByUuid = new Map<ArenaUuid, number>()
   const seenKeys = new Set<string>()
   let draft = survey
   for (const [index, op] of changeSet.operations.entries()) {
@@ -209,7 +211,7 @@ export const applyOperations = (changeSet: ChangeSet, survey: any, t: Translate)
     draft = applyOperationToSurvey(draft, op)
     const uuid = getOperationNodeDefUuid(op)
     // the expressions of the node defs depending on a renamed one use the old name: validate them too
-    const dependentUuids: string[] = isRename(op) ? Survey.getNodeDefDependentsUuids(uuid)(draft) : []
+    const dependentUuids: ArenaUuid[] = isRename(op) ? Survey.getNodeDefDependentsUuids(uuid)(draft) : []
     for (const touchedUuid of [uuid, ...dependentUuids]) {
       if (!firstOperationByUuid.has(touchedUuid)) firstOperationByUuid.set(touchedUuid, index)
     }
@@ -219,7 +221,7 @@ export const applyOperations = (changeSet: ChangeSet, survey: any, t: Translate)
 
 export const validateTouchedNodeDefs = async (
   draft: any,
-  firstOperationByUuid: Map<string, number>,
+  firstOperationByUuid: Map<ArenaUuid, number>,
   t: Translate
 ): Promise<ChangeSetIssue[]> => {
   const issues: ChangeSetIssue[] = []

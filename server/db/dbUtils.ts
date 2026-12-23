@@ -200,6 +200,12 @@ export const getPropColCombined = (
   return `(${getPropsCombined(draft, columnPrefix, null)})${asText ? '->>' : '->'}'${propName}'${aliasSql}`
 }
 
+// true if the prop (read from the props combining draft and published props, if draft) is a non-empty array
+export const getPropArrayNotEmptyCondition = (propName: string, draft: boolean, columnPrefix = ''): string => {
+  const propCol = getPropColCombined(propName, draft, columnPrefix, false)
+  return `(jsonb_typeof(${propCol}) = 'array' AND ${propCol} <> '[]'::jsonb)`
+}
+
 // LIKE condition on a prop, with the named parameter searchValue (e.g. lower(col) LIKE $/searchValue/)
 export const getPropFilterCondition = (propName: string, draft: boolean, columnPrefix = ''): string =>
   `lower(${getPropColCombined(propName, draft, columnPrefix)}) LIKE $/searchValue/`
@@ -210,18 +216,24 @@ export const filterTypes = {
   endsWith: 'endsWith',
 } as const
 
+/**
+ * Escapes the LIKE wildcards (and the escape char) of a search text, so it matches literally.
+ */
+export const escapeLikeWildcards = (value: string): string => value.replaceAll(/[\\%_]/g, String.raw`\$&`)
+
 export const prepareParameterForFilter = (
   value: string | number | null | undefined,
   filterType: string = filterTypes.includes
 ): string | null => {
   if (Objects.isEmpty(value)) return null
+  const escaped = escapeLikeWildcards(String(value))
   switch (filterType) {
     case filterTypes.includes:
-      return `%${value}%`
+      return `%${escaped}%`
     case filterTypes.startsWith:
-      return `%${value}`
+      return `${escaped}%`
     default:
-      return `${value}%`
+      return `%${escaped}`
   }
 }
 

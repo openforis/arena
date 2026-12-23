@@ -1,6 +1,6 @@
 import type { Response as ExpressResponse } from 'express'
 
-import type { ArenaAnyNodeDef, ArenaNodeDefEntity, ArenaUser } from '@openforis/arena-core'
+import type { ArenaAnyNodeDef, ArenaNodeDefEntity, ArenaUser, ArenaUuid } from '@openforis/arena-core'
 
 import * as Chain from '@common/analysis/chain'
 import { TableChain } from '@common/model/db'
@@ -31,7 +31,7 @@ export const generateScript = ({
 }: {
   surveyId: number
   cycle: string
-  chainUuid: string
+  chainUuid: ArenaUuid
   serverUrl: string
   token: string
 }) => new RChain({ surveyId, cycle, chainUuid, serverUrl, token }).init()
@@ -49,8 +49,8 @@ export const fetchNodeData = async ({
   res: ExpressResponse
   surveyId: number
   cycle: string
-  chainUuid: string
-  nodeDefUuid: string
+  chainUuid: ArenaUuid
+  nodeDefUuid: ArenaUuid
   draft?: boolean
   fileFormat?: string
 }) => {
@@ -97,8 +97,8 @@ export const startPersistResultsJob = ({
   user: ArenaUser
   surveyId: number
   cycle: string
-  entityDefUuid: string
-  chainUuid: string
+  entityDefUuid: ArenaUuid
+  chainUuid: ArenaUuid
   inputFileId: string
 }) => {
   const job = new PersistResultsJob({ user, surveyId, cycle, chainUuid, nodeDefUuid: entityDefUuid, inputFileId })
@@ -115,7 +115,7 @@ export const startPersistOlapDataJob = ({
   user: ArenaUser
   surveyId: number
   cycle: string
-  chainUuid: string
+  chainUuid: ArenaUuid
   inputFileId: string
 }) => {
   const job = new PersistOlapDataJob({ user, surveyId, cycle, chainUuid, inputFileId })
@@ -148,7 +148,7 @@ export const persistUserScripts = async ({
 }: {
   user: ArenaUser
   surveyId: number
-  chainUuid: string
+  chainUuid: ArenaUuid
   filePath: string
 }) => {
   const fileZip = new FileZip(filePath)

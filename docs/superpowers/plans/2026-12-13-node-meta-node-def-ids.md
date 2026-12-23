@@ -258,7 +258,7 @@ VALUE ... ORDER BY id`, identity sequence restarted after the max id, `DROP TABL
 - Measured on 500k synthetic rows: 143.7 bytes per row before phase A, 151.7 in phase A, 136.5 after the rebuild
   (`ALTER TABLE ... DROP COLUMN` + `VACUUM FULL` would give 143.6: the dropped column keeps its slot).
 - `DROP TABLE node CASCADE` drops the RDB views reading it (`_node_hierarchy_disaggregated` and
-  `_node_keys_hierarchy`, built on it): survey data migration step 3.1.4 recreates them where the RDB has the node
+  `_node_keys_hierarchy`, built on it): survey data migration step 3.1.5 recreates them where the RDB has the node
   keys view (`createNodeHierarchyViewsIfMissing`).
 - arena reads the node def uuid from `node_def` (`NodeRepository.getNodeDefUuidSelectField`,
   `TableNode.columnNodeDefUuidSelect`, joins in the hierarchy view), so the node objects, the RDB views and the
@@ -292,7 +292,7 @@ the same, on the new index.
 - [x] 2.2 ~~arena: data migration step filling `node_def_id` in batches~~: done by the 2.1 migration; the RDB views and the output columns (`node_def_uuid` in the views, `massiveUpdateNodes`, `json_object_agg` keys, validation report output) stay on `node_def_uuid` until phase B.
 - [x] 2.3 arena: node repository writes both columns; filters on `node_def_id` in the node repository (file nodes, child nodes, deletes, hCode repair), validation report, data view duplicates check, data tables insert.
 - [x] 2.4 Tests (below); release N (3.1.3).
-- [x] 2.5 arena-server: phase B survey migration (table rebuild, trigger and `node_def_uuid` dropped); arena: `node_def_uuid` no longer written nor read from `node`, data migration step 3.1.4 recreating the RDB views; down script in `docs/`; release N+1.
+- [x] 2.5 arena-server: phase B survey migration (table rebuild, trigger and `node_def_uuid` dropped); arena: `node_def_uuid` no longer written nor read from `node`, data migration step 3.1.5 recreating the RDB views; down script in `docs/`; release N+1.
 
 ### Tests
 

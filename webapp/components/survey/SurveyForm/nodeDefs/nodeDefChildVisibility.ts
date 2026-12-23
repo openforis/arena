@@ -1,8 +1,10 @@
+import type { ArenaUuid } from '@openforis/arena-core'
+
 import * as Node from '@core/record/node'
 import * as Record from '@core/record/record'
 import * as NodeDefLayout from '@core/survey/nodeDefLayout'
 
-type IsChildFilledParams = { record: any; parentNode: any; childDefUuid: string }
+type IsChildFilledParams = { record: any; parentNode: any; childDefUuid: ArenaUuid }
 
 export const isChildFilledByUser = ({ record, parentNode, childDefUuid }: IsChildFilledParams): boolean =>
   !!record &&

@@ -1,6 +1,8 @@
 /**
  * English descriptions of operations and results, for the note sent back to the model after Apply.
  */
+import type { ArenaUuid } from '@openforis/arena-core'
+
 import * as Category from '@core/survey/category'
 import * as NodeDef from '@core/survey/nodeDef'
 import * as Survey from '@core/survey/survey'
@@ -9,7 +11,7 @@ import { isCategoryItemLabelOperation } from './categoryItemLabels/types'
 import { isRecordEditOperation } from './recordEdits/types'
 import type { ChangeOperation, ChangeSet, OperationResult } from './types'
 
-const findName = (uuid: string, changeSet: ChangeSet, survey: any): string => {
+const findName = (uuid: ArenaUuid, changeSet: ChangeSet, survey: any): string => {
   const existing = Survey.getNodeDefByUuid(uuid)(survey)
   if (existing) return NodeDef.getName(existing)
   const create = changeSet.operations.find(
@@ -23,7 +25,7 @@ const findName = (uuid: string, changeSet: ChangeSet, survey: any): string => {
  * @param {string} uuid - Category uuid.
  * @returns {string} The name (the uuid when the category is gone).
  */
-const findCategoryName = (uuid: string, survey: any): string => {
+const findCategoryName = (uuid: ArenaUuid, survey: any): string => {
   const category = Survey.getCategoryByUuid(uuid)(survey)
   return category ? Category.getName(category) : uuid
 }

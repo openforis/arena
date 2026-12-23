@@ -1,4 +1,4 @@
-import type { ArenaAnyNodeDef, ArenaNodeDefMeta, ArenaNodeDefPropsAdvanced } from '@openforis/arena-core'
+import type { ArenaAnyNodeDef, ArenaNodeDefMeta, ArenaNodeDefPropsAdvanced, ArenaUuid } from '@openforis/arena-core'
 import { Objects } from '@openforis/arena-core'
 import { DB, NodeDefRepository as NodeDefRepositoryServer, Schemata, TableNodeDef } from '@openforis/arena-server'
 
@@ -200,7 +200,7 @@ export const fetchNodeDefsBySurveyId = (
 export const fetchNodeDefIdsAndUuids = (
   { surveyId }: { surveyId: number },
   client: DbClient = DB
-): Promise<{ id: string; uuid: string }[]> =>
+): Promise<{ id: string; uuid: ArenaUuid }[]> =>
   client.map(`SELECT id::text AS id, uuid::text AS uuid FROM ${getSchemaSurvey(surveyId)}.node_def`, [], (row) => row)
 
 export const fetchRootNodeDef = (surveyId: number, draft: boolean, client: DbClient = DB) =>
@@ -214,7 +214,7 @@ export const fetchRootNodeDef = (surveyId: number, draft: boolean, client: DbCli
 
 export const fetchNodeDefByUuid = (
   surveyId: number,
-  nodeDefUuid: string,
+  nodeDefUuid: ArenaUuid,
   draft: boolean,
   advanced = false,
   client: DbClient = DB
@@ -227,7 +227,7 @@ export const fetchNodeDefByUuid = (
     (row) => dbTransformCallback({ row, draft, advanced })
   )
 
-const fetchNodeDefsByParentUuid = (surveyId: number, parentUuid: string, draft: boolean, client: DbClient = DB) =>
+const fetchNodeDefsByParentUuid = (surveyId: number, parentUuid: ArenaUuid, draft: boolean, client: DbClient = DB) =>
   client.map(
     `
     SELECT ${nodeDefSelectFields}
@@ -241,7 +241,7 @@ const fetchNodeDefsByParentUuid = (surveyId: number, parentUuid: string, draft: 
 
 const fetchAreaBasedEstimateNodeDefsOf = (
   surveyId: number,
-  nodeDefUuid: string,
+  nodeDefUuid: ArenaUuid,
   draft: boolean,
   client: DbClient = DB
 ) =>
@@ -268,8 +268,8 @@ export const updateNodeDefProps = async (
     meta = {},
   }: {
     surveyId: number
-    nodeDefUuid: string
-    parentUuid: string
+    nodeDefUuid: ArenaUuid
+    parentUuid: ArenaUuid
     props?: Record<string, any>
     propsAdvanced?: ArenaNodeDefPropsAdvanced
     meta?: Partial<ArenaNodeDefMeta>
@@ -295,7 +295,7 @@ export const updateNodeDefProps = async (
 
 // props of a node def to update
 export type NodeDefPropsUpdate = {
-  nodeDefUuid: string
+  nodeDefUuid: ArenaUuid
   props?: Record<string, unknown>
   propsAdvanced?: Record<string, unknown>
 }
@@ -333,7 +333,7 @@ export const updateNodeDefPropsInBatch = async (
 }
 
 export const updateNodeDefType = async (
-  { surveyId, nodeDefUuid, type }: { surveyId: number; nodeDefUuid: string; type: string },
+  { surveyId, nodeDefUuid, type }: { surveyId: number; nodeDefUuid: ArenaUuid; type: string },
   client: DbClient = DB
 ) => {
   checkNodeDefType(type)
@@ -352,7 +352,7 @@ export const updateNodeDefTypeAndProps = async (
     propsAdvanced = {},
   }: {
     surveyId: number
-    nodeDefUuid: string
+    nodeDefUuid: ArenaUuid
     // validated by checkNodeDefType
     type: string
     props?: Record<string, any>
@@ -382,7 +382,7 @@ export const updateNodeDefTypeAndProps = async (
 
 const copyNodeDefsCyclesLayout = async (
   surveyId: number,
-  nodeDefUuid: string,
+  nodeDefUuid: ArenaUuid,
   cycleStart: string,
   cycles: string[],
   client: DbClient = DB
@@ -424,7 +424,7 @@ export const addNodeDefsCycles = async (
 
 export const deleteNodeDefsCyclesLayout = (
   surveyId: number,
-  nodeDefUuid: string,
+  nodeDefUuid: ArenaUuid,
   cycles: string[],
   client: DbClient = DB
 ) =>
@@ -487,7 +487,7 @@ export const unpublishNodeDefsProps = (surveyId: number, client: DbClient = DB) 
 
 // ============== DELETE
 
-export const markNodeDefDeleted = async (surveyId: number, nodeDefUuid: string, client: DbClient = DB) => {
+export const markNodeDefDeleted = async (surveyId: number, nodeDefUuid: ArenaUuid, client: DbClient = DB) => {
   const nodeDef = await client.one(
     `
     UPDATE ${getSchemaSurvey(surveyId)}.node_def 

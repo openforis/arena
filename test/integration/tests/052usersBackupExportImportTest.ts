@@ -1,6 +1,6 @@
 import * as fsp from 'node:fs/promises'
 
-import { JobStatus } from '@openforis/arena-core'
+import { ArenaUuid, JobStatus } from '@openforis/arena-core'
 
 import * as AuthGroup from '@core/auth/authGroup'
 import * as Survey from '@core/survey/survey'
@@ -25,8 +25,8 @@ const email = `${name}@openforis-arena.org`
 const userGroupName = `${name}_group`
 
 let surveyId: number
-let surveyUuid: string
-let userUuid: string
+let surveyUuid: ArenaUuid
+let userUuid: ArenaUuid
 let backupFilePath: string
 
 const setUserSurveyRole = async (groupName: string) => {

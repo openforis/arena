@@ -4,6 +4,8 @@
  * would propose a few texts at a time) and proposed on one change set card. Run by the Do it of a suggestion
  * (runSuggestionBatchTurn) and by the batch tools of the model (tools/design/batchTools).
  */
+import type { ArenaUuid } from '@openforis/arena-core'
+
 import type { AiFeatureKey } from '@common/ai/features'
 import { AiLimits } from '@common/ai/limits'
 import type { AiDataDictionaryNodeDef, generateDataDictionaryDescriptions } from '@common/ai/tasks/dataDictionary'
@@ -78,7 +80,7 @@ const toLangLabel = (lang: string): string => getLanguageLabel(lang) || lang
  */
 const toTextDrafts = (
   survey: any,
-  texts: { nodeDefUuid: string; kind: 'labels' | 'descriptions'; lang: string; aiText: string }[]
+  texts: { nodeDefUuid: ArenaUuid; kind: 'labels' | 'descriptions'; lang: string; aiText: string }[]
 ): ChangeOperationDraft[] => {
   const drafts: ChangeOperationDraft[] = []
   for (const { nodeDefUuid, kind, lang, aiText } of texts) {
@@ -95,7 +97,7 @@ const toTextDrafts = (
  * @param {string[]} uuids - Category uuids (none: all).
  * @returns {object[]} The categories, with their names.
  */
-const toCategories = (survey: any, uuids: string[]) => {
+const toCategories = (survey: any, uuids: ArenaUuid[]) => {
   const categories =
     uuids.length > 0 ? uuids.map((uuid) => Survey.getCategoryByUuid(uuid)(survey)) : Survey.getCategoriesArray(survey)
   return categories.flatMap((category: any) =>

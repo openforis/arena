@@ -1,3 +1,5 @@
+import type { ArenaUuid } from '@openforis/arena-core'
+
 type DataValue = string | number | boolean | null | undefined
 
 type DataRow = Record<string, DataValue>
@@ -12,7 +14,7 @@ type DataMatrixParams = {
 
 type MatrixRow = {
   rowValues: Record<string, string>
-  valuesByRecordUuid: Map<string, Set<string>>
+  valuesByRecordUuid: Map<ArenaUuid, Set<string>>
 }
 
 type DataMatrix = {
@@ -38,11 +40,11 @@ const generateRecordFieldNames = ({
   labelByRecordUuid,
   reservedNames,
 }: {
-  labelByRecordUuid: Map<string, string>
+  labelByRecordUuid: Map<ArenaUuid, string>
   reservedNames: string[]
 }): Map<string, string> => {
   const usedNames = new Set(reservedNames)
-  const fieldNameByRecordUuid = new Map<string, string>()
+  const fieldNameByRecordUuid = new Map<ArenaUuid, string>()
   const sortedEntries = [...labelByRecordUuid].sort(([, labelA], [, labelB]) => compareNatural(labelA, labelB))
   for (const [recordUuid, label] of sortedEntries) {
     let fieldName = label
@@ -63,7 +65,7 @@ const addValueToMatrixRow = ({
   value,
 }: {
   matrixRow: MatrixRow
-  recordUuid: string
+  recordUuid: ArenaUuid
   value: string
 }): void => {
   if (!value) return
@@ -84,7 +86,7 @@ const compareMatrixRows =
 
 const matrixRowToItem = (
   { rowValues, valuesByRecordUuid }: MatrixRow,
-  fieldNameByRecordUuid: Map<string, string>
+  fieldNameByRecordUuid: Map<ArenaUuid, string>
 ): Record<string, string> =>
   Object.fromEntries([
     ...Object.entries(rowValues),
@@ -103,7 +105,7 @@ const matrixRowToItem = (
 export const buildDataMatrix = (params: DataMatrixParams): DataMatrix => {
   const { rows, recordUuidField, rowFields, valueField } = params
   const [mainRowField] = rowFields
-  const labelByRecordUuid = new Map<string, string>()
+  const labelByRecordUuid = new Map<ArenaUuid, string>()
   const matrixRowsByKey = new Map<string, MatrixRow>()
 
   for (const row of rows) {

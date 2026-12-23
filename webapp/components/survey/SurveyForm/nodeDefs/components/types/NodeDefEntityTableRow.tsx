@@ -4,10 +4,8 @@ import type { ArenaAnyNodeDef, ArenaRecordNode } from '@openforis/arena-core'
 
 import * as NodeDef from '@core/survey/nodeDef'
 import * as NodeDefLayout from '@core/survey/nodeDefLayout'
-import { isChildHiddenWhenNotRelevant } from '@webapp/components/survey/SurveyForm/nodeDefs/nodeDefChildVisibility'
 import { useAppDispatch } from '@webapp/store'
-import { NodeDefsActions, useSurveyCycleKey } from '@webapp/store/survey'
-import { useRecord } from '@webapp/store/ui/record'
+import { NodeDefsActions } from '@webapp/store/survey'
 import { elementOffset } from '@webapp/utils/domUtils'
 import NodeDeleteButton from '../NodeDeleteButton'
 
@@ -25,7 +23,6 @@ type NodeDefEntityTableRowProps = {
   canEditRecord: boolean
   renderType: string
   i?: any
-  siblingEntities?: any[]
   // other props are passed through to the cells
   [key: string]: any
 }
@@ -42,7 +39,6 @@ const NodeDefEntityTableRow = forwardRef((props: NodeDefEntityTableRowProps, ref
     nodeDef,
     nodeDefColumns = [],
     renderType,
-    siblingEntities,
   } = props
 
   const placeholderRef = useRef<HTMLDivElement>(null)
@@ -53,9 +49,6 @@ const NodeDefEntityTableRow = forwardRef((props: NodeDefEntityTableRowProps, ref
   const [resizing, setResizing] = useState(false)
 
   const dispatch = useAppDispatch()
-
-  const cycle = useSurveyCycleKey()
-  const record = useRecord()
 
   const draggable = edit && canEditDef && !resizing
   const resizable = edit && renderType === NodeDefLayout.renderType.tableHeader
@@ -144,42 +137,24 @@ const NodeDefEntityTableRow = forwardRef((props: NodeDefEntityTableRowProps, ref
     (renderType === NodeDefLayout.renderType.tableHeader ? '-header' : '') +
     (dragInProgress ? ' drag-in-progress' : '')
 
-  const isChildHidden = (nodeDefChild) => {
-    if (!entry) {
-      return false
-    }
-    if (NodeDef.isReadOnly(nodeDefChild) && NodeDef.isHidden(nodeDefChild)) {
-      return true
-    }
-    // column hidden only when the field is not relevant and empty in every row
-    return (
-      NodeDefLayout.isHiddenWhenNotRelevant(cycle)(nodeDefChild) &&
-      siblingEntities.every((siblingEntity) =>
-        isChildHiddenWhenNotRelevant({ cycle, record, parentNode: siblingEntity, childDef: nodeDefChild })
-      )
-    )
-  }
-
   return (
     <div ref={rowRef} className={className} data-testid={id} id={`${NodeDef.getUuid(nodeDef)}_${i}`}>
-      {nodeDefColumns
-        .filter((nodeDefChild) => !isChildHidden(nodeDefChild))
-        .map((nodeDefChild) => (
-          <NodeDefEntityTableCell
-            key={nodeDefChild.uuid}
-            {...props}
-            nodeDef={nodeDefChild}
-            parentNode={node}
-            draggable={draggable}
-            renderType={renderType}
-            resizable={resizable}
-            onDragStart={dragStart}
-            onDragOver={dragOver}
-            onDragEnd={dragEnd}
-            onResizeStart={onChildResizeStart}
-            onResizeStop={onChildResizeStop}
-          />
-        ))}
+      {nodeDefColumns.map((nodeDefChild) => (
+        <NodeDefEntityTableCell
+          key={nodeDefChild.uuid}
+          {...props}
+          nodeDef={nodeDefChild}
+          parentNode={node}
+          draggable={draggable}
+          renderType={renderType}
+          resizable={resizable}
+          onDragStart={dragStart}
+          onDragOver={dragOver}
+          onDragEnd={dragEnd}
+          onResizeStart={onChildResizeStart}
+          onResizeStop={onChildResizeStop}
+        />
+      ))}
 
       {
         // placeholder used for drag&drop (during survey editing)

@@ -1,6 +1,8 @@
 /**
  * App instance of the AI capabilities store (current user, browser fetch, localStorage, shared settings cache).
  */
+import type { ArenaUuid } from '@openforis/arena-core'
+
 import { isLocalProviderId } from '@common/ai/providerIds'
 import * as User from '@core/user/user'
 import { getBrowserLocalStorage } from '@webapp/ai/storage/resilientStorage'
@@ -35,7 +37,7 @@ const capabilitiesStore = createCapabilitiesStore({
 /**
  * Returns the UUID of the logged-in user, or null.
  */
-export const getCurrentUserUuid = (): string | null => User.getUuid(UserState.getUser(reduxStore.getState())) ?? null
+export const getCurrentUserUuid = (): ArenaUuid | null => User.getUuid(UserState.getUser(reduxStore.getState())) ?? null
 
 export const getAiCapabilitiesStore = (): AiCapabilitiesStore => capabilitiesStore
 

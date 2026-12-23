@@ -13,8 +13,8 @@ describe('surveyDataMigrationSteps', () => {
     expect(surveyDataMigrationSteps).toHaveLength(12)
   })
 
-  it('exposes the latest version as 3.1.4, computed via version comparison', () => {
-    expect(latestSurveyDataMigrationVersion).toBe('3.1.4')
+  it('exposes the latest version as 3.1.5, computed via version comparison', () => {
+    expect(latestSurveyDataMigrationVersion).toBe('3.1.5')
   })
 })
 

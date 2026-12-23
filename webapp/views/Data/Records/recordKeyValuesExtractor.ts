@@ -1,4 +1,4 @@
-import { Numbers, Objects, Points } from '@openforis/arena-core'
+import { ArenaUuid, Numbers, Objects, Points } from '@openforis/arena-core'
 
 import * as DateUtils from '@core/dateUtils'
 import * as Record from '@core/record/record'
@@ -149,7 +149,7 @@ const extractKeyValues = ({
 }: {
   survey: any
   record: any
-  categoryItemsByCodeDefUuid?: { [codeDefUuid: string]: any[] } | null
+  categoryItemsByCodeDefUuid?: { [codeDefUuid: ArenaUuid]: any[] } | null
   lang?: string | null
 }) => {
   const nodeDefKeys = Survey.getNodeDefRootKeys(survey)
@@ -167,7 +167,7 @@ const extractKeyValuesAndLabels = ({
 }: {
   survey: any
   record: any
-  categoryItemsByCodeDefUuid?: { [codeDefUuid: string]: any[] } | null
+  categoryItemsByCodeDefUuid?: { [codeDefUuid: ArenaUuid]: any[] } | null
   lang?: string | null
 }) => {
   const nodeDefKeys = Survey.getNodeDefRootKeys(survey)

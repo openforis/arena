@@ -1,5 +1,7 @@
 import { useCallback } from 'react'
 
+import type { ArenaUuid } from '@openforis/arena-core'
+
 import * as API from '@webapp/service/api'
 import { useAppDispatch } from '@webapp/store'
 import { SurveyActions, useSurveyId } from '@webapp/store/survey'
@@ -17,7 +19,7 @@ export const useUpdateVernacularLanguageCodes = ({ setState }) => {
       langCodes,
       deleteUnpublishedVernacularNames = false,
     }: {
-      taxonomyUuid: string
+      taxonomyUuid: ArenaUuid
       langCodes: string[]
       deleteUnpublishedVernacularNames?: boolean
     }) => {
