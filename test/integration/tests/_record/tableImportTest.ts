@@ -54,8 +54,16 @@ const _writeTempFile = async ({ fileFormat, rows }) => {
   return filePath
 }
 
-const _runImport = async ({ user, survey, fileFormat, rows, JobClass = DataImportJob, ...params }) => {
-  const plotDef = Survey.getNodeDefByName(plotName)(survey)
+const _runImport = async ({
+  user,
+  survey,
+  fileFormat,
+  rows,
+  entityName = plotName,
+  JobClass = DataImportJob,
+  ...params
+}) => {
+  const entityDef = Survey.getNodeDefByName(entityName)(survey)
   const job = new JobClass({
     user,
     surveyId: Survey.getId(survey),
@@ -63,7 +71,7 @@ const _runImport = async ({ user, survey, fileFormat, rows, JobClass = DataImpor
     fileFormat,
     abortOnErrors: true,
     cycle: Survey.cycleOneKey,
-    nodeDefUuid: NodeDef.getUuid(plotDef),
+    nodeDefUuid: NodeDef.getUuid(entityDef),
     ...params,
   })
   await job.start()
@@ -157,6 +165,16 @@ export const tableImportScopedToOpenRecordTest = async ({ user, fileFormat }) =>
       user,
       survey,
       fileFormat,
+      entityName: clusterName,
+      rows: [[clusterIdName], [1]],
+      insertNewRecords: true,
+    })
+  )
+  _expectJobSucceeded(
+    await _runImport({
+      user,
+      survey,
+      fileFormat,
       rows: [
         [clusterIdName, plotIdName, plotSizeName],
         [1, 1, 10],
@@ -241,6 +259,16 @@ export const tableImportBatchDeleteSelectedRowsTest = async ({ user, fileFormat 
   const plotDef = Survey.getNodeDefByName(plotName)(survey)
   const plotDefUuid = NodeDef.getUuid(plotDef)
 
+  _expectJobSucceeded(
+    await _runImport({
+      user,
+      survey,
+      fileFormat,
+      entityName: clusterName,
+      rows: [[clusterIdName], [1], [2]],
+      insertNewRecords: true,
+    })
+  )
   _expectJobSucceeded(
     await _runImport({
       user,

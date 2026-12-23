@@ -188,24 +188,30 @@ export default class FlatDataImportJob extends DataImportBaseJob {
     this.tableImportSkippedRows = 0
   }
 
+  getImportContext() {
+    return { ...this.params, ...this.context }
+  }
+
   async onStart() {
     await super.onStart()
     const survey = await this.fetchSurvey()
-    const { includeFiles, filePath, insertNewRecords, nodeDefUuid } = this.context
+    const { includeFiles, filePath, insertNewRecords } = this.context
 
-    const tableImportDestination = resolveTableImportDestination({ ...this.params, ...this.context })
+    const tableImportDestination = resolveTableImportDestination(this.getImportContext())
     if (tableImportDestination) {
       assertTableImportAllowed({ nodeDef: Survey.getNodeDefByUuid(tableImportDestination.nodeDefUuid)(survey) })
       if (insertNewRecords) {
         throw new Error('Table import cannot insert new root records')
       }
+      this.setContext({ survey, tableImportDestination })
+    } else {
+      this.setContext({ survey })
     }
-
-    this.setContext({ survey, tableImportDestination })
 
     this.dataImportFileReader = new DataImportFileReader({ filePath, includeFiles })
     await this.dataImportFileReader.init()
 
+    const { nodeDefUuid } = this.getImportContext()
     // determine ancestor multiple entity definition that will be considererd during data import
     this.ancestorMultipleEntityDefUuid = determineAncestorMultipleEntityDefUuid({ survey, nodeDefUuid })
   }
@@ -314,7 +320,9 @@ export default class FlatDataImportJob extends DataImportBaseJob {
   }
 
   async createFlatDataReader() {
-    const { cycle, nodeDefUuid, survey, fileFormat, includeFiles } = this.context
+    const { cycle, survey, fileFormat, includeFiles } = this.context
+    const tableImportDestination = resolveTableImportDestination(this.getImportContext())
+    const nodeDefUuid = tableImportDestination?.nodeDefUuid ?? this.context.nodeDefUuid
 
     const stream = await this.dataImportFileReader.getCsvFileStream()
 
@@ -327,6 +335,7 @@ export default class FlatDataImportJob extends DataImportBaseJob {
       cycle,
       nodeDefUuid,
       includeFiles,
+      omitAncestorKeys: Boolean(tableImportDestination),
       onRowItem: (item) => this.onRowItem(item),
     })
   }
@@ -433,7 +442,7 @@ export default class FlatDataImportJob extends DataImportBaseJob {
   }
 
   fetchOrCreateRecord({ valuesByDefUuid }) {
-    const { currentRecord, context, tx } = this
+    const { currentRecord, tx } = this
     const flushCallback = async () => {
       // dependents must be updated (and persisted) before another record is fetched
       await this.updatePendingDependents()
@@ -443,14 +452,14 @@ export default class FlatDataImportJob extends DataImportBaseJob {
       valuesByDefUuid,
       currentRecord,
       flushCallback,
-      context,
+      context: this.getImportContext(),
       tx,
     })
   }
 
   async onRowItem({ valuesByDefUuid, refDataByDefUuid, errors, hasInvalidKeys }) {
-    const { context } = this
-    const { includeFiles, insertMissingNodes } = context
+    const context = this.getImportContext()
+    const { includeFiles, insertMissingNodes } = this.context
 
     await this.yieldToEventLoopIfNeeded()
 
@@ -467,8 +476,8 @@ export default class FlatDataImportJob extends DataImportBaseJob {
       this._addError(error.key || error.toString(), error.params)
     })
 
-    const tableImportDestination = resolveTableImportDestination(context)
-    const { dryRun } = context
+    const tableImportDestination = resolveTableImportDestination(this.getImportContext())
+    const { dryRun } = this.context
 
     // the row cannot be matched with a record or entity: trying it would only add misleading "key not specified" errors
     if (hasInvalidKeys) {
@@ -508,10 +517,6 @@ export default class FlatDataImportJob extends DataImportBaseJob {
       }
 
       const evaluationContext = this.getRecordEvaluationContext()
-      const existingTableEntity =
-        dryRun && tableImportDestination
-          ? this.findTableImportEntity({ record: this.currentRecord, valuesByDefUuid, tableImportDestination })
-          : null
       const entityLookup = tableImportDestination
         ? await getOrCreateTableImportEntity({
             record: this.currentRecord,
@@ -536,13 +541,25 @@ export default class FlatDataImportJob extends DataImportBaseJob {
           })(this.currentRecord)
       const { entity, updateResult: entityUpdateResult } = entityLookup
 
-      const entityUuid = Node.getUuid(entity)
-
-      Objects.setInPath({ obj: this.entityUuidTouchedByRecordUuid, path: [recordUuid, entityUuid], value: true })
-
       if (Node.isCreated(entity)) {
         this.entitiesCreated += 1
       }
+
+      if (dryRun && tableImportDestination) {
+        this.recordTableImportDryRunClassification({
+          existingEntity: Node.isCreated(entity) ? null : entity,
+          record: this.currentRecord,
+          tableImportDestination,
+          valuesByDefUuid,
+          rowErrors: errors,
+          hasInvalidKeys,
+        })
+        return
+      }
+
+      const entityUuid = Node.getUuid(entity)
+
+      Objects.setInPath({ obj: this.entityUuidTouchedByRecordUuid, path: [recordUuid, entityUuid], value: true })
 
       updateResult.merge(entityUpdateResult)
       this.currentRecord = updateResult.record
@@ -580,17 +597,6 @@ export default class FlatDataImportJob extends DataImportBaseJob {
         this.updatedRecordsUuids.add(recordUuid)
       }
       this.updateFilesSummary({ originalRecord: record, nodesUpdatedArray })
-
-      if (dryRun && tableImportDestination) {
-        this.recordTableImportDryRunClassification({
-          existingEntity: existingTableEntity,
-          record: this.currentRecord,
-          tableImportDestination,
-          valuesByDefUuid,
-          rowErrors: errors,
-          hasInvalidKeys,
-        })
-      }
     } catch (e) {
       const { key, params } = e
       const errorKey = key ?? Validation.messageKeys.dataImport.errorUpdatingValues
@@ -756,7 +762,7 @@ export default class FlatDataImportJob extends DataImportBaseJob {
     const result = await super.generateResult()
     const { context, entitiesCreated, tableImportAddedRows, tableImportSkippedRows, tableImportUpdatedRows } = this
     const { dryRun } = context
-    const tableImportDestination = resolveTableImportDestination(context)
+    const tableImportDestination = resolveTableImportDestination(this.getImportContext())
     if (dryRun && tableImportDestination) {
       return {
         ...result,

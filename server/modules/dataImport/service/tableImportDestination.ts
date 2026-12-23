@@ -35,7 +35,7 @@ type TableImportDestinationContext = {
 export const resolveTableImportDestination = (
   context: TableImportDestinationContext
 ): TableImportDestination | null => {
-  if (context.tableImportDestination != null) {
+  if (context.tableImportDestination) {
     return context.tableImportDestination
   }
   const nodeDefUuid = context.nodeDefUuid

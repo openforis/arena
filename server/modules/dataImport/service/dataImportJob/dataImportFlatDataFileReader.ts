@@ -14,10 +14,11 @@ import * as Survey from '@core/survey/survey'
 import SystemError from '@core/systemError'
 import * as FlatDataReader from '@server/utils/file/flatDataReader'
 
+import { omitAncestorKeyColumns } from '../tableImportTemplateColumns'
+
 const checkAllHeadersAreValid =
-  ({ csvDataExportModel }) =>
+  ({ possibleHeaders }: { possibleHeaders: string[] }) =>
   (headers) => {
-    const { headers: possibleHeaders } = csvDataExportModel
     const invalidHeaders = headers.filter((header) => !possibleHeaders.includes(header))
     if (invalidHeaders.length > 0) {
       throw new SystemError('validationErrors:dataImport.invalidHeaders', { invalidHeaders: invalidHeaders.join(', ') })
@@ -35,17 +36,25 @@ const requiredValuePropsByNodeDefType = {
   [NodeDef.nodeDefType.taxon]: [Node.valuePropsTaxon.code],
 }
 
-const isRequiredColumn = (column: { key?: boolean; nodeDef: ArenaAnyNodeDef; valueProp?: string }) => {
+type ImportColumn = {
+  key?: boolean
+  nodeDef?: ArenaAnyNodeDef
+  valueProp?: string
+  header: string
+}
+
+const isRequiredColumn = (column: ImportColumn) => {
   const { key, nodeDef, valueProp } = column
+  if (!nodeDef) return false
   if (!key) return false
   const requiredValueProps = requiredValuePropsByNodeDefType[NodeDef.getType(nodeDef)]
   return !requiredValueProps || requiredValueProps.includes(valueProp)
 }
 
 const checkRequiredHeadersNotMissing =
-  ({ csvDataExportModel }) =>
+  ({ columns }: { columns: ImportColumn[] }) =>
   (headers) => {
-    const requiredHeaders = csvDataExportModel.columns.filter(isRequiredColumn).map((col) => col.header)
+    const requiredHeaders = columns.filter(isRequiredColumn).map((col) => col.header)
     const missingRequiredHeaders = requiredHeaders.filter((header) => !headers.includes(header))
     if (missingRequiredHeaders.length > 0) {
       throw new SystemError('validationErrors:dataImport.missingRequiredHeaders', { missingRequiredHeaders })
@@ -53,10 +62,16 @@ const checkRequiredHeadersNotMissing =
   }
 
 const _validateHeaders =
-  ({ csvDataExportModel }) =>
+  ({
+    columns,
+    possibleHeaders,
+  }: {
+    columns: ImportColumn[]
+    possibleHeaders: string[]
+  }) =>
   (headers) => {
-    checkAllHeadersAreValid({ csvDataExportModel })(headers)
-    checkRequiredHeadersNotMissing({ csvDataExportModel })(headers)
+    checkAllHeadersAreValid({ possibleHeaders })(headers)
+    checkRequiredHeadersNotMissing({ columns })(headers)
   }
 
 /**
@@ -87,6 +102,7 @@ const createReaderFromStream = ({
   includeAnalysis = false,
   validateHeaders = true,
   includeFiles = false,
+  omitAncestorKeys = false,
 }: {
   stream: Readable
   fileFormat: string
@@ -106,6 +122,7 @@ const createReaderFromStream = ({
   includeAnalysis?: boolean
   validateHeaders?: boolean
   includeFiles?: boolean
+  omitAncestorKeys?: boolean
 }) => {
   const nodeDefContext = Survey.getNodeDefByUuid(nodeDefUuid)(survey)
 
@@ -120,12 +137,17 @@ const createReaderFromStream = ({
     },
   })
 
+  const columns = omitAncestorKeys
+    ? omitAncestorKeyColumns({ survey, nodeDefUuid, columns: csvDataExportModel.columns })
+    : csvDataExportModel.columns
+  const possibleHeaders = columns.map((column) => column.header)
+
   return FlatDataReader.createReaderFromStream({
     stream,
     fileFormat,
     onHeaders: (headers) => {
       if (validateHeaders) {
-        _validateHeaders({ csvDataExportModel })(headers)
+        _validateHeaders({ columns, possibleHeaders })(headers)
       }
     },
     onRow: async (row) => {
@@ -133,8 +155,9 @@ const createReaderFromStream = ({
       const valuesByDefUuidTemp: Record<string, Record<string, any>> = {}
       // kept apart from the values: removing them from the values later would need a delete
       const headersByDefUuid: Record<string, string[]> = {}
-      for (const column of csvDataExportModel.columns) {
+      for (const column of columns) {
         const { header, nodeDef, valueProp = VALUE_PROP_DEFAULT } = column
+        if (!nodeDef) continue
 
         if (!Object.hasOwn(row, header)) continue
 
