@@ -1,6 +1,12 @@
 import { setImmediate as waitForEventLoop } from 'node:timers/promises'
 
-import { type ArenaRecordNode, type ArenaSurvey, Objects, RecordUpdateResult } from '@openforis/arena-core'
+import {
+  type ArenaRecord,
+  type ArenaRecordNode,
+  type ArenaSurvey,
+  Objects,
+  RecordUpdateResult,
+} from '@openforis/arena-core'
 
 import * as Node from '@core/record/node'
 import * as Record from '@core/record/record'
@@ -21,11 +27,94 @@ import * as FlatDataReader from '@server/utils/file/flatDataReader'
 import DataImportBaseJob from './dataImportBaseJob'
 import { DataImportFileReader } from './dataImportFileReader'
 import { DataImportFlatDataFileReader } from './dataImportFlatDataFileReader'
+import {
+  assertTableImportAllowed,
+  parseTableImportDestination,
+  type TableImportDestination,
+} from '../tableImportDestination'
+
 import { DataImportJobRecordProvider } from './recordProvider'
 
 const defaultErrorKey = 'error'
 // Maximum time (ms) spent processing rows without letting the event loop process timers and messages.
 const eventLoopYieldIntervalMillis = 200
+
+const appendParentEntityKeyValues = ({
+  survey,
+  record,
+  parentNode,
+  valuesByDefUuid,
+}: {
+  survey: ArenaSurvey
+  record: ArenaRecord
+  parentNode: ArenaRecordNode
+  valuesByDefUuid: Record<string, unknown>
+}): Record<string, unknown> => {
+  const values = { ...valuesByDefUuid }
+  const parentDef = Survey.getNodeDefByUuid(Node.getNodeDefUuid(parentNode))(survey)
+  const keyDefs = Survey.getNodeDefKeys(parentDef)(survey)
+  for (const keyDef of keyDefs) {
+    const keyDefUuid = NodeDef.getUuid(keyDef)
+    if (!Objects.isEmpty(values[keyDefUuid])) continue
+    const keyNode = Record.getNodeChildByDefUuid(parentNode, keyDefUuid)(record)
+    if (keyNode) {
+      values[keyDefUuid] = Node.getValue(keyNode)
+    }
+  }
+  return values
+}
+
+const getOrCreateTableImportEntity = async ({
+  record,
+  valuesByDefUuid,
+  refDataByDefUuid,
+  tableImportDestination,
+  insertMissingNodes,
+  sideEffect,
+  entityKeysIndexCache,
+  evaluationContext,
+  ancestorMultipleEntityDefUuid,
+}: {
+  record: ArenaRecord
+  valuesByDefUuid: Record<string, unknown>
+  refDataByDefUuid: Record<string, unknown>
+  tableImportDestination: TableImportDestination
+  insertMissingNodes: boolean
+  sideEffect: boolean
+  entityKeysIndexCache: Record.EntityKeysIndexCache
+  evaluationContext: ReturnType<typeof createRecordEvaluationContext>
+  ancestorMultipleEntityDefUuid: string
+}) => {
+  const { survey } = evaluationContext
+  const { parentNodeUuid, nodeDefUuid } = tableImportDestination
+  const parentNode = Record.getNodeByUuid(parentNodeUuid)(record)
+  if (!parentNode) {
+    throw new Error(`Table import parent node not found: ${parentNodeUuid}`)
+  }
+
+  const entity = Record.findChildByKeyValues({
+    survey,
+    parentNode,
+    childDefUuid: nodeDefUuid,
+    keyValuesByDefUuid: valuesByDefUuid,
+    entityKeysIndexCache,
+  })(record)
+
+  if (entity) {
+    return { entity, updateResult: new RecordUpdateResult({ record }) }
+  }
+
+  return Record.getOrCreateEntityByKeys({
+    ...evaluationContext,
+    entityDefUuid: ancestorMultipleEntityDefUuid,
+    valuesByDefUuid: appendParentEntityKeyValues({ survey, record, parentNode, valuesByDefUuid }),
+    refDataByDefUuid,
+    insertMissingNodes,
+    sideEffect,
+    updateDependents: false,
+    entityKeysIndexCache,
+  })(record)
+}
 
 const determineAncestorMultipleEntityDefUuid = ({
   survey,
@@ -91,9 +180,17 @@ export default class FlatDataImportJob extends DataImportBaseJob {
   async onStart() {
     await super.onStart()
     const survey = await this.fetchSurvey()
-    this.setContext({ survey })
+    const { includeFiles, filePath, nodeDefUuid, recordUuid, parentNodeUuid, insertNewRecords } = this.context
 
-    const { includeFiles, filePath, nodeDefUuid } = this.context
+    const tableImportDestination = parseTableImportDestination({ recordUuid, parentNodeUuid, nodeDefUuid })
+    if (tableImportDestination) {
+      assertTableImportAllowed({ nodeDef: Survey.getNodeDefByUuid(nodeDefUuid)(survey) })
+      if (insertNewRecords) {
+        throw new Error('Table import cannot insert new root records')
+      }
+    }
+
+    this.setContext({ survey, tableImportDestination })
 
     this.dataImportFileReader = new DataImportFileReader({ filePath, includeFiles })
     await this.dataImportFileReader.init()
@@ -308,16 +405,31 @@ export default class FlatDataImportJob extends DataImportBaseJob {
         this.currentRecord = updateResult.record
       }
 
-      const { entity, updateResult: entityUpdateResult } = await Record.getOrCreateEntityByKeys({
-        ...this.getRecordEvaluationContext(),
-        entityDefUuid: this.ancestorMultipleEntityDefUuid,
-        valuesByDefUuid,
-        refDataByDefUuid,
-        insertMissingNodes,
-        sideEffect,
-        updateDependents: false,
-        entityKeysIndexCache: this.entityKeysIndexCache,
-      })(this.currentRecord)
+      const evaluationContext = this.getRecordEvaluationContext()
+      const { tableImportDestination } = context
+      const entityLookup = tableImportDestination
+        ? await getOrCreateTableImportEntity({
+            record: this.currentRecord,
+            valuesByDefUuid,
+            refDataByDefUuid,
+            tableImportDestination,
+            insertMissingNodes,
+            sideEffect,
+            entityKeysIndexCache: this.entityKeysIndexCache,
+            evaluationContext,
+            ancestorMultipleEntityDefUuid: this.ancestorMultipleEntityDefUuid,
+          })
+        : await Record.getOrCreateEntityByKeys({
+            ...evaluationContext,
+            entityDefUuid: this.ancestorMultipleEntityDefUuid,
+            valuesByDefUuid,
+            refDataByDefUuid,
+            insertMissingNodes,
+            sideEffect,
+            updateDependents: false,
+            entityKeysIndexCache: this.entityKeysIndexCache,
+          })(this.currentRecord)
+      const { entity, updateResult: entityUpdateResult } = entityLookup
 
       const entityUuid = Node.getUuid(entity)
 

@@ -6,7 +6,10 @@ import {
   storeUploadedFileForJob,
 } from '@server/modules/file/service/requestChunkedFileProcessor'
 import * as Request from '@server/utils/request'
-import { requireRecordCreatePermission } from '../../auth/authApiMiddleware'
+import {
+  requireRecordCreatePermission,
+  requireRecordEditPermission,
+} from '../../auth/authApiMiddleware'
 import * as DataImportService from '../service/dataImportService'
 import { DataImportTemplateService } from '../service/dataImportTemplateService'
 
@@ -30,13 +33,23 @@ export const init = (app: Router) => {
     res.json({ job: jobSerialized })
   })
 
-  app.post(`${uriPrefix}/flat-data`, requireRecordCreatePermission, async (req, res) => {
+  const requireFlatDataImportPermission = (req, res, next) => {
+    const { recordUuid, parentNodeUuid } = Request.getParams(req)
+    if (recordUuid || parentNodeUuid) {
+      return requireRecordEditPermission(req, res, next)
+    }
+    return requireRecordCreatePermission(req, res, next)
+  }
+
+  app.post(`${uriPrefix}/flat-data`, requireFlatDataImportPermission, async (req, res) => {
     const user = Request.getUser(req)
     const {
       fileFormat,
       surveyId,
       cycle,
       nodeDefUuid,
+      recordUuid,
+      parentNodeUuid,
       dryRun,
       insertNewRecords,
       insertMissingNodes,
@@ -58,6 +71,8 @@ export const init = (app: Router) => {
         fileFormat,
         cycle,
         nodeDefUuid,
+        recordUuid,
+        parentNodeUuid,
         dryRun,
         insertNewRecords,
         insertMissingNodes,

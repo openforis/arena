@@ -20,6 +20,8 @@ import { createRecordEvaluationContext } from '@server/modules/record/manager/re
 import * as RecordManager from '@server/modules/record/manager/recordManager'
 import type { QualifierFilter } from '@server/modules/record/repository/qualifierFiltersSqlConditions'
 
+import type { TableImportDestination } from '../tableImportDestination'
+
 import { DataImportRecordPermissions } from './dataImportRecordPermissions'
 
 // existing record summary, with the root key values in its keys object (see RecordSummary.getKeyValueFromKeysObj)
@@ -40,6 +42,7 @@ type RecordProviderContext = {
   userQualifierFilters?: QualifierFilter[]
   recordsSummary: RecordSummaryItem[]
   recordsSummaryIndex?: RecordsSummaryIndex | null
+  tableImportDestination?: TableImportDestination | null
 }
 
 const checkRootKeysSpecified = ({
@@ -205,7 +208,48 @@ const fetchOrCreateRecord = async ({
   flushCallback: () => Promise<void>
   currentRecord?: ArenaRecord | null
 }) => {
-  const { cycle, dryRun, insertNewRecords, recordsSummary, survey, surveyId, updateRecordsInAnalysis, user } = context
+  const {
+    cycle,
+    dryRun,
+    insertNewRecords,
+    recordsSummary,
+    survey,
+    surveyId,
+    tableImportDestination,
+    updateRecordsInAnalysis,
+    user,
+  } = context
+
+  if (tableImportDestination) {
+    const recordUuid = tableImportDestination.recordUuid
+
+    if (Record.getUuid(currentRecord) !== recordUuid) {
+      await flushCallback()
+      const record = await RecordManager.fetchRecordAndNodesByUuid({ surveyId, recordUuid, user }, tx)
+      const rootKeyDefs = Survey.getNodeDefRootKeys(survey)
+      const rootKeyValuesFormatted = rootKeyDefs.map((rootKeyDef) =>
+        NodeValueFormatter.format({
+          survey,
+          nodeDef: rootKeyDef,
+          value: RecordSummary.getKeyValueFromKeysObj(rootKeyDef)(record),
+        })
+      )
+      const keyNameValuePairs = rootKeyDefs
+        .map((keyDef, index) => `${NodeDef.getName(keyDef)}=${rootKeyValuesFormatted[index]}`)
+        .join(', ')
+
+      checkCanUpdateRecord({ context, record, keyValues: keyNameValuePairs })
+
+      return {
+        newRecord: false,
+        record,
+      }
+    }
+    return {
+      newRecord: false,
+      record: currentRecord,
+    }
+  }
 
   // fetch record by root entity key values
   const rootKeyDefs = Survey.getNodeDefRootKeys(survey)
