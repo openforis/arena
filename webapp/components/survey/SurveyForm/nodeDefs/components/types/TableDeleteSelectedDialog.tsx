@@ -1,7 +1,5 @@
 import { useCallback, useState } from 'react'
 
-import { Dates } from '@openforis/arena-core'
-
 import type { ArenaAnyNodeDef } from '@openforis/arena-core'
 
 import * as NodeDef from '@core/survey/nodeDef'
@@ -10,11 +8,8 @@ import { Button } from '@webapp/components'
 import { ButtonCancel } from '@webapp/components/buttons'
 import { Modal, ModalBody, ModalFooter } from '@webapp/components/Modal'
 import { Typography } from '@webapp/components/ui'
-import * as API from '@webapp/service/api'
 import { useAppDispatch } from '@webapp/store'
-import { useSurveyId, useSurveyPreferredLang } from '@webapp/store/survey'
 import { useI18n } from '@webapp/store/system'
-import { AppSavingActions } from '@webapp/store/app'
 import { LoaderActions } from '@webapp/store/ui'
 import { RecordActions, useRecord } from '@webapp/store/ui/record'
 import { TestId } from '@webapp/utils/testId'
@@ -32,8 +27,6 @@ const TableDeleteSelectedDialog = (props: TableDeleteSelectedDialogProps) => {
 
   const dispatch = useAppDispatch()
   const i18n = useI18n()
-  const surveyId = useSurveyId()
-  const lang = useSurveyPreferredLang()
   const record = useRecord()
   const [deleting, setDeleting] = useState(false)
 
@@ -42,19 +35,9 @@ const TableDeleteSelectedDialog = (props: TableDeleteSelectedDialogProps) => {
 
     setDeleting(true)
     dispatch(LoaderActions.showLoader())
-    dispatch(AppSavingActions.showAppSaving())
 
     try {
-      await API.deleteRecordTableNodes({
-        surveyId,
-        recordUuid,
-        nodeDefUuid: NodeDef.getUuid(nodeDef),
-        nodeUuids,
-        cycle: Record.getCycle(record),
-        draft: Record.isPreview(record),
-        timezoneOffset: Dates.getTimezoneOffset(),
-        lang,
-      })
+      await dispatch(RecordActions.removeTableNodes(nodeDef, nodeUuids))
       dispatch(
         RecordActions.checkInRecord({
           draft: Record.isPreview(record),
@@ -70,7 +53,7 @@ const TableDeleteSelectedDialog = (props: TableDeleteSelectedDialogProps) => {
       dispatch(LoaderActions.hideLoader())
       setDeleting(false)
     }
-  }, [dispatch, lang, nodeDef, nodeUuids, onClose, onDeleted, record, recordUuid, surveyId])
+  }, [dispatch, nodeDef, nodeUuids, onClose, onDeleted, record, recordUuid])
 
   return (
     <Modal

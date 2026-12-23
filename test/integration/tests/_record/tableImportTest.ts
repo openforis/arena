@@ -196,6 +196,9 @@ export const tableImportScopedToOpenRecordTest = async ({ user, fileFormat }) =>
   })
   _expectJobSucceeded(jobDryRun)
   expect(jobDryRun.result.entitiesCreated).toBe(1)
+  expect(jobDryRun.result.addedRows).toBe(1)
+  expect(jobDryRun.result.updatedRows).toBe(1)
+  expect(jobDryRun.result.skippedRows).toBe(0)
 
   const recordAfterDryRun = await RecordManager.fetchRecordAndNodesByUuid({ surveyId, recordUuid })
   const plotDef = Survey.getNodeDefByName(plotName)(survey)

@@ -22,26 +22,24 @@ import { TestId } from '@webapp/utils/testId'
 
 const fileMaxSizeMB = 20
 
-type DryRunCounts = {
+type TableImportDryRunResult = {
   addCount: number
   errorCount: number
   skipCount: number
   updateCount: number
 }
 
-const getDryRunCounts = (job: Record<string, unknown> | null): DryRunCounts => {
+const getTableImportDryRunResult = (job: Record<string, unknown> | null): TableImportDryRunResult => {
   if (!job) {
     return { addCount: 0, errorCount: 0, skipCount: 0, updateCount: 0 }
   }
   const result = JobSerialized.getResult(job) || {}
-  const errorCount = JobSerialized.getErrorsCount(job)
-  const addCount = Number(result.entitiesCreated) || 0
-  const processed = Number(result.processed) || 0
-  const updatedValues = Number(result.updatedValues) || 0
-  const remaining = Math.max(0, processed - errorCount - addCount)
-  const updateCount = updatedValues > 0 ? remaining : 0
-  const skipCount = Math.max(0, remaining - updateCount)
-  return { addCount, errorCount, skipCount, updateCount }
+  return {
+    addCount: Number(result.addedRows) || 0,
+    errorCount: JobSerialized.getErrorsCount(job),
+    skipCount: Number(result.skippedRows) || 0,
+    updateCount: Number(result.updatedRows) || 0,
+  }
 }
 
 type TableImportDialogProps = {
@@ -123,7 +121,7 @@ const TableImportDialog = (props: TableImportDialogProps) => {
     [onClose, reloadRecord]
   )
 
-  const { addCount, errorCount, skipCount, updateCount } = getDryRunCounts(dryRunJob)
+  const { addCount, errorCount, skipCount, updateCount } = getTableImportDryRunResult(dryRunJob)
   const confirmEnabled = Boolean(file) && Boolean(dryRunJob) && errorCount === 0
 
   return (

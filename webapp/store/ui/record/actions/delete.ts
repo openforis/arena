@@ -2,8 +2,12 @@ import axios from 'axios'
 
 import { Dates } from '@openforis/arena-core'
 
+import type { ArenaAnyNodeDef } from '@openforis/arena-core'
+
+import { WebSocketEvents } from '@common/webSocket/webSocketEvents'
 import * as Node from '@core/record/node'
 import * as Record from '@core/record/record'
+import * as AppWebSocket from '@webapp/app/appWebSocket'
 import { AppSavingActions } from '@webapp/store/app'
 import { SurveyState } from '@webapp/store/survey'
 import { I18nState } from '@webapp/store/system'
@@ -14,6 +18,17 @@ import * as ActionTypes from './actionTypes'
 import { checkAndConfirmUpdateNode } from './common'
 import { enqueueNodeRequest } from './nodeRequestsQueue'
 import { flushNodeUpdate } from './update'
+
+const waitForRecordNodesUpdateCompleted = (recordUuid: string) =>
+  new Promise<void>((resolve) => {
+    const onCompleted = (content?: { recordUuid?: string }) => {
+      if (content?.recordUuid === recordUuid) {
+        AppWebSocket.off(WebSocketEvents.nodesUpdateCompleted, onCompleted)
+        resolve()
+      }
+    }
+    AppWebSocket.on(WebSocketEvents.nodesUpdateCompleted, onCompleted)
+  })
 
 const _sendNodeDeleteRequest = async ({ dispatch, getState, nodeUuid, clearNonApplicableValuesConfirmed = false }) => {
   dispatch(AppSavingActions.showAppSaving())
@@ -37,6 +52,48 @@ const _sendNodeDeleteRequest = async ({ dispatch, getState, nodeUuid, clearNonAp
     })
   )
 }
+
+const _removeNodeWithClearNonApplicableFlow =
+  ({ dispatch, getState, nodeDef, node }: { dispatch: any; getState: any; nodeDef: ArenaAnyNodeDef; node: any }) =>
+  new Promise<void>((resolve, reject) => {
+    const nodeUuid = Node.getUuid(node)
+    checkAndConfirmUpdateNode({
+      dispatch,
+      getState,
+      node,
+      nodeDef,
+      onOk: () => {
+        void (async () => {
+          try {
+            flushNodeUpdate(nodeUuid)
+            dispatch({ type: ActionTypes.nodeDelete, node })
+            await _sendNodeDeleteRequest({ dispatch, getState, nodeUuid })
+            const record = RecordState.getRecord(getState())
+            await waitForRecordNodesUpdateCompleted(Record.getUuid(record))
+            resolve()
+          } catch (error) {
+            reject(error)
+          }
+        })()
+      },
+    })
+  })
+
+/** Deletes table rows one at a time using the same WebSocket clear-non-applicable flow as single-row delete. */
+export const removeTableNodes =
+  (nodeDef: ArenaAnyNodeDef, nodeUuids: string[]) => async (dispatch, getState) => {
+    dispatch(AppSavingActions.showAppSaving())
+    try {
+      const record = RecordState.getRecord(getState())
+      for (const nodeUuid of nodeUuids) {
+        const node = Record.getNodeByUuid(nodeUuid)(record)
+        if (!node) continue
+        await _removeNodeWithClearNonApplicableFlow({ dispatch, getState, nodeDef, node })
+      }
+    } finally {
+      dispatch(AppSavingActions.hideAppSaving())
+    }
+  }
 
 export const removeNode = (nodeDef, node) => (dispatch, getState) => {
   const onOk = async () => {
