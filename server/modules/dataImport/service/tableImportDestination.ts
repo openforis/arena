@@ -1,3 +1,5 @@
+import type { ArenaAnyNodeDef } from '@openforis/arena-core'
+
 import * as NodeDef from '@core/survey/nodeDef'
 
 export type TableImportDestination = {
@@ -22,7 +24,7 @@ export const parseTableImportDestination = ({
   return { recordUuid, parentNodeUuid, nodeDefUuid }
 }
 
-export const assertTableImportAllowed = ({ nodeDef }: { nodeDef: unknown }) => {
+export const assertTableImportAllowed = ({ nodeDef }: { nodeDef: ArenaAnyNodeDef }) => {
   if (NodeDef.isEnumerate(nodeDef)) {
     throw new Error('Table import is not allowed on Enumerate tables')
   }

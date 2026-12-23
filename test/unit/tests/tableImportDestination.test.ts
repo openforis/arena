@@ -1,3 +1,5 @@
+import type { ArenaAnyNodeDef } from '@openforis/arena-core'
+
 import * as NodeDef from '@core/survey/nodeDef'
 import {
   assertTableImportAllowed,
@@ -30,7 +32,10 @@ describe('tableImportDestination', () => {
   })
 
   test('rejects an Enumerate table', () => {
-    const nodeDef = { props: { enumerate: true, multiple: true }, type: NodeDef.nodeDefType.entity }
+    const nodeDef = {
+      props: { enumerate: true, multiple: true },
+      type: NodeDef.nodeDefType.entity,
+    } as unknown as ArenaAnyNodeDef
     expect(() => assertTableImportAllowed({ nodeDef })).toThrow('Table import is not allowed on Enumerate tables')
   })
 })
