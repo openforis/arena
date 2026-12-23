@@ -445,7 +445,7 @@ export const TestId = {
     tableDeleteConfirmBtn: 'table-delete-confirm-btn',
     tableImportConfirmBtn: 'table-import-confirm-btn',
     tableImportExportBtn: (name) => `${name}-import-export-btn`,
-    tableRowCheckbox: (name, idx) => `${name}-row-${idx}-checkbox`,
+    tableRowCheckbox: (name, idx) => `${name}-select-row-${idx}`,
     tableSelectAll: (name) => `${name}-select-all-checkbox`,
     entityRowHeader: (name) => `${name}-row-header`,
     entityRowData: (name, idx) => `${name}-row-${idx}`,

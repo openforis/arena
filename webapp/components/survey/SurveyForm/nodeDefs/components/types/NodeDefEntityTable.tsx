@@ -55,7 +55,7 @@ const NodeDefEntityTable = (props) => {
     [nodes]
   )
 
-  const minCount = RecordNodes.getChildrenMinCount({ parentNode, nodeDef })
+  const minCount = parentNode ? RecordNodes.getChildrenMinCount({ parentNode, nodeDef }) : Number.NaN
   const remainingAfterDelete = nodeUuids.length - selectedNodeUuids.length
   const canDeleteSelectedRows =
     Boolean(canDeleteNode) &&
