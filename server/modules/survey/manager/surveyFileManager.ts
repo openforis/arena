@@ -1,5 +1,7 @@
 import type { Readable } from 'node:stream'
 
+import type { ArenaUuid } from '@openforis/arena-core'
+
 import { NumberConversionUtils } from '@core/numberConversionUtils'
 import * as SurveyFile from '@core/survey/surveyFile'
 import { isUuid } from '@core/uuid'
@@ -27,7 +29,7 @@ const checkCanAccessStoreFunctionByStorageType = {
   [fileContentStorageTypes.s3Bucket]: FileRepositoryS3Bucket.checkCanAccessS3Bucket,
 }
 
-type FileContentFetchParams = { surveyId: number; fileUuid: string; recordUuid?: string | null }
+type FileContentFetchParams = { surveyId: number; fileUuid: ArenaUuid; recordUuid?: ArenaUuid | null }
 
 const contentAsStreamFetchFunctionByStorageType: Record<
   string,
@@ -146,7 +148,7 @@ export const moveFilesToNewStorageIfNecessary = async ({ surveyId }: { surveyId:
 }
 
 export const deleteFileByUuid = async (
-  { surveyId, fileUuid }: { surveyId: number; fileUuid: string },
+  { surveyId, fileUuid }: { surveyId: number; fileUuid: ArenaUuid },
   client: DbClient = db
 ) => {
   await FileRepository.deleteFileByUuid(surveyId, fileUuid, client)
@@ -201,7 +203,7 @@ export const deleteFilesAndContentByUuids = async (
     surveyId,
     fileUuids,
     fallbackFileSummaries = [],
-  }: { surveyId: number; fileUuids: string[]; fallbackFileSummaries?: SurveyFile.SurveyFile[] },
+  }: { surveyId: number; fileUuids: ArenaUuid[]; fallbackFileSummaries?: SurveyFile.SurveyFile[] },
   client: DbClient = db
 ) => {
   if (fileUuids.length === 0) return

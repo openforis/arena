@@ -1,3 +1,5 @@
+import type { ArenaUuid } from '@openforis/arena-core'
+
 import * as A from '@core/arena'
 import * as StringUtils from '@core/stringUtils'
 import type { ExtraPropDefItem } from '@core/survey/extraPropDef'
@@ -12,7 +14,7 @@ export default class TaxonCSVParser {
   extraPropsDefs: Record<string, ExtraPropDefItem & { key: string; originalHeader: string }>
   processedRow: number = 0
   rowsByField: Record<string, Record<string, number>>
-  taxonomyUuid: string
+  taxonomyUuid: ArenaUuid
   vernacularLanguageCodes: string[]
 
   constructor({ taxonomyUuid, vernacularLanguageCodes, extraPropsDefs }) {

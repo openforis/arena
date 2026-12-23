@@ -1,4 +1,4 @@
-import type { ArenaAnyNodeDef, ArenaChain, ArenaNodeDefEntity, ArenaSurvey } from '@openforis/arena-core'
+import type { ArenaAnyNodeDef, ArenaChain, ArenaNodeDefEntity, ArenaSurvey, ArenaUuid } from '@openforis/arena-core'
 
 import * as Chain from '@common/analysis/chain'
 import { ChainSamplingDesign } from '@common/analysis/chainSamplingDesign'
@@ -16,7 +16,7 @@ const isInChainAndEntity = ({
   nodeDef: ArenaAnyNodeDef
   chain?: ArenaChain | null
   entity?: ArenaAnyNodeDef | null
-  entityDefUuid?: string | null
+  entityDefUuid?: ArenaUuid | null
 }): boolean => {
   if (chain && NodeDef.getPropOrDraftAdvanced(NodeDef.keysPropsAdvanced.chainUuid)(nodeDef) !== Chain.getUuid(chain))
     return false
@@ -46,7 +46,7 @@ const isActiveResultVariable = ({ survey, nodeDef }: { survey: ArenaSurvey; node
 type AnalysisNodeDefsParams = {
   chain?: ArenaChain | null
   entity?: ArenaAnyNodeDef | null
-  entityDefUuid?: string | null
+  entityDefUuid?: ArenaUuid | null
   showSamplingNodeDefs?: boolean
   hideSamplingNodeDefsWithoutSiblings?: boolean
   hideAreaBasedEstimate?: boolean
@@ -125,7 +125,7 @@ export const getBaseUnitNodeDef =
   }
 
 export const getSamplingNodeDefChild =
-  ({ nodeDefParent, chainUuid }: { nodeDefParent: ArenaNodeDefEntity; chainUuid: string }) =>
+  ({ nodeDefParent, chainUuid }: { nodeDefParent: ArenaNodeDefEntity; chainUuid: ArenaUuid }) =>
   (survey: ArenaSurvey): ArenaAnyNodeDef | undefined =>
     SurveyNodeDefs.getNodeDefChildren({ nodeDef: nodeDefParent })(survey).find(
       (nodeDefChild) =>

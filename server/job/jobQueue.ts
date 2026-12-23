@@ -1,4 +1,4 @@
-import { ArenaUser, JobStatus, Objects } from '@openforis/arena-core'
+import { ArenaUser, ArenaUuid, JobStatus, Objects } from '@openforis/arena-core'
 import { JobRepository, JobRow, WebSocketEvent, WebSocketServer } from '@openforis/arena-server'
 
 import * as Log from '@server/log/log'
@@ -15,14 +15,14 @@ type JobParams = {
 
 // serialized job summary (see jobUtils.jobToJSON / jobRowToSummary), as sent to the clients
 type JobSummary = {
-  uuid: string
+  uuid: ArenaUuid
   status: JobStatus
   ended?: boolean
   [key: string]: any
 }
 
 export type JobInfo = {
-  uuid: string
+  uuid: ArenaUuid
   type: string
   status: JobStatus
   params: JobParams
@@ -33,7 +33,7 @@ export type JobInfo = {
 }
 
 type ActiveJobRow = {
-  uuid: string
+  uuid: ArenaUuid
   [key: string]: any
 }
 
@@ -56,11 +56,11 @@ export class JobQueue {
   private readonly _queue: JobInfo[] = []
   private readonly _maxConcurrentJobs: number
   private _runningGlobalJob: boolean = false
-  private readonly _jobInfoByUuid: Record<string, JobInfo> = {}
-  private readonly _jobUuidsByUserUuid: Record<string, Set<string>> = {}
-  private readonly _runningJobUuidByUuid: Record<string, string> = {}
-  private readonly _runningJobUuidBySurveyId: Record<string, string> = {}
-  private readonly _runningJobUuidByUserUuid: Record<string, string> = {}
+  private readonly _jobInfoByUuid: Record<ArenaUuid, JobInfo> = {}
+  private readonly _jobUuidsByUserUuid: Record<ArenaUuid, Set<ArenaUuid>> = {}
+  private readonly _runningJobUuidByUuid: Record<ArenaUuid, ArenaUuid> = {}
+  private readonly _runningJobUuidBySurveyId: Record<string, ArenaUuid> = {}
+  private readonly _runningJobUuidByUserUuid: Record<ArenaUuid, ArenaUuid> = {}
   private _startNextJobChain: Promise<void> | null = null
 
   constructor(configuration: JobQueueConfig = {}) {
@@ -89,7 +89,7 @@ export class JobQueue {
    *
    * @returns Job info for the user or null if none exists.
    */
-  private _getJobInfoByUserUuid(userUuid: string): JobInfo | null {
+  private _getJobInfoByUserUuid(userUuid: ArenaUuid): JobInfo | null {
     const jobUuids = this._jobUuidsByUserUuid[userUuid]
     if (!jobUuids || jobUuids.size === 0) return null
     const runningUuid = this._runningJobUuidByUserUuid[userUuid]
@@ -103,7 +103,7 @@ export class JobQueue {
    *
    * @param params - Object containing userUuid and job uuid.
    */
-  private _removeJobUuidForUser({ userUuid, uuid }: { userUuid: string; uuid: string }): void {
+  private _removeJobUuidForUser({ userUuid, uuid }: { userUuid: ArenaUuid; uuid: ArenaUuid }): void {
     const jobUuids = this._jobUuidsByUserUuid[userUuid]
     if (!jobUuids) return
     jobUuids.delete(uuid)
@@ -116,7 +116,7 @@ export class JobQueue {
    * Get the summary for a specific job.
    * @returns Job summary or null if not found.
    */
-  getJobSummary(jobUuid: string): JobSummary | null {
+  getJobSummary(jobUuid: ArenaUuid): JobSummary | null {
     const jobInfo = this._jobInfoByUuid[jobUuid]
     return jobInfo ? this._getJobSummary(jobInfo) : null
   }
@@ -155,7 +155,7 @@ export class JobQueue {
    * Get the running job summary for a specific user.
    * @returns Job summary or null if user has no running jobs.
    */
-  getRunningJobSummaryByUserUuid(userUuid: string): JobSummary | null {
+  getRunningJobSummaryByUserUuid(userUuid: ArenaUuid): JobSummary | null {
     const jobInfo = this._getJobInfoByUserUuid(userUuid)
     return jobInfo ? this._getJobSummary(jobInfo) : null
   }
@@ -163,7 +163,7 @@ export class JobQueue {
   /**
    * Delete job info after a delay to give clients time to fetch updated status.
    */
-  private deleteJobInfo({ jobUuid }: { jobUuid: string }): void {
+  private deleteJobInfo({ jobUuid }: { jobUuid: ArenaUuid }): void {
     // delay job info canceling; give time to clients to fetch the updated job
     setTimeout(() => {
       delete this._jobInfoByUuid[jobUuid]
@@ -181,7 +181,7 @@ export class JobQueue {
    * identity-based (indexOf) re-resolution, which exists specifically to stay correct in the
    * face of that.
    */
-  async cancelJobByUserUuid(userUuid: string): Promise<void> {
+  async cancelJobByUserUuid(userUuid: ArenaUuid): Promise<void> {
     const jobUuids = this._jobUuidsByUserUuid[userUuid]
     if (!jobUuids || jobUuids.size === 0) return
 
@@ -217,7 +217,7 @@ export class JobQueue {
    *   Job Monitor dialog can explain why their job ended instead of silently closing.
    */
   async cancelJobByUuid(
-    jobUuid: string,
+    jobUuid: ArenaUuid,
     { canceledByAdmin = false }: { canceledByAdmin?: boolean } = {}
   ): Promise<void> {
     const jobInfo = this._jobInfoByUuid[jobUuid]
@@ -263,7 +263,7 @@ export class JobQueue {
     }
   }
 
-  onJobEnd(job: { uuid: string }): void {
+  onJobEnd(job: { uuid: ArenaUuid }): void {
     const jobInfo = this._jobInfoByUuid[job.uuid]
 
     const { uuid, params, status } = jobInfo
@@ -346,8 +346,8 @@ export class JobQueue {
     userUuid,
     surveyId,
   }: {
-    uuid: string
-    userUuid: string
+    uuid: ArenaUuid
+    userUuid: ArenaUuid
     surveyId?: number
   }): Promise<boolean> {
     // A DB row is only a real conflict if it belongs to a job THIS dyno has never heard of - if

@@ -1,4 +1,4 @@
-import type { ArenaRecordNode } from '@openforis/arena-core'
+import type { ArenaRecordNode, ArenaUuid } from '@openforis/arena-core'
 
 import { NodeMeta } from '../_node/nodeMeta'
 
@@ -14,14 +14,14 @@ const { metaKeys } = NodeMeta
  */
 const assocHierarchies = <T extends ArenaRecordNode[] | Record<string, ArenaRecordNode>>(nodes: T): T => {
   const nodesArray: ArenaRecordNode[] = Object.values(nodes)
-  const nodesByUuid = new Map<string, ArenaRecordNode>()
+  const nodesByUuid = new Map<ArenaUuid, ArenaRecordNode>()
   for (const node of nodesArray) {
     nodesByUuid.set(node.uuid, node)
   }
   // hierarchy of the children of a node, by node uuid (null if some ancestors are missing)
-  const childrenHierarchyByParentUuid = new Map<string, string[] | null>()
+  const childrenHierarchyByParentUuid = new Map<ArenaUuid, string[] | null>()
 
-  const getChildrenHierarchy = (parentUuid: string): string[] | null => {
+  const getChildrenHierarchy = (parentUuid: ArenaUuid): string[] | null => {
     if (childrenHierarchyByParentUuid.has(parentUuid)) return childrenHierarchyByParentUuid.get(parentUuid)!
     const parent = nodesByUuid.get(parentUuid)
     let hierarchy: string[] | null = null

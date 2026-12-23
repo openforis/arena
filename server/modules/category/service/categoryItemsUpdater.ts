@@ -1,4 +1,4 @@
-import type { ArenaCategory, ArenaCategoryItem, ArenaUser } from '@openforis/arena-core'
+import type { ArenaCategory, ArenaCategoryItem, ArenaUser, ArenaUuid } from '@openforis/arena-core'
 import { Objects } from '@openforis/arena-core'
 
 import * as A from '@core/arena'
@@ -25,11 +25,11 @@ export const fetchItemImagesByCodes = async ({
   tx,
 }: {
   surveyId: number
-  categoryUuid: string
+  categoryUuid: ArenaUuid
   tx: DbClient
 }): Promise<Record<string, ItemImage[]>> => {
   const items = await CategoryManager.fetchItemsByCategoryUuid({ surveyId, categoryUuid, draft: true }, tx)
-  const itemsByUuid: Record<string, ArenaCategoryItem> = Object.fromEntries(
+  const itemsByUuid: Record<ArenaUuid, ArenaCategoryItem> = Object.fromEntries(
     items.map((item) => [CategoryItem.getUuid(item), item])
   )
   const getCodes = (item: ArenaCategoryItem): string[] => {
@@ -53,7 +53,7 @@ export default class CategoryItemsUpdater {
   category: ArenaCategory
   errorHandler: (key: string, params?: { [key: string]: unknown }) => void
   existingItems: ArenaCategoryItem[]
-  existingItemsProcessedByUuid: Record<string, boolean>
+  existingItemsProcessedByUuid: Record<ArenaUuid, boolean>
   // images of the items before the import (by codes hierarchy): kept on the imported items with the same codes
   imagesByCodes: Record<string, ItemImage[]>
   itemExtraPropsExtrator: (extra: { [key: string]: unknown }) => { [key: string]: unknown }
@@ -62,7 +62,7 @@ export default class CategoryItemsUpdater {
   // processed items (without props) by ancestor codes + code (as a string)
   itemsCacheByCodes: { [codes: string]: CategoryItemCached }
   // latest index assigned to the children of every parent item
-  latestIndexByParent: { [parentItemUuid: string]: number }
+  latestIndexByParent: { [parentItemUuid: ArenaUuid]: number }
   surveyId: number
   tx: DbClient
   user: ArenaUser

@@ -1,7 +1,13 @@
 import { ZipArchive } from 'archiver'
 import { Writable } from 'node:stream'
 
-import { ArenaExportInfoFactory, ArenaExportType, type ArenaSurvey, type ArenaUser } from '@openforis/arena-core'
+import {
+  ArenaExportInfoFactory,
+  ArenaExportType,
+  type ArenaSurvey,
+  type ArenaUser,
+  ArenaUuid,
+} from '@openforis/arena-core'
 
 import { AppInfo } from '@core/app/appInfo'
 import * as Survey from '@core/survey/survey'
@@ -28,7 +34,7 @@ const appendSurveyFile = async ({
 }: {
   zip: ZipArchive
   surveyId: number
-  fileUuid: string
+  fileUuid: ArenaUuid
 }) => {
   try {
     const contentStream = await SurveyFileManager.fetchFileContentAsStream({
@@ -63,7 +69,7 @@ export const writeSurveyMobilePackage = async ({
   user: ArenaUser
   survey: ArenaSurvey
   outputStream: Writable
-  excludedFileUuids?: string[]
+  excludedFileUuids?: ArenaUuid[]
 }): Promise<void> => {
   const surveyId = Survey.getId(survey)
   const fileSummaries = SurveyMobilePackage.getAllFileSummaries(survey, { excludedFileUuids })

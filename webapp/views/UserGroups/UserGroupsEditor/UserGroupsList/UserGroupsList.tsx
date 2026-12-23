@@ -3,7 +3,7 @@ import './UserGroupsList.scss'
 import React, { useCallback, useMemo } from 'react'
 import { useNavigate } from 'react-router'
 
-import { ArenaUserGroup } from '@openforis/arena-core'
+import { ArenaUserGroup, ArenaUuid } from '@openforis/arena-core'
 
 import * as UserGroup from '@core/user/userGroup/userGroup'
 import { appModuleUri, userModules } from '@webapp/app/appModules'
@@ -82,7 +82,7 @@ const UserGroupsList = (): React.ReactElement => {
       className="user-groups-list"
       columns={columns}
       rows={rows}
-      getRowId={(row) => UserGroup.getUuid(row) as string}
+      getRowId={(row) => UserGroup.getUuid(row) as ArenaUuid}
       onRowOpen={onRowOpen}
     />
   )

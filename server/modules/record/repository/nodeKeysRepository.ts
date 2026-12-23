@@ -1,9 +1,11 @@
+import type { ArenaUuid } from '@openforis/arena-core'
+
 import * as SchemaRdb from '@common/surveyRdb/schemaRdb'
 import * as A from '@core/arena'
 import { db, DbClient } from '@server/db/db'
 
 export const fetchNodesHierarchyKeys = (
-  { surveyId, nodeUuids }: { surveyId: number; nodeUuids: string[] },
+  { surveyId, nodeUuids }: { surveyId: number; nodeUuids: ArenaUuid[] },
   client: DbClient = db
 ) =>
   client.map(

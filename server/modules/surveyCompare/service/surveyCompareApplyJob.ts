@@ -1,3 +1,5 @@
+import type { ArenaUuid } from '@openforis/arena-core'
+
 import * as ActivityLog from '@common/activityLog/activityLog'
 import * as ObjectUtils from '@core/objectUtils'
 import * as Category from '@core/survey/category'
@@ -90,7 +92,9 @@ export default class SurveyCompareApplyJob extends Job<SurveyCompareJobContext> 
     this.setContext({ appliedIds, skippedIds })
   }
 
-  async fetchCompareParams(source: SurveyCompareSource): Promise<SurveyCompareParams & { usedNodeDefUuids: string[] }> {
+  async fetchCompareParams(
+    source: SurveyCompareSource
+  ): Promise<SurveyCompareParams & { usedNodeDefUuids: ArenaUuid[] }> {
     const { surveyId, manualMatches = {} } = this.context
     const target = await fetchSurveyFromDb({ surveyId }, this.tx)
     return {
@@ -146,7 +150,7 @@ export default class SurveyCompareApplyJob extends Job<SurveyCompareJobContext> 
     files,
     source,
   }: {
-    files: { sourceUuid: string; file: SurveyFile.SurveyFile }[]
+    files: { sourceUuid: ArenaUuid; file: SurveyFile.SurveyFile }[]
     source: SurveyCompareSource
   }) {
     const { surveyId } = this.context
@@ -164,7 +168,7 @@ export default class SurveyCompareApplyJob extends Job<SurveyCompareJobContext> 
     const { user, surveyId } = this.context
     const tx = this.tx
     const activities = []
-    const categoryUuidsWithInsertedItems = new Set<string>()
+    const categoryUuidsWithInsertedItems = new Set<ArenaUuid>()
 
     for (const { category, items } of plan.categoriesToInsert) {
       await CategoryManager.insertCategory({ user, surveyId, category, addLogs: false, validate: false }, tx) // NOSONAR

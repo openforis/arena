@@ -1,4 +1,11 @@
-import type { ArenaAnyNodeDef, ArenaRecord, ArenaRecordNode, ArenaSurvey, ArenaValidation } from '@openforis/arena-core'
+import type {
+  ArenaAnyNodeDef,
+  ArenaRecord,
+  ArenaRecordNode,
+  ArenaSurvey,
+  ArenaUuid,
+  ArenaValidation,
+} from '@openforis/arena-core'
 
 import * as A from '@core/arena'
 import * as Node from '@core/record/node'
@@ -80,18 +87,18 @@ export const validateRecordsUniqueness = async (
     cycle: string
     nodeDefsUnique: ArenaAnyNodeDef[]
     nodesUnique: ArenaRecordNode[]
-    recordUuidsExcluded: string[]
+    recordUuidsExcluded: ArenaUuid[]
     errorKey: string
   },
   tx: DbClient
-): Promise<{ [recordUuid: string]: ArenaValidation }> => {
+): Promise<{ [recordUuid: ArenaUuid]: ArenaValidation }> => {
   const recordsCountRows = await DataViewRepository.fetchRecordsCountByRootNodesValue(
     { survey, cycle, nodeDefs: nodeDefsUnique, nodes: nodesUnique, recordUuidsExcluded },
     tx
   )
   if (A.isEmpty(recordsCountRows)) return {}
 
-  const result: { [recordUuid: string]: ArenaValidation } = {}
+  const result: { [recordUuid: ArenaUuid]: ArenaValidation } = {}
   for (const { recordUuid, count, nodesKeyUuids } of recordsCountRows) {
     const unique = Number(count) === 1
     const validationNodesKeyFields = {}

@@ -1,4 +1,4 @@
-import type { ArenaRecordNode } from '@openforis/arena-core'
+import type { ArenaRecordNode, ArenaUuid } from '@openforis/arena-core'
 import { ArenaAnyNodeDef, Objects } from '@openforis/arena-core'
 
 import * as A from '@core/arena'
@@ -80,7 +80,7 @@ export const { getId, getUuid } = ObjectUtils
 
 export const { getParentUuid } = ObjectUtils
 
-export const getRecordUuid = (node: Node): string => A.prop(keys.recordUuid)(node) as string
+export const getRecordUuid = (node: Node): ArenaUuid => A.prop(keys.recordUuid)(node) as string
 
 export const getValue = (node: Node = {} as Node, defaultValue: NodeValue = {}): NodeValue =>
   A.propOr(defaultValue, keys.value, node)
@@ -92,7 +92,7 @@ const _getValuePropRaw =
 
 export const { getNodeDefUuid } = ObjectUtils
 
-export const getNodeDefUuids = (nodes: Record<string, Node>): string[] =>
+export const getNodeDefUuids = (nodes: Record<string, Node>): ArenaUuid[] =>
   A.uniq(Object.keys(nodes).map((key) => getNodeDefUuid(nodes[key])))
 
 const _isChildHiddenWhenNotRelevantDefault =
@@ -170,8 +170,8 @@ export const {
 //
 
 export const newNode = (
-  nodeDefUuid: string,
-  recordUuid: string,
+  nodeDefUuid: ArenaUuid,
+  recordUuid: ArenaUuid,
   parentNode: Node | null = null,
   value: NodeValue = null
 ): Node => {
@@ -281,7 +281,7 @@ export const newNodeValueCode = ({
   itemUuid = null,
   code = null,
 }: {
-  itemUuid?: string | null
+  itemUuid?: ArenaUuid | null
   code?: string | null
 }): Record<string, string> => {
   const value: Record<string, string> = {}
@@ -356,7 +356,7 @@ export const getDateModified = (node: Node): NodeDate => node?.dateModified
 export const getFileName = _getValuePropRaw(valuePropsFile.fileName, '')
 export const getFileNameCalculated = _getValuePropRaw(valuePropsFile.fileNameCalculated)
 export const getFileUuid = _getValuePropRaw(valuePropsFile.fileUuid)
-export const newNodeValueFile = ({ fileUuid, fileName }: { fileUuid: string; fileName: string }) => ({
+export const newNodeValueFile = ({ fileUuid, fileName }: { fileUuid: ArenaUuid; fileName: string }) => ({
   [valuePropsFile.fileUuid]: fileUuid,
   [valuePropsFile.fileName]: fileName,
 })
@@ -367,7 +367,9 @@ export const getVernacularNameUuid = _getValuePropRaw(valuePropsTaxon.vernacular
 export const getScientificName = _getValuePropRaw(valuePropsTaxon.scientificName, '')
 export const getVernacularName = _getValuePropRaw(valuePropsTaxon.vernacularName, '')
 
-export const newNodeValueTaxon = ({ taxonUuid }: { taxonUuid: string }) => ({ [valuePropsTaxon.taxonUuid]: taxonUuid })
+export const newNodeValueTaxon = ({ taxonUuid }: { taxonUuid: ArenaUuid }) => ({
+  [valuePropsTaxon.taxonUuid]: taxonUuid,
+})
 
 // Time
 const _getTimePart = _getDateTimePart(':')

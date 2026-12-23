@@ -1,4 +1,12 @@
-import { type ArenaRecord, type ArenaSurvey, Objects, Queue, Records, SystemError } from '@openforis/arena-core'
+import {
+  type ArenaRecord,
+  type ArenaSurvey,
+  ArenaUuid,
+  Objects,
+  Queue,
+  Records,
+  SystemError,
+} from '@openforis/arena-core'
 import { WebSocketEvent } from '@openforis/arena-server'
 
 import { WebSocketEvents } from '@common/webSocket/webSocketEvents'
@@ -38,7 +46,7 @@ const isClearNonApplicableValuesConfirmationNeeded = ({
   survey: ArenaSurvey
 }) => isClearNonApplicableValuesEnabled(survey) && !msg.clearNonApplicableValuesConfirmed && Boolean(msg.socketId)
 
-const getNodeAndDescendants = ({ record, nodeUuid }: { record: ArenaRecord; nodeUuid: string }) => {
+const getNodeAndDescendants = ({ record, nodeUuid }: { record: ArenaRecord; nodeUuid: ArenaUuid }) => {
   const node = Record.getNodeByUuid(nodeUuid)(record)
   if (!node) return []
   return Record.getNodesArray(record).filter(
@@ -57,7 +65,7 @@ const pgErrorCodeLockNotAvailable = '55P03'
 // Serializes record mutations across dynos: acquires a transaction-scoped Postgres advisory
 // lock keyed by recordUuid, runs fn with that transaction's client, and lets the lock be
 // auto-released on commit/rollback.
-const acquireRecordLockAndRun = <T>({ recordUuid, fn }: { recordUuid: string; fn: (t: DbClient) => Promise<T> }) =>
+const acquireRecordLockAndRun = <T>({ recordUuid, fn }: { recordUuid: ArenaUuid; fn: (t: DbClient) => Promise<T> }) =>
   db.tx(async (t) => {
     await t.none('SET LOCAL lock_timeout = $1', [`${recordLockTimeoutMs}ms`])
     try {

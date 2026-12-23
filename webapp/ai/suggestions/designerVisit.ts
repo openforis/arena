@@ -2,14 +2,16 @@
  * Designer visit of the "new entries" suggestions: entering the designer snapshots the eligible node defs; leaving it,
  * or a new generation, reports the saved ones created since.
  */
+import type { ArenaUuid } from '@openforis/arena-core'
+
 import * as NodeDef from '@core/survey/nodeDef'
 import { getCurrentNodeDefs } from '@webapp/ai/tools/common/nodeDefLookup'
 
 import type { SuggestionGeneration } from './generation'
 
-export type DesignerVisit = { generationId: number; userUuid: string; surveyId: number; snapshot: string[] }
+export type DesignerVisit = { generationId: number; userUuid: ArenaUuid; surveyId: number; snapshot: string[] }
 
-export type DesignerVisitStep = { visit: DesignerVisit | null; leftUuids: string[] | null }
+export type DesignerVisitStep = { visit: DesignerVisit | null; leftUuids: ArenaUuid[] | null }
 
 const DESIGNER_MODULE = 'designer'
 
@@ -27,7 +29,7 @@ const startVisit = (generation: SuggestionGeneration, survey: any): DesignerVisi
 /**
  * Returns the saved eligible node defs that are not in the snapshot.
  */
-const newSavedUuids = (visit: DesignerVisit, survey: any): string[] => {
+const newSavedUuids = (visit: DesignerVisit, survey: any): ArenaUuid[] => {
   const seen = new Set(visit.snapshot)
   return getCurrentNodeDefs(survey)
     .filter((nodeDef) => !NodeDef.isTemporary(nodeDef) && !seen.has(NodeDef.getUuid(nodeDef)))

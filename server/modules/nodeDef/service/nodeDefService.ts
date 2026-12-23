@@ -6,6 +6,7 @@ import type {
   ArenaNodeDefPropsAdvanced,
   ArenaSurvey,
   ArenaUser,
+  ArenaUuid,
   ArenaValidation,
   NodeDefType,
 } from '@openforis/arena-core'
@@ -44,7 +45,7 @@ const _validateNodeDefs = async ({
   survey: ArenaSurvey
   nodeDef: ArenaAnyNodeDef
   updatedNodeDefs: ArenaNodeDefMap
-  nodeDefsDependentByUuid: Record<string, any>
+  nodeDefsDependentByUuid: Record<ArenaUuid, any>
 }) => {
   const nodeDefsToValidateByUuid: ArenaNodeDefMap = {}
 
@@ -61,7 +62,7 @@ const _validateNodeDefs = async ({
   const nodeDefsValidationArray = await Promise.all(
     nodeDefsToValidate.map((nodeDefToValidate) => SurveyValidator.validateNodeDef(survey, nodeDefToValidate))
   )
-  const nodeDefsValidationsByUuid: Record<string, ArenaValidation> = {}
+  const nodeDefsValidationsByUuid: Record<ArenaUuid, ArenaValidation> = {}
   for (const [index, nodeDefToValidate] of nodeDefsToValidate.entries()) {
     nodeDefsValidationsByUuid[NodeDef.getUuid(nodeDefToValidate)] = nodeDefsValidationArray[index]
   }
@@ -78,7 +79,7 @@ const afterNodeDefUpdate = async ({
 }: {
   survey: ArenaSurvey
   nodeDef?: ArenaAnyNodeDef
-  nodeDefsDependentsUuids?: string[]
+  nodeDefsDependentsUuids?: ArenaUuid[]
   nodeDefsUpdated?: ArenaNodeDefMap
 }) => {
   const allUpdatedNodeDefs: ArenaNodeDefMap = { ...nodeDefsUpdated }
@@ -119,7 +120,7 @@ export const fetchNodeDef = (
     draft,
     advanced,
     nodeDefUuid,
-  }: { surveyId: number; draft: boolean; advanced: boolean; nodeDefUuid: string },
+  }: { surveyId: number; draft: boolean; advanced: boolean; nodeDefUuid: ArenaUuid },
   client: DbClient = db
 ) => NodeDefManager.fetchNodeDefByUuid(surveyId, nodeDefUuid, draft, advanced, client)
 
@@ -172,7 +173,7 @@ const _checkAggregateFunctions = async ({
   propsAdvanced,
 }: {
   survey: ArenaSurvey
-  nodeDefUuid: string
+  nodeDefUuid: ArenaUuid
   propsAdvanced: ArenaNodeDefPropsAdvanced
 }) => {
   const aggregateFunctions = propsAdvanced[NodeDef.keysPropsAdvanced.aggregateFunctions]
@@ -209,8 +210,8 @@ export const updateNodeDefProps = (
     user: ArenaUser
     surveyId: number
     cycle?: string
-    nodeDefUuid: string
-    parentUuid: string
+    nodeDefUuid: ArenaUuid
+    parentUuid: ArenaUuid
     props?: Record<string, any>
     propsAdvanced?: ArenaNodeDefPropsAdvanced
     system?: boolean
@@ -264,7 +265,7 @@ export const moveNodeDef = (
     surveyId,
     nodeDefUuid,
     targetParentNodeDefUuid,
-  }: { user: ArenaUser; surveyId: number; nodeDefUuid: string; targetParentNodeDefUuid: string },
+  }: { user: ArenaUser; surveyId: number; nodeDefUuid: ArenaUuid; targetParentNodeDefUuid: ArenaUuid },
   client: DbClient = db
 ) =>
   client.tx(async (t) => {
@@ -286,7 +287,7 @@ export const convertNodeDef = (
     surveyId,
     nodeDefUuid,
     toType,
-  }: { user: ArenaUser; surveyId: number; nodeDefUuid: string; toType: NodeDefType },
+  }: { user: ArenaUser; surveyId: number; nodeDefUuid: ArenaUuid; toType: NodeDefType },
   client: DbClient = db
 ) =>
   client.tx(async (t) => {
@@ -364,9 +365,9 @@ export const cloneNodeDefFromSurvey = (
   }: {
     user: ArenaUser
     sourceSurveyId: number
-    sourceNodeDefUuid: string
+    sourceNodeDefUuid: ArenaUuid
     targetSurveyId: number
-    targetParentNodeDefUuid: string
+    targetParentNodeDefUuid: ArenaUuid
   },
   client: DbClient = db
 ) =>
@@ -431,8 +432,8 @@ const _insertClonedNodeDefsAndUpdateLayout = async ({
   surveyId: number
   clonedNodeDefs: ArenaAnyNodeDef[]
   rootClonedNodeDef: ArenaAnyNodeDef
-  layoutRefParentNodeDefUuid: string
-  layoutRefNodeDefUuid: string
+  layoutRefParentNodeDefUuid: ArenaUuid
+  layoutRefNodeDefUuid: ArenaUuid
   t: DbClient
 }) => {
   const surveyInfo = Survey.getSurveyInfo(survey)
@@ -479,7 +480,7 @@ export const cloneNodeDef = (
     surveyId,
     nodeDefUuid,
     targetParentNodeDefUuid,
-  }: { surveyId: number; nodeDefUuid: string; targetParentNodeDefUuid: string },
+  }: { surveyId: number; nodeDefUuid: ArenaUuid; targetParentNodeDefUuid: ArenaUuid },
   client: DbClient = db
 ) =>
   client.tx(async (t) => {
@@ -556,7 +557,7 @@ const _reindexAnalysisNodeDefsAfterDelete = async (
 }
 
 export const markNodeDefDeleted = (
-  { user, surveyId, cycle, nodeDefUuid }: { user: ArenaUser; surveyId: number; cycle: string; nodeDefUuid: string },
+  { user, surveyId, cycle, nodeDefUuid }: { user: ArenaUser; surveyId: number; cycle: string; nodeDefUuid: ArenaUuid },
   client: DbClient = db
 ) =>
   client.tx(async (t) => {
@@ -590,7 +591,7 @@ export const markNodeDefsDeleted = async (
     surveyId,
     cycle,
     nodeDefUuids,
-  }: { user: ArenaUser; surveyId: number; cycle?: string; nodeDefUuids: string[] },
+  }: { user: ArenaUser; surveyId: number; cycle?: string; nodeDefUuids: ArenaUuid[] },
   client: DbClient = db
 ) => {
   let response = { nodeDefsUpdated: {}, nodeDefsValidation: {} }

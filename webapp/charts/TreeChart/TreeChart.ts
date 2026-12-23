@@ -4,7 +4,7 @@ import 'd3-transition'
 
 import * as d3 from 'd3'
 
-import { type ArenaAnyNodeDef, Objects } from '@openforis/arena-core'
+import { type ArenaAnyNodeDef, ArenaUuid, Objects } from '@openforis/arena-core'
 
 import { appIconMarkup, IconName } from '@webapp/components/AppIcon'
 import { elementOffset } from '@webapp/utils/domUtils'
@@ -89,8 +89,8 @@ type TreeChartParams = TreeChartNodeFunctions & {
   data: any
   extraLinksGroups?: any
   i18n: any
-  onNodeClick?: (nodeUuid: string) => void
-  selectedNodeUuid?: string | null
+  onNodeClick?: (nodeUuid: ArenaUuid) => void
+  selectedNodeUuid?: ArenaUuid | null
   svgClass?: string
   rootNodeElementId?: string
   wrapperClass?: string
@@ -112,9 +112,9 @@ export default class TreeChart {
   rootNodeElementId: string
   wrapperClass: string
   options: typeof DEFAULT_OPTIONS
-  nodesByUuidMap: Record<string, any>
-  selectedNodeUuid: string | null
-  onNodeClick: (nodeUuid: string) => void
+  nodesByUuidMap: Record<ArenaUuid, any>
+  selectedNodeUuid: ArenaUuid | null
+  onNodeClick: (nodeUuid: ArenaUuid) => void
   svg: any
   tree: any
   root: any

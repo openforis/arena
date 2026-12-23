@@ -3,6 +3,8 @@ import './NodeDefDetails.scss'
 import { type ElementType, useMemo } from 'react'
 import classNames from 'classnames'
 
+import type { ArenaUuid } from '@openforis/arena-core'
+
 import * as StringUtils from '@core/stringUtils'
 import * as NodeDef from '@core/survey/nodeDef'
 import * as Validation from '@core/validation/validation'
@@ -23,7 +25,7 @@ import { NodeDefEditReadOnlyContext, State, useNodeDefDetails } from './store'
 import ValidationsProps from './ValidationsProps'
 
 type NodeDefDetailsProps = {
-  nodeDefUuid?: string
+  nodeDefUuid?: ArenaUuid
   readOnly?: boolean
 }
 

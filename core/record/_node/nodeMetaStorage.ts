@@ -1,4 +1,4 @@
-import type { ArenaRecordNodeMeta } from '@openforis/arena-core'
+import type { ArenaRecordNodeMeta, ArenaUuid } from '@openforis/arena-core'
 
 import * as A from '@core/arena'
 
@@ -8,8 +8,8 @@ const { metaKeys } = NodeMeta
 
 // node def uuids and (stringified) ids of a survey, both ways
 export type NodeDefIdsIndex = {
-  idByUuid: ReadonlyMap<string, string>
-  uuidById: ReadonlyMap<string, string>
+  idByUuid: ReadonlyMap<ArenaUuid, string>
+  uuidById: ReadonlyMap<string, ArenaUuid>
 }
 
 type MetaDictionary = Record<string, unknown>
@@ -73,8 +73,8 @@ const _convertDictionaryKeys = ({
  * @param meta - The node meta.
  * @returns The child def uuids.
  */
-const getMetaNodeDefUuidsToStore = (meta?: ArenaRecordNodeMeta | null): string[] => {
-  const uuids: string[] = []
+const getMetaNodeDefUuidsToStore = (meta?: ArenaRecordNodeMeta | null): ArenaUuid[] => {
+  const uuids: ArenaUuid[] = []
   for (const { metaKey, isValueStored } of storedDictionaries) {
     const dictionary = meta?.[metaKey as keyof ArenaRecordNodeMeta] as MetaDictionary | undefined
     if (!dictionary) continue
@@ -93,7 +93,7 @@ const _toStoredEntry = ({
 }: {
   key: string
   value: unknown
-  nodeDefIdByUuid: ReadonlyMap<string, string>
+  nodeDefIdByUuid: ReadonlyMap<ArenaUuid, string>
 }): { storedKey: string; valueStored: unknown } => {
   const storedDictionary = storedDictionaryByMetaKey.get(key)
   if (storedDictionary) {
@@ -119,7 +119,7 @@ const _toStoredEntry = ({
  */
 const toStoredMetaUpdate = (
   meta: ArenaRecordNodeMeta | null | undefined,
-  nodeDefIdByUuid: ReadonlyMap<string, string>
+  nodeDefIdByUuid: ReadonlyMap<ArenaUuid, string>
 ): { meta: Record<string, unknown>; keysToDelete: string[] } => {
   const metaStored: Record<string, unknown> = {}
   const keysToDelete: string[] = [...metaKeysNotStored]
@@ -146,7 +146,7 @@ const toStoredMetaUpdate = (
  */
 const toStoredMeta = (
   meta: ArenaRecordNodeMeta | null | undefined,
-  nodeDefIdByUuid: ReadonlyMap<string, string>
+  nodeDefIdByUuid: ReadonlyMap<ArenaUuid, string>
 ): Record<string, unknown> => toStoredMetaUpdate(meta, nodeDefIdByUuid).meta
 
 /**
@@ -177,7 +177,7 @@ const _hasStoredKeys = (metaStored: Record<string, unknown>): boolean =>
  */
 const fromStoredMeta = (
   metaStored: Record<string, unknown> | null | undefined,
-  nodeDefUuidById: ReadonlyMap<string, string>
+  nodeDefUuidById: ReadonlyMap<string, ArenaUuid>
 ): ArenaRecordNodeMeta | null | undefined => {
   if (!metaStored || !_hasStoredKeys(metaStored)) return metaStored as ArenaRecordNodeMeta | null | undefined
   const meta: Record<string, unknown> = {}

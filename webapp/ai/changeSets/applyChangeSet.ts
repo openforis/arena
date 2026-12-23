@@ -2,6 +2,8 @@
  * Applies the selected operations of a change set through the form designer's save path. Never called by a tool:
  * only the card's Apply button calls it.
  */
+import type { ArenaUuid } from '@openforis/arena-core'
+
 import * as NodeDef from '@core/survey/nodeDef'
 import * as Survey from '@core/survey/survey'
 
@@ -20,8 +22,8 @@ export type ApplierDeps = {
   isSurveyDirty: () => boolean
   postNodeDef: (nodeDef: any) => Promise<void>
   putNodeDefProps: (params: {
-    nodeDefUuid: string
-    parentUuid: string
+    nodeDefUuid: ArenaUuid
+    parentUuid: ArenaUuid
     props: Record<string, unknown>
     propsAdvanced: Record<string, unknown>
   }) => Promise<void>
@@ -40,7 +42,7 @@ const toConflictResult = ({ id, reason, params }: OperationConflict): OperationR
   ...(params ? { params } : {}),
 })
 
-type Group = { uuid: string; operations: NodeDefOperation[] }
+type Group = { uuid: ArenaUuid; operations: NodeDefOperation[] }
 
 const pickChanged = (before: Record<string, unknown> = {}, after: Record<string, unknown> = {}) => {
   const result: Record<string, unknown> = {}
@@ -91,7 +93,7 @@ const dependsOnMissingCreate = (
   appliedCreates: Set<string>,
   changeSet: ChangeSet
 ): boolean => {
-  const createdInSet = (uuid: string) =>
+  const createdInSet = (uuid: ArenaUuid) =>
     changeSet.operations.some((op) => op.type === 'nodeDef.create' && NodeDef.getUuid(op.nodeDef) === uuid)
   const [first] = group.operations
   const neededUuid = first.type === 'nodeDef.create' ? first.parentUuid : group.uuid

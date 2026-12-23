@@ -2,6 +2,7 @@ import {
   ArenaAnyNodeDef,
   type ArenaNodeDefEntity,
   type ArenaRecord,
+  ArenaUuid,
   type ArenaValidation,
   Dates,
   Objects,
@@ -98,7 +99,7 @@ export const insertRecord = (surveyId: number, record: ArenaRecord, client: DbCl
 }
 
 export const insertRecordsInBatch = (
-  { surveyId, records, userUuid }: { surveyId: number; records: ArenaRecord[]; userUuid: string },
+  { surveyId, records, userUuid }: { surveyId: number; records: ArenaRecord[]; userUuid: ArenaUuid },
   client: DbClient = db
 ) =>
   client.none(
@@ -151,7 +152,7 @@ export const countRecordsBySurveyId = async (
     nodeDefKeys?: ArenaAnyNodeDef[]
     summaryDefs?: ArenaAnyNodeDef[]
     search?: string | null
-    ownerUuid?: string
+    ownerUuid?: ArenaUuid
     includeMerged?: boolean
     qualifierNodeDefFilters?: QualifierFilter[]
     readableQualifierNodeDefFilterSets?: QualifierFilter[][]
@@ -330,8 +331,8 @@ const buildRecordsSummarySelectWhereConditions = ({
   cycle: string
   step: string
   search: string | null
-  ownerUuid: string
-  recordUuids: string[]
+  ownerUuid: ArenaUuid
+  recordUuids: ArenaUuid[]
   includePreview: boolean
   includeMerged: boolean
   nodeDefKeysWhereConditions: string | null
@@ -381,8 +382,8 @@ export const fetchRecordsSummaryBySurveyId = (
     sortBy?: string | null
     sortOrder?: string | null
     search?: string | null
-    ownerUuid?: string
-    recordUuids?: string[]
+    ownerUuid?: ArenaUuid
+    recordUuids?: ArenaUuid[]
     includePreview?: boolean
     includeMerged?: boolean
     qualifierNodeDefFilters?: QualifierFilter[]
@@ -560,7 +561,7 @@ export const fetchRecordCountsByStep = async (surveyId: number, cycle: string, c
   }, {})
 }
 
-export const fetchRecordByUuid = (surveyId: number, recordUuid: string, client: DbClient = db) =>
+export const fetchRecordByUuid = (surveyId: number, recordUuid: ArenaUuid, client: DbClient = db) =>
   client.oneOrNone(
     `SELECT 
       ${recordSelectFields}, 
@@ -571,7 +572,7 @@ export const fetchRecordByUuid = (surveyId: number, recordUuid: string, client: 
     dbTransformCallback(surveyId)
   )
 
-export const fetchRecordsByUuids = (surveyId: number, recordUuids: string[], client: DbClient = db) =>
+export const fetchRecordsByUuids = (surveyId: number, recordUuids: ArenaUuid[], client: DbClient = db) =>
   client.map(
     `SELECT 
      ${recordSelectFields}, (SELECT s.uuid AS survey_uuid FROM survey s WHERE s.id = $2)
@@ -586,7 +587,7 @@ export const fetchRecordsUuidAndCycle = (
     surveyId,
     recordUuidsIncluded = null,
     ownerUuid = null,
-  }: { surveyId: number; recordUuidsIncluded?: string[] | null; ownerUuid?: string },
+  }: { surveyId: number; recordUuidsIncluded?: ArenaUuid[] | null; ownerUuid?: ArenaUuid },
   client: DbClient = db
 ) =>
   client.any(
@@ -709,7 +710,7 @@ export const updateRecordDateModified = (
     surveyId,
     recordUuid,
     dateModified = new Date(),
-  }: { surveyId: number; recordUuid: string; dateModified?: Date | string },
+  }: { surveyId: number; recordUuid: ArenaUuid; dateModified?: Date | string },
   client: DbClient = db
 ) =>
   client.one(
@@ -726,7 +727,7 @@ export const updateRecordDateModified = (
  * @param {!object} params.info - The record info.
  */
 export const updateRecordInfo = (
-  { surveyId, recordUuid, info }: { surveyId: number; recordUuid: string; info: object },
+  { surveyId, recordUuid, info }: { surveyId: number; recordUuid: ArenaUuid; info: object },
   client: DbClient = db
 ) =>
   client.none(
@@ -737,7 +738,7 @@ export const updateRecordInfo = (
   )
 
 export const fetchRecordDateModified = async (
-  { surveyId, recordUuid }: { surveyId: number; recordUuid: string },
+  { surveyId, recordUuid }: { surveyId: number; recordUuid: ArenaUuid },
   client: DbClient = db
 ) => {
   const row = await client.oneOrNone(
@@ -750,9 +751,9 @@ export const fetchRecordDateModified = async (
 }
 
 export const fetchRecordStepAndOwner = (
-  { surveyId, recordUuid }: { surveyId: number; recordUuid: string },
+  { surveyId, recordUuid }: { surveyId: number; recordUuid: ArenaUuid },
   client: DbClient = db
-): Promise<{ step: string; ownerUuid: string } | null> =>
+): Promise<{ step: string; ownerUuid: ArenaUuid } | null> =>
   client.oneOrNone(
     `SELECT step, owner_uuid
      FROM ${getSchemaSurvey(surveyId)}.record
@@ -763,7 +764,7 @@ export const fetchRecordStepAndOwner = (
 
 export const updateValidation = (
   surveyId: number,
-  recordUuid: string,
+  recordUuid: ArenaUuid,
   validation: ArenaValidation,
   client: DbClient = db
 ) =>
@@ -775,7 +776,7 @@ export const updateValidation = (
     [validation, recordUuid]
   )
 
-export const updateRecordStep = (surveyId: number, recordUuid: string, step: string, client: DbClient = db) =>
+export const updateRecordStep = (surveyId: number, recordUuid: ArenaUuid, step: string, client: DbClient = db) =>
   client.none(
     `
       UPDATE ${getSchemaSurvey(surveyId)}.record
@@ -785,7 +786,7 @@ export const updateRecordStep = (surveyId: number, recordUuid: string, step: str
   )
 
 export const updateRecordOwner = (
-  { surveyId, recordUuid, ownerUuid }: { surveyId: number; recordUuid: string; ownerUuid: string },
+  { surveyId, recordUuid, ownerUuid }: { surveyId: number; recordUuid: ArenaUuid; ownerUuid: ArenaUuid },
   client: DbClient = db
 ) =>
   client.none(
@@ -801,7 +802,7 @@ export const updateRecordMergedInto = (
     surveyId,
     recordUuid,
     mergedIntoRecordUuid,
-  }: { surveyId: number; recordUuid: string; mergedIntoRecordUuid: string },
+  }: { surveyId: number; recordUuid: ArenaUuid; mergedIntoRecordUuid: ArenaUuid },
   client: DbClient = db
 ) =>
   client.one(
@@ -814,7 +815,7 @@ export const updateRecordMergedInto = (
   )
 
 export const updateRecordsOwner = (
-  { surveyId, fromOwnerUuid, toOwnerUuid }: { surveyId: number; fromOwnerUuid: string; toOwnerUuid: string },
+  { surveyId, fromOwnerUuid, toOwnerUuid }: { surveyId: number; fromOwnerUuid: ArenaUuid; toOwnerUuid: ArenaUuid },
   client: DbClient = db
 ) =>
   client.none(
@@ -857,7 +858,7 @@ export const updateRecordDateModifiedFromValues = (
 
 // ============== DELETE
 
-export const deleteRecord = (surveyId: number, recordUuid: string, client: DbClient = db) =>
+export const deleteRecord = (surveyId: number, recordUuid: ArenaUuid, client: DbClient = db) =>
   client.query(
     `
     DELETE FROM ${getSchemaSurvey(surveyId)}.record

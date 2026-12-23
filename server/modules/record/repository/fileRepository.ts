@@ -1,5 +1,7 @@
 import { Readable } from 'node:stream'
 
+import type { ArenaUuid } from '@openforis/arena-core'
+
 import { Schemata } from '@common/model/db'
 import * as SurveyFile from '@core/survey/surveyFile'
 import { db, DbClient } from '@server/db/db'
@@ -48,7 +50,7 @@ export const fetchFileSummariesByType = (
   )
 
 export const fetchFilesByRecordUuids = (
-  { surveyId, recordUuids }: { surveyId: number; recordUuids: string[] },
+  { surveyId, recordUuids }: { surveyId: number; recordUuids: ArenaUuid[] },
   client: DbClient = db
 ) =>
   client.map(
@@ -63,7 +65,7 @@ export const fetchFilesByRecordUuids = (
 // Like fetchFilesByRecordUuids, but excludes soft-deleted files: used to tell a mobile client
 // which files it can skip re-uploading (a deleted file must still be re-sent if referenced again).
 export const fetchNonDeletedFileUuidsByRecordUuids = (
-  { surveyId, recordUuids }: { surveyId: number; recordUuids: string[] },
+  { surveyId, recordUuids }: { surveyId: number; recordUuids: ArenaUuid[] },
   client: DbClient = db
 ) => {
   if (recordUuids.length === 0) return []
@@ -88,7 +90,7 @@ export const fetchFileUuidsBySurveyId = ({ surveyId }: { surveyId: number }, cli
   )
 
 export const fetchFileSummariesByUuids = (
-  { surveyId, fileUuids }: { surveyId: number; fileUuids: string[] },
+  { surveyId, fileUuids }: { surveyId: number; fileUuids: ArenaUuid[] },
   client: DbClient = db
 ) => {
   if (fileUuids.length === 0) return []
@@ -101,7 +103,7 @@ export const fetchFileSummariesByUuids = (
 }
 
 export const fetchExistingNonDeletedFileUuids = (
-  { surveyId, fileUuids }: { surveyId: number; fileUuids: string[] },
+  { surveyId, fileUuids }: { surveyId: number; fileUuids: ArenaUuid[] },
   client: DbClient = db
 ) => {
   if (fileUuids.length === 0) return []
@@ -125,7 +127,7 @@ export const fetchFileUuidsOfFilesWithContent = ({ surveyId }: { surveyId: numbe
     (row) => row.uuid
   )
 
-export const fetchFileAndContentByUuid = (surveyId: number, uuid: string, client: DbClient = db) =>
+export const fetchFileAndContentByUuid = (surveyId: number, uuid: ArenaUuid, client: DbClient = db) =>
   client.one(
     `
     SELECT * FROM ${Schemata.getSchemaSurvey(surveyId)}.file
@@ -133,7 +135,7 @@ export const fetchFileAndContentByUuid = (surveyId: number, uuid: string, client
     [uuid]
   )
 
-export const fetchFileSummaryByUuid = (surveyId: number, uuid: string, client: DbClient = db) =>
+export const fetchFileSummaryByUuid = (surveyId: number, uuid: ArenaUuid, client: DbClient = db) =>
   client.oneOrNone(
     `
     SELECT ${SUMMARY_FIELDS_COMMA_SEPARATED} 
@@ -143,7 +145,7 @@ export const fetchFileSummaryByUuid = (surveyId: number, uuid: string, client: D
   )
 
 export const fetchFileContentAsStream = async (
-  { surveyId, fileUuid }: { surveyId: number; fileUuid: string },
+  { surveyId, fileUuid }: { surveyId: number; fileUuid: ArenaUuid },
   client: DbClient = db
 ) => {
   const row = await client.oneOrNone(
@@ -158,7 +160,7 @@ export const fetchFileContentAsStream = async (
 }
 
 export const fetchCountAndTotalFilesSize = async (
-  { surveyId, recordUuid = null }: { surveyId: number; recordUuid?: string },
+  { surveyId, recordUuid = null }: { surveyId: number; recordUuid?: ArenaUuid },
   client: DbClient = db
 ) => {
   const schema = Schemata.getSchemaSurvey(surveyId)
@@ -184,7 +186,7 @@ export const fetchCountAndTotalFilesSize = async (
  * @returns {Promise<object>} - Count and total size ({count, total}) indexed by record uuid (only records with files).
  */
 export const fetchCountAndTotalFilesSizeByRecordUuids = async (
-  { surveyId, recordUuids }: { surveyId: number; recordUuids: string[] },
+  { surveyId, recordUuids }: { surveyId: number; recordUuids: ArenaUuid[] },
   client: DbClient = db
 ) => {
   if (recordUuids.length === 0) return {}
@@ -201,7 +203,7 @@ export const fetchCountAndTotalFilesSizeByRecordUuids = async (
 }
 
 // ============== UPDATE
-export const markFileAsDeleted = (surveyId: number, uuid: string, client: DbClient = db) =>
+export const markFileAsDeleted = (surveyId: number, uuid: ArenaUuid, client: DbClient = db) =>
   client.oneOrNone(
     `
     UPDATE ${Schemata.getSchemaSurvey(surveyId)}.file
@@ -211,7 +213,7 @@ export const markFileAsDeleted = (surveyId: number, uuid: string, client: DbClie
     [uuid]
   )
 
-export const markFilesAsDeleted = (surveyId: number, uuids: string[], client: DbClient = db) =>
+export const markFilesAsDeleted = (surveyId: number, uuids: ArenaUuid[], client: DbClient = db) =>
   uuids.length === 0
     ? []
     : client.manyOrNone(
@@ -223,7 +225,7 @@ export const markFilesAsDeleted = (surveyId: number, uuids: string[], client: Db
         [uuids]
       )
 
-export const markRecordsFilesAsDeleted = (surveyId: number, recordUuids: string[], client: DbClient = db) =>
+export const markRecordsFilesAsDeleted = (surveyId: number, recordUuids: ArenaUuid[], client: DbClient = db) =>
   recordUuids.length === 0
     ? Promise.resolve([])
     : client.manyOrNone(
@@ -237,7 +239,7 @@ export const markRecordsFilesAsDeleted = (surveyId: number, recordUuids: string[
 
 export const updateFileProps = (
   surveyId: number,
-  fileUuid: string,
+  fileUuid: ArenaUuid,
   props: Record<string, any>,
   client: DbClient = db
 ) =>
@@ -250,7 +252,7 @@ export const updateFileProps = (
     [fileUuid, props]
   )
 
-export const clearFileTemporaryFlag = (surveyId: number, fileUuid: string, client: DbClient = db) =>
+export const clearFileTemporaryFlag = (surveyId: number, fileUuid: ArenaUuid, client: DbClient = db) =>
   client.one(
     `
     UPDATE ${Schemata.getSchemaSurvey(surveyId)}.file
@@ -297,7 +299,7 @@ export const cleanupSurveyFilesProps = ({ surveyId }: { surveyId: number }, clie
   })
 
 // ============== DELETE
-export const deleteFileByUuid = (surveyId: number, uuid: string, client: DbClient = db) =>
+export const deleteFileByUuid = (surveyId: number, uuid: ArenaUuid, client: DbClient = db) =>
   client.query(
     `
     DELETE FROM ${Schemata.getSchemaSurvey(surveyId)}.file
@@ -305,7 +307,7 @@ export const deleteFileByUuid = (surveyId: number, uuid: string, client: DbClien
     [uuid]
   )
 
-export const deleteFilesByUuids = (surveyId: number, uuids: string[], client: DbClient = db) =>
+export const deleteFilesByUuids = (surveyId: number, uuids: ArenaUuid[], client: DbClient = db) =>
   client.query(
     `
       DELETE FROM ${Schemata.getSchemaSurvey(surveyId)}.file
@@ -313,7 +315,7 @@ export const deleteFilesByUuids = (surveyId: number, uuids: string[], client: Db
     [uuids]
   )
 
-export const deleteFilesByRecordUuids = (surveyId: number, uuids: string[], client: DbClient = db) =>
+export const deleteFilesByRecordUuids = (surveyId: number, uuids: ArenaUuid[], client: DbClient = db) =>
   client.query(
     `
     DELETE FROM ${Schemata.getSchemaSurvey(surveyId)}.file

@@ -5,6 +5,7 @@ import {
   type ArenaRecord,
   type ArenaRecordNode,
   type ArenaSurvey,
+  ArenaUuid,
   Objects,
 } from '@openforis/arena-core'
 
@@ -276,7 +277,7 @@ const _prepareRecordsWhereConditions = ({
   cycle: string
   query: Query.QueryItem
   recordSteps: string[]
-  recordOwnerUuid: string
+  recordOwnerUuid: ArenaUuid
   userGroupAccessFilters: UserGroupAccessFilters
 }) => {
   if (!A.isNil(cycle)) {
@@ -412,7 +413,7 @@ export type ViewDataQueryParams = {
   includeFileAttributeDefs?: boolean
   includeDateCreated?: boolean
   recordSteps?: string[] | null
-  recordOwnerUuid?: string | null
+  recordOwnerUuid?: ArenaUuid | null
   userGroupAccessFilters?: UserGroupAccessFilters | null
   offset?: number | null
   limit?: number | null
@@ -566,7 +567,7 @@ export const countDataTableRows = async (
     cycle: string
     tableName: string
     filter?: Query.QueryItem['filter'] | null
-    recordOwnerUuid?: string
+    recordOwnerUuid?: ArenaUuid
     survey?: ArenaSurvey
     userGroupAccessFilters?: UserGroupAccessFilters
   },
@@ -687,7 +688,7 @@ export const fetchRecordsCountByRootNodesValue = (
     cycle: string
     nodeDefs: ArenaAnyNodeDef[]
     nodes: ArenaRecordNode[]
-    recordUuidsExcluded?: string[]
+    recordUuidsExcluded?: ArenaUuid[]
   },
   client: DbClient = db
 ) => {

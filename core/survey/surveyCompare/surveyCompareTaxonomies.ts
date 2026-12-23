@@ -1,3 +1,5 @@
+import type { ArenaUuid } from '@openforis/arena-core'
+
 import * as Survey from '@core/survey/survey'
 import * as Taxon from '@core/survey/taxon'
 import * as Taxonomy from '@core/survey/taxonomy'
@@ -15,8 +17,8 @@ import {
 } from './surveyCompareTypes'
 import { getDifferentKeys, normalizeValue } from './surveyCompareValues'
 
-export const taxonomyChangeId = (uuid: string): string => `taxonomy:${uuid}`
-export const taxonomyRemovalChangeId = (uuid: string): string => `taxonomyRemoval:${uuid}`
+export const taxonomyChangeId = (uuid: ArenaUuid): string => `taxonomy:${uuid}`
+export const taxonomyRemovalChangeId = (uuid: ArenaUuid): string => `taxonomyRemoval:${uuid}`
 
 /** Taxonomy props that can be updated from the comparison. */
 export const updatableTaxonomyProps: string[] = [

@@ -10,6 +10,8 @@
  * Plain-text JSON (instead of the SDK's structured output) because tiny local
  * models frequently fail on json mode; see `@common/ai/parsing`.
  */
+import type { ArenaUuid } from '@openforis/arena-core'
+
 import { Query, SortCriteria } from '@common/model/query'
 import * as Expression from '@core/expressionParser/expression'
 import * as NodeDef from '@core/survey/nodeDef'
@@ -51,8 +53,9 @@ const describeNodeDef = ({ nodeDef, lang }) => {
  * @returns {string} - The query description.
  */
 export const describeQuery = ({ survey, query, lang }) => {
-  const findNodeDefs = (uuids: string[]) => uuids.map((uuid) => Survey.getNodeDefByUuid(uuid)(survey)).filter(Boolean)
-  const describeNodeDefs = (uuids: string[]) =>
+  const findNodeDefs = (uuids: ArenaUuid[]) =>
+    uuids.map((uuid) => Survey.getNodeDefByUuid(uuid)(survey)).filter(Boolean)
+  const describeNodeDefs = (uuids: ArenaUuid[]) =>
     findNodeDefs(uuids)
       .map((nodeDef) => describeNodeDef({ nodeDef, lang }))
       .join(', ')

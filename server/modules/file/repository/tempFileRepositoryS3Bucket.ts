@@ -1,5 +1,7 @@
 import { PassThrough } from 'node:stream'
 
+import type { ArenaUuid } from '@openforis/arena-core'
+
 import * as FileUtils from '@server/utils/file/fileUtils'
 import { endWriteStream, writeReadableToWritable } from '@server/utils/ioUtils'
 import { getChunkFileName } from '../tempFileUtils'
@@ -10,7 +12,7 @@ export { checkCanAccessS3Bucket } from './fileRepositoryS3BucketCommon'
 
 const tempPrefix = 'temp/'
 
-const getTempFileKey = ({ fileUuid }: { fileUuid: string }) => `${tempPrefix}${fileUuid}`
+const getTempFileKey = ({ fileUuid }: { fileUuid: ArenaUuid }) => `${tempPrefix}${fileUuid}`
 
 const {
   uploadFileContent,

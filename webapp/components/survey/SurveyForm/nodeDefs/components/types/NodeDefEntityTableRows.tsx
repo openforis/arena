@@ -2,6 +2,8 @@ import { type CSSProperties, useCallback, useEffect, useMemo, useRef, useState }
 import classNames from 'classnames'
 import { useSelector } from 'react-redux'
 
+import type { ArenaUuid } from '@openforis/arena-core'
+
 import * as A from '@core/arena'
 import * as Node from '@core/record/node'
 import * as NodeDef from '@core/survey/nodeDef'
@@ -26,7 +28,7 @@ type NodeDefEntityTableRowsProps = {
   parentNode?: any
   preview?: boolean
   readOnly?: boolean
-  recordUuid?: string
+  recordUuid?: ArenaUuid
   surveyCycleKey: string
   surveyInfo: any
 }

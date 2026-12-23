@@ -3,6 +3,8 @@
  * The model answers with <expression>/<explanation> tags (JSON mode is unreliable on small local models);
  * the Arena parser validates the expression and a parse error triggers one retry with feedback.
  */
+import type { ArenaUuid } from '@openforis/arena-core'
+
 import * as Expression from '@core/expressionParser/expression'
 import * as Survey from '@core/survey/survey'
 import SystemError, { StatusCodes } from '@core/systemError'
@@ -32,7 +34,7 @@ const assertMaxLength = (value: string | undefined, field: string, limit: number
   if (typeof value === 'string' && value.length > limit) throw badRequest('aiInputTooLong', { field, limit })
 }
 
-const getTargetNodeDef = ({ survey, nodeDefUuid }: { survey: any; nodeDefUuid: string }) => {
+const getTargetNodeDef = ({ survey, nodeDefUuid }: { survey: any; nodeDefUuid: ArenaUuid }) => {
   if (!nodeDefUuid) throw badRequest('aiExpressionNodeDefMissing')
   const nodeDef = Survey.getNodeDefByUuid(nodeDefUuid)(survey)
   if (!nodeDef) throw badRequest('aiExpressionNodeDefNotFound', { nodeDefUuid })
@@ -95,7 +97,7 @@ export const generateExpression = async ({
 }: {
   generateText: AiGenerateText
   survey: any
-  nodeDefUuid: string
+  nodeDefUuid: ArenaUuid
   expressionType: string
   description: string
   signal?: AbortSignal
@@ -140,7 +142,7 @@ export const buildExplainExpressionRequest = ({
   expression,
 }: {
   survey: any
-  nodeDefUuid: string
+  nodeDefUuid: ArenaUuid
   expression: string
 }): AiTextRequest => {
   if (!expression?.trim()) throw badRequest('aiExpressionExpressionMissing')

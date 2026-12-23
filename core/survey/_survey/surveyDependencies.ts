@@ -2,6 +2,7 @@ import type {
   ArenaNodeDefMap,
   ArenaSurvey,
   ArenaSurveyDependencyGraph,
+  ArenaUuid,
   SurveyDependencyType,
 } from '@openforis/arena-core'
 import { ArenaAnyNodeDef, Surveys } from '@openforis/arena-core'
@@ -33,13 +34,13 @@ export const hasDependencyGraph = (survey: ArenaSurvey): boolean => {
 }
 
 export const getNodeDefDependencies =
-  (nodeDefUuid: string, dependencyType: DependencyType | null = null) =>
+  (nodeDefUuid: ArenaUuid, dependencyType: DependencyType | null = null) =>
   (survey: ArenaSurvey): ArenaAnyNodeDef[] =>
     Surveys.getNodeDefDependents({ survey, nodeDefUuid, dependencyType: toCoreDependencyType(dependencyType) })
 
 export const getNodeDefDependentsUuids =
-  (nodeDefUuid: string, dependencyType: DependencyType | null = null) =>
-  (survey: ArenaSurvey): string[] =>
+  (nodeDefUuid: ArenaUuid, dependencyType: DependencyType | null = null) =>
+  (survey: ArenaSurvey): ArenaUuid[] =>
     getNodeDefDependencies(nodeDefUuid, dependencyType)(survey).map(NodeDef.getUuid)
 
 /**
@@ -49,14 +50,14 @@ export const getNodeDefDependentsUuids =
  * @returns Function returning true if the dependency is found in the specified survey, false otherwise.
  */
 export const isNodeDefDependentOn =
-  (nodeDefUuid: string, nodeDefSourceUuid: string) =>
+  (nodeDefUuid: ArenaUuid, nodeDefSourceUuid: ArenaUuid) =>
   (survey: ArenaSurvey): boolean => {
     if (nodeDefUuid === nodeDefSourceUuid) {
       return false
     }
 
     const stack: string[] = [nodeDefSourceUuid]
-    const visitedUuids = new Set<string>()
+    const visitedUuids = new Set<ArenaUuid>()
 
     while (stack.length > 0) {
       const nodeDefUuidCurrent = stack.pop()
@@ -109,6 +110,6 @@ export const buildAndAssocDependencyGraph = (survey: ArenaSurvey): Promise<Arena
 
 // DELETE
 export const removeNodeDefDependencies =
-  (nodeDefUuid: string, dependencyType: DependencyType | null = null): SurveyUpdater =>
+  (nodeDefUuid: ArenaUuid, dependencyType: DependencyType | null = null): SurveyUpdater =>
   (survey) =>
     Surveys.removeNodeDefDependencies({ survey, nodeDefUuid, dependencyType: toCoreDependencyType(dependencyType) })

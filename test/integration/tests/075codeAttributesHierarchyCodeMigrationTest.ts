@@ -1,3 +1,5 @@
+import type { ArenaUuid } from '@openforis/arena-core'
+
 import { Schemata } from '@common/model/db'
 import * as Node from '@core/record/node'
 import * as Record from '@core/record/record'
@@ -24,7 +26,7 @@ const categoryBuilder = SB.category('admin')
   )
 
 // the survey built by the survey builder has no category items index: find them among the built ones
-const getItemUuid = (codesPath: string[]): string => {
+const getItemUuid = (codesPath: string[]): ArenaUuid => {
   const { items } = categoryBuilder.build()
   let parentUuid = null
   for (const code of codesPath) {
@@ -41,7 +43,7 @@ const getNodeDefUuid = (name: string) => NodeDef.getUuid(Survey.getNodeDefByName
 const getNodes = (name: string) => Record.getNodesByDefUuid(getNodeDefUuid(name))(record)
 const getChild = (parentNode, name: string) => Record.getNodeChildByDefUuid(parentNode, getNodeDefUuid(name))(record)
 
-const fetchHierarchyCodeByUuid = async (): Promise<Record<string, unknown>> => {
+const fetchHierarchyCodeByUuid = async (): Promise<Record<ArenaUuid, unknown>> => {
   const rows = await db.any(
     `SELECT uuid, meta -> '${Node.metaKeys.hierarchyCode}' AS h_code
     FROM ${Schemata.getSchemaSurvey(Survey.getId(survey))}.node
@@ -51,7 +53,7 @@ const fetchHierarchyCodeByUuid = async (): Promise<Record<string, unknown>> => {
   return Object.fromEntries(rows.map((row) => [row.uuid, row.h_code]))
 }
 
-const setHierarchyCode = (nodeUuid: string, hierarchyCode: unknown[]) =>
+const setHierarchyCode = (nodeUuid: ArenaUuid, hierarchyCode: unknown[]) =>
   db.none(
     `UPDATE ${Schemata.getSchemaSurvey(Survey.getId(survey))}.node
     SET meta = meta || jsonb_build_object('${Node.metaKeys.hierarchyCode}', $2::jsonb)
@@ -59,7 +61,7 @@ const setHierarchyCode = (nodeUuid: string, hierarchyCode: unknown[]) =>
     [nodeUuid, JSON.stringify(hierarchyCode)]
   )
 
-const clearHierarchyCode = (nodeUuid: string) =>
+const clearHierarchyCode = (nodeUuid: ArenaUuid) =>
   db.none(
     `UPDATE ${Schemata.getSchemaSurvey(Survey.getId(survey))}.node
     SET meta = meta - '${Node.metaKeys.hierarchyCode}'

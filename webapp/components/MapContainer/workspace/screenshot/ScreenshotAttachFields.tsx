@@ -1,5 +1,7 @@
 import React from 'react'
 
+import type { ArenaUuid } from '@openforis/arena-core'
+
 import Dropdown from '@webapp/components/form/Dropdown'
 import type {
   ScreenshotImageAttributeOption,
@@ -16,7 +18,7 @@ type ScreenshotAttachFieldsProps = {
   onPlotChange: (key: string) => void
   attributeOptions: ScreenshotImageAttributeOption[]
   attribute: ScreenshotImageAttributeOption | null
-  onAttributeChange: (uuid: string) => void
+  onAttributeChange: (uuid: ArenaUuid) => void
   fileName: string
   onFileNameChange: (fileName: string) => void
 }

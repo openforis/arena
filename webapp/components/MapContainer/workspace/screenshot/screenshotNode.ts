@@ -1,3 +1,5 @@
+import type { ArenaUuid } from '@openforis/arena-core'
+
 import * as Node from '@core/record/node'
 import { objectToFormData } from '@webapp/service/api/utils/apiUtils'
 
@@ -5,13 +7,13 @@ export type ScreenshotFileValue = Record<string, string | number>
 
 export type ScreenshotNodeChangeInput = {
   nodes: any[]
-  recordUuid: string
-  parentUuid: string // node uuid of the entity holding the location attribute of the plot
-  entityDefUuid: string // the plot entity definition
-  attributeDefUuid: string
-  attributeParentDefUuid: string
+  recordUuid: ArenaUuid
+  parentUuid: ArenaUuid // node uuid of the entity holding the location attribute of the plot
+  entityDefUuid: ArenaUuid // the plot entity definition
+  attributeDefUuid: ArenaUuid
+  attributeParentDefUuid: ArenaUuid
   attributeMultiple: boolean
-  rowParentDefUuid?: string | null // the attribute is in a multiple entity: a new row is created under this entity
+  rowParentDefUuid?: ArenaUuid | null // the attribute is in a multiple entity: a new row is created under this entity
   value: ScreenshotFileValue
 }
 
@@ -35,7 +37,7 @@ export const buildScreenshotFileValue = ({
   fileName,
   fileSize,
 }: {
-  fileUuid: string
+  fileUuid: ArenaUuid
   fileName: string
   fileSize: number
 }): ScreenshotFileValue => ({
@@ -57,9 +59,9 @@ const findSelfOrAncestorOfDef = ({
   startUuid,
   nodeDefUuid,
 }: {
-  nodesByUuid: Map<string, any>
-  startUuid: string
-  nodeDefUuid: string
+  nodesByUuid: Map<ArenaUuid, any>
+  startUuid: ArenaUuid
+  nodeDefUuid: ArenaUuid
 }): any => {
   let current = nodesByUuid.get(startUuid) ?? null
   let steps = 0
@@ -87,9 +89,9 @@ const findAttributeParentNode = ({
   attributeParentDefUuid,
 }: {
   nodes: any[]
-  nodesByUuid: Map<string, any>
+  nodesByUuid: Map<ArenaUuid, any>
   plotNode: any
-  attributeParentDefUuid: string
+  attributeParentDefUuid: ArenaUuid
 }): any => {
   if (Node.getNodeDefUuid(plotNode) === attributeParentDefUuid) return plotNode
   // descendant of the plot: its ancestor with the plot node def (found going up the parent uuids) is the plot
@@ -179,7 +181,7 @@ export const buildRowAttributeNode = ({
 }: {
   updatedNodes: Record<string, any>
   rowNode: any
-  attributeDefUuid: string
+  attributeDefUuid: ArenaUuid
   value: ScreenshotFileValue
 }): any => {
   const rowUuid = Node.getUuid(rowNode)

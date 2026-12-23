@@ -7,7 +7,7 @@
 import fs from 'node:fs'
 import path from 'node:path'
 
-import { RecordValidator } from '@openforis/arena-core'
+import { ArenaUuid, RecordValidator } from '@openforis/arena-core'
 
 import * as Node from '@core/record/node'
 import * as Record from '@core/record/record'
@@ -116,7 +116,7 @@ const readJson = (...parts: string[]) => JSON.parse(fs.readFileSync(path.join(su
 const loadSurvey = async () => {
   const surveyJson = readJson('survey.json')
   const categoryItemsRefData: any[] = []
-  const itemsByUuid: { [uuid: string]: any } = {}
+  const itemsByUuid: { [uuid: ArenaUuid]: any } = {}
   for (const category of Object.values<any>(surveyJson.categories)) {
     const levelIndexByUuid = Object.fromEntries(Object.values<any>(category.levels).map((l) => [l.uuid, l.index]))
     const items = readJson('categories', `${category.uuid}.json`)
@@ -145,7 +145,7 @@ type Loaded = Awaited<ReturnType<typeof loadSurvey>>
 
 const createProviders = (loaded: Loaded) => {
   const { categoryItemsRefData, itemsByUuid, taxaIndexRefData } = loaded
-  const childItems = (categoryUuid: string, parentUuid: string | null) =>
+  const childItems = (categoryUuid: ArenaUuid, parentUuid: ArenaUuid | null) =>
     categoryItemsRefData.filter(
       (i) => i.categoryUuid === categoryUuid && (i.parentUuid ?? null) === (parentUuid ?? null)
     )
@@ -156,7 +156,7 @@ const createProviders = (loaded: Loaded) => {
     getItemByCode: ({ categoryUuid, parentItemUuid = null, code }: any) =>
       Promise.resolve(childItems(categoryUuid, parentItemUuid).find((i) => i.props.code === code)),
     getItemByCodePaths: ({ categoryUuid, codePaths }: any) => {
-      let parentUuid: string | null = null
+      let parentUuid: ArenaUuid | null = null
       let item: any
       for (const code of codePaths) {
         item = childItems(categoryUuid, parentUuid).find((i) => i.props.code === code)
@@ -185,7 +185,7 @@ const createContext = async () => {
     itemsByCategoryAndParent[key] ??= []
     itemsByCategoryAndParent[key].push(item)
   }
-  const taxaByTaxonomy: { [uuid: string]: any[] } = {}
+  const taxaByTaxonomy: { [uuid: ArenaUuid]: any[] } = {}
   for (const taxon of taxaIndexRefData) {
     taxaByTaxonomy[taxon.taxonomyUuid] ??= []
     taxaByTaxonomy[taxon.taxonomyUuid].push(taxon)
@@ -194,7 +194,7 @@ const createContext = async () => {
 }
 
 type Context = Awaited<ReturnType<typeof createContext>>
-type ChosenItems = { [defUuid: string]: string }
+type ChosenItems = { [defUuid: ArenaUuid]: string }
 
 const candidateItems = ({
   context,
@@ -263,7 +263,7 @@ const sortByCodeHierarchy = (defs: any[]) => {
 }
 
 const generateKeyValues = ({ context, entityDef, index, chosenItems }: any) => {
-  const keyValues: { [defUuid: string]: any } = {}
+  const keyValues: { [defUuid: ArenaUuid]: any } = {}
   for (const keyDef of Survey.getNodeDefKeys(entityDef)(context.survey)) {
     const keyDefUuid = NodeDef.getUuid(keyDef)
     if (NodeDef.isCode(keyDef)) {
@@ -301,7 +301,7 @@ const generateEntityValues = ({ context, entityDef, chosenItems, random }: any) 
       isFillableAttribute(d)
     )
   )
-  const values: { [defUuid: string]: any } = {}
+  const values: { [defUuid: ArenaUuid]: any } = {}
   for (const attrDef of attrDefs) {
     const value = generateValue({ context, nodeDef: attrDef, chosenItems, random })
     if (value !== undefined) values[NodeDef.getUuid(attrDef)] = value
@@ -391,7 +391,7 @@ const buildRecord = async ({ context, size, random, stats }: any) => {
 
 const getKeysPath = ({ context, record, entity }: any) => {
   // ancestor keys (and own keys) of the given entity, as valuesByDefUuid
-  const keys: { [defUuid: string]: any } = {}
+  const keys: { [defUuid: ArenaUuid]: any } = {}
   let current = entity
   while (current) {
     const def = Survey.getNodeDefByUuid(Node.getNodeDefUuid(current))(context.survey)
@@ -431,7 +431,7 @@ const measureAttributeUpdate = async ({ context, record, entityName, attributeNa
   return { record: current, median: median(times) }
 }
 
-const alternateCodeGenerator = (context: Context) => (i: number, attrDefUuid: string, attribute: any) => {
+const alternateCodeGenerator = (context: Context) => (i: number, attrDefUuid: ArenaUuid, attribute: any) => {
   const attrDef = Survey.getNodeDefByUuid(attrDefUuid)(context.survey)
   const currentItem = context.itemsByUuid[Node.getValue(attribute)?.itemUuid]
   const siblings =

@@ -1,3 +1,5 @@
+import type { ArenaUuid } from '@openforis/arena-core'
+
 import * as A from '@core/arena'
 
 /**
@@ -5,7 +7,7 @@ import * as A from '@core/arena'
  * The image content is stored as a survey file with uuid `fileUuid`.
  */
 export interface ItemImage {
-  fileUuid: string
+  fileUuid: ArenaUuid
   name?: string
   size?: number
   width?: number
@@ -103,7 +105,7 @@ export const getMaxCount = (list: unknown): number => {
 
 // ===== READ (image)
 
-export const getFileUuid = (image: ItemImage): string => image.fileUuid
+export const getFileUuid = (image: ItemImage): ArenaUuid => image.fileUuid
 export const getPictureType = (image: ItemImage): string | undefined => image.pictureType
 export const getCaption =
   (lang: string) =>
@@ -136,7 +138,7 @@ export const getMainImage = (item: unknown): ItemImage | undefined => getImages(
 
 export const hasImages = (item: unknown): boolean => getImages(item).length > 0
 
-export const getFileUuids = (images: ItemImage[] | null | undefined): string[] =>
+export const getFileUuids = (images: ItemImage[] | null | undefined): ArenaUuid[] =>
   (images ?? []).map(getFileUuid).filter(Boolean)
 
 export const isAcceptedMimeType = (mimeType: string | null | undefined): boolean =>

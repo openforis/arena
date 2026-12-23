@@ -5,7 +5,7 @@
  */
 import type { LanguageModelV4, LanguageModelV4StreamPart } from '@ai-sdk/provider'
 
-import type { ArenaUser } from '@openforis/arena-core'
+import type { ArenaUser, ArenaUuid } from '@openforis/arena-core'
 
 import { getAiFeature } from '@common/ai/features'
 import type { AiGatewayCall } from '@common/ai/wire'
@@ -34,7 +34,7 @@ import { createRateLimiter, type RateLimiter } from './rateLimiter'
 
 const TOO_MANY_REQUESTS = 429
 
-type TelemetryContext = { feature: string; source: string; provider: string; model: string; userUuid: string }
+type TelemetryContext = { feature: string; source: string; provider: string; model: string; userUuid: ArenaUuid }
 
 export type ModelGatewayDeps = {
   resolveModel: (args: {

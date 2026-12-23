@@ -1,7 +1,9 @@
+import type { ArenaUuid } from '@openforis/arena-core'
+
 import { getSurveyPath } from '@common/apiRoutes/survey'
 
 type SurveyId = number | string
-type ChainParams = { surveyId: SurveyId; chainUuid: string }
+type ChainParams = { surveyId: SurveyId; chainUuid: ArenaUuid }
 type ChainCycleParams = ChainParams & { cycle: string }
 
 const getRChainPath = ({ surveyId, chainUuid }: ChainParams): string =>
@@ -21,7 +23,7 @@ export const categoryItemsCsv = ({
   surveyId,
   chainUuid,
   categoryUuid,
-}: ChainParams & { categoryUuid: string }): string =>
+}: ChainParams & { categoryUuid: ArenaUuid }): string =>
   `${getRChainPath({ surveyId, chainUuid })}/categories/${categoryUuid}.csv`
 
 // taxonomy
@@ -29,7 +31,7 @@ export const taxonomyItemsData = ({
   surveyId,
   chainUuid,
   taxonomyUuid,
-}: ChainParams & { taxonomyUuid: string }): string =>
+}: ChainParams & { taxonomyUuid: ArenaUuid }): string =>
   `${getRChainPath({ surveyId, chainUuid })}/taxonomies/${taxonomyUuid}`
 
 // entity
@@ -38,7 +40,7 @@ export const entityData = ({
   chainUuid,
   cycle,
   entityUuid,
-}: ChainCycleParams & { entityUuid: string }): string =>
+}: ChainCycleParams & { entityUuid: ArenaUuid }): string =>
   `${getRChainCyclePath({ surveyId, chainUuid, cycle })}/entities/${entityUuid}/data`
 
 export const multipleAttributeData = ({
@@ -46,7 +48,7 @@ export const multipleAttributeData = ({
   chainUuid,
   cycle,
   attributeDefUuid,
-}: ChainCycleParams & { attributeDefUuid: string }): string =>
+}: ChainCycleParams & { attributeDefUuid: ArenaUuid }): string =>
   `${getRChainCyclePath({ surveyId, chainUuid, cycle })}/attributes/${attributeDefUuid}/data`
 
 // OLAP

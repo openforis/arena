@@ -3,6 +3,7 @@ import {
   type ArenaRecord,
   type ArenaRecordNode,
   type ArenaSurvey,
+  ArenaUuid,
   Dates,
   Objects,
   Records,
@@ -62,13 +63,13 @@ export const getRecordFormattedKeyValuesByDefUuid = async ({
 }: {
   survey: ArenaSurvey
   record: ArenaRecord
-}): Promise<{ [nodeDefUuid: string]: string | null }> => {
+}): Promise<{ [nodeDefUuid: ArenaUuid]: string | null }> => {
   const rootDef = Surveys.getNodeDefRoot({ survey })
   const recordRootEntity = Records.getRoot(record)
   const recordKeyValuesByDefUuid = Records.getEntityKeyValuesByDefUuid(survey, recordRootEntity)(record)
   const keyDefs = Surveys.getNodeDefKeys({ survey, nodeDef: rootDef })
   const cycle = Record.getCycle(record)
-  const keyValuesFormatted: { [nodeDefUuid: string]: string | null } = {}
+  const keyValuesFormatted: { [nodeDefUuid: ArenaUuid]: string | null } = {}
   for (const keyDef of keyDefs) {
     const nodeDefUuid = NodeDef.getUuid(keyDef)
     const value = recordKeyValuesByDefUuid[nodeDefUuid]
@@ -158,7 +159,7 @@ export const determineRecordAction = async ({
   record: ArenaRecord
   existingRecordSummary: RecordSummaryItem | null | undefined
   conflictResolutionStrategy: string
-}): Promise<{ action: RecordImportActionType; existingRecordUuid: string | null }> => {
+}): Promise<{ action: RecordImportActionType; existingRecordUuid: ArenaUuid | null }> => {
   if (!existingRecordSummary) {
     return { action: RecordImportAction.insert, existingRecordUuid: null }
   }

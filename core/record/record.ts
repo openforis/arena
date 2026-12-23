@@ -1,4 +1,4 @@
-import type { ArenaRecord, ArenaUser } from '@openforis/arena-core'
+import type { ArenaRecord, ArenaUser, ArenaUuid } from '@openforis/arena-core'
 
 import { AppInfo } from '@core/app/appInfo'
 import * as A from '@core/arena'
@@ -128,7 +128,7 @@ export const {
 } = RecordNodesUpdater
 export { replaceUpdatedNodes, mergeRecords } from './_record/recordsCombiner'
 export const assocOwnerUuid =
-  (ownerUuid: string): RecordUpdater =>
+  (ownerUuid: ArenaUuid): RecordUpdater =>
   (record) =>
     A.assoc(keys.ownerUuid, ownerUuid, record)
 export const assocReadOnly =

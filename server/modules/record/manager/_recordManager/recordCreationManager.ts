@@ -1,4 +1,11 @@
-import { type ArenaRecord, type ArenaSurvey, type ArenaUser, Records, SystemError } from '@openforis/arena-core'
+import {
+  type ArenaRecord,
+  type ArenaSurvey,
+  type ArenaUser,
+  ArenaUuid,
+  Records,
+  SystemError,
+} from '@openforis/arena-core'
 
 import * as ActivityLog from '@common/activityLog/activityLog'
 import * as Node from '@core/record/node'
@@ -54,7 +61,7 @@ const _createRecordAndNodes = async ({
 }
 
 const _fetchCategoryItemAndAncestors = async (
-  { surveyId, itemUuid }: { surveyId: number; itemUuid: string },
+  { surveyId, itemUuid }: { surveyId: number; itemUuid: ArenaUuid },
   tx: DbClient
 ) => {
   const items = []
@@ -68,7 +75,7 @@ const _fetchCategoryItemAndAncestors = async (
 }
 
 const _fetchKeyValuesBySamplingPointDataItem = async (
-  { survey, itemUuid }: { survey: ArenaSurvey; itemUuid: string },
+  { survey, itemUuid }: { survey: ArenaSurvey; itemUuid: ArenaUuid },
   tx: DbClient
 ) => {
   const valuesByDefUuid = {}
@@ -95,7 +102,7 @@ const _fetchKeyValuesBySamplingPointDataItem = async (
 }
 
 export const createRecordFromSamplingPointDataItem = (
-  { user, survey, cycle, itemUuid }: { user: ArenaUser; survey: ArenaSurvey; cycle: string; itemUuid: string },
+  { user, survey, cycle, itemUuid }: { user: ArenaUser; survey: ArenaSurvey; cycle: string; itemUuid: ArenaUuid },
   client: DbClient = db
 ) =>
   client.tx(async (tx) => {

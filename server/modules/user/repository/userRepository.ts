@@ -1,6 +1,6 @@
 import camelize from 'camelize'
 
-import type { ArenaUser, UserTitle } from '@openforis/arena-core'
+import type { ArenaUser, ArenaUuid, UserTitle } from '@openforis/arena-core'
 import { Objects } from '@openforis/arena-core'
 
 import * as AuthGroup from '@core/auth/authGroup'
@@ -57,7 +57,7 @@ export const importNewUser = (
     surveyId: number
     surveyCycleKey?: string
     name: string
-    uuid: string
+    uuid: ArenaUuid
     email: string
     password: string
     status: string
@@ -349,7 +349,7 @@ export const fetchActiveUserUuidsWithPreferredSurveyId = (
   )
 }
 
-export const fetchUserByUuidWithPassword = (uuid: string, client: DbClient = db) =>
+export const fetchUserByUuidWithPassword = (uuid: ArenaUuid, client: DbClient = db) =>
   client.one(
     `
     SELECT ${columnsCommaSeparated}, u.password
@@ -359,7 +359,7 @@ export const fetchUserByUuidWithPassword = (uuid: string, client: DbClient = db)
     camelize
   )
 
-export const fetchUserByUuid = (uuid: string, client: DbClient = db) =>
+export const fetchUserByUuid = (uuid: ArenaUuid, client: DbClient = db) =>
   client.oneOrNone(
     `
     SELECT ${columnsCommaSeparated}
@@ -379,7 +379,7 @@ export const fetchUserByEmail = (email: string, client: DbClient = db) =>
     camelize
   )
 
-export const fetchUserSurveysCount = (uuid: string, client: DbClient = db) =>
+export const fetchUserSurveysCount = (uuid: ArenaUuid, client: DbClient = db) =>
   client.one(
     `SELECT
       (SELECT COUNT(*) FROM survey s WHERE s.owner_uuid = $1 AND s.published)::int AS surveys_count_published,
@@ -398,7 +398,7 @@ export const fetchUserAndPasswordByEmail = (email: string, client: DbClient = db
     camelize
   )
 
-export const fetchUserProfilePicture = (uuid: string, client: DbClient = db) =>
+export const fetchUserProfilePicture = (uuid: ArenaUuid, client: DbClient = db) =>
   client.one(
     `
     SELECT profile_picture
@@ -438,7 +438,7 @@ export const fetchUsersWithExpiredInvitation = (client: DbClient = db) =>
 export const fetchSystemAdministratorUuid = (
   { preferredEmail = null }: { preferredEmail?: string | null } = {},
   client: DbClient = db
-): Promise<string | null> =>
+): Promise<ArenaUuid | null> =>
   client.oneOrNone(
     `
     SELECT u.uuid
@@ -506,7 +506,7 @@ export const updateUser = (
     profilePicture = null,
     props = {},
   }: {
-    userUuid: string
+    userUuid: ArenaUuid
     name: string
     email: string
     profilePictureSet?: boolean
@@ -533,7 +533,7 @@ export const updateUser = (
  * Updates the name of a user and adds the specified props to the existing ones.
  */
 export const updateNameAndMergeProps = (
-  { userUuid, name, props }: { userUuid: string; name: string; props: Record<string, unknown> },
+  { userUuid, name, props }: { userUuid: ArenaUuid; name: string; props: Record<string, unknown> },
   client: DbClient = db
 ) =>
   client.one(
@@ -556,7 +556,7 @@ export const updateNamePasswordAndStatus = (
     institution,
     country,
   }: {
-    userUuid: string
+    userUuid: ArenaUuid
     name: string
     password: string
     status: string
@@ -576,7 +576,10 @@ export const updateNamePasswordAndStatus = (
     camelize
   )
 
-export const updatePassword = ({ userUuid, password }: { userUuid: string; password: string }, client: DbClient = db) =>
+export const updatePassword = (
+  { userUuid, password }: { userUuid: ArenaUuid; password: string },
+  client: DbClient = db
+) =>
   client.one(
     `
     UPDATE "user" u
@@ -629,7 +632,7 @@ export const deleteUsersPrefsSurvey = async (surveyId: number, client: DbClient 
 }
 
 export const deleteUserPrefsSurvey = (
-  { userUuid, surveyId }: { userUuid: string; surveyId: number },
+  { userUuid, surveyId }: { userUuid: ArenaUuid; surveyId: number },
   client: DbClient = db
 ) =>
   client.query(
@@ -655,7 +658,7 @@ export const deleteUserPrefsSurvey = (
  * @returns {Promise<object>} The query result.
  */
 export const deleteUserMapCustomLayersSurvey = (
-  { userUuid, surveyId }: { userUuid: string; surveyId: number },
+  { userUuid, surveyId }: { userUuid: ArenaUuid; surveyId: number },
   client: DbClient = db
 ) =>
   client.query(`UPDATE "user" SET prefs = prefs #- ARRAY[$/layersKey/, $/surveyId/]::text[] WHERE uuid = $/userUuid/`, {
@@ -687,7 +690,7 @@ export const resetUsersPrefsSurveyCycle = async (
   )
 }
 
-export const deleteUser = (userUuid: string, client: DbClient = db) =>
+export const deleteUser = (userUuid: ArenaUuid, client: DbClient = db) =>
   client.oneOrNone(
     `DELETE FROM "user" u
     WHERE u.uuid = $1

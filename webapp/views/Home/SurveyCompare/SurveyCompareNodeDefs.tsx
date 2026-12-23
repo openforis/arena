@@ -1,6 +1,8 @@
 import { useMemo } from 'react'
 import classNames from 'classnames'
 
+import type { ArenaUuid } from '@openforis/arena-core'
+
 import {
   SurveyCompareMatchType,
   SurveyCompareNodeDefDiff,
@@ -41,8 +43,8 @@ const getVisibleIds = ({ diffs, onlyDifferences, hideLayoutOnly }) => {
 }
 
 export interface RenameMatchHandlers {
-  onMatch: (params: { sourceUuid: string; targetUuid: string }) => void
-  onUnmatch: (params: { sourceUuid: string }) => void
+  onMatch: (params: { sourceUuid: ArenaUuid; targetUuid: ArenaUuid }) => void
+  onUnmatch: (params: { sourceUuid: ArenaUuid }) => void
 }
 
 // an added node def can be matched with a node def only in this survey: it is then applied as a rename

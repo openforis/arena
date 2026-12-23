@@ -1,4 +1,4 @@
-import type { ArenaValidation } from '@openforis/arena-core'
+import type { ArenaUuid, ArenaValidation } from '@openforis/arena-core'
 
 import * as A from '@core/arena'
 import * as Node from '@core/record/node'
@@ -15,7 +15,7 @@ const recordValidationUpdateBatchSize = 1000
 
 const _updateNodeValidation = (
   validationRecord: ArenaValidation,
-  nodeUuid: string,
+  nodeUuid: ArenaUuid,
   validationNode: ArenaValidation
 ): ArenaValidation => {
   const validationNodeOld = Validation.getFieldValidation(nodeUuid)(validationRecord)
@@ -31,7 +31,7 @@ export default class RecordsUniquenessValidationJob extends Job {
   static readonly type = 'RecordsUniquenessValidationJob'
 
   // Cache of record validations
-  validationByRecordUuid: Record<string, ArenaValidation>
+  validationByRecordUuid: Record<ArenaUuid, ArenaValidation>
 
   constructor(params?: Partial<JobParams>) {
     super(RecordsUniquenessValidationJob.type, params)
@@ -112,7 +112,7 @@ export default class RecordsUniquenessValidationJob extends Job {
     this.incrementProcessedItems()
   }
 
-  async addRecordValidationToBatchUpdate(recordUuid: string, validation: ArenaValidation): Promise<void> {
+  async addRecordValidationToBatchUpdate(recordUuid: ArenaUuid, validation: ArenaValidation): Promise<void> {
     this.validationByRecordUuid[recordUuid] = validation
 
     if (Object.keys(this.validationByRecordUuid).length === recordValidationUpdateBatchSize) {

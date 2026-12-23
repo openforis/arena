@@ -2,6 +2,8 @@
  * What a change set card shows: one row per operation (name, what changes, before → after, result), whether the
  * survey changed since the proposal, and where a name links to in the form designer.
  */
+import type { ArenaUuid } from '@openforis/arena-core'
+
 import * as NodeDef from '@core/survey/nodeDef'
 import * as NodeDefExpression from '@core/survey/nodeDefExpression'
 import * as NodeDefLayout from '@core/survey/nodeDefLayout'
@@ -36,7 +38,7 @@ export type CardDetail = { titleKey: string; titleParams: Record<string, string>
 
 export type CardRow = {
   id: string
-  nodeDefUuid: string
+  nodeDefUuid: ArenaUuid
   nodeDefName: string
   // i18n key (common namespace) of what changes
   titleKey: string
@@ -52,7 +54,7 @@ export type CardRow = {
 }
 
 export type NodeDefNavigation =
-  { type: 'select'; nodeDefUuid: string } | { type: 'page'; pageNodeDefUuid: string; nodeDefUuid: string }
+  { type: 'select'; nodeDefUuid: ArenaUuid } | { type: 'page'; pageNodeDefUuid: ArenaUuid; nodeDefUuid: ArenaUuid }
 
 const expressionPropTitleKeys: Record<NodeDefExpressionProp, string> = {
   defaultValues: 'defaultValues',
@@ -67,7 +69,7 @@ const expressionPropTitleKeys: Record<NodeDefExpressionProp, string> = {
  * @param {string} uuid - Node definition uuid.
  * @returns {object|null} The node definition; null when unknown.
  */
-const findNodeDef = (uuid: string, changeSet: ChangeSet, survey: any): any => {
+const findNodeDef = (uuid: ArenaUuid, changeSet: ChangeSet, survey: any): any => {
   const existing = Survey.getNodeDefByUuid(uuid)(survey)
   if (existing) return existing
   const create = changeSet.operations.find(
@@ -81,7 +83,7 @@ const findNodeDef = (uuid: string, changeSet: ChangeSet, survey: any): any => {
  * @param {string} uuid - Node definition uuid.
  * @returns {string} The name (the uuid when unknown).
  */
-export const findNodeDefName = (uuid: string, changeSet: ChangeSet, survey: any): string => {
+export const findNodeDefName = (uuid: ArenaUuid, changeSet: ChangeSet, survey: any): string => {
   const nodeDef = findNodeDef(uuid, changeSet, survey)
   return nodeDef ? NodeDef.getName(nodeDef) : uuid
 }
@@ -317,7 +319,7 @@ export const getNodeDefNavigation = ({
   viewMode,
 }: {
   survey: any
-  nodeDefUuid: string
+  nodeDefUuid: ArenaUuid
   cycle: string
   viewMode: string
 }): NodeDefNavigation | null => {

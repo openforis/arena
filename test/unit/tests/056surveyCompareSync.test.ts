@@ -1,4 +1,4 @@
-import type { ArenaNodeDefEntity } from '@openforis/arena-core'
+import type { ArenaNodeDefEntity, ArenaUuid } from '@openforis/arena-core'
 
 import * as Category from '@core/survey/category'
 import * as CategoryLevel from '@core/survey/categoryLevel'
@@ -32,7 +32,7 @@ import {
   plan,
 } from '../../utils/surveyCompareTestUtils'
 
-const getUuid = (survey: any, name: string): string => NodeDef.getUuid(Survey.getNodeDefByName(name)(survey))
+const getUuid = (survey: any, name: string): ArenaUuid => NodeDef.getUuid(Survey.getNodeDefByName(name)(survey))
 
 const getCycles = (survey: any) => Survey.getCycleKeys(Survey.getSurveyInfo(survey))
 

@@ -1,3 +1,5 @@
+import type { ArenaUuid } from '@openforis/arena-core'
+
 /** Max size of the survey file to compare: a survey exported with records and files is not accepted. */
 export const SurveyCompareMaxFileSizeMB = 20
 
@@ -93,14 +95,14 @@ export interface SurveyCompareChange {
 }
 
 interface SurveyCompareItemBase extends SurveyCompareChange {
-  sourceUuid?: string
-  targetUuid?: string
+  sourceUuid?: ArenaUuid
+  targetUuid?: ArenaUuid
   matchedBy?: SurveyCompareMatchTypeValue
   propDiffs: SurveyComparePropDiff[]
 }
 
 export interface SurveyCompareRenameCandidate {
-  targetUuid: string
+  targetUuid: ArenaUuid
   name: string
   path: string
 }
@@ -181,10 +183,10 @@ export interface SurveyCompareResult {
 }
 
 /** Category items indexed by category uuid. */
-export type CategoryItemsByCategoryUuid = Record<string, any[]>
+export type CategoryItemsByCategoryUuid = Record<ArenaUuid, any[]>
 
 /** Taxa (with vernacular names) indexed by taxonomy uuid. */
-export type TaxaByTaxonomyUuid = Record<string, any[]>
+export type TaxaByTaxonomyUuid = Record<ArenaUuid, any[]>
 
 export interface SurveyCompareParams {
   sourceSurvey: any

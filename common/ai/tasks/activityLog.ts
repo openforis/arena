@@ -1,11 +1,13 @@
 /**
  * Activity log summary: compact per user/type aggregates (bounded prompt size) and the summary request.
  */
+import type { ArenaUuid } from '@openforis/arena-core'
+
 import { AiLimits } from '../limits'
 import type { AiTextRequest } from '../llm'
 import { buildActivityLogSummaryPrompt } from '../prompts/activityLogSummary'
 
-export type AiActivityLogEntry = { userUuid?: string; userName?: string; type?: string; dateCreated?: string }
+export type AiActivityLogEntry = { userUuid?: ArenaUuid; userName?: string; type?: string; dateCreated?: string }
 export type AiActivityLogAggregate = { user: string; type: string; count: number; samples: string[] }
 
 const MAX_SAMPLES = 3

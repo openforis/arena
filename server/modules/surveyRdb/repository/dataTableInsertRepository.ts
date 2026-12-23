@@ -1,4 +1,4 @@
-import type { ArenaAnyNodeDef, ArenaNodeDefEntity, ArenaSurvey } from '@openforis/arena-core'
+import type { ArenaAnyNodeDef, ArenaNodeDefEntity, ArenaSurvey, ArenaUuid } from '@openforis/arena-core'
 
 import { Schemata, TableDataNodeDef } from '@common/model/db'
 import * as Node from '@core/record/node'
@@ -16,7 +16,7 @@ const getAncestorLevelsByNodeDefUuid = ({
 }: {
   nodeDefs: ArenaAnyNodeDef[]
   ancestorDef: ArenaAnyNodeDef | null
-}): Record<string, number> => {
+}): Record<ArenaUuid, number> => {
   if (!ancestorDef) return {}
   const ancestorDefUuid = NodeDef.getUuid(ancestorDef)
   const ancestorDepth = NodeDef.getMetaHierarchy(ancestorDef).length

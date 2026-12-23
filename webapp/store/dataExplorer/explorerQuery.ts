@@ -1,3 +1,5 @@
+import type { ArenaUuid } from '@openforis/arena-core'
+
 import { Query } from '@common/model/query'
 import * as NodeDef from '@core/survey/nodeDef'
 import * as Survey from '@core/survey/survey'
@@ -33,7 +35,7 @@ export const getQueryChartType = ({ query, survey }: { query: any; survey: any }
     return hasDimension && hasMeasure ? chartTypes.bar : null
   }
   const numericAttributes = Query.getAttributeDefUuids(query)
-    .map((uuid: string) => Survey.getNodeDefByUuid(uuid)(survey))
+    .map((uuid: ArenaUuid) => Survey.getNodeDefByUuid(uuid)(survey))
     .filter((nodeDef: any) => nodeDef && isNumericDef(nodeDef))
   return numericAttributes.length >= 2 ? chartTypes.scatter : null
 }

@@ -1,4 +1,11 @@
-import { type ArenaSurvey, type ArenaSurveyProps, type ArenaUser, Numbers, Objects } from '@openforis/arena-core'
+import {
+  type ArenaSurvey,
+  type ArenaSurveyProps,
+  type ArenaUser,
+  ArenaUuid,
+  Numbers,
+  Objects,
+} from '@openforis/arena-core'
 import { DBMigrator, Schemata } from '@openforis/arena-server'
 
 import * as ActivityLog from '@common/activityLog/activityLog'
@@ -746,7 +753,7 @@ export const updateSurveyProps = (
   })
 
 const deleteUnusedSurveyFilesByType = async (
-  { surveyId, type, usedFileUuids }: { surveyId: number; type: string; usedFileUuids: Set<string> },
+  { surveyId, type, usedFileUuids }: { surveyId: number; type: string; usedFileUuids: Set<ArenaUuid> },
   client: DbClient
 ) => {
   const fileSummaries = await SurveyFileManager.fetchFileSummariesByType({ surveyId, type }, client)
@@ -845,7 +852,7 @@ export const updateSurveyOwner = (
     surveyId,
     ownerUuid,
     system = false,
-  }: { user: ArenaUser; surveyId: number; ownerUuid: string; system?: boolean },
+  }: { user: ArenaUser; surveyId: number; ownerUuid: ArenaUuid; system?: boolean },
   client: DbClient = db
 ) =>
   client.tx(async (t) => {

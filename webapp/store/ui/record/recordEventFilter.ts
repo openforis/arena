@@ -1,11 +1,13 @@
 /**
  * Keeps the socket events of other records out of the open record (nodesUpdate / nodeValidationsUpdate).
  */
+import type { ArenaUuid } from '@openforis/arena-core'
+
 import * as Node from '@core/record/node'
 
 import * as RecordState from './state'
 
-type NodesByUuid = Record<string, any>
+type NodesByUuid = Record<ArenaUuid, any>
 
 /**
  * Keeps the nodes of the given record (nodes without record uuid are kept: local updates).
@@ -19,7 +21,7 @@ export const filterNodesOfRecord = ({
   recordUuid,
 }: {
   nodes: NodesByUuid
-  recordUuid: string | null
+  recordUuid: ArenaUuid | null
 }): NodesByUuid => {
   if (!recordUuid || !nodes) return nodes
   const entries = Object.entries(nodes).filter(([, node]) => {
@@ -56,7 +58,7 @@ export const mergeNodesOfOpenRecord = (
  */
 export const mergeValidationsOfOpenRecord = (
   sliceState: any,
-  { recordUuid, validations }: { recordUuid?: string; validations: any }
+  { recordUuid, validations }: { recordUuid?: ArenaUuid; validations: any }
 ): any => {
   const openRecordUuid = RecordState.getRecordUuidInSlice(sliceState)
   if (openRecordUuid && recordUuid && recordUuid !== openRecordUuid) return sliceState
@@ -73,6 +75,6 @@ export const isEventOfOpenRecord = ({
   recordUuid,
   openRecordUuid,
 }: {
-  recordUuid?: string | null
-  openRecordUuid?: string | null
+  recordUuid?: ArenaUuid | null
+  openRecordUuid?: ArenaUuid | null
 }): boolean => !recordUuid || !openRecordUuid || recordUuid === openRecordUuid

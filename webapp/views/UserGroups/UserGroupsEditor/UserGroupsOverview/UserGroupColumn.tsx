@@ -1,6 +1,6 @@
 import React from 'react'
 
-import type { ArenaUserGroup } from '@openforis/arena-core'
+import type { ArenaUserGroup, ArenaUuid } from '@openforis/arena-core'
 
 import * as User from '@core/user/user'
 import * as UserGroup from '@core/user/userGroup/userGroup'
@@ -15,7 +15,7 @@ type Props = {
   groupKey: string
   members: SurveyUserType[]
   draggable: boolean
-  pendingUserUuids: ReadonlySet<string>
+  pendingUserUuids: ReadonlySet<ArenaUuid>
   containerRef: (el: HTMLUListElement | null) => void
 }
 
@@ -51,7 +51,7 @@ const UserGroupColumn = (props: Props): React.ReactElement => {
           <li className="user-group-column__empty">{i18n.t('usersView:userGroup.noMembers')}</li>
         )}
         {members.map((user) => {
-          const userUuid = User.getUuid(user) as string
+          const userUuid = User.getUuid(user) as ArenaUuid
           const pending = pendingUserUuids.has(userUuid)
           return <UserCard key={userUuid} user={user} draggable={draggable && !pending} pending={pending} />
         })}

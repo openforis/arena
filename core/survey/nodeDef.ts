@@ -18,6 +18,7 @@ import {
   type ArenaNodeDefText,
   type ArenaNodeDefTime,
   type ArenaNodeDefValidations,
+  ArenaUuid,
   NodeDefs,
   NodeDefType,
   Objects,
@@ -343,7 +344,7 @@ export const getLabelValue = (nodeDef: ArenaAnyNodeDef): string =>
 export const isBooleanLabelYesNo = (nodeDef: ArenaAnyNodeDef): boolean =>
   isBoolean(nodeDef) && getLabelValue(nodeDef) === booleanLabelValues.yesNo
 // code
-export const getCategoryUuid = (nodeDef: ArenaAnyNodeDef): string | null =>
+export const getCategoryUuid = (nodeDef: ArenaAnyNodeDef): ArenaUuid | null =>
   getProp<string | null>(propKeys.categoryUuid)(nodeDef)
 // coordinate
 export const isAllowOnlyDeviceCoordinate: NodeDefPredicate = ObjectUtils.isPropTrue(propKeys.allowOnlyDeviceCoordinate)
@@ -373,7 +374,7 @@ export const isPositionTracking: NodeDefPredicate = ObjectUtils.isPropTrue(propK
 // time
 export const isSecondsIncluded: NodeDefPredicate = ObjectUtils.isPropTrue(propKeys.includeSeconds)
 // taxon
-export const getTaxonomyUuid = (nodeDef: ArenaAnyNodeDef): string | null =>
+export const getTaxonomyUuid = (nodeDef: ArenaAnyNodeDef): ArenaUuid | null =>
   getProp<string | null>(propKeys.taxonomyUuid)(nodeDef)
 export const getVernacularNameLabels = (nodeDef: ArenaAnyNodeDef): ArenaLabels =>
   getProp<ArenaLabels>(propKeys.vernacularNameLabels, {})(nodeDef)
@@ -730,10 +731,10 @@ export const getEnumeratingItemsExpression = (nodeDef: ArenaAnyNodeDef): string 
 // Advanced props - Analysis
 export const getFormula = getExpressionsPropAdvanced(keysPropsAdvanced.formula)
 
-export const getParentCodeDefUuid = (nodeDef: ArenaAnyNodeDef): string | null =>
+export const getParentCodeDefUuid = (nodeDef: ArenaAnyNodeDef): ArenaUuid | null =>
   getProp<string | null>(propKeys.parentCodeDefUuid)(nodeDef)
 
-export const getChainUuid = (nodeDef: ArenaAnyNodeDef): string | null =>
+export const getChainUuid = (nodeDef: ArenaAnyNodeDef): ArenaUuid | null =>
   getPropOrDraftAdvanced<string | null>(keysPropsAdvanced.chainUuid, null)(nodeDef)
 
 export const getChainIndex = (nodeDef: ArenaAnyNodeDef): number =>
@@ -747,7 +748,7 @@ export const getScript = (nodeDef: ArenaAnyNodeDef): string =>
 export const getAggregateFunctions = (nodeDef: ArenaAnyNodeDef): Record<string, any> =>
   getPropOrDraftAdvanced<Record<string, any>>(keysPropsAdvanced.aggregateFunctions, {})(nodeDef)
 export const getAggregateFunctionByUuid =
-  (uuid: string) =>
+  (uuid: ArenaUuid) =>
   (nodeDef: ArenaAnyNodeDef): any =>
     A.propOr(null, uuid)(getAggregateFunctions(nodeDef))
 

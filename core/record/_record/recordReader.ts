@@ -4,6 +4,7 @@ import type {
   ArenaRecordNode,
   ArenaRecordNodePointer,
   ArenaSurvey,
+  ArenaUuid,
   SurveyDependencyType,
 } from '@openforis/arena-core'
 import { ArenaAnyNodeDef, Queue, RecordNodes, Records } from '@openforis/arena-core'
@@ -40,7 +41,7 @@ export const getNodesArray = (record: ArenaRecord): ArenaRecordNode[] => Object.
 export { getNodeChildren, getNodeByUuid, getNodesByDefUuid, getRootNode, getParentNode }
 
 export const findNodeChildren =
-  (parentNode: ArenaRecordNode, childDefUuid?: string) =>
+  (parentNode: ArenaRecordNode, childDefUuid?: ArenaUuid) =>
   (record: ArenaRecord): ArenaRecordNode[] => {
     try {
       return getNodeChildren(parentNode, childDefUuid)(record)
@@ -71,7 +72,7 @@ export const getAncestorsAndSelf =
     Records.getAncestorsAndSelf(node)(record)
 
 export const getAncestorByNodeDefUuid =
-  (node: ArenaRecordNode, ancestorDefUuid: string) =>
+  (node: ArenaRecordNode, ancestorDefUuid: ArenaUuid) =>
   (record: ArenaRecord): ArenaRecordNode | undefined => {
     const parentNode = getParentNode(node)(record)
     return getAncestorsAndSelf(parentNode)(record).find((ancestor) => Node.getNodeDefUuid(ancestor) === ancestorDefUuid)
@@ -79,7 +80,7 @@ export const getAncestorByNodeDefUuid =
 
 // Descendants
 export const getNodeChildrenByDefUuidUnsorted =
-  (parentNode: ArenaRecordNode, nodeDefUuid: string) =>
+  (parentNode: ArenaRecordNode, nodeDefUuid: ArenaUuid) =>
   (record: ArenaRecord): ArenaRecordNode[] =>
     getNodeChildren(parentNode, nodeDefUuid)(record)
 
@@ -93,12 +94,12 @@ const compareChildren = (node1: ArenaRecordNode, node2: ArenaRecordNode): number
 }
 
 export const getNodeChildrenByDefUuid =
-  (parentNode: ArenaRecordNode, nodeDefUuid: string) =>
+  (parentNode: ArenaRecordNode, nodeDefUuid: ArenaUuid) =>
   (record: ArenaRecord): ArenaRecordNode[] =>
     getNodeChildrenByDefUuidUnsorted(parentNode, nodeDefUuid)(record).sort(compareChildren)
 
 export const getNodeChildByDefUuid =
-  (parentNode: ArenaRecordNode, nodeDefUuid: string) =>
+  (parentNode: ArenaRecordNode, nodeDefUuid: ArenaUuid) =>
   (record: ArenaRecord): ArenaRecordNode | undefined =>
     getNodeChildrenByDefUuid(parentNode, nodeDefUuid)(record)[0]
 
@@ -153,7 +154,7 @@ export const findDescendantOrSelf =
  * @returns Function returning the parent node in the specified record.
  */
 export const getNodeParentInDescendantSingleEntities =
-  ({ survey, parentNode, nodeDefUuid }: { survey: ArenaSurvey; parentNode: ArenaRecordNode; nodeDefUuid: string }) =>
+  ({ survey, parentNode, nodeDefUuid }: { survey: ArenaSurvey; parentNode: ArenaRecordNode; nodeDefUuid: ArenaUuid }) =>
   (record: ArenaRecord): ArenaRecordNode | undefined => {
     const nodeDefParent = SurveyNodeDefs.getNodeDefByUuid(Node.getNodeDefUuid(parentNode))(survey)
     const nodeDef = SurveyNodeDefs.getNodeDefByUuid(nodeDefUuid)(survey)
@@ -251,7 +252,7 @@ export const visitAncestorCodeAttributes =
     visitor: NodeVisitor
   }) =>
   (record: ArenaRecord): void => {
-    const visitedNodeUuids = new Set<string>() // avoid cycles
+    const visitedNodeUuids = new Set<ArenaUuid>() // avoid cycles
     let currentParentCodeAttribute = getParentCodeAttribute(survey, parentNode, nodeDef)(record)
     while (currentParentCodeAttribute && !visitedNodeUuids.has(Node.getUuid(currentParentCodeAttribute))) {
       visitedNodeUuids.add(Node.getUuid(currentParentCodeAttribute))
@@ -295,8 +296,8 @@ export const getEntityKeyValues =
 type FindChildByKeyValuesParams = {
   survey: ArenaSurvey
   parentNode: ArenaRecordNode
-  childDefUuid: string
-  keyValuesByDefUuid: Record<string, unknown>
+  childDefUuid: ArenaUuid
+  keyValuesByDefUuid: Record<ArenaUuid, unknown>
   entityKeysIndexCache?: EntityKeysIndexCache | null
 }
 
@@ -355,7 +356,7 @@ export const findDescendantByKeyValues =
     descendantDefUuid,
     keyValuesByDefUuid,
     entityKeysIndexCache = null,
-  }: Omit<FindChildByKeyValuesParams, 'parentNode' | 'childDefUuid'> & { descendantDefUuid: string }) =>
+  }: Omit<FindChildByKeyValuesParams, 'parentNode' | 'childDefUuid'> & { descendantDefUuid: ArenaUuid }) =>
   (record: ArenaRecord): ArenaRecordNode | undefined => {
     // start from root node
     const rootNode = getRootNode(record)

@@ -1,5 +1,7 @@
 import type { Request as ExpressRequest, Response as ExpressResponse } from 'express'
 
+import type { ArenaUuid } from '@openforis/arena-core'
+
 import SystemError, { StatusCodes } from '@core/systemError'
 import { isUuid } from '@core/uuid'
 import * as Request from '@server/utils/request'
@@ -7,7 +9,7 @@ import * as Response from '@server/utils/response'
 import * as NodeRepository from '../repository/nodeRepository'
 import { NodesBatchMessageKeys } from '../service/update/nodesBatch/nodesBatchTypes'
 
-type FetchNodeRecordUuid = (surveyId: number, nodeUuid: string) => Promise<string | null>
+type FetchNodeRecordUuid = (surveyId: number, nodeUuid: ArenaUuid) => Promise<string | null>
 
 /**
  * Creates the middleware refusing a node deletion whose :nodeUuid belongs to another record than :recordUuid

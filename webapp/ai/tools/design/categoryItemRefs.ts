@@ -1,3 +1,5 @@
+import type { ArenaUuid } from '@openforis/arena-core'
+
 /**
  * Refs of the category items listed to the model, per conversation. categoryItems_listMissingLabels registers each
  * item it reads (code path → uuid, level, labels); categoryItemLabels_proposeSet resolves the model's refs with them.
@@ -5,9 +7,9 @@
  * reload.
  */
 
-export type CategoryItemRefEntry = { itemUuid: string; levelName: string; labels: Record<string, string> }
+export type CategoryItemRefEntry = { itemUuid: ArenaUuid; levelName: string; labels: Record<string, string> }
 
-type RefKey = { surveyId: number; categoryUuid: string; ref: string }
+type RefKey = { surveyId: number; categoryUuid: ArenaUuid; ref: string }
 
 export type CategoryItemRefs = {
   register: (params: RefKey & { entry: CategoryItemRefEntry }) => void

@@ -3,6 +3,7 @@ import {
   type ArenaChain,
   type ArenaSurvey,
   type ArenaUser,
+  ArenaUuid,
   type ArenaValidation,
   Authorizer,
   ChainFactory,
@@ -88,7 +89,7 @@ export const { countChains, fetchChains, fetchChain } = ChainRepository
 export const { updateChain } = ChainRepository
 
 export const updateChainValidation = (
-  { surveyId, chainUuid, validation }: { surveyId: number; chainUuid: string; validation: ArenaValidation },
+  { surveyId, chainUuid, validation }: { surveyId: number; chainUuid: ArenaUuid; validation: ArenaValidation },
   client: DbClient = DB.client
 ) =>
   ChainRepository.updateChain(
@@ -104,7 +105,7 @@ export const updateChainStatusExec = ({
 }: {
   user: ArenaUser
   surveyId: number
-  chainUuid: string
+  chainUuid: ArenaUuid
   statusExec: string
 }) =>
   DB.client.tx((tx) => {
@@ -169,7 +170,7 @@ export const persistChain = async (
 // ====== DELETE
 
 export const _deleteChain = async (
-  { user, surveyId, chainUuid }: { user: ArenaUser; surveyId: number; chainUuid: string },
+  { user, surveyId, chainUuid }: { user: ArenaUser; surveyId: number; chainUuid: ArenaUuid },
   client: DbClient = DB.client
 ) => {
   const deletedChain = await ChainRepository.deleteChain({ surveyId, chainUuid }, client)
@@ -191,7 +192,7 @@ export const _deleteChain = async (
 }
 
 export const deleteChain = (
-  { user, surveyId, chainUuid }: { user: ArenaUser; surveyId: number; chainUuid: string },
+  { user, surveyId, chainUuid }: { user: ArenaUser; surveyId: number; chainUuid: ArenaUuid },
   client: DbClient = DB.client
 ) =>
   client.tx(async (tx) => {
@@ -221,7 +222,7 @@ const _remapNodeDefUuid = ({
   sourceSurvey,
   targetSurvey,
 }: {
-  uuid: string
+  uuid: ArenaUuid
   sourceSurvey: ArenaSurvey
   targetSurvey: ArenaSurvey
 }) => {
@@ -325,7 +326,7 @@ const _getNodeDefsToClone = ({
   sourceChainUuid,
 }: {
   sourceSurvey: ArenaSurvey
-  sourceChainUuid: string
+  sourceChainUuid: ArenaUuid
 }) => {
   const analysisNodeDefs = Survey.getNodeDefsArray(sourceSurvey).filter(NodeDef.isAnalysis)
   const chainNodeDefs = analysisNodeDefs.filter((nd) => NodeDef.getChainUuid(nd) === sourceChainUuid)
@@ -431,7 +432,7 @@ export const fetchChainSourceEntityNames = async ({
 }: {
   user: ArenaUser
   sourceSurveyId: number
-  sourceChainUuid: string
+  sourceChainUuid: ArenaUuid
 }) => {
   await _checkCanViewSourceSurveyForClone({ user, sourceSurveyId })
 
@@ -466,7 +467,7 @@ export const cloneChainFromSurvey = async (
     user: ArenaUser
     surveyId: number
     sourceSurveyId: number
-    sourceChainUuid: string
+    sourceChainUuid: ArenaUuid
     skipMissingEntityAttributes?: boolean
   },
   client: DbClient = DB.client

@@ -1,3 +1,5 @@
+import type { ArenaUuid } from '@openforis/arena-core'
+
 import { removeCopiedLegacyKeys } from '@server/modules/ai/service/aiPrefsWriter'
 import { getProviderPrefs } from '@server/modules/ai/service/aiProviderPrefs'
 import * as SecretBox from '@server/utils/crypto/secretBox'
@@ -29,7 +31,7 @@ const createDeps = (table: Record<string, any>) => {
     written,
     deps: {
       readAllAiPrefs: async () => Object.entries(table).map(([userUuid, aiPrefs]) => ({ userUuid, aiPrefs })),
-      updateAiPrefs: async (userUuid: string, update: any) => {
+      updateAiPrefs: async (userUuid: ArenaUuid, update: any) => {
         const next = await update(table[userUuid], {})
         if (!next) return table[userUuid]
         written.push(userUuid)

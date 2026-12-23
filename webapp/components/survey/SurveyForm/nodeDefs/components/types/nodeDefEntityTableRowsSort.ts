@@ -1,3 +1,5 @@
+import type { ArenaUuid } from '@openforis/arena-core'
+
 import * as Node from '@core/record/node'
 import { NodeValueFormatter } from '@core/record/nodeValueFormatter'
 import * as CoreRecord from '@core/record/record'
@@ -77,7 +79,7 @@ const compareByCriterion =
     record,
   }: {
     criterion: SortCriterion
-    columnDefByUuid: Record<string, any>
+    columnDefByUuid: Record<ArenaUuid, any>
     survey: any
     cycle: string
     lang: string

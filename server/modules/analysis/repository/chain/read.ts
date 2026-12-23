@@ -1,3 +1,5 @@
+import type { ArenaUuid } from '@openforis/arena-core'
+
 import { TableChain } from '@common/model/db'
 import * as A from '@core/arena'
 import * as DB from '@server/db'
@@ -52,7 +54,7 @@ export const fetchChains = (
  * @param {boolean} params.includeScript - Whether to include script columns.
  */
 export const fetchChain = (
-  params: { surveyId: number; chainUuid: string; includeScript?: boolean },
+  params: { surveyId: number; chainUuid: ArenaUuid; includeScript?: boolean },
   client: DbClient = DB.client
 ) => {
   const { surveyId, chainUuid, includeScript = false } = params

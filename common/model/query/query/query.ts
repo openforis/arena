@@ -1,3 +1,5 @@
+import type { ArenaUuid } from '@openforis/arena-core'
+
 import * as A from '@core/arena'
 import { ArrayUtils } from '@core/arrayUtils'
 
@@ -25,10 +27,10 @@ export const create = ({
   attributeDefUuids = [],
   filterRecordUuids = [],
 }: {
-  entityDefUuid?: string | null
+  entityDefUuid?: ArenaUuid | null
   displayType?: string
-  attributeDefUuids?: string[]
-  filterRecordUuids?: string[]
+  attributeDefUuids?: ArenaUuid[]
+  filterRecordUuids?: ArenaUuid[]
 } = {}): QueryItem => ({
   ...defaults,
   [keys.displayType]: displayType,
@@ -46,16 +48,16 @@ const getPropOrDefault =
 export const getMode: QueryGetter<string> = A.prop(keys.mode)
 export const getDisplayType: QueryGetter<string> = A.prop(keys.displayType)
 export const getFilter: QueryGetter<QueryItem['filter']> = A.prop(keys.filter)
-export const getFilterRecordUuid: QueryGetter<string | null | undefined> = A.prop(keys.filterRecordUuid)
-export const getFilterRecordUuids: QueryGetter<string[] | undefined> = A.prop(keys.filterRecordUuids)
+export const getFilterRecordUuid: QueryGetter<ArenaUuid | null | undefined> = A.prop(keys.filterRecordUuid)
+export const getFilterRecordUuids: QueryGetter<ArenaUuid[] | undefined> = A.prop(keys.filterRecordUuids)
 export const getSort = getPropOrDefault(keys.sort)
-export const getEntityDefUuid: QueryGetter<string | null> = A.prop(keys.entityDefUuid)
+export const getEntityDefUuid: QueryGetter<ArenaUuid | null> = A.prop(keys.entityDefUuid)
 export const getAttributeDefUuids = getPropOrDefault(keys.attributeDefUuids)
 export const getDimensions = getPropOrDefault(keys.dimensions)
 export const getMeasures = getPropOrDefault(keys.measures)
 export const getMeasuresKeys = (query: QueryItem): string[] => Object.keys(getMeasures(query))
 export const getMeasureAggregateFunctions =
-  (nodeDefUuid: string) =>
+  (nodeDefUuid: ArenaUuid) =>
   (query: QueryItem): string[] =>
     getMeasures(query)?.[nodeDefUuid] ?? []
 
@@ -109,7 +111,7 @@ export const assocMode =
   }
 
 export const toggleMeasureAggregateFunction =
-  ({ nodeDefUuid, aggregateFn }: { nodeDefUuid: string; aggregateFn: string }): QueryUpdater =>
+  ({ nodeDefUuid, aggregateFn }: { nodeDefUuid: ArenaUuid; aggregateFn: string }): QueryUpdater =>
   (query) => {
     const measures = getMeasures(query)
     const aggregateFns = measures[nodeDefUuid] ?? []

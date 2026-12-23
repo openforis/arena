@@ -1,4 +1,11 @@
-import { type ArenaSurvey, type ArenaUser, type ArenaUserGroup, Objects, ServiceRegistry } from '@openforis/arena-core'
+import {
+  type ArenaSurvey,
+  type ArenaUser,
+  type ArenaUserGroup,
+  ArenaUuid,
+  Objects,
+  ServiceRegistry,
+} from '@openforis/arena-core'
 import { ServerServiceType } from '@openforis/arena-server'
 
 import * as Node from '@core/record/node'
@@ -13,8 +20,8 @@ import { CategoryItemProviderDefault } from '@server/modules/category/manager/ca
 
 // UserGroupService is not exported by arena-server
 type UserGroupService = {
-  getManyByUser(params: { userUuid: string; surveyUuid?: string }, client?: DbClient): Promise<ArenaUserGroup[]>
-  getAll(params: { surveyUuid: string }, client?: DbClient): Promise<ArenaUserGroup[]>
+  getManyByUser(params: { userUuid: ArenaUuid; surveyUuid?: ArenaUuid }, client?: DbClient): Promise<ArenaUserGroup[]>
+  getAll(params: { surveyUuid: ArenaUuid }, client?: DbClient): Promise<ArenaUserGroup[]>
 }
 
 const _getUserGroupService = (): UserGroupService =>

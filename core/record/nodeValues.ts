@@ -1,4 +1,4 @@
-import type { ArenaRecord, ArenaRecordNode, ArenaSurvey } from '@openforis/arena-core'
+import type { ArenaRecord, ArenaRecordNode, ArenaSurvey, ArenaUuid } from '@openforis/arena-core'
 import { ArenaAnyNodeDef, CategoryItems, DateFormats, Dates, Objects } from '@openforis/arena-core'
 
 import * as A from '@core/arena'
@@ -32,7 +32,7 @@ const getValueCode = (value: NodeValue): string | null => {
   return Objects.isEmpty(code) ? null : String(code)
 }
 
-const getValueItemUuid = (value: NodeValue): string | undefined => value[Node.valuePropsCode.itemUuid]
+const getValueItemUuid = (value: NodeValue): ArenaUuid | undefined => value[Node.valuePropsCode.itemUuid]
 
 const extractCategoryItemUuidFromValue = ({
   survey,

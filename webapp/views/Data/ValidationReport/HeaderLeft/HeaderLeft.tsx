@@ -1,6 +1,8 @@
 import { useCallback, useMemo, useRef, useState } from 'react'
 import axios from 'axios'
 
+import type { ArenaUuid } from '@openforis/arena-core'
+
 import { ExportFileNameGenerator } from '@common/dataExport/exportFileNameGenerator'
 import { Query } from '@common/model/query'
 import type { QueryItem } from '@common/model/query/query/defaults'
@@ -43,13 +45,13 @@ const onExportComplete =
   }
 
 type HeaderLeftProps = {
-  allAttributeDefUuids?: string[]
+  allAttributeDefUuids?: ArenaUuid[]
   onQueryChange: (...args: any[]) => any
   onSelectedAttributeDefUuidsChange: (...args: any[]) => any
   onSelectedMessageTypeCategoryIdsChange: (...args: any[]) => any
   query?: QueryItem | null
   restParams?: Record<string, unknown>
-  selectedAttributeDefUuids?: string[]
+  selectedAttributeDefUuids?: ArenaUuid[]
   selectedMessageTypeCategoryIds?: readonly string[]
 }
 

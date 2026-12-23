@@ -1,4 +1,4 @@
-import type { ArenaRecord } from '@openforis/arena-core'
+import type { ArenaRecord, ArenaUuid } from '@openforis/arena-core'
 
 import * as Record from '@core/record/record'
 import type { DbClient } from '@server/db/db'
@@ -27,7 +27,7 @@ export class RecordsProvider {
     this._recordsCache = new ItemsCache({ maxItems, maxTotalItemsSize })
   }
 
-  async getOrFetch(recordUuid: string): Promise<ArenaRecord> {
+  async getOrFetch(recordUuid: ArenaUuid): Promise<ArenaRecord> {
     const { surveyId, tx } = this
     let record = this._recordsCache.get(recordUuid)
 

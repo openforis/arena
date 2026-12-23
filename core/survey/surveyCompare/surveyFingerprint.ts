@@ -1,3 +1,5 @@
+import type { ArenaUuid } from '@openforis/arena-core'
+
 import * as ObjectUtils from '@core/objectUtils'
 import * as Category from '@core/survey/category'
 import * as CategoryItem from '@core/survey/categoryItem'
@@ -52,7 +54,7 @@ const normalizeInfo = (survey: any): Record<string, any> => {
   return result
 }
 
-const withUuid = (strict: boolean, uuid: string, data: Record<string, any>) => (strict ? { uuid, ...data } : data)
+const withUuid = (strict: boolean, uuid: ArenaUuid, data: Record<string, any>) => (strict ? { uuid, ...data } : data)
 
 const normalizeNodeDefs = ({ survey, strict }) => {
   const index = buildNodeDefsIndex(survey)

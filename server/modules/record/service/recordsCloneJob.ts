@@ -1,4 +1,4 @@
-import { Objects, RecordCloner, SystemError } from '@openforis/arena-core'
+import { ArenaUuid, Objects, RecordCloner, SystemError } from '@openforis/arena-core'
 
 import * as Node from '@core/record/node'
 import * as Record from '@core/record/record'
@@ -122,9 +122,9 @@ export default class RecordsCloneJob extends Job {
     newNodeUuidsByOldUuid,
     newRecordUuid,
   }: {
-    newFileUuidsByOldUuid: { [oldUuid: string]: string }
-    newNodeUuidsByOldUuid: { [oldUuid: string]: string }
-    newRecordUuid: string
+    newFileUuidsByOldUuid: { [oldUuid: ArenaUuid]: ArenaUuid }
+    newNodeUuidsByOldUuid: { [oldUuid: ArenaUuid]: ArenaUuid }
+    newRecordUuid: ArenaUuid
   }) {
     const { context, tx } = this
     const { surveyId } = context

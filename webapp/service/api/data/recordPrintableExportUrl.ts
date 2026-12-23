@@ -1,3 +1,5 @@
+import type { ArenaUuid } from '@openforis/arena-core'
+
 import {
   type PrintableExportFormat,
   PrintableExportFormats,
@@ -12,12 +14,12 @@ export { PrintableExportFormats, PrintableExportScopes, PrintOrientations }
 
 export type RecordPrintableExportUrlParams = {
   surveyId: number | string
-  recordUuid: string
+  recordUuid: ArenaUuid
   lang: string
   format: PrintableExportFormat
   exportScope?: PrintableExportScope
-  entityDefUuid?: string
-  entityNodeUuid?: string
+  entityDefUuid?: ArenaUuid
+  entityNodeUuid?: ArenaUuid
   orientation?: PrintOrientation
   includeQrCode?: boolean
 }

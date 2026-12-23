@@ -5,6 +5,7 @@ import {
   type ArenaNodeDefEntity,
   type ArenaNodeDefMap,
   type ArenaSurvey,
+  ArenaUuid,
   Objects,
   Queue,
   Surveys,
@@ -42,12 +43,12 @@ export const getNodeDefRoot = (survey: ArenaSurvey): ArenaNodeDefEntity => Surve
 export const getQualifierNodeDefs = (survey: ArenaSurvey): ArenaAnyNodeDef[] => Surveys.getQualifierDefs({ survey })
 
 export const getNodeDefByUuid =
-  (uuid: string | null | undefined) =>
+  (uuid: ArenaUuid | null | undefined) =>
   (survey: ArenaSurvey): ArenaAnyNodeDef | null =>
     A.propOr(null, uuid)(getNodeDefs(survey)) as ArenaAnyNodeDef | null
 
 export const getNodeDefsByUuids =
-  (uuids: string[] = []) =>
+  (uuids: ArenaUuid[] = []) =>
   (survey: ArenaSurvey): ArenaAnyNodeDef[] =>
     // do not throw error if node defs are missing
     Surveys.findNodeDefsByUuids({ survey, uuids })
@@ -352,12 +353,12 @@ export const getNodeDefByName =
     Surveys.getNodeDefByName({ survey, name })
 
 export const getNodeDefsByCategoryUuid =
-  (uuid: string) =>
+  (uuid: ArenaUuid) =>
   (survey: ArenaSurvey): ArenaAnyNodeDef[] =>
     getNodeDefsArray(survey).filter(A.pathEq([NodeDef.keys.props, NodeDef.propKeys.categoryUuid], uuid))
 
 export const getNodeDefsByTaxonomyUuid =
-  (uuid: string) =>
+  (uuid: ArenaUuid) =>
   (survey: ArenaSurvey): ArenaAnyNodeDef[] =>
     getNodeDefsArray(survey).filter(A.pathEq([NodeDef.keys.props, NodeDef.propKeys.taxonomyUuid], uuid))
 
@@ -403,14 +404,14 @@ export const assocNodeDef = (nodeDef: ArenaAnyNodeDef): SurveyUpdater =>
 export const mergeNodeDefs = (nodeDefs: ArenaNodeDefMap): SurveyUpdater =>
   updateNodeDefs((nodeDefsPrev) => ({ ...nodeDefsPrev, ...nodeDefs }))
 
-export const dissocNodeDef = (nodeDefUuid: string): SurveyUpdater => updateNodeDefs(A.dissoc(nodeDefUuid))
+export const dissocNodeDef = (nodeDefUuid: ArenaUuid): SurveyUpdater => updateNodeDefs(A.dissoc(nodeDefUuid))
 
 const updateClonedEntityDefLayout = ({
   clonedEntityDef,
   newUuidByOldUuid,
 }: {
   clonedEntityDef: ArenaNodeDefEntity
-  newUuidByOldUuid: Record<string, string>
+  newUuidByOldUuid: Record<ArenaUuid, ArenaUuid>
 }): ArenaAnyNodeDef => {
   const layout = NodeDef.getLayout(clonedEntityDef)
   const layoutUpdated: Record<string, any> = {}
@@ -445,8 +446,8 @@ export const cloneNodeDef =
     ignoreValidations = true,
     existingNodeDefNames: existingNodeDefNamesParam = null,
   }: {
-    nodeDefUuid: string
-    targetParentNodeDefUuid: string
+    nodeDefUuid: ArenaUuid
+    targetParentNodeDefUuid: ArenaUuid
     ignoreDefaultValues?: boolean
     ignoreApplicability?: boolean
     ignoreValidations?: boolean
@@ -460,7 +461,7 @@ export const cloneNodeDef =
     // Gather all descendants (including nested entities)
     const nodeDefDescendants = getNodeDefDescendants({ nodeDef })(survey)
 
-    const newUuidByOldUuid: Record<string, string> = {}
+    const newUuidByOldUuid: Record<ArenaUuid, ArenaUuid> = {}
     const clonedNodeDefsByNewUuid: ArenaNodeDefMap = {}
     const usedNames = new Set(existingNodeDefNames)
 
@@ -590,7 +591,7 @@ export const getNodeDefAncestorsKeyAttributes =
 
 export const getNodeDefAncestorsKeyAttributesByAncestorUuid =
   (nodeDef: ArenaAnyNodeDef) =>
-  (survey: ArenaSurvey): Record<string, ArenaAnyNodeDef[]> => {
+  (survey: ArenaSurvey): Record<ArenaUuid, ArenaAnyNodeDef[]> => {
     const ancestorsKeyAttributesIndexed: Record<string, ArenaAnyNodeDef[]> = {}
     visitAncestors(nodeDef, (ancestorDef) => {
       const ancestorKeyAttributes = getNodeDefKeys(ancestorDef)(survey)

@@ -5,6 +5,8 @@
  */
 import { useEffect, useState } from 'react'
 
+import type { ArenaUuid } from '@openforis/arena-core'
+
 import { AiFeatureCategory } from '@common/ai/features'
 import * as User from '@core/user/user'
 import { getConversationStore } from '@webapp/ai/conversations/conversationStore'
@@ -28,7 +30,7 @@ import { useSuggestionGeneration } from './useSuggestionGeneration'
  * @param {string} userUuid - User.
  * @param {Function} isCancelled - True once the user changed.
  */
-const reconcileUser = async (userUuid: string, isCancelled: () => boolean): Promise<void> => {
+const reconcileUser = async (userUuid: ArenaUuid, isCancelled: () => boolean): Promise<void> => {
   // nothing in progress: the conversation store stays closed
   if (suggestionStore.getInProgressConversationIds(userUuid).length === 0) return
   const conversations = await getConversationStore()
@@ -45,7 +47,7 @@ const reconcileUser = async (userUuid: string, isCancelled: () => boolean): Prom
 export const SuggestionsHost = ({ statuses, module }: { statuses: AssistantAreaStatus[]; module: string | null }) => {
   const [controller] = useState(() => createSuggestionHostController({ store: suggestionStore }))
   const user = useUser()
-  const userUuid: string | null = user ? User.getUuid(user) : null
+  const userUuid: ArenaUuid | null = user ? User.getUuid(user) : null
   const surveyId: number | null = useSurveyId() ?? null
   const survey = useSurvey()
   const enabled: boolean = useAiFeatureEnabled(AiFeatureCategory.assistantSuggestions)

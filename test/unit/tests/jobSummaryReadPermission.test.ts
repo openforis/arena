@@ -1,4 +1,4 @@
-import type { ArenaUser } from '@openforis/arena-core'
+import type { ArenaUser, ArenaUuid } from '@openforis/arena-core'
 
 import * as AuthGroup from '@core/auth/authGroup'
 import { canUserReadJobSummary, jobRowToSummary, jobStatus } from '@server/job/jobUtils'
@@ -17,7 +17,7 @@ describe('canUserReadJobSummary', () => {
     dateModified: new Date(),
   })
 
-  const newUser = (uuid: string, authGroups: unknown[] = []) => ({ uuid, authGroups }) as unknown as ArenaUser
+  const newUser = (uuid: ArenaUuid, authGroups: unknown[] = []) => ({ uuid, authGroups }) as unknown as ArenaUser
 
   test('the job owner can read it', () => {
     expect(canUserReadJobSummary({ user: newUser('owner-uuid'), jobSummary })).toBe(true)

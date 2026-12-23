@@ -1,4 +1,4 @@
-import type { ArenaRecord, ArenaRecordNode, ArenaSurvey } from '@openforis/arena-core'
+import type { ArenaRecord, ArenaRecordNode, ArenaSurvey, ArenaUuid } from '@openforis/arena-core'
 import { ArenaAnyNodeDef, Dates, Objects, Records, RecordUpdateResult, Surveys, UUIDs } from '@openforis/arena-core'
 
 import * as A from '@core/arena'
@@ -14,12 +14,12 @@ import { afterNodesUpdate } from './recordNodesUpdaterCommon'
 import { updateAttributeValue } from './recordNodeValueUpdater'
 import * as RecordReader from './recordReader'
 
-type KeyValuesByDefUuid = Record<string, unknown>
+type KeyValuesByDefUuid = Record<ArenaUuid, unknown>
 // entities (with the same uuid or keys) whose descendants must be merged
 type EntitiesToMerge = { entitySource: ArenaRecordNode; entityTarget: ArenaRecordNode }
 
 // updated nodes not triggering the dependents update
-type PassiveNodeUuids = Set<string>
+type PassiveNodeUuids = Set<ArenaUuid>
 
 const findEntityByUuidOrKeys = ({
   survey,
@@ -31,9 +31,9 @@ const findEntityByUuidOrKeys = ({
 }: {
   survey: ArenaSurvey
   record: ArenaRecord
-  entityDefUuid: string
+  entityDefUuid: ArenaUuid
   parentEntity: ArenaRecordNode
-  uuid?: string | null
+  uuid?: ArenaUuid | null
   keyValuesByDefUuid?: KeyValuesByDefUuid | null
 }): ArenaRecordNode | null | undefined => {
   const entityWithSameUuid = uuid ? Records.getNodeByUuid(uuid)(record) : null
@@ -518,7 +518,7 @@ const _cloneEntityAndDescendants = ({
   keepNodeUuids?: boolean
   sideEffect?: boolean
 }): void => {
-  const newNodeUuidByOldUuid: Record<string, string> = {}
+  const newNodeUuidByOldUuid: Record<ArenaUuid, ArenaUuid> = {}
   RecordReader.visitDescendantsAndSelf(entitySource, (visitedChildSource) => {
     const oldUuid = Node.getUuid(visitedChildSource)
     const oldParentUuid = Node.getParentUuid(visitedChildSource)
@@ -554,7 +554,7 @@ const _mergeMultipleEntities = ({
   updateResult: RecordUpdateResult
   survey: ArenaSurvey
   recordSource: ArenaRecord
-  childDefUuid: string
+  childDefUuid: ArenaUuid
   childrenSource: ArenaRecordNode[]
   entityTarget: ArenaRecordNode
   stack: EntitiesToMerge[]

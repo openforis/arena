@@ -1,4 +1,4 @@
-import { ArenaRecordNode, FileNames } from '@openforis/arena-core'
+import { ArenaRecordNode, ArenaUuid, FileNames } from '@openforis/arena-core'
 
 import * as A from '@core/arena'
 import * as ObjectUtils from '@core/objectUtils'
@@ -34,13 +34,13 @@ export const invalidPropKeys = {
 }
 
 export interface SurveyFileProps {
-  chainUuid?: string
+  chainUuid?: ArenaUuid
   cycle?: string
   deleted?: boolean
   labels?: Record<string, string>
   name?: string
-  nodeUuid?: string
-  recordUuid?: string
+  nodeUuid?: ArenaUuid
+  recordUuid?: ArenaUuid
   size?: number
   temporary?: boolean
   type?: string
@@ -48,7 +48,7 @@ export interface SurveyFileProps {
 }
 
 export interface SurveyFile {
-  uuid: string
+  uuid: ArenaUuid
   props: SurveyFileProps
   content?: Buffer | null
   dateCreated?: string
@@ -86,13 +86,13 @@ export const createFile = ({
 }: {
   name: string
   labels?: Record<string, string> | null
-  uuid?: string | null
+  uuid?: ArenaUuid | null
   size?: number | null
   content?: Buffer | null
-  chainUuid?: string | null
+  chainUuid?: ArenaUuid | null
   cycle?: string | null
-  recordUuid?: string | null
-  nodeUuid?: string | null
+  recordUuid?: ArenaUuid | null
+  nodeUuid?: ArenaUuid | null
   type?: string | null
   temporary?: boolean
 }): SurveyFile => {
@@ -152,10 +152,10 @@ export const isTemporary = (file: SurveyFile): boolean => Boolean(ObjectUtils.ge
 type FileGetter<T> = (file: SurveyFile) => T
 export const getName: FileGetter<string | null> = ObjectUtils.getProp(propKeys.name)
 export const getSize: FileGetter<number | null> = ObjectUtils.getProp(propKeys.size)
-export const getChainUuid: FileGetter<string | null> = ObjectUtils.getProp(propKeys.chainUuid)
+export const getChainUuid: FileGetter<ArenaUuid | null> = ObjectUtils.getProp(propKeys.chainUuid)
 export const getCycle: FileGetter<string> = ObjectUtils.getProp(propKeys.cycle, cycleOneKey)
-export const getNodeUuid: FileGetter<string | null> = ObjectUtils.getProp(propKeys.nodeUuid)
-export const getRecordUuid: FileGetter<string | null> = ObjectUtils.getProp(propKeys.recordUuid)
+export const getNodeUuid: FileGetter<ArenaUuid | null> = ObjectUtils.getProp(propKeys.nodeUuid)
+export const getRecordUuid: FileGetter<ArenaUuid | null> = ObjectUtils.getProp(propKeys.recordUuid)
 export const getContent = (file: SurveyFile): Buffer | null | undefined => A.prop(keys.content)(file)
 export const getExtension = (file: SurveyFile): string => FileNames.getExtension(getName(file))
 export const getType: FileGetter<string> = ObjectUtils.getProp(propKeys.type, SurveyFileType.recordAttachment)

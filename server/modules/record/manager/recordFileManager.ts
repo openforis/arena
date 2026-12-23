@@ -1,3 +1,5 @@
+import type { ArenaUuid } from '@openforis/arena-core'
+
 import { db, DbClient } from '@server/db/db'
 import { fileContentStorageTypes, getFileContentStorageType } from '@server/modules/file/manager/fileManagerCommon'
 import * as SurveyFileManager from '@server/modules/survey/manager/surveyFileManager'
@@ -14,7 +16,7 @@ const contentDeleteFunctionByStorageType = {
 /**
  * Deletes all files associated with the given record UUIDs (record-level operation).
  */
-export const deleteFilesByRecordUuids = async (surveyId: number, recordUuids: string[], client: DbClient = db) => {
+export const deleteFilesByRecordUuids = async (surveyId: number, recordUuids: ArenaUuid[], client: DbClient = db) => {
   const storageType = getFileContentStorageType()
   const deleteFn = contentDeleteFunctionByStorageType[storageType]
   if (deleteFn) {
@@ -34,7 +36,7 @@ export const deleteFilesByRecordUuids = async (surveyId: number, recordUuids: st
  * @param {Array<{fileUuid: string, recordUuid: string}>} params.files - The files to delete.
  */
 export const deleteFiles = async (
-  { surveyId, files }: { surveyId: number; files: { fileUuid: string; recordUuid?: string | null }[] },
+  { surveyId, files }: { surveyId: number; files: { fileUuid: ArenaUuid; recordUuid?: ArenaUuid | null }[] },
   client: DbClient = db
 ) => {
   if (files.length === 0) return
@@ -49,7 +51,7 @@ export const deleteFiles = async (
  * @param {string} params.recordUuid - The UUID of the record the file belongs to.
  */
 export const deleteFileByUuid = (
-  { surveyId, fileUuid, recordUuid }: { surveyId: number; fileUuid: string; recordUuid: string },
+  { surveyId, fileUuid, recordUuid }: { surveyId: number; fileUuid: ArenaUuid; recordUuid: ArenaUuid },
   client: DbClient = db
 ) => deleteFiles({ surveyId, files: [{ fileUuid, recordUuid }] }, client)
 
@@ -66,7 +68,7 @@ export const deleteFileByUuid = (
  * @param {Array<string>} params.nodeDefUuids - Node def UUIDs being purged wholesale.
  */
 export const deleteFilesByNodeDefUuids = async (
-  { surveyId, nodeDefUuids }: { surveyId: number; nodeDefUuids: string[] },
+  { surveyId, nodeDefUuids }: { surveyId: number; nodeDefUuids: ArenaUuid[] },
   client: DbClient = db
 ) => {
   const fileNodes = await NodeRepository.fetchFileValueNodesByNodeDefUuids({ surveyId, nodeDefUuids }, client)

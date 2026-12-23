@@ -1,4 +1,4 @@
-import { type ArenaChain, type ArenaValidation, Dates } from '@openforis/arena-core'
+import { type ArenaChain, ArenaUuid, type ArenaValidation, Dates } from '@openforis/arena-core'
 
 import * as A from '@core/arena'
 import * as ObjectUtils from '@core/objectUtils'
@@ -74,7 +74,7 @@ export const isSubmitOnlyAnalysisStepDataIntoR: ChainPredicate = ObjectUtils.isP
 export const isSubmitOnlySelectedRecordsIntoR: ChainPredicate = ObjectUtils.isPropTrue(
   keysProps.submitOnlySelectedRecordsIntoR
 )
-export const getSelectedRecordUuids: ChainGetter<string[]> = ObjectUtils.getProp(keysProps.selectedRecordUuids, [])
+export const getSelectedRecordUuids: ChainGetter<ArenaUuid[]> = ObjectUtils.getProp(keysProps.selectedRecordUuids, [])
 export const getSamplingDesign: ChainGetter<SamplingDesign> = ObjectUtils.getProp(keysProps.samplingDesign, {})
 export const getStatisticalAnalysis: ChainGetter<StatisticalAnalysis> = ObjectUtils.getProp(
   keysProps.statisticalAnalysis,
@@ -107,7 +107,7 @@ export const assocSubmitOnlySelectedRecordsIntoR =
     return chainUpdated
   }
 
-export const assocSelectedRecordUuids = (selectedRecordUuids: string[]) =>
+export const assocSelectedRecordUuids = (selectedRecordUuids: ArenaUuid[]) =>
   ObjectUtils.setProp(keysProps.selectedRecordUuids, selectedRecordUuids)
 
 export const assocResultsBackFromRStudio = (value: boolean) =>
@@ -205,9 +205,9 @@ export const checkChangeRequiresSurveyPublish = ({
 // The validation object contains the validation of chain index by uuids
 export const { getValidation, hasValidation, assocValidation, dissocValidation } = Validation
 
-export const getItemValidationByUuid = (uuid: string) => A.pipe(getValidation, Validation.getFieldValidation(uuid))
+export const getItemValidationByUuid = (uuid: ArenaUuid) => A.pipe(getValidation, Validation.getFieldValidation(uuid))
 export const assocItemValidation =
-  (uuid: string, validation: ArenaValidation): ChainUpdater =>
+  (uuid: ArenaUuid, validation: ArenaValidation): ChainUpdater =>
   (chain) => {
     const validationUpdated = Validation.assocFieldValidation(uuid, validation)(getValidation(chain))
     return { ...chain, validation: validationUpdated }

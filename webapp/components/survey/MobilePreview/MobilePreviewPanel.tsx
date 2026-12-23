@@ -3,6 +3,8 @@ import './MobilePreviewPanel.scss'
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import classNames from 'classnames'
 
+import type { ArenaUuid } from '@openforis/arena-core'
+
 import { ENV } from '@core/processUtils'
 import { AppIcon, IconName } from '@webapp/components/AppIcon'
 import { Button, ButtonIconInfo } from '@webapp/components/buttons'
@@ -73,7 +75,7 @@ export const MobilePreviewPanel = (props: Props) => {
   )
 
   const sendItemImage = useCallback(
-    async (fileUuid: string) => {
+    async (fileUuid: ArenaUuid) => {
       // a Blob is sent (an object URL is bound to the Arena origin); null: the preview shows no image
       const objectUrl = await getSurveyFileObjectUrl({ surveyId, fileUuid })
       const file = objectUrl

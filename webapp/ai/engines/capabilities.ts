@@ -3,6 +3,8 @@
  * probed in this browser, Arena default) and the instance limits. Pure store factory: the app instance is in
  * capabilitiesStore.ts.
  */
+import type { ArenaUuid } from '@openforis/arena-core'
+
 import { resolveAiAccessLevel } from '@common/ai/accessLevel'
 import { getLocalServerHostingClass } from '@common/ai/localServerAddress'
 import type { AiPolicy } from '@common/ai/policy'
@@ -30,8 +32,8 @@ export type AiSettingsSnapshot = AiFeatureSwitches & {
 }
 
 export type CapabilitiesStoreDeps = {
-  loadSettings: (options: { force: boolean; userUuid: string | null }) => Promise<AiSettingsSnapshot | null>
-  loadLocalProviders: (userUuid: string | null) => LocalProvider[]
+  loadSettings: (options: { force: boolean; userUuid: ArenaUuid | null }) => Promise<AiSettingsSnapshot | null>
+  loadLocalProviders: (userUuid: ArenaUuid | null) => LocalProvider[]
   probe: (params: { baseUrl: string; modelId: string | null }) => Promise<LocalServerProbeResult>
 }
 
@@ -39,9 +41,9 @@ export type AiCapabilitiesStore = {
   get: () => AiCapabilities
   getSettings: () => AiSettingsSnapshot | null
   getLoadedFor: () => string | null | undefined
-  load: (params: { userUuid: string | null }) => Promise<AiCapabilities>
+  load: (params: { userUuid: ArenaUuid | null }) => Promise<AiCapabilities>
   // probe false: the stored probes are kept (a provider not probed at its current address and model is probed)
-  refresh: (params: { userUuid: string | null; probe?: boolean }) => Promise<AiCapabilities>
+  refresh: (params: { userUuid: ArenaUuid | null; probe?: boolean }) => Promise<AiCapabilities>
   reset: () => void
   subscribe: (listener: () => void) => () => void
   notify: () => void
@@ -155,7 +157,7 @@ const isAiOff = (settings: AiSettingsSnapshot | null): boolean =>
  */
 export const getCapabilitiesSnapshotForUser = (
   store: AiCapabilitiesStore,
-  currentUserUuid: string | null
+  currentUserUuid: ArenaUuid | null
 ): AiCapabilities => {
   const loadedFor = store.getLoadedFor()
   return loadedFor !== undefined && loadedFor !== currentUserUuid ? emptySnapshot : store.get()
@@ -167,7 +169,7 @@ export const getCapabilitiesSnapshotForUser = (
  * @param {string|null} currentUserUuid - UUID of the logged-in user.
  * @returns {boolean} True when loaded for this user.
  */
-export const isCapabilitiesLoadedForUser = (store: AiCapabilitiesStore, currentUserUuid: string | null): boolean =>
+export const isCapabilitiesLoadedForUser = (store: AiCapabilitiesStore, currentUserUuid: ArenaUuid | null): boolean =>
   currentUserUuid !== null && store.getLoadedFor() === currentUserUuid
 
 /**
@@ -181,7 +183,7 @@ export const createCapabilitiesStore = (deps: CapabilitiesStoreDeps): AiCapabili
   // false after a load whose settings could not be read: the next load() tries again instead of keeping the empty
   // capabilities for the whole session
   let complete = false
-  let inflight: { promise: Promise<AiCapabilities>; userUuid: string | null; force: boolean } | null = null
+  let inflight: { promise: Promise<AiCapabilities>; userUuid: ArenaUuid | null; force: boolean } | null = null
   let sequence = 0
   const listeners = new Set<() => void>()
 
@@ -223,7 +225,7 @@ export const createCapabilitiesStore = (deps: CapabilitiesStoreDeps): AiCapabili
    * Drops the data and the run in flight when they belong to another user, before they can be read.
    * @param {string|null} userUuid - UUID of the current user.
    */
-  const resetIfOtherUser = (userUuid: string | null) => {
+  const resetIfOtherUser = (userUuid: ArenaUuid | null) => {
     const dataUser = inflight ? inflight.userUuid : loadedFor
     if (dataUser !== undefined && dataUser !== userUuid) reset()
   }
@@ -233,7 +235,7 @@ export const createCapabilitiesStore = (deps: CapabilitiesStoreDeps): AiCapabili
    * change, empty capabilities.
    * @param {string|null} userUuid - UUID of the user whose run is waited for.
    */
-  const newerRun = (userUuid: string | null): Promise<AiCapabilities> => {
+  const newerRun = (userUuid: ArenaUuid | null): Promise<AiCapabilities> => {
     if (inflight?.userUuid === userUuid) return inflight.promise
     return Promise.resolve(loadedFor === userUuid ? capabilities : emptyCapabilities())
   }
@@ -251,7 +253,7 @@ export const createCapabilitiesStore = (deps: CapabilitiesStoreDeps): AiCapabili
    * Returns the stored probe of a provider of the same user, at the same address and model, or null.
    * @param {LocalProvider} provider - Local provider.
    */
-  const storedProbe = (provider: LocalProvider, userUuid: string | null): LocalServerProbeResult | null => {
+  const storedProbe = (provider: LocalProvider, userUuid: ArenaUuid | null): LocalServerProbeResult | null => {
     const stored = loadedFor === userUuid ? capabilities.local[provider.id] : undefined
     if ((stored?.reachable ?? null) === null) return null
     if (stored.baseUrl !== provider.baseUrl || stored.modelId !== provider.modelId) return null
@@ -266,7 +268,15 @@ export const createCapabilitiesStore = (deps: CapabilitiesStoreDeps): AiCapabili
    * @param {boolean} params.probe - Probe every server again, instead of reusing the stored probes.
    * @returns {Promise<AiCapabilities>} The capabilities (those of a newer run when one started meanwhile).
    */
-  const compute = async ({ userUuid, force, probe }: { userUuid: string | null; force: boolean; probe: boolean }) => {
+  const compute = async ({
+    userUuid,
+    force,
+    probe,
+  }: {
+    userUuid: ArenaUuid | null
+    force: boolean
+    probe: boolean
+  }) => {
     const current = ++sequence
     const loaded = await safely(() => deps.loadSettings({ force, userUuid }), null)
     // a refresh that failed keeps the settings of the same user: AI must not vanish for one failed request
@@ -302,7 +312,7 @@ export const createCapabilitiesStore = (deps: CapabilitiesStoreDeps): AiCapabili
    * @param {boolean} params.force - Read the settings again instead of using the cache.
    * @param {boolean} params.probe - Probe every server again, instead of reusing the stored probes.
    */
-  const run = (params: { userUuid: string | null; force: boolean; probe: boolean }): Promise<AiCapabilities> => {
+  const run = (params: { userUuid: ArenaUuid | null; force: boolean; probe: boolean }): Promise<AiCapabilities> => {
     const entry = { promise: null as unknown as Promise<AiCapabilities>, ...params }
     entry.promise = compute(params).finally(() => {
       if (inflight === entry) inflight = null

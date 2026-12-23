@@ -2,7 +2,7 @@ import './UserGroupsOverview.scss'
 
 import React, { useMemo } from 'react'
 
-import { ArenaUserGroup } from '@openforis/arena-core'
+import { ArenaUserGroup, ArenaUuid } from '@openforis/arena-core'
 
 import * as User from '@core/user/user'
 import * as UserGroup from '@core/user/userGroup/userGroup'
@@ -30,13 +30,13 @@ const UserGroupsOverview = (): React.ReactElement => {
   const { groups, users, groupUuidByUserUuid, onChangeUserGroup, pendingUserUuids } = useUserGroupsOverview()
 
   const columns: ColumnData[] = useMemo(() => {
-    const unassignedMembers = users.filter((user) => !groupUuidByUserUuid[User.getUuid(user) as string])
+    const unassignedMembers = users.filter((user) => !groupUuidByUserUuid[User.getUuid(user) as ArenaUuid])
     const groupColumns = groups.map((group) => {
-      const groupUuid = UserGroup.getUuid(group) as string
+      const groupUuid = UserGroup.getUuid(group) as ArenaUuid
       return {
         key: groupUuid,
         group,
-        members: users.filter((user) => groupUuidByUserUuid[User.getUuid(user) as string] === groupUuid),
+        members: users.filter((user) => groupUuidByUserUuid[User.getUuid(user) as ArenaUuid] === groupUuid),
       }
     })
     return [{ key: UNASSIGNED_GROUP_KEY, group: null, members: unassignedMembers }, ...groupColumns]

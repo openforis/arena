@@ -1,3 +1,5 @@
+import type { ArenaUuid } from '@openforis/arena-core'
+
 import { FileFormats } from '@core/fileFormats'
 import * as ItemImage from '@core/survey/itemImage'
 import * as ItemImageImportColumns from '@core/survey/itemImageImportColumns'
@@ -102,7 +104,7 @@ export class ItemImagesImporter {
   availableSpace = 0
   readonly fileType: string
   // the same image file can be used by more items: stored only once
-  readonly fileUuidByEntryName: Record<string, string> = {}
+  readonly fileUuidByEntryName: Record<string, ArenaUuid> = {}
   readonly maxCount: number
   readonly surveyId: number
   readonly tx: DbClient

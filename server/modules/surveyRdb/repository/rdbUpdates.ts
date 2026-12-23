@@ -1,3 +1,5 @@
+import type { ArenaUuid } from '@openforis/arena-core'
+
 export const RdbUpdateTypes = { insert: 'insert', update: 'update', delete: 'delete' }
 
 // insert, update or delete of a row of a data table
@@ -5,9 +7,9 @@ export type RdbUpdate = {
   type: string
   schema: string
   table: string
-  nodeDefUuid: string
+  nodeDefUuid: ArenaUuid
   nodeDefHierarchyLevel: number
-  rowUuid: string
+  rowUuid: ArenaUuid
   valuesByColumnName?: { [columnName: string]: unknown }
 }
 
@@ -90,10 +92,10 @@ export class RdbUpdates {
 
 export class RdbUpdatesForTable {
   nodeDefHierarchyLevel: number
-  nodeDefUuid: string
-  updatesByRowUuid: { [rowUuid: string]: RdbUpdate }
+  nodeDefUuid: ArenaUuid
+  updatesByRowUuid: { [rowUuid: ArenaUuid]: RdbUpdate }
 
-  constructor({ nodeDefUuid, nodeDefHierarchyLevel }: { nodeDefUuid: string; nodeDefHierarchyLevel: number }) {
+  constructor({ nodeDefUuid, nodeDefHierarchyLevel }: { nodeDefUuid: ArenaUuid; nodeDefHierarchyLevel: number }) {
     this.nodeDefUuid = nodeDefUuid
     this.nodeDefHierarchyLevel = nodeDefHierarchyLevel
     this.updatesByRowUuid = {}

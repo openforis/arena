@@ -1,4 +1,4 @@
-import type { ArenaAnyNodeDef } from '@openforis/arena-core'
+import type { ArenaAnyNodeDef, ArenaUuid } from '@openforis/arena-core'
 
 import { Query } from '@common/model/query'
 import * as NodeDef from '@core/survey/nodeDef'
@@ -16,7 +16,7 @@ type RowHeaderProps = {
   onChangeQuery: (...args: any[]) => any
   percentageVisible?: boolean
   query: Query.QueryItem
-  sortableVariablesByUuid: Record<string, any>
+  sortableVariablesByUuid: Record<ArenaUuid, any>
 }
 
 const RowHeader = (props: RowHeaderProps) => {

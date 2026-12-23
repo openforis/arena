@@ -1,3 +1,5 @@
+import type { ArenaUuid } from '@openforis/arena-core'
+
 import * as A from '@core/arena'
 
 import * as DateUtils from './dateUtils'
@@ -33,7 +35,7 @@ type ObjectType = Record<string, unknown> | object
 
 // ====== READ
 export const getId = A.prop(keys.id)
-export const getUuid = (obj: any): string | null => A.propOr(null, keys.uuid)(obj)
+export const getUuid = (obj: any): ArenaUuid | null => A.propOr(null, keys.uuid)(obj)
 
 export const getProps = A.propOr({}, keys.props)
 export const getPropsDraft = A.propOr({}, keys.propsDraft)
