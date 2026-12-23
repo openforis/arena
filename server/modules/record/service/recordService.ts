@@ -64,6 +64,7 @@ import { toQrPngBuffer } from './qrCodePng'
 import { upsertShareWithPdf } from './recordPrintableExportShareService'
 import RecordsCloneJob from './recordsCloneJob'
 import RecordsValidationJob from './recordsValidationJob'
+import { assertTableRowNodeUuidsInRecord } from './recordTableRowNodes'
 import SelectedRecordsExportJob from './selectedRecordsExportJob'
 import { RecordsUpdateThreadService } from './update/surveyRecordsThreadService'
 import { RecordsUpdateThreadMessageTypes } from './update/thread/recordsThreadMessageTypes'
@@ -731,6 +732,51 @@ export const deleteNode = ({
       clearNonApplicableValuesConfirmed,
     },
   })
+
+export const deleteNodes = async ({
+  socketId,
+  user,
+  surveyId,
+  cycle,
+  draft,
+  recordUuid,
+  nodeDefUuid,
+  nodeUuids,
+  timezoneOffset,
+  lang,
+  clearNonApplicableValuesConfirmed = false,
+}: {
+  socketId: string
+  user: ArenaUser
+  surveyId: number
+  cycle: string
+  draft: boolean
+  recordUuid: string
+  nodeDefUuid: string
+  nodeUuids: string[]
+  timezoneOffset: number
+  lang: string
+  clearNonApplicableValuesConfirmed?: boolean
+}) => {
+  if (nodeUuids.length === 0) return
+
+  await assertTableRowNodeUuidsInRecord({ surveyId, recordUuid, nodeDefUuid, nodeUuids })
+
+  for (const nodeUuid of nodeUuids) {
+    await deleteNode({
+      socketId,
+      user,
+      surveyId,
+      cycle,
+      draft,
+      recordUuid,
+      nodeUuid,
+      timezoneOffset,
+      lang,
+      clearNonApplicableValuesConfirmed,
+    })
+  }
+}
 
 // generates the record file name in this format: file_SURVEYNAME_KEYVALUES_ATTRIBUTENAME_POSITION.EXTENSION
 export const generateNodeFileNameForDownload = async ({

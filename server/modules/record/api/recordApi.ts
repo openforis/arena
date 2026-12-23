@@ -663,6 +663,44 @@ export const init = (app: Router) => {
   )
 
   app.delete(
+    '/survey/:surveyId/record/:recordUuid/nodes',
+    requireRecordEditPermission,
+    requireRecordMatchesUserGroupQualifiers,
+    async (req, res) => {
+      const {
+        surveyId,
+        cycle,
+        draft,
+        recordUuid,
+        nodeDefUuid,
+        nodeUuids,
+        timezoneOffset,
+        lang,
+        clearNonApplicableValuesConfirmed,
+      } = Request.getParams(req)
+      const user = Request.getUser(req)
+      const socketId = Request.getSocketId(req)
+      const nodeUuidList = (Array.isArray(nodeUuids) ? nodeUuids : []) as string[]
+
+      await RecordService.deleteNodes({
+        socketId,
+        user,
+        surveyId,
+        cycle,
+        draft,
+        recordUuid,
+        nodeDefUuid,
+        nodeUuids: nodeUuidList,
+        timezoneOffset,
+        lang,
+        clearNonApplicableValuesConfirmed,
+      })
+
+      sendOk(res)
+    }
+  )
+
+  app.delete(
     '/survey/:surveyId/record/:recordUuid/node/:nodeUuid',
     requireRecordEditPermission,
     requireNodeUuidBelongsToRecord,

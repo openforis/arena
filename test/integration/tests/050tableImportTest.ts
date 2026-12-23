@@ -9,4 +9,7 @@ describe.each(fileFormats)('Table import (%s)', (fileFormat) => {
 
   test('Scoped import updates and adds rows under the open record parent', () =>
     TableImportTest.tableImportScopedToOpenRecordTest({ user: getContextUser(), fileFormat }))
+
+  test('Batch delete removes selected table rows in the open record', () =>
+    TableImportTest.tableImportBatchDeleteSelectedRowsTest({ user: getContextUser(), fileFormat }))
 })

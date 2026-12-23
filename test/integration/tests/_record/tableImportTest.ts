@@ -10,10 +10,12 @@ import * as Record from '@core/record/record'
 import * as NodeDef from '@core/survey/nodeDef'
 import * as NodeDefExpression from '@core/survey/nodeDefExpression'
 import * as Survey from '@core/survey/survey'
+import SystemError from '@core/systemError'
 import DataImportJob from '@server/modules/dataImport/service/dataImportJob/dataImportJob'
-import DataImportValidationJob from '@server/modules/dataImport/service/dataImportValidationJob'
 import { DataImportTemplateService } from '@server/modules/dataImport/service/dataImportTemplateService'
+import DataImportValidationJob from '@server/modules/dataImport/service/dataImportValidationJob'
 import * as RecordManager from '@server/modules/record/manager/recordManager'
+import * as RecordService from '@server/modules/record/service/recordService'
 import { readHeadersAndRows, toFileContent } from '../../../utils/flatDataImportTestUtils'
 import * as SB from '../../../utils/surveyBuilder'
 
@@ -216,4 +218,117 @@ export const tableImportScopedToOpenRecordTest = async ({ user, fileFormat }) =>
     1: { size: 99, sizeDouble: 198 },
     2: { size: 10, sizeDouble: 20 },
   })
+}
+
+const _waitUntil = async (predicate: () => Promise<boolean>, { timeoutMs = 15000, intervalMs = 200 } = {}) => {
+  const deadline = Date.now() + timeoutMs
+  while (Date.now() < deadline) {
+    if (await predicate()) return
+    await new Promise((resolve) => {
+      setTimeout(resolve, intervalMs)
+    })
+  }
+  throw new Error('Timed out waiting for condition')
+}
+
+export const tableImportBatchDeleteSelectedRowsTest = async ({ user, fileFormat }) => {
+  const survey = await _buildSurvey({ user })
+  const surveyId = Survey.getId(survey)
+  const plotDef = Survey.getNodeDefByName(plotName)(survey)
+  const plotDefUuid = NodeDef.getUuid(plotDef)
+
+  _expectJobSucceeded(
+    await _runImport({
+      user,
+      survey,
+      fileFormat,
+      rows: [
+        [clusterIdName, plotIdName, plotSizeName],
+        [1, 1, 10],
+        [1, 2, 20],
+      ],
+      insertMissingNodes: true,
+    })
+  )
+
+  _expectJobSucceeded(
+    await _runImport({
+      user,
+      survey,
+      fileFormat,
+      rows: [
+        [clusterIdName, plotIdName, plotSizeName],
+        [2, 1, 30],
+      ],
+      insertMissingNodes: true,
+    })
+  )
+
+  const records = await _fetchRecordsSummaries({ survey })
+  const cluster1 = records.find(({ clusterId }) => clusterId === 1)
+  expect(cluster1?.plots).toEqual({
+    1: { size: 10, sizeDouble: 20 },
+    2: { size: 20, sizeDouble: 40 },
+  })
+  const cluster2 = records.find(({ clusterId }) => clusterId === 2)
+  expect(cluster2?.plots).toEqual({ 1: { size: 30, sizeDouble: 60 } })
+
+  const recordSummaries = (
+    await RecordManager.fetchRecordsSummaryBySurveyId({ surveyId, cycle: Survey.cycleOneKey, offset: 0, limit: null })
+  ).list
+  let record1Uuid: string | undefined
+  let record2Uuid: string | undefined
+  for (const summary of recordSummaries) {
+    const recordUuid = Record.getUuid(summary)
+    const record = await RecordManager.fetchRecordAndNodesByUuid({ surveyId, recordUuid })
+    const clusterId = Number(
+      _getChildValue({ survey, record, parentNode: Record.getRootNode(record), childName: clusterIdName })
+    )
+    if (clusterId === 1) record1Uuid = recordUuid
+    if (clusterId === 2) record2Uuid = recordUuid
+  }
+  if (!record1Uuid || !record2Uuid) {
+    throw new Error('Expected two cluster records')
+  }
+  const record1 = await RecordManager.fetchRecordAndNodesByUuid({ surveyId, recordUuid: record1Uuid })
+  const record2 = await RecordManager.fetchRecordAndNodesByUuid({ surveyId, recordUuid: record2Uuid })
+  const plot1Record1 = Record.getNodeChildrenByDefUuid(
+    Record.getRootNode(record1),
+    plotDefUuid
+  )(record1).find((plot) => _getChildValue({ survey, record: record1, parentNode: plot, childName: plotIdName }) === 1)
+  const plot1Record2 = Record.getNodeChildrenByDefUuid(Record.getRootNode(record2), plotDefUuid)(record2)[0]
+
+  await RecordService.deleteNodes({
+    socketId: '',
+    user,
+    surveyId,
+    cycle: Survey.cycleOneKey,
+    draft: false,
+    recordUuid: record1Uuid,
+    nodeDefUuid: plotDefUuid,
+    nodeUuids: [Node.getUuid(plot1Record1)],
+    timezoneOffset: 0,
+    lang: 'en',
+    clearNonApplicableValuesConfirmed: true,
+  })
+
+  await _waitUntil(async () => {
+    const plotsAfter = (await _fetchRecordsSummaries({ survey })).find(({ clusterId }) => clusterId === 1)?.plots
+    return plotsAfter !== undefined && plotsAfter[1] === undefined && plotsAfter[2] !== undefined
+  })
+
+  await expect(
+    RecordService.deleteNodes({
+      socketId: '',
+      user,
+      surveyId,
+      cycle: Survey.cycleOneKey,
+      draft: false,
+      recordUuid: record1Uuid,
+      nodeDefUuid: plotDefUuid,
+      nodeUuids: [Node.getUuid(plot1Record2)],
+      timezoneOffset: 0,
+      lang: 'en',
+    })
+  ).rejects.toBeInstanceOf(SystemError)
 }
