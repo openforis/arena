@@ -6,15 +6,7 @@ import * as ObjectUtils from '@core/objectUtils'
 import * as StringUtils from '@core/stringUtils'
 import * as NodeDef from '@core/survey/nodeDef'
 import * as NodeDefLayout from '@core/survey/nodeDefLayout'
-import {
-  valuePropsByType,
-  valuePropsCode,
-  valuePropsCoordinate,
-  valuePropsDate,
-  valuePropsFile,
-  valuePropsTaxon,
-  valuePropsTime,
-} from '@core/survey/nodeValueProps'
+import { valuePropsCode, valuePropsCoordinate, valuePropsFile, valuePropsTaxon } from '@core/survey/nodeValueProps'
 import { uuidv4 } from '@core/uuid'
 import * as Validation from '@core/validation/validation'
 
@@ -26,15 +18,8 @@ type NodeUpdater = (node: Node) => Node
 // node value shape depends on the node def type: kept as a named alias for readability
 type NodeValue = any // NOSONAR
 
-export {
-  valuePropsByType,
-  valuePropsCode,
-  valuePropsCoordinate,
-  valuePropsDate,
-  valuePropsFile,
-  valuePropsTaxon,
-  valuePropsTime,
-}
+export { valuePropsCode, valuePropsCoordinate, valuePropsFile, valuePropsTaxon }
+export { valuePropsByType, valuePropsDate, valuePropsTime } from '@core/survey/nodeValueProps'
 
 const flagKeys = {
   created: 'created',
