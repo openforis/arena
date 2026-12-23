@@ -13,11 +13,6 @@ export const exportReducer =
   (state = intialState, action) =>
     applyReducerFunction(actionHandlers, action, state)
 
-export const assocActionProps = (state, { type: _type, ...props }) => ({
-  ...state,
-  ...props,
-})
-
 export const debounceAction = (action, key, time = 500) =>
   debounce((dispatch: (action: unknown) => unknown) => dispatch(action), key, time)
 

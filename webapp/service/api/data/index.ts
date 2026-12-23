@@ -39,8 +39,6 @@ export const fetchRecordAndNodes = async ({ surveyId, recordUuid, errorHandledLo
 }
 export {
   getRecordPrintableExportUrl,
-  getRecordDocxExportUrl,
-  getRecordPdfExportUrl,
   PrintableExportFormats,
   PrintableExportScopes,
   PrintOrientations,
