@@ -12,6 +12,7 @@ import {
 } from '../../auth/authApiMiddleware'
 import * as DataImportService from '../service/dataImportService'
 import { DataImportTemplateService } from '../service/dataImportTemplateService'
+import { parseTableImportDestination } from '../service/tableImportDestination'
 
 const uriPrefix = '/survey/:surveyId/data-import'
 
@@ -97,6 +98,20 @@ export const init = (app: Router) => {
       nodeDefUuid,
       includeFiles,
       fileFormat,
+      res,
+    })
+  })
+
+  app.get(`${uriPrefix}/flat-data/table-template`, requireRecordEditPermission, async (req, res) => {
+    const { surveyId, nodeDefUuid, cycle, fileFormat, recordUuid, parentNodeUuid } = Request.getParams(req)
+    parseTableImportDestination({ recordUuid, parentNodeUuid, nodeDefUuid })
+    await DataImportTemplateService.exportDataImportTemplate({
+      surveyId,
+      cycle,
+      nodeDefUuid,
+      includeFiles: false,
+      fileFormat,
+      omitAncestorKeys: true,
       res,
     })
   })

@@ -1,6 +1,8 @@
 import fs from 'node:fs'
 import os from 'node:os'
 import path from 'node:path'
+import { PassThrough } from 'node:stream'
+import { finished } from 'node:stream/promises'
 
 import { getExtensionByFileFormat } from '@core/fileFormats'
 import * as Node from '@core/record/node'
@@ -10,8 +12,9 @@ import * as NodeDefExpression from '@core/survey/nodeDefExpression'
 import * as Survey from '@core/survey/survey'
 import DataImportJob from '@server/modules/dataImport/service/dataImportJob/dataImportJob'
 import DataImportValidationJob from '@server/modules/dataImport/service/dataImportValidationJob'
+import { DataImportTemplateService } from '@server/modules/dataImport/service/dataImportTemplateService'
 import * as RecordManager from '@server/modules/record/manager/recordManager'
-import { toFileContent } from '../../../utils/flatDataImportTestUtils'
+import { readHeadersAndRows, toFileContent } from '../../../utils/flatDataImportTestUtils'
 import * as SB from '../../../utils/surveyBuilder'
 
 const clusterName = 'cluster'
@@ -112,6 +115,35 @@ const _expectJobSucceeded = (job) => {
   if (!job.isSucceeded()) {
     throw new Error(`Data import job not succeeded (status: ${job.status}): ${JSON.stringify(job.errors)}`)
   }
+}
+
+export const tableImportTemplateOmitsAncestorKeysTest = async ({ user, fileFormat }) => {
+  const survey = await _buildSurvey({ user })
+  const surveyId = Survey.getId(survey)
+  const plotDef = Survey.getNodeDefByName(plotName)(survey)
+  const outputStream = new PassThrough()
+  const chunks: Buffer[] = []
+  outputStream.on('data', (chunk) => chunks.push(chunk))
+  const res = Object.assign(outputStream, {
+    setHeader: () => res,
+    getHeader: () => undefined,
+  })
+  await DataImportTemplateService.exportDataImportTemplate({
+    surveyId,
+    cycle: Survey.cycleOneKey,
+    nodeDefUuid: NodeDef.getUuid(plotDef),
+    includeFiles: false,
+    fileFormat,
+    omitAncestorKeys: true,
+    res: res as never,
+  })
+  await finished(outputStream)
+  const { headers } = await readHeadersAndRows({
+    stream: PassThrough.from(Buffer.concat(chunks)),
+    fileFormat,
+  })
+  expect(headers).toEqual([plotIdName, plotSizeName])
+  expect(headers).not.toContain(clusterIdName)
 }
 
 export const tableImportScopedToOpenRecordTest = async ({ user, fileFormat }) => {

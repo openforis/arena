@@ -80,6 +80,7 @@ export {
   startDataImportFromCsvJob,
   getDataImportFromCsvTemplateUrl,
   getDataImportFromCsvTemplatesUrl,
+  getTableImportTemplateUrl,
   updateRecordsStep,
   updateRecordOwner,
   exportDataQueryToTempFile,

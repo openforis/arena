@@ -288,6 +288,16 @@ export const getDataImportFromCsvTemplateUrl = ({ surveyId }) =>
 export const getDataImportFromCsvTemplatesUrl = ({ surveyId }) =>
   `/api/survey/${surveyId}/data-import/flat-data/templates`
 
+export const getTableImportTemplateUrl = ({
+  surveyId,
+  cycle,
+  nodeDefUuid,
+  fileFormat,
+  recordUuid,
+  parentNodeUuid,
+}) =>
+  `/api/survey/${surveyId}/data-import/flat-data/table-template?cycle=${cycle}&nodeDefUuid=${nodeDefUuid}&fileFormat=${fileFormat}&recordUuid=${recordUuid}&parentNodeUuid=${parentNodeUuid}`
+
 // ==== DATA EXPORT
 export const startExportDataJob = async ({ surveyId, cycle, recordUuids, search, options }) => {
   const { data } = await axios.post(`/api/survey/${surveyId}/data-export`, {
