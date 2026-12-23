@@ -13,6 +13,7 @@ import { Modal, ModalBody, ModalFooter } from '@webapp/components/Modal'
 import { Typography } from '@webapp/components/ui'
 import * as API from '@webapp/service/api'
 import { useAppDispatch } from '@webapp/store'
+import { JobActions } from '@webapp/store/app'
 import { useSurveyCycleKey, useSurveyId } from '@webapp/store/survey'
 import { ImportStartButton } from '@webapp/views/Data/DataImport/ImportStartButton'
 import { useI18n } from '@webapp/store/system'
@@ -107,18 +108,41 @@ const TableImportDialog = (props: TableImportDialogProps) => {
     )
   }, [dispatch, record])
 
-  const onDryRunComplete = useCallback((job: Record<string, unknown>) => {
-    setDryRunJob(job)
-  }, [])
-
-  const onImportComplete = useCallback(
+  const onDryRunJobStart = useCallback(
     (job: Record<string, unknown>) => {
-      if (JobSerialized.isSucceeded(job) && !JobSerialized.getResult(job).dryRun) {
-        reloadRecord()
-        onClose()
-      }
+      dispatch(
+        JobActions.showJobMonitor({
+          autoHide: true,
+          errorKeyHeaderName: 'dataImportView:errors.rowNum',
+          job,
+          longRunningMessageKey: `dataImportView:jobs.${JobSerialized.getType(job)}.tooLong`,
+          onComplete: (jobCompleted: Record<string, unknown>) => {
+            setDryRunJob(jobCompleted)
+          },
+        })
+      )
     },
-    [onClose, reloadRecord]
+    [dispatch]
+  )
+
+  const onImportJobStart = useCallback(
+    (job: Record<string, unknown>) => {
+      dispatch(
+        JobActions.showJobMonitor({
+          autoHide: true,
+          errorKeyHeaderName: 'dataImportView:errors.rowNum',
+          job,
+          longRunningMessageKey: `dataImportView:jobs.${JobSerialized.getType(job)}.tooLong`,
+          onComplete: (jobCompleted: Record<string, unknown>) => {
+            if (JobSerialized.isSucceeded(jobCompleted) && !JobSerialized.getResult(jobCompleted).dryRun) {
+              reloadRecord()
+              onClose()
+            }
+          },
+        })
+      )
+    },
+    [dispatch, onClose, reloadRecord]
   )
 
   const { addCount, errorCount, skipCount, updateCount } = getTableImportDryRunResult(dryRunJob)
@@ -148,7 +172,7 @@ const TableImportDialog = (props: TableImportDialogProps) => {
           className="btn-secondary"
           disabled={!file}
           label="surveyForm:tableImportValidate"
-          onUploadComplete={onDryRunComplete}
+          onUploadComplete={onDryRunJobStart}
           startFunction={API.startDataImportFromCsvJob}
           startFunctionParams={{ ...importParams, dryRun: true }}
         />
@@ -159,7 +183,7 @@ const TableImportDialog = (props: TableImportDialogProps) => {
           className="btn-primary"
           disabled={!confirmEnabled}
           label="surveyForm:tableImportConfirm"
-          onUploadComplete={onImportComplete}
+          onUploadComplete={onImportJobStart}
           startFunction={API.startDataImportFromCsvJob}
           startFunctionParams={{ ...importParams, dryRun: false }}
           testId={TestId.surveyForm.tableImportConfirmBtn}

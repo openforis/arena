@@ -66,6 +66,12 @@ export type SampleSurveyOptions = {
   withClusterImage?: boolean
   /** Whether to add the sampling point data category (items with a location); default false. */
   withSamplingPointData?: boolean
+  /** Whether the plot entity is rendered as a table on the cluster page; default false. */
+  plotRenderAsTable?: boolean
+  /** When plotRenderAsTable is true, omit the nested tree entity (simpler table for e2e). */
+  plotTableWithoutTree?: boolean
+  /** Whether the plot entity is an Enumerate table (only with plotRenderAsTable); default false. */
+  enumeratePlot?: boolean
 }
 
 type ExpressionsByName = Record<string, string>
@@ -138,21 +144,30 @@ export const insertSampleSurvey = async (options: SampleSurveyOptions): Promise<
     languages,
     withClusterImage = false,
     withSamplingPointData = false,
+    plotRenderAsTable = false,
+    plotTableWithoutTree = false,
+    enumeratePlot = false,
   } = options
 
   const user = await UserManager.fetchUserByEmail(userEmail)
 
-  const treeBuilder = SB.entity(tree.name, ...createAttributeBuilders(tree.children, withExpressions))
+  let treeBuilder = SB.entity(tree.name, ...createAttributeBuilders(tree.children, withExpressions))
     .label(tree.label)
     .multiple()
     .renderAsTable()
     .layoutSize({ w: 3, h: 6 })
-
-  const plotBuilder = SB.entity(plot.name, ...createAttributeBuilders(plot.children, withExpressions), treeBuilder)
-    .label(plot.label)
-    .multiple()
-    .displayInOwnPage()
-  if (withExpressions) plotBuilder.applyIf(nodeDefExpressions.relevantIf.plot)
+  const plotChildBuilders = [
+    ...createAttributeBuilders(plot.children, withExpressions),
+    ...(plotRenderAsTable && plotTableWithoutTree ? [] : [treeBuilder]),
+  ]
+  let plotBuilder = SB.entity(plot.name, ...plotChildBuilders).label(plot.label).multiple()
+  if (plotRenderAsTable) {
+    plotBuilder = plotBuilder.renderAsTable()
+    if (enumeratePlot) plotBuilder = plotBuilder.prop(NodeDef.propKeys.enumerate, true)
+  } else {
+    plotBuilder = plotBuilder.displayInOwnPage()
+    if (withExpressions) plotBuilder.applyIf(nodeDefExpressions.relevantIf.plot)
+  }
 
   const clusterImageBuilders = withClusterImage
     ? [
@@ -226,15 +241,17 @@ export const insertSampleSurvey = async (options: SampleSurveyOptions): Promise<
             plot.name,
             RB.attribute('plot_id', value(record.plot_id)),
             RB.attribute('plot_text', value(record.plot_text)),
-            ...record.trees.map((treeItem) =>
-              RB.entity(
-                tree.name,
-                RB.attribute('tree_id', value(treeItem.tree_id)),
-                RB.attribute('tree_dec_1', value(treeItem.tree_dec_1)),
-                RB.attribute('tree_dec_2', value(treeItem.tree_dec_2)),
-                RB.attribute('tree_species', taxonValue(treeItem.tree_species))
-              )
-            )
+            ...(plotRenderAsTable && plotTableWithoutTree
+              ? []
+              : record.trees.map((treeItem) =>
+                  RB.entity(
+                    tree.name,
+                    RB.attribute('tree_id', value(treeItem.tree_id)),
+                    RB.attribute('tree_dec_1', value(treeItem.tree_dec_1)),
+                    RB.attribute('tree_dec_2', value(treeItem.tree_dec_2)),
+                    RB.attribute('tree_species', taxonValue(treeItem.tree_species))
+                  )
+                ))
           )
         )
       ).buildAndStore()
