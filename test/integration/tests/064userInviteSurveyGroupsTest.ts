@@ -1,3 +1,5 @@
+import type { ArenaUuid } from '@openforis/arena-core'
+
 import * as AuthGroup from '@core/auth/authGroup'
 import * as Survey from '@core/survey/survey'
 import * as User from '@core/user/user'
@@ -17,10 +19,10 @@ import { getContextUser } from '../config/context'
 const prefix = `invite_groups_${Date.now()}`
 const serverUrl = 'https://arena-test.example.org'
 
-type TestSurvey = { surveyId: number; surveyUuid: string }
+type TestSurvey = { surveyId: number; surveyUuid: ArenaUuid }
 
 const surveyIds: number[] = []
-const userUuids: string[] = []
+const userUuids: ArenaUuid[] = []
 
 let surveyA: TestSurvey
 let surveyB: TestSurvey
@@ -39,10 +41,10 @@ const insertSurvey = async (name: string): Promise<TestSurvey> => {
 }
 
 const insertUser = async (name: string, status: string): Promise<string> => {
-  const userUuid: string = await db.one(
+  const userUuid: ArenaUuid = await db.one(
     `INSERT INTO "user" (name, email, status) VALUES ($1, $2, $3) RETURNING uuid`,
     [name, `${name}@openforis-arena.org`, status],
-    (row: { uuid: string }) => row.uuid
+    (row: { uuid: ArenaUuid }) => row.uuid
   )
   userUuids.push(userUuid)
   return userUuid
@@ -69,11 +71,11 @@ const insertInvitation = ({ userUuid, survey }: any) =>
     User.getUuid(getContextUser()),
   ])
 
-const fetchSurveyGroupUuid = (survey: TestSurvey, groupName: string): Promise<string> =>
+const fetchSurveyGroupUuid = (survey: TestSurvey, groupName: string): Promise<ArenaUuid> =>
   db.one(
     `SELECT uuid FROM auth_group WHERE survey_uuid = $1 AND name = $2`,
     [survey.surveyUuid, groupName],
-    (row: { uuid: string }) => row.uuid
+    (row: { uuid: ArenaUuid }) => row.uuid
   )
 
 // pending user invited to survey A as survey admin
@@ -98,7 +100,7 @@ const inviteToA = ({ user = adminA, email, groupUuid, repeatInvitation = false }
 const fetchResetPasswordUrlInA = ({ user = adminA, userUuid }: any) =>
   UserService.fetchResetPasswordUrl({ user, serverUrl, userUuid, surveyId: surveyA.surveyId })
 
-const fetchUserGroupsInSurvey = (userUuid: string, survey: TestSurvey) =>
+const fetchUserGroupsInSurvey = (userUuid: ArenaUuid, survey: TestSurvey) =>
   db.map(
     `SELECT g.name FROM auth_group_user gu JOIN auth_group g ON g.uuid = gu.group_uuid
     WHERE gu.user_uuid = $1 AND g.survey_uuid = $2`,

@@ -9,8 +9,6 @@ export {
   sourceWithTryCatch,
   tryCatch,
   ifElse,
-  isNa,
-  withDF,
   unlink,
   unlinkWd,
   dirCreate,
@@ -22,7 +20,6 @@ export {
   asLogical,
   asNumeric,
   paste,
-  paste0,
   print,
   q,
 } from './utility'
@@ -31,15 +28,6 @@ export { zipr } from './zip'
 
 export { arenaStartTime, arenaEndTime, arenaInfo } from './arena'
 
-export {
-  arenaGet,
-  arenaGetCSV,
-  arenaGetToFile,
-  arenaPost,
-  arenaDelete,
-  arenaPut,
-  arenaPutFile,
-  arenaWaitForJobToComplete,
-} from './arenaApi'
+export { arenaGet, arenaGetCSV, arenaPut, arenaPutFile, arenaWaitForJobToComplete } from './arenaApi'
 
 export { arenaDfColumnsAsCharacter, arenaDfColumnsAsLogical, arenaDfColumnsAsNumeric } from './arenaUtils'

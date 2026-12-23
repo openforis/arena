@@ -1,9 +1,16 @@
-import type { ArenaRecordNode } from '@openforis/arena-core'
+import type { ArenaRecordNode, ArenaUuid } from '@openforis/arena-core'
 
 import { RecordNodesHierarchy } from '@core/record/_record/recordNodesHierarchy'
 
-const newNode = ({ uuid, parentUuid = undefined, meta = {} }: { uuid: string; parentUuid?: string; meta?: object }) =>
-  ({ uuid, parentUuid, recordUuid: 'record-1', nodeDefUuid: `def-${uuid}`, meta }) as unknown as ArenaRecordNode
+const newNode = ({
+  uuid,
+  parentUuid = undefined,
+  meta = {},
+}: {
+  uuid: ArenaUuid
+  parentUuid?: ArenaUuid
+  meta?: object
+}) => ({ uuid, parentUuid, recordUuid: 'record-1', nodeDefUuid: `def-${uuid}`, meta }) as unknown as ArenaRecordNode
 
 // the meta hierarchy is no longer in the arena-core node meta type: it's only kept for the clients still reading it
 const getMetaHierarchy = (node: ArenaRecordNode): string[] | undefined => (node.meta as { h?: string[] } | undefined)?.h

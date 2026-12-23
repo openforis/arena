@@ -1,3 +1,5 @@
+import type { ArenaUuid } from '@openforis/arena-core'
+
 import * as AuthGroup from '@core/auth/authGroup'
 import * as ProcessUtils from '@core/processUtils'
 import * as User from '@core/user/user'
@@ -11,7 +13,7 @@ type HeaderChip = { key: string; label: string; variant?: 'success' | 'warning' 
 type Params = {
   editUser: any
   newUser: boolean
-  userUuid?: string
+  userUuid?: ArenaUuid
   canUseMap: boolean
   aiFeaturesEnabled: boolean
 }

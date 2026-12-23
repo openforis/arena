@@ -1,3 +1,5 @@
+import type { ArenaUuid } from '@openforis/arena-core'
+
 import { Query, SortCriteria } from '@common/model/query'
 import * as Expression from '@core/expressionParser/expression'
 import * as NodeDef from '@core/survey/nodeDef'
@@ -34,7 +36,7 @@ export const buildQueryCardModel = ({
   lang: string
 }): QueryCardModel => {
   const query: any = entry.query
-  const getLabel = (uuid: string): string => {
+  const getLabel = (uuid: ArenaUuid): string => {
     const nodeDef = Survey.getNodeDefByUuid(uuid)(survey)
     return nodeDef ? NodeDef.getLabel(nodeDef, lang) : uuid
   }

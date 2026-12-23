@@ -1,5 +1,7 @@
 import type { Page } from '@playwright/test'
 
+import type { ArenaUuid } from '@openforis/arena-core'
+
 import { getLocalProvidersKey, type LocalProvider } from '@webapp/ai/engines/localProviders'
 import { INTRO_MODULES } from '@webapp/ai/suggestions/prompts/moduleIntro'
 import type { SuggestionUserState } from '@webapp/ai/suggestions/state/types'
@@ -23,7 +25,11 @@ export const buildSeenIntrosSuggestionState = (): SuggestionUserState => ({
  * already stores one.
  * @param {SuggestionUserState} state - State to seed.
  */
-export const seedSuggestionState = async (page: Page, userUuid: string, state: SuggestionUserState): Promise<void> => {
+export const seedSuggestionState = async (
+  page: Page,
+  userUuid: ArenaUuid,
+  state: SuggestionUserState
+): Promise<void> => {
   await page.addInitScript(
     ({ key, value }) => {
       if (window.localStorage.getItem(key) === null) window.localStorage.setItem(key, value)
@@ -50,7 +56,7 @@ export const waitForSuggestionDetectors = async (page: Page): Promise<void> => {
  * Reads the stored suggestion state of a user in the page.
  * @returns {Promise<SuggestionUserState|null>} The stored state; null while nothing was written.
  */
-export const readSuggestionState = (page: Page, userUuid: string): Promise<SuggestionUserState | null> =>
+export const readSuggestionState = (page: Page, userUuid: ArenaUuid): Promise<SuggestionUserState | null> =>
   page.evaluate((key): SuggestionUserState | null => {
     try {
       return JSON.parse(window.localStorage.getItem(key) ?? 'null')
@@ -63,7 +69,11 @@ export const readSuggestionState = (page: Page, userUuid: string): Promise<Sugge
  * Writes the local providers of a user in the page's storage (the app reads them when it loads).
  * @param {Page} page - The page (on an app URL).
  */
-export const writeLocalProviders = async (page: Page, userUuid: string, providers: LocalProvider[]): Promise<void> => {
+export const writeLocalProviders = async (
+  page: Page,
+  userUuid: ArenaUuid,
+  providers: LocalProvider[]
+): Promise<void> => {
   await page.evaluate(
     ([key, value]) => window.localStorage.setItem(key, value),
     [getLocalProvidersKey(userUuid), JSON.stringify(providers)]
@@ -73,7 +83,11 @@ export const writeLocalProviders = async (page: Page, userUuid: string, provider
 /**
  * Writes the local providers before any page script runs (on every navigation of the page).
  */
-export const seedLocalProviders = async (page: Page, userUuid: string, providers: LocalProvider[]): Promise<void> => {
+export const seedLocalProviders = async (
+  page: Page,
+  userUuid: ArenaUuid,
+  providers: LocalProvider[]
+): Promise<void> => {
   await page.addInitScript(
     ({ key, value }) => {
       try {
@@ -90,5 +104,5 @@ export const seedLocalProviders = async (page: Page, userUuid: string, providers
  * Reads the local providers stored for a user in the page.
  * @returns {Promise<LocalProvider[]>} The stored providers ([] when none).
  */
-export const readLocalProviders = async (page: Page, userUuid: string): Promise<LocalProvider[]> =>
+export const readLocalProviders = async (page: Page, userUuid: ArenaUuid): Promise<LocalProvider[]> =>
   JSON.parse((await page.evaluate((key) => window.localStorage.getItem(key), getLocalProvidersKey(userUuid))) ?? '[]')

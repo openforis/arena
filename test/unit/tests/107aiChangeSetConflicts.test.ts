@@ -1,3 +1,5 @@
+import type { ArenaUuid } from '@openforis/arena-core'
+
 import * as NodeDef from '@core/survey/nodeDef'
 import * as NodeDefExpression from '@core/survey/nodeDefExpression'
 import * as Survey from '@core/survey/survey'
@@ -93,7 +95,7 @@ describe('findConflicts', () => {
   test('nodeDef.update: a rename chain is no conflict (duplicate names are found on the draft at Apply)', () => {
     const parent = getDefByName(survey, 'cluster')
     const other = createProposedNodeDef({ parent, type: 'text', cycles: ['0'], name: 'cluster_remarks' })
-    const rename = (id: string, nodeDefUuid: string, from: string, to: string): ChangeOperation => ({
+    const rename = (id: string, nodeDefUuid: ArenaUuid, from: string, to: string): ChangeOperation => ({
       id,
       type: 'nodeDef.update',
       nodeDefUuid,

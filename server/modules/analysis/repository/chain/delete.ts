@@ -1,3 +1,5 @@
+import type { ArenaUuid } from '@openforis/arena-core'
+
 import type { DbClient } from '@server/db/db'
 import { TableChain } from '../../../../../common/model/db'
 import * as DB from '../../../../db'
@@ -8,7 +10,7 @@ import * as DB from '../../../../db'
  * @param {!object} params - The query parameters.
  * @param {!string} [params.chainUuid] - The chain uuid to delete.
  */
-export const deleteChain = (params: { surveyId: number; chainUuid: string }, client: DbClient = DB.client) => {
+export const deleteChain = (params: { surveyId: number; chainUuid: ArenaUuid }, client: DbClient = DB.client) => {
   const { surveyId, chainUuid } = params
 
   const tableChain = new TableChain(surveyId)

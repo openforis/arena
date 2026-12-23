@@ -2,7 +2,7 @@ import './AttributesSelector.scss'
 
 import classNames from 'classnames'
 
-import { Arrays } from '@openforis/arena-core'
+import { ArenaUuid, Arrays } from '@openforis/arena-core'
 
 import * as NodeDef from '@core/survey/nodeDef'
 import * as Survey from '@core/survey/survey'
@@ -24,7 +24,7 @@ type AttributesSelectorProps = {
   filterTypes?: any[]
   filterChainUuids?: any[]
   includeEntityFrequencySelector?: boolean
-  nodeDefUuidEntity?: string
+  nodeDefUuidEntity?: ArenaUuid
   nodeDefUuidsAttributes?: any[]
   nodeDefUuidsToExclude?: any[]
   onAttributesSelection?: (...args: any[]) => any

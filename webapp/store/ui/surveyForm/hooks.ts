@@ -1,7 +1,7 @@
 import { useSelector } from 'react-redux'
 
 import type { ArenaNodeDefEntity } from '@openforis/arena-core'
-import { Objects, Surveys } from '@openforis/arena-core'
+import { Objects } from '@openforis/arena-core'
 
 import * as Node from '@core/record/node'
 import * as NodeRefData from '@core/record/nodeRefData'
@@ -68,12 +68,6 @@ export const useNotAvailableEntityPageUuids = ({ edit }) =>
     return result.map(NodeDef.getUuid)
   }, Objects.isEqual)
 
-export const useDependentEnumeratedEntityDefs = ({ nodeDef }) =>
-  useSelector((state) => {
-    const survey = SurveyState.getSurvey(state)
-    return Surveys.getDependentEnumeratedEntityDefs({ survey, nodeDef })
-  })
-
 const _getNodeValueString = ({ nodeDef, node, lang }) => {
   if (NodeDef.isCode(nodeDef)) {
     const categoryItem = NodeRefData.getCategoryItem(node)
@@ -114,6 +108,4 @@ export const useNodeKeysLabelValues = (nodeDef, nodeEntities, { includeSummaryAt
         .filter(({ value }) => value !== '')
       return [...keysLabelValues, ...summaryLabelValues].map(({ label, value }) => `${label}: ${value}`).join(', ')
     })
-  })
-
-export const useNodeKeyLabelValues = (nodeDef, nodeEntity) => useNodeKeysLabelValues(nodeDef, [nodeEntity])
+  }, Objects.isEqual)

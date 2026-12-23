@@ -1,3 +1,5 @@
+import type { ArenaUuid } from '@openforis/arena-core'
+
 import { Schemata } from '@common/model/db'
 import * as A from '@core/arena'
 import { transformCallback } from '@server/db'
@@ -69,7 +71,7 @@ export const countItems = (
 export const insertItem = (
   surveyId: number,
   source: ImportReportSource,
-  item: { nodeDefUuid: string; props: object; resolved: boolean },
+  item: { nodeDefUuid: ArenaUuid; props: object; resolved: boolean },
   client: DbClient = db
 ) =>
   client.one(
@@ -90,7 +92,7 @@ export const insertItems = (
   }: {
     surveyId: number
     source: ImportReportSource
-    items?: { nodeDefUuid: string; props: object; resolved: boolean }[]
+    items?: { nodeDefUuid: ArenaUuid; props: object; resolved: boolean }[]
   },
   client: DbClient = db
 ): Promise<unknown> =>

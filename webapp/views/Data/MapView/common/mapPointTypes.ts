@@ -3,7 +3,7 @@ import type L from 'leaflet'
 import type { ReactNode } from 'react'
 import type { AnyProps, ClusterFeature, PointFeature } from 'supercluster'
 
-import type { ArenaAnyNodeDef, ArenaPoint } from '@openforis/arena-core'
+import type { ArenaAnyNodeDef, ArenaPoint, ArenaUuid } from '@openforis/arena-core'
 
 // properties of every map layer point: the key identifies the point in its layer
 export type MapPointProperties = {
@@ -34,10 +34,10 @@ export type ClusterIconCreator = (params: { count: number; size: number; color: 
 export type GeoAttributePointProperties = MapPointProperties & {
   ancestorsKeys: string[]
   center: boolean
-  parentUuid: string
+  parentUuid: ArenaUuid
   point: ArenaPoint
-  recordOwnerUuid: string
-  recordUuid: string
+  recordOwnerUuid: ArenaUuid
+  recordUuid: ArenaUuid
   // GeoJSON value of a geo attribute
   data?: GeoJsonObject
 }
@@ -50,16 +50,16 @@ export type SamplingPointProperties = MapPointProperties & {
   cluster: false
   itemCodes: string[]
   itemLatLongPoint: ArenaPoint
-  itemUuid: string
+  itemUuid: ArenaUuid
   location: string
   locationPoint: ArenaPoint | null
-  recordUuid?: string
+  recordUuid?: ArenaUuid
 }
 
 export type SamplingPointFeature = MapPointFeature<SamplingPointProperties>
 
 // opens the record editor at the record (and entity) of a point; null closes it
-export type RecordEditClickHandler = (params: { recordUuid: string; parentUuid?: string } | null) => void
+export type RecordEditClickHandler = (params: { recordUuid: ArenaUuid; parentUuid?: ArenaUuid } | null) => void
 
 // marker of a point: a circle marker, or the GeoJSON layer of a geo attribute value
 export type MapPointMarker = L.CircleMarker | L.GeoJSON
@@ -69,8 +69,8 @@ export type SetMarkerByKey = (params: { key: string; marker: MapPointMarker | nu
 
 // creates a record from a sampling point data item; the callback receives the new record
 export type CreateRecordFromSamplingPointDataItem = (params: {
-  itemUuid: string
-  callback?: (params: { recordUuid: string }) => void
+  itemUuid: ArenaUuid
+  callback?: (params: { recordUuid: ArenaUuid }) => void
 }) => Promise<void>
 
 // called with the points of a geo attribute layer on every data fetch, before filtering

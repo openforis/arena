@@ -1,6 +1,8 @@
 /**
  * "Clear conversations": every conversation of the user in this browser, whatever the area and the survey.
  */
+import type { ArenaUuid } from '@openforis/arena-core'
+
 import type { SuggestionStore } from '@webapp/ai/suggestions/suggestionStore'
 
 import type { ConversationStore } from './conversationStore'
@@ -21,7 +23,7 @@ export const clearUserConversations = async ({
   conversationStore: Pick<ConversationStore, 'clearUser'>
   openConversations: Pick<OpenConversations, 'clear'>
   suggestions?: Pick<SuggestionStore, 'clearUser'>
-  userUuid: string
+  userUuid: ArenaUuid
 }): Promise<void> => {
   // first: an id left behind would point to a deleted conversation (dropped on load anyway)
   openConversations.clear(userUuid)

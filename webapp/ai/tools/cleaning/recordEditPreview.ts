@@ -1,3 +1,5 @@
+import type { ArenaUuid } from '@openforis/arena-core'
+
 import * as A from '@core/arena'
 import * as Node from '@core/record/node'
 import * as NodeRefData from '@core/record/nodeRefData'
@@ -44,7 +46,7 @@ const countNewErrors = ({
 }: {
   validationBefore: any
   validationAfter: any
-  editedUuids: Set<string>
+  editedUuids: Set<ArenaUuid>
 }): number => {
   let count = 0
   for (const [field, fieldValidation] of Object.entries(Validation.getFieldValidations(validationAfter))) {
@@ -105,7 +107,7 @@ export const computeRecordEditPreview = async ({
 
   const validationBefore = Validation.getValidation(record)
   const validationAfter = Validation.getValidation(recordAfter)
-  const previewByNodeUuid: Record<string, { badge: RecordEditBadge; messages: string[] }> = {}
+  const previewByNodeUuid: Record<ArenaUuid, { badge: RecordEditBadge; messages: string[] }> = {}
   for (const { node } of edits) {
     const before = RecordValidation.getNodeValidation(node)(validationBefore)
     const after = RecordValidation.getNodeValidation(node)(validationAfter)

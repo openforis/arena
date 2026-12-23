@@ -1,4 +1,4 @@
-import type { ArenaJobContext } from '@openforis/arena-core'
+import type { ArenaJobContext, ArenaUuid } from '@openforis/arena-core'
 
 /**
  * Context of the survey compare and survey compare apply jobs.
@@ -9,7 +9,7 @@ export interface SurveyCompareJobContext extends ArenaJobContext {
   sourceFileId?: string
   sourceSurveyId?: number
   // node defs matched by the user (target uuid by source uuid)
-  manualMatches?: { [sourceUuid: string]: string }
+  manualMatches?: { [sourceUuid: ArenaUuid]: string }
   resultFileId?: string
   // apply job: ids of the changes to apply, applied and skipped
   selectedIds?: string[]

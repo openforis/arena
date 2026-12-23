@@ -2,6 +2,8 @@ import './DimensionsSelector.scss'
 
 import { useCallback, useMemo } from 'react'
 
+import type { ArenaUuid } from '@openforis/arena-core'
+
 import * as NodeDef from '@core/survey/nodeDef'
 import * as Survey from '@core/survey/survey'
 import { Dropdown } from '@webapp/components/form'
@@ -9,8 +11,8 @@ import * as NodeDefUIProps from '@webapp/components/survey/SurveyForm/nodeDefs/n
 import { useSurvey, useSurveyCycleKey, useSurveyPreferredLang } from '@webapp/store/survey'
 
 type DimensionsSelectorProps = {
-  chainUuid: string
-  entityDefUuid?: string
+  chainUuid: ArenaUuid
+  entityDefUuid?: ArenaUuid
   disabled?: boolean
   labelType?: NodeDef.NodeDefLabelType
   onDimensionsChange: (...args: any[]) => any

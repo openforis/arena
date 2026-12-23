@@ -1,6 +1,6 @@
 import { Fragment } from 'react'
 
-import type { ArenaAnyNodeDef } from '@openforis/arena-core'
+import type { ArenaAnyNodeDef, ArenaUuid } from '@openforis/arena-core'
 
 import { ColumnNodeDef } from '@common/model/db'
 import { Query, Sort, SortCriteria } from '@common/model/query'
@@ -49,7 +49,7 @@ type ColumnHeaderProps = {
   onChangeQuery: (...args: any[]) => any
   percentageVisible?: boolean
   query: Query.QueryItem
-  sortableVariablesByUuid: Record<string, any>
+  sortableVariablesByUuid: Record<ArenaUuid, any>
 }
 
 const ColumnHeader = (props: ColumnHeaderProps) => {

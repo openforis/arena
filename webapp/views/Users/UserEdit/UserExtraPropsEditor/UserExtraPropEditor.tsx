@@ -1,6 +1,6 @@
 import { useCallback, useEffect, useMemo, useState } from 'react'
 
-import type { ArenaValidation } from '@openforis/arena-core'
+import type { ArenaUuid, ArenaValidation } from '@openforis/arena-core'
 
 import * as StringUtils from '@core/stringUtils'
 import * as Validation from '@core/validation/validation'
@@ -10,7 +10,7 @@ import { useConfirmAsync } from '@webapp/components/hooks'
 import { ItemEditButtonBar } from '@webapp/components/ItemEditButtonBar'
 
 export type UserExtraPropItem = {
-  uuid: string
+  uuid: ArenaUuid
   name: string
   value: string
   newItem?: boolean
@@ -47,7 +47,7 @@ type UserExtraPropEditorProps = {
   onEditChange: (...args: any[]) => any
   onSave: (...args: any[]) => any
   readOnly?: boolean
-  uuid?: string
+  uuid?: ArenaUuid
   value?: string
 }
 

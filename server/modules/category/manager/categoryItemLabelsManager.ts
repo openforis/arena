@@ -2,7 +2,7 @@
  * Category item labels for the assistant (suggestion 6): missing-label counts and pages, and the atomic labels
  * update. Every request error is a 400 `appErrors:categoryItemLabelsInvalid` with the reason.
  */
-import type { ArenaCategory, ArenaUser } from '@openforis/arena-core'
+import type { ArenaCategory, ArenaUser, ArenaUuid } from '@openforis/arena-core'
 
 import * as ActivityLog from '@common/activityLog/activityLog'
 import {
@@ -110,7 +110,7 @@ export const fetchItemsMissingLabels = async (
   const size = parseLimit(limit)
   const langs = await fetchSurveyLanguages(surveyId, client)
   requireValid(typeof lang === 'string' && langs.includes(lang), 'lang')
-  const uuid = categoryUuid as string
+  const uuid = categoryUuid as ArenaUuid
   requireValid(await CategoryItemLabelsRepository.categoryExists({ surveyId, categoryUuid: uuid }, client), 'category')
   // one more item tells whether a next page exists
   const { total, items } = await CategoryItemLabelsRepository.fetchItemsMissingLabels(
@@ -138,7 +138,7 @@ const parseUpdate = (raw: unknown, langs: string[]): CategoryItemLabelUpdate => 
   )
   requireValid(expectedText === undefined || expectedText === null || typeof expectedText === 'string', 'expectedText')
   return {
-    itemUuid: (itemUuid as string).toLowerCase(),
+    itemUuid: (itemUuid as ArenaUuid).toLowerCase(),
     lang: lang as string,
     text: text as string,
     expectedText: (expectedText as string | null | undefined) ?? null,
@@ -223,8 +223,8 @@ const writeUpdates = async (
   const applied: CategoryItemLabelsUpdateAnswer['applied'] = []
   const conflicts: CategoryItemLabelConflict[] = []
   const activities: ActivityLog.ActivityLog[] = []
-  const categoryUuids = new Set<string>()
-  const labelsByItemUuid = new Map<string, Record<string, string>>()
+  const categoryUuids = new Set<ArenaUuid>()
+  const labelsByItemUuid = new Map<ArenaUuid, Record<string, string>>()
   for (const update of updates) {
     const row = rowsByUuid.get(update.itemUuid)
     const conflict = getConflict(update, row)

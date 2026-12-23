@@ -1,3 +1,5 @@
+import type { ArenaUuid } from '@openforis/arena-core'
+
 import type { RunAssistantTurnParams } from '@webapp/ai/agent/runAssistantTurn'
 import type { ChangeSet } from '@webapp/ai/changeSets/types'
 import { createConversation } from '@webapp/ai/conversations/conversationModel'
@@ -63,14 +65,14 @@ const createFakeStore = (initial: Conversation[]) => {
     persistent: true,
     list: jest.fn(async () => [...data.values()]),
     // like the real store: a conversation of another user is neither read nor removed
-    get: jest.fn(async (id: string, userUuid: string) => {
+    get: jest.fn(async (id: string, userUuid: ArenaUuid) => {
       const found = data.get(id)
       return found?.userUuid === userUuid ? found : null
     }),
     save: jest.fn(async (conversation: Conversation) => {
       data.set(conversation.id, conversation)
     }),
-    remove: jest.fn(async (id: string, userUuid: string) => {
+    remove: jest.fn(async (id: string, userUuid: ArenaUuid) => {
       if (data.get(id)?.userUuid === userUuid) data.delete(id)
     }),
     clearUser: jest.fn(async () => data.clear()),
@@ -598,7 +600,7 @@ describe('assistant conversation controller (403)', () => {
       // back to design while the turn still runs: the read of the stored snapshot is slow
       const gate = deferred<void>()
       const realGet = store.get.getMockImplementation()!
-      store.get.mockImplementationOnce(async (cid: string, userUuid: string) => {
+      store.get.mockImplementationOnce(async (cid: string, userUuid: ArenaUuid) => {
         const value = await realGet(cid, userUuid)
         await gate.promise
         return value

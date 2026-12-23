@@ -1,7 +1,7 @@
 /**
  * Change sets: what the Design assistant proposes. Built and validated in the browser, applied only by the user.
  */
-import type { ArenaNodeDef, ArenaNodeDefExpression, NodeDefType } from '@openforis/arena-core'
+import type { ArenaNodeDef, ArenaNodeDefExpression, ArenaUuid, NodeDefType } from '@openforis/arena-core'
 
 import type { CategoryItemLabelSetOperation } from './categoryItemLabels/types'
 import type { RecordAttributeUpdateOperation } from './recordEdits/types'
@@ -42,13 +42,13 @@ export type NodeDefCreateOperation = {
   id: string
   type: 'nodeDef.create'
   nodeDef: ArenaNodeDef<NodeDefType>
-  parentUuid: string
+  parentUuid: ArenaUuid
 }
 
 export type NodeDefUpdateOperation = {
   id: string
   type: 'nodeDef.update'
-  nodeDefUuid: string
+  nodeDefUuid: ArenaUuid
   prop: NodeDefUpdateProp
   from: string | boolean | null
   to: string | boolean
@@ -57,7 +57,7 @@ export type NodeDefUpdateOperation = {
 export type LabelSetOperation = {
   id: string
   type: 'label.set'
-  nodeDefUuid: string
+  nodeDefUuid: ArenaUuid
   kind: LabelKind
   lang: string
   from: string | null
@@ -67,7 +67,7 @@ export type LabelSetOperation = {
 export type ExpressionSetOperation = {
   id: string
   type: 'expression.set'
-  nodeDefUuid: string
+  nodeDefUuid: ArenaUuid
   prop: NodeDefExpressionProp
   from: ArenaNodeDefExpression[]
   to: ArenaNodeDefExpression[]

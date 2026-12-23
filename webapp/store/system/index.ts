@@ -4,11 +4,8 @@ export { default as SystemReducer } from './reducer'
 
 // info
 export {
-  useSystemAppInfo,
-  useSystemConfig,
   useSystemConfigActivityLogDisabled,
   useSystemConfigAiFeaturesEnabled,
-  useSystemConfigFileUploadLimit,
   useSystemConfigFileUploadLimitMB,
   useSystemConfigExperimentalFeatures,
 } from './info'

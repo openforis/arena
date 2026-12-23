@@ -1,3 +1,5 @@
+import type { ArenaUuid } from '@openforis/arena-core'
+
 import { ENV } from '@core/processUtils'
 import SystemError from '@core/systemError'
 import * as Request from '@server/utils/request'
@@ -46,7 +48,7 @@ export const createProviderRateLimit = ({
    * Creates the function that counts a call of the user as finished; it counts it once, however often it is called.
    * @param {string} userUuid - User.
    */
-  const createRelease = (userUuid: string): (() => void) => {
+  const createRelease = (userUuid: ArenaUuid): (() => void) => {
     let released = false
     return () => {
       if (released) return

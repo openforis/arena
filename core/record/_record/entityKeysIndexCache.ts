@@ -1,4 +1,4 @@
-import type { ArenaNodeDef, ArenaRecordNode } from '@openforis/arena-core'
+import type { ArenaNodeDef, ArenaRecordNode, ArenaUuid } from '@openforis/arena-core'
 
 import * as NodeDef from '@core/survey/nodeDef'
 import * as Node from '../node'
@@ -6,18 +6,18 @@ import { NodeValues } from '../nodeValues'
 
 type KeyDef = ArenaNodeDef<any>
 
-type KeyAttributeGetter = (entity: ArenaRecordNode, keyDefUuid: string) => ArenaRecordNode | undefined
+type KeyAttributeGetter = (entity: ArenaRecordNode, keyDefUuid: ArenaUuid) => ArenaRecordNode | undefined
 
 type Entry = {
   keyDefs: KeyDef[]
   siblingsCount: number
-  entityUuidsByKey: Map<string, string[]>
+  entityUuidsByKey: Map<string, ArenaUuid[]>
   usable: boolean
 }
 
 type CompositeKey = { supported: boolean; key: string | null }
 
-const toEntryKey = ({ parentNode, childDefUuid }: { parentNode: ArenaRecordNode; childDefUuid: string }): string =>
+const toEntryKey = ({ parentNode, childDefUuid }: { parentNode: ArenaRecordNode; childDefUuid: ArenaUuid }): string =>
   `${Node.getUuid(parentNode)}|${childDefUuid}`
 
 // key values are compared with record context (see RecordReader.findChildByKeyValues)
@@ -98,12 +98,12 @@ export class EntityKeysIndexCache {
     keyValuesByDefUuid,
   }: {
     parentNode: ArenaRecordNode
-    childDefUuid: string
+    childDefUuid: ArenaUuid
     keyDefs: KeyDef[]
     siblings: ArenaRecordNode[]
     getKeyAttribute: KeyAttributeGetter
-    keyValuesByDefUuid: Record<string, any>
-  }): string[] | null {
+    keyValuesByDefUuid: Record<ArenaUuid, any>
+  }): ArenaUuid[] | null {
     const { key: searchKey } = getCompositeKey({
       keyDefs,
       getKeyValue: (keyDef) => keyValuesByDefUuid[NodeDef.getUuid(keyDef)],
@@ -175,7 +175,7 @@ export class EntityKeysIndexCache {
     return entry
   }
 
-  private addToIndex({ entry, key, entityUuid }: { entry: Entry; key: string; entityUuid: string }): void {
+  private addToIndex({ entry, key, entityUuid }: { entry: Entry; key: string; entityUuid: ArenaUuid }): void {
     const entityUuids = entry.entityUuidsByKey.get(key)
     if (entityUuids) {
       entityUuids.push(entityUuid)

@@ -5,6 +5,8 @@
  * provider test, a language change): a change is always made on the latest stored value, inside a transaction that
  * holds the user row.
  */
+import type { ArenaUuid } from '@openforis/arena-core'
+
 import { db } from '@server/db/db'
 
 export type StoredAiPrefs = Record<string, any>
@@ -26,7 +28,7 @@ export type AiPrefsUpdate = (
  * @returns {Promise<object|null>} The AI prefs, or null when the user has none.
  */
 export const readAiPrefs = (
-  { userUuid, forUpdate = false }: { userUuid: string; forUpdate?: boolean },
+  { userUuid, forUpdate = false }: { userUuid: ArenaUuid; forUpdate?: boolean },
   client: Queryable = db
 ): Promise<StoredAiPrefs | null> =>
   client.oneOrNone(
@@ -39,7 +41,7 @@ export const readAiPrefs = (
  * Reads the stored AI prefs of every user that has some.
  * @returns {Promise<Array<{userUuid: string, aiPrefs: object}>>} The AI prefs and their user.
  */
-export const readAllAiPrefs = (client: Queryable = db): Promise<{ userUuid: string; aiPrefs: StoredAiPrefs }[]> =>
+export const readAllAiPrefs = (client: Queryable = db): Promise<{ userUuid: ArenaUuid; aiPrefs: StoredAiPrefs }[]> =>
   client.manyOrNone(`SELECT uuid AS "userUuid", prefs -> 'ai' AS "aiPrefs" FROM "user" WHERE prefs -> 'ai' IS NOT NULL`)
 
 /**
@@ -48,7 +50,7 @@ export const readAllAiPrefs = (client: Queryable = db): Promise<{ userUuid: stri
  * @param {object} params.aiPrefs - AI prefs to store.
  */
 export const writeAiPrefs = async (
-  { userUuid, aiPrefs }: { userUuid: string; aiPrefs: StoredAiPrefs },
+  { userUuid, aiPrefs }: { userUuid: ArenaUuid; aiPrefs: StoredAiPrefs },
   client: Queryable = db
 ): Promise<void> => {
   await client.none(
@@ -68,7 +70,7 @@ export const writeAiPrefs = async (
  * @returns {Promise<string[]>} The envelopes found in the record of another user.
  */
 export const findEnvelopesOfOtherUsers = async (
-  { userUuid, envelopes }: { userUuid: string; envelopes: string[] },
+  { userUuid, envelopes }: { userUuid: ArenaUuid; envelopes: string[] },
   client: Queryable = db
 ): Promise<string[]> => {
   if (envelopes.length === 0) return []
@@ -94,7 +96,7 @@ export const findEnvelopesOfOtherUsers = async (
  * @returns {Promise<object|null>} The AI prefs as stored after the update (null when the user has none).
  */
 export const updateAiPrefs = (
-  { userUuid, update }: { userUuid: string; update: AiPrefsUpdate },
+  { userUuid, update }: { userUuid: ArenaUuid; update: AiPrefsUpdate },
   client: Pick<typeof db, 'tx'> = db
 ): Promise<StoredAiPrefs | null> =>
   client.tx(async (tx) => {

@@ -1,3 +1,5 @@
+import type { ArenaUuid } from '@openforis/arena-core'
+
 import {
   checkMetaItemNameNotDuplicate,
   isMetaItemNameDuplicate,
@@ -6,7 +8,7 @@ import {
 import { StatusCodes } from '@core/systemError'
 import * as Validation from '@core/validation/validation'
 
-type Item = { uuid: string; name: string }
+type Item = { uuid: ArenaUuid; name: string }
 
 const items: Item[] = [
   { uuid: '1', name: 'tree_species' },
@@ -32,7 +34,7 @@ describe('metaItemNameValidator', () => {
   })
 
   describe('checkMetaItemNameNotDuplicate', () => {
-    const check = (name: string, uuid: string) =>
+    const check = (name: string, uuid: ArenaUuid) =>
       checkMetaItemNameNotDuplicate({ items, getName, name, uuid, errorKey: duplicateErrorKey })
 
     it('throws a bad request error with the given key and the name as param when the name is used', () => {

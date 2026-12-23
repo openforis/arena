@@ -1,4 +1,3 @@
-export { __ } from './__'
 export { add } from './add'
 export { all } from './all'
 export { always } from './always'

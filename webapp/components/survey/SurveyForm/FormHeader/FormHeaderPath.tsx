@@ -2,6 +2,8 @@ import React, { useCallback, useLayoutEffect, useRef, useState } from 'react'
 import type { ThunkDispatch, UnknownAction } from '@reduxjs/toolkit'
 import { useDispatch } from 'react-redux'
 
+import type { ArenaUuid } from '@openforis/arena-core'
+
 import * as Survey from '@core/survey/survey'
 import { AppIcon } from '@webapp/components/AppIcon'
 import { useNotifyInfo } from '@webapp/components/hooks'
@@ -133,7 +135,7 @@ export const FormHeaderPath = ({ entry, nodeDefPageName }: Props) => {
     setMenuAnchorEl(null)
   }
 
-  const handleNavigateToCrumb = (nodeDefUuid: string) => {
+  const handleNavigateToCrumb = (nodeDefUuid: ArenaUuid) => {
     const nodeDef = Survey.getNodeDefByUuid(nodeDefUuid)(survey)
     if (nodeDef) {
       dispatch(SurveyFormActions.setFormActivePage({ nodeDef }))

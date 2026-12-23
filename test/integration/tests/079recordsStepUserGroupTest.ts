@@ -1,3 +1,5 @@
+import type { ArenaUuid } from '@openforis/arena-core'
+
 import * as Record from '@core/record/record'
 import * as Survey from '@core/survey/survey'
 import * as RecordManager from '@server/modules/record/manager/recordManager'
@@ -15,7 +17,7 @@ import {
 
 describe('Records step update: user group filters', () => {
   let survey: any = null
-  let recordUuidsByClusterNo: { [clusterNo: number]: string } = {}
+  let recordUuidsByClusterNo: { [clusterNo: number]: ArenaUuid } = {}
   let userGroupServicePrev: any = null
 
   beforeAll(async () => {

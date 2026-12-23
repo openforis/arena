@@ -1,4 +1,4 @@
-import { type ArenaUser, JobStatus, UUIDs } from '@openforis/arena-core'
+import { type ArenaUser, ArenaUuid, JobStatus, UUIDs } from '@openforis/arena-core'
 import { JobRepository, type JobRow, WebSocketServer } from '@openforis/arena-server'
 
 import Job from '../../../server/job/job'
@@ -8,7 +8,7 @@ import { jobStatus } from '../../../server/job/jobUtils'
 // the queue internals read by the tests (private in JobQueue)
 type JobQueueInternals = {
   _startNextJobChain: Promise<void> | null
-  _jobUuidsByUserUuid: Record<string, Set<string>>
+  _jobUuidsByUserUuid: Record<ArenaUuid, Set<ArenaUuid>>
   _queue: JobInfo[]
 }
 
@@ -230,7 +230,7 @@ describe('JobQueue test', () => {
     )
 
     class NoOpExecuteJobQueue extends JobQueue {
-      executedUuids: string[]
+      executedUuids: ArenaUuid[]
 
       constructor() {
         super()
@@ -273,7 +273,7 @@ describe('JobQueue test', () => {
     // its DB row still says 'running'. A same-dyno successor job for the same survey
     // must not be failed for a conflict that already resolved on this exact dyno.
     class NoOpExecuteJobQueue extends JobQueue {
-      executedUuids: string[]
+      executedUuids: ArenaUuid[]
 
       constructor() {
         super()

@@ -1,5 +1,6 @@
 import * as fsp from 'node:fs/promises'
 
+import type { ArenaUuid } from '@openforis/arena-core'
 import { ArenaServer } from '@openforis/arena-server'
 
 import * as AuthGroup from '@core/auth/authGroup'
@@ -21,7 +22,7 @@ import * as SB from '../../utils/surveyBuilder'
 import { getContextUser } from '../config/context'
 
 let survey: any
-let recordUuid: string
+let recordUuid: ArenaUuid
 let surveyManagerGroup: any
 const createdSurveyIds: number[] = []
 

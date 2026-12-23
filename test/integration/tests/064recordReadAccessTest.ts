@@ -1,4 +1,4 @@
-import { ServiceRegistry } from '@openforis/arena-core'
+import { ArenaUuid, ServiceRegistry } from '@openforis/arena-core'
 import { ServerServiceType } from '@openforis/arena-server'
 
 import { Query } from '@common/model/query'
@@ -40,9 +40,9 @@ const userGroupServiceTest = {
 let survey: any = null
 let surveyId: number
 let userGroupServicePrev: any = null
-let otherUserUuid: string
-let ownRecordUuid: string
-let notOwnedRecordUuid: string
+let otherUserUuid: ArenaUuid
+let ownRecordUuid: ArenaUuid
+let notOwnedRecordUuid: ArenaUuid
 
 const getAdmin = () => getContextUser()
 
@@ -65,7 +65,7 @@ const fetchReportRecordUuids = async ({ user, query = null }: { user: any; query
   return new Set(list.map((item: any) => item.recordUuid))
 }
 
-const runOwnerMiddleware = async ({ user, recordUuid }: { user: any; recordUuid: string }) => {
+const runOwnerMiddleware = async ({ user, recordUuid }: { user: any; recordUuid: ArenaUuid }) => {
   const req: any = { params: { surveyId, recordUuid }, query: {}, body: {}, user }
   const res: any = {
     statusCode: StatusCodes.OK,
@@ -129,7 +129,7 @@ describe('Record read access', () => {
     otherUserUuid = await db.one(
       `INSERT INTO "user" (name, email, status) VALUES ($1, $2, $3) RETURNING uuid`,
       ['record_read_access_test', 'record_read_access_test@openforis-arena.org', User.userStatus.ACCEPTED],
-      (row: { uuid: string }) => row.uuid
+      (row: { uuid: ArenaUuid }) => row.uuid
     )
     await RecordRepository.updateRecordOwner({ surveyId, recordUuid: notOwnedRecordUuid, ownerUuid: otherUserUuid })
   })
@@ -200,7 +200,7 @@ describe('Record read access', () => {
     const groupUuid = await db.one(
       `INSERT INTO user_group (survey_uuid, props) VALUES ($1, $2::jsonb) RETURNING uuid`,
       [Survey.getUuid(survey), { name: 'team_a', qualifiers: [{ name: 'team', value: 'team_a' }] }],
-      (row: { uuid: string }) => row.uuid
+      (row: { uuid: ArenaUuid }) => row.uuid
     )
     await db.none(`INSERT INTO user_group_user (user_uuid, group_uuid) VALUES ($1, $2)`, [
       User.getUuid(getAdmin()),

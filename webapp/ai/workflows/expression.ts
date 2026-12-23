@@ -3,11 +3,13 @@
  */
 import type { LanguageModel } from 'ai'
 
+import type { ArenaUuid } from '@openforis/arena-core'
+
 import { type AiExpressionResult, buildExplainExpressionRequest, generateExpression } from '@common/ai/tasks/expression'
 import { resolveModel } from '@webapp/ai/engines/resolveModel'
 import { createGatewayTextGenerator, streamTextChunks } from '../runtime/textGenerators'
 
-type ExpressionContext = { survey: any; surveyId: number; nodeDefUuid: string; model?: LanguageModel }
+type ExpressionContext = { survey: any; surveyId: number; nodeDefUuid: ArenaUuid; model?: LanguageModel }
 
 /**
  * Generates an expression from a plain-language description.

@@ -5,6 +5,8 @@
  */
 import { useEffect } from 'react'
 
+import type { ArenaUuid } from '@openforis/arena-core'
+
 import * as User from '@core/user/user'
 import { acceptSuggestion, takeRequestForScope } from '@webapp/ai/suggestions/suggestionActions'
 import { useSurveyCycleKey, useSurveyId } from '@webapp/store/survey'
@@ -25,7 +27,7 @@ import { canDoIt } from './suggestionsModel'
 export const usePendingSuggestionRequest = ({ api, area }: { api: AssistantConversationApi; area: AssistantArea }) => {
   const { pendingRequest } = useAssistantPanel()
   const user = useUser()
-  const userUuid: string | null = user ? User.getUuid(user) : null
+  const userUuid: ArenaUuid | null = user ? User.getUuid(user) : null
   const surveyId: number | null = useSurveyId() ?? null
   const cycle: string | null = useSurveyCycleKey() ?? null
   const { ready, busy, applying, send } = api

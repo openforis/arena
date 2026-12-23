@@ -2,6 +2,8 @@ import './NodeDefsTranslationModal.scss'
 
 import { useCallback, useState } from 'react'
 
+import type { ArenaUuid } from '@openforis/arena-core'
+
 import { Button, ButtonIconEdit } from '@webapp/components/buttons'
 import Checkbox from '@webapp/components/form/Checkbox'
 import { RadioButton } from '@webapp/components/form/RadioButton'
@@ -28,7 +30,7 @@ type CellSelection = {
 }
 
 type TranslationItem = {
-  nodeDefUuid: string
+  nodeDefUuid: ArenaUuid
   path: string
   defaultLangLabel: string
   defaultLangDescription: string
@@ -208,7 +210,7 @@ const DefaultLangCell = ({ ariaLabel, value = '', onChange }: DefaultLangCellPro
   return <SimpleTextInput value={value} onChange={onChange} autoFocus inputAttributes={{ 'aria-label': ariaLabel }} />
 }
 
-type AppliedItem = { nodeDefUuid: string; props: { labels: Record<string, string> } }
+type AppliedItem = { nodeDefUuid: ArenaUuid; props: { labels: Record<string, string> } }
 
 type NodeDefsTranslationModalProps = {
   result: JobResult
@@ -255,12 +257,15 @@ const NodeDefsTranslationModal = ({
     return state
   })
 
-  const updateDefaultLangValue = useCallback((nodeDefUuid: string, field: 'label' | 'description', value: string) => {
-    setDefaultLangValues((prev) => ({ ...prev, [nodeDefUuid]: { ...prev[nodeDefUuid], [field]: value } }))
-  }, [])
+  const updateDefaultLangValue = useCallback(
+    (nodeDefUuid: ArenaUuid, field: 'label' | 'description', value: string) => {
+      setDefaultLangValues((prev) => ({ ...prev, [nodeDefUuid]: { ...prev[nodeDefUuid], [field]: value } }))
+    },
+    []
+  )
 
   const updateSelection = useCallback(
-    (nodeDefUuid: string, field: 'labels' | 'descs', lang: string, newSelection: CellSelection) => {
+    (nodeDefUuid: ArenaUuid, field: 'labels' | 'descs', lang: string, newSelection: CellSelection) => {
       setSelections((prev) => ({
         ...prev,
         [nodeDefUuid]: {

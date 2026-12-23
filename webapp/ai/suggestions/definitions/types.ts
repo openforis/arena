@@ -2,6 +2,8 @@
  * How a suggestion is shown (card) and what Do it sends (prompt), both built from its visible targets only. The chat
  * shows the request text instead of the prompt: the card's key with `card` replaced by `request`, same params.
  */
+import type { ArenaUuid } from '@openforis/arena-core'
+
 import type { SuggestionStore } from '../suggestionStore'
 import type { AssistantSuggestion, SuggestionKind } from '../types'
 
@@ -25,7 +27,7 @@ export type SuggestionDefinition = {
   // the kind has no change-set card: a completed answer settles it (default: it needs a card)
   settlesWithoutCard?: boolean
   // after Do it or Dismiss, with the targets handled (the module introduction records the module as seen)
-  onHandled?: (params: { userUuid: string; targetKeys: string[]; store: SuggestionStore }) => void
+  onHandled?: (params: { userUuid: ArenaUuid; targetKeys: string[]; store: SuggestionStore }) => void
 }
 
 // complete: every kind has its card

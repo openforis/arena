@@ -2,6 +2,8 @@
  * Scripted turns of the mock provider (and of the stub local server) for the Cleaning area,
  * used by test/e2e/specs/aiCleaning.spec.ts.
  */
+import type { ArenaUuid } from '@openforis/arena-core'
+
 import { assistantMarkers } from '@common/ai/prompts/assistantMarkers'
 import { parseRowContext } from '@common/ai/prompts/cleaningRowContext'
 
@@ -22,7 +24,7 @@ export const proposeRowFixInput = ({
   lastUserMessage,
 }: CleaningMockInputParams): {
   summary: string
-  edits: { recordUuid: string; nodeUuid: string; value: string }[]
+  edits: { recordUuid: ArenaUuid; nodeUuid: ArenaUuid; value: string }[]
 } => {
   const context = parseRowContext(lastUserMessage ?? '')
   return {

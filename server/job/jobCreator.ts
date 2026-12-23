@@ -1,3 +1,5 @@
+import type { ArenaUuid } from '@openforis/arena-core'
+
 import type Job from './job'
 
 type JobClass = new (params: Record<string, any>) => Job
@@ -81,13 +83,13 @@ export const loadJobClass = async (jobType: string): Promise<JobClass> => {
 export const createJob = async (
   jobType: string,
   params: Record<string, any>,
-  jobUuid?: string | null
+  jobUuid?: ArenaUuid | null
 ): Promise<Job> => {
   const JobClass = await loadJobClass(jobType)
   const job = new JobClass(params)
   if (jobUuid) {
     // the job is tracked with the uuid assigned when it was enqueued
-    ;(job as { uuid: string }).uuid = jobUuid
+    ;(job as { uuid: ArenaUuid }).uuid = jobUuid
     job.initLogger()
   }
   return job

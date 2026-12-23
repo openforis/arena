@@ -1,3 +1,5 @@
+import type { ArenaUuid } from '@openforis/arena-core'
+
 import * as Node from '@core/record/node'
 import * as Record from '@core/record/record'
 import * as NodeDef from '@core/survey/nodeDef'
@@ -65,7 +67,7 @@ const fetchCodeItemUuidByCode = async ({
   code,
 }: {
   survey: any
-  nodeDefUuid: string
+  nodeDefUuid: ArenaUuid
   code: string
 }) => {
   const nodeDef = Survey.getNodeDefByUuid(nodeDefUuid)(survey)
@@ -234,7 +236,7 @@ describe('ODK import pipeline - real form + real submissions (onaio/onadata)', (
 
     const noResponseRecordUuid = allRecordsSummary
       .map((summary: any) => Record.getUuid(summary))
-      .find((uuid: string) => uuid !== submission1Uuid && uuid !== submission3Uuid)
+      .find((uuid: ArenaUuid) => uuid !== submission1Uuid && uuid !== submission3Uuid)
     expect(noResponseRecordUuid).toBeTruthy()
 
     const record = await RecordManager.fetchRecordAndNodesByUuid({

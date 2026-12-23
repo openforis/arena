@@ -1,5 +1,7 @@
 import { useEffect, useMemo, useState } from 'react'
 
+import type { ArenaUuid } from '@openforis/arena-core'
+
 import * as User from '@core/user/user'
 import { Dropdown } from '@webapp/components/form'
 import * as API from '@webapp/service/api'
@@ -8,7 +10,7 @@ import { useI18n } from '@webapp/store/system'
 import { useUserIsSystemAdmin } from '@webapp/store/user'
 
 type RecordOwnerDropdownProps = {
-  selectedUuid?: string
+  selectedUuid?: ArenaUuid
   onChange: (...args: any[]) => any
 }
 

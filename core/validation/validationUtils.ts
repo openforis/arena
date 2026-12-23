@@ -1,6 +1,7 @@
 import {
   ArenaI18n,
   type ArenaSurvey,
+  ArenaUuid,
   type ArenaValidation,
   type ArenaValidationResult,
   ValidationSeverity,
@@ -40,7 +41,7 @@ const getValidationCountErrorText =
   ({ survey, i18n, lang }: MessageParams) =>
   (validationResult: ArenaValidationResult): string => {
     const nodeDef = Survey.getNodeDefByUuid(
-      (ValidationResult.getParams(validationResult) as { nodeDefUuid?: string }).nodeDefUuid
+      (ValidationResult.getParams(validationResult) as { nodeDefUuid?: ArenaUuid }).nodeDefUuid
     )(survey)
     const nodeDefName = NodeDef.getLabel(nodeDef, lang ?? i18n.language)
     return i18n.t(ValidationResult.getKey(validationResult), {

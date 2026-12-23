@@ -1,4 +1,4 @@
-import { type ArenaAnyNodeDef, type ArenaChain, type ArenaSurvey, Objects } from '@openforis/arena-core'
+import { type ArenaAnyNodeDef, type ArenaChain, type ArenaSurvey, ArenaUuid, Objects } from '@openforis/arena-core'
 
 import * as Chain from '@common/analysis/chain'
 import { ChainSamplingDesign } from '@common/analysis/chainSamplingDesign'
@@ -19,7 +19,7 @@ const generateSurveySummary = ({ survey, lang }: { survey: ArenaSurvey; lang: st
   surveyDescription: Survey.getDescription(lang, '')(survey),
 })
 
-const getCategoryNameByUuid = ({ survey, categoryUuid }: { survey: ArenaSurvey; categoryUuid: string }) => {
+const getCategoryNameByUuid = ({ survey, categoryUuid }: { survey: ArenaSurvey; categoryUuid: ArenaUuid }) => {
   const category = Survey.getCategoryByUuid(categoryUuid)(survey)
   return Category.getName(category)
 }
@@ -118,7 +118,7 @@ const generateChainSummary = async ({
   lang: langParam = null,
 }: {
   surveyId: number
-  chainUuid: string
+  chainUuid: ArenaUuid
   cycle: string
   lang?: string
 }) => {

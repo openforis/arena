@@ -1,7 +1,7 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import { useMap } from 'react-leaflet'
 
-import { type ArenaAnyNodeDef, Objects } from '@openforis/arena-core'
+import { type ArenaAnyNodeDef, ArenaUuid, Objects } from '@openforis/arena-core'
 
 import { Query } from '@common/model/query'
 import * as NodeDef from '@core/survey/nodeDef'
@@ -39,7 +39,7 @@ type UseGeoAttributeDataLayerProps = {
   activationKey?: string | null
   attributeDef: ArenaAnyNodeDef
   markersColor?: string
-  editingRecordUuid?: string | null
+  editingRecordUuid?: ArenaUuid | null
   checked?: boolean
   fitOnActivation?: boolean
   onPointsLoaded?: GeoAttributePointsLoadedHandler | null

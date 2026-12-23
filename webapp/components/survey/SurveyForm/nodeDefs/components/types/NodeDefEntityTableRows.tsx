@@ -2,11 +2,14 @@ import { type CSSProperties, useCallback, useEffect, useMemo, useRef, useState }
 import classNames from 'classnames'
 import { useSelector } from 'react-redux'
 
+import type { ArenaUuid } from '@openforis/arena-core'
+
 import * as A from '@core/arena'
 import * as Node from '@core/record/node'
 import * as NodeDef from '@core/survey/nodeDef'
 import * as NodeDefLayout from '@core/survey/nodeDefLayout'
 import * as Survey from '@core/survey/survey'
+import { isChildHiddenWhenNotRelevant } from '@webapp/components/survey/SurveyForm/nodeDefs/nodeDefChildVisibility'
 import { SurveyState, useSurveyPreferredLang } from '@webapp/store/survey'
 import { RecordState } from '@webapp/store/ui/record'
 import { TestId } from '@webapp/utils/testId'
@@ -26,9 +29,20 @@ type NodeDefEntityTableRowsProps = {
   parentNode?: any
   preview?: boolean
   readOnly?: boolean
-  recordUuid?: string
+  recordUuid?: ArenaUuid
   surveyCycleKey: string
   surveyInfo: any
+}
+
+const isColumnHidden = ({ cycle, record, nodes, nodeDefColumn }): boolean => {
+  if (NodeDef.isReadOnly(nodeDefColumn) && NodeDef.isHidden(nodeDefColumn)) {
+    return true
+  }
+  // column hidden only when the field is not relevant and empty in every row
+  return (
+    NodeDefLayout.isHiddenWhenNotRelevant(cycle)(nodeDefColumn) &&
+    nodes.every((node) => isChildHiddenWhenNotRelevant({ cycle, record, parentNode: node, childDef: nodeDefColumn }))
+  )
 }
 
 const NodeDefEntityTableRows = (props: NodeDefEntityTableRowsProps) => {
@@ -52,19 +66,26 @@ const NodeDefEntityTableRows = (props: NodeDefEntityTableRowsProps) => {
   const nodeDefColumnUuids = NodeDefLayout.getLayoutChildren(surveyCycleKey)(nodeDef)
   const nodeDefUuid = nodeDef?.uuid
 
-  const nodeDefColumns = A.reduce(
-    (nodeDefColumnsAgg, nodeDefColumnUuid) => {
-      const nodeDefChild = Survey.getNodeDefByUuid(nodeDefColumnUuid)(survey)
-      if (nodeDefChild && !NodeDef.isAnalysis(nodeDefChild)) {
-        nodeDefColumnsAgg.push(nodeDefChild)
-      }
-      return nodeDefColumnsAgg
-    },
-    [],
-    nodeDefColumnUuids
+  const nodeDefColumns = useMemo(
+    () =>
+      nodeDefColumnUuids
+        .map((nodeDefColumnUuid) => Survey.getNodeDefByUuid(nodeDefColumnUuid as ArenaUuid)(survey))
+        .filter((nodeDefChild) => nodeDefChild && !NodeDef.isAnalysis(nodeDefChild)),
+    [nodeDefColumnUuids, survey]
   )
 
   const record = useSelector(RecordState.getRecord)
+
+  // same columns for all the rows
+  const nodeDefColumnsVisible = useMemo(
+    () =>
+      entry
+        ? nodeDefColumns.filter(
+            (nodeDefColumn) => !isColumnHidden({ cycle: surveyCycleKey, record, nodes, nodeDefColumn })
+          )
+        : nodeDefColumns,
+    [entry, nodeDefColumns, nodes, record, surveyCycleKey]
+  )
   const lang = useSurveyPreferredLang()
 
   const [sortCriteria, setSortCriteria] = useState([])
@@ -127,7 +148,7 @@ const NodeDefEntityTableRows = (props: NodeDefEntityTableRowsProps) => {
         i={index}
         node={node}
         nodeDef={nodeDef}
-        nodeDefColumns={nodeDefColumns}
+        nodeDefColumns={nodeDefColumnsVisible}
         nodes={null}
         onSortBy={entry ? handleSortBy : undefined}
         parentNode={parentNode}
@@ -135,7 +156,6 @@ const NodeDefEntityTableRows = (props: NodeDefEntityTableRowsProps) => {
         readOnly={readOnly}
         recordUuid={recordUuid}
         renderType={renderType}
-        siblingEntities={nodes}
         sortCriteria={sortCriteria}
         surveyCycleKey={surveyCycleKey}
         surveyInfo={surveyInfo}

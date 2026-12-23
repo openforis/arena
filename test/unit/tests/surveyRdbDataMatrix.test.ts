@@ -1,3 +1,5 @@
+import type { ArenaUuid } from '@openforis/arena-core'
+
 import { buildDataMatrix } from '@server/modules/surveyRdb/manager/surveyRdbDataMatrix'
 
 const fieldNames = {
@@ -7,7 +9,13 @@ const fieldNames = {
   valueField: 'cover',
 }
 
-const row = (recordUuid: string, releveeId: string | null, species: string | null, layer: string, cover: string) => ({
+const row = (
+  recordUuid: ArenaUuid,
+  releveeId: string | null,
+  species: string | null,
+  layer: string,
+  cover: string
+) => ({
   record_uuid: recordUuid,
   relevee_id: releveeId,
   species,

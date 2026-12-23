@@ -1,4 +1,4 @@
-import { ServiceRegistry } from '@openforis/arena-core'
+import { ArenaUuid, ServiceRegistry } from '@openforis/arena-core'
 import { ArenaServer, ServerServiceType } from '@openforis/arena-server'
 
 import * as AuthGroup from '@core/auth/authGroup'
@@ -56,11 +56,11 @@ describe('Record file routes: node of another record (058)', () => {
   let surveyId: number
   let recordA: any
   let recordB: any
-  let fileNodeUuidA: string
-  let fileNodeUuidB: string
+  let fileNodeUuidA: ArenaUuid
+  let fileNodeUuidB: ArenaUuid
   const fileContentB = Buffer.from('content of the file of record B')
 
-  const buildRequest = ({ recordUuid, nodeUuid }: { recordUuid: string; nodeUuid: string }) => ({
+  const buildRequest = ({ recordUuid, nodeUuid }: { recordUuid: ArenaUuid; nodeUuid: ArenaUuid }) => ({
     params: { surveyId: String(surveyId), recordUuid, nodeUuid },
     query: {},
     body: {},
@@ -75,7 +75,7 @@ describe('Record file routes: node of another record (058)', () => {
       SB.entity('root', SB.attribute('root_key').key(), SB.attribute('attachment', NodeDef.nodeDefType.file))
     ).buildAndStore()
     surveyId = Survey.getId(survey)
-    const buildRecord = (key: string, fileUuid: string) =>
+    const buildRecord = (key: string, fileUuid: ArenaUuid) =>
       RB.record(
         user,
         survey,
@@ -89,7 +89,7 @@ describe('Record file routes: node of another record (058)', () => {
     const fileUuidB = uuidv4()
     recordA = await buildRecord('a', fileUuidA)
     recordB = await buildRecord('b', fileUuidB)
-    const insertFile = async ({ record, fileUuid, content }: { record: any; fileUuid: string; content: Buffer }) => {
+    const insertFile = async ({ record, fileUuid, content }: { record: any; fileUuid: ArenaUuid; content: Buffer }) => {
       const node = RecordUtils.findNodeByPath('root/attachment')(survey, record)
       await SurveyFileService.insertFile(
         surveyId,
@@ -194,12 +194,12 @@ describe('Record read routes: user group qualifiers (058)', () => {
   let southViewer: any
   let surveyId: number
   let survey: any
-  let groupUuid: string
+  let groupUuid: ArenaUuid
   let recordNorth: any
   let recordSouth: any
-  let teamDefUuid: string
-  let fileNodeUuidNorth: string
-  let fileNodeUuidSouth: string
+  let teamDefUuid: ArenaUuid
+  let fileNodeUuidNorth: ArenaUuid
+  let fileNodeUuidSouth: ArenaUuid
 
   const route = (method: string, path: string, init: (app: any) => void = RecordApi.init): Route =>
     collectRoutes(init).find((r) => r.method === method && r.path === path) as Route
@@ -209,7 +209,7 @@ describe('Record read routes: user group qualifiers (058)', () => {
   const pdfPath = '/survey/:surveyId/record/:recordUuid/export/pdf'
 
   // a node of the qualifier attribute, as a client would send it to fake the group of the record
-  const fakeTeamNode = (recordUuid: string) =>
+  const fakeTeamNode = (recordUuid: ArenaUuid) =>
     JSON.stringify({ uuid: uuidv4(), recordUuid, nodeDefUuid: teamDefUuid, value: 'south' })
 
   const request = ({
@@ -217,8 +217,8 @@ describe('Record read routes: user group qualifiers (058)', () => {
     nodeUuid = null,
     withNode,
   }: {
-    recordUuid: string
-    nodeUuid?: string | null
+    recordUuid: ArenaUuid
+    nodeUuid?: ArenaUuid | null
     withNode: boolean
   }) => ({
     params: { surveyId: String(surveyId), ...(nodeUuid ? { recordUuid, nodeUuid } : { recordUuid }) },
@@ -241,7 +241,7 @@ describe('Record read routes: user group qualifiers (058)', () => {
     ).buildAndStore()
     surveyId = Survey.getId(survey)
     teamDefUuid = NodeDef.getUuid(Survey.getNodeDefByName('team')(survey))
-    const buildRecord = (key: string, team: string, fileUuid: string) =>
+    const buildRecord = (key: string, team: string, fileUuid: ArenaUuid) =>
       RB.record(
         user,
         survey,
@@ -256,7 +256,7 @@ describe('Record read routes: user group qualifiers (058)', () => {
     const fileUuidSouth = uuidv4()
     recordNorth = await buildRecord('north-1', 'north', fileUuidNorth)
     recordSouth = await buildRecord('south-1', 'south', fileUuidSouth)
-    const insertFile = async ({ record, fileUuid }: { record: any; fileUuid: string }) => {
+    const insertFile = async ({ record, fileUuid }: { record: any; fileUuid: ArenaUuid }) => {
       const node = RecordUtils.findNodeByPath('root/attachment')(survey, record)
       await SurveyFileService.insertFile(
         surveyId,
@@ -360,11 +360,11 @@ describe('Survey file route: record attachments (058)', () => {
   let user: any
   let viewer: any
   let surveyId: number
-  let attachmentFileUuid: string
-  let mapLayerFileUuid: string
+  let attachmentFileUuid: ArenaUuid
+  let mapLayerFileUuid: ArenaUuid
   const mapLayerContent = Buffer.from('map layer content')
 
-  const callFileRoute = async (fileUuid: string) => {
+  const callFileRoute = async (fileUuid: ArenaUuid) => {
     const handler = collectRoutes(SurveyApi.init)
       .find((r) => r.method === 'get' && r.path === '/survey/:surveyId/file/:fileUuid')!
       .handlers.at(-1)

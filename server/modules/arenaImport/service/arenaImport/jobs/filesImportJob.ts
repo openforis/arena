@@ -1,4 +1,4 @@
-import { Objects } from '@openforis/arena-core'
+import { type ArenaUuid, Objects } from '@openforis/arena-core'
 
 import * as SurveyFile from '@core/survey/surveyFile'
 import SystemError from '@core/systemError'
@@ -97,12 +97,10 @@ export default class FilesImportJob extends FileImportBaseJob {
       throw new Error('missing files summary file')
     }
 
-    const filesUuids = filesSummaries.map(SurveyFile.getUuid)
-    this.logDebug(`file uuids to be imported: ${filesUuids}`)
+    const filesUuids = new Set<ArenaUuid>(filesSummaries.map(SurveyFile.getUuid))
+    this.logDebug(`files to be imported: ${filesUuids.size}`)
 
-    const missingRecordFileUuidsInFiles = recordsFileUuids.filter(
-      (recordFileUuid) => !filesUuids.includes(recordFileUuid)
-    )
+    const missingRecordFileUuidsInFiles = recordsFileUuids.filter((recordFileUuid) => !filesUuids.has(recordFileUuid))
 
     // A referenced file missing from this archive isn't necessarily missing content: a mobile
     // client can deliberately omit a file it knows the server already has, to save upload

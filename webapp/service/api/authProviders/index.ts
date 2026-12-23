@@ -1,5 +1,7 @@
 import axios from 'axios'
 
+import type { ArenaUuid } from '@openforis/arena-core'
+
 const adminPath = '/api/admin/auth-providers'
 
 // ===== login page (public)
@@ -54,7 +56,7 @@ export const fetchTestSignInResult = async () => {
 }
 
 // ===== sign-in methods of a user
-export const fetchUserSignInMethods = async ({ userUuid }: { userUuid: string }) => {
+export const fetchUserSignInMethods = async ({ userUuid }: { userUuid: ArenaUuid }) => {
   const { data } = await axios.get(`/api/user/${userUuid}/sign-in-methods`)
   return data
 }
@@ -64,7 +66,7 @@ export const unlinkUserIdentity = async ({
   identityId,
   allowLastMethod = false,
 }: {
-  userUuid: string
+  userUuid: ArenaUuid
   identityId: string
   allowLastMethod?: boolean
 }) => {

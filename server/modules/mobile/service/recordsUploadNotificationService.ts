@@ -1,4 +1,4 @@
-import type { ArenaSurvey, ArenaUser } from '@openforis/arena-core'
+import type { ArenaSurvey, ArenaUser, ArenaUuid } from '@openforis/arena-core'
 
 import * as AuthGroup from '@core/auth/authGroup'
 import * as i18nFactory from '@core/i18n/i18nFactory'
@@ -12,7 +12,7 @@ import { RecordsUploadedFromMobileEmail, UploadedRecordInfo } from './recordsUpl
 
 const logger = Log.getLogger('RecordsUploadNotificationService')
 
-const fetchSurveyAdmins = async ({ surveyId, surveyUuid }: { surveyId: number; surveyUuid: string }) => {
+const fetchSurveyAdmins = async ({ surveyId, surveyUuid }: { surveyId: number; surveyUuid: ArenaUuid }) => {
   const users = await UserManager.fetchUsersBySurveyId({ surveyId, onlyAccepted: true })
   return users.filter((user: ArenaUser) => {
     const authGroup = User.getAuthGroupBySurveyUuid({ surveyUuid })(user)

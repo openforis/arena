@@ -4,6 +4,7 @@ import {
   type ArenaRecordNode,
   type ArenaSurvey,
   type ArenaUser,
+  ArenaUuid,
   RecordNodesUpdater,
   Records,
 } from '@openforis/arena-core'
@@ -25,7 +26,7 @@ import * as RecordFileManager from '../recordFileManager'
 
 import { findFilesToRemove, removeFiles } from './nodeFilesRemover'
 
-type NodesByUuid = { [nodeUuid: string]: ArenaRecordNode }
+type NodesByUuid = { [nodeUuid: ArenaUuid]: ArenaRecordNode }
 
 const _isFileValueNode = (survey: ArenaSurvey, node: ArenaRecordNode) => {
   if (!Node.getFileUuid(node)) return false
@@ -261,7 +262,7 @@ export const updateRequiredFlags = ({
   user: ArenaUser
   survey: ArenaSurvey
   record: ArenaRecord
-  nodeDefUuids: string[]
+  nodeDefUuids: ArenaUuid[]
   sideEffect?: boolean
 }) =>
   RecordNodesUpdater.updateRequiredFlags({
@@ -385,7 +386,7 @@ export const deleteNode = async (
   user: ArenaUser,
   survey: ArenaSurvey,
   record: ArenaRecord,
-  nodeUuid: string,
+  nodeUuid: ArenaUuid,
   t: DbClient
 ) => {
   const surveyId = Survey.getId(survey)
@@ -433,7 +434,8 @@ export const deleteNode = async (
     const deleted = !Record.getNodeByUuid(nodeDependentUuid)(recordUpdated)
     const nodeDependentUpdated =
       Node.isDeleted(nodeDependent) !== deleted ? Node.assocDeleted(deleted)(nodeDependent) : nodeDependent
-    return { ...nodesAcc, [nodeDependentUuid]: nodeDependentUpdated }
+    nodesAcc[nodeDependentUuid] = nodeDependentUpdated
+    return nodesAcc
   }, {})
 
   return _onNodeUpdate(
@@ -456,7 +458,7 @@ export const deleteNode = async (
 export const deleteNodesByNodeDefUuids = (
   user: ArenaUser,
   surveyId: number,
-  nodeDefUuids: string[],
+  nodeDefUuids: ArenaUuid[],
   client: DbClient = db
 ) =>
   client.tx(async (t) => {
@@ -480,13 +482,12 @@ export const deleteNodesByUuids = async (
     surveyId,
     nodeUuids,
     systemActivity = false,
-  }: { user: ArenaUser; surveyId: number; nodeUuids: string[]; systemActivity?: boolean },
+  }: { user: ArenaUser; surveyId: number; nodeUuids: ArenaUuid[]; systemActivity?: boolean },
   tx: DbClient
 ) => {
-  const nodesDeleted = await NodeRepository.deleteNodesByUuids(surveyId, nodeUuids, tx)
+  await NodeRepository.deleteNodesByUuids(surveyId, nodeUuids, tx)
   const activities = nodeUuids.map((uuid) =>
     ActivityLog.newActivity(ActivityLog.type.nodeDelete, { uuid }, systemActivity)
   )
   await ActivityLogRepository.insertMany(user, surveyId, activities, tx)
-  return nodesDeleted
 }

@@ -1,4 +1,4 @@
-import type { ArenaAnyNodeDef, ArenaChain, ArenaNodeDefEntity, ArenaSurvey } from '@openforis/arena-core'
+import type { ArenaAnyNodeDef, ArenaChain, ArenaNodeDefEntity, ArenaSurvey, ArenaUuid } from '@openforis/arena-core'
 
 import * as Chain from '@common/analysis/chain'
 import { SamplingNodeDefs } from '@common/analysis/samplingNodeDefs'
@@ -39,7 +39,7 @@ class RChain {
   static readonly dirNames = { user: 'user', system: 'system', sampling: 'sampling' }
   _analysisNodeDefs: ArenaAnyNodeDef[] = []
   _chain: ArenaChain = null
-  _chainUuid: string
+  _chainUuid: ArenaUuid
   _cycle: string
   _dir: string = null
   _dirNames: { user: string; system: string; sampling: string }

@@ -1,6 +1,6 @@
 import camelize from 'camelize'
 
-import type { ArenaSurvey, ArenaUser } from '@openforis/arena-core'
+import type { ArenaSurvey, ArenaUser, ArenaUuid } from '@openforis/arena-core'
 
 import * as Survey from '@core/survey/survey'
 import * as User from '@core/user/user'
@@ -23,7 +23,7 @@ export const insertUserInvitation = (
   )
 
 export const deleteUserInvitation = (
-  { surveyUuid, userUuid }: { surveyUuid: string; userUuid: string },
+  { surveyUuid, userUuid }: { surveyUuid: ArenaUuid; userUuid: ArenaUuid },
   client: DbClient = db
 ) =>
   client.query(
@@ -33,7 +33,7 @@ export const deleteUserInvitation = (
   )
 
 export const updateRemovedDate = (
-  { surveyUuid, userUuidToRemove }: { surveyUuid: string; userUuidToRemove: string },
+  { surveyUuid, userUuidToRemove }: { surveyUuid: ArenaUuid; userUuidToRemove: ArenaUuid },
   client: DbClient = db
 ) =>
   client.oneOrNone(
@@ -46,7 +46,7 @@ export const updateRemovedDate = (
   )
 
 export const fetchUserInvitationBySurveyAndUserUuid = (
-  { surveyUuid, userUuid }: { surveyUuid: string; userUuid: string },
+  { surveyUuid, userUuid }: { surveyUuid: ArenaUuid; userUuid: ArenaUuid },
   client: DbClient = db
 ) =>
   client.oneOrNone(
@@ -65,7 +65,7 @@ export const fetchUserInvitationBySurveyAndUserUuid = (
  * @returns {Promise<boolean>} - True if the user has been invited to other surveys.
  */
 export const existsUserInvitationInOtherSurveys = (
-  { userUuid, surveyUuid }: { userUuid: string; surveyUuid: string },
+  { userUuid, surveyUuid }: { userUuid: ArenaUuid; surveyUuid: ArenaUuid },
   client: DbClient = db
 ) =>
   client.one(
@@ -78,7 +78,7 @@ export const existsUserInvitationInOtherSurveys = (
     (row) => row.result
   )
 
-export const fetchUserInvitationsBySurveyUuid = ({ surveyUuid }: { surveyUuid: string }, client: DbClient = db) =>
+export const fetchUserInvitationsBySurveyUuid = ({ surveyUuid }: { surveyUuid: ArenaUuid }, client: DbClient = db) =>
   client.map(
     `
     SELECT *
@@ -96,7 +96,7 @@ export const insertManyBatch = (
   }: {
     survey: ArenaSurvey
     userInvitations: {
-      userUuid: string
+      userUuid: ArenaUuid
       invitedBy: string
       invitedDate: string
       removedDate?: string | null
@@ -118,19 +118,4 @@ export const insertManyBatch = (
         removed_date: userInvitation.removedDate,
       }))
     )
-  )
-
-export const deleteExpiredInvitations = (client: DbClient = db) =>
-  client.map(
-    `DELETE FROM user_invitation ui
-    WHERE ui.invited_date < NOW() - INTERVAL '1 MONTH' 
-      AND EXISTS (
-        SELECT u.uuid 
-        FROM public.user u 
-        WHERE u.uuid = ui.user_uuid 
-          AND u.password IS NULL
-      )
-    RETURNING *`,
-    [],
-    camelize
   )

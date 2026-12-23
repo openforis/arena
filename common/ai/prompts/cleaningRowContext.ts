@@ -1,3 +1,5 @@
+import type { ArenaUuid } from '@openforis/arena-core'
+
 /**
  * The validation report row given to the Cleaning area by "Ask the assistant": a question the user can edit,
  * followed by the row (record and node UUIDs, so the model can read and fix the value).
@@ -5,11 +7,11 @@
 export const cleaningRowContextMarker = '[cleaning-row-context]'
 
 export type CleaningRowContext = {
-  recordUuid: string
+  recordUuid: ArenaUuid
   recordKeys: string
-  nodeUuid: string
+  nodeUuid: ArenaUuid
   // node of the entity that holds the attribute: record_getValues reads its siblings with it
-  parentNodeUuid?: string
+  parentNodeUuid?: ArenaUuid
   path: string
   messages: string[]
 }
@@ -43,7 +45,7 @@ export const buildRowContextDraft = ({
  * @param {string} text - The message.
  * @returns {{recordUuid: string, nodeUuid: string}|null} The UUIDs, or null without a row context.
  */
-export const parseRowContext = (text: string): { recordUuid: string; nodeUuid: string } | null => {
+export const parseRowContext = (text: string): { recordUuid: ArenaUuid; nodeUuid: ArenaUuid } | null => {
   if (!text.includes(cleaningRowContextMarker)) return null
   const recordUuid = /\(recordUuid: ([\w-]+)\)/.exec(text)?.[1]
   const nodeUuid = /\(nodeUuid: ([\w-]+)\)/.exec(text)?.[1]

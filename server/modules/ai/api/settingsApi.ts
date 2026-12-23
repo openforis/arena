@@ -13,7 +13,7 @@
  *
  * The routes that connect to the endpoint of a provider (test, models, add, edit) are rate limited per user.
  */
-import type { ArenaUser } from '@openforis/arena-core'
+import type { ArenaUser, ArenaUuid } from '@openforis/arena-core'
 
 import { ENV } from '@core/processUtils'
 import * as AuthMiddleware from '@server/modules/auth/authApiMiddleware'
@@ -46,7 +46,7 @@ export const buildResponseBody = (user: SettingsUser) => ({
   maxPromptChars: ENV.aiMaxPromptChars,
 })
 
-type SettingsUser = { uuid: string; prefs?: Record<string, any> }
+type SettingsUser = { uuid: ArenaUuid; prefs?: Record<string, any> }
 type RouteHandler = (args: {
   user: ArenaUser
   body: Record<string, unknown>

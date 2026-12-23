@@ -1,3 +1,5 @@
+import type { ArenaUuid } from '@openforis/arena-core'
+
 import * as Record from '@core/record/record'
 import * as NodeDef from '@core/survey/nodeDef'
 import * as Survey from '@core/survey/survey'
@@ -34,7 +36,7 @@ describe('Validation report: merged records', () => {
   test('errors of merged records are not reported nor counted', async () => {
     const user = getContextUser()
     const surveyId = Survey.getId(survey)
-    const recordUuids: string[] = []
+    const recordUuids: ArenaUuid[] = []
     for (const clusterNo of [1, 2]) {
       const record = await /* NOSONAR */ RB.record(
         user,

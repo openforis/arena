@@ -2,6 +2,8 @@
  * What every row of a change set shares, whatever it shows it in (pure): the kind of item, and the items of a card
  * split into node definition changes and category label groups.
  */
+import type { ArenaUuid } from '@openforis/arena-core'
+
 import { isI18nKeyReason, type OperationResult } from '@webapp/ai/changeSets/types'
 
 import type { CardDetail, CardValue } from './changeSetCardModel'
@@ -24,7 +26,7 @@ export type ReviewColumns = {
   proposedLang: string | null
 }
 
-export type CategoryItemGroup = { categoryUuid: string; categoryName: string; items: ReviewItem[] }
+export type CategoryItemGroup = { categoryUuid: ArenaUuid; categoryName: string; items: ReviewItem[] }
 
 /**
  * Tells whether an item is a category item label (it has no node definition to show in the form designer).
@@ -35,7 +37,7 @@ export const isCategoryItem = (item: ReviewItem): boolean => item.nodeDefUuid ==
  * Returns the category of a category item.
  * @param {ReviewItem} item - Category item.
  */
-export const getCategoryUuid = (item: ReviewItem): string => item.groupKey.slice(CATEGORY_GROUP_PREFIX.length)
+export const getCategoryUuid = (item: ReviewItem): ArenaUuid => item.groupKey.slice(CATEGORY_GROUP_PREFIX.length)
 
 /**
  * Returns the language of a label change.

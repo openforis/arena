@@ -1,4 +1,4 @@
-import type { ArenaValidation } from '@openforis/arena-core'
+import type { ArenaUuid, ArenaValidation } from '@openforis/arena-core'
 
 // expression editor settings passed down from the node def expressions prop to each expression editor
 export type ExpressionEditorSettingsProps = {
@@ -9,8 +9,8 @@ export type ExpressionEditorSettingsProps = {
   isBoolean?: boolean
   isContextParent?: boolean
   mode?: string
-  nodeDefUuidContext?: string
-  nodeDefUuidCurrent?: string
+  nodeDefUuidContext?: ArenaUuid
+  nodeDefUuidCurrent?: ArenaUuid
   qualifier: string // used to generate test ids
   readOnly?: boolean
   severity?: boolean

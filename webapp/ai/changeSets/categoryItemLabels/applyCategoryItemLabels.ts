@@ -3,6 +3,8 @@
  * CATEGORY_ITEM_LABELS_UPDATE_MAX (each one transaction, compare and set on the label each one was proposed over).
  * Their conflicts come from the answers.
  */
+import type { ArenaUuid } from '@openforis/arena-core'
+
 import {
   CATEGORY_ITEM_LABELS_UPDATE_MAX,
   type CategoryItemLabelsUpdateAnswer,
@@ -147,7 +149,7 @@ export const applyCategoryItemLabels = async ({
     setAll(results, operations, 'skipped', 'surveyChanged')
     return
   }
-  const categoriesByUuid = new Map<string, any>()
+  const categoriesByUuid = new Map<ArenaUuid, any>()
   let appliedCount = 0
   for (let start = 0; start < operations.length; start += chunkSize) {
     const chunk = operations.slice(start, start + chunkSize)

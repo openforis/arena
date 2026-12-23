@@ -2,7 +2,7 @@
  * Types, limits and result helpers of the batch record edit (POST /api/survey/:surveyId/records/nodes/update).
  */
 
-import type { ArenaUser } from '@openforis/arena-core'
+import type { ArenaUser, ArenaUuid } from '@openforis/arena-core'
 
 export const NodesBatchEditStatus = {
   applied: 'applied',
@@ -27,10 +27,10 @@ export const NodesBatchMessageKeys = {
   unexpected: 'appErrors:record.nodesBatchUnexpected',
 } as const
 
-export type NodesBatchEdit = { recordUuid: string; nodeUuid: string; from: unknown; to: unknown }
+export type NodesBatchEdit = { recordUuid: ArenaUuid; nodeUuid: ArenaUuid; from: unknown; to: unknown }
 
 // an edit of one record, with its position in the request
-export type NodesBatchRecordEdit = { index: number; nodeUuid: string; from: unknown; to: unknown }
+export type NodesBatchRecordEdit = { index: number; nodeUuid: ArenaUuid; from: unknown; to: unknown }
 
 export type NodesBatchEditResult = {
   index: number
@@ -48,7 +48,7 @@ export type NodesBatchPersistMessage = {
   surveyId: number
   cycle: string
   draft: false
-  recordUuid: string
+  recordUuid: ArenaUuid
   edits: NodesBatchRecordEdit[]
   timezoneOffset: number | null
   lang: string | null
@@ -56,7 +56,7 @@ export type NodesBatchPersistMessage = {
   deadline: number
 }
 
-export type NodesBatchPersistReply = { requestId: string; recordUuid: string; results: NodesBatchEditResult[] }
+export type NodesBatchPersistReply = { requestId: string; recordUuid: ArenaUuid; results: NodesBatchEditResult[] }
 
 /**
  * Builds an applied result.

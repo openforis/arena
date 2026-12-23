@@ -2,7 +2,7 @@ import '../../cloneFromSurveyDialog.scss'
 
 import React, { useCallback, useEffect, useMemo, useState } from 'react'
 
-import { ArenaTaxonomy } from '@openforis/arena-core'
+import { ArenaTaxonomy, ArenaUuid } from '@openforis/arena-core'
 
 import * as Survey from '@core/survey/survey'
 import * as Taxonomy from '@core/survey/taxonomy'
@@ -19,7 +19,7 @@ import { getTaxonomyDuplicateCheck } from './taxonomyCloneDuplicateCheck'
 
 type TaxonomyCloneFromSurveyDialogProps = {
   onClose: () => void
-  onConfirm: (params: { sourceSurveyId: number; sourceTaxonomyUuid: string }) => Promise<void>
+  onConfirm: (params: { sourceSurveyId: number; sourceTaxonomyUuid: ArenaUuid }) => Promise<void>
 }
 
 export const TaxonomyCloneFromSurveyDialog = (props: TaxonomyCloneFromSurveyDialogProps): React.ReactElement => {

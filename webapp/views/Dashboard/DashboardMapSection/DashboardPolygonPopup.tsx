@@ -2,7 +2,7 @@ import { useCallback, useState } from 'react'
 import { Popup } from 'react-leaflet'
 import { Link as RouterLink } from 'react-router'
 
-import type { ArenaAnyNodeDef } from '@openforis/arena-core'
+import type { ArenaAnyNodeDef, ArenaUuid } from '@openforis/arena-core'
 
 import { GeoJsonUtils } from '@core/geo/geoJsonUtils'
 import * as NodeDef from '@core/survey/nodeDef'
@@ -17,9 +17,9 @@ type DashboardPolygonFeature = {
   properties?: {
     ancestorsKeys?: string[]
     data?: unknown // geojson of the geo attribute value
-    parentUuid?: string
-    recordUuid?: string
-    recordOwnerUuid?: string
+    parentUuid?: ArenaUuid
+    recordUuid?: ArenaUuid
+    recordOwnerUuid?: ArenaUuid
   }
 }
 

@@ -1,6 +1,8 @@
 import { useCallback, useMemo, useState } from 'react'
 import type L from 'leaflet'
 
+import type { ArenaUuid } from '@openforis/arena-core'
+
 import { useMapContextBaseLayer } from '@webapp/components/MapContainer/MapContext'
 import { useMapCustomOverlays } from '@webapp/components/MapContainer/workspace/layers/MapCustomOverlaysContext'
 import { useMapWorkspace } from '@webapp/components/MapContainer/workspace/MapWorkspaceContext'
@@ -45,7 +47,7 @@ export type ScreenshotDialogState = {
   format: ScreenshotFormat
   attributeOptions: ScreenshotImageAttributeOption[]
   attribute: ScreenshotImageAttributeOption | null
-  selectAttribute: (uuid: string) => void
+  selectAttribute: (uuid: ArenaUuid) => void
   fileName: string
   setFileName: (fileName: string) => void
   defaultFileName: string
@@ -101,7 +103,7 @@ export const useScreenshotDialogState = (): ScreenshotDialogState => {
   const [optionsChoice, setOptionsChoice] = useState<OptionsChoice>(DEFAULT_OPTIONS)
   const [targetChoice, setTargetChoice] = useState<ScreenshotTarget | null>(null)
   const [plotKey, setPlotKey] = useState<string | null>(null)
-  const [attributeUuid, setAttributeUuid] = useState<string | null>(null)
+  const [attributeUuid, setAttributeUuid] = useState<ArenaUuid | null>(null)
   const [fileNameInput, setFileNameInput] = useState<string | null>(null)
 
   // the plots are the points in view of the location layers listed in the Records tab (empty outside Data › Map)

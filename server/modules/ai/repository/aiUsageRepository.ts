@@ -3,12 +3,14 @@
  * `{ day, calls, chars }` of one UTC day. The day is the one of the database clock, so every server replica agrees
  * on it whatever its own clock.
  */
+import type { ArenaUuid } from '@openforis/arena-core'
+
 import { db } from '@server/db/db'
 
 export type AiUsage = { day: string; calls: number; chars: number }
 
 export type ChargeAiUsageParams = {
-  userUuid: string
+  userUuid: ArenaUuid
   chars: number
   // 0 = unlimited
   callLimit: number

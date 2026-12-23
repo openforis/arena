@@ -1,4 +1,4 @@
-import type { ArenaUser } from '@openforis/arena-core'
+import type { ArenaUser, ArenaUuid } from '@openforis/arena-core'
 
 import * as JobManager from '@server/job/jobManager'
 import type { DataExportOptions, DataMatrixExportOptions } from '@server/modules/surveyRdb/manager/dataExportOptions'
@@ -18,7 +18,7 @@ export const startCsvDataExportJob = ({
   user: ArenaUser
   surveyId: number
   cycle: string
-  recordUuids: string[]
+  recordUuids: ArenaUuid[]
   search: string | null
   options: DataExportOptions & { includeCategories?: boolean }
 }) => {

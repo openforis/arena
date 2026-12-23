@@ -1,3 +1,5 @@
+import type { ArenaUuid } from '@openforis/arena-core'
+
 import * as NodeDef from '@core/survey/nodeDef'
 import * as Survey from '@core/survey/survey'
 import * as SB from '@test/utils/surveyBuilder'
@@ -59,7 +61,7 @@ export const withLanguages = (survey: any, languages: string[]): any => ({
 export const createAddRecorder = (): { store: SuggestionStore; added: AssistantSuggestion[] } => {
   const added: AssistantSuggestion[] = []
   const store = {
-    add: ({ suggestion }: { userUuid: string; suggestion: AssistantSuggestion }) => {
+    add: ({ suggestion }: { userUuid: ArenaUuid; suggestion: AssistantSuggestion }) => {
       added.push(suggestion)
     },
   } as unknown as SuggestionStore

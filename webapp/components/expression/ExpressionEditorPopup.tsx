@@ -1,5 +1,7 @@
 import './ExpressionEditorPopup.scss'
 
+import type { ArenaUuid } from '@openforis/arena-core'
+
 import * as A from '@core/arena'
 import * as Expression from '@core/expressionParser/expression'
 import ButtonAiGenerateExpression from '@webapp/components/ai/ButtonAiGenerateExpression'
@@ -23,8 +25,8 @@ type ExpressionEditorPopupProps = {
   isContextParent?: boolean // True if the context node def is the parent of the current node def
   mode?: any
   // NOTE: One of the two above is passed on component creation
-  nodeDefUuidContext?: string // Entity
-  nodeDefUuidCurrent?: string // Attribute
+  nodeDefUuidContext?: ArenaUuid // Entity
+  nodeDefUuidCurrent?: ArenaUuid // Attribute
   onChange?: (...args: any[]) => any
   onClose?: (...args: any[]) => any
   onGenerateWithAi?: (...args: any[]) => any // if set, shows a button to generate the expression from a description via AI

@@ -24,7 +24,6 @@ export const newSrs = (code: string, name: string, wkt: string): Srs => ({
 // ===== READ
 export const getCode = A.prop(keys.code)
 export const getName = A.prop(keys.name)
-export const getWkt = A.prop(keys.wkt)
 
 // ===== UTILS
 
@@ -45,4 +44,3 @@ export const latLonSrs = newSrs(
 )
 
 export const latLongSrsCode = getCode(latLonSrs)
-export const isLatLong = (code: string): boolean => latLongSrsCode === code

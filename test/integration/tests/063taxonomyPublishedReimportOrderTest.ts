@@ -2,6 +2,8 @@ import fs from 'node:fs'
 import os from 'node:os'
 import path from 'node:path'
 
+import type { ArenaUuid } from '@openforis/arena-core'
+
 import * as NodeDef from '@core/survey/nodeDef'
 import * as Survey from '@core/survey/survey'
 import * as Taxon from '@core/survey/taxon'
@@ -21,7 +23,7 @@ const taxonomyName = 'trees'
 const publishedCodes = ['ALB', 'AFZ', 'OLE']
 
 let survey: any = null
-let taxonomyUuid: string = null
+let taxonomyUuid: ArenaUuid = null
 let tempDir: string = null
 
 const fetchTaxaCodes = async ({ draft }: { draft: boolean }) => {

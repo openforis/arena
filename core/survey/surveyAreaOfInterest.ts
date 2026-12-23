@@ -1,4 +1,4 @@
-import type { ArenaAreaOfInterest, ArenaAreaOfInterestDescriptor } from '@openforis/arena-core'
+import type { ArenaAreaOfInterest, ArenaAreaOfInterestDescriptor, ArenaUuid } from '@openforis/arena-core'
 
 import { getAreaOfInterestSummary } from '@core/geo/areaOfInterestParser'
 import * as ObjectUtils from '@core/objectUtils'
@@ -41,7 +41,7 @@ export const newAreaOfInterestDescriptor = ({
 }: {
   name: string
   labels?: Record<string, string>
-  fileUuid: string
+  fileUuid: ArenaUuid
   fileName: string
   size: number
   areaOfInterest: ArenaAreaOfInterest
@@ -83,7 +83,7 @@ export const getAreaOfInterestNames = (surveyOrSurveyInfo: any): string[] =>
  *
  * @returns {string[]} - The file UUIDs.
  */
-export const getAreaOfInterestFileUuids = (surveyOrSurveyInfo: any): string[] =>
+export const getAreaOfInterestFileUuids = (surveyOrSurveyInfo: any): ArenaUuid[] =>
   getAreasOfInterest(surveyOrSurveyInfo).map((descriptor) => descriptor.fileUuid)
 
 /**
@@ -92,7 +92,7 @@ export const getAreaOfInterestFileUuids = (surveyOrSurveyInfo: any): string[] =>
  */
 export const getAreaOfInterestFileSummaries = (
   surveyOrSurveyInfo: any
-): { uuid: string; props: { type: string; name: string; size: number } }[] =>
+): { uuid: ArenaUuid; props: { type: string; name: string; size: number } }[] =>
   getAreasOfInterest(surveyOrSurveyInfo).map(({ fileUuid, fileName, size }) => ({
     uuid: fileUuid,
     props: { type: SurveyFile.SurveyFileType.areaOfInterest, name: fileName, size },
