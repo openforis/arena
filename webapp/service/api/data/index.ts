@@ -144,6 +144,8 @@ export const startDataImportFromCsvJob = ({
   includeFiles = false,
   deleteExistingEntities = false,
   abortOnErrors = true,
+  recordUuid,
+  parentNodeUuid,
   onUploadProgress,
 }) => {
   let fileProcessor = null
@@ -167,6 +169,8 @@ export const startDataImportFromCsvJob = ({
           includeFiles,
           deleteExistingEntities,
           abortOnErrors,
+          ...(recordUuid ? { recordUuid } : {}),
+          ...(parentNodeUuid ? { parentNodeUuid } : {}),
         })
         const { data } = await axios.post(`/api/survey/${surveyId}/data-import/flat-data`, formData, {
           onUploadProgress: Chunks.onUploadProgress({ totalChunks, chunk, onUploadProgress }),

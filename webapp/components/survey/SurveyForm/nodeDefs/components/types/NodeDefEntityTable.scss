@@ -15,6 +15,13 @@
   align-self: center;
   display: flex;
   align-items: center;
+  width: 100%;
+
+  .survey-form__node-def-error-badge {
+    display: flex;
+    align-items: center;
+    width: 100%;
+  }
   padding: 0.5rem 1rem;
   font-weight: 600;
   text-align: left;
@@ -46,6 +53,18 @@
       margin: 0 5px;
     }
   }
+
+  .survey-form__node-def-entity-table-header-actions {
+    display: flex;
+    align-items: center;
+    gap: 0.25rem;
+    margin-left: auto;
+  }
+}
+
+.survey-form__table-import-dry-run-report {
+  margin-top: 1rem;
+  padding-left: 1.25rem;
 }
 
 .survey-form__node-def-entity-table-rows {
