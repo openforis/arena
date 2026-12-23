@@ -430,27 +430,6 @@ const getWhereConditionItemsWithLevelParentAndCode = ({
     AND COALESCE(${codeColumn}, '') = $/code/`
 }
 
-export const countItemsByLevelParentAndCode = async (
-  {
-    surveyId,
-    levelUuid,
-    parentUuid,
-    code,
-    draft = false,
-  }: { surveyId: number; levelUuid: ArenaUuid; parentUuid: ArenaUuid; code: string; draft?: boolean },
-  client: DbClient = db
-) => {
-  const schema = Schemata.getSchemaSurvey(surveyId)
-  const row = await client.one(
-    `SELECT COUNT(*) 
-     FROM ${schema}.category_item i
-     WHERE ${getWhereConditionItemsWithLevelParentAndCode({ parentUuid, draft })}
-  `,
-    { levelUuid, parentUuid, code: Strings.defaultIfEmpty('')(code) }
-  )
-  return Number(row.count)
-}
-
 export const fetchItemsByLevelParentAndCode = async (
   {
     surveyId,

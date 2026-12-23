@@ -246,7 +246,6 @@ export const isRenderTable: CyclePredicate = (cycle) => (nodeDef) =>
   NodeDefs.isLayoutRenderTypeTable(cycle)(asEntity(nodeDef))
 export const isRenderForm: CyclePredicate = (cycle) => (nodeDef) =>
   NodeDefs.isLayoutRenderTypeForm(cycle)(asEntity(nodeDef))
-export const isRenderDropdown = (cycle: string) => isRenderType(cycle, renderType.dropdown)
 export const isRenderCheckbox = (cycle: string) => isRenderType(cycle, renderType.checkbox)
 
 const isDisplayIn =
@@ -255,10 +254,6 @@ const isDisplayIn =
     getDisplayIn(cycle)(nodeDef) === value
 export const isDisplayInParentPage = (cycle: string) => isDisplayIn(cycle, displayIn.parentPage)
 export const isDisplayInOwnPage = (cycle: string) => isDisplayIn(cycle, displayIn.ownPage)
-export const isRenderFromInOwnPage =
-  (cycle: string) =>
-  (nodeDef: ArenaAnyNodeDef): boolean =>
-    isRenderForm(cycle)(nodeDef) && isDisplayInOwnPage(cycle)(nodeDef)
 
 export const getColumnWidth =
   (cycle: string) =>

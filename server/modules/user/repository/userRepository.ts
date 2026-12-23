@@ -698,13 +698,3 @@ export const deleteUser = (userUuid: ArenaUuid, client: DbClient = db) =>
     [userUuid],
     camelize
   )
-
-export const deleteUsersWithExpiredInvitation = (client: DbClient = db) =>
-  client.map(
-    `
-    DELETE FROM "user" u
-    WHERE ${expiredInvitationWhereCondition}
-    RETURNING ${columnsCommaSeparated}`,
-    [],
-    camelize
-  )

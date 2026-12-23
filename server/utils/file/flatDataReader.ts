@@ -156,28 +156,6 @@ export const createReaderFromFile = ({
 }: ReaderParams & { filePath: string }): FlatDataReader =>
   createReaderFromStream({ stream: FileUtils.createReadStream(filePath), fileFormat, onHeaders, onRow, onTotalChange })
 
-export const readHeadersFromStream = async ({
-  stream,
-  fileFormat = FileFormats.csv,
-}: {
-  stream: Readable
-  fileFormat?: string
-}): Promise<string[]> => {
-  let result: string[] = []
-
-  const reader = createReaderFromStream({
-    stream,
-    fileFormat,
-    onHeaders: (headers) => {
-      reader.cancel()
-      result = headers
-    },
-  })
-  await reader.start()
-
-  return result
-}
-
 export const calculateTotalRowsFromFile = async ({
   filePath,
   fileFormat,

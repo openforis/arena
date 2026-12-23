@@ -130,7 +130,6 @@ export const {
   getSRS,
   getSRSCodes,
   getSRSIndex,
-  getDefaultSRS,
   getStatus,
   getCycles,
   getCycleKeys,
@@ -214,7 +213,6 @@ export const {
   getNodeDefKeysSorted,
   getSummaryDefs,
   getRootSummaryDefs,
-  isNodeDefRootKey,
   canNodeDefBeQualifier,
   findNodeDef,
   findNodeDefByName,
@@ -243,7 +241,6 @@ export const {
   getNodeDefDescendantAttributesInSingleEntities,
   getNodeDefAncestorMultipleEntity,
   getNodeDefAncestorsKeyAttributes,
-  getNodeDefAncestorsKeyAttributesByAncestorUuid,
 } = SurveyNodeDefs
 
 // ====== READ dependencies
@@ -361,13 +358,7 @@ export const {
 } = SurveyRefDataIndex
 
 // Analysis
-export const {
-  getAnalysisNodeDefs,
-  getAnalysisEntities,
-  getBaseUnitNodeDef,
-  getSamplingNodeDefChild,
-  getAvailableReportingDataNodeDefs,
-} = SurveyAnalysis
+export const { getAnalysisNodeDefs, getAnalysisEntities, getBaseUnitNodeDef } = SurveyAnalysis
 
 // ====== Clone node defs from another survey: category/taxonomy references resolution
 

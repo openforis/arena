@@ -45,16 +45,10 @@ const findEntityByUuidOrKeys = ({
     : null
 }
 
-const _findNodeWithSameUuid = (
-  nodeSearch: ArenaRecordNode,
-  nodesArray: ArenaRecordNode[]
-): ArenaRecordNode | undefined => nodesArray.find((node) => Node.getUuid(node) === Node.getUuid(nodeSearch))
-
-const _getNodesArrayDifference = (nodes: ArenaRecordNode[], otherNodes: ArenaRecordNode[]): ArenaRecordNode[] =>
-  nodes.filter((node) => !_findNodeWithSameUuid(node, otherNodes))
-
-const _getNodesArrayIntersection = (nodes: ArenaRecordNode[], otherNodes: ArenaRecordNode[]): ArenaRecordNode[] =>
-  nodes.filter((node) => !!_findNodeWithSameUuid(node, otherNodes))
+const _getNodesArrayDifference = (nodes: ArenaRecordNode[], otherNodes: ArenaRecordNode[]): ArenaRecordNode[] => {
+  const otherUuids = new Set<ArenaUuid>(otherNodes.map(Node.getUuid))
+  return nodes.filter((node) => !otherUuids.has(Node.getUuid(node)))
+}
 
 type AttributeSourceAndTarget = {
   survey: ArenaSurvey
@@ -188,10 +182,9 @@ const _deleteTargetChildrenNotInSource = ({
   updateResult,
   sideEffect,
 }: ChildrenSourceAndTarget): void => {
-  const childrenTargetToDelete = _getNodesArrayDifference(childrenTarget, childrenSource).map(Node.assocDeleted(true))
-  if (childrenTargetToDelete.length === 0) return
+  const childrenTargetToDeleteUuids = _getNodesArrayDifference(childrenTarget, childrenSource).map(Node.getUuid)
+  if (childrenTargetToDeleteUuids.length === 0) return
 
-  const childrenTargetToDeleteUuids = childrenTargetToDelete.map((child) => Node.getUuid(child))
   const nodesDeleteUpdateResult = Records.removeNodes(childrenTargetToDeleteUuids, { sideEffect })(updateResult.record)
   updateResult.merge(nodesDeleteUpdateResult)
 }
@@ -258,8 +251,13 @@ const _replaceUpdatedNodesInEntities = ({
 
     // update existing nodes (nodes in both source and target records)
 
-    for (const childSource of _getNodesArrayIntersection(childrenSource, childrenTarget)) {
-      const childTargetToUpdate = _findNodeWithSameUuid(childSource, childrenTarget)
+    const childrenTargetByUuid = new Map<ArenaUuid, ArenaRecordNode>(
+      childrenTarget.map((child) => [Node.getUuid(child), child])
+    )
+    for (const childSource of childrenSource) {
+      const childTargetToUpdate = childrenTargetByUuid.get(Node.getUuid(childSource))
+      if (!childTargetToUpdate) continue
+
       if (NodeDef.isAttribute(childDef)) {
         const attrUpdateResult = _replaceAttributeValueIfEmptyOrModified({
           survey,
@@ -282,6 +280,7 @@ const _replaceUpdatedNodesInEntities = ({
           entitySource: childSource,
           entityTarget: childTargetToUpdate,
           passiveNodeUuids,
+          sideEffect,
         })
         updateResult.merge(childEntityUpdateResult)
       }
@@ -340,7 +339,8 @@ const _addNodeToUpdateResult = ({
   assignNewUuid?: boolean
   sideEffect?: boolean
 }): void => {
-  const newNodeToAdd = sideEffect ? Node.setCreated(node) : Node.assocCreated(true)(node)
+  // always a copy: the source record is not modified
+  const newNodeToAdd = Node.assocCreated(true)(node)
   if (assignNewUuid) {
     newNodeToAdd[Node.keys.uuid] = UUIDs.v4()
   }
@@ -454,7 +454,7 @@ const replaceNodes = ({ childrenSource, childrenTarget, entityTarget, sideEffect
   const nodesDeleteUpdateResult = Records.removeNodes(childrenTargetToDeleteUuids, { sideEffect })(updateResult.record)
   updateResult.merge(nodesDeleteUpdateResult)
   for (const childSource of childrenSource) {
-    _addNodeToUpdateResult({ updateResult, node: childSource, parentEntity: entityTarget })
+    _addNodeToUpdateResult({ updateResult, node: childSource, parentEntity: entityTarget, sideEffect })
   }
 }
 
@@ -496,7 +496,13 @@ const _mergeMultipleAttributes = ({
         ) {
           // value not in target values => add it to the record
           const assignNewUuid = !_canKeepNodeUuid({ keepNodeUuids, record: updateResult.record, node: childSource })
-          _addNodeToUpdateResult({ updateResult, node: childSource, parentEntity: entityTarget, assignNewUuid })
+          _addNodeToUpdateResult({
+            updateResult,
+            node: childSource,
+            parentEntity: entityTarget,
+            assignNewUuid,
+            sideEffect,
+          })
         }
       }
     }

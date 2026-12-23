@@ -67,9 +67,6 @@ export const keys = {
   ...flagKeys,
 } as const
 
-export const isValueProp = ({ nodeDef, prop }: { nodeDef: ArenaAnyNodeDef; prop: string }): boolean =>
-  Boolean(A.path([NodeDef.getType(nodeDef), prop])(valuePropsByType))
-
 //
 // ======
 // READ
@@ -92,9 +89,6 @@ const _getValuePropRaw =
 
 export const { getNodeDefUuid } = ObjectUtils
 
-export const getNodeDefUuids = (nodes: Record<string, Node>): ArenaUuid[] =>
-  A.uniq(Object.keys(nodes).map((key) => getNodeDefUuid(nodes[key])))
-
 const _isChildHiddenWhenNotRelevantDefault =
   ({ cycle, node }: { cycle: string; node: Node }) =>
   (childDef: ArenaAnyNodeDef): boolean =>
@@ -114,10 +108,7 @@ export const getNodeLayoutChildren =
   }) =>
   (node: Node) => {
     const isHidden = isChildHidden ?? _isChildHiddenWhenNotRelevantDefault({ cycle, node })
-    const hiddenDefsByUuid = childDefs.reduce(
-      (uuidsMap, childDef) => (isHidden(childDef) ? { ...uuidsMap, [childDef.uuid]: true } : uuidsMap),
-      {}
-    )
+    const hiddenDefsByUuid = Object.fromEntries(childDefs.filter(isHidden).map((childDef) => [childDef.uuid, true]))
     return NodeDefLayout.getLayoutChildrenCompressed({ cycle, hiddenDefsByUuid })(nodeDef)
   }
 
@@ -221,10 +212,6 @@ const assocFlag =
     A.assoc(flag, value, node)
 
 export const assocCreated = assocFlag(keys.created)
-export const setCreated = (node: Node): Node => {
-  node[keys.created] = true
-  return node
-}
 export const assocDeleted = assocFlag(keys.deleted)
 export const assocUpdated = assocFlag(keys.updated)
 export const assocDirty = assocFlag(dirtyFlag)
@@ -267,10 +254,6 @@ export const isValueBlank = (node: Node): boolean => {
 
   return A.isEmpty(value)
 }
-
-// values filled in from a user group qualifier are not user input
-export const hasUserInputValue = (node: Node): boolean =>
-  !isValueBlank(node) && !isDefaultValueApplied(node) && !isQualifierValueApplied(node)
 
 // ====== Node Value extractor
 
@@ -376,28 +359,3 @@ const _getTimePart = _getDateTimePart(':')
 export const getTimeHour = _getTimePart(0)
 export const getTimeMinute = _getTimePart(1)
 export const getTimeSeconds = _getTimePart(2)
-
-// Generic value prop extractor
-type NodeValuePropGetter = (node: Node) => any
-
-const _datePropGetters: Record<string, NodeValuePropGetter> = {
-  [valuePropsDate.day]: getDateDay,
-  [valuePropsDate.month]: getDateMonth,
-  [valuePropsDate.year]: getDateYear,
-}
-
-const _timePropGetters: Record<string, NodeValuePropGetter> = {
-  [valuePropsTime.hour]: getTimeHour,
-  [valuePropsTime.minute]: getTimeMinute,
-  [valuePropsTime.seconds]: getTimeSeconds,
-}
-
-const _valuePropGetters: Record<string, (prop: string) => NodeValuePropGetter> = {
-  [NodeDef.nodeDefType.date]: (prop) => _datePropGetters[prop],
-  [NodeDef.nodeDefType.time]: (prop) => _timePropGetters[prop],
-}
-
-export const getValueProp = ({ nodeDef, prop }: { nodeDef: ArenaAnyNodeDef; prop: string }): NodeValuePropGetter => {
-  const propGetter = _valuePropGetters[NodeDef.getType(nodeDef)]
-  return propGetter ? propGetter(prop) : _getValuePropRaw(prop)
-}

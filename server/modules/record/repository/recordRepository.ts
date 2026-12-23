@@ -25,7 +25,6 @@ import * as DbUtils from '@server/db/dbUtils'
 
 import { buildQualifierFiltersSqlConditions, type QualifierFilter } from './qualifierFiltersSqlConditions'
 
-const tableName = 'record'
 const tableColumns = [
   Record.keys.uuid,
   Record.keys.step,
@@ -97,29 +96,6 @@ export const insertRecord = (surveyId: number, record: ArenaRecord, client: DbCl
     dbTransformCallback(surveyId)
   )
 }
-
-export const insertRecordsInBatch = (
-  { surveyId, records, userUuid }: { surveyId: number; records: ArenaRecord[]; userUuid: ArenaUuid },
-  client: DbClient = db
-) =>
-  client.none(
-    DbUtils.insertAllQueryBatch(
-      `${getSchemaSurvey(surveyId)}`,
-      tableName,
-      tableColumns,
-      records.map((record) => ({
-        ...record,
-        owner_uuid: userUuid || Record.getOwnerUuid(record),
-        date_created: Record.getDateCreated(record),
-        date_modified: Record.getDateModified(record),
-        validation: JSON.stringify(
-          Validation.isValid(Record.getValidation(record)) ? {} : Record.getValidation(record)
-        ),
-        info: Record.getInfo(record),
-        merged_into_record_uuid: Record.getMergedIntoRecordUuid(record),
-      }))
-    )
-  )
 
 // ============== READ
 
@@ -717,7 +693,7 @@ export const updateRecordDateModified = (
     `UPDATE ${getSchemaSurvey(surveyId)}.record
      SET date_modified = $2
      WHERE uuid = $1
-    RETURNING ${recordSelectFields}`,
+    RETURNING uuid`,
     [recordUuid, Dates.formatForStorage(dateModified)]
   )
 
@@ -772,7 +748,7 @@ export const updateValidation = (
     `UPDATE ${getSchemaSurvey(surveyId)}.record 
      SET validation = $1::jsonb
      WHERE uuid = $2
-     RETURNING ${recordSelectFields}`,
+     RETURNING uuid`,
     [validation, recordUuid]
   )
 
@@ -810,7 +786,7 @@ export const updateRecordMergedInto = (
       UPDATE ${getSchemaSurvey(surveyId)}.record
       SET merged_into_record_uuid = $/mergedIntoRecordUuid/
       WHERE uuid = $/recordUuid/
-      RETURNING ${recordSelectFields}`,
+      RETURNING uuid`,
     { recordUuid, mergedIntoRecordUuid }
   )
 

@@ -2,7 +2,6 @@ import { ArenaRecordNode, ArenaUuid, FileNames } from '@openforis/arena-core'
 
 import * as A from '@core/arena'
 import * as ObjectUtils from '@core/objectUtils'
-import { truncate } from '@core/stringUtils'
 import { uuidv4 } from '@core/uuid'
 import * as Node from '../record/node'
 
@@ -135,15 +134,6 @@ export const createFileFromNode = ({
     content,
     type: SurveyFileType.recordAttachment,
   })
-
-export const truncateFileName = (fileName: string | null | undefined, maxLength = 10): string => {
-  if (fileName && !A.isEmpty(fileName)) {
-    const extension = FileNames.getExtension(fileName)
-    return A.pipe(A.dropLast(extension.length + 1), truncate(maxLength), (name) => `${name}.${extension}`)(fileName)
-  }
-
-  return ''
-}
 
 // READ
 export const { getDateCreated, getLabel, getLabels, getProps, getUuid } = ObjectUtils

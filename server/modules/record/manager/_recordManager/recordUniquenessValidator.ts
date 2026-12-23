@@ -38,8 +38,10 @@ const validateRecordKeysUniqueness = async (
   tx: DbClient
 ) => {
   const rootNode = Record.getRootNode(record)
-  const unique = await DataViewRepository.isRecordUniqueByKeys({ survey, record }, tx)
   const nodes = Record.getEntityKeyNodes(survey, rootNode)(record)
+  if (nodes.length === 0) return {}
+
+  const unique = await DataViewRepository.isRecordUniqueByKeys({ survey, record }, tx)
   return createNodesRecordUniqueValidation({ nodes, unique, errorKey: Validation.messageKeys.record.keyDuplicate })
 }
 
@@ -48,7 +50,6 @@ const validateRecordUniqueNodesUniqueness = async (
   tx: DbClient
 ) => {
   const rootNode = Record.getRootNode(record)
-  const unique = await DataViewRepository.isRecordUniqueByUniqueNodes({ survey, record }, tx)
   const nodeDefsUnique = Survey.getNodeDefsRootUnique(survey)
   const nodes = nodeDefsUnique.reduce((nodesAcc, nodeDefUnique) => {
     const nodeUnique = Record.getNodeChildByDefUuid(rootNode, NodeDef.getUuid(nodeDefUnique))(record)
@@ -57,6 +58,9 @@ const validateRecordUniqueNodesUniqueness = async (
     }
     return nodesAcc
   }, [])
+  if (nodes.length === 0) return {}
+
+  const unique = await DataViewRepository.isRecordUniqueByUniqueNodes({ survey, record }, tx)
   return createNodesRecordUniqueValidation({
     nodes,
     unique,

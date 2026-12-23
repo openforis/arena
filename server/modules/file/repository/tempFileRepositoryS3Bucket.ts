@@ -1,5 +1,3 @@
-import { PassThrough } from 'node:stream'
-
 import type { ArenaUuid } from '@openforis/arena-core'
 
 import * as FileUtils from '@server/utils/file/fileUtils'
@@ -48,52 +46,6 @@ export const writeChunkToTempFile = async ({
     await uploadFileContent({ fileUuid, content: fileContent })
   } else {
     throw new TypeError('Missing file path or content')
-  }
-}
-
-const calculateTotalChunksSize = async ({ totalChunks, fileId }: { totalChunks: number; fileId: string }) => {
-  let totalContentLength = 0
-  for (let chunk = 1; chunk <= totalChunks; chunk += 1) {
-    const chunkFileName = getChunkFileName({ fileId, chunk })
-    const chunkSize = await getFileSize({ fileUuid: chunkFileName }) // NOSONAR
-    if (!Number.isFinite(chunkSize)) {
-      throw new TypeError(`Cannot determine size of temp chunk ${chunkFileName}`)
-    }
-    totalContentLength += chunkSize
-  }
-  return totalContentLength
-}
-
-export const mergeTempChunksToS3 = async ({ fileId, totalChunks }: { fileId: string; totalChunks: number }) => {
-  const totalContentLength = await calculateTotalChunksSize({ fileId, totalChunks })
-
-  const finalFileName = FileUtils.newTempFileName()
-  const uploadStream = new PassThrough()
-  const uploadPromise = uploadFileContentAsStream({
-    fileUuid: finalFileName,
-    contentStream: uploadStream,
-    contentLength: totalContentLength,
-  })
-
-  try {
-    for (let chunk = 1; chunk <= totalChunks; chunk += 1) {
-      // extract temporary chunk content
-      const chunkFileName = getChunkFileName({ fileId, chunk })
-      const chunkFileStream = await getFileContentAsStream({ fileUuid: chunkFileName }) // NOSONAR
-      await writeReadableToWritable({ readStream: chunkFileStream, writeStream: uploadStream }) // NOSONAR
-      // delete temporary chunk
-      await deleteFile({ fileNameOrPath: chunkFileName }) // NOSONAR
-    }
-
-    uploadStream.end()
-    await uploadPromise
-
-    return finalFileName
-  } catch (error) {
-    uploadStream.destroy(error)
-    await uploadPromise.catch(() => null)
-    await deleteFile({ fileNameOrPath: finalFileName }).catch(() => null)
-    throw error
   }
 }
 

@@ -1,4 +1,4 @@
-import { type ArenaChain, ArenaUuid, type ArenaValidation, Dates } from '@openforis/arena-core'
+import { type ArenaChain, ArenaUuid, Dates } from '@openforis/arena-core'
 
 import * as A from '@core/arena'
 import * as ObjectUtils from '@core/objectUtils'
@@ -204,11 +204,3 @@ export const checkChangeRequiresSurveyPublish = ({
 // ====== VALIDATION
 // The validation object contains the validation of chain index by uuids
 export const { getValidation, hasValidation, assocValidation, dissocValidation } = Validation
-
-export const getItemValidationByUuid = (uuid: ArenaUuid) => A.pipe(getValidation, Validation.getFieldValidation(uuid))
-export const assocItemValidation =
-  (uuid: ArenaUuid, validation: ArenaValidation): ChainUpdater =>
-  (chain) => {
-    const validationUpdated = Validation.assocFieldValidation(uuid, validation)(getValidation(chain))
-    return { ...chain, validation: validationUpdated }
-  }

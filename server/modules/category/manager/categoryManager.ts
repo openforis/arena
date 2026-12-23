@@ -636,16 +636,13 @@ const _updateCategoryItemsExtraDef = async (
   t: DbClient
 ) => {
   const items = await CategoryRepository.fetchItemsByCategoryUuid({ surveyId, categoryUuid, draft: true }, t)
-  const itemsUpdated = items.reduce((acc, item) => {
-    if (A.isNil(CategoryItem.getExtraProp(name)(item))) {
-      return acc
-    }
-    const itemUpdated = deleted
-      ? CategoryItem.dissocExtraProp(name)(item)
-      : CategoryItem.renameExtraProp({ nameOld: name, nameNew: ExtraPropDef.getName(itemExtraDef) })(item)
-
-    return [...acc, itemUpdated]
-  }, [])
+  const itemsUpdated = items
+    .filter((item) => !A.isNil(CategoryItem.getExtraProp(name)(item)))
+    .map(
+      deleted
+        ? CategoryItem.dissocExtraProp(name)
+        : CategoryItem.renameExtraProp({ nameOld: name, nameNew: ExtraPropDef.getName(itemExtraDef) })
+    )
 
   if (itemsUpdated.length > 0) {
     await CategoryRepository.updateItemsProps({ surveyId, items: itemsUpdated }, t)

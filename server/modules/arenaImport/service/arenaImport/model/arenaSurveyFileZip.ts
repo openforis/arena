@@ -70,13 +70,6 @@ export const getItemImageFilesSummaries = (zipFile: FileZip) =>
 // Files
 export const getFilesSummaries = (zipFile: FileZip) => _getJson(zipFile, ExportFile.filesSummaries)
 export const getFile = (zipFile: FileZip, fileUuid: ArenaUuid) => zipFile.getEntryData(ExportFile.file({ fileUuid }))
-// Deprecated
-export const getFileUuidsOld = (zipFile: FileZip) => {
-  const entryNames = zipFile.getEntryNames({ path: ExportFile.filesDir }) || []
-  // extract uuids from entry names
-  return entryNames.map((entryName) => entryName.slice(1, -5))
-}
-export const getFileOld = (zipFile: FileZip, fileUuid: ArenaUuid) => _getJson(zipFile, ExportFile.fileOld({ fileUuid }))
 
 // Activities
 export const getActivitiesFilesCount = (zipFile: FileZip) =>

@@ -50,7 +50,6 @@ export const {
   resetUsersPrefsSurveyCycle,
   importNewUser,
   deleteUser,
-  deleteUsersWithExpiredInvitation,
 } = UserRepository
 
 export const {
@@ -372,19 +371,6 @@ export const fetchUsersBySurveyId = (
     }, {})
     return _attachAuthGroupsAndInvitationToUsers({ users: usersFiltered, invitationsByUserUuid, t })
   })
-
-export const findUserByEmailAndPassword = async (
-  email: string,
-  password: string,
-  passwordCompareFn: (password: string, hash: string) => Promise<boolean> | boolean
-) => {
-  const user = await UserRepository.fetchUserAndPasswordByEmail(email)
-
-  if (user && (await passwordCompareFn(password, user.password)))
-    return _attachAuthGroupsAndInvitationToUser({ user: A.dissoc('password', user) })
-
-  return null
-}
 
 export {
   countUserAccessRequests,

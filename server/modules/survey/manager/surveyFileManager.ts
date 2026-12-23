@@ -267,7 +267,6 @@ export const {
   fetchFileSummariesBySurveyId,
   fetchFileSummariesByType,
   fetchFileSummaryByUuid,
-  fetchFileUuidsBySurveyId,
   fetchExistingNonDeletedFileUuids,
   fetchCountAndTotalFilesSize,
   // UPDATE

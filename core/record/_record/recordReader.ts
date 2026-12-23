@@ -398,12 +398,8 @@ export const getAttributesUniqueSibling = ({
   const ancestorEntity = getParentNode(parentEntity)(record)
   const siblingParentEntities = getNodeChildrenByDefUuid(ancestorEntity, NodeDef.getParentUuid(attributeDef))(record)
 
-  return siblingParentEntities.reduce(
-    (siblingsAcc: ArenaRecordNode[], siblingEntity) => [
-      ...siblingsAcc,
-      ...getNodeChildrenByDefUuid(siblingEntity, NodeDef.getUuid(attributeDef))(record),
-    ],
-    []
+  return siblingParentEntities.flatMap((siblingEntity) =>
+    getNodeChildrenByDefUuid(siblingEntity, NodeDef.getUuid(attributeDef))(record)
   )
 }
 

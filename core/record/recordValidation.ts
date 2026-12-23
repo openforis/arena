@@ -18,7 +18,6 @@ export const isValidationFieldKeyChildrenCount = (field: string): boolean =>
   field.startsWith(prefixValidationFieldChildrenCount)
 export const isValidationResultErrorCount = (validationResult: ArenaValidationResult): boolean =>
   ValidationResultUtils.getKey(validationResult).startsWith('record.nodes.count.')
-export const getValidationCountNodeDefUuid = (field: string): ArenaUuid => field.split('_').at(-1)
 
 // ===== CREATE
 export const newValidationRecordDuplicate = ({
@@ -40,10 +39,3 @@ export const getValidationChildrenCount = (nodeParentUuid: ArenaUuid, nodeDefChi
 
 export const getNodeValidation = (node: ArenaRecordNode | null | undefined) =>
   RecordValidations.getValidationNode({ nodeUuid: node?.uuid })
-
-// ===== UPDATE
-export const setValidationCount = (
-  nodeParentUuid: ArenaUuid,
-  nodeDefChildUuid: ArenaUuid,
-  validationCount: ArenaValidation
-) => Validation.setField(getValidationChildrenCountKey(nodeParentUuid, nodeDefChildUuid), validationCount)

@@ -89,6 +89,33 @@ export const getRecordFormattedKeyValues = async ({
   record: ArenaRecord
 }): Promise<(string | null)[]> => Object.values(await getRecordFormattedKeyValuesByDefUuid({ survey, record }))
 
+// every imported record is compared with all the existing ones: their key values are formatted only once
+const formattedKeyValuesBySummary = new WeakMap<RecordSummaryItem, unknown[]>()
+
+const getSummaryFormattedKeyValues = ({
+  survey,
+  keyDefs,
+  recordSummary,
+}: {
+  survey: ArenaSurvey
+  keyDefs: ArenaAnyNodeDef[]
+  recordSummary: RecordSummaryItem
+}): unknown[] => {
+  let keyValues = formattedKeyValuesBySummary.get(recordSummary)
+  if (!keyValues) {
+    // formatted like the record key values: the summary values are JSON values (e.g. numbers)
+    keyValues = keyDefs.map((keyDef) =>
+      NodeValueFormatter.format({
+        survey,
+        nodeDef: keyDef,
+        value: RecordSummary.getKeyValueFromKeysObj(keyDef)(recordSummary),
+      })
+    )
+    formattedKeyValuesBySummary.set(recordSummary, keyValues)
+  }
+  return keyValues
+}
+
 const findExistingRecordSummaryWithSameKeys = async ({
   survey,
   record,
@@ -101,17 +128,9 @@ const findExistingRecordSummaryWithSameKeys = async ({
   const rootDef = Surveys.getNodeDefRoot({ survey })
   const keyDefs = Surveys.getNodeDefKeys({ survey, nodeDef: rootDef })
   const recordKeyValues = await getRecordFormattedKeyValues({ survey, record })
-  return existingRecordsSummary.find((recordSummary) => {
-    // formatted like the record key values: the summary values are JSON values (e.g. numbers)
-    const recordSummaryKeyValues = keyDefs.map((keyDef: ArenaAnyNodeDef) =>
-      NodeValueFormatter.format({
-        survey,
-        nodeDef: keyDef,
-        value: RecordSummary.getKeyValueFromKeysObj(keyDef)(recordSummary),
-      })
-    )
-    return Objects.isEqual(recordKeyValues, recordSummaryKeyValues)
-  })
+  return existingRecordsSummary.find((recordSummary) =>
+    Objects.isEqual(recordKeyValues, getSummaryFormattedKeyValues({ survey, keyDefs, recordSummary }))
+  )
 }
 
 /**

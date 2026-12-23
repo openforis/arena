@@ -743,10 +743,7 @@ const validateNodesAndPersistToRDB = async (
   t: DbClient
 ) => {
   const nodesArray = Object.values(nodes)
-  const nodesToValidate = nodesArray.reduce(
-    (nodesAcc, node) => (Node.isDeleted(node) ? nodesAcc : { ...nodesAcc, [Node.getUuid(node)]: node }),
-    {}
-  )
+  const nodesToValidate = ObjectUtils.toUuidIndexedObj(nodesArray.filter((node) => !Node.isDeleted(node)))
   const { nodesValidation: validations } = await RecordValidationManager.validateNodesAndPersistValidation(
     { user, survey, record, nodes: nodesToValidate, validateRecordUniqueness: true },
     t

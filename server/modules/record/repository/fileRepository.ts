@@ -80,15 +80,6 @@ export const fetchNonDeletedFileUuidsByRecordUuids = (
   )
 }
 
-export const fetchFileUuidsBySurveyId = ({ surveyId }: { surveyId: number }, client: DbClient = db) =>
-  client.map(
-    `
-    SELECT uuid
-    FROM ${Schemata.getSchemaSurvey(surveyId)}.file`,
-    [],
-    (row) => row.uuid
-  )
-
 export const fetchFileSummariesByUuids = (
   { surveyId, fileUuids }: { surveyId: number; fileUuids: ArenaUuid[] },
   client: DbClient = db

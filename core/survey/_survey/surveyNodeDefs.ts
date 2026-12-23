@@ -58,6 +58,7 @@ export const getNodeDefSource = (nodeDef: ArenaAnyNodeDef): ((survey: ArenaSurve
   NodeDef.isVirtual(nodeDef) ? getNodeDefByUuid(NodeDef.getParentUuid(nodeDef)) : null
 
 const filterNodeDefsWithoutSiblings = (nodeDefs: ArenaAnyNodeDef[]): ArenaAnyNodeDef[] => {
+  if (!nodeDefs.some(NodeDef.isSampling)) return nodeDefs
   const analysisDefsByChainUuid = ObjectUtils.groupByProp(NodeDef.getChainUuid)(
     nodeDefs.filter(NodeDef.isAnalysis)
   ) as Record<string, ArenaAnyNodeDef[]>
@@ -183,14 +184,10 @@ export const getNodeDefChildrenInOwnPage =
 
 // analysis node defs at the end, otherwise keep the previous order
 const sortAnalysisDefsLast = (nodeDefs: ArenaAnyNodeDef[]): ArenaAnyNodeDef[] =>
-  [...nodeDefs].sort((nodeDef1, nodeDef2) => {
-    const isAnalysis1 = NodeDef.isAnalysis(nodeDef1)
-    const isAnalysis2 = NodeDef.isAnalysis(nodeDef2)
-    if (isAnalysis1 === isAnalysis2) {
-      return nodeDefs.indexOf(nodeDef1) - nodeDefs.indexOf(nodeDef2)
-    }
-    return isAnalysis1 && !isAnalysis2 ? 1 : -1
-  })
+  // the sort is stable
+  [...nodeDefs].sort(
+    (nodeDef1, nodeDef2) => Number(NodeDef.isAnalysis(nodeDef1)) - Number(NodeDef.isAnalysis(nodeDef2))
+  )
 
 type DescendantsInSingleEntitiesParams = {
   nodeDef: ArenaAnyNodeDef
@@ -324,11 +321,6 @@ export const getRootSummaryDefs =
     const root = getNodeDefRoot(survey)
     return root ? getSummaryDefs({ nodeDef: root, cycle })(survey) : []
   }
-
-export const isNodeDefRootKey =
-  (nodeDef: ArenaAnyNodeDef) =>
-  (survey: ArenaSurvey): boolean =>
-    NodeDef.isKey(nodeDef) && NodeDef.isRoot(getNodeDefParent(nodeDef)(survey))
 
 export const canNodeDefBeQualifier =
   (nodeDef: ArenaAnyNodeDef) =>
@@ -587,17 +579,6 @@ export const getNodeDefAncestorsKeyAttributes =
     )(survey)
 
     return ancestorsKeyAttributes
-  }
-
-export const getNodeDefAncestorsKeyAttributesByAncestorUuid =
-  (nodeDef: ArenaAnyNodeDef) =>
-  (survey: ArenaSurvey): Record<ArenaUuid, ArenaAnyNodeDef[]> => {
-    const ancestorsKeyAttributesIndexed: Record<string, ArenaAnyNodeDef[]> = {}
-    visitAncestors(nodeDef, (ancestorDef) => {
-      const ancestorKeyAttributes = getNodeDefKeys(ancestorDef)(survey)
-      ancestorsKeyAttributesIndexed[NodeDef.getUuid(ancestorDef)] = ancestorKeyAttributes
-    })(survey)
-    return ancestorsKeyAttributesIndexed
   }
 
 export const getNodeDefPath =

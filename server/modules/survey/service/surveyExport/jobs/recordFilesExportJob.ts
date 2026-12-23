@@ -1,4 +1,4 @@
-import { Objects } from '@openforis/arena-core'
+import { type ArenaUuid, Objects } from '@openforis/arena-core'
 
 import * as SurveyFile from '@core/survey/surveyFile'
 import Job, { type JobParams } from '@server/job/job'
@@ -17,6 +17,7 @@ export default class RecordFilesExportJob extends Job {
     const excludedFileUuidsSet = new Set(excludedFileUuids)
 
     const filesSummaries = await SurveyFileService.fetchFileSummariesBySurveyId(surveyId, this.tx)
+    const recordUuidsSet = Objects.isEmpty(recordUuids) ? null : new Set<ArenaUuid>(recordUuids)
     const filesSummariesIncluded = filesSummaries.filter((fileSummary) => {
       const type = SurveyFile.getType(fileSummary)
       if (type !== SurveyFile.SurveyFileType.recordAttachment) {
@@ -25,7 +26,7 @@ export default class RecordFilesExportJob extends Job {
       if (excludedFileUuidsSet.has(SurveyFile.getUuid(fileSummary))) {
         return false
       }
-      return Objects.isEmpty(recordUuids) || recordUuids.includes(SurveyFile.getRecordUuid(fileSummary))
+      return !recordUuidsSet || recordUuidsSet.has(SurveyFile.getRecordUuid(fileSummary))
     })
 
     const filesCount = filesSummariesIncluded.length

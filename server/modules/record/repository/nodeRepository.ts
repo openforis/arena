@@ -714,21 +714,8 @@ export const deleteNodesByNodeDefUuids = (surveyId: number, nodeDefUuids: ArenaU
     A.prop('rowCount')
   )
 
-export const deleteNodesByUuids = async (surveyId: number, nodeUuids: ArenaUuid[], client: DbClient = db) =>
-  _fromStoredNodesMeta(
-    {
-      surveyId,
-      nodes: await client.map(
-        // the hierarchy subquery still sees the ancestors deleted by the same statement (statement snapshot)
-        `DELETE FROM ${Schemata.getSchemaSurvey(surveyId)}.node n
-        WHERE n.uuid IN ($1:csv)
-        RETURNING n.*, ${_getHierarchySelectField({ schema: Schemata.getSchemaSurvey(surveyId) })}, true as ${Node.keys.deleted}`,
-        [nodeUuids],
-        dbTransformCallback
-      ),
-    },
-    client
-  )
+export const deleteNodesByUuids = (surveyId: number, nodeUuids: ArenaUuid[], client: DbClient = db): Promise<unknown> =>
+  client.none(`DELETE FROM ${Schemata.getSchemaSurvey(surveyId)}.node WHERE uuid IN ($1:csv)`, [nodeUuids])
 
 // ============== MAINTENANCE
 

@@ -434,7 +434,8 @@ export const deleteNode = async (
     const deleted = !Record.getNodeByUuid(nodeDependentUuid)(recordUpdated)
     const nodeDependentUpdated =
       Node.isDeleted(nodeDependent) !== deleted ? Node.assocDeleted(deleted)(nodeDependent) : nodeDependent
-    return { ...nodesAcc, [nodeDependentUuid]: nodeDependentUpdated }
+    nodesAcc[nodeDependentUuid] = nodeDependentUpdated
+    return nodesAcc
   }, {})
 
   return _onNodeUpdate(
@@ -484,10 +485,9 @@ export const deleteNodesByUuids = async (
   }: { user: ArenaUser; surveyId: number; nodeUuids: ArenaUuid[]; systemActivity?: boolean },
   tx: DbClient
 ) => {
-  const nodesDeleted = await NodeRepository.deleteNodesByUuids(surveyId, nodeUuids, tx)
+  await NodeRepository.deleteNodesByUuids(surveyId, nodeUuids, tx)
   const activities = nodeUuids.map((uuid) =>
     ActivityLog.newActivity(ActivityLog.type.nodeDelete, { uuid }, systemActivity)
   )
   await ActivityLogRepository.insertMany(user, surveyId, activities, tx)
-  return nodesDeleted
 }

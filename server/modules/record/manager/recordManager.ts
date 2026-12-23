@@ -244,7 +244,6 @@ export {
   fetchRecordCreatedCountsByDatesAndUser,
   fetchRecordCreatedCountsByUser,
   fetchRecordCountsByStep,
-  insertRecordsInBatch,
   updateRecordDateModifiedFromValues,
   updateRecordMergedInto,
 } from '../repository/recordRepository'

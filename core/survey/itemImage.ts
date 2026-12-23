@@ -134,10 +134,6 @@ export const getImagesDraftOrPublished = (item: unknown): ItemImage[] => {
   return getImages(item)
 }
 
-export const getMainImage = (item: unknown): ItemImage | undefined => getImages(item)[0]
-
-export const hasImages = (item: unknown): boolean => getImages(item).length > 0
-
 export const getFileUuids = (images: ItemImage[] | null | undefined): ArenaUuid[] =>
   (images ?? []).map(getFileUuid).filter(Boolean)
 

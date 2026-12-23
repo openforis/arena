@@ -156,7 +156,6 @@ const getKeyValuesObjProp =
 
 export const getFilesCount = getNumberProp(keys.filesCount)
 export const getFilesSize = getNumberProp(keys.filesSize)
-export const getFilesMissing = getNumberProp(keys.filesMissing)
 
 export const getKeysObj = getKeyValuesObjProp(keys.keysObj)
 export const getSummaryAttributesObj = getKeyValuesObjProp(keys.summaryAttributesObj)

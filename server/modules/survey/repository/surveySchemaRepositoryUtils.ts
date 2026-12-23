@@ -11,11 +11,6 @@ import * as DbUtils from '../../../db/dbUtils'
  */
 export const dbTransformCallback = DB.transformCallback
 
-/**
- * @deprecated - This might not be needed anymore.
- */
-export const getSurveyDBSchema = Schemata.getSchemaSurvey
-
 // ====== UPDATE
 
 /**

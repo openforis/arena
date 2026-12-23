@@ -77,7 +77,7 @@ export default class RecordsImportJob extends DataImportBaseJob {
       throw new SystemError('dataImport.noRecordsFound')
     }
 
-    const { selectedRecordsUuids } = context
+    const selectedRecordsUuids = context.selectedRecordsUuids ? new Set<ArenaUuid>(context.selectedRecordsUuids) : null
 
     // import records sequentially
     for (const recordSummary of recordSummaries) {
@@ -85,7 +85,7 @@ export default class RecordsImportJob extends DataImportBaseJob {
 
       const recordUuid = Record.getUuid(recordSummary)
 
-      if (selectedRecordsUuids && !selectedRecordsUuids.includes(recordUuid)) {
+      if (selectedRecordsUuids && !selectedRecordsUuids.has(recordUuid)) {
         // record excluded by the user in the import preview: skip it entirely
         this.skippedRecordsUuids.add(recordUuid)
         this.incrementProcessedItems()

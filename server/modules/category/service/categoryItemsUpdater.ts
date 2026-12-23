@@ -59,6 +59,8 @@ export default class CategoryItemsUpdater {
   itemExtraPropsExtrator: (extra: { [key: string]: unknown }) => { [key: string]: unknown }
   itemsBatchInserter: BatchPersister<ArenaCategoryItem>
   itemsBatchUpdater: BatchPersister<ArenaCategoryItem>
+  // existing items of a published category (null parent uuid: first level items)
+  existingItemsByParentUuidAndCode: Map<ArenaUuid | null, Map<string, ArenaCategoryItem>>
   // processed items (without props) by ancestor codes + code (as a string)
   itemsCacheByCodes: { [codes: string]: CategoryItemCached }
   // latest index assigned to the children of every parent item
@@ -98,6 +100,7 @@ export default class CategoryItemsUpdater {
 
     // only when updating a published category
     this.existingItems = []
+    this.existingItemsByParentUuidAndCode = new Map()
     this.existingItemsProcessedByUuid = {}
   }
 
@@ -108,6 +111,16 @@ export default class CategoryItemsUpdater {
         { surveyId: this.surveyId, categoryUuid: Category.getUuid(this.category), draft: true },
         this.tx
       )
+      for (const item of this.existingItems) {
+        const parentUuid = CategoryItem.getParentUuid(item)
+        let itemsByCode = this.existingItemsByParentUuidAndCode.get(parentUuid)
+        if (!itemsByCode) {
+          itemsByCode = new Map()
+          this.existingItemsByParentUuidAndCode.set(parentUuid, itemsByCode)
+        }
+        const code = CategoryItem.getCode(item)
+        if (!itemsByCode.has(code)) itemsByCode.set(code, item)
+      }
     }
   }
 
@@ -195,10 +208,7 @@ export default class CategoryItemsUpdater {
 
   async _insertOrUpdateItemOfPublishedCategory({ level, parentItemUuid, code, itemProps }) {
     let item = null
-    const existingItem = this.existingItems.find(
-      (existingItem) =>
-        CategoryItem.getParentUuid(existingItem) === parentItemUuid && CategoryItem.getCode(existingItem) === code
-    )
+    const existingItem = this.existingItemsByParentUuidAndCode.get(parentItemUuid)?.get(code)
     if (existingItem) {
       const itemUuid = CategoryItem.getUuid(existingItem)
       if (Objects.isEqual(itemProps, CategoryItem.getProps(existingItem))) {

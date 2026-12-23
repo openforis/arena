@@ -130,43 +130,6 @@ export const updateChainStatusExec = ({
 export { migrateChainNames } from './chainNameMigration'
 export { migrateSamplingDesignPhaseProps } from './chainSamplingDesignMigration'
 
-const _updateChain = (
-  { user, surveyId, chain, chainDb }: { user: ArenaUser; surveyId: number; chain: ArenaChain; chainDb: ArenaChain },
-  client: DbClient
-) => {
-  const chainUuid = Chain.getUuid(chain)
-  const propsToUpdate = Chain.getPropsDiff(chain)(chainDb)
-  // activity log for each updated prop
-  const queryFns = Object.entries(propsToUpdate).map(([key, value]) => () => {
-    const content = { [ActivityLog.keysContent.uuid]: chainUuid, key, value }
-    const type = ActivityLog.type.chainPropUpdate
-    return ActivityLogRepository.insert(user, surveyId, type, content, false, client)
-  })
-  // chain props and validation update
-  const fields = {
-    [TableChain.columnSet.props]: propsToUpdate,
-    [TableChain.columnSet.validation]: Chain.getValidation(chain),
-  }
-  const params = { surveyId, chainUuid, dateModified: true, fields }
-  queryFns.push(() => ChainRepository.updateChain(params, client))
-
-  return DbUtils.runQueries(client, queryFns)
-}
-
-// ====== PERSIST
-/**
- * @deprecated
- */
-export const persistChain = async (
-  { user, surveyId, chain }: { user: ArenaUser; surveyId: number; chain: ArenaChain },
-  client: DbClient
-) => {
-  const chainDb = await ChainRepository.fetchChain({ surveyId, chainUuid: Chain.getUuid(chain) }, client)
-  return !A.isEmpty(chainDb)
-    ? _updateChain({ user, surveyId, chain, chainDb }, client)
-    : insertChain({ user, surveyId, chain }, client)
-}
-
 // ====== DELETE
 
 export const _deleteChain = async (

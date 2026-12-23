@@ -133,8 +133,6 @@ export const formatTime = (hour: unknown, minute: unknown, seconds?: unknown): s
 export const getTimeFormat = (includeSeconds: boolean): DateFormats =>
   includeSeconds ? formats.timeWithSeconds : formats.timeStorage
 
-export const parseDateISO = (dateStr: string): unknown => parse(dateStr, formats.dateISO)
-
 export const convertDateFromISOToDisplay = (dateStr: string): string | undefined =>
   convertDate({
     dateStr,
