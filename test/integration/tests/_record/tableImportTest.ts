@@ -1,131 +1,29 @@
-import fs from 'node:fs'
-import os from 'node:os'
-import path from 'node:path'
 import { PassThrough } from 'node:stream'
 import { finished } from 'node:stream/promises'
 
-import { getExtensionByFileFormat } from '@core/fileFormats'
 import * as Node from '@core/record/node'
 import * as Record from '@core/record/record'
 import * as NodeDef from '@core/survey/nodeDef'
-import * as NodeDefExpression from '@core/survey/nodeDefExpression'
 import * as Survey from '@core/survey/survey'
 import SystemError from '@core/systemError'
-import DataImportJob from '@server/modules/dataImport/service/dataImportJob/dataImportJob'
 import { DataImportTemplateService } from '@server/modules/dataImport/service/dataImportTemplateService'
 import DataImportValidationJob from '@server/modules/dataImport/service/dataImportValidationJob'
 import * as RecordManager from '@server/modules/record/manager/recordManager'
 import * as RecordService from '@server/modules/record/service/recordService'
-import { readHeadersAndRows, toFileContent } from '../../../utils/flatDataImportTestUtils'
-import * as SB from '../../../utils/surveyBuilder'
-
-const clusterName = 'cluster'
-const clusterIdName = 'cluster_id'
-const plotsCountName = 'plots_count'
-const plotName = 'plot'
-const plotIdName = 'plot_id'
-const plotSizeName = 'plot_size'
-const plotSizeDoubleName = 'plot_size_double'
-
-const _buildSurvey = ({ user }) =>
-  SB.survey(
-    user,
-    SB.entity(
-      clusterName,
-      SB.attribute(clusterIdName, NodeDef.nodeDefType.integer).key(),
-      SB.attribute(plotsCountName, NodeDef.nodeDefType.integer)
-        .readOnly()
-        .defaultValues(NodeDefExpression.createExpression({ expression: `count(${plotName}.${plotIdName})` })),
-      SB.entity(
-        plotName,
-        SB.attribute(plotIdName, NodeDef.nodeDefType.integer).key(),
-        SB.attribute(plotSizeName, NodeDef.nodeDefType.integer),
-        SB.attribute(plotSizeDoubleName, NodeDef.nodeDefType.integer)
-          .readOnly()
-          .defaultValues(NodeDefExpression.createExpression({ expression: `${plotSizeName} * 2` }))
-      ).multiple()
-    )
-  ).buildAndStore()
-
-const _writeTempFile = async ({ fileFormat, rows }) => {
-  const extension = getExtensionByFileFormat(fileFormat)
-  const filePath = path.join(os.tmpdir(), `arena_table_import_test_${Date.now()}_${Math.random()}.${extension}`)
-  fs.writeFileSync(filePath, await toFileContent({ fileFormat, rows }))
-  return filePath
-}
-
-const _runImport = async ({
-  user,
-  survey,
-  fileFormat,
-  rows,
-  entityName = plotName,
-  JobClass = DataImportJob,
-  ...params
-}) => {
-  const entityDef = Survey.getNodeDefByName(entityName)(survey)
-  const job = new JobClass({
-    user,
-    surveyId: Survey.getId(survey),
-    filePath: await _writeTempFile({ fileFormat, rows }),
-    fileFormat,
-    abortOnErrors: true,
-    cycle: Survey.cycleOneKey,
-    nodeDefUuid: NodeDef.getUuid(entityDef),
-    ...params,
-  })
-  await job.start()
-  return job
-}
-
-const _getChildValue = ({ survey, record, parentNode, childName }) => {
-  const childDef = Survey.getNodeDefByName(childName)(survey)
-  const child = Record.getNodeChildByDefUuid(parentNode, NodeDef.getUuid(childDef))(record)
-  return child ? Node.getValue(child) : undefined
-}
-
-const _fetchRecordsSummaries = async ({ survey }) => {
-  const surveyId = Survey.getId(survey)
-  const { list: recordSummaries } = await RecordManager.fetchRecordsSummaryBySurveyId({
-    surveyId,
-    cycle: Survey.cycleOneKey,
-    offset: 0,
-    limit: null,
-  })
-  const plotDef = Survey.getNodeDefByName(plotName)(survey)
-  const records = await Promise.all(
-    recordSummaries.map((recordSummary) =>
-      RecordManager.fetchRecordAndNodesByUuid({ surveyId, recordUuid: Record.getUuid(recordSummary) })
-    )
-  )
-  return records
-    .map((record) => {
-      const root = Record.getRootNode(record)
-      const plots = Record.getNodeChildrenByDefUuid(
-        root,
-        NodeDef.getUuid(plotDef)
-      )(record).reduce((acc, plot) => {
-        const plotId = _getChildValue({ survey, record, parentNode: plot, childName: plotIdName })
-        acc[plotId] = {
-          size: _getChildValue({ survey, record, parentNode: plot, childName: plotSizeName }),
-          sizeDouble: _getChildValue({ survey, record, parentNode: plot, childName: plotSizeDoubleName }),
-        }
-        return acc
-      }, {})
-      return {
-        clusterId: Number(_getChildValue({ survey, record, parentNode: root, childName: clusterIdName })),
-        plotsCount: _getChildValue({ survey, record, parentNode: root, childName: plotsCountName }),
-        plots,
-      }
-    })
-    .sort((a, b) => a.clusterId - b.clusterId)
-}
-
-const _expectJobSucceeded = (job) => {
-  if (!job.isSucceeded()) {
-    throw new Error(`Data import job not succeeded (status: ${job.status}): ${JSON.stringify(job.errors)}`)
-  }
-}
+import { assertTableRowNodeUuidsInRecord } from '@server/modules/record/service/recordTableRowNodes'
+import { readHeadersAndRows } from '../../../utils/flatDataImportTestUtils'
+import {
+  buildClusterPlotSurvey as _buildSurvey,
+  clusterIdName,
+  clusterName,
+  expectImportJobSucceeded as _expectJobSucceeded,
+  fetchClusterPlotRecordsSummaries as _fetchRecordsSummaries,
+  getChildValue as _getChildValue,
+  plotIdName,
+  plotName,
+  plotSizeName,
+  runClusterPlotImport as _runImport,
+} from './clusterPlotImportHelpers'
 
 export const tableImportTemplateOmitsAncestorKeysTest = async ({ user, fileFormat }) => {
   const survey = await _buildSurvey({ user })
@@ -242,17 +140,6 @@ export const tableImportScopedToOpenRecordTest = async ({ user, fileFormat }) =>
   })
 }
 
-const _waitUntil = async (predicate: () => Promise<boolean>, { timeoutMs = 15000, intervalMs = 200 } = {}) => {
-  const deadline = Date.now() + timeoutMs
-  while (Date.now() < deadline) {
-    if (await predicate()) return
-    await new Promise((resolve) => {
-      setTimeout(resolve, intervalMs)
-    })
-  }
-  throw new Error('Timed out waiting for condition')
-}
-
 export const tableImportBatchDeleteSelectedRowsTest = async ({ user, fileFormat }) => {
   const survey = await _buildSurvey({ user })
   const surveyId = Survey.getId(survey)
@@ -329,25 +216,27 @@ export const tableImportBatchDeleteSelectedRowsTest = async ({ user, fileFormat 
     plotDefUuid
   )(record1).find((plot) => _getChildValue({ survey, record: record1, parentNode: plot, childName: plotIdName }) === 1)
   const plot1Record2 = Record.getNodeChildrenByDefUuid(Record.getRootNode(record2), plotDefUuid)(record2)[0]
+  if (!plot1Record1 || !plot1Record2) {
+    throw new Error('Expected plot rows in both cluster records')
+  }
 
-  await RecordService.deleteNodes({
-    socketId: '',
-    user,
+  // deleteNodes dispatches through the records-update worker, which these in-process tests do not start.
+  const selectedNodeUuid = Node.getUuid(plot1Record1)
+  await assertTableRowNodeUuidsInRecord({
     surveyId,
-    cycle: Survey.cycleOneKey,
-    draft: false,
     recordUuid: record1Uuid,
     nodeDefUuid: plotDefUuid,
-    nodeUuids: [Node.getUuid(plot1Record1)],
-    timezoneOffset: 0,
-    lang: 'en',
-    clearNonApplicableValuesConfirmed: true,
+    nodeUuids: [selectedNodeUuid],
+  })
+  await RecordManager.deleteNode({
+    user,
+    survey,
+    record: record1,
+    nodeUuid: selectedNodeUuid,
   })
 
-  await _waitUntil(async () => {
-    const plotsAfter = (await _fetchRecordsSummaries({ survey })).find(({ clusterId }) => clusterId === 1)?.plots
-    return plotsAfter !== undefined && plotsAfter[1] === undefined && plotsAfter[2] !== undefined
-  })
+  const plotsAfter = (await _fetchRecordsSummaries({ survey })).find(({ clusterId }) => clusterId === 1)?.plots
+  expect(plotsAfter).toEqual({ 2: { size: 20, sizeDouble: 40 } })
 
   await expect(
     RecordService.deleteNodes({
