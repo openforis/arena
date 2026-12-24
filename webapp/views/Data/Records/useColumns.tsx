@@ -62,8 +62,8 @@ export const useColumns = ({ categoryItemsByCodeDefUuid, navigateToRecord, onRec
         renderHeaderExtra: hasCodeAndLabel(nodeDef)
           ? () => (
               <CodeViewMenuButton
-                choiceVisible={false}
                 codeView={codeViewSettings.codeViewByNodeDefUuid[NodeDef.getUuid(nodeDef)] ?? null}
+                iconOnly
                 nodeDef={nodeDef}
                 onChange={(codeView) => setNodeDefCodeView({ nodeDefUuid: NodeDef.getUuid(nodeDef), codeView })}
               />
