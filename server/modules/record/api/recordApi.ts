@@ -25,6 +25,7 @@ import * as Request from '@server/utils/request'
 import * as Response from '@server/utils/response'
 import { sendFile, sendOk, setContentTypeFile } from '@server/utils/response'
 import { sendRouteError } from '@server/utils/sendRouteError'
+import { StreamUtils } from '@server/utils/streamUtils'
 import UnauthorizedError from '@server/utils/unauthorizedError'
 import { assertFeatureEnabled } from '../../ai/service/featureGate'
 import {
@@ -43,6 +44,7 @@ import {
   requireSurveyViewPermission,
 } from '../../auth/authApiMiddleware'
 import { requireMobileAppMinVersion } from '../../mobile/api/mobileAppVersionMiddleware'
+import { createImageThumbnail, imageThumbnailContentType } from '../service/imageThumbnail'
 import * as RecordService from '../service/recordService'
 import { parseNodesBatchRequest } from '../service/update/nodesBatch/nodesBatchRequest'
 import { NodesBatchMessageKeys } from '../service/update/nodesBatch/nodesBatchTypes'
@@ -368,6 +370,33 @@ export const init = (app: Router) => {
       const { fileName, file, contentStream } = await fetchRecordNodeFileAsStream({ surveyId, recordUuid, nodeUuid })
       setContentTypeFile({ res, fileName, fileSize: SurveyFile.getSize(file) })
       Response.sendStream({ res, stream: contentStream })
+    }
+  )
+
+  app.get(
+    '/survey/:surveyId/record/:recordUuid/nodes/:nodeUuid/file-thumbnail',
+    requireRecordViewPermission,
+    requireNodeUuidBelongsToRecord,
+    requireNotOwnedRecordViewAllowed,
+    requireRecordReadableByUserGroup,
+    async (req, res) => {
+      const { surveyId, recordUuid, nodeUuid, fileUuid } = Request.getParams(req)
+
+      const { fileName, file, contentStream } = await fetchRecordNodeFileAsStream({ surveyId, recordUuid, nodeUuid })
+      const content = await StreamUtils.readStreamToBuffer(contentStream)
+      const thumbnail = await createImageThumbnail(content)
+
+      // the content of a file never changes, but the node can have another file than the requested one (just replaced)
+      const cacheable = fileUuid === SurveyFile.getUuid(file)
+      res.setHeader('Cache-Control', cacheable ? 'private, max-age=31536000' : 'no-store')
+      // original image when the thumbnail cannot be created: the client may be able to show it (e.g. HEIC)
+      Response.sendFileContent({
+        res,
+        fileName,
+        content: thumbnail ?? content,
+        contentSize: (thumbnail ?? content).length,
+        contentType: thumbnail ? imageThumbnailContentType : null,
+      })
     }
   )
 
