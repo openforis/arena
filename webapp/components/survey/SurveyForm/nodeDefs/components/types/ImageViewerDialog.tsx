@@ -29,7 +29,7 @@ export const ImageViewerDialog = ({ file = null, fileName, onClose, url }: Image
       <div className="image-viewer-dialog__file-name">{fileName}</div>
     </ModalBody>
     <ModalFooter>
-      <ButtonDownload fileName={fileName} href={url} variant="text" />
+      <ButtonDownload fileName={fileName} href={url} variant="contained" />
     </ModalFooter>
   </Modal>
 )

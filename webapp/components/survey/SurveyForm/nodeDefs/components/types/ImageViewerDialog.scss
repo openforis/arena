@@ -14,7 +14,7 @@
     align-items: center;
     justify-content: center;
     min-width: min(300px, 80vw);
-    min-height: 200px;
+    min-height: 100px;
 
     .loading-bar {
       position: relative;
@@ -23,7 +23,8 @@
 
     img {
       max-width: 100%;
-      max-height: 75vh;
+      // room left for the dialog margin (10vh), title, file name and footer: the download button must stay visible
+      max-height: max(100px, calc(90vh - 15rem));
       object-fit: contain;
     }
   }

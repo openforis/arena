@@ -1,6 +1,7 @@
 import type { Locator, Page } from '@playwright/test'
 import { readFileSync } from 'fs'
 import path from 'path'
+import sharp from 'sharp'
 
 import { TestId } from '@webapp/utils/testId'
 import { expect, test } from '../fixtures'
@@ -70,6 +71,31 @@ test.describe('Image preview enabled in the node def', () => {
     await wrapper.getByRole('button', { name: 'Delete' }).click()
     await page.getByTestId(TestId.modal.modal).getByRole('button', { name: 'Ok' }).click()
     await expect(img).toHaveCount(0)
+  })
+
+  test('keeps the download button of the dialog visible with a portrait image', async ({
+    page,
+    sampleSurvey: _,
+  }, testInfo) => {
+    const portraitImagePath = testInfo.outputPath('portrait.jpg')
+    await sharp({ create: { width: 1200, height: 1600, channels: 3, background: 'green' } }).toFile(portraitImagePath)
+
+    const wrapper = await addRecord(page)
+    await uploadImage({ page, input: wrapper.locator('input[type="file"]'), file: portraitImagePath })
+    const preview = wrapper.getByTestId(TestId.surveyForm.fileInlinePreview(clusterImage.name))
+    await preview.scrollIntoViewIfNeeded()
+    await preview.getByRole('button').click()
+
+    const dialog = page.getByTestId(TestId.modal.modal)
+    await expect.poll(() => naturalWidth(dialog.locator('img'))).toBe(1200)
+    for (const viewport of [
+      { width: 1366, height: 650 },
+      { width: 1440, height: 800 },
+      { width: 2560, height: 1440 },
+    ]) {
+      await page.setViewportSize(viewport)
+      await expect(dialog.getByRole('button', { name: 'Download' })).toBeInViewport({ ratio: 1 })
+    }
   })
 })
 
