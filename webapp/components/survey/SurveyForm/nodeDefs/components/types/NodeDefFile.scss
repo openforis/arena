@@ -49,6 +49,29 @@
     text-align: left;
   }
 
+  .survey-form__node-def-file__inline-preview {
+    // room left by the label and the buttons in the item height set in the designer, but never too small
+    --image-preview-max-height: max(8rem, calc(var(--grid-item-min-height, 0rem) - 5.5rem));
+
+    grid-column: 1 / -1;
+    margin-top: 0.5rem;
+
+    &--multiple {
+      --image-preview-max-height: 8rem;
+    }
+
+    .loading-bar {
+      position: relative;
+    }
+
+    img {
+      height: auto;
+      width: auto;
+      max-height: var(--image-preview-max-height);
+      max-width: 100%;
+    }
+  }
+
   .survey-form__node-def-file__tooltip-preview {
     display: inherit;
   }

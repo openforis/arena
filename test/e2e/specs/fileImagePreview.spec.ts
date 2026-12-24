@@ -1,0 +1,99 @@
+import type { Locator, Page } from '@playwright/test'
+import path from 'path'
+
+import { TestId } from '@webapp/utils/testId'
+import { expect, test } from '../fixtures'
+import { clusterImage } from '../fixtures/seed/sampleSurveyModel'
+import { FormDesigner } from '../helpers/formDesigner'
+import { RecordForm } from '../helpers/recordForm'
+import { Urls } from '../helpers/urls'
+
+const imagePath = path.resolve(process.cwd(), 'test/e2e/resources/item_image.png')
+const replacingImagePath = path.resolve(process.cwd(), 'web-resources/img/of_icon.png')
+
+const naturalWidth = (img: Locator) => img.evaluate((el: HTMLImageElement) => (el.complete ? el.naturalWidth : 0))
+
+const uploadImage = async ({ page, input, file }: { page: Page; input: Locator; file: string }) => {
+  const persisted = page.waitForResponse(
+    (response) => response.request().method() === 'POST' && /\/record\/[\w-]+\/node$/.test(response.url())
+  )
+  await input.setInputFiles(file)
+  expect((await persisted).ok()).toBeTruthy()
+}
+
+const addRecord = async (page: Page) => {
+  await page.goto(Urls.records)
+  await page.getByTestId(TestId.records.addBtn).click()
+  await expect(page.getByTestId(TestId.surveyForm.surveyForm)).toBeVisible()
+  return new RecordForm(page).nodeDefWrapper(clusterImage.name)
+}
+
+test.describe('Image preview enabled in the node def', () => {
+  test.use({ sampleSurveyOptions: { withClusterImage: true, clusterImagePreviewShown: true } })
+
+  test('shows, replaces, reloads and removes the image in the form', async ({ page, sampleSurvey: _ }) => {
+    const wrapper = await addRecord(page)
+    const img = wrapper.getByTestId(TestId.surveyForm.fileInlinePreview(clusterImage.name)).locator('img')
+    await expect(img).toHaveCount(0)
+
+    await uploadImage({ page, input: wrapper.locator('input[type="file"]'), file: imagePath })
+    await expect(img).toBeVisible()
+    await expect.poll(() => naturalWidth(img)).toBe(64)
+
+    await uploadImage({ page, input: wrapper.locator('input[type="file"]'), file: replacingImagePath })
+    await expect.poll(() => naturalWidth(img)).toBeGreaterThan(64)
+
+    // image downloaded from the server
+    await page.reload()
+    await expect(img).toBeVisible()
+    await expect.poll(() => naturalWidth(img)).toBeGreaterThan(64)
+
+    await wrapper.getByRole('button', { name: 'Delete' }).click()
+    await page.getByTestId(TestId.modal.modal).getByRole('button', { name: 'Ok' }).click()
+    await expect(img).toHaveCount(0)
+  })
+})
+
+test.describe('Image preview enabled in a multiple attribute', () => {
+  test.use({
+    sampleSurveyOptions: { withClusterImage: true, clusterImagePreviewShown: true, clusterImageMultiple: true },
+  })
+
+  test('shows a preview for every image', async ({ page, sampleSurvey: _ }) => {
+    const wrapper = await addRecord(page)
+    const images = wrapper.getByTestId(TestId.surveyForm.fileInlinePreview(clusterImage.name)).locator('img')
+
+    await uploadImage({ page, input: wrapper.locator('input[type="file"]').last(), file: imagePath })
+    await expect(images).toHaveCount(1)
+    await uploadImage({ page, input: wrapper.locator('input[type="file"]').last(), file: replacingImagePath })
+    await expect(images).toHaveCount(2)
+    await expect.poll(() => naturalWidth(images.first())).toBe(64)
+    await expect.poll(() => naturalWidth(images.last())).toBeGreaterThan(64)
+  })
+})
+
+test.describe('Image preview not enabled in the node def', () => {
+  test.use({ sampleSurveyOptions: { withClusterImage: true } })
+
+  test('shows the preview only in the tooltip, until enabled in the form designer', async ({
+    page,
+    sampleSurvey: _,
+  }) => {
+    const wrapper = await addRecord(page)
+    await uploadImage({ page, input: wrapper.locator('input[type="file"]'), file: imagePath })
+    await expect(wrapper.locator('.survey-form__node-def-file__download-btn')).toBeVisible()
+    await expect(wrapper.locator('img')).toHaveCount(0)
+    await wrapper.locator('.survey-form__node-def-file__download-btn').hover()
+    await expect(page.locator('.image-preview-tooltip img')).toBeVisible()
+
+    const designer = new FormDesigner(page)
+    await designer.goto()
+    await designer.edit(clusterImage.name)
+    const checkbox = page.getByRole('checkbox', { name: 'Show image preview in the form' })
+    await checkbox.check()
+    await expect(checkbox).toBeChecked()
+    // the option is only for images
+    await page.getByRole('button', { name: 'Video' }).click()
+    await expect(checkbox).toHaveCount(0)
+  })
+})

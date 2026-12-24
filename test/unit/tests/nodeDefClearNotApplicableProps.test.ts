@@ -46,6 +46,16 @@ describe('NodeDef.clearNotApplicableProps', () => {
     expect(NodeDef.isAutoCreateMinCountItems(clear(newEntityDef(true)))).toBe(true)
   })
 
+  it('clears imagePreviewShown only when the file type is not image', () => {
+    const newFileDef = (fileType: string) =>
+      NodeDef.newNodeDef(null, nodeDefType.file, [cycle], {
+        [propKeys.fileType]: fileType,
+        [propKeys.imagePreviewShown]: true,
+      })
+    expect(NodeDef.isImagePreviewShown(clear(newFileDef(NodeDef.fileTypeValues.image)))).toBe(true)
+    expect(NodeDef.isImagePreviewShown(clear(newFileDef(NodeDef.fileTypeValues.video)))).toBe(false)
+  })
+
   it('clears hiddenWhenNotRelevant only when there are no relevance conditions', () => {
     const layout = { [NodeDefLayout.keys.hiddenWhenNotRelevant]: true }
     const isHiddenWhenNotRelevant = NodeDefLayout.isHiddenWhenNotRelevant(cycle)

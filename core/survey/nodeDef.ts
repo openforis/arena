@@ -129,6 +129,7 @@ export const propKeys = {
   maxFileSize: 'maxFileSize', // max file size in MB
   fileType: 'fileType',
   geotagInformationShown: 'geotagInformationShown',
+  imagePreviewShown: 'imagePreviewShown',
   screenCaptureInMapAllowed: 'screenCaptureInMapAllowed',
 
   // Time
@@ -364,6 +365,7 @@ export const getMaxFileSize = (nodeDef: ArenaAnyNodeDef): number =>
 export const getFileType = (nodeDef: ArenaAnyNodeDef): string =>
   getProp<string>(propKeys.fileType, fileTypeValues.other)(nodeDef)
 export const isGeotagInformationShown: NodeDefPredicate = ObjectUtils.isPropTrue(propKeys.geotagInformationShown)
+export const isImagePreviewShown: NodeDefPredicate = ObjectUtils.isPropTrue(propKeys.imagePreviewShown)
 export const isScreenCaptureInMapAllowed: NodeDefPredicate = ObjectUtils.isPropTrue(propKeys.screenCaptureInMapAllowed)
 // geo
 export const isPositionTracking: NodeDefPredicate = ObjectUtils.isPropTrue(propKeys.positionTracking)
@@ -1081,6 +1083,9 @@ export const canHaveAutoIncrementalKey = ({
 export const canShowGeotagInformation = (nodeDef: ArenaAnyNodeDef): boolean =>
   getFileType(nodeDef) === fileTypeValues.image
 
+export const canShowImagePreview = (nodeDef: ArenaAnyNodeDef): boolean =>
+  isFile(nodeDef) && getFileType(nodeDef) === fileTypeValues.image
+
 export const canAllowScreenCaptureInMap = (nodeDef: ArenaAnyNodeDef): boolean =>
   isFile(nodeDef) && getFileType(nodeDef) === fileTypeValues.image
 
@@ -1135,6 +1140,10 @@ const notApplicablePropClearers = (cycle: string): NotApplicablePropClearer[] =>
   {
     isToClear: (nodeDef) => !canShowGeotagInformation(nodeDef) && isGeotagInformationShown(nodeDef),
     clear: setProp(propKeys.geotagInformationShown, false),
+  },
+  {
+    isToClear: (nodeDef) => !canShowImagePreview(nodeDef) && isImagePreviewShown(nodeDef),
+    clear: setProp(propKeys.imagePreviewShown, false),
   },
   {
     isToClear: (nodeDef) => !canAllowScreenCaptureInMap(nodeDef) && isScreenCaptureInMapAllowed(nodeDef),

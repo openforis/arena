@@ -191,7 +191,16 @@ const NodeDefEntityFormGrid = (props: NodeDefEntityFormGridProps) => {
       // a multiple taxon attribute keeps the height set in the designer: its values scroll inside it
       const height = childDef && NodeDef.isTaxon(childDef) && NodeDef.isMultiple(childDef) ? minHeight : undefined
 
-      acc[i] = { gridColumnStart, gridColumnEnd, gridRowStart, gridRowEnd, minHeight, height }
+      acc[i] = {
+        gridColumnStart,
+        gridColumnEnd,
+        gridRowStart,
+        gridRowEnd,
+        minHeight,
+        height,
+        // height set in the designer, used to size the content (e.g. image preview)
+        '--grid-item-min-height': minHeight,
+      }
 
       currentRowMaxRowEnd = newRow ? gridRowEnd : Math.max(currentRowMaxRowEnd, gridRowEnd)
       lastColumnEnd = gridColumnEnd

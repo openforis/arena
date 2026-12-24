@@ -159,6 +159,7 @@ Damit lassen sich ganze Bereiche abhängig vom angemeldeten Benutzer, etwa seine
     maxFileSize: 'Maximale Dateigröße (MB)',
     numberOfFiles: 'Unter Validierungen kann die minimale und maximale Dateianzahl geändert werden.',
     showGeotagInformation: 'Geotag-Informationen anzeigen',
+    showImagePreview: 'Bildvorschau im Formular anzeigen',
     allowScreenCaptureInMap: 'Speichern von Bildschirmfotos in der Kartenansicht erlauben',
   },
   filterVariable: 'Variable zum Filtern von Elementen',

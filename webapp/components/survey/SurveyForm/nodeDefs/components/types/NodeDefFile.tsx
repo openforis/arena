@@ -1,8 +1,9 @@
 import './NodeDefFile.scss'
 
 import { useCallback, useState } from 'react'
+import classNames from 'classnames'
 
-import { type ArenaRecordNode, PointFactory, Points } from '@openforis/arena-core'
+import { type ArenaRecordNode, type ArenaUuid, PointFactory, Points } from '@openforis/arena-core'
 
 import * as Node from '@core/record/node'
 import * as NodeDef from '@core/survey/nodeDef'
@@ -13,6 +14,7 @@ import { TooltipNew } from '@webapp/components/TooltipNew'
 import * as API from '@webapp/service/api'
 import { useAppDispatch } from '@webapp/store'
 import { NotificationActions } from '@webapp/store/ui'
+import { TestId } from '@webapp/utils/testId'
 import { MapTriggerButton } from '../MapTriggerButton'
 import type { NodeDefComponentProps } from '../nodeDefComponentProps'
 import NodeDeleteButton from '../NodeDeleteButton'
@@ -35,7 +37,7 @@ const FileInput = (props: FileInputProps) => {
 
   const dispatch = useAppDispatch()
 
-  const [fileUploaded, setFileUploaded] = useState(null)
+  const [fileUploaded, setFileUploaded] = useState<{ fileUuid: ArenaUuid; file: File } | null>(null)
   const [showMap, setShowMap] = useState(false)
   const [imageFileMarkerPoint, setImageFileMarkerPoint] = useState(null)
 
@@ -46,18 +48,23 @@ const FileInput = (props: FileInputProps) => {
   const fileNameDisplayed = fileName || fileUuid
   const buttonLabel = isImage ? undefined : fileNameDisplayed
   const fileReady = !edit && fileUuid
+  // the image just uploaded by this client: no need to download it
+  const localFile = fileUploaded?.fileUuid === fileUuid ? fileUploaded.file : null
+  // table cells are too small: the preview is always in the tooltip there
+  const imagePreviewInline = isImage && !insideTable && NodeDef.isImagePreviewShown(nodeDef)
   const fileUrl = API.getRecordNodeFileUrl({ surveyId, node })
 
   const updateDisabled = edit || !canEditRecord || readOnly
 
   const handleFileChange = (file) => {
+    const newFileUuid = uuidv4()
     const value = {
-      [Node.valuePropsFile.fileUuid]: uuidv4(),
+      [Node.valuePropsFile.fileUuid]: newFileUuid,
       [Node.valuePropsFile.fileName]: file.name,
       [Node.valuePropsFile.fileSize]: file.size,
     }
     updateNode(nodeDef, node, value, file)
-    setFileUploaded(file)
+    setFileUploaded({ fileUuid: newFileUuid, file })
   }
 
   const handleNodeDelete = () => {
@@ -115,16 +122,17 @@ const FileInput = (props: FileInputProps) => {
       {fileReady && (
         <>
           {isImage &&
+            !imagePreviewInline &&
             // when file is an image, show the image preview in a tooltip
             downloadButtonWrapper(
               <TooltipNew
                 className="image-preview-tooltip"
-                renderTitle={() => <ImagePreview path={fileUrl} file={fileUploaded} />}
+                renderTitle={() => <ImagePreview path={fileUrl} file={localFile} />}
               >
                 {downloadButton}
               </TooltipNew>
             )}
-          {!isImage && downloadButtonWrapper(downloadButton)}
+          {(!isImage || imagePreviewInline) && downloadButtonWrapper(downloadButton)}
 
           {isImage && NodeDef.isGeotagInformationShown(nodeDef) && (
             <MapTriggerButton
@@ -142,6 +150,18 @@ const FileInput = (props: FileInputProps) => {
 
           {!updateDisabled && (
             <NodeDeleteButton disabled={updateDisabled} nodeDef={nodeDef} node={node} removeNode={handleNodeDelete} />
+          )}
+
+          {imagePreviewInline && (
+            <div
+              className={classNames('survey-form__node-def-file__inline-preview', {
+                'survey-form__node-def-file__inline-preview--multiple': NodeDef.isMultiple(nodeDef),
+              })}
+              data-testid={TestId.surveyForm.fileInlinePreview(NodeDef.getName(nodeDef))}
+            >
+              {/* the URL depends only on the node: the key reloads the preview when the file is replaced */}
+              <ImagePreview key={fileUuid} path={fileUrl} file={localFile} />
+            </div>
           )}
         </>
       )}
