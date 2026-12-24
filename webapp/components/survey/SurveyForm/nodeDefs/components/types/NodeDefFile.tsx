@@ -1,7 +1,6 @@
 import './NodeDefFile.scss'
 
 import { useCallback, useState } from 'react'
-import classNames from 'classnames'
 
 import { type ArenaRecordNode, type ArenaUuid, PointFactory, Points } from '@openforis/arena-core'
 
@@ -23,6 +22,7 @@ import NodeDeleteButton from '../NodeDeleteButton'
 
 import { ImagePreview } from './ImagePreview'
 import { ImageViewerDialog } from './ImageViewerDialog'
+import { InlineImagePreview } from './InlineImagePreview'
 
 type FileInputProps = NodeDefComponentProps & {
   surveyInfo: Record<string, any>
@@ -159,21 +159,15 @@ const FileInput = (props: FileInputProps) => {
           )}
 
           {imagePreviewInline && (
-            <div
-              className={classNames('survey-form__node-def-file__inline-preview', {
-                'survey-form__node-def-file__inline-preview--multiple': NodeDef.isMultiple(nodeDef),
-              })}
-              data-testid={TestId.surveyForm.fileInlinePreview(NodeDef.getName(nodeDef))}
-            >
-              <button
-                className="survey-form__node-def-file__inline-preview-btn"
-                onClick={() => setImageViewerOpen(true)}
-                title={t('surveyForm:nodeDefFile.enlargeImage')}
-                type="button"
-              >
-                <ImagePreview key={fileUuid} alt={fileNameDisplayed} path={thumbnailUrl} file={localFile} />
-              </button>
-            </div>
+            <InlineImagePreview
+              key={fileUuid}
+              alt={fileNameDisplayed}
+              file={localFile}
+              multiple={NodeDef.isMultiple(nodeDef)}
+              onClick={() => setImageViewerOpen(true)}
+              testId={TestId.surveyForm.fileInlinePreview(NodeDef.getName(nodeDef))}
+              url={thumbnailUrl}
+            />
           )}
           {imageViewerOpen && (
             <ImageViewerDialog

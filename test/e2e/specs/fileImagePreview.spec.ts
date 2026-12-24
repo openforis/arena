@@ -34,10 +34,13 @@ test.describe('Image preview enabled in the node def', () => {
 
   test('shows, replaces, reloads and removes the image in the form', async ({ page, sampleSurvey: _ }) => {
     const wrapper = await addRecord(page)
-    const img = wrapper.getByTestId(TestId.surveyForm.fileInlinePreview(clusterImage.name)).locator('img')
+    const preview = wrapper.getByTestId(TestId.surveyForm.fileInlinePreview(clusterImage.name))
+    const img = preview.locator('img')
     await expect(img).toHaveCount(0)
 
     await uploadImage({ page, input: wrapper.locator('input[type="file"]'), file: imagePath })
+    // the image is loaded only when it comes into view
+    await preview.scrollIntoViewIfNeeded()
     await expect(img).toBeVisible()
     await expect.poll(() => naturalWidth(img)).toBe(64)
 
@@ -47,6 +50,7 @@ test.describe('Image preview enabled in the node def', () => {
     // thumbnail downloaded from the server
     const thumbnailResponse = page.waitForResponse(/\/file-thumbnail\?/)
     await page.reload()
+    await preview.scrollIntoViewIfNeeded()
     expect((await thumbnailResponse).headers()['content-type']).toBe('image/webp')
     await expect(img).toBeVisible()
     await expect.poll(() => naturalWidth(img)).toBeGreaterThan(64)
@@ -76,14 +80,47 @@ test.describe('Image preview enabled in a multiple attribute', () => {
 
   test('shows a preview for every image', async ({ page, sampleSurvey: _ }) => {
     const wrapper = await addRecord(page)
-    const images = wrapper.getByTestId(TestId.surveyForm.fileInlinePreview(clusterImage.name)).locator('img')
+    const previews = wrapper.getByTestId(TestId.surveyForm.fileInlinePreview(clusterImage.name))
+    const images = previews.locator('img')
 
     await uploadImage({ page, input: wrapper.locator('input[type="file"]').last(), file: imagePath })
+    await previews.first().scrollIntoViewIfNeeded()
     await expect(images).toHaveCount(1)
     await uploadImage({ page, input: wrapper.locator('input[type="file"]').last(), file: replacingImagePath })
+    await expect(previews).toHaveCount(2)
+    await previews.last().scrollIntoViewIfNeeded()
     await expect(images).toHaveCount(2)
     await expect.poll(() => naturalWidth(images.first())).toBe(64)
     await expect.poll(() => naturalWidth(images.last())).toBeGreaterThan(64)
+  })
+
+  test('requests each image only when it comes into view', async ({ page, sampleSurvey: _ }) => {
+    const wrapper = await addRecord(page)
+    const previews = wrapper.getByTestId(TestId.surveyForm.fileInlinePreview(clusterImage.name))
+    const filesCount = 4
+    for (let count = 1; count <= filesCount; count += 1) {
+      // NOSONAR: one upload after the other, as a user does
+      await uploadImage({ page, input: wrapper.locator('input[type="file"]').last(), file: replacingImagePath })
+      await expect(previews).toHaveCount(count)
+    }
+
+    const requestedUrls = new Set<string>()
+    page.on('request', (request) => {
+      if (request.url().includes('/file-thumbnail')) requestedUrls.add(request.url())
+    })
+    await page.reload()
+    await expect(previews).toHaveCount(filesCount)
+    // the images are below the visible part of the form
+    await expect(previews.first()).not.toBeInViewport()
+    expect(requestedUrls.size).toBe(0)
+
+    await previews.first().scrollIntoViewIfNeeded()
+    await expect(previews.first().locator('img')).toBeVisible()
+    await expect(previews.last()).not.toBeInViewport()
+    expect(requestedUrls.size).toBeLessThan(filesCount)
+
+    await previews.last().scrollIntoViewIfNeeded()
+    await expect(previews.last().locator('img')).toBeVisible()
   })
 })
 

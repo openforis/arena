@@ -60,6 +60,11 @@
       --image-preview-max-height: 8rem;
     }
 
+    // room reserved until the image is loaded: the previews below stay out of view (and are not requested)
+    &--not-loaded {
+      min-height: var(--image-preview-max-height);
+    }
+
     .loading-bar {
       position: relative;
     }
