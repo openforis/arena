@@ -9,6 +9,7 @@ import { clusterImage } from '../fixtures/seed/sampleSurveyModel'
 import { FormDesigner } from '../helpers/formDesigner'
 import { RecordForm } from '../helpers/recordForm'
 import { Urls } from '../helpers/urls'
+import { saveAreaScreenshot, saveScreenshot, savingWhatsNewScreenshots } from '../helpers/whatsNewScreenshots'
 
 const imagePath = path.resolve(process.cwd(), 'test/e2e/resources/item_image.png')
 const replacingImagePath = path.resolve(process.cwd(), 'web-resources/img/of_icon.png')
@@ -177,5 +178,44 @@ test.describe('Image preview not enabled in the node def', () => {
     // the option is only for images
     await page.getByRole('button', { name: 'Video' }).click()
     await expect(checkbox).toHaveCount(0)
+  })
+})
+
+const describeWhatsNewScreenshots = savingWhatsNewScreenshots ? test.describe : () => undefined
+
+describeWhatsNewScreenshots("What's new screenshots", () => {
+  test.use({
+    sampleSurveyOptions: { withClusterImage: true, clusterImagePreviewShown: true },
+    viewport: { width: 1366, height: 900 },
+  })
+
+  test('image preview: form designer, data entry and dialog', async ({ page, sampleSurvey: _ }) => {
+    const designer = new FormDesigner(page)
+    await designer.goto()
+    const designerItem = page
+      .locator('.react-grid-item')
+      .filter({ has: page.getByTestId(TestId.surveyForm.nodeDefWrapper(clusterImage.name)) })
+    await designerItem.scrollIntoViewIfNeeded()
+    await saveAreaScreenshot({ page, locators: [designerItem], name: 'imagePreviewDesigner' })
+
+    const wrapper = await addRecord(page)
+    const examplePhoto = path.resolve(
+      process.cwd(),
+      'server/modules/survey/manager/itemImagesTemplateExamples/forest.jpg'
+    )
+    await uploadImage({ page, input: wrapper.locator('input[type="file"]'), file: examplePhoto })
+    const preview = wrapper.getByTestId(TestId.surveyForm.fileInlinePreview(clusterImage.name))
+    await preview.scrollIntoViewIfNeeded()
+    await expect(preview.locator('img')).toBeVisible()
+    await page.mouse.move(0, 0)
+    await saveAreaScreenshot({ page, locators: [wrapper], name: 'imagePreviewDataEntry', type: 'jpeg' })
+
+    await preview.getByRole('button').click()
+    const dialog = page.getByTestId(TestId.modal.modal)
+    await expect(dialog.locator('img')).toBeVisible()
+    await page.mouse.move(0, 0)
+    // dialogs fade in
+    await page.waitForFunction(() => document.getAnimations().every(({ playState }) => playState !== 'running'))
+    await saveScreenshot(page.locator('.image-viewer-dialog .modal-content'), 'imagePreviewDialog', 'jpeg')
   })
 })

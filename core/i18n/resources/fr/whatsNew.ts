@@ -2,6 +2,12 @@ export default {
   dontShowAgain: 'Ne plus afficher',
   experimental: 'Expérimental',
   items: {
+    imagePreview: {
+      title: `Aperçu de l'image dans le formulaire de saisie`,
+      description: `Les attributs fichier de type **Image** peuvent maintenant afficher la photo directement dans le formulaire de saisie : dans le concepteur de formulaire, modifiez l'attribut et cochez **Afficher l'aperçu de l'image dans le formulaire**.
+
+L'aperçu s'adapte à la hauteur donnée à l'attribut dans le concepteur de formulaire, où un emplacement réservé indique sa position. Lors de la saisie, cliquez sur l'aperçu pour voir l'image en plus grand et télécharger le fichier d'origine avec **Télécharger**. Les aperçus ne sont chargés que lorsqu'ils deviennent visibles : les formulaires contenant beaucoup de photos restent rapides.`,
+    },
     itemImages: {
       title: 'Images des éléments de catégorie et des taxons',
       description: `Les éléments de catégorie et les taxons peuvent maintenant avoir des **images** (jusqu'à 5 chacun), par exemple des photos de référence d'une classe d'utilisation des terres ou d'une espèce d'arbre : ouvrez un élément dans l'éditeur de catégorie, ou un taxon dans l'éditeur de taxonomie, et cliquez sur **Ajouter une image** (ou déposez ou collez une image). Définissez le type d'image, une légende et le crédit ; cliquez sur une image pour l'agrandir ou la télécharger.
