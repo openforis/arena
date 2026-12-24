@@ -100,6 +100,7 @@ export default {
       rawEdit: 'Түүхийг засах',
     },
     replaceQueryConfirmMessage: 'Одоогийн хүсэлтийг сонгосон хүсэлтээр солих уу?',
+    showCodeLabels: 'Кодын шошгыг харуулах',
     showCodes: 'Кодуудыг харуулах',
     showTotalAndPercentage: 'Нийт дүн ба хувийг харуулах',
     total: 'Нийт',

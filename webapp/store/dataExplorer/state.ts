@@ -12,6 +12,7 @@ const keys = {
   recordEditModalProps: 'recordEditModalProps',
   selectedQuerySummaryUuid: 'selectedQuerySummaryUuid',
   codesVisible: 'codesVisible',
+  codeLabelsVisible: 'codeLabelsVisible',
   totalsVisible: 'totalsVisible',
 }
 
@@ -45,6 +46,7 @@ const getQuery = getProp(keys.query)
 const getRecordEditModalProps = getProp(keys.recordEditModalProps)
 const getSelectedQuerySummaryUuid = getProp(keys.selectedQuerySummaryUuid)
 const codesVisible = (state) => getProp(keys.codesVisible)(state) === true
+const codeLabelsVisible = (state) => getProp(keys.codeLabelsVisible)(state) === true
 const totalsVisible = (state) => getProp(keys.totalsVisible)(state) === true
 
 // update (context data explorer state)
@@ -107,7 +109,9 @@ const assocRecordEditModalProps = A.assoc(keys.recordEditModalProps)
 
 const dissocRecordEditModalProps = A.dissoc(keys.recordEditModalProps)
 
-const assocCodesVisible = A.assoc(keys.codesVisible)
+const assocCodeViewOptions =
+  ({ codesVisible, codeLabelsVisible }) =>
+  (state) => ({ ...state, [keys.codesVisible]: codesVisible, [keys.codeLabelsVisible]: codeLabelsVisible })
 const assocTotalsVisible = A.assoc(keys.totalsVisible)
 
 // utils
@@ -130,6 +134,7 @@ export const DataExplorerState = {
   getSelectedQuerySummaryUuid,
   getRecordEditModalProps,
   codesVisible,
+  codeLabelsVisible,
   totalsVisible,
   // update
   assocChartType,
@@ -140,7 +145,7 @@ export const DataExplorerState = {
   assocSelectedQuerySummaryUuid,
   assocRecordEditModalProps,
   dissocRecordEditModalProps,
-  assocCodesVisible,
+  assocCodeViewOptions,
   assocTotalsVisible,
 
   // utils

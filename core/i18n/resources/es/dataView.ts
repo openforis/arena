@@ -100,6 +100,7 @@ Es el formato utilizado por herramientas de análisis de vegetación como Turbov
       rawEdit: 'Edición en bruto',
     },
     replaceQueryConfirmMessage: '¿Reemplazar la consulta actual por la seleccionada?',
+    showCodeLabels: 'Mostrar etiquetas de los códigos',
     showCodes: 'Mostrar códigos',
     showTotalAndPercentage: 'Mostrar total y porcentaje',
     total: 'Total',

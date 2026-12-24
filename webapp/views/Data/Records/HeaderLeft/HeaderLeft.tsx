@@ -31,6 +31,7 @@ import { RecordKeyValuesExtractor } from '../recordKeyValuesExtractor'
 import { FormPreviewButton } from './FormPreviewButton'
 import { RecordMergePreviewModal } from './RecordMergePreviewModal'
 import { RecordsDataExportModal } from './RecordsDataExportModal'
+import { RecordsViewOptionsButton } from './RecordsViewOptionsButton'
 import { UpdateRecordsStepDropdown } from './UpdateRecordsStepDropdown'
 
 const extractMergeSourceAndTargetRecordsFromSelectedRecords = ({ selectedItems }) => {
@@ -286,6 +287,7 @@ const HeaderLeft = ({
               variant="outlined"
             />
           )}
+          <RecordsViewOptionsButton />
           {canValidateAllRecords && (
             <ButtonDownload label="dataView:records.validateAll" onClick={onValidateAllRecordsClick} />
           )}

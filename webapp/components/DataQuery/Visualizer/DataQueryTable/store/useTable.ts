@@ -1,7 +1,7 @@
 import { useLayoutEffect, useState } from 'react'
 
-import { ColumnNodeDef } from '@common/model/db'
 import { Query } from '@common/model/query'
+import { getVisibleColumnsWidthRatio } from '@webapp/components/survey/codeViewOptions'
 import * as NodeDefUIProps from '@webapp/components/survey/SurveyForm/nodeDefs/nodeDefUIProps'
 import { DataExplorerSelectors } from '@webapp/store/dataExplorer'
 import { useNodeDefsByUuids } from '@webapp/store/survey'
@@ -17,6 +17,9 @@ export const useTable = ({ data, setData, percentageVisible = false }) => {
   const nodeDefsSelectorVisible = DataExplorerSelectors.useIsNodeDefsSelectorVisible()
   const query = DataExplorerSelectors.useQuery()
 
+  const codesVisible = DataExplorerSelectors.useCodesVisible()
+  const codeLabelsVisible = DataExplorerSelectors.useCodeLabelsVisible()
+
   const [colWidth, setColWidth] = useState(null)
 
   const modeAggregate = Query.isModeAggregate(query)
@@ -25,14 +28,18 @@ export const useTable = ({ data, setData, percentageVisible = false }) => {
     : Query.getAttributeDefUuids(query)
   const nodeDefCols = useNodeDefsByUuids(nodeDefColUuids)
   const dimensionDefs = useNodeDefsByUuids(modeAggregate ? Query.getDimensions(query) : [])
+  const getColsNumber = (nodeDefs) =>
+    nodeDefs.reduce(
+      (tot, nodeDef) => tot + getVisibleColumnsWidthRatio({ nodeDef, codesVisible, codeLabelsVisible }),
+      0
+    )
   let colsNumber
   if (Query.isModeRawEdit(query)) {
     colsNumber = nodeDefCols.reduce((tot, nodeDefCol) => tot + NodeDefUIProps.getFormFieldsLength(nodeDefCol), 0)
   } else if (modeAggregate) {
-    colsNumber =
-      dimensionDefs.flatMap(ColumnNodeDef.getColumnNames).length + getMeasuresColsNumber({ query, percentageVisible })
+    colsNumber = getColsNumber(dimensionDefs) + getMeasuresColsNumber({ query, percentageVisible })
   } else {
-    colsNumber = nodeDefCols.flatMap(ColumnNodeDef.getColumnNames).length
+    colsNumber = getColsNumber(nodeDefCols)
   }
 
   const colIndexWidth = 70

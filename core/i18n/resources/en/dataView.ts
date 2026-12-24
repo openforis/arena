@@ -100,6 +100,7 @@ This is the format used by vegetation analysis tools such as Turboveg, Juice and
       rawEdit: 'Raw edit',
     },
     replaceQueryConfirmMessage: 'Replace current query with the selected one?',
+    showCodeLabels: 'Show code labels',
     showCodes: 'Show codes',
     showTotalAndPercentage: 'Show total and percentage',
     total: 'Total',

@@ -103,6 +103,7 @@ export default {
       rawEdit: 'Редактировать исходные данные',
     },
     replaceQueryConfirmMessage: 'Заменить текущий запрос выбранным?',
+    showCodeLabels: 'Показать метки кодов',
     showCodes: 'Показать коды',
     showTotalAndPercentage: 'Показать итог и процент',
     total: 'Итого',

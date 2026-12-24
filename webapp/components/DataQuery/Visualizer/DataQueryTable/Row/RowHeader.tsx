@@ -8,6 +8,7 @@ import { ColumnHeader } from './Column'
 
 type RowHeaderProps = {
   codesVisible: boolean
+  codeLabelsVisible: boolean
   colIndexWidth: number
   colWidth: number
   dataLoading?: boolean
@@ -22,6 +23,7 @@ type RowHeaderProps = {
 const RowHeader = (props: RowHeaderProps) => {
   const {
     codesVisible,
+    codeLabelsVisible,
     colIndexWidth,
     colWidth,
     dataLoading,
@@ -43,6 +45,7 @@ const RowHeader = (props: RowHeaderProps) => {
         <ColumnHeader
           key={NodeDef.getUuid(nodeDef)}
           codesVisible={codesVisible}
+          codeLabelsVisible={codeLabelsVisible}
           colWidth={colWidth}
           dataLoading={dataLoading}
           nodeDef={nodeDef}

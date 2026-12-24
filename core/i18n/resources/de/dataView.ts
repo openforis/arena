@@ -102,6 +102,7 @@ Dieses Format wird von Vegetationsanalysewerkzeugen wie Turboveg, Juice und Synb
       rawEdit: 'Rohdaten bearbeiten',
     },
     replaceQueryConfirmMessage: 'Aktuelle Abfrage durch die ausgewählte ersetzen?',
+    showCodeLabels: 'Bezeichnungen der Codes anzeigen',
     showCodes: 'Codes anzeigen',
     showTotalAndPercentage: 'Gesamtsumme und Prozentsatz anzeigen',
     total: 'Gesamt',

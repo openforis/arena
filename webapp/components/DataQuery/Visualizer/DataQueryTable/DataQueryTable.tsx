@@ -28,6 +28,7 @@ const DataQueryTable = (props: DataQueryTableProps) => {
   const i18n = useI18n()
   const query = DataExplorerSelectors.useQuery()
   const codesVisible = DataExplorerSelectors.useCodesVisible()
+  const codeLabelsVisible = DataExplorerSelectors.useCodeLabelsVisible()
   const totalsVisibleSelected = DataExplorerSelectors.useTotalsVisible()
   const onChangeQuery = DataExplorerHooks.useSetQuery()
   const totalsVisible =
@@ -56,6 +57,7 @@ const DataQueryTable = (props: DataQueryTableProps) => {
     <div className="table__rows">
       <RowHeader
         codesVisible={codesVisible}
+        codeLabelsVisible={codeLabelsVisible}
         colWidth={colWidth}
         colIndexWidth={colIndexWidth}
         dataLoading={dataLoading}
@@ -76,6 +78,7 @@ const DataQueryTable = (props: DataQueryTableProps) => {
             <RowData
               key={rowNo}
               codesVisible={codesVisible}
+              codeLabelsVisible={codeLabelsVisible}
               colIndexWidth={colIndexWidth}
               colWidth={colWidth}
               nodeDefCols={nodeDefCols}
@@ -90,6 +93,7 @@ const DataQueryTable = (props: DataQueryTableProps) => {
           <RowData
             className="table__row--total"
             codesVisible={codesVisible}
+            codeLabelsVisible={codeLabelsVisible}
             colIndexWidth={colIndexWidth}
             colWidth={colWidth}
             nodeDefCols={nodeDefCols}

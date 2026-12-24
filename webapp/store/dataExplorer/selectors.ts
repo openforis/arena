@@ -10,5 +10,6 @@ export const DataExplorerSelectors = {
   useSelectedQuerySummaryUuid: () => useSelector(DataExplorerState.getSelectedQuerySummaryUuid),
   useRecordEditModalProps: () => useSelector(DataExplorerState.getRecordEditModalProps),
   useCodesVisible: () => useSelector(DataExplorerState.codesVisible),
+  useCodeLabelsVisible: () => useSelector(DataExplorerState.codeLabelsVisible),
   useTotalsVisible: () => useSelector(DataExplorerState.totalsVisible),
 }

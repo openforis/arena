@@ -102,6 +102,7 @@ Ovo je format koji koriste alati za analizu vegetacije kao što su Turboveg, Jui
       rawEdit: 'Uređivanje neobrađenih',
     },
     replaceQueryConfirmMessage: 'Zamijeniti trenutni upit izabranim?',
+    showCodeLabels: 'Prikaži oznake šifara',
     showCodes: 'Prikaži šifre',
     showTotalAndPercentage: 'Prikaži ukupno i procenat',
     total: 'Ukupno',

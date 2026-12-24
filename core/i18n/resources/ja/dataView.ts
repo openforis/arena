@@ -101,6 +101,7 @@ export default {
       rawEdit: '生データ編集',
     },
     replaceQueryConfirmMessage: '現在のクエリを選択したクエリで置き換えますか？',
+    showCodeLabels: 'コードのラベルを表示',
     showCodes: 'コードを表示',
     showTotalAndPercentage: '合計と割合を表示',
     total: '合計',

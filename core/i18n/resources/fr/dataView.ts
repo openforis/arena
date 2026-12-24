@@ -103,6 +103,7 @@ C'est le format utilisé par les outils d'analyse de la végétation comme Turbo
       rawEdit: 'Édition brute',
     },
     replaceQueryConfirmMessage: 'Remplacer la requête actuelle par la requête sélectionnée ?',
+    showCodeLabels: 'Afficher les étiquettes des codes',
     showCodes: 'Afficher les codes',
     showTotalAndPercentage: 'Afficher le total et le pourcentage',
     total: 'Total',

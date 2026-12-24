@@ -11,6 +11,7 @@ import LinkRecord from './LinkRecord'
 type RowDataProps = {
   className?: string
   codesVisible: boolean
+  codeLabelsVisible: boolean
   colIndexWidth: number
   colWidth: number
   nodeDefCols: ArenaAnyNodeDef[]
@@ -22,7 +23,18 @@ type RowDataProps = {
 }
 
 const RowData = (props: RowDataProps) => {
-  const { className, codesVisible, colIndexWidth, colWidth, nodeDefCols, query, row, rowNo, totals = null } = props
+  const {
+    className,
+    codesVisible,
+    codeLabelsVisible,
+    colIndexWidth,
+    colWidth,
+    nodeDefCols,
+    query,
+    row,
+    rowNo,
+    totals = null,
+  } = props
 
   return (
     <div key={rowNo} className={classNames('table__row', className)}>
@@ -43,6 +55,7 @@ const RowData = (props: RowDataProps) => {
           <ColumnData
             key={NodeDef.getUuid(nodeDef)}
             codesVisible={codesVisible}
+            codeLabelsVisible={codeLabelsVisible}
             query={query}
             colWidth={colWidth}
             nodeDef={nodeDef}

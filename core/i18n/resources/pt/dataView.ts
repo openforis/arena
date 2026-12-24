@@ -101,6 +101,7 @@ Este é o formato usado por ferramentas de análise de vegetação como Turboveg
       rawEdit: 'Edição bruta',
     },
     replaceQueryConfirmMessage: 'Substituir a consulta atual pela selecionada?',
+    showCodeLabels: 'Mostrar rótulos dos códigos',
     showCodes: 'Mostrar códigos',
     showTotalAndPercentage: 'Mostrar total e percentagem',
     total: 'Total',

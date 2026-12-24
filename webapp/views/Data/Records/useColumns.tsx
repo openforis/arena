@@ -20,6 +20,7 @@ import { TestId } from '@webapp/utils/testId'
 import { RecordDeleteButton } from './RecordDeleteButton'
 import { RecordKeyValuesExtractor } from './recordKeyValuesExtractor'
 import { RecordOwnerColumn } from './RecordOwnerColumn'
+import { useRecordsViewOptions } from './useRecordsViewOptions'
 
 export const useColumns = ({ categoryItemsByCodeDefUuid, navigateToRecord, onRecordsUpdate }) => {
   const survey = useSurvey()
@@ -29,6 +30,7 @@ export const useColumns = ({ categoryItemsByCodeDefUuid, navigateToRecord, onRec
   const nodeDefKeys = useNodeDefRootKeys()
   const summaryDefs = useRootSummaryDefs()
   const hasFileAttributes = useSurveyHasFileAttributes()
+  const { namesVisible, codeView } = useRecordsViewOptions()
 
   return useMemo(() => {
     if (categoryItemsByCodeDefUuid === null) return null
@@ -53,7 +55,7 @@ export const useColumns = ({ categoryItemsByCodeDefUuid, navigateToRecord, onRec
         key: NodeDef.getUuid(nodeDef),
         sortable: true,
         sortField: NodeDef.getName(nodeDef),
-        header: NodeDef.getLabel(nodeDef, lang),
+        header: namesVisible ? NodeDef.getName(nodeDef) : NodeDef.getLabel(nodeDef, lang),
         headerIsTranslationKey: false,
         renderItem: ({ item: record }) => {
           const name = NodeDef.getName(nodeDef)
@@ -65,6 +67,7 @@ export const useColumns = ({ categoryItemsByCodeDefUuid, navigateToRecord, onRec
             categoryItemsByCodeDefUuid,
             lang,
             srsIndex,
+            codeView,
           })
           return (
             <div key={uuid} data-testid={TestId.records.cellNodeDef(name)} data-value={value}>
@@ -166,8 +169,10 @@ export const useColumns = ({ categoryItemsByCodeDefUuid, navigateToRecord, onRec
     ]
   }, [
     categoryItemsByCodeDefUuid,
+    codeView,
     hasFileAttributes,
     lang,
+    namesVisible,
     nodeDefKeys,
     navigateToRecord,
     onRecordsUpdate,

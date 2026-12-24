@@ -100,6 +100,7 @@ Ini adalah format yang digunakan oleh alat analisis vegetasi seperti Turboveg, J
       rawEdit: 'Sunting mentah',
     },
     replaceQueryConfirmMessage: 'Ganti kueri saat ini dengan kueri yang dipilih?',
+    showCodeLabels: 'Tampilkan label kode',
     showCodes: 'Tampilkan kode',
     showTotalAndPercentage: 'Tampilkan total dan persentase',
     total: 'Total',
