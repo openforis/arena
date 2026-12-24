@@ -160,6 +160,7 @@ Se as condições definidas forem atendidas, o campo pode ser editado. Caso cont
     maxFileSize: 'Tamanho máx. do arquivo (Mb)',
     numberOfFiles: 'Vá para Validações para alterar o número mín. e máx. de arquivos.',
     showGeotagInformation: 'Mostrar informações de geotag',
+    showImagePreview: 'Mostrar pré-visualização da imagem no formulário',
     allowScreenCaptureInMap: 'Permitir salvar captura de tela na visualização do mapa',
   },
   filterVariable: 'Variável para filtrar itens',

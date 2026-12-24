@@ -207,19 +207,25 @@ export const fetchNodeDefsBySurveyId = async (
 
 // ======= UPDATE
 
+const coordinateHeightProps = new Set<string>([
+  NodeDef.propKeys.includeAccuracy,
+  NodeDef.propKeys.includeAltitude,
+  NodeDef.propKeys.includeAltitudeAccuracy,
+])
+
+// props the minimum height in the form depends on (see NodeDefLayoutSizes)
+const _isFormHeightProp = ({ nodeDef, prop }: { nodeDef: ArenaAnyNodeDef; prop: string }): boolean => {
+  if (NodeDef.isCoordinate(nodeDef)) return coordinateHeightProps.has(prop)
+  return NodeDef.isFile(nodeDef) && prop === NodeDef.propKeys.imagePreviewShown
+}
+
 const _propsUpdateRequiresParentLayoutUpdate = ({
   nodeDef,
   props,
 }: {
   nodeDef: ArenaAnyNodeDef
   props: Record<string, any>
-}) =>
-  NodeDef.isCoordinate(nodeDef) &&
-  A.intersection(Object.keys(props))([
-    NodeDef.propKeys.includeAccuracy,
-    NodeDef.propKeys.includeAltitude,
-    NodeDef.propKeys.includeAltitudeAccuracy,
-  ]).length > 0
+}) => Object.keys(props).some((prop) => _isFormHeightProp({ nodeDef, prop }))
 
 const _isNameOrLabelOrActiveChanged = ({
   nodeDefPrev,
