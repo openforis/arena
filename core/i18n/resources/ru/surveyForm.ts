@@ -132,9 +132,11 @@ export default {
     selectedEntity: 'Выбрано {{name}}:',
   },
   nodeDefFile: {
+    enlargeImage: 'Нажмите, чтобы увеличить',
     errorLoadingPreview: 'Ошибка загрузки предварительного просмотра',
     fileUuid: 'UUID файла',
     fileName: 'Имя файла',
+    imagePreview: 'Предпросмотр изображения',
     locationInformationNotFound: 'Информация о местоположении не найдена в файле',
   },
   nodeDefGeo: {

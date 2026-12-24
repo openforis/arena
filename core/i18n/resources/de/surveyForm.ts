@@ -134,9 +134,11 @@ $t(surveyForm:formEntryActions.confirmPromote)`,
     selectedEntity: 'Ausgewählte Entität „{{name}}“:',
   },
   nodeDefFile: {
+    enlargeImage: 'Zum Vergrößern klicken',
     errorLoadingPreview: 'Fehler beim Laden der Vorschau',
     fileUuid: 'Datei-UUID',
     fileName: 'Dateiname',
+    imagePreview: 'Bildvorschau',
     locationInformationNotFound: 'Keine Standortinformationen in der Datei gefunden',
   },
   nodeDefGeo: {

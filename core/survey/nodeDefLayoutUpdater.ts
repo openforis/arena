@@ -441,6 +441,9 @@ export const adjustLayoutChildrenHeights = ({
   const cyclesKeys = Object.keys(layout)
   const layoutUpdated = cyclesKeys.reduce(
     (acc, cycle) => {
+      // in tables the layout children are only the uuids of the columns
+      if (NodeDefLayout.isRenderTable(cycle)(nodeDef)) return acc
+
       const layoutCycle = NodeDefLayout.getLayoutCycle(cycle)(nodeDef)
       const layoutChildren = NodeDefLayout.getLayoutChildrenSorted(cycle)(nodeDef)
 
