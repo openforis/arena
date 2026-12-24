@@ -2,6 +2,12 @@ export default {
   dontShowAgain: `Don't show these again`,
   experimental: 'Experimental',
   items: {
+    imagePreview: {
+      title: 'Image preview in the data entry form',
+      description: `File attributes of type **Image** can now show the photo directly in the data entry form: in the form designer, edit the attribute and check **Show image preview in the form**.
+
+The preview follows the height given to the attribute in the form designer, where a placeholder shows its position. In data entry, click the preview to see the image larger and to download the original file with **Download**. Previews are loaded only when they come into view, so forms with many photos stay fast.`,
+    },
     itemImages: {
       title: 'Images of category items and taxa',
       description: `Category items and taxa can now have **images** (up to 5 each), e.g. reference photos of a land use class or of a tree species: open an item in the category editor, or a taxon in the taxonomy editor, and click **Add image** (or drop or paste an image). Set the picture type, a caption and the credit; click an image to enlarge it or download it.
