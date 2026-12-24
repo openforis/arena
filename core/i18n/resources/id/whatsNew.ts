@@ -2,6 +2,12 @@ export default {
   dontShowAgain: `Jangan tampilkan lagi`,
   experimental: 'Eksperimental',
   items: {
+    imagePreview: {
+      title: 'Pratinjau gambar di formulir entri data',
+      description: `Atribut file bertipe **Gambar** kini dapat menampilkan foto langsung di formulir entri data: di perancang formulir, edit atribut dan centang **Tampilkan pratinjau gambar di formulir**.
+
+Ukuran pratinjau mengikuti tinggi atribut di perancang formulir, tempat placeholder menunjukkan posisinya. Saat entri data, klik pratinjau untuk melihat gambar lebih besar dan mengunduh file asli dengan **Unduh**. Pratinjau hanya dimuat saat terlihat di layar, sehingga formulir dengan banyak foto tetap cepat.`,
+    },
     itemImages: {
       title: 'Gambar item kategori dan takson',
       description: `Item kategori dan takson kini dapat memiliki **gambar** (hingga 5 masing-masing), misalnya foto referensi kelas penggunaan lahan atau spesies pohon: buka item di editor kategori, atau takson di editor taksonomi, lalu klik **Tambah gambar** (atau seret atau tempel gambar). Atur jenis gambar, keterangan, dan kredit; klik gambar untuk memperbesar atau mengunduhnya.
