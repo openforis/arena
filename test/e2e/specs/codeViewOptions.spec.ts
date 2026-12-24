@@ -17,6 +17,12 @@ const toggleViewOption = async ({ page, name }: { page: Page; name: string }) =>
   await expect(page.getByRole('menuitemcheckbox', { name, exact: true })).toBeHidden()
 }
 
+const setAttributeCodeView = async ({ page, label, choice }: { page: Page; label: string; choice: string }) => {
+  await page.getByRole('button', { name: new RegExp(`^Show ${label} as`) }).click()
+  await page.getByRole('menuitemcheckbox', { name: choice, exact: true }).click()
+  await expect(page.getByRole('button', { name: `Show ${label} as: ${choice}`, exact: true })).toBeVisible()
+}
+
 test.describe('Code view options', () => {
   test.use({ sampleSurveyOptions: { records: sampleRecords } })
 
@@ -27,6 +33,12 @@ test.describe('Code view options', () => {
       await page.locator('.attribute-selector', { hasText: label }).click()
     }
     const firstRowCells = page.locator('.table__data-rows .table__row').first().locator('.ellipsis')
+    await expect(firstRowCells).toHaveText([/^country /, /^region /, /^province /])
+
+    // a single attribute
+    await setAttributeCodeView({ page, label: cluster_region.label, choice: 'Codes' })
+    await expect(firstRowCells).toHaveText([/^country /, /^\d+$/, /^province /])
+    await setAttributeCodeView({ page, label: cluster_region.label, choice: 'Default' })
     await expect(firstRowCells).toHaveText([/^country /, /^region /, /^province /])
 
     await toggleViewOption({ page, name: 'Show codes' })
@@ -62,5 +74,10 @@ test.describe('Code view options', () => {
     await page.reload()
     await expect(cell).toHaveText(/^\d+$/)
     await expect(page.getByText(cluster_province.name, { exact: true })).toBeVisible()
+
+    // the choice of the single attribute wins over the View menu
+    await setAttributeCodeView({ page, label: cluster_province.label, choice: 'Labels' })
+    await page.reload()
+    await expect(cell).toHaveText(/^province \d+$/)
   })
 })

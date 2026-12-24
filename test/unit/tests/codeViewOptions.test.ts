@@ -1,5 +1,7 @@
 import {
+  assocNodeDefCodeView,
   createCodeViewMenuItems,
+  getNodeDefCodeView,
   getVisibleColumnNames,
   getVisibleColumnsWidthRatio,
 } from '@webapp/components/survey/codeViewOptions'
@@ -86,5 +88,15 @@ describe('code view options: records list values', () => {
   test('unchanged until the user selects an option', () => {
     expect(getValue(region, null)).toBe('North (01)')
     expect(getValue(species, null)).toBe('ALB')
+  })
+})
+
+describe('code view options: single attributes', () => {
+  test('the options of an attribute win over the View menu, until removed', () => {
+    const codeViewByNodeDefUuid = assocNodeDefCodeView({ nodeDefUuid: 'region', codeView: codesOnly })({})
+    const settings = { codeView: labelsOnly, codeViewByNodeDefUuid }
+    expect(getNodeDefCodeView({ nodeDef: region, settings })).toEqual(codesOnly)
+    expect(getNodeDefCodeView({ nodeDef: species, settings })).toEqual(labelsOnly)
+    expect(assocNodeDefCodeView({ nodeDefUuid: 'region', codeView: null })(codeViewByNodeDefUuid)).toEqual({})
   })
 })

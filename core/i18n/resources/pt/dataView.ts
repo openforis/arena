@@ -88,6 +88,13 @@ Este é o formato usado por ferramentas de análise de vegetação como Turboveg
       generatedSuccessfully:
         'Consulta gerada: {{explanation}} Verifique o resultado e salve a consulta se quiser mantê-la.',
     },
+    codeView: {
+      codes: 'Códigos',
+      codesAndLabels: 'Códigos e rótulos',
+      default: 'Padrão',
+      labels: 'Rótulos',
+      showAs: 'Mostrar {{name}} como',
+    },
     customAggregateFunctions: 'Funções de agregação personalizadas…',
     deleteConfirmMessage: 'Excluir a consulta "{{name}}"?',
     displayType: {

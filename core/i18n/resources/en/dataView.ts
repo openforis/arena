@@ -87,6 +87,13 @@ This is the format used by vegetation analysis tools such as Turboveg, Juice and
       generatedSuccessfully:
         'Query generated: {{explanation}} Check the result and save the query if you want to keep it.',
     },
+    codeView: {
+      codes: 'Codes',
+      codesAndLabels: 'Codes and labels',
+      default: 'Default',
+      labels: 'Labels',
+      showAs: 'Show {{name}} as',
+    },
     customAggregateFunctions: 'Custom aggregate functions…',
     deleteConfirmMessage: 'Delete the query "{{name}}"?',
     displayType: {

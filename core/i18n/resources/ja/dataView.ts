@@ -88,6 +88,13 @@ export default {
       generatedSuccessfully:
         'クエリを生成しました：{{explanation}} 結果を確認し、残したい場合はクエリを保存してください。',
     },
+    codeView: {
+      codes: 'コード',
+      codesAndLabels: 'コードとラベル',
+      default: 'デフォルト',
+      labels: 'ラベル',
+      showAs: '{{name}} の表示形式',
+    },
     customAggregateFunctions: 'カスタム集計関数…',
     deleteConfirmMessage: 'クエリ「{{name}}」を削除しますか？',
     displayType: {

@@ -87,6 +87,13 @@ Ini adalah format yang digunakan oleh alat analisis vegetasi seperti Turboveg, J
       generatedSuccessfully:
         'Kueri dibuat: {{explanation}} Periksa hasilnya dan simpan kueri jika Anda ingin menyimpannya.',
     },
+    codeView: {
+      codes: 'Kode',
+      codesAndLabels: 'Kode dan label',
+      default: 'Bawaan',
+      labels: 'Label',
+      showAs: 'Tampilkan {{name}} sebagai',
+    },
     customAggregateFunctions: 'Fungsi agregat kustom…',
     deleteConfirmMessage: 'Hapus kueri "{{name}}"?',
     displayType: {

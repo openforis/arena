@@ -2,13 +2,13 @@ import type { ArenaAnyNodeDef, ArenaUuid } from '@openforis/arena-core'
 
 import { Query } from '@common/model/query'
 import * as NodeDef from '@core/survey/nodeDef'
+import { type CodeViewSettings, getNodeDefCodeView } from '@webapp/components/survey/codeViewOptions'
 import { useI18n } from '@webapp/store/system'
 
 import { ColumnHeader } from './Column'
 
 type RowHeaderProps = {
-  codesVisible: boolean
-  codeLabelsVisible: boolean
+  codeViewSettings: CodeViewSettings
   colIndexWidth: number
   colWidth: number
   dataLoading?: boolean
@@ -22,8 +22,7 @@ type RowHeaderProps = {
 
 const RowHeader = (props: RowHeaderProps) => {
   const {
-    codesVisible,
-    codeLabelsVisible,
+    codeViewSettings,
     colIndexWidth,
     colWidth,
     dataLoading,
@@ -44,8 +43,7 @@ const RowHeader = (props: RowHeaderProps) => {
       {nodeDefCols.map((nodeDef) => (
         <ColumnHeader
           key={NodeDef.getUuid(nodeDef)}
-          codesVisible={codesVisible}
-          codeLabelsVisible={codeLabelsVisible}
+          {...getNodeDefCodeView({ nodeDef, settings: codeViewSettings })}
           colWidth={colWidth}
           dataLoading={dataLoading}
           nodeDef={nodeDef}

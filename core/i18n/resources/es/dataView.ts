@@ -87,6 +87,13 @@ Es el formato utilizado por herramientas de análisis de vegetación como Turbov
       generatedSuccessfully:
         'Consulta generada: {{explanation}} Revise el resultado y guarde la consulta si desea conservarla.',
     },
+    codeView: {
+      codes: 'Códigos',
+      codesAndLabels: 'Códigos y etiquetas',
+      default: 'Predeterminado',
+      labels: 'Etiquetas',
+      showAs: 'Mostrar {{name}} como',
+    },
     customAggregateFunctions: 'Funciones de agregación personalizadas…',
     deleteConfirmMessage: '¿Eliminar la consulta "{{name}}"?',
     displayType: {

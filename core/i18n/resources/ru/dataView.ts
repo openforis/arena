@@ -90,6 +90,13 @@ export default {
       generatedSuccessfully:
         'Запрос сформирован: {{explanation}} Проверьте результат и сохраните запрос, если он вам нужен.',
     },
+    codeView: {
+      codes: 'Коды',
+      codesAndLabels: 'Коды и метки',
+      default: 'По умолчанию',
+      labels: 'Метки',
+      showAs: 'Показать {{name}} как',
+    },
     customAggregateFunctions: 'Пользовательские агрегатные функции…',
     deleteConfirmMessage: 'Удалить запрос "{{name}}"?',
     displayType: {

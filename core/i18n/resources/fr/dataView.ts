@@ -90,6 +90,13 @@ C'est le format utilisé par les outils d'analyse de la végétation comme Turbo
       generatedSuccessfully:
         'Requête générée : {{explanation}} Vérifiez le résultat et enregistrez la requête si vous souhaitez la conserver.',
     },
+    codeView: {
+      codes: 'Codes',
+      codesAndLabels: 'Codes et étiquettes',
+      default: 'Par défaut',
+      labels: 'Étiquettes',
+      showAs: 'Afficher {{name}} sous forme de',
+    },
     customAggregateFunctions: "Fonctions d'agrégation personnalisées…",
     deleteConfirmMessage: 'Supprimer la requête "{{name}}" ?',
     displayType: {

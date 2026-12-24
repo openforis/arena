@@ -89,6 +89,13 @@ Dieses Format wird von Vegetationsanalysewerkzeugen wie Turboveg, Juice und Synb
       generatedSuccessfully:
         'Abfrage erzeugt: {{explanation}} Prüfen Sie das Ergebnis und speichern Sie die Abfrage, wenn Sie sie behalten möchten.',
     },
+    codeView: {
+      codes: 'Codes',
+      codesAndLabels: 'Codes und Bezeichnungen',
+      default: 'Standard',
+      labels: 'Bezeichnungen',
+      showAs: '{{name}} anzeigen als',
+    },
     customAggregateFunctions: 'Benutzerdefinierte Aggregatfunktionen …',
     deleteConfirmMessage: 'Abfrage „{{name}}“ löschen?',
     displayType: {

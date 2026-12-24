@@ -1,7 +1,7 @@
 import { useLayoutEffect, useState } from 'react'
 
 import { Query } from '@common/model/query'
-import { getVisibleColumnsWidthRatio } from '@webapp/components/survey/codeViewOptions'
+import { getNodeDefCodeView, getVisibleColumnsWidthRatio } from '@webapp/components/survey/codeViewOptions'
 import * as NodeDefUIProps from '@webapp/components/survey/SurveyForm/nodeDefs/nodeDefUIProps'
 import { DataExplorerSelectors } from '@webapp/store/dataExplorer'
 import { useNodeDefsByUuids } from '@webapp/store/survey'
@@ -17,8 +17,7 @@ export const useTable = ({ data, setData, percentageVisible = false }) => {
   const nodeDefsSelectorVisible = DataExplorerSelectors.useIsNodeDefsSelectorVisible()
   const query = DataExplorerSelectors.useQuery()
 
-  const codesVisible = DataExplorerSelectors.useCodesVisible()
-  const codeLabelsVisible = DataExplorerSelectors.useCodeLabelsVisible()
+  const codeViewSettings = DataExplorerSelectors.useCodeViewSettings()
 
   const [colWidth, setColWidth] = useState(null)
 
@@ -30,7 +29,8 @@ export const useTable = ({ data, setData, percentageVisible = false }) => {
   const dimensionDefs = useNodeDefsByUuids(modeAggregate ? Query.getDimensions(query) : [])
   const getColsNumber = (nodeDefs) =>
     nodeDefs.reduce(
-      (tot, nodeDef) => tot + getVisibleColumnsWidthRatio({ nodeDef, codesVisible, codeLabelsVisible }),
+      (tot, nodeDef) =>
+        tot + getVisibleColumnsWidthRatio({ nodeDef, ...getNodeDefCodeView({ nodeDef, settings: codeViewSettings }) }),
       0
     )
   let colsNumber

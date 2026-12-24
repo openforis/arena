@@ -1,4 +1,4 @@
-import type { ArenaAnyNodeDef } from '@openforis/arena-core'
+import type { ArenaAnyNodeDef, ArenaUuid } from '@openforis/arena-core'
 
 import { ColumnNodeDef } from '@common/model/db'
 import * as NodeDef from '@core/survey/nodeDef'
@@ -12,11 +12,43 @@ export type CodeViewOptions = {
   codeLabelsVisible: boolean
 }
 
+export type CodeViewByNodeDefUuid = Record<ArenaUuid, CodeViewOptions>
+
+export type CodeViewSettings = {
+  // options of the View menu
+  codeView: CodeViewOptions | null
+  // options of the single attributes: they win over the View menu
+  codeViewByNodeDefUuid: CodeViewByNodeDefUuid
+}
+
 // codes are short: when shown alone they need less space than the other values
 const codeOnlyColumnWidthRatio = 0.6
 
 export const hasCodeAndLabel = (nodeDef: ArenaAnyNodeDef): boolean =>
   NodeDef.isCode(nodeDef) || NodeDef.isTaxon(nodeDef)
+
+/**
+ * Returns the options to use for a node def: its own ones or, by default, the ones of the View menu.
+ */
+export const getNodeDefCodeView = ({
+  nodeDef,
+  settings,
+}: {
+  nodeDef: ArenaAnyNodeDef
+  settings: CodeViewSettings
+}): CodeViewOptions | null => settings.codeViewByNodeDefUuid[NodeDef.getUuid(nodeDef)] ?? settings.codeView
+
+/**
+ * Sets the options of a single node def, or removes them (null) to follow the View menu again.
+ */
+export const assocNodeDefCodeView =
+  ({ nodeDefUuid, codeView }: { nodeDefUuid: ArenaUuid; codeView: CodeViewOptions | null }) =>
+  (codeViewByNodeDefUuid: CodeViewByNodeDefUuid): CodeViewByNodeDefUuid => {
+    const updated = { ...codeViewByNodeDefUuid }
+    if (codeView) updated[nodeDefUuid] = codeView
+    else delete updated[nodeDefUuid]
+    return updated
+  }
 
 /**
  * Returns the data view columns of a node def to show according to the view options.
