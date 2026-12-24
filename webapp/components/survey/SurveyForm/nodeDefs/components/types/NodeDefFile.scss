@@ -72,6 +72,32 @@
     }
   }
 
+  .survey-form__node-def-file__inline-preview-btn {
+    display: block;
+    max-width: 100%;
+    padding: 0;
+    border: none;
+    background: none;
+    cursor: zoom-in;
+  }
+
+  // shown in the form designer, with the size of the preview
+  .survey-form__node-def-file__preview-placeholder {
+    grid-column: 1 / -1;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 0.25rem;
+    height: calc(var(--grid-item-min-height, 0rem) - 5.5rem);
+    margin-top: 0.5rem;
+    overflow: hidden;
+    border: 1px dashed $colorOutline;
+    border-radius: 4px;
+    color: $colorOnSurfaceVariant;
+    font-size: 0.8rem;
+  }
+
   .survey-form__node-def-file__tooltip-preview {
     display: inherit;
   }

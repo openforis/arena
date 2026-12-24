@@ -1,4 +1,5 @@
 import type { Locator, Page } from '@playwright/test'
+import { readFileSync } from 'fs'
 import path from 'path'
 
 import { TestId } from '@webapp/utils/testId'
@@ -43,10 +44,24 @@ test.describe('Image preview enabled in the node def', () => {
     await uploadImage({ page, input: wrapper.locator('input[type="file"]'), file: replacingImagePath })
     await expect.poll(() => naturalWidth(img)).toBeGreaterThan(64)
 
-    // image downloaded from the server
+    // thumbnail downloaded from the server
+    const thumbnailResponse = page.waitForResponse(/\/file-thumbnail\?/)
     await page.reload()
+    expect((await thumbnailResponse).headers()['content-type']).toBe('image/webp')
     await expect(img).toBeVisible()
     await expect.poll(() => naturalWidth(img)).toBeGreaterThan(64)
+
+    // original image in a dialog
+    await img.click()
+    const dialog = page.getByTestId(TestId.modal.modal)
+    await expect(dialog.locator('img')).toBeVisible()
+    const downloadPromise = page.waitForEvent('download')
+    await dialog.getByRole('button', { name: 'Download' }).click()
+    const download = await downloadPromise
+    expect(download.suggestedFilename()).toBe(path.basename(replacingImagePath))
+    expect(readFileSync(await download.path())).toEqual(readFileSync(replacingImagePath))
+    await dialog.getByRole('button', { name: 'Close' }).click()
+    await expect(dialog).toBeHidden()
 
     await wrapper.getByRole('button', { name: 'Delete' }).click()
     await page.getByTestId(TestId.modal.modal).getByRole('button', { name: 'Ok' }).click()
@@ -92,6 +107,10 @@ test.describe('Image preview not enabled in the node def', () => {
     const checkbox = page.getByRole('checkbox', { name: 'Show image preview in the form' })
     await checkbox.check()
     await expect(checkbox).toBeChecked()
+    await designer.saveAndBack(clusterImage.label)
+    await expect(page.getByTestId(TestId.surveyForm.fileInlinePreviewPlaceholder(clusterImage.name))).toBeVisible()
+
+    await designer.edit(clusterImage.name)
     // the option is only for images
     await page.getByRole('button', { name: 'Video' }).click()
     await expect(checkbox).toHaveCount(0)

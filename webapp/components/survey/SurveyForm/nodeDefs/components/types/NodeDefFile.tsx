@@ -8,11 +8,13 @@ import { type ArenaRecordNode, type ArenaUuid, PointFactory, Points } from '@ope
 import * as Node from '@core/record/node'
 import * as NodeDef from '@core/survey/nodeDef'
 import { uuidv4 } from '@core/uuid'
+import { AppIcon } from '@webapp/components/AppIcon'
 import { ButtonDownload } from '@webapp/components/buttons'
 import UploadButton from '@webapp/components/buttons/UploadButton'
 import { TooltipNew } from '@webapp/components/TooltipNew'
 import * as API from '@webapp/service/api'
 import { useAppDispatch } from '@webapp/store'
+import { useI18nT } from '@webapp/store/system'
 import { NotificationActions } from '@webapp/store/ui'
 import { TestId } from '@webapp/utils/testId'
 import { MapTriggerButton } from '../MapTriggerButton'
@@ -20,6 +22,7 @@ import type { NodeDefComponentProps } from '../nodeDefComponentProps'
 import NodeDeleteButton from '../NodeDeleteButton'
 
 import { ImagePreview } from './ImagePreview'
+import { ImageViewerDialog } from './ImageViewerDialog'
 
 type FileInputProps = NodeDefComponentProps & {
   surveyInfo: Record<string, any>
@@ -36,8 +39,10 @@ const FileInput = (props: FileInputProps) => {
   const nodeDefLabel = NodeDef.getLabel(nodeDef, lang)
 
   const dispatch = useAppDispatch()
+  const t = useI18nT()
 
   const [fileUploaded, setFileUploaded] = useState<{ fileUuid: ArenaUuid; file: File } | null>(null)
+  const [imageViewerOpen, setImageViewerOpen] = useState(false)
   const [showMap, setShowMap] = useState(false)
   const [imageFileMarkerPoint, setImageFileMarkerPoint] = useState(null)
 
@@ -53,6 +58,7 @@ const FileInput = (props: FileInputProps) => {
   // table cells are too small: the preview is always in the tooltip there
   const imagePreviewInline = isImage && !insideTable && NodeDef.isImagePreviewShown(nodeDef)
   const fileUrl = API.getRecordNodeFileUrl({ surveyId, node })
+  const thumbnailUrl = API.getRecordNodeFileThumbnailUrl({ surveyId, node })
 
   const updateDisabled = edit || !canEditRecord || readOnly
 
@@ -127,7 +133,7 @@ const FileInput = (props: FileInputProps) => {
             downloadButtonWrapper(
               <TooltipNew
                 className="image-preview-tooltip"
-                renderTitle={() => <ImagePreview path={fileUrl} file={localFile} />}
+                renderTitle={() => <ImagePreview path={thumbnailUrl} file={localFile} />}
               >
                 {downloadButton}
               </TooltipNew>
@@ -159,11 +165,35 @@ const FileInput = (props: FileInputProps) => {
               })}
               data-testid={TestId.surveyForm.fileInlinePreview(NodeDef.getName(nodeDef))}
             >
-              {/* the URL depends only on the node: the key reloads the preview when the file is replaced */}
-              <ImagePreview key={fileUuid} path={fileUrl} file={localFile} />
+              <button
+                className="survey-form__node-def-file__inline-preview-btn"
+                onClick={() => setImageViewerOpen(true)}
+                title={t('surveyForm:nodeDefFile.enlargeImage')}
+                type="button"
+              >
+                <ImagePreview key={fileUuid} alt={fileNameDisplayed} path={thumbnailUrl} file={localFile} />
+              </button>
             </div>
           )}
+          {imageViewerOpen && (
+            <ImageViewerDialog
+              file={localFile}
+              fileName={fileNameDisplayed}
+              onClose={() => setImageViewerOpen(false)}
+              url={fileUrl}
+            />
+          )}
         </>
+      )}
+
+      {edit && imagePreviewInline && (
+        <div
+          className="survey-form__node-def-file__preview-placeholder"
+          data-testid={TestId.surveyForm.fileInlinePreviewPlaceholder(NodeDef.getName(nodeDef))}
+        >
+          <AppIcon name="fileImage" size={32} />
+          <span>{t('surveyForm:nodeDefFile.imagePreview')}</span>
+        </div>
       )}
     </div>
   )

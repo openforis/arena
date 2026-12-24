@@ -26,6 +26,9 @@ import { pushDownItemsOverlappingResizedItem } from './gridLayoutPushDown'
 const dragCompactor: Compactor = getCompactor(null, false, true)
 
 const rowMinHeight = 5 // in "rem" unit
+// form designer grid, in px
+const editRowHeight = 70
+const editRowMargin = 5
 
 type NodeDefEntityFormGridProps = {
   nodeDef: any
@@ -170,7 +173,15 @@ const NodeDefEntityFormGrid = (props: NodeDefEntityFormGridProps) => {
   const gridLayout = rdgLayout as LayoutItem[]
 
   const styleByNodeDefUuid = useMemo(() => {
-    if (!entry) return {}
+    if (!entry) {
+      // react-grid-layout sets position and size
+      return Object.fromEntries(
+        rdgLayout.map(({ h, i, minH = 1 }) => {
+          const rows = Math.max(minH, h)
+          return [i, { '--grid-item-min-height': `${rows * editRowHeight + (rows - 1) * editRowMargin}px` }]
+        })
+      )
+    }
     let lastColumnEnd = 0
     let lastRowOffset = 0
     let currentRowMaxRowEnd = 0
@@ -258,11 +269,11 @@ const NodeDefEntityFormGrid = (props: NodeDefEntityFormGridProps) => {
         width={gridWidth}
         breakpoints={{ lg: 1200, md: 996, sm: 768, xs: 480, xxs: 0 }}
         autoSize={entry}
-        rowHeight={70}
+        rowHeight={editRowHeight}
         cols={{ lg: columns, md: columns, sm: columns, xs: columns, xxs: 1 }}
         layouts={{ lg: gridLayout, md: gridLayout, sm: gridLayout, xs: gridLayout }}
         containerPadding={canEditDef ? [15, 40] : [15, 15]}
-        margin={[5, 5]}
+        margin={[editRowMargin, editRowMargin]}
         // pressing the edit buttons or dragging a table column must not drag the grid item
         dragConfig={{
           enabled: canEditDef,

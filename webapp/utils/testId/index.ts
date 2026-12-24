@@ -445,6 +445,7 @@ export const TestId = {
     entityRowHeader: (name) => `${name}-row-header`,
     entityRowData: (name, idx) => `${name}-row-${idx}`,
     fileInlinePreview: (name) => `${name}-file-inline-preview`,
+    fileInlinePreviewPlaceholder: (name) => `${name}-file-inline-preview-placeholder`,
     keyLockToggle: (name) => `key-lock-toggle-${name}`,
     nodeDefAddChildToBtn: (name) => `${name}-add-child-btn`,
     nodeDefAddChildOfTypeBtn: (type) => `add-child-of-type-${type}`,

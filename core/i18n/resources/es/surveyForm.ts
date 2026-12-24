@@ -135,9 +135,11 @@ Confirmar promoción`,
     selectedEntity: '{{name}} seleccionado(a):',
   },
   nodeDefFile: {
+    enlargeImage: 'Haga clic para ampliar',
     errorLoadingPreview: 'Error al cargar la vista previa',
     fileUuid: 'Uuid del archivo',
     fileName: 'Nombre del archivo',
+    imagePreview: 'Vista previa de la imagen',
     locationInformationNotFound: 'Información de ubicación no encontrada en el archivo',
   },
   nodeDefGeo: {

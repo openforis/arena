@@ -209,6 +209,7 @@
     "react-transition-group": "^4.4.5",
     "recharts": "^3.11.3",
     "redux": "^5.0.1",
+    "sharp": "^0.35.6",
     "shpjs": "^6.2.0",
     "socket.io-client": "^4.8.4",
     "supercluster": "^9.1.0",

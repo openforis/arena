@@ -7,46 +7,45 @@ import { AppIcon } from '@webapp/components/AppIcon'
 import LoadingBar from '@webapp/components/LoadingBar'
 import { useI18n } from '@webapp/store/system'
 
+import { isHeicImage } from './imageBlobUtils'
+
 const initialState = { error: false, loading: true }
 
-const mimeTypes = {
-  jpeg: 'image/jpeg',
-  heic: 'image/heif',
-}
+const jpegMimeType = 'image/jpeg'
 
-const fetchFile = async ({ file, path }) => {
+const fetchFile = async ({ file, path }: { file?: File | null; path?: string }): Promise<Blob | null> => {
   if (file) {
     // use the file blob if specified, to avoid downloading the file from the path
-    return { blob: file, contentType: file.type }
+    return file
   }
   if (path) {
-    const { data, headers } = await axios.get(path, { responseType: 'blob' })
-    const contentType = headers['content-type']
-    return { blob: data, contentType }
+    const { data } = await axios.get(path, { responseType: 'blob' })
+    return data
   }
   return null
 }
 
 // Ensures that HEIC images are converted to JPEG before being displayed, as HEIC is not widely supported by browsers.
-const ensureJpegConversion = async ({ blob, contentType }: { blob: Blob; contentType: string }): Promise<Blob> => {
-  if (contentType === mimeTypes.heic) {
+const ensureJpegConversion = async (blob: Blob): Promise<Blob> => {
+  if (await isHeicImage(blob)) {
     // big library, loaded only when needed
     const { heicTo } = await import('heic-to')
     return heicTo({
       blob,
-      type: mimeTypes.jpeg as `image/${string}`,
+      type: jpegMimeType,
     })
   }
   return blob
 }
 
 type ImagePreviewProps = {
-  file?: Record<string, any> // if specified it avoids to fetch the file using the path
+  alt?: string
+  file?: File | null // if specified it avoids to fetch the file using the path
   onLoadComplete?: (...args: any[]) => any
   path: string
 }
 
-export const ImagePreview = ({ path, onLoadComplete = null, file = null }: ImagePreviewProps) => {
+export const ImagePreview = ({ alt = '', path, onLoadComplete = null, file = null }: ImagePreviewProps) => {
   const i18n = useI18n()
 
   const imgRef = useRef(null)
@@ -57,11 +56,11 @@ export const ImagePreview = ({ path, onLoadComplete = null, file = null }: Image
   const { error, loading } = state
 
   const fetchAndSetImage = useCallback(async () => {
-    const { blob, contentType } = (await fetchFile({ file, path })) ?? {}
+    const blob = await fetchFile({ file, path })
     if (!blob || !isMountedRef.current) {
       return
     }
-    const convertedBlob = await ensureJpegConversion({ blob, contentType })
+    const convertedBlob = await ensureJpegConversion(blob)
     if (isMountedRef.current) {
       const imgUrl = URL.createObjectURL(convertedBlob)
       imgSrcRef.current = imgUrl
@@ -104,7 +103,7 @@ export const ImagePreview = ({ path, onLoadComplete = null, file = null }: Image
       {!error && (
         <img
           ref={imgRef}
-          alt=""
+          alt={alt}
           className={`image-preview__img${loading ? ' image-preview__img--hidden' : ''}`}
           onLoad={onLoad}
           onError={onError}

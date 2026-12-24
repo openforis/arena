@@ -135,9 +135,11 @@ $t(surveyForm:formEntryActions.confirmPromote)`,
     selectedEntity: 'Izabrano: {{name}}',
   },
   nodeDefFile: {
+    enlargeImage: 'Kliknite za uvećanje',
     errorLoadingPreview: 'Greška pri učitavanju pregleda',
     fileUuid: 'UUID fajla',
     fileName: 'Naziv fajla',
+    imagePreview: 'Pregled slike',
     locationInformationNotFound: 'Informacije o lokaciji nisu pronađene u fajlu',
   },
   nodeDefGeo: {

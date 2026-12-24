@@ -48,6 +48,10 @@ export {
 export const getRecordNodeFileUrl = ({ surveyId, node }) =>
   `/api/survey/${surveyId}/record/${Node.getRecordUuid(node)}/nodes/${Node.getUuid(node)}/file`
 
+// the file uuid makes the URL unique for each file of the node: the browser can cache it
+export const getRecordNodeFileThumbnailUrl = ({ surveyId, node }) =>
+  `${getRecordNodeFileUrl({ surveyId, node })}-thumbnail?fileUuid=${Node.getFileUuid(node)}`
+
 export const fetchRecordsNodeFileExifInfo = async ({ surveyId, node }) => {
   const { data: info } = await axios.get(`${getRecordNodeFileUrl({ surveyId, node })}-exif`)
   return info

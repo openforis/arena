@@ -31,6 +31,7 @@ type Route = CollectedRoute
 
 const filePath = '/survey/:surveyId/record/:recordUuid/nodes/:nodeUuid/file'
 const fileExifPath = '/survey/:surveyId/record/:recordUuid/nodes/:nodeUuid/file-exif'
+const fileThumbnailPath = '/survey/:surveyId/record/:recordUuid/nodes/:nodeUuid/file-thumbnail'
 
 /**
  * Runs the handlers of a route one after the other, as Express does, until one of them does not call next.
@@ -107,7 +108,7 @@ describe('Record file routes: node of another record (058)', () => {
     await SurveyManager.deleteSurvey(surveyId, {})
   })
 
-  test.each([filePath, fileExifPath])(
+  test.each([filePath, fileExifPath, fileThumbnailPath])(
     'the route %s checks the view permission, then the node record, then the group qualifiers',
     (path) => {
       const route = collectRoutes(RecordApi.init).find(
@@ -139,8 +140,8 @@ describe('Record file routes: node of another record (058)', () => {
     expect(res.writes).toEqual([])
   })
 
-  test('the file-exif route refuses the node of another record too', async () => {
-    const route = collectRoutes(RecordApi.init).find(({ method, path }) => method === 'get' && path === fileExifPath)
+  test.each([fileExifPath, fileThumbnailPath])('the route %s refuses the node of another record too', async (path) => {
+    const route = collectRoutes(RecordApi.init).find((r) => r.method === 'get' && r.path === path)
     const res = createFakeResponse()
 
     const { reachedEnd } = await runChain(
@@ -152,6 +153,23 @@ describe('Record file routes: node of another record (058)', () => {
     expect(reachedEnd).toBe(false)
     expect(res.statusCode).toBe(400)
     expect(res.body).toMatchObject({ key: 'appErrors:record.nodeNotInRecord' })
+  })
+
+  test('the thumbnail route serves the original content when it is not an image', async () => {
+    const route = collectRoutes(RecordApi.init).find((r) => r.method === 'get' && r.path === fileThumbnailPath)
+    const res = createFakeResponse()
+    const chunks: Buffer[] = []
+    res.write = (chunk: Buffer) => {
+      chunks.push(Buffer.from(chunk))
+      return true
+    }
+    const finished = new Promise<void>((resolve) => res.once('finish', resolve))
+
+    await runChain(route as Route, buildRequest({ recordUuid: Record.getUuid(recordB), nodeUuid: fileNodeUuidB }), res)
+    await finished
+
+    expect(res.statusCode).toBe(200)
+    expect(Buffer.concat(chunks).toString()).toBe(fileContentB.toString())
   })
 
   test('a malformed node uuid is refused', async () => {
