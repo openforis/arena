@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
+import { type CSSProperties, useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import classNames from 'classnames'
 import type { Compactor, Layout, LayoutItem } from 'react-grid-layout'
 import { cloneLayout, getCompactor, Responsive, useContainerWidth } from 'react-grid-layout'
@@ -20,6 +20,7 @@ import { NodeDefsActions, SurveyState } from '@webapp/store/survey'
 import { useRecord } from '@webapp/store/ui/record'
 import { useAuthCanEditSurvey } from '@webapp/store/user'
 
+import { getEntryGridLayout } from './entryGridLayout'
 import { pushDownItemsOverlappingResizedItem } from './gridLayoutPushDown'
 
 // when dragging, items cannot overlap and are not compacted
@@ -29,6 +30,8 @@ const rowMinHeight = 5 // in "rem" unit
 // form designer grid, in px
 const editRowHeight = 70
 const editRowMargin = 5
+
+type GridItemStyle = CSSProperties & { '--grid-item-min-height'?: string }
 
 type NodeDefEntityFormGridProps = {
   nodeDef: any
@@ -144,17 +147,26 @@ const NodeDefEntityFormGrid = (props: NodeDefEntityFormGridProps) => {
   }, [cycle, entry, node, nodeDefsInnerPage, record])
 
   const rdgLayoutOriginal = NodeDefLayout.getLayoutChildren(cycle)(nodeDef)
+  const entryLayout = useMemo(() => {
+    if (!entry) return null
+    const visibleUuids = new Set<ArenaUuid>(visibleNodeDefsInnerPage.map(NodeDef.getUuid))
+    const layoutCompacted = Node.getNodeLayoutChildren({
+      cycle,
+      nodeDef,
+      childDefs,
+      isChildHidden: (childDef) => isChildHiddenWhenNotRelevant({ cycle, record, parentNode: node, childDef }),
+    })(node)
+    return getEntryGridLayout({
+      items: (NodeDefLayout.getLayoutChildrenSorted(cycle)(nodeDef) as LayoutItem[]).filter(({ i }) =>
+        visibleUuids.has(i)
+      ),
+      xCompactedByKey: Object.fromEntries(layoutCompacted.map(({ i, x }) => [i, x])),
+    })
+  }, [childDefs, cycle, entry, node, nodeDef, record, visibleNodeDefsInnerPage])
+
   const rdgLayout = useMemo(
     () =>
-      (entry
-        ? Node.getNodeLayoutChildren({
-            cycle,
-            nodeDef,
-            childDefs,
-            isChildHidden: (childDef) => isChildHiddenWhenNotRelevant({ cycle, record, parentNode: node, childDef }),
-          })(node)
-        : rdgLayoutOriginal
-      ).map((layoutChildItem) => {
+      (entryLayout ?? rdgLayoutOriginal).map((layoutChildItem) => {
         // in form layout the children are grid positions
         const gridItem = layoutChildItem as ArenaNodeDefEntityChildPosition
         const { i: gridItemNodeDefUuid } = gridItem
@@ -167,12 +179,12 @@ const NodeDefEntityFormGrid = (props: NodeDefEntityFormGridProps) => {
         const maxH = NodeDefLayoutSizes.getMaxGridItemHeight({ nodeDef: gridItemNodeDef })
         return { ...gridItem, minH, maxH }
       }),
-    [childDefs, cycle, entry, node, nodeDef, rdgLayoutOriginal, record, survey]
+    [entryLayout, rdgLayoutOriginal, survey]
   )
   // react-grid-layout items: the layout children positions (w, h always set in form layout)
   const gridLayout = rdgLayout as LayoutItem[]
 
-  const styleByNodeDefUuid = useMemo(() => {
+  const styleByNodeDefUuid: Record<ArenaUuid, GridItemStyle> = useMemo(() => {
     if (!entry) {
       // react-grid-layout sets position and size
       return Object.fromEntries(
@@ -182,42 +194,25 @@ const NodeDefEntityFormGrid = (props: NodeDefEntityFormGridProps) => {
         })
       )
     }
-    let lastColumnEnd = 0
-    let lastRowOffset = 0
-    let currentRowMaxRowEnd = 0
-    return rdgLayout.reduce((acc, layoutItem) => {
-      const { h, i, minH = 1, x, y, w } = layoutItem
-      const minHeight = `${Math.max(minH, h) * rowMinHeight}rem`
-
-      const newRow = x < lastColumnEnd - 1
-
-      const rowOffset = newRow ? Math.max(currentRowMaxRowEnd - y, 0) : lastRowOffset
-
-      const gridRowStart = y + 1 + rowOffset
-      const gridRowEnd = gridRowStart + h - 1
-      const gridColumnStart = x + 1
-      const gridColumnEnd = gridColumnStart + w
-
-      const childDef = Survey.getNodeDefByUuid(i)(survey)
-      // a multiple taxon attribute keeps the height set in the designer: its values scroll inside it
-      const height = childDef && NodeDef.isTaxon(childDef) && NodeDef.isMultiple(childDef) ? minHeight : undefined
-
-      acc[i] = {
-        gridColumnStart,
-        gridColumnEnd,
-        gridRowStart,
-        gridRowEnd,
-        minHeight,
-        height,
-        // height set in the designer, used to size the content (e.g. image preview)
-        '--grid-item-min-height': minHeight,
-      }
-
-      currentRowMaxRowEnd = newRow ? gridRowEnd : Math.max(currentRowMaxRowEnd, gridRowEnd)
-      lastColumnEnd = gridColumnEnd
-      lastRowOffset = rowOffset
-      return acc
-    }, {})
+    return Object.fromEntries(
+      rdgLayout.map(({ h, i, minH = 1, x, y, w }) => {
+        const minHeight = `${Math.max(minH, h) * rowMinHeight}rem`
+        const childDef = Survey.getNodeDefByUuid(i)(survey)
+        // a multiple taxon attribute keeps the height set in the designer: its values scroll inside it
+        const height = childDef && NodeDef.isTaxon(childDef) && NodeDef.isMultiple(childDef) ? minHeight : undefined
+        const style = {
+          gridColumnStart: x + 1,
+          gridColumnEnd: x + 1 + w,
+          gridRowStart: y + 1,
+          gridRowEnd: y + 1 + h,
+          minHeight,
+          height,
+          // height set in the designer, used to size the content (e.g. image preview)
+          '--grid-item-min-height': minHeight,
+        }
+        return [i, style]
+      })
+    )
   }, [entry, rdgLayout, survey])
 
   const visibleNodeDefsComponents = useMemo(
@@ -297,7 +292,11 @@ const NodeDefEntityFormGrid = (props: NodeDefEntityFormGridProps) => {
     <div
       className="survey-form__node-def-entity-form-grid-entry"
       ref={entryContainerRef}
-      style={{ gridTemplateColumns: `repeat(${columns}, 1fr)` }}
+      style={{
+        gridTemplateColumns: `repeat(${columns}, 1fr)`,
+        // same rows as in the form designer: items beside a taller one stay aligned to it
+        gridAutoRows: `minmax(${rowMinHeight}rem, auto)`,
+      }}
     >
       {visibleNodeDefsComponents}
     </div>

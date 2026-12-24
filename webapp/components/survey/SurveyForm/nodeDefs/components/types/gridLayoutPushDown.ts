@@ -6,7 +6,7 @@ export interface GridLayoutItem {
   h: number
 }
 
-const collides = (a: GridLayoutItem, b: GridLayoutItem): boolean =>
+export const collides = (a: GridLayoutItem, b: GridLayoutItem): boolean =>
   a.i !== b.i && a.x < b.x + b.w && a.x + a.w > b.x && a.y < b.y + b.h && a.y + a.h > b.y
 
 const findFirstCollision = (item: GridLayoutItem, placedItems: GridLayoutItem[]): GridLayoutItem | undefined =>
