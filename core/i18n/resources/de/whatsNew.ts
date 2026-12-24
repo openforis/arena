@@ -2,6 +2,12 @@ export default {
   dontShowAgain: 'Nicht erneut anzeigen',
   experimental: 'Experimentell',
   items: {
+    imagePreview: {
+      title: 'Bildvorschau im Dateneingabeformular',
+      description: `Dateiattribute vom Typ **Bild** können das Foto jetzt direkt im Dateneingabeformular anzeigen: Bearbeiten Sie das Attribut im Formular-Designer und aktivieren Sie **Bildvorschau im Formular anzeigen**.
+
+Die Vorschau richtet sich nach der Höhe, die das Attribut im Formular-Designer hat; dort zeigt ein Platzhalter ihre Position. Klicken Sie bei der Dateneingabe auf die Vorschau, um das Bild größer zu sehen und die Originaldatei mit **Herunterladen** zu speichern. Vorschauen werden erst geladen, wenn sie sichtbar werden, sodass Formulare mit vielen Fotos schnell bleiben.`,
+    },
     itemImages: {
       title: 'Bilder von Kategorieelementen und Taxa',
       description: `Kategorieelemente und Taxa können jetzt **Bilder** haben (bis zu 5 pro Element), z. B. Referenzfotos einer Landnutzungsklasse oder einer Baumart: Öffnen Sie ein Element im Kategorie-Editor oder ein Taxon im Taxonomie-Editor und klicken Sie auf **Bild hinzufügen** (oder ziehen Sie ein Bild hinein bzw. fügen Sie es ein). Legen Sie Bildtyp, Beschriftung und Bildnachweis fest; klicken Sie auf ein Bild, um es zu vergrößern oder herunterzuladen.

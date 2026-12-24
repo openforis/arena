@@ -2,6 +2,12 @@ export default {
   dontShowAgain: 'Não mostrar novamente',
   experimental: 'Experimental',
   items: {
+    imagePreview: {
+      title: 'Pré-visualização da imagem no formulário de entrada de dados',
+      description: `Os atributos de arquivo do tipo **Imagem** agora podem mostrar a foto diretamente no formulário de entrada de dados: no designer de formulário, edite o atributo e marque **Mostrar pré-visualização da imagem no formulário**.
+
+A pré-visualização segue a altura dada ao atributo no designer de formulário, onde um marcador de posição indica a sua localização. Na entrada de dados, clique na pré-visualização para ver a imagem maior e baixar o arquivo original com **Baixar**. As pré-visualizações só são carregadas quando ficam visíveis, por isso os formulários com muitas fotos continuam rápidos.`,
+    },
     itemImages: {
       title: 'Imagens dos itens de categoria e dos táxons',
       description: `Os itens de categoria e os táxons agora podem ter **imagens** (até 5 cada), por exemplo fotos de referência de uma classe de uso da terra ou de uma espécie de árvore: abra um item no editor de categorias, ou um táxon no editor de taxonomias, e clique em **Adicionar imagem** (ou arraste ou cole uma imagem). Defina o tipo de imagem, uma legenda e o crédito; clique numa imagem para ampliá-la ou baixá-la.
