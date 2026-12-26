@@ -87,6 +87,13 @@ export default {
       suggestSummaryTitle: 'Одоогийн сонголтууд дээр үндэслэн хүсэлтийн нэр, шошго, тайлбарыг AI ашиглан санал болгох',
       generatedSuccessfully: 'Хүсэлт үүслээ: {{explanation}} Үр дүнг шалгаад, хадгалах бол хүсэлтийг хадгална уу.',
     },
+    codeView: {
+      codes: 'Кодууд',
+      codesAndLabels: 'Кодууд ба шошгууд',
+      default: 'Өгөгдмөл',
+      labels: 'Шошгууд',
+      showAs: '{{name}} харуулах хэлбэр',
+    },
     customAggregateFunctions: 'Өөрийн нэгтгэх функцүүд…',
     deleteConfirmMessage: 'Хүсэлт "{{name}}"-г устгах уу?',
     displayType: {
@@ -100,6 +107,7 @@ export default {
       rawEdit: 'Түүхийг засах',
     },
     replaceQueryConfirmMessage: 'Одоогийн хүсэлтийг сонгосон хүсэлтээр солих уу?',
+    showCodeLabels: 'Кодын шошгыг харуулах',
     showCodes: 'Кодуудыг харуулах',
     showTotalAndPercentage: 'Нийт дүн ба хувийг харуулах',
     total: 'Нийт',

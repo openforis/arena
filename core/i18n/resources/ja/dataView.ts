@@ -88,6 +88,13 @@ export default {
       generatedSuccessfully:
         'クエリを生成しました：{{explanation}} 結果を確認し、残したい場合はクエリを保存してください。',
     },
+    codeView: {
+      codes: 'コード',
+      codesAndLabels: 'コードとラベル',
+      default: 'デフォルト',
+      labels: 'ラベル',
+      showAs: '{{name}} の表示形式',
+    },
     customAggregateFunctions: 'カスタム集計関数…',
     deleteConfirmMessage: 'クエリ「{{name}}」を削除しますか？',
     displayType: {
@@ -101,6 +108,7 @@ export default {
       rawEdit: '生データ編集',
     },
     replaceQueryConfirmMessage: '現在のクエリを選択したクエリで置き換えますか？',
+    showCodeLabels: 'コードのラベルを表示',
     showCodes: 'コードを表示',
     showTotalAndPercentage: '合計と割合を表示',
     total: '合計',

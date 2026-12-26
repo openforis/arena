@@ -90,6 +90,13 @@ export default {
       generatedSuccessfully:
         'Запрос сформирован: {{explanation}} Проверьте результат и сохраните запрос, если он вам нужен.',
     },
+    codeView: {
+      codes: 'Коды',
+      codesAndLabels: 'Коды и метки',
+      default: 'По умолчанию',
+      labels: 'Метки',
+      showAs: 'Показать {{name}} как',
+    },
     customAggregateFunctions: 'Пользовательские агрегатные функции…',
     deleteConfirmMessage: 'Удалить запрос "{{name}}"?',
     displayType: {
@@ -103,6 +110,7 @@ export default {
       rawEdit: 'Редактировать исходные данные',
     },
     replaceQueryConfirmMessage: 'Заменить текущий запрос выбранным?',
+    showCodeLabels: 'Показать метки кодов',
     showCodes: 'Показать коды',
     showTotalAndPercentage: 'Показать итог и процент',
     total: 'Итого',

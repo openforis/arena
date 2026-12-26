@@ -4,13 +4,14 @@ import type { ArenaAnyNodeDef } from '@openforis/arena-core'
 
 import { Query } from '@common/model/query'
 import * as NodeDef from '@core/survey/nodeDef'
+import { type CodeViewSettings, getNodeDefCodeView } from '@webapp/components/survey/codeViewOptions'
 
 import { ColumnData, ColumnDataEdit } from './Column'
 import LinkRecord from './LinkRecord'
 
 type RowDataProps = {
   className?: string
-  codesVisible: boolean
+  codeViewSettings: CodeViewSettings
   colIndexWidth: number
   colWidth: number
   nodeDefCols: ArenaAnyNodeDef[]
@@ -22,7 +23,7 @@ type RowDataProps = {
 }
 
 const RowData = (props: RowDataProps) => {
-  const { className, codesVisible, colIndexWidth, colWidth, nodeDefCols, query, row, rowNo, totals = null } = props
+  const { className, codeViewSettings, colIndexWidth, colWidth, nodeDefCols, query, row, rowNo, totals = null } = props
 
   return (
     <div key={rowNo} className={classNames('table__row', className)}>
@@ -42,7 +43,7 @@ const RowData = (props: RowDataProps) => {
         ) : (
           <ColumnData
             key={NodeDef.getUuid(nodeDef)}
-            codesVisible={codesVisible}
+            {...getNodeDefCodeView({ nodeDef, settings: codeViewSettings })}
             query={query}
             colWidth={colWidth}
             nodeDef={nodeDef}

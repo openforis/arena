@@ -89,6 +89,13 @@ Ovo je format koji koriste alati za analizu vegetacije kao što su Turboveg, Jui
       generatedSuccessfully:
         'Upit je generisan: {{explanation}} Provjerite rezultat i sačuvajte upit ako želite da ga zadržite.',
     },
+    codeView: {
+      codes: 'Šifre',
+      codesAndLabels: 'Šifre i oznake',
+      default: 'Podrazumevano',
+      labels: 'Oznake',
+      showAs: 'Prikaži {{name}} kao',
+    },
     customAggregateFunctions: 'Prilagođene agregatne funkcije…',
     deleteConfirmMessage: 'Obrisati upit "{{name}}"?',
     displayType: {
@@ -102,6 +109,7 @@ Ovo je format koji koriste alati za analizu vegetacije kao što su Turboveg, Jui
       rawEdit: 'Uređivanje neobrađenih',
     },
     replaceQueryConfirmMessage: 'Zamijeniti trenutni upit izabranim?',
+    showCodeLabels: 'Prikaži oznake šifara',
     showCodes: 'Prikaži šifre',
     showTotalAndPercentage: 'Prikaži ukupno i procenat',
     total: 'Ukupno',

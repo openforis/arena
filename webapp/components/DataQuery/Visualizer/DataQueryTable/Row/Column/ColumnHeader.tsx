@@ -42,6 +42,7 @@ const getColLabelKey = ({ columnName, nodeDef }) => {
 
 type ColumnHeaderProps = {
   codesVisible: boolean
+  codeLabelsVisible: boolean
   colWidth: number
   dataLoading?: boolean
   nodeDef: ArenaAnyNodeDef
@@ -55,6 +56,7 @@ type ColumnHeaderProps = {
 const ColumnHeader = (props: ColumnHeaderProps) => {
   const {
     codesVisible,
+    codeLabelsVisible,
     colWidth,
     dataLoading,
     nodeDef,
@@ -79,6 +81,7 @@ const ColumnHeader = (props: ColumnHeaderProps) => {
     widthOuter,
   } = useColumn({
     codesVisible,
+    codeLabelsVisible,
     query,
     colWidth,
     nodeDef,

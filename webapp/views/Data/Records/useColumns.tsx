@@ -10,6 +10,8 @@ import * as Validation from '@core/validation/validation'
 import { ButtonIconEditOrView } from '@webapp/components'
 import { CreatedWithAppIcon } from '@webapp/components/CreatedWithAppIcon'
 import ErrorBadge from '@webapp/components/ErrorBadge'
+import { CodeViewMenuButton } from '@webapp/components/survey/CodeViewMenuButton'
+import { getNodeDefCodeView, hasCodeAndLabel } from '@webapp/components/survey/codeViewOptions'
 import { TableCellFiles } from '@webapp/components/Table/TableCellFiles'
 import { TableSelectionColumn } from '@webapp/components/Table/TableSelectionColumn'
 import { useNodeDefRootKeys, useSurvey, useSurveyPreferredLang } from '@webapp/store/survey'
@@ -20,6 +22,7 @@ import { TestId } from '@webapp/utils/testId'
 import { RecordDeleteButton } from './RecordDeleteButton'
 import { RecordKeyValuesExtractor } from './recordKeyValuesExtractor'
 import { RecordOwnerColumn } from './RecordOwnerColumn'
+import { useRecordsViewOptions } from './useRecordsViewOptions'
 
 export const useColumns = ({ categoryItemsByCodeDefUuid, navigateToRecord, onRecordsUpdate }) => {
   const survey = useSurvey()
@@ -29,6 +32,7 @@ export const useColumns = ({ categoryItemsByCodeDefUuid, navigateToRecord, onRec
   const nodeDefKeys = useNodeDefRootKeys()
   const summaryDefs = useRootSummaryDefs()
   const hasFileAttributes = useSurveyHasFileAttributes()
+  const { namesVisible, codeViewSettings, setNodeDefCodeView } = useRecordsViewOptions()
 
   return useMemo(() => {
     if (categoryItemsByCodeDefUuid === null) return null
@@ -53,8 +57,18 @@ export const useColumns = ({ categoryItemsByCodeDefUuid, navigateToRecord, onRec
         key: NodeDef.getUuid(nodeDef),
         sortable: true,
         sortField: NodeDef.getName(nodeDef),
-        header: NodeDef.getLabel(nodeDef, lang),
+        header: namesVisible ? NodeDef.getName(nodeDef) : NodeDef.getLabel(nodeDef, lang),
         headerIsTranslationKey: false,
+        renderHeaderExtra: hasCodeAndLabel(nodeDef)
+          ? () => (
+              <CodeViewMenuButton
+                codeView={codeViewSettings.codeViewByNodeDefUuid[NodeDef.getUuid(nodeDef)] ?? null}
+                iconOnly
+                nodeDef={nodeDef}
+                onChange={(codeView) => setNodeDefCodeView({ nodeDefUuid: NodeDef.getUuid(nodeDef), codeView })}
+              />
+            )
+          : undefined,
         renderItem: ({ item: record }) => {
           const name = NodeDef.getName(nodeDef)
           const uuid = NodeDef.getUuid(nodeDef)
@@ -65,6 +79,7 @@ export const useColumns = ({ categoryItemsByCodeDefUuid, navigateToRecord, onRec
             categoryItemsByCodeDefUuid,
             lang,
             srsIndex,
+            codeView: getNodeDefCodeView({ nodeDef, settings: codeViewSettings }),
           })
           return (
             <div key={uuid} data-testid={TestId.records.cellNodeDef(name)} data-value={value}>
@@ -166,11 +181,14 @@ export const useColumns = ({ categoryItemsByCodeDefUuid, navigateToRecord, onRec
     ]
   }, [
     categoryItemsByCodeDefUuid,
+    codeViewSettings,
     hasFileAttributes,
     lang,
+    namesVisible,
     nodeDefKeys,
     navigateToRecord,
     onRecordsUpdate,
+    setNodeDefCodeView,
     srsIndex,
     summaryDefs,
     survey,
