@@ -7,11 +7,11 @@ import * as NodeHierarchyDisaggregatedView from '../schemaRdb/nodeHierarchyDisag
 import * as NodeKeysHierarchyView from '../schemaRdb/nodeKeysHierarchyView'
 import * as NodeKeysView from '../schemaRdb/nodeKeysView'
 
+import { createNodeHierarchyDisaggregatedViewBySurveyId } from './nodeHierarchyDisaggregatedViewRepository'
+
 // ====== CREATE
 
-export const createNodeKeysHierarchyView = async (survey: ArenaSurvey, client: DbClient = db) => {
-  const surveyId = Survey.getId(survey)
-
+const _createNodeKeysHierarchyView = async ({ surveyId }: { surveyId: number }, client: DbClient) => {
   await client.query(`
     CREATE VIEW ${NodeKeysHierarchyView.getNameWithSchema(surveyId)} AS (
       SELECT
@@ -45,4 +45,32 @@ export const createNodeKeysHierarchyView = async (survey: ArenaSurvey, client: D
       GROUP BY
         1,2,3,4,5
     )`)
+}
+
+export const createNodeKeysHierarchyView = async (survey: ArenaSurvey, client: DbClient = db) =>
+  _createNodeKeysHierarchyView({ surveyId: Survey.getId(survey) }, client)
+
+/**
+ * Creates the node hierarchy views when the RDB has the node keys view but not them: they read the node table, so
+ * they are dropped when a survey schema migration rebuilds it.
+ */
+export const createNodeHierarchyViewsIfMissing = async ({ surveyId }: { surveyId: number }, client: DbClient = db) => {
+  const { keysViewExists, hierarchyViewExists, keysHierarchyViewExists } = await client.one(
+    `SELECT
+      to_regclass($1) IS NOT NULL AS "keysViewExists",
+      to_regclass($2) IS NOT NULL AS "hierarchyViewExists",
+      to_regclass($3) IS NOT NULL AS "keysHierarchyViewExists"`,
+    [
+      NodeKeysView.getNameWithSchema(surveyId),
+      NodeHierarchyDisaggregatedView.getNameWithSchema(surveyId),
+      NodeKeysHierarchyView.getNameWithSchema(surveyId),
+    ]
+  )
+  if (!keysViewExists) return
+  if (!hierarchyViewExists) {
+    await createNodeHierarchyDisaggregatedViewBySurveyId({ surveyId }, client)
+  }
+  if (!keysHierarchyViewExists) {
+    await _createNodeKeysHierarchyView({ surveyId }, client)
+  }
 }

@@ -26,12 +26,11 @@ const tableColumnsSelect = [
   'date_modified',
   'record_uuid',
   'parent_uuid',
-  'node_def_uuid',
   'value',
   'meta',
 ]
 
-// node_def_id is written next to node_def_uuid (which it will replace), but not read: the nodes keep their nodeDefUuid
+// only the node def id is stored: the nodes read get the node def uuid from node_def (see getNodeDefUuidSelectField)
 const nodeDefIdColumnName = 'node_def_id'
 
 const tableColumnsInsert = [...tableColumnsSelect.slice(1), nodeDefIdColumnName]
@@ -103,7 +102,7 @@ const _fetchNodeDefIdByUuid = async (
   return idByUuid
 }
 
-// stored meta and node def id (null if not found: the db trigger fills it from node_def_uuid) of the nodes to write
+// stored meta and node def id of the nodes to write
 const _toStoredNodes = async (
   { surveyId, nodes }: { surveyId: number; nodes: ArenaRecordNode[] },
   client: DbClient
@@ -113,11 +112,25 @@ const _toStoredNodes = async (
     { surveyId, metas, nodeDefUuids: nodes.map((node) => Node.getNodeDefUuid(node)) },
     client
   )
-  return nodes.map((node, index) => ({
-    meta: Node.toStoredMeta(metas[index], nodeDefIdByUuid),
-    nodeDefId: nodeDefIdByUuid.get(Node.getNodeDefUuid(node)) ?? null,
-  }))
+  return nodes.map((node, index) => {
+    const nodeDefUuid = Node.getNodeDefUuid(node)
+    const nodeDefId = nodeDefIdByUuid.get(nodeDefUuid)
+    if (!nodeDefId) throw new Error(`Node def not found: ${nodeDefUuid}`)
+    return { meta: Node.toStoredMeta(metas[index], nodeDefIdByUuid), nodeDefId }
+  })
 }
+
+/**
+ * Select field with the node def uuid (as node_def_uuid) of the nodes with the given alias: only the node def id is stored.
+ */
+export const getNodeDefUuidSelectField = ({
+  schema,
+  nodeAlias = 'n',
+}: {
+  schema: string
+  nodeAlias?: string
+}): string =>
+  `(SELECT nd_u.uuid FROM ${schema}.node_def nd_u WHERE nd_u.id = ${nodeAlias}.${nodeDefIdColumnName}) AS node_def_uuid`
 
 /**
  * SQL condition on the node def of the nodes with the given alias: node_def_id among the ids of the node defs with the given uuids.
@@ -184,7 +197,7 @@ const _getHierarchySelectField = ({ schema, nodeAlias = 'n' }: { schema: string;
 
 /**
  * Builds the select field and the joins to get the uuid of an ancestor of the selected nodes (n),
- * found going up by a number of levels that depends on the node definition (n.node_def_uuid).
+ * found going up by a number of levels that depends on the node definition (n.node_def_id).
  * @param {!object} params - The parameters.
  * @param {!string} params.schema - The survey schema.
  * @param {!object} params.ancestorLevelsByNodeDefUuid - Number of levels (>= 1) between the nodes and their ancestor, by node def uuid.
@@ -228,7 +241,7 @@ const _getAncestorUuidSelect = ({
   }
   const cases = [...nodeDefUuidsByLevels.entries()].map(([levels, nodeDefUuids]) => {
     const nodeDefUuidsSql = nodeDefUuids.map((uuid) => "'" + uuid + "'").join(', ')
-    return `WHEN n.node_def_uuid IN (${nodeDefUuidsSql}) THEN ${getAncestorUuid(levels)}`
+    return `WHEN ${_nodeDefIdInUuids({ schema, uuidsParam: nodeDefUuidsSql })} THEN ${getAncestorUuid(levels)}`
   })
   return { field: `CASE ${cases.join(' ')} END`, joins }
 }
@@ -269,6 +282,7 @@ export const getNodeSelectQuery = ({
   const selectFields = (includeRecordUuid ? tableColumnsSelect : A.without(['record_uuid'], tableColumnsSelect)).map(
     (field) => `n.${field}`
   )
+  selectFields.push(getNodeDefUuidSelectField({ schema }))
 
   const fromParts = [`${schema}.node n`]
   if (includeHierarchy) {
@@ -444,14 +458,13 @@ export const insertNode = async (surveyId: number, node: ArenaRecordNode, draft:
   await client.query(
     `
     INSERT INTO ${Schemata.getSchemaSurvey(surveyId)}.node
-        (uuid, record_uuid, parent_uuid, node_def_uuid, value, meta, node_def_id)
-    VALUES ($1, $2, $3, $4, $5::jsonb, $6::jsonb, $7)
+        (uuid, record_uuid, parent_uuid, value, meta, node_def_id)
+    VALUES ($1, $2, $3, $4::jsonb, $5::jsonb, $6)
     `,
     [
       Node.getUuid(node),
       Node.getRecordUuid(node),
       Node.getParentUuid(node),
-      Node.getNodeDefUuid(node),
       _toValueQueryParam(Node.getValue(node, null)),
       meta,
       nodeDefId,
@@ -481,7 +494,6 @@ export const insertNodesInBatch = async (
       date_modified: Dates.formatForStorage(Node.getDateModified(node)),
       record_uuid: Node.getRecordUuid(node),
       parent_uuid: Node.getParentUuid(node),
-      node_def_uuid: Node.getNodeDefUuid(node),
       value: _toValueQueryParam(Node.getValue(node)),
       meta: nodesStored[index].meta,
       [nodeDefIdColumnName]: nodesStored[index].nodeDefId,
@@ -539,7 +551,8 @@ export const fetchNodeByUuid = async (surveyId: number, uuid: ArenaUuid, client:
       surveyId,
       node: await client.one(
         `
-        SELECT n.*, ${_getHierarchySelectField({ schema: Schemata.getSchemaSurvey(surveyId) })}
+        SELECT n.*, ${getNodeDefUuidSelectField({ schema: Schemata.getSchemaSurvey(surveyId) })},
+          ${_getHierarchySelectField({ schema: Schemata.getSchemaSurvey(surveyId) })}
         FROM ${Schemata.getSchemaSurvey(surveyId)}.node n
         WHERE n.uuid = $1`,
         [uuid],
@@ -686,7 +699,8 @@ export const deleteNode = async (surveyId: number, nodeUuid: ArenaUuid, client: 
         `
         DELETE FROM ${Schemata.getSchemaSurvey(surveyId)}.node n
         WHERE n.uuid = $1
-        RETURNING n.*, ${_getHierarchySelectField({ schema: Schemata.getSchemaSurvey(surveyId) })}, true as ${Node.keys.deleted}
+        RETURNING n.*, ${getNodeDefUuidSelectField({ schema: Schemata.getSchemaSurvey(surveyId) })},
+          ${_getHierarchySelectField({ schema: Schemata.getSchemaSurvey(surveyId) })}, true as ${Node.keys.deleted}
         `,
         [nodeUuid],
         dbTransformCallback
