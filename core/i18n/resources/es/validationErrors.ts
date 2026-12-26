@@ -73,6 +73,8 @@ export default {
     recordKeyMissingOrInvalid: 'Valor faltante o no válido para el atributo clave "{{keyName}}"',
     recordNotEditable: 'El registro con claves "{{keyValues}}" no se puede actualizar: no tiene permiso para editarlo',
     recordNotFound: 'Registro con claves "{{keyValues}}" no encontrado',
+    tableImportDuplicateKey: 'Clave de tabla duplicada en el archivo de importación',
+    tableImportDestinationMismatch: 'El destino de la importación no coincide con la tabla abierta',
   },
   expressions: {
     cannotGetChildOfAttribute: 'no se puede obtener el nodo hijo {{childName}} del atributo {{parentName}}',

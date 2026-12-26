@@ -9,6 +9,7 @@ import {
   SystemError,
 } from '@openforis/arena-core'
 
+import * as Node from '@core/record/node'
 import { NodeValueFormatter } from '@core/record/nodeValueFormatter'
 import { NodeValues } from '@core/record/nodeValues'
 import * as Record from '@core/record/record'
@@ -20,6 +21,8 @@ import type { DbClient } from '@server/db/db'
 import { createRecordEvaluationContext } from '@server/modules/record/manager/recordEvaluationContextDefault'
 import * as RecordManager from '@server/modules/record/manager/recordManager'
 import type { QualifierFilter } from '@server/modules/record/repository/qualifierFiltersSqlConditions'
+
+import { resolveTableImportDestination, type TableImportDestination } from '../tableImportDestination'
 
 import { DataImportRecordPermissions } from './dataImportRecordPermissions'
 
@@ -41,6 +44,10 @@ type RecordProviderContext = {
   userQualifierFilters?: QualifierFilter[]
   recordsSummary: RecordSummaryItem[]
   recordsSummaryIndex?: RecordsSummaryIndex | null
+  tableImportDestination?: TableImportDestination | null
+  recordUuid?: string
+  parentNodeUuid?: string
+  nodeDefUuid?: string
 }
 
 const checkRootKeysSpecified = ({
@@ -84,6 +91,26 @@ const checkCanUpdateRecord = ({
     })
   ) {
     throw new SystemError(Validation.messageKeys.dataImport.recordNotEditable, { keyValues })
+  }
+}
+
+const assertTableImportParent = ({
+  survey,
+  record,
+  destination,
+}: {
+  survey: ArenaSurvey
+  record: ArenaRecord
+  destination: TableImportDestination
+}) => {
+  const parentNode = Record.getNodeByUuid(destination.parentNodeUuid)(record)
+  const tableDef = Survey.getNodeDefByUuid(destination.nodeDefUuid)(survey)
+  if (
+    !parentNode ||
+    !tableDef ||
+    Node.getNodeDefUuid(parentNode) !== NodeDef.getParentUuid(tableDef)
+  ) {
+    throw new SystemError(Validation.messageKeys.dataImport.tableImportDestinationMismatch)
   }
 }
 
@@ -206,7 +233,50 @@ const fetchOrCreateRecord = async ({
   flushCallback: () => Promise<void>
   currentRecord?: ArenaRecord | null
 }) => {
-  const { cycle, dryRun, insertNewRecords, recordsSummary, survey, surveyId, updateRecordsInAnalysis, user } = context
+  const {
+    cycle,
+    dryRun,
+    insertNewRecords,
+    recordsSummary,
+    survey,
+    surveyId,
+    updateRecordsInAnalysis,
+    user,
+  } = context
+
+  const tableImportDestination = resolveTableImportDestination(context)
+
+  if (tableImportDestination) {
+    const recordUuid = tableImportDestination.recordUuid
+
+    if (Record.getUuid(currentRecord) !== recordUuid) {
+      await flushCallback()
+      const record = await RecordManager.fetchRecordAndNodesByUuid({ surveyId, recordUuid, user }, tx)
+      const rootKeyDefs = Survey.getNodeDefRootKeys(survey)
+      const rootKeyValuesFormatted = rootKeyDefs.map((rootKeyDef) =>
+        NodeValueFormatter.format({
+          survey,
+          nodeDef: rootKeyDef,
+          value: RecordSummary.getKeyValueFromKeysObj(rootKeyDef)(record),
+        })
+      )
+      const keyNameValuePairs = rootKeyDefs
+        .map((keyDef, index) => `${NodeDef.getName(keyDef)}=${rootKeyValuesFormatted[index]}`)
+        .join(', ')
+
+      checkCanUpdateRecord({ context, record, keyValues: keyNameValuePairs })
+      assertTableImportParent({ survey, record, destination: tableImportDestination })
+
+      return {
+        newRecord: false,
+        record,
+      }
+    }
+    return {
+      newRecord: false,
+      record: currentRecord,
+    }
+  }
 
   // fetch record by root entity key values
   const rootKeyDefs = Survey.getNodeDefRootKeys(survey)

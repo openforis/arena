@@ -26,10 +26,14 @@ type NodeDefEntityTableRowsProps = {
   edit?: boolean
   nodeDef: any
   nodes?: any[]
+  onToggleRowSelection?: (nodeUuid: string) => void
+  onToggleSelectAll?: (selectAll: boolean) => void
   parentNode?: any
   preview?: boolean
   readOnly?: boolean
   recordUuid?: ArenaUuid
+  rowSelectionEnabled?: boolean
+  selectedNodeUuids?: string[]
   surveyCycleKey: string
   surveyInfo: any
 }
@@ -57,7 +61,11 @@ const NodeDefEntityTableRows = (props: NodeDefEntityTableRowsProps) => {
     parentNode = null,
     preview = false,
     readOnly = false,
+    onToggleRowSelection,
+    onToggleSelectAll,
     recordUuid = null,
+    rowSelectionEnabled = false,
+    selectedNodeUuids = [],
     surveyCycleKey,
     surveyInfo,
   } = props
@@ -101,6 +109,15 @@ const NodeDefEntityTableRows = (props: NodeDefEntityTableRowsProps) => {
         : sortNodes({ nodes, sortCriteria, nodeDefColumns, survey, cycle: surveyCycleKey, lang, record }),
     [nodes, sortCriteria, nodeDefColumns, survey, surveyCycleKey, lang, record]
   )
+
+  const selectableNodeUuids = useMemo(
+    () => sortedNodes.filter((node) => !Node.isPlaceholder(node)).map((node) => Node.getUuid(node)),
+    [sortedNodes]
+  )
+
+  const allRowsSelected =
+    selectableNodeUuids.length > 0 && selectableNodeUuids.every((uuid) => selectedNodeUuids.includes(uuid))
+  const someRowsSelected = selectableNodeUuids.some((uuid) => selectedNodeUuids.includes(uuid))
 
   const tableRowsHeaderRef = useRef(null)
   const tableDataRowsRef = useRef(null)
@@ -156,6 +173,12 @@ const NodeDefEntityTableRows = (props: NodeDefEntityTableRowsProps) => {
         readOnly={readOnly}
         recordUuid={recordUuid}
         renderType={renderType}
+        onToggleRowSelection={onToggleRowSelection}
+        onToggleSelectAll={onToggleSelectAll}
+        rowSelectionAllSelected={allRowsSelected}
+        rowSelectionEnabled={rowSelectionEnabled}
+        rowSelectionIndeterminate={someRowsSelected && !allRowsSelected}
+        selectedNodeUuids={selectedNodeUuids}
         sortCriteria={sortCriteria}
         surveyCycleKey={surveyCycleKey}
         surveyInfo={surveyInfo}
@@ -176,6 +199,7 @@ const NodeDefEntityTableRows = (props: NodeDefEntityTableRowsProps) => {
           renderType: NodeDefLayout.renderType.tableHeader,
           ref: tableRowsHeaderRef,
           canDelete: canDeleteNode,
+          index: undefined,
         })}
 
       {entry && (

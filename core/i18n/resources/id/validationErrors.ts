@@ -74,6 +74,8 @@ export default {
     recordNotEditable:
       'Catatan dengan kunci "{{keyValues}}" tidak dapat diperbarui: Anda tidak diizinkan menyuntingnya',
     recordNotFound: 'Catatan dengan kunci "{{keyValues}}" tidak ditemukan',
+    tableImportDuplicateKey: 'Duplicate table key in the import file',
+    tableImportDestinationMismatch: 'The import destination does not match the open table',
   },
   expressions: {
     cannotGetChildOfAttribute: 'tidak dapat mengambil node anak {{childName}} dari atribut {{parentName}}',

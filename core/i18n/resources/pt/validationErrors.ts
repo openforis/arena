@@ -74,6 +74,8 @@ export default {
     recordNotEditable:
       'O registro com chaves "{{keyValues}}" não pode ser atualizado: você não tem permissão para editá-lo',
     recordNotFound: 'Registro com chaves "{{keyValues}}" não encontrado',
+    tableImportDuplicateKey: 'Duplicate table key in the import file',
+    tableImportDestinationMismatch: 'The import destination does not match the open table',
   },
   expressions: {
     cannotGetChildOfAttribute: 'não foi possível obter o nó filho {{childName}} do atributo {{parentName}}',

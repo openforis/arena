@@ -71,6 +71,8 @@ export default {
     recordKeyMissingOrInvalid: 'キー属性「{{keyName}}」の値が未入力または無効です',
     recordNotEditable: 'キー「{{keyValues}}」の記録は更新できません：編集する権限がありません',
     recordNotFound: 'キー「{{keyValues}}」の記録が見つかりません',
+    tableImportDuplicateKey: 'Duplicate table key in the import file',
+    tableImportDestinationMismatch: 'The import destination does not match the open table',
   },
   expressions: {
     cannotGetChildOfAttribute: '属性{{parentName}}の子ノード{{childName}}を取得できません',

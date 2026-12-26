@@ -57,6 +57,39 @@ export const fetchRecordsNodeFileExifInfo = async ({ surveyId, node }) => {
   return info
 }
 
+export const deleteRecordTableNodes = async ({
+  surveyId,
+  recordUuid,
+  nodeDefUuid,
+  nodeUuids,
+  cycle,
+  draft,
+  timezoneOffset,
+  lang,
+  clearNonApplicableValuesConfirmed = false,
+}: {
+  surveyId: number
+  recordUuid: string
+  nodeDefUuid: string
+  nodeUuids: string[]
+  cycle: string
+  draft: boolean
+  timezoneOffset: number
+  lang: string
+  clearNonApplicableValuesConfirmed?: boolean
+}) =>
+  axios.delete(`/api/survey/${surveyId}/record/${recordUuid}/nodes`, {
+    data: {
+      nodeDefUuid,
+      nodeUuids,
+      cycle,
+      draft,
+      timezoneOffset,
+      lang,
+      ...(clearNonApplicableValuesConfirmed ? { clearNonApplicableValuesConfirmed } : {}),
+    },
+  }).then((response) => response.data)
+
 // ==== DATA IMPORT
 export const startCollectRecordsImportJob = async ({
   surveyId,
@@ -113,6 +146,8 @@ export const startDataImportFromCsvJob = ({
   includeFiles = false,
   deleteExistingEntities = false,
   abortOnErrors = true,
+  recordUuid,
+  parentNodeUuid,
   onUploadProgress,
 }) => {
   let fileProcessor = null
@@ -136,6 +171,8 @@ export const startDataImportFromCsvJob = ({
           includeFiles,
           deleteExistingEntities,
           abortOnErrors,
+          ...(recordUuid ? { recordUuid } : {}),
+          ...(parentNodeUuid ? { parentNodeUuid } : {}),
         })
         const { data } = await axios.post(`/api/survey/${surveyId}/data-import/flat-data`, formData, {
           onUploadProgress: Chunks.onUploadProgress({ totalChunks, chunk, onUploadProgress }),
@@ -289,6 +326,9 @@ export const getDataImportFromCsvTemplateUrl = ({ surveyId }) =>
 
 export const getDataImportFromCsvTemplatesUrl = ({ surveyId }) =>
   `/api/survey/${surveyId}/data-import/flat-data/templates`
+
+export const getTableImportTemplateUrl = ({ surveyId, cycle, nodeDefUuid, fileFormat, recordUuid, parentNodeUuid }) =>
+  `/api/survey/${surveyId}/data-import/flat-data/table-template?cycle=${cycle}&nodeDefUuid=${nodeDefUuid}&fileFormat=${fileFormat}&recordUuid=${recordUuid}&parentNodeUuid=${parentNodeUuid}`
 
 // ==== DATA EXPORT
 export const startExportDataJob = async ({ surveyId, cycle, recordUuids, search, options }) => {

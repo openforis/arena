@@ -73,6 +73,8 @@ export default {
     recordKeyMissingOrInvalid: 'Отсутствует или неверное значение для ключевого атрибута "{{keyName}}"',
     recordNotEditable: 'Запись с ключами "{{keyValues}}" не может быть обновлена: у вас нет прав на ее редактирование',
     recordNotFound: 'Запись с ключами "{{keyValues}}" не найдена',
+    tableImportDuplicateKey: 'Duplicate table key in the import file',
+    tableImportDestinationMismatch: 'The import destination does not match the open table',
   },
   expressions: {
     cannotGetChildOfAttribute: 'невозможно получить дочерний узел {{childName}} атрибута {{parentName}}',

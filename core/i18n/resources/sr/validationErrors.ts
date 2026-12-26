@@ -73,6 +73,8 @@ export default {
     recordKeyMissingOrInvalid: 'Nedostaje ili nije važeća vrijednost ključnog atributa "{{keyName}}"',
     recordNotEditable: 'Zapis sa ključevima "{{keyValues}}" nije moguće ažurirati: nemate dozvolu da ga uređujete',
     recordNotFound: 'Zapis sa ključevima "{{keyValues}}" nije pronađen',
+    tableImportDuplicateKey: 'Duplicate table key in the import file',
+    tableImportDestinationMismatch: 'The import destination does not match the open table',
   },
   expressions: {
     cannotGetChildOfAttribute: 'nije moguće dobiti podređeni čvor {{childName}} atributa {{parentName}}',

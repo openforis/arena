@@ -72,6 +72,8 @@ export default {
     recordKeyMissingOrInvalid: 'Missing or invalid value for key attribute "{{keyName}}"',
     recordNotEditable: 'Record with keys "{{keyValues}}" cannot be updated: you are not allowed to edit it',
     recordNotFound: 'Record with keys "{{keyValues}}" not found',
+    tableImportDuplicateKey: 'Duplicate table key in the import file',
+    tableImportDestinationMismatch: 'The import destination does not match the open table',
   },
   expressions: {
     cannotGetChildOfAttribute: 'cannot get child node {{childName}} of attribute {{parentName}}',

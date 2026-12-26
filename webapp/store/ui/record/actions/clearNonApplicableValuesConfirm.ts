@@ -1,12 +1,13 @@
 import type { ArenaUuid } from '@openforis/arena-core'
 
+import * as Survey from '@core/survey/survey'
 import { SurveyState } from '@webapp/store/survey'
 import { DialogConfirmActions } from '@webapp/store/ui/dialogConfirm'
 
 import * as ActionTypes from './actionTypes'
 import { getNodeDefLabelsToShow, prepareNodesToRestore } from './clearNonApplicableValuesConfirmUtils'
 import { recordNodesUpdate } from './common'
-import { deleteNodeClearNonApplicableValuesConfirmed } from './delete'
+import { deleteNodeClearNonApplicableValuesConfirmed, deleteTableNodesClearNonApplicableValuesConfirmed } from './delete'
 import { persistNodeClearNonApplicableValuesConfirmed } from './update'
 
 export type ClearNonApplicableValuesConfirmContent = {
@@ -14,6 +15,8 @@ export type ClearNonApplicableValuesConfirmContent = {
   nodeDelete: boolean
   node?: any
   nodeUuid?: ArenaUuid
+  nodeUuids?: ArenaUuid[]
+  nodeDefUuid?: ArenaUuid
   nodeDefUuidsToClear: ArenaUuid[]
   nodesToRestore: any[]
   nodeUuidsToRemove: ArenaUuid[]
@@ -43,13 +46,17 @@ export const confirmClearNonApplicableValues =
     const state = getState()
     const survey = SurveyState.getSurvey(state)
     const lang = SurveyState.getSurveyPreferredLang(state)
-    const { nodeDelete, node, nodeUuid, nodeDefUuidsToClear } = content
+    const { nodeDelete, node, nodeUuid, nodeUuids, nodeDefUuid, nodeDefUuidsToClear } = content
 
     const nodeDefLabels = getNodeDefLabelsToShow({ survey, lang, nodeDefUuidsToClear })
+    const tableDef = nodeDefUuid ? Survey.getNodeDefByUuid(nodeDefUuid)(survey) : null
 
-    const onOk = nodeDelete
-      ? deleteNodeClearNonApplicableValuesConfirmed(nodeUuid)
-      : persistNodeClearNonApplicableValuesConfirmed(node)
+    const onOk =
+      nodeDelete && nodeUuids && tableDef
+        ? deleteTableNodesClearNonApplicableValuesConfirmed({ nodeDef: tableDef, nodeUuids })
+        : nodeDelete
+          ? deleteNodeClearNonApplicableValuesConfirmed(nodeUuid)
+          : persistNodeClearNonApplicableValuesConfirmed(node)
 
     dispatch(
       DialogConfirmActions.showDialogConfirm({

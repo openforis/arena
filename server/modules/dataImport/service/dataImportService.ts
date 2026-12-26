@@ -107,6 +107,8 @@ export const startFlatDataImportJob = ({
   fileFormat,
   cycle,
   nodeDefUuid,
+  recordUuid,
+  parentNodeUuid,
   dryRun = false,
   insertNewRecords = false,
   insertMissingNodes = false,
@@ -124,6 +126,8 @@ export const startFlatDataImportJob = ({
   fileFormat: string
   cycle: string
   nodeDefUuid: ArenaUuid
+  recordUuid?: ArenaUuid
+  parentNodeUuid?: ArenaUuid
   dryRun?: boolean
   insertNewRecords?: boolean
   insertMissingNodes?: boolean
@@ -144,6 +148,8 @@ export const startFlatDataImportJob = ({
     fileFormat,
     cycle,
     nodeDefUuid,
+    recordUuid,
+    parentNodeUuid,
     dryRun,
     insertNewRecords,
     insertMissingNodes,

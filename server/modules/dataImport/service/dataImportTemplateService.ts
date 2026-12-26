@@ -15,6 +15,8 @@ import * as FlatDataWriter from '@server/utils/file/flatDataWriter'
 import { ZipArchiver } from '@server/utils/file/zipArchiver'
 import { contentTypes, setContentTypeFile } from '@server/utils/response'
 
+import { omitAncestorKeyColumns } from './tableImportTemplateColumns'
+
 let templateFileValue = null
 {
   const fileUuid = uuidv4()
@@ -58,11 +60,13 @@ const extractDataImportTemplate = ({
   cycle,
   nodeDefUuid,
   includeFiles,
+  omitAncestorKeys = false,
 }: {
   survey: ArenaSurvey
   cycle: string
   nodeDefUuid: ArenaUuid
   includeFiles: boolean
+  omitAncestorKeys?: boolean
 }) => {
   const nodeDef = Survey.getNodeDefByUuid(nodeDefUuid)(survey)
   const exportModel = new FlatDataExportModel({
@@ -76,7 +80,10 @@ const extractDataImportTemplate = ({
       includeReadOnlyAttributes: false,
     },
   })
-  const template = exportModel.columns.reduce((acc, column) => {
+  const columns = omitAncestorKeys
+    ? omitAncestorKeyColumns({ survey, nodeDefUuid, columns: exportModel.columns })
+    : exportModel.columns
+  const template = columns.reduce((acc, column) => {
     const { header, nodeDef, valueProp } = column
     const value = nodeDef ? valuesByNodeDefType[NodeDef.getType(nodeDef)]({ valueProp, nodeDef }) : ''
     return { ...acc, [header]: value }
@@ -90,6 +97,7 @@ const exportDataImportTemplate = async ({
   cycle,
   nodeDefUuid,
   includeFiles,
+  omitAncestorKeys,
   fileFormat,
   res,
 }: {
@@ -97,12 +105,19 @@ const exportDataImportTemplate = async ({
   cycle: string
   nodeDefUuid: ArenaUuid
   includeFiles: boolean
+  omitAncestorKeys?: boolean
   fileFormat: string
   res: ExpressResponse
 }) => {
   const survey = await SurveyManager.fetchSurveyAndNodeDefsBySurveyId({ surveyId, cycle })
 
-  const { template, nodeDef } = extractDataImportTemplate({ survey, cycle, nodeDefUuid, includeFiles })
+  const { template, nodeDef } = extractDataImportTemplate({
+    survey,
+    cycle,
+    nodeDefUuid,
+    includeFiles,
+    omitAncestorKeys,
+  })
 
   setContentTypeFile({ res, fileName: `data_import_template_${NodeDef.getName(nodeDef)}.${fileFormat}`, fileFormat })
 
