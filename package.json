@@ -131,7 +131,7 @@
     "@mui/x-date-pickers": "^9.20.0",
     "@mui/x-tree-view": "^9.20.0",
     "@ngageoint/geopackage": "^4.2.10",
-    "@openforis/arena-core": "^3.4.4",
+    "@openforis/arena-core": "^3.4.5",
     "@openforis/arena-server": "^3.3.2",
     "@react-leaflet/core": "3.0.0",
     "@reduxjs/toolkit": "^2.17.0",
