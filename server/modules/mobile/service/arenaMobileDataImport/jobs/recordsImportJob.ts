@@ -1,4 +1,4 @@
-import { Authorizer, Dates, RecordFixer, Records } from '@openforis/arena-core'
+import { ArenaUuid, Authorizer, Dates, RecordFixer, Records } from '@openforis/arena-core'
 
 import { RecordImportAction } from '@common/dataImport'
 import * as Node from '@core/record/node'
@@ -32,11 +32,11 @@ const resultKeys = {
 
 export default class RecordsImportJob extends DataImportBaseJob {
   static readonly type = 'RecordsImportJob'
-  mergedRecordsMap: { [recordUuid: string]: string }
-  mergedSameRecordUuids: Set<string>
-  recordsFileUuids: Set<string>
+  mergedRecordsMap: { [recordUuid: ArenaUuid]: string }
+  mergedSameRecordUuids: Set<ArenaUuid>
+  recordsFileUuids: Set<ArenaUuid>
   uploadedRecordsInfo: UploadedRecordInfo[]
-  userNamesByUuid: Map<string, string>
+  userNamesByUuid: Map<ArenaUuid, string>
   userQualifierFilters: Awaited<ReturnType<typeof SurveyManager.fetchUserQualifierFilters>> | undefined
 
   constructor(params?: Partial<JobParams>) {
@@ -77,7 +77,7 @@ export default class RecordsImportJob extends DataImportBaseJob {
       throw new SystemError('dataImport.noRecordsFound')
     }
 
-    const { selectedRecordsUuids } = context
+    const selectedRecordsUuids = context.selectedRecordsUuids ? new Set<ArenaUuid>(context.selectedRecordsUuids) : null
 
     // import records sequentially
     for (const recordSummary of recordSummaries) {
@@ -85,7 +85,7 @@ export default class RecordsImportJob extends DataImportBaseJob {
 
       const recordUuid = Record.getUuid(recordSummary)
 
-      if (selectedRecordsUuids && !selectedRecordsUuids.includes(recordUuid)) {
+      if (selectedRecordsUuids && !selectedRecordsUuids.has(recordUuid)) {
         // record excluded by the user in the import preview: skip it entirely
         this.skippedRecordsUuids.add(recordUuid)
         this.incrementProcessedItems()

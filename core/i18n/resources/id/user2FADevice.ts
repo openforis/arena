@@ -20,8 +20,11 @@ Kode hanya dapat dilihat sekarang, jadi pastikan untuk **menyimpannya sekarang**
 $t(user2FADevice:backupCodesRegenerated.message)`,
   },
   deletion: {
+    code: 'Kode autentikator atau kode cadangan',
+    codeInfo: 'Diperlukan untuk menghapus perangkat selama autentikasi dua faktor aktif',
     confirm: 'Apakah Anda yakin ingin menghapus perangkat "{{deviceName}}"?',
     error: 'Kesalahan saat menghapus perangkat: {{message}}',
+    invalidCode: 'Kode tidak valid',
     successful: 'Perangkat berhasil dihapus',
   },
   deviceName: 'Nama perangkat',

@@ -1,4 +1,4 @@
-import type { ArenaFlatDataExportOptions } from '@openforis/arena-core'
+import type { ArenaFlatDataExportOptions, ArenaUuid } from '@openforis/arena-core'
 
 import type { Query } from '@common/model/query'
 import type { FileFormat } from '@core/fileFormats'
@@ -13,11 +13,11 @@ export type DataExportOptions = ArenaFlatDataExportOptions & {
 
 // options of the export of the data of a multiple entity as a matrix (one column per record)
 export type DataMatrixExportOptions = {
-  entityDefUuid: string
-  rowAttributeDefUuids: string[]
-  valueAttributeDefUuid: string
+  entityDefUuid: ArenaUuid
+  rowAttributeDefUuids: ArenaUuid[]
+  valueAttributeDefUuid: ArenaUuid
   // all the root key defs when not specified
-  recordKeyAttributeDefUuids?: string[] | null
+  recordKeyAttributeDefUuids?: ArenaUuid[] | null
   filter?: Query.QueryItem['filter'] | null
   fileFormat?: FileFormat
 }

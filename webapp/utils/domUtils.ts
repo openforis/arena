@@ -25,13 +25,6 @@ export const getViewportDimensions = () => ({
   height: Math.max(document.documentElement.clientHeight, window.innerHeight || 0),
 })
 
-export const isElementInViewport = (el) => {
-  const rect = el.getBoundingClientRect()
-  const viewportDim = getViewportDimensions()
-
-  return rect.top >= 0 && rect.left >= 0 && rect.bottom <= viewportDim.height && rect.right <= viewportDim.width
-}
-
 export const dispatchWindowResize = () => {
   window.dispatchEvent(new Event('resize'))
 }
@@ -64,32 +57,6 @@ export const downloadBlobToFile = (blob, outputFileName) => {
 export const downloadTextToFile = (text, outputFileName) => {
   const blob = new Blob([text], { type: 'text/plain' })
   downloadBlobToFile(blob, outputFileName)
-}
-
-export const downloadSvgToPng = (svgElement) => {
-  const serializer = new XMLSerializer()
-  const svgString = serializer.serializeToString(svgElement)
-  const svgBlob = new Blob([svgString], { type: 'image/svg+xml;charset=utf-8' })
-  const url = URL.createObjectURL(svgBlob)
-
-  // Create an Image element
-  const img = new Image()
-  img.src = url
-  img.onload = () => {
-    // Create a canvas element
-    const canvas = document.createElement('canvas')
-    canvas.width = svgElement.clientWidth
-    canvas.height = svgElement.clientHeight
-    const ctx = canvas.getContext('2d')
-
-    // Draw the image onto the canvas
-    ctx.drawImage(img, 0, 0)
-
-    // Create a download link for the canvas image
-    const pngUrl = canvas.toDataURL('image/png')
-    downloadToFile(pngUrl, 'chart.png')
-    URL.revokeObjectURL(url)
-  }
 }
 
 export const htmlToString = (html) => {

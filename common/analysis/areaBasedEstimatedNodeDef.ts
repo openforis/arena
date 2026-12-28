@@ -1,4 +1,4 @@
-import type { ArenaAnyNodeDef, ArenaLabels, ArenaSurvey } from '@openforis/arena-core'
+import type { ArenaAnyNodeDef, ArenaLabels, ArenaSurvey, ArenaUuid } from '@openforis/arena-core'
 
 import * as A from '@core/arena'
 import * as NodeDef from '@core/survey/nodeDef'
@@ -40,7 +40,7 @@ const newNodeDef = ({
   estimatedOfNodeDef,
 }: {
   survey: ArenaSurvey
-  chainUuid: string
+  chainUuid: ArenaUuid
   estimatedOfNodeDef: ArenaAnyNodeDef
 }): ArenaAnyNodeDef => {
   const cycleKeys = Survey.getCycleKeys(Survey.getSurveyInfo(survey))

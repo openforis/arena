@@ -1,5 +1,7 @@
 import React from 'react'
 
+import type { ArenaUuid } from '@openforis/arena-core'
+
 import * as User from '@core/user/user'
 import { Button } from '@webapp/components'
 import { Dropdown } from '@webapp/components/form'
@@ -8,7 +10,7 @@ import { useI18n } from '@webapp/store/system'
 import { useUserGroupMembersEditor } from './useUserGroupMembersEditor'
 
 type Props = {
-  groupUuid: string
+  groupUuid: ArenaUuid
   canEdit?: boolean
 }
 
@@ -34,7 +36,7 @@ export const UserGroupMembersEditor = (props: Props): React.ReactElement => {
       <h4>{i18n.t('usersView:userGroup.members')}</h4>
       {members.length === 0 && <div>{i18n.t('usersView:userGroup.noMembers')}</div>}
       {members.map((member) => {
-        const userUuid = User.getUuid(member) as string
+        const userUuid = User.getUuid(member) as ArenaUuid
         return (
           <div key={userUuid} className="user-group-members-editor__row">
             <span>{getUserLabel(member)}</span>
@@ -52,7 +54,7 @@ export const UserGroupMembersEditor = (props: Props): React.ReactElement => {
           itemLabel={getUserLabel}
           placeholder={i18n.t('usersView:userGroup.addMember')}
           selection={null}
-          onChange={(user: Record<string, unknown>) => onAddMember(User.getUuid(user) as string)}
+          onChange={(user: Record<string, unknown>) => onAddMember(User.getUuid(user) as ArenaUuid)}
         />
       )}
     </div>

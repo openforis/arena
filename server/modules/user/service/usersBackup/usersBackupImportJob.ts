@@ -1,4 +1,4 @@
-import type { ArenaJobContext } from '@openforis/arena-core'
+import type { ArenaJobContext, ArenaUuid } from '@openforis/arena-core'
 
 import { uuidv4 } from '@core/uuid'
 import Job, { type JobParams } from '@server/job/job'
@@ -30,7 +30,7 @@ export default class UsersBackupImportJob extends Job<UsersBackupImportJobContex
 
   fileZip: FileZip = null
   authGroupsByKey: Record<string, AuthGroupRow> = {}
-  authGroupsByUuid: Record<string, AuthGroupRow> = {}
+  authGroupsByUuid: Record<ArenaUuid, AuthGroupRow> = {}
   userGroupsByKey: Record<string, UserGroupRow> = {}
   summary: UsersBackupImportSummary
 
@@ -135,7 +135,7 @@ export default class UsersBackupImportJob extends Job<UsersBackupImportJobContex
     }
   }
 
-  async writeUser({ user, userUuid, insert }: { user: UsersBackupUser; userUuid: string; insert: boolean }) {
+  async writeUser({ user, userUuid, insert }: { user: UsersBackupUser; userUuid: ArenaUuid; insert: boolean }) {
     const profilePicture = user.hasProfilePicture
       ? UsersBackupFileReader.readProfilePicture(this.fileZip, user.uuid)
       : null
@@ -168,7 +168,7 @@ export default class UsersBackupImportJob extends Job<UsersBackupImportJobContex
     isNewUser,
   }: {
     user: UsersBackupUser
-    userUuid: string
+    userUuid: ArenaUuid
     isNewUser: boolean
   }): Promise<number> {
     const currentGroupUuids = isNewUser
@@ -200,7 +200,7 @@ export default class UsersBackupImportJob extends Job<UsersBackupImportJobContex
     isNewUser,
   }: {
     user: UsersBackupUser
-    userUuid: string
+    userUuid: ArenaUuid
     isNewUser: boolean
   }): Promise<number> {
     const currentGroupUuids = isNewUser

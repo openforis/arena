@@ -1,3 +1,5 @@
+import type { ArenaUuid } from '@openforis/arena-core'
+
 import { db } from '@server/db/db'
 import { chargeAiUsage } from '@server/modules/ai/repository/aiUsageRepository'
 
@@ -19,18 +21,18 @@ const insertUser = async (prefs: object = {}): Promise<string> => {
 const readDbDay = async (): Promise<string> =>
   (await db.one(`SELECT to_char(now() AT TIME ZONE 'UTC', 'YYYY-MM-DD') AS day`)).day
 
-const setStoredDay = async (userUuid: string, day: string): Promise<void> => {
+const setStoredDay = async (userUuid: ArenaUuid, day: string): Promise<void> => {
   await db.none(`UPDATE "user" SET prefs = jsonb_set(prefs, '{aiUsage,day}', to_jsonb($2::text)) WHERE uuid = $1`, [
     userUuid,
     day,
   ])
 }
 
-const readPrefs = async (userUuid: string): Promise<any> =>
+const readPrefs = async (userUuid: ArenaUuid): Promise<any> =>
   (await db.one(`SELECT prefs FROM "user" WHERE uuid = $1`, [userUuid])).prefs
 
 describe('AI daily budget of the Arena default provider: the conditional update (057)', () => {
-  const userUuids: string[] = []
+  const userUuids: ArenaUuid[] = []
   const createUser = async (prefs: object = {}) => {
     const uuid = await insertUser(prefs)
     userUuids.push(uuid)

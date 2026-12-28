@@ -466,6 +466,7 @@ Coba lagi?`,
       originalTooBig: 'Berkas terlalu besar ({{size}}): maksimum {{maxSize}}',
       readError: 'Gambar tidak dapat dibaca',
     },
+    listColumn: 'Gambar item',
     maxCount: 'Maks. gambar per item',
     pictureType: 'Jenis gambar',
     pictureTypes: {

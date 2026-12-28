@@ -2,7 +2,7 @@ import '../../cloneFromSurveyDialog.scss'
 
 import React, { useCallback, useEffect, useMemo, useState } from 'react'
 
-import { ArenaCategory } from '@openforis/arena-core'
+import { ArenaCategory, ArenaUuid } from '@openforis/arena-core'
 
 import * as Category from '@core/survey/category'
 import * as Survey from '@core/survey/survey'
@@ -19,7 +19,7 @@ import { getCategoryDuplicateCheck } from './categoryCloneDuplicateCheck'
 
 type CategoryCloneFromSurveyDialogProps = {
   onClose: () => void
-  onConfirm: (params: { sourceSurveyId: number; sourceCategoryUuid: string }) => Promise<void>
+  onConfirm: (params: { sourceSurveyId: number; sourceCategoryUuid: ArenaUuid }) => Promise<void>
 }
 
 export const CategoryCloneFromSurveyDialog = (props: CategoryCloneFromSurveyDialogProps): React.ReactElement => {

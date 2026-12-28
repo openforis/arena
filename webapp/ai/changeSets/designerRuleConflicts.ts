@@ -2,6 +2,8 @@
  * The form designer's guards, run again on the current survey when a card is shown or applied: a card proposed
  * before the survey was published, or before another edit, may now break a rule that the proposal respected.
  */
+import type { ArenaUuid } from '@openforis/arena-core'
+
 import * as NodeDef from '@core/survey/nodeDef'
 import * as Survey from '@core/survey/survey'
 
@@ -126,7 +128,7 @@ export const findValidationConflicts = async ({
     ...(await checkOtherExpressions(subset, draft, keepKey)),
   ]
   // a node definition is saved whole: every selected operation on an invalid one is held back, with all its issues
-  const issuesByUuid = new Map<string, KeyedMessage[]>()
+  const issuesByUuid = new Map<ArenaUuid, KeyedMessage[]>()
   for (const { operation, message } of issues) {
     const uuid = getOperationNodeDefUuid(operations[operation])
     const list = issuesByUuid.get(uuid) ?? []

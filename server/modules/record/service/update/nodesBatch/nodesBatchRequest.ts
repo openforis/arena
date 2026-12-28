@@ -1,3 +1,5 @@
+import type { ArenaUuid } from '@openforis/arena-core'
+
 import { NodesBatchLimits } from '@common/record/nodesBatchLimits'
 import { isNodeValueSizeValid } from '@core/record/nodeValueShape'
 import SystemError, { StatusCodes } from '@core/systemError'
@@ -69,7 +71,7 @@ export const parseNodesBatchRequest = (body: unknown, cycleKeys?: string[]): Nod
  * @returns {Map<string, NodesBatchRecordEdit[]>} The edits by record uuid.
  */
 export const groupEditsByRecord = (edits: NodesBatchEdit[]): Map<string, NodesBatchRecordEdit[]> => {
-  const editsByRecordUuid = new Map<string, NodesBatchRecordEdit[]>()
+  const editsByRecordUuid = new Map<ArenaUuid, NodesBatchRecordEdit[]>()
   for (const [index, { recordUuid, nodeUuid, from, to }] of edits.entries()) {
     const recordEdits = editsByRecordUuid.get(recordUuid) ?? []
     recordEdits.push({ index, nodeUuid, from, to })

@@ -477,8 +477,8 @@ export default class RecordsImportJob extends Job {
   }
 
   async nodesBatchInsertHandler(nodesArray, tx) {
-    await RecordManager.insertNodesInBulk(
-      { user: this.user, surveyId: this.surveyId, nodesArray, systemActivity: true },
+    await RecordManager.insertNodesInBatch(
+      { user: this.user, surveyId: this.surveyId, nodes: nodesArray, systemActivity: true },
       tx
     )
   }

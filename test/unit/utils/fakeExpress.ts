@@ -9,6 +9,8 @@ export const createFakeResponse = () => {
   Object.assign(res, {
     statusCode: 200,
     headers: {} as Record<string, string>,
+    // like Express: arena-server middlewares store request data (e.g. the survey) in it
+    locals: {} as Record<string, unknown>,
     body: undefined,
     writes: [] as string[],
     headersSent: false,

@@ -3,6 +3,7 @@ import {
   type ArenaRecord,
   type ArenaRecordNode,
   type ArenaSurvey,
+  ArenaUuid,
   Records,
 } from '@openforis/arena-core'
 
@@ -19,7 +20,7 @@ const _checkParentValid = ({
   node,
   nodeDef,
 }: {
-  nodes: { [nodeUuid: string]: ArenaRecordNode }
+  nodes: { [nodeUuid: ArenaUuid]: ArenaRecordNode }
   node: ArenaRecordNode
   nodeDef: ArenaAnyNodeDef
 }) => {
@@ -44,7 +45,7 @@ const _checkHierarchyValid = ({
   nodeDef,
 }: {
   record: ArenaRecord
-  nodes: { [nodeUuid: string]: ArenaRecordNode }
+  nodes: { [nodeUuid: ArenaUuid]: ArenaRecordNode }
   node: ArenaRecordNode
   nodeDef: ArenaAnyNodeDef
 }) => {
@@ -104,7 +105,7 @@ export const checkNodeIsValid = async ({
 }: {
   survey: ArenaSurvey
   record: ArenaRecord
-  nodes: { [nodeUuid: string]: ArenaRecordNode }
+  nodes: { [nodeUuid: ArenaUuid]: ArenaRecordNode }
   node: ArenaRecordNode
   nodeDef: ArenaAnyNodeDef
 }): Promise<NodeCheckResult> => {

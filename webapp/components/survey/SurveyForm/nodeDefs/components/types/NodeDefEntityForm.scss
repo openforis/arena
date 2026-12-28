@@ -41,6 +41,16 @@
     position: relative;
     height: 100% !important; // NOSONAR: overrides the inline height set by react-grid-layout
     width: 100%;
+
+    // rows have a fixed height in the form designer: less room around the label, or the inputs overlap the item border
+    .form-item.survey-form__node-def-form-item {
+      grid-template-rows: minmax(28px, auto) 1fr;
+
+      > :nth-child(1).form-label {
+        margin-top: 0.25rem;
+        margin-bottom: 0.25rem;
+      }
+    }
   }
 
   .survey-form__node-def-entity-form-grid-entry {

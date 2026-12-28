@@ -1,3 +1,5 @@
+import type { ArenaUuid } from '@openforis/arena-core'
+
 import * as Node from '@core/record/node'
 import { areNodeValuesEqual } from '@core/record/nodeValueEquality'
 import { type NodeValueInput, type ParsedNodeValue, parseNodeValueInput } from '@core/record/nodeValueParser'
@@ -19,9 +21,15 @@ import { describeNodePath, describeRecordKeys, formatNodeValue, getNodePage } fr
 import { createRefDataProviders } from './refDataProviders'
 import type { CleaningI18n } from './validationRows'
 
-export type RecordEditInput = { recordUuid: string; nodeUuid: string; value: NodeValueInput }
+export type RecordEditInput = { recordUuid: ArenaUuid; nodeUuid: ArenaUuid; value: NodeValueInput }
 
-export type RecordEditRejection = { index: number; recordUuid: string; nodeUuid: string; code: string; message: string }
+export type RecordEditRejection = {
+  index: number
+  recordUuid: ArenaUuid
+  nodeUuid: ArenaUuid
+  code: string
+  message: string
+}
 
 type IndexedEdit = RecordEditInput & { index: number }
 
@@ -121,7 +129,7 @@ const prepareEdit = async ({
   context: ProposalContext
   record: any
   edit: IndexedEdit
-  seenNodeUuids: Set<string>
+  seenNodeUuids: Set<ArenaUuid>
 }): Promise<{ prepared?: PreparedEdit; refusal?: EditRefusal }> => {
   if (seenNodeUuids.has(edit.nodeUuid)) {
     return {
@@ -221,7 +229,7 @@ const proposeRecordEdits = async ({
   edits,
 }: {
   context: ProposalContext
-  recordUuid: string
+  recordUuid: ArenaUuid
   edits: IndexedEdit[]
 }) => {
   const record = await context.api.fetchRecordAndNodes({
@@ -241,7 +249,7 @@ const proposeRecordEdits = async ({
 
   const rejected: RecordEditRejection[] = []
   const prepared: PreparedEdit[] = []
-  const seenNodeUuids = new Set<string>()
+  const seenNodeUuids = new Set<ArenaUuid>()
   for (const edit of edits) {
     const outcome = await prepareEdit({ context, record, edit, seenNodeUuids }) // NOSONAR: seenNodeUuids is shared, edits in order
     if (outcome.refusal) rejected.push(reject(edit, outcome.refusal))

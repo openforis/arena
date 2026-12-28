@@ -4,6 +4,7 @@ import type {
   ArenaCategoryLevel,
   ArenaSurvey,
   ArenaUser,
+  ArenaUuid,
   ArenaValidation,
 } from '@openforis/arena-core'
 
@@ -45,7 +46,7 @@ export {
 // ====== VALIDATION
 
 const _isBigCategory = async (
-  { surveyId, categoryUuid }: { surveyId: number; categoryUuid: string },
+  { surveyId, categoryUuid }: { surveyId: number; categoryUuid: ArenaUuid },
   client: DbClient
 ) =>
   (await CategoryRepository.countItemsByCategoryUuid(surveyId, categoryUuid, client)) > Category.maxCategoryItemsInIndex
@@ -70,7 +71,7 @@ const _validateCategoryFromCategories = async (
   }: {
     survey: ArenaSurvey
     categories: Record<string, ArenaCategory>
-    categoryUuid: string
+    categoryUuid: ArenaUuid
     validateLevels?: boolean
     validateItems?: boolean
     onProgress?: ((progress: { total: number; processed: number }) => void) | null
@@ -110,7 +111,7 @@ export const validateCategory = async (
     stopIfFn = null,
   }: {
     survey: ArenaSurvey
-    categoryUuid: string
+    categoryUuid: ArenaUuid
     validateLevels?: boolean
     validateItems?: boolean
     onProgress?: ((progress: { total: number; processed: number }) => void) | null
@@ -137,7 +138,7 @@ const _fetchSurvey = async ({ surveyId }: { surveyId: number }, client: DbClient
 }
 
 const _fetchCategory = (
-  { surveyId, categoryUuid }: { surveyId: number; categoryUuid: string },
+  { surveyId, categoryUuid }: { surveyId: number; categoryUuid: ArenaUuid },
   client: DbClient = db
 ) =>
   CategoryRepository.fetchCategoryAndLevelsByUuid(
@@ -150,7 +151,7 @@ const _validateSpecifiedCategoryItems = async (
     surveyId,
     categoryUuid,
     itemsToValidate,
-  }: { surveyId: number; categoryUuid: string; itemsToValidate: ArenaCategoryItem[] },
+  }: { surveyId: number; categoryUuid: ArenaUuid; itemsToValidate: ArenaCategoryItem[] },
   client: DbClient = db
 ) => {
   const draft = true
@@ -171,7 +172,7 @@ const _afterItemUpdate = async (
     categoryUuid,
     itemUuid,
     prevItem,
-  }: { surveyId: number; categoryUuid: string; itemUuid?: string; prevItem: ArenaCategoryItem },
+  }: { surveyId: number; categoryUuid: ArenaUuid; itemUuid?: ArenaUuid; prevItem: ArenaCategoryItem },
   client: DbClient = db
 ) => {
   const bigCategory = await _isBigCategory({ surveyId, categoryUuid }, client)
@@ -222,7 +223,7 @@ const _validateCategory = async (
     categoryUuid,
     validateLevels = true,
     validateItems = true,
-  }: { surveyId: number; categoryUuid: string; validateLevels?: boolean; validateItems?: boolean },
+  }: { surveyId: number; categoryUuid: ArenaUuid; validateLevels?: boolean; validateItems?: boolean },
   client: DbClient = db
 ) => {
   const survey = await _fetchSurvey({ surveyId }, client)
@@ -296,7 +297,7 @@ const _checkCategory = (category: ArenaCategory) => {
  * Throws a bad request error if another category in the survey has the same (draft) name; blank names are not checked.
  */
 export const checkCategoryNameNotDuplicate = async (
-  { surveyId, categoryUuid, name }: { surveyId: number; categoryUuid: string; name: unknown },
+  { surveyId, categoryUuid, name }: { surveyId: number; categoryUuid: ArenaUuid; name: unknown },
   client: DbClient = db
 ): Promise<void> => {
   // blank names are not checked: no need to fetch the items
@@ -435,7 +436,7 @@ export const cloneCategoryFromSurvey = (
     sourceSurveyId,
     sourceCategoryUuid,
     targetSurveyId,
-  }: { user: ArenaUser; sourceSurveyId: number; sourceCategoryUuid: string; targetSurveyId: number },
+  }: { user: ArenaUser; sourceSurveyId: number; sourceCategoryUuid: ArenaUuid; targetSurveyId: number },
   client: DbClient = db
 ) =>
   client.tx(async (t) => {
@@ -484,7 +485,7 @@ export const cloneCategoryFromSurvey = (
 export const insertItem = (
   user: ArenaUser,
   surveyId: number,
-  categoryUuid: string,
+  categoryUuid: ArenaUuid,
   itemParam: ArenaCategoryItem,
   client: DbClient = db
 ) =>
@@ -592,7 +593,7 @@ export const updateCategoryProp = async (
     key,
     value,
     system = false,
-  }: { user: ArenaUser; surveyId: number; categoryUuid: string; key: string; value: unknown; system?: boolean },
+  }: { user: ArenaUser; surveyId: number; categoryUuid: ArenaUuid; key: string; value: unknown; system?: boolean },
   client: DbClient = db
 ) => {
   // async: an invalid prop must reject, not throw
@@ -631,20 +632,17 @@ const _updateCategoryItemsExtraDef = async (
     name,
     itemExtraDef,
     deleted,
-  }: { surveyId: number; categoryUuid: string; name: string; itemExtraDef: ExtraPropDefItem; deleted: boolean },
+  }: { surveyId: number; categoryUuid: ArenaUuid; name: string; itemExtraDef: ExtraPropDefItem; deleted: boolean },
   t: DbClient
 ) => {
   const items = await CategoryRepository.fetchItemsByCategoryUuid({ surveyId, categoryUuid, draft: true }, t)
-  const itemsUpdated = items.reduce((acc, item) => {
-    if (A.isNil(CategoryItem.getExtraProp(name)(item))) {
-      return acc
-    }
-    const itemUpdated = deleted
-      ? CategoryItem.dissocExtraProp(name)(item)
-      : CategoryItem.renameExtraProp({ nameOld: name, nameNew: ExtraPropDef.getName(itemExtraDef) })(item)
-
-    return [...acc, itemUpdated]
-  }, [])
+  const itemsUpdated = items
+    .filter((item) => !A.isNil(CategoryItem.getExtraProp(name)(item)))
+    .map(
+      deleted
+        ? CategoryItem.dissocExtraProp(name)
+        : CategoryItem.renameExtraProp({ nameOld: name, nameNew: ExtraPropDef.getName(itemExtraDef) })
+    )
 
   if (itemsUpdated.length > 0) {
     await CategoryRepository.updateItemsProps({ surveyId, items: itemsUpdated }, t)
@@ -662,7 +660,7 @@ export const updateCategoryItemExtraDefItem = (
   }: {
     user: ArenaUser
     surveyId: number
-    categoryUuid: string
+    categoryUuid: ArenaUuid
     name: string
     itemExtraDef?: ExtraPropDefItem
     deleted?: boolean
@@ -693,8 +691,8 @@ export const updateCategoryItemExtraDefItem = (
 export const updateLevelProp = (
   user: ArenaUser,
   surveyId: number,
-  categoryUuid: string,
-  levelUuid: string,
+  categoryUuid: ArenaUuid,
+  levelUuid: ArenaUuid,
   key: string,
   value: unknown,
   client: DbClient = db
@@ -724,7 +722,7 @@ export const updateLevelProp = (
   })
 
 const _newCategoryItemUpdateLogActivity = (
-  categoryUuid: string,
+  categoryUuid: ArenaUuid,
   item: ArenaCategoryItem,
   key: string,
   value: unknown,
@@ -746,8 +744,8 @@ const _newCategoryItemUpdateLogActivity = (
 export const updateItemProp = (
   user: ArenaUser,
   surveyId: number,
-  categoryUuid: string,
-  itemUuid: string,
+  categoryUuid: ArenaUuid,
+  itemUuid: ArenaUuid,
   key: string,
   value: unknown,
   client: DbClient = db
@@ -776,7 +774,7 @@ export const updateItemProp = (
 export const updateItemsProps = (
   user: ArenaUser,
   surveyId: number,
-  categoryUuid: string,
+  categoryUuid: ArenaUuid,
   items: ArenaCategoryItem[],
   client: DbClient = db
 ) =>
@@ -801,9 +799,9 @@ export const updateItemsIndex = (
   }: {
     user: ArenaUser
     surveyId: number
-    categoryUuid: string
-    indexByUuid: Record<string, number>
-    parentUuid?: string
+    categoryUuid: ArenaUuid
+    indexByUuid: Record<ArenaUuid, number>
+    parentUuid?: ArenaUuid
   },
   client: DbClient = db
 ) =>
@@ -841,7 +839,7 @@ export const updateItemsIndex = (
   })
 
 export const cleanupCategory = (
-  { user, surveyId, categoryUuid }: { user: ArenaUser; surveyId: number; categoryUuid: string },
+  { user, surveyId, categoryUuid }: { user: ArenaUser; surveyId: number; categoryUuid: ArenaUuid },
   client: DbClient = db
 ) =>
   client.tx(async (t) => {
@@ -879,7 +877,7 @@ export const cleanupCategory = (
   })
 
 export const convertCategoryToReportingData = (
-  { user, surveyId, categoryUuid }: { user: ArenaUser; surveyId: number; categoryUuid: string },
+  { user, surveyId, categoryUuid }: { user: ArenaUser; surveyId: number; categoryUuid: ArenaUuid },
   client: DbClient = db
 ) =>
   client.tx(async (t) => {
@@ -966,7 +964,7 @@ const _addLocationItemExtraDefIfMissing = async (
     categoryUuid,
     category,
     locked = true,
-  }: { surveyId: number; categoryUuid: string; category: ArenaCategory; locked?: boolean },
+  }: { surveyId: number; categoryUuid: ArenaUuid; category: ArenaCategory; locked?: boolean },
   t: DbClient
 ) => {
   if (Category.hasLocationExtraProp(category)) {
@@ -1000,7 +998,7 @@ export const convertCategoryToGeoPackage = (
     surveyId,
     categoryUuid,
     locked = true,
-  }: { user: ArenaUser; surveyId: number; categoryUuid: string; locked?: boolean },
+  }: { user: ArenaUser; surveyId: number; categoryUuid: ArenaUuid; locked?: boolean },
   client: DbClient = db
 ) =>
   client.tx(async (t) => {
@@ -1033,7 +1031,7 @@ export const convertCategoryToSamplingPointData = (
     surveyId,
     categoryUuid,
     locked = true,
-  }: { user: ArenaUser; surveyId: number; categoryUuid: string; locked?: boolean },
+  }: { user: ArenaUser; surveyId: number; categoryUuid: ArenaUuid; locked?: boolean },
   client: DbClient = db
 ) =>
   client.tx(async (t) => {
@@ -1085,7 +1083,7 @@ export const convertCategoryToSamplingPointData = (
   })
 
 // ====== DELETE
-export const deleteCategory = (user: ArenaUser, surveyId: number, categoryUuid: string, client: DbClient = db) =>
+export const deleteCategory = (user: ArenaUser, surveyId: number, categoryUuid: ArenaUuid, client: DbClient = db) =>
   client.tx(async (t) => {
     const category = await CategoryRepository.deleteCategory(surveyId, categoryUuid, t)
 
@@ -1105,8 +1103,8 @@ export const deleteCategory = (user: ArenaUser, surveyId: number, categoryUuid: 
 export const deleteLevel = (
   user: ArenaUser,
   surveyId: number,
-  categoryUuid: string,
-  levelUuid: string,
+  categoryUuid: ArenaUuid,
+  levelUuid: ArenaUuid,
   client: DbClient = db
 ) =>
   client.tx(async (t) => {
@@ -1190,8 +1188,8 @@ export const replaceLevels = (
 export const deleteItem = (
   user: ArenaUser,
   surveyId: number,
-  categoryUuid: string,
-  itemUuid: string,
+  categoryUuid: ArenaUuid,
+  itemUuid: ArenaUuid,
   client: DbClient = db
 ) =>
   client.tx(async (t) => {
@@ -1258,7 +1256,7 @@ export const deleteItems = async (
     surveyId,
     categoryUuid,
     items,
-  }: { user: ArenaUser; surveyId: number; categoryUuid: string; items: ArenaCategoryItem[] },
+  }: { user: ArenaUser; surveyId: number; categoryUuid: ArenaUuid; items: ArenaCategoryItem[] },
   t: DbClient = db
 ) => {
   const activities = items.map((item) => {

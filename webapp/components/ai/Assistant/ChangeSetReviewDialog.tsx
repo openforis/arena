@@ -2,6 +2,8 @@ import './ChangeSetReviewDialog.scss'
 
 import { useEffect, useId, useMemo, useRef, useState } from 'react'
 
+import type { ArenaUuid } from '@openforis/arena-core'
+
 import type { ChangeSetCardState } from '@webapp/ai/changeSets/types'
 import { Button, ButtonIconClose } from '@webapp/components/buttons'
 import { Modal } from '@webapp/components/Modal'
@@ -94,7 +96,7 @@ const ReviewRow = ({
   columns: ReviewColumns
   selection: ChangeSetSelection
   exists: boolean
-  onNameClick: (nodeDefUuid: string) => void
+  onNameClick: (nodeDefUuid: ArenaUuid) => void
 }) => {
   const t = useI18nT({ unescapeHtml: true })
   const pending = selection.pendingIds.includes(item.id)
@@ -187,8 +189,8 @@ const ReviewGroupRows = ({
   group: ReviewGroup
   columns: ReviewColumns
   selection: ChangeSetSelection
-  nodeDefExists: (nodeDefUuid: string) => boolean
-  onNameClick: (nodeDefUuid: string) => void
+  nodeDefExists: (nodeDefUuid: ArenaUuid) => boolean
+  onNameClick: (nodeDefUuid: ArenaUuid) => void
 }) => {
   const t = useI18nT({ unescapeHtml: true })
   const ids = group.items.map((item) => item.id)
@@ -326,7 +328,7 @@ export const ChangeSetReviewDialog = ({
   }
 
   // the item opens in the form designer, behind the dialog: close it
-  const onNameClick = (nodeDefUuid: string) => {
+  const onNameClick = (nodeDefUuid: ArenaUuid) => {
     onClose()
     showNodeDef(nodeDefUuid)
   }

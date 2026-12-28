@@ -1,3 +1,5 @@
+import type { ArenaUuid } from '@openforis/arena-core'
+
 import * as Node from '@core/record/node'
 import * as Record from '@core/record/record'
 import * as NodeDef from '@core/survey/nodeDef'
@@ -67,8 +69,8 @@ describe('updateNodesBatch concurrency (340)', () => {
   const otherUser = { uuid: uuidv4(), authGroups: [{ name: 'systemAdmin' }] }
   let survey: any
   let record: any
-  let recordUuid: string
-  let aUuid: string
+  let recordUuid: ArenaUuid
+  let aUuid: ArenaUuid
 
   beforeAll(async () => {
     survey = await SB.survey(

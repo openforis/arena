@@ -19,12 +19,11 @@ const computedCategoryUuidCol = 'computed_category_uuid'
 export default class DfResults {
   _entity: ArenaNodeDefEntity
   _rChain: RChain
-  _scripts: string[]
+  _scripts: string[] = []
 
   constructor(rChain: RChain, entity: ArenaNodeDefEntity) {
     this._rChain = rChain
     this._entity = entity
-    this._scripts = []
 
     this.initDf = this.initDf.bind(this)
     this.initDf()

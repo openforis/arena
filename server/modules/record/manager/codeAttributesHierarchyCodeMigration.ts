@@ -1,9 +1,11 @@
+import type { ArenaUuid } from '@openforis/arena-core'
+
 import { Schemata } from '@common/model/db'
 import * as NodeDef from '@core/survey/nodeDef'
 import { db, type DbClient } from '@server/db/db'
 import * as NodeRepository from '../repository/nodeRepository'
 
-type DependentCodeDef = { uuid: string; parentCodeDefUuid: string }
+type DependentCodeDef = { uuid: ArenaUuid; parentCodeDefUuid: ArenaUuid }
 
 const fetchDependentCodeDefs = ({ surveyId }: { surveyId: number }, client: DbClient): Promise<DependentCodeDef[]> =>
   client.map(

@@ -2,13 +2,15 @@
  * Detector contracts. Detectors read the survey and Arena's own server, never an AI engine (nothing is sent before
  * Do it).
  */
+import type { ArenaUuid } from '@openforis/arena-core'
+
 import type { AssistantArea } from '@webapp/components/ai/Assistant/assistantAreas'
 import type { SuggestionGeneration } from '../generation'
 import type { SuggestionStore } from '../suggestionStore'
 import type { AssistantSuggestion, SuggestionKind } from '../types'
 
 export type SuggestionEvent =
-  | { type: 'designerLeft'; newNodeDefUuids: string[] }
+  | { type: 'designerLeft'; newNodeDefUuids: ArenaUuid[] }
   | { type: 'publishClicked' }
   | { type: 'validationReportOpened'; cycle: string }
   | { type: 'jobSucceeded'; job: any }
@@ -20,7 +22,7 @@ export type SuggestionEvent =
   | { type: 'generationStarted' } // sent by the host once the controller has the new generation (server counts)
 
 export type DetectorContext = {
-  userUuid: string
+  userUuid: ArenaUuid
   generation: SuggestionGeneration | null // null only for survey-independent events (moduleEntered)
   survey: any // the defs in Redux for that generation
   availableAreas: AssistantArea[]

@@ -1,3 +1,5 @@
+import type { ArenaUuid } from '@openforis/arena-core'
+
 import {
   buildInstanceCapability,
   createCapabilitiesStore,
@@ -41,7 +43,7 @@ const reachableProbe: LocalServerProbeResult = {
 const fakeDeps = (localProviders: LocalProvider[], probeResult: LocalServerProbeResult = reachableProbe) => {
   const calls = { settings: [] as boolean[], probes: [] as string[] }
   const deps = {
-    loadSettings: async ({ force }: { force: boolean; userUuid: string | null }) => {
+    loadSettings: async ({ force }: { force: boolean; userUuid: ArenaUuid | null }) => {
       calls.settings.push(force)
       return settingsSnapshot
     },

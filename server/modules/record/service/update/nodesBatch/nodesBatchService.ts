@@ -2,7 +2,7 @@
  * Batch record edit (assistant record-edit change sets): one nodesBatchPersist message per record to the records
  * update thread, which checks and applies the edits inside the record lock, waiting for the replies.
  */
-import type { ArenaUser } from '@openforis/arena-core'
+import type { ArenaUser, ArenaUuid } from '@openforis/arena-core'
 
 import { NodesBatchLimits } from '@common/record/nodesBatchLimits'
 import SystemError from '@core/systemError'
@@ -70,7 +70,7 @@ export const createDefaultNodesBatchServiceDeps = (): NodesBatchServiceDeps => (
  */
 const sendRecordEdits = async (
   context: RequestContext,
-  recordUuid: string,
+  recordUuid: ArenaUuid,
   edits: NodesBatchRecordEdit[]
 ): Promise<NodesBatchEditResult[]> => {
   const { user, surveyId, cycle, timezoneOffset, lang, deadline, deps } = context
@@ -107,7 +107,7 @@ const sendRecordEdits = async (
  */
 const sendRecordEditsSafely = async (
   context: RequestContext,
-  recordUuid: string,
+  recordUuid: ArenaUuid,
   edits: NodesBatchRecordEdit[]
 ): Promise<NodesBatchEditResult[]> => {
   try {

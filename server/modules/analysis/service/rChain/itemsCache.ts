@@ -3,7 +3,7 @@ import { Arrays } from '@openforis/arena-core'
 export class ItemsCache<T = unknown> {
   _itemsByKey: { [key: string]: T }
   _itemsSizeByKey: { [key: string]: number }
-  _lastAccessedKeys: string[]
+  _lastAccessedKeys: string[] = []
   _maxItems: number
   _maxTotalItemsSize: number | null
 
@@ -15,7 +15,6 @@ export class ItemsCache<T = unknown> {
     this._maxTotalItemsSize = maxTotalItemsSize
     this._itemsByKey = {}
     this._itemsSizeByKey = {}
-    this._lastAccessedKeys = []
   }
 
   add(key: string, item: T, itemSize: number | null = null): void {

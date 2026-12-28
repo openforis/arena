@@ -135,9 +135,11 @@ $t(surveyForm:formEntryActions.confirmPromote)`,
     selectedEntity: '{{name}} yang dipilih:',
   },
   nodeDefFile: {
+    enlargeImage: 'Klik untuk memperbesar',
     errorLoadingPreview: 'Kesalahan saat memuat pratinjau',
     fileUuid: 'UUID file',
     fileName: 'Nama file',
+    imagePreview: 'Pratinjau gambar',
     locationInformationNotFound: 'Informasi lokasi tidak ditemukan dalam file',
   },
   nodeDefGeo: {

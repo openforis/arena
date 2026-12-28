@@ -497,6 +497,7 @@ Pokušati ponovo?`,
       originalTooBig: 'Datoteka je prevelika ({{size}}): maksimum je {{maxSize}}',
       readError: 'Slika nije mogla da se pročita',
     },
+    listColumn: 'Slike stavki',
     maxCount: 'Maks. slika po stavci',
     pictureType: 'Vrsta slike',
     pictureTypes: {

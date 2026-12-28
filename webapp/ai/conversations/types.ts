@@ -1,6 +1,8 @@
 /**
  * Assistant conversations, as stored in the browser (IndexedDB) and rendered by the panel.
  */
+import type { ArenaUuid } from '@openforis/arena-core'
+
 import type { AiDataClass } from '@common/ai/features'
 import type { ChangeSetCardState } from '@webapp/ai/changeSets/types'
 import type { SuggestionScope } from '@webapp/ai/suggestions/types'
@@ -61,7 +63,7 @@ export type ConversationMessage = UserMessage | AssistantMessage | ApplyNoteMess
 
 export type Conversation = {
   id: string
-  userUuid: string
+  userUuid: ArenaUuid
   surveyId: number | null
   // surveyId ?? 0: IndexedDB can't index null
   surveyKey: number

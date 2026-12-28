@@ -1,3 +1,5 @@
+import type { ArenaUuid } from '@openforis/arena-core'
+
 import * as NodeDef from '@core/survey/nodeDef'
 import * as SB from '@test/utils/surveyBuilder'
 
@@ -6,7 +8,7 @@ import * as SB from '@test/utils/surveyBuilder'
  * a read-only and an analysis attribute, and the hierarchical codes region > district.
  * @param {object} user - The survey owner.
  */
-export const buildNodeValueParserSurvey = (user: { uuid: string }): Promise<any> =>
+export const buildNodeValueParserSurvey = (user: { uuid: ArenaUuid }): Promise<any> =>
   SB.survey(
     user,
     SB.entity(

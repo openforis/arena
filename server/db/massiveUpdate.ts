@@ -11,7 +11,7 @@ export default class MassiveUpdate {
   readonly columnSet: pgPromise.ColumnSet
   readonly client: DbClient
   readonly where: string | null
-  readonly values: Record<string, unknown>[]
+  readonly values: Record<string, unknown>[] = []
   readonly bufferSize: number
 
   // cols: see http://vitaly-t.github.io/pg-promise/helpers.ColumnSet.html
@@ -28,7 +28,6 @@ export default class MassiveUpdate {
     this.columnSet = createColumnSet({ pgp, columns: cols, schema, table })
     this.client = client
     this.where = where
-    this.values = []
     this.bufferSize = bufferSize
   }
 

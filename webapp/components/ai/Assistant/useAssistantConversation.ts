@@ -1,6 +1,8 @@
 import { useEffect, useMemo, useState, useSyncExternalStore } from 'react'
 import { useStore } from 'react-redux'
 
+import type { ArenaUuid } from '@openforis/arena-core'
+
 import * as User from '@core/user/user'
 import type { Conversation } from '@webapp/ai/conversations/types'
 import { useSurveyCycleKey, useSurveyId, useSurveyPreferredLang } from '@webapp/store/survey'
@@ -122,7 +124,7 @@ export const useAssistantConversation = ({
   conversationId: string | null
 }): AssistantConversationApi => {
   const reduxStore = useStore()
-  const userUuid: string = User.getUuid(useUser())
+  const userUuid: ArenaUuid = User.getUuid(useUser())
   const surveyId: number | null = useSurveyId() ?? null
   const cycle: string = useSurveyCycleKey()
   const lang: string = useSurveyPreferredLang()

@@ -1,5 +1,7 @@
 import { useCallback, useMemo } from 'react'
 
+import type { ArenaUuid } from '@openforis/arena-core'
+
 import * as NodeDef from '@core/survey/nodeDef'
 import * as Survey from '@core/survey/survey'
 import { Dropdown } from '@webapp/components/form'
@@ -20,7 +22,7 @@ type BaseUnitAttributeSelectorProps = {
   nodeDefFilter?: (...args: any[]) => any
   nodeDefTypes?: string[]
   onChange: (...args: any[]) => any
-  selectedNodeDefUuid?: string
+  selectedNodeDefUuid?: ArenaUuid
 }
 
 export const BaseUnitAttributeSelector = (props: BaseUnitAttributeSelectorProps) => {

@@ -1,10 +1,12 @@
+import type { ArenaUuid } from '@openforis/arena-core'
+
 /**
  * Survey generation of the suggestion detectors: a run is bound to one user, survey, cycle and defs load. Any change
  * ends the generation, aborting its signal (timers and server requests of detectors listen to it).
  */
 export type SuggestionGeneration = {
   id: number // increases on every new generation
-  userUuid: string
+  userUuid: ArenaUuid
   surveyId: number
   cycle: string
   draft: boolean // the loaded defs are the draft
@@ -13,7 +15,7 @@ export type SuggestionGeneration = {
 }
 
 export type SuggestionGenerationInput = {
-  userUuid: string
+  userUuid: ArenaUuid
   surveyId: number
   cycle: string
   draft: boolean
@@ -56,7 +58,7 @@ export const toGenerationInput = ({
   canEditSurvey,
   loadCount,
 }: {
-  userUuid: string | null
+  userUuid: ArenaUuid | null
   surveyId: number | string | null
   cycle: string | null
   fetched: boolean

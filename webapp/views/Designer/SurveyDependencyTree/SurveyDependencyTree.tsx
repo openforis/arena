@@ -2,6 +2,8 @@ import './SurveyDependencyTree.scss'
 
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
 
+import type { ArenaUuid } from '@openforis/arena-core'
+
 import * as NodeDef from '@core/survey/nodeDef'
 import * as Survey from '@core/survey/survey'
 import { ButtonGroup } from '@webapp/components/form'
@@ -20,7 +22,7 @@ const generateExtraLinks = ({
   selectedNodeDefUuid,
 }: {
   dependencyGraph: Record<string, string[]>
-  selectedNodeDefUuid: string | null
+  selectedNodeDefUuid: ArenaUuid | null
 }) =>
   Object.entries(dependencyGraph).reduce((acc, [source, dependentNodeDefUuids]) => {
     if (selectedNodeDefUuid && source !== selectedNodeDefUuid && !dependentNodeDefUuids.includes(selectedNodeDefUuid)) {
@@ -40,7 +42,7 @@ const calculateDependentNodeDefsByUuid = ({
 }: {
   survey: any
   dependencyGraph: Record<string, string[]>
-  selectedNodeDefUuid: string | null
+  selectedNodeDefUuid: ArenaUuid | null
 }) =>
   Object.entries(dependencyGraph).reduce((acc, [nodeDefUuid, dependentNodeDefUuids]) => {
     if (!dependentNodeDefUuids.length) {

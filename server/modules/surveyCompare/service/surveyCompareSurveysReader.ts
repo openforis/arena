@@ -5,6 +5,7 @@ import type {
   ArenaSurvey,
   ArenaTaxon,
   ArenaTaxonomy,
+  ArenaUuid,
   ArenaVernacularName,
 } from '@openforis/arena-core'
 
@@ -46,7 +47,7 @@ const combineProps = <T extends ObjectWithProps>(obj: T): T => {
   return result
 }
 
-const combinePropsInObjects = <T extends ObjectWithProps>(objsByUuid: Record<string, T> = {}): Record<string, T> =>
+const combinePropsInObjects = <T extends ObjectWithProps>(objsByUuid: Record<ArenaUuid, T> = {}): Record<string, T> =>
   Object.fromEntries(Object.entries(objsByUuid).map(([uuid, obj]) => [uuid, combineProps(obj)]))
 
 const combineCategoryProps = (category: ArenaCategory) => {
@@ -60,7 +61,7 @@ const readCategoryItems = async ({
   categoryUuid,
 }: {
   zipFile: FileZip
-  categoryUuid: string
+  categoryUuid: ArenaUuid
 }): Promise<ArenaCategoryItem[]> => {
   const items = await ArenaSurveyFileZip.getCategoryItems(zipFile, categoryUuid)
   if (items.length > 0) return items
@@ -78,7 +79,7 @@ const readTaxa = async ({
   taxonomyUuid,
 }: {
   zipFile: FileZip
-  taxonomyUuid: string
+  taxonomyUuid: ArenaUuid
 }): Promise<ArenaTaxon[]> => {
   const taxa = await ArenaSurveyFileZip.getTaxa(zipFile, taxonomyUuid)
   if (taxa.length > 0) return taxa

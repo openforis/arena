@@ -1,3 +1,5 @@
+import type { ArenaUuid } from '@openforis/arena-core'
+
 import * as Node from '@core/record/node'
 import * as Record from '@core/record/record'
 import * as NodeDef from '@core/survey/nodeDef'
@@ -19,9 +21,9 @@ const admin = { uuid: uuidv4(), authGroups: [{ name: 'systemAdmin' }] }
 describe('updateNodesBatch', () => {
   let survey: any
   let record: any
-  let recordUuid: string
-  let aUuid: string
-  let bUuid: string
+  let recordUuid: ArenaUuid
+  let aUuid: ArenaUuid
+  let bUuid: ArenaUuid
 
   beforeAll(async () => {
     survey = await SB.survey(
@@ -70,7 +72,7 @@ describe('updateNodesBatch', () => {
   const run = (user: any, edits: any[], deps: NodesBatchServiceDeps, recordCycle = cycle) =>
     updateNodesBatch({ user, surveyId: 1, cycle: recordCycle, edits }, deps)
 
-  const edit = (nodeUuid: string, to: unknown) => ({ recordUuid, nodeUuid, from: 1, to })
+  const edit = (nodeUuid: ArenaUuid, to: unknown) => ({ recordUuid, nodeUuid, from: 1, to })
 
   test('posts one message per record and returns the results sorted by index', async () => {
     const { deps, posted } = buildDeps()

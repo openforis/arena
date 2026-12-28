@@ -1,3 +1,5 @@
+import type { ArenaUuid } from '@openforis/arena-core'
+
 import * as Category from '@core/survey/category'
 import * as CategoryItem from '@core/survey/categoryItem'
 import * as CategoryLevel from '@core/survey/categoryLevel'
@@ -9,14 +11,14 @@ import { SurveyCompareCategoryDiff, SurveyCompareParams, SurveyCompareStatus } f
 
 export interface CategoriesApplyPlan {
   categoriesToInsert: { category: any; items: any[] }[]
-  categoryPropsToUpdate: { categoryUuid: string; key: string; value: any }[]
+  categoryPropsToUpdate: { categoryUuid: ArenaUuid; key: string; value: any }[]
   categoryLevelsToInsert: any[]
-  categoryLevelPropsToUpdate: { categoryUuid: string; levelUuid: string; key: string; value: any }[]
-  categoryItemsToInsert: { categoryUuid: string; items: any[] }[]
-  categoryItemsToUpdate: { categoryUuid: string; items: any[] }[]
-  categoryItemsToDelete: { categoryUuid: string; itemUuids: string[] }[]
-  categoryLevelsToDelete: { categoryUuid: string; levelUuid: string }[]
-  categoryUuidsToDelete: string[]
+  categoryLevelPropsToUpdate: { categoryUuid: ArenaUuid; levelUuid: ArenaUuid; key: string; value: any }[]
+  categoryItemsToInsert: { categoryUuid: ArenaUuid; items: any[] }[]
+  categoryItemsToUpdate: { categoryUuid: ArenaUuid; items: any[] }[]
+  categoryItemsToDelete: { categoryUuid: ArenaUuid; itemUuids: ArenaUuid[] }[]
+  categoryLevelsToDelete: { categoryUuid: ArenaUuid; levelUuid: ArenaUuid }[]
+  categoryUuidsToDelete: ArenaUuid[]
 }
 
 export const newCategoriesApplyPlan = (): CategoriesApplyPlan => ({

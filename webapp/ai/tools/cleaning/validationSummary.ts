@@ -1,3 +1,5 @@
+import type { ArenaUuid } from '@openforis/arena-core'
+
 import * as RecordValidationReportItem from '@core/record/recordValidationReportItem'
 
 import {
@@ -39,7 +41,7 @@ export const summarizeValidationRows = ({
   i18n: CleaningI18n
   cycle: string
 }) => {
-  const groups = new Map<string, SummaryGroup & { recordUuids: Set<string> }>()
+  const groups = new Map<string, SummaryGroup & { recordUuids: Set<ArenaUuid> }>()
   for (const row of rows) {
     const path = getRowNodeDefPath({ survey, row })
     const seenInRow = new Set<string>()

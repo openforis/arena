@@ -143,6 +143,50 @@ test.describe('Node def reorder', () => {
     await expect.poll(() => designer.childNames('cluster')).toEqual(expectedClusterOrder)
   })
 
+  test('pushes down the items below a resized item', async ({ page, sampleSurvey: _ }) => {
+    const designer = new FormDesigner(page)
+    await designer.goto()
+
+    const idWrapper = nodeDefWrapper(page, 'cluster_id')
+    const decimalWrapper = nodeDefWrapper(page, 'cluster_decimal')
+    const idBox = await boxOf(idWrapper)
+    const decimalBox = await boxOf(decimalWrapper)
+    // the next item is below cluster_id
+    expect(decimalBox.y).toBeGreaterThanOrEqual(idBox.y + idBox.height)
+
+    // make cluster_id 2 rows taller (row height 70px + 5px margin) with its bottom-right resize handle
+    const resizeHandle = page.locator('.react-grid-item').filter({ has: idWrapper }).locator('.react-resizable-handle')
+    const handleBox = await boxOf(resizeHandle)
+    const from = { x: handleBox.x + handleBox.width / 2, y: handleBox.y + handleBox.height / 2 }
+    const layoutSaved = waitForLayoutSave(page)
+    await dragWithMouse(page, from, { x: from.x, y: from.y + 150 })
+    await layoutSaved
+    await waitForLayoutStable(page)
+
+    const idBoxResized = await boxOf(idWrapper)
+    expect(idBoxResized.height).toBeGreaterThan(idBox.height + 100)
+    // the item below has been pushed down: no overlap
+    const decimalBoxMoved = await boxOf(decimalWrapper)
+    expect(decimalBoxMoved.y).toBeGreaterThanOrEqual(idBoxResized.y + idBoxResized.height)
+
+    // the new size has been saved
+    await page.reload()
+    await expect(designer.surveyForm).toBeVisible()
+    await waitForLayoutStable(page)
+    expect((await boxOf(nodeDefWrapper(page, 'cluster_id'))).height).toBeGreaterThan(idBox.height + 100)
+    expect(await designer.childNames('cluster')).toEqual([
+      'cluster_id',
+      'cluster_decimal',
+      'cluster_date',
+      'cluster_time',
+      'cluster_boolean',
+      'cluster_coordinate',
+      'cluster_country',
+      'cluster_region',
+      'cluster_province',
+    ])
+  })
+
   test('reorders the columns of an entity table', async ({ page, sampleSurvey: _ }) => {
     const designer = new FormDesigner(page)
     await designer.goto()

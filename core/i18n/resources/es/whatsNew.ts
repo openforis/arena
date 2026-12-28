@@ -2,6 +2,12 @@ export default {
   dontShowAgain: 'No volver a mostrar',
   experimental: 'Experimental',
   items: {
+    imagePreview: {
+      title: 'Vista previa de la imagen en el formulario de entrada de datos',
+      description: `Los atributos de archivo de tipo **Imagen** ahora pueden mostrar la foto directamente en el formulario de entrada de datos: en el diseñador de formularios, edite el atributo y marque **Mostrar vista previa de la imagen en el formulario**.
+
+La vista previa se adapta a la altura dada al atributo en el diseñador de formularios, donde un marcador de posición indica su ubicación. En la entrada de datos, haga clic en la vista previa para ver la imagen más grande y descargar el archivo original con **Descargar**. Las vistas previas se cargan solo cuando aparecen en pantalla, así los formularios con muchas fotos siguen siendo rápidos.`,
+    },
     itemImages: {
       title: 'Imágenes de los elementos de categoría y de los taxones',
       description: `Los elementos de categoría y los taxones ahora pueden tener **imágenes** (hasta 5 cada uno), por ejemplo fotos de referencia de una clase de uso de la tierra o de una especie de árbol: abra un elemento en el editor de categorías, o un taxón en el editor de taxonomías, y haga clic en **Añadir imagen** (o arrastre o pegue una imagen). Defina el tipo de imagen, una leyenda y los créditos; haga clic en una imagen para ampliarla o descargarla.

@@ -44,12 +44,4 @@ const quoteIdentifier = (identifier: string): string =>
 export const addAlias = (alias: string, ...columnNames: string[]): string[] =>
   columnNames.map((columnName) => `${quoteIdentifier(alias)}.${quoteIdentifier(columnName)}`)
 
-// Json
-export const jsonAgg = (expression: string, orderByColumns: string[] = []): string => {
-  const whenExpr = `WHEN count(${expression}) = 0 THEN '[]'`
-  const orderBy = orderByColumns.length > 0 ? ` ORDER BY ${orderByColumns.join(', ')}` : ''
-  const elseExpr = `ELSE json_agg(${expression}${orderBy})`
-  return `CASE ${whenExpr} ${elseExpr} END`
-}
-
 export const jsonBuildObject = (...args: string[]): string => `jsonb_build_object(${args.join(', ')})`

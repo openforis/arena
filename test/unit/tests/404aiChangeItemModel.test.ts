@@ -1,3 +1,5 @@
+import type { ArenaUuid } from '@openforis/arena-core'
+
 import {
   getCategoryUuid,
   getItemDetailLines,
@@ -22,7 +24,7 @@ const nodeDefItem = (id: string, nodeDefUuid = `uuid-${id}`): ReviewItem => ({
   groupName: 'cluster',
 })
 
-const categoryItem = (id: string, categoryUuid: string, categoryName: string, lang = 'fr'): ReviewItem => ({
+const categoryItem = (id: string, categoryUuid: ArenaUuid, categoryName: string, lang = 'fr'): ReviewItem => ({
   id,
   name: `ref-${id}`,
   detail: 'level 1',

@@ -1,3 +1,5 @@
+import type { ArenaUuid } from '@openforis/arena-core'
+
 import * as ObjectUtils from '@core/objectUtils'
 import * as Survey from '@core/survey/survey'
 import * as SurveyAreaOfInterest from '@core/survey/surveyAreaOfInterest'
@@ -141,7 +143,7 @@ interface SurveyFileEntry {
   key: string
   name: string
   fileType: string
-  fileUuid: string
+  fileUuid: ArenaUuid
   normalized: Record<string, any>
   summary: any
 }
@@ -281,8 +283,8 @@ export interface SurveyInfoApplyPlan {
   /** Survey info props to update (complete values). */
   surveyProps: Record<string, any>
   /** Survey files to insert: content read from the source file with the source uuid. */
-  surveyFilesToInsert: { sourceUuid: string; file: any }[]
-  surveyFileUuidsToDelete: string[]
+  surveyFilesToInsert: { sourceUuid: ArenaUuid; file: any }[]
+  surveyFileUuidsToDelete: ArenaUuid[]
 }
 
 const getSourceSurveyInfoPropValue = ({ sourceSurvey, targetSurvey, key }) => {

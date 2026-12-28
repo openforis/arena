@@ -1,5 +1,7 @@
 import { forwardRef, type MutableRefObject, useCallback, useEffect } from 'react'
 
+import type { ArenaUuid } from '@openforis/arena-core'
+
 import * as NodeDef from '@core/survey/nodeDef'
 import TreeChart from '@webapp/charts/TreeChart'
 import { highlightClassName, type TreeChartNode } from '@webapp/charts/TreeChart/TreeChart'
@@ -10,7 +12,7 @@ type SurveyDependencyTreeChartProps = {
   extraLinksGroups?: any[]
   nodeDefLabelType?: NodeDef.NodeDefLabelType
   onNodeClick: (...args: any[]) => any
-  selectedNodeUuid?: string
+  selectedNodeUuid?: ArenaUuid
 }
 
 export const SurveyDependencyTreeChart = forwardRef<TreeChart, SurveyDependencyTreeChartProps>(

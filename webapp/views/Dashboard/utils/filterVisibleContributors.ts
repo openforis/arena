@@ -1,9 +1,11 @@
+import type { ArenaUuid } from '@openforis/arena-core'
+
 import type { UserCountRow } from './filterActiveContributors'
 
 type FilterVisibleContributorsParams = {
   userCounts: UserCountRow[]
   canViewAllUsers: boolean
-  currentUserUuid: string | null | undefined
+  currentUserUuid: ArenaUuid | null | undefined
 }
 
 /**

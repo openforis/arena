@@ -43,20 +43,28 @@ export const mergeNodes =
     if (!(keys.nodes in recordUpdated)) {
       recordUpdated[keys.nodes] = {}
     }
+    // nodes added all together: without side effect the nodes of the record are copied every time
+    let nodesToAdd: ArenaRecordNodesMap = {}
+    const addPendingNodes = () => {
+      if (A.isEmpty(nodesToAdd)) return
+      recordUpdated = Records.addNodes(nodesToAdd, { sideEffect })(recordUpdated)
+      nodesToAdd = {}
+    }
 
     for (const [nodeUuid, node] of Object.entries(nodes)) {
       if (Node.isDeleted(node)) {
-        // Remove deleted node
+        // Remove deleted node (and its descendants, that could be among the pending ones)
+        addPendingNodes()
         recordUpdated = deleteNode(node, { sideEffect })(recordUpdated)
       } else {
         const nodeExisting = RecordReader.getNodeByUuid(nodeUuid)(recordUpdated)
         if (isNodeToBeAdded({ nodeExisting, node })) {
           // Remove "updated" and "created" flags (used by Survey RDB generation)
-          const nodeUpdated = removeFlags ? Node.removeFlags({ sideEffect, removeDirtyFlag })(node) : node
-          recordUpdated = Records.addNode(nodeUpdated, { sideEffect })(recordUpdated)
+          nodesToAdd[Node.getUuid(node)] = removeFlags ? Node.removeFlags({ sideEffect, removeDirtyFlag })(node) : node
         }
       }
     }
+    addPendingNodes()
     return recordUpdated
   }
 

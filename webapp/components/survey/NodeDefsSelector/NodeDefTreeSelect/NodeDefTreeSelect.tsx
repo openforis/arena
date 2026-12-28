@@ -1,5 +1,7 @@
 import './NodeDefTreeSelect.scss'
 
+import type { ArenaUuid } from '@openforis/arena-core'
+
 import type { NodeDefLabelType } from '@core/survey/nodeDef'
 import { Button } from '@webapp/components/buttons'
 import { TreeView } from '@webapp/components/TreeView'
@@ -12,7 +14,7 @@ type NodeDefTreeSelectProps = {
   isNodeDefDisabled?: (...args: any[]) => any
   isNodeDefIncluded?: (...args: any[]) => any
   nodeDefLabelType?: NodeDefLabelType
-  nodeDefUuidActive?: string
+  nodeDefUuidActive?: ArenaUuid
   includeMultipleAttributes?: boolean
   includeSingleAttributes?: boolean
   includeSingleEntities?: boolean

@@ -1,6 +1,6 @@
 import React, { useCallback, useMemo, useState } from 'react'
 
-import type { ArenaAnyNodeDef, ArenaSurvey } from '@openforis/arena-core'
+import type { ArenaAnyNodeDef, ArenaSurvey, ArenaUuid } from '@openforis/arena-core'
 
 import * as NodeDef from '@core/survey/nodeDef'
 import * as Survey from '@core/survey/survey'
@@ -13,7 +13,7 @@ import { useI18n } from '@webapp/store/system'
 
 export interface SourceNodeDefSelection {
   surveyId: number
-  nodeDefUuid: string
+  nodeDefUuid: ArenaUuid
 }
 
 interface SurveyLoadState {

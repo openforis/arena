@@ -1,4 +1,4 @@
-import type { ArenaChain, ArenaUser } from '@openforis/arena-core'
+import type { ArenaChain, ArenaUser, ArenaUuid } from '@openforis/arena-core'
 import { DB } from '@openforis/arena-server'
 
 import * as ActivityLog from '@common/activityLog/activityLog'
@@ -15,7 +15,7 @@ import * as SurveyManager from '@server/modules/survey/manager/surveyManager'
 import { markSurveyDraft } from '@server/modules/survey/repository/surveyRepository'
 
 export const validate = async (
-  { surveyId, chainUuid, chain: chainParam = null }: { surveyId: number; chainUuid: string; chain?: ArenaChain },
+  { surveyId, chainUuid, chain: chainParam = null }: { surveyId: number; chainUuid: ArenaUuid; chain?: ArenaChain },
   client: DbClient = DB
 ) => {
   const chain = chainParam ?? (await ChainManager.fetchChain({ surveyId, chainUuid }, client))

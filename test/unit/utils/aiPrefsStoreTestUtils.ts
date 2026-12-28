@@ -1,3 +1,5 @@
+import type { ArenaUuid } from '@openforis/arena-core'
+
 import type { AiProviderServiceDeps } from '@server/modules/ai/service/aiProviderService'
 import type { AiPrefsUpdate, Queryable, StoredAiPrefs } from '@server/modules/user/repository/userAiPrefsRepository'
 import * as SecretBox from '@server/utils/crypto/secretBox'
@@ -21,7 +23,7 @@ export const createAiPrefsStore = (initial: StoredAiPrefs | null = null, copiedE
     writes,
     findCopiedEnvelopes: ({ envelopes }: { envelopes: string[] }): Promise<string[]> =>
       Promise.resolve(envelopes.filter((envelope) => copiedEnvelopes.includes(envelope))),
-    updateAiPrefs: (_userUuid: string, update: AiPrefsUpdate): Promise<StoredAiPrefs | null> => {
+    updateAiPrefs: (_userUuid: ArenaUuid, update: AiPrefsUpdate): Promise<StoredAiPrefs | null> => {
       const run = async () => {
         const next = await update(current, {} as Queryable)
         if (!next) return current

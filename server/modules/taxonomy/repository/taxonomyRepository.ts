@@ -1,6 +1,6 @@
 import toSnakeCase from 'to-snake-case'
 
-import type { ArenaTaxon, ArenaTaxonomy, ArenaVernacularName } from '@openforis/arena-core'
+import type { ArenaTaxon, ArenaTaxonomy, ArenaUuid, ArenaVernacularName } from '@openforis/arena-core'
 import { Objects } from '@openforis/arena-core'
 
 import { Schemata } from '@common/model/db'
@@ -17,7 +17,7 @@ import {
   updateSurveySchemaTableProp,
 } from '../../survey/repository/surveySchemaRepositoryUtils'
 
-export type TaxonOrderInfo = { uuid: string; code: string; scientificName: string; position: number | null }
+export type TaxonOrderInfo = { uuid: ArenaUuid; code: string; scientificName: string; position: number | null }
 
 const searchTypes = {
   equals: 'equals',
@@ -60,8 +60,7 @@ const getTaxaSearchCondition = ({ surveyId, draft }: { surveyId: number; draft: 
 }
 
 // LIKE pattern matching the search text anywhere: its wildcards are escaped
-const likeWildcardsEscapeReplacement = String.raw`\$&`
-const toSearchPattern = (search: string) => `%${search.trim().replaceAll(/[\\%_]/g, likeWildcardsEscapeReplacement)}%`
+const toSearchPattern = (search: string) => DbUtils.prepareParameterForFilter(search.trim())
 
 const getTaxonVernacularNameSelectFields = (draft: boolean) => `
   t.*,
@@ -119,7 +118,7 @@ const _insertOrUpdateVernacularNames = ({
   client = db,
 }: {
   surveyId: number
-  taxonUuid: string
+  taxonUuid: ArenaUuid
   vernacularNames: Record<string, ArenaVernacularName[]>
   backup?: boolean
   client?: DbClient
@@ -195,7 +194,7 @@ export const cloneTaxonomyFromSurvey = async (
     sourceSurveyId,
     targetSurveyId,
     taxonomyUuid,
-  }: { sourceSurveyId: number; targetSurveyId: number; taxonomyUuid: string },
+  }: { sourceSurveyId: number; targetSurveyId: number; taxonomyUuid: ArenaUuid },
   client: DbClient = db
 ) => {
   const sourceSchema = Schemata.getSchemaSurvey(sourceSurveyId)
@@ -239,7 +238,7 @@ export const cloneTaxonomyFromSurvey = async (
  * Fetches uuid, code, scientific name and position (draft) of the taxa of a taxonomy, in their current order.
  */
 export const fetchTaxaOrderInfo = (
-  { surveyId, taxonomyUuid }: { surveyId: number; taxonomyUuid: string },
+  { surveyId, taxonomyUuid }: { surveyId: number; taxonomyUuid: ArenaUuid },
   client: DbClient = db
 ): Promise<TaxonOrderInfo[]> =>
   client.map(
@@ -263,7 +262,7 @@ export const existsOtherTaxonWithCode = (
     taxonomyUuid,
     taxonUuid,
     code,
-  }: { surveyId: number; taxonomyUuid: string; taxonUuid: string; code: string },
+  }: { surveyId: number; taxonomyUuid: ArenaUuid; taxonUuid: ArenaUuid; code: string },
   client: DbClient = db
 ) =>
   client.one(
@@ -275,7 +274,7 @@ export const existsOtherTaxonWithCode = (
     (row) => row.exists
   )
 
-export const fetchTaxonomyByUuid = (surveyId: number, uuid: string, draft: boolean = false, client: DbClient = db) =>
+export const fetchTaxonomyByUuid = (surveyId: number, uuid: ArenaUuid, draft: boolean = false, client: DbClient = db) =>
   client.one(
     `SELECT * FROM ${Schemata.getSchemaSurvey(surveyId)}.taxonomy
      WHERE uuid = $1`,
@@ -288,6 +287,7 @@ export const fetchTaxonomiesBySurveyId = (
     surveyId,
     draft = false,
     backup = false,
+    includeHasItemImages = false,
     limit = null,
     offset = 0,
     search = null,
@@ -295,6 +295,7 @@ export const fetchTaxonomiesBySurveyId = (
     surveyId: number
     draft?: boolean
     backup?: boolean
+    includeHasItemImages?: boolean
     limit?: number | null
     offset?: number
     search?: string | null
@@ -324,8 +325,12 @@ export const fetchTaxonomiesBySurveyId = (
     )
   }
 
+  const hasItemImagesField = includeHasItemImages
+    ? `, COALESCE(BOOL_OR(${DbUtils.getPropArrayNotEmptyCondition(Taxon.propKeys.images, draft, 'tt.')}), false) AS has_item_images`
+    : ''
+
   return client.map(
-    `SELECT t.*, COUNT(tt.*) AS taxa_count
+    `SELECT t.*, COUNT(tt.*) AS taxa_count${hasItemImagesField}
      FROM ${schema}.taxonomy t
      LEFT JOIN ${schema}.taxon tt 
        ON tt.taxonomy_uuid = t.uuid
@@ -337,7 +342,7 @@ export const fetchTaxonomiesBySurveyId = (
     {
       limit,
       offset,
-      search: `%${search}%`,
+      search: DbUtils.prepareParameterForFilter(search),
     },
     (record) => DB.transformCallback(record, draft, true, backup)
   )
@@ -370,7 +375,7 @@ export const countTaxaBySurveyId = (
 
 export const countTaxaByTaxonomyUuid = (
   surveyId: number,
-  taxonomyUuid: string,
+  taxonomyUuid: ArenaUuid,
   draft: boolean = false,
   client: DbClient = db
 ) => {
@@ -396,7 +401,7 @@ export const countTaxa = (
     taxonomyUuid,
     draft = false,
     search = null,
-  }: { surveyId: number; taxonomyUuid: string; draft?: boolean; search?: string | null },
+  }: { surveyId: number; taxonomyUuid: ArenaUuid; draft?: boolean; search?: string | null },
   client: DbClient = db
 ): Promise<number> => {
   const schema = Schemata.getSchemaSurvey(surveyId)
@@ -415,7 +420,7 @@ export const countTaxa = (
 const fetchTaxaCountIndexedByTaxonomyUuid = async (
   { surveyId, draft = false }: { surveyId: number; draft?: boolean },
   client: DbClient = db
-): Promise<Record<string, number>> => {
+): Promise<Record<ArenaUuid, number>> => {
   const schema = Schemata.getSchemaSurvey(surveyId)
   const propsPublishedCondition = DbUtils.getPropsPublishedCondition({ draft, tableAlias: 't' })
   const whereClause = propsPublishedCondition ? `WHERE ${propsPublishedCondition}` : ''
@@ -454,7 +459,7 @@ export const fetchTaxa = (
     offset = 0,
   }: {
     surveyId: number
-    taxonomyUuid?: string
+    taxonomyUuid?: ArenaUuid
     draft?: boolean
     backup?: boolean
     limit?: number | null
@@ -496,8 +501,8 @@ export const fetchTaxaWithVernacularNames = async (
     vernacularNamesPublished = false,
   }: {
     surveyId: number
-    taxonomyUuid?: string
-    taxonUuid?: string
+    taxonomyUuid?: ArenaUuid
+    taxonUuid?: ArenaUuid
     draft?: boolean
     includeBigTaxonomies?: boolean
     backup?: boolean
@@ -619,7 +624,7 @@ export const fetchTaxaWithVernacularNamesStream = ({
   draft = false,
 }: {
   surveyId: number
-  taxonomyUuid: string
+  taxonomyUuid: ArenaUuid
   vernacularLangCodes: string[]
   extraPropsDefs: ExtraPropDefItems
   draft?: boolean
@@ -671,7 +676,7 @@ export const fetchTaxaWithVernacularNamesStream = ({
 
 const findTaxaByCondition = (
   surveyId: number,
-  taxonomyUuid: string,
+  taxonomyUuid: ArenaUuid,
   whereCondition: string,
   searchValue: string | null,
   orderByProp: string,
@@ -691,7 +696,8 @@ const findTaxaByCondition = (
 
 const toSearchValue = (filterValue: string, searchType = searchTypes.equals) => {
   if (A.isEmpty(filterValue)) return null
-  let searchValue = String(filterValue).trim().toLowerCase().replaceAll('*', '%')
+  // * is the wildcard of the search text: the LIKE ones are matched literally
+  let searchValue = DbUtils.escapeLikeWildcards(String(filterValue).trim().toLowerCase()).replaceAll('*', '%')
   searchValue = searchValueProcessorByType[searchType](searchValue)
   return searchValue
 }
@@ -720,7 +726,7 @@ export const existsOtherTaxonWithScientificName = (
     taxonomyUuid,
     taxonUuid,
     scientificName,
-  }: { surveyId: number; taxonomyUuid: string; taxonUuid: string; scientificName: string },
+  }: { surveyId: number; taxonomyUuid: ArenaUuid; taxonUuid: ArenaUuid; scientificName: string },
   client: DbClient = db
 ) =>
   client.one(
@@ -734,7 +740,7 @@ export const existsOtherTaxonWithScientificName = (
 
 export const fetchTaxonByCode = async (
   surveyId: number,
-  taxonomyUuid: string,
+  taxonomyUuid: ArenaUuid,
   code: string,
   draft: boolean = false,
   client: DbClient = db
@@ -756,7 +762,7 @@ export const fetchTaxonByCode = async (
 
 const findTaxaByPropLike = (
   surveyId: number,
-  taxonomyUuid: string,
+  taxonomyUuid: ArenaUuid,
   filterProp: string,
   filterValue: string,
   draft: boolean = false,
@@ -769,7 +775,7 @@ const findTaxaByPropLike = (
 
 export const findTaxaByCode = (
   surveyId: number,
-  taxonomyUuid: string,
+  taxonomyUuid: ArenaUuid,
   filterValue: string,
   draft: boolean = false,
   client: DbClient = db
@@ -777,7 +783,7 @@ export const findTaxaByCode = (
 
 export const findTaxaByScientificName = (
   surveyId: number,
-  taxonomyUuid: string,
+  taxonomyUuid: ArenaUuid,
   filterValue: string,
   draft: boolean = false,
   client: DbClient = db
@@ -793,7 +799,7 @@ export const findTaxaFilteringFields = ({
   client = db,
 }: {
   surveyId: number
-  taxonomyUuid: string
+  taxonomyUuid: ArenaUuid
   filterFields: string[]
   filterValue: string
   orderByFields: string[]
@@ -835,7 +841,7 @@ export const findTaxaFilteringFields = ({
 
 export const findTaxaByCodeOrScientificName = (
   surveyId: number,
-  taxonomyUuid: string,
+  taxonomyUuid: ArenaUuid,
   filterValue: string,
   draft: boolean = false,
   client: DbClient = db
@@ -852,7 +858,7 @@ export const findTaxaByCodeOrScientificName = (
 
 export const findTaxaByVernacularName = (
   surveyId: number,
-  taxonomyUuid: string,
+  taxonomyUuid: ArenaUuid,
   filterValue: string,
   draft: boolean = false,
   client: DbClient = db
@@ -869,7 +875,7 @@ export const findTaxaByVernacularName = (
 
 export const fetchTaxonVernacularNameByUuid = (
   surveyId: number,
-  uuid: string,
+  uuid: ArenaUuid,
   draft: boolean = false,
   client: DbClient = db
 ) =>
@@ -889,7 +895,7 @@ export const fetchTaxaWithVernacularNamesByTaxonUuid = (
     taxonomyUuid,
     taxonUuid,
     draft = false,
-  }: { surveyId: number; taxonomyUuid: string; taxonUuid: string; draft?: boolean },
+  }: { surveyId: number; taxonomyUuid: ArenaUuid; taxonUuid: ArenaUuid; draft?: boolean },
   client: DbClient = db
 ) =>
   client.map(
@@ -903,7 +909,7 @@ export const fetchTaxaWithVernacularNamesByTaxonUuid = (
     (record) => DB.transformCallback(record, draft, true)
   )
 
-export const fetchTaxonByUuid = (surveyId: number, uuid: string, draft: boolean = false, client: DbClient = db) =>
+export const fetchTaxonByUuid = (surveyId: number, uuid: ArenaUuid, draft: boolean = false, client: DbClient = db) =>
   client.one(
     `SELECT * FROM ${Schemata.getSchemaSurvey(surveyId)}.taxon
      WHERE uuid = $1
@@ -918,7 +924,7 @@ export const fetchTaxonWithVernacularNamesByUuid = async (
     taxonomyUuid,
     taxonUuid,
     draft = false,
-  }: { surveyId: number; taxonomyUuid: string; taxonUuid: string; draft?: boolean },
+  }: { surveyId: number; taxonomyUuid: ArenaUuid; taxonUuid: ArenaUuid; draft?: boolean },
   client: DbClient = db
 ) => {
   const taxa = await fetchTaxaWithVernacularNames({ surveyId, taxonomyUuid, taxonUuid, draft }, client)
@@ -931,7 +937,7 @@ export const fetchTaxonWithVernacularNamesByCode = async (
     taxonomyUuid,
     taxonCode,
     draft = false,
-  }: { surveyId: number; taxonomyUuid: string; taxonCode: string; draft?: boolean },
+  }: { surveyId: number; taxonomyUuid: ArenaUuid; taxonCode: string; draft?: boolean },
   client: DbClient = db
 ) => {
   const taxon = await fetchTaxonByCode(surveyId, taxonomyUuid, taxonCode, draft, client)
@@ -942,7 +948,7 @@ export const fetchTaxonWithVernacularNamesByCode = async (
 }
 
 export const fetchPublishedVernacularNameUuids = (
-  { surveyId, taxonomyUuid }: { surveyId: number; taxonomyUuid: string },
+  { surveyId, taxonomyUuid }: { surveyId: number; taxonomyUuid: ArenaUuid },
   client: DbClient = db
 ) =>
   client.map(
@@ -959,9 +965,9 @@ export const fetchPublishedVernacularNameUuids = (
  * Returns the uuids of the published vernacular names among the specified ones.
  */
 export const fetchPublishedVernacularNameUuidsAmong = (
-  { surveyId, vernacularNameUuids }: { surveyId: number; vernacularNameUuids: string[] },
+  { surveyId, vernacularNameUuids }: { surveyId: number; vernacularNameUuids: ArenaUuid[] },
   client: DbClient = db
-): Promise<string[]> =>
+): Promise<ArenaUuid[]> =>
   client.map(
     `SELECT vn.uuid
      FROM ${Schemata.getSchemaSurvey(surveyId)}.taxon_vernacular_name vn
@@ -978,7 +984,7 @@ export type VernacularNamesCount = { total: number; published: number }
  * included) and the published ones.
  */
 export const countVernacularNamesByLang = (
-  { surveyId, taxonomyUuid, langs }: { surveyId: number; taxonomyUuid: string; langs: string[] },
+  { surveyId, taxonomyUuid, langs }: { surveyId: number; taxonomyUuid: ArenaUuid; langs: string[] },
   client: DbClient = db
 ): Promise<Record<string, VernacularNamesCount>> =>
   client
@@ -1003,7 +1009,7 @@ export const countVernacularNamesByLang = (
 
 export const updateTaxonomyProp = (
   surveyId: number,
-  taxonomyUuid: string,
+  taxonomyUuid: ArenaUuid,
   key: string,
   value: unknown,
   client: DbClient = db
@@ -1041,7 +1047,7 @@ export const updateTaxonPropsAndPropsDraft = (
     taxonUuid,
     props,
     propsDraft,
-  }: { surveyId: number; taxonUuid: string; props: Record<string, any>; propsDraft: Record<string, any> },
+  }: { surveyId: number; taxonUuid: ArenaUuid; props: Record<string, any>; propsDraft: Record<string, any> },
   client: DbClient = db
 ) =>
   client.none(
@@ -1084,7 +1090,7 @@ export const fetchTaxaWithChangedExtraValues = ({ surveyId }: { surveyId: number
  * Sets the (draft) position of the specified taxa.
  */
 export const updateTaxaPositions = (
-  { surveyId, positions }: { surveyId: number; positions: { uuid: string; position: number }[] },
+  { surveyId, positions }: { surveyId: number; positions: { uuid: ArenaUuid; position: number }[] },
   client: DbClient = db
 ) =>
   positions.length === 0
@@ -1101,7 +1107,7 @@ export const updateTaxaPositions = (
 
 // only unpublished vernacular names are deleted
 export const deleteDraftVernacularNamesByLangs = (
-  { surveyId, taxonomyUuid, langs }: { surveyId: number; taxonomyUuid: string; langs: string[] },
+  { surveyId, taxonomyUuid, langs }: { surveyId: number; taxonomyUuid: ArenaUuid; langs: string[] },
   client: DbClient = db
 ) =>
   client.none(
@@ -1114,11 +1120,11 @@ export const deleteDraftVernacularNamesByLangs = (
     [taxonomyUuid, langs]
   )
 
-export const deleteTaxonomy = (surveyId: number, taxonomyUuid: string, client: DbClient = db) =>
+export const deleteTaxonomy = (surveyId: number, taxonomyUuid: ArenaUuid, client: DbClient = db) =>
   deleteSurveySchemaTableRecord(surveyId, 'taxonomy', taxonomyUuid, client)
 
 // only unpublished taxa are deleted
-export const deleteDraftTaxaByUuids = (surveyId: number, taxonUuids: string[], client: DbClient = db) =>
+export const deleteDraftTaxaByUuids = (surveyId: number, taxonUuids: ArenaUuid[], client: DbClient = db) =>
   client.none(
     `DELETE FROM ${Schemata.getSchemaSurvey(surveyId)}.taxon
      WHERE uuid IN ($1:csv)
@@ -1129,7 +1135,7 @@ export const deleteDraftTaxaByUuids = (surveyId: number, taxonUuids: string[], c
 // only unpublished vernacular names are deleted
 export const deleteDraftVernacularNamesByUuids = (
   surveyId: number,
-  vernacularNameUuids: string[],
+  vernacularNameUuids: ArenaUuid[],
   client: DbClient = db
 ) =>
   client.none(
@@ -1139,7 +1145,7 @@ export const deleteDraftVernacularNamesByUuids = (
     [vernacularNameUuids]
   )
 
-export const deleteDraftTaxaByTaxonomyUuid = (surveyId: number, taxonomyUuid: string, client: DbClient = db) =>
+export const deleteDraftTaxaByTaxonomyUuid = (surveyId: number, taxonomyUuid: ArenaUuid, client: DbClient = db) =>
   client.none(
     `DELETE FROM ${Schemata.getSchemaSurvey(surveyId)}.taxon
      WHERE taxonomy_uuid = $1
@@ -1160,6 +1166,6 @@ export const fetchTaxonImageFileUuids = ({ surveyId }: { surveyId: number }, cli
       ) img
     `,
     [],
-    (row: { file_uuid: string }) => row.file_uuid
+    (row: { file_uuid: ArenaUuid }) => row.file_uuid
   )
 }

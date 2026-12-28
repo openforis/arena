@@ -1,4 +1,4 @@
-import type { ArenaAnyNodeDef, ArenaNodeDefEntity, ArenaSurvey } from '@openforis/arena-core'
+import type { ArenaAnyNodeDef, ArenaNodeDefEntity, ArenaSurvey, ArenaUuid } from '@openforis/arena-core'
 
 import { Schemata, TableDataNodeDef } from '@common/model/db'
 import * as NodeDefTable from '@common/surveyRdb/nodeDefTable'
@@ -80,9 +80,9 @@ export const fetchRecordsWithDuplicateEntities = async (
 
 export const fetchEntityKeysByRecordAndNodeDefUuid = async (
   survey: ArenaSurvey,
-  entityDefUuid: string,
-  recordUuid: string,
-  nodeUuid: string | null = null,
+  entityDefUuid: ArenaUuid,
+  recordUuid: ArenaUuid,
+  nodeUuid: ArenaUuid | null = null,
   client: DbClient = db
 ) => {
   const entityDef = Survey.getNodeDefByUuid(entityDefUuid)(survey)

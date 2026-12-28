@@ -5,7 +5,7 @@ import { useCallback, useEffect } from 'react'
 import classNames from 'classnames'
 import { connect } from 'react-redux'
 
-import type { ArenaAnyNodeDef, ArenaRecordNode } from '@openforis/arena-core'
+import type { ArenaAnyNodeDef, ArenaRecordNode, ArenaUuid } from '@openforis/arena-core'
 
 import * as Record from '@core/record/record'
 import * as NodeDef from '@core/survey/nodeDef'
@@ -64,7 +64,7 @@ type SurveyFormProps = {
   hasNodeDefAddChildTo?: boolean
   parentNode?: ArenaRecordNode
   preview?: boolean
-  recordUuid?: string
+  recordUuid?: ArenaUuid
   showPageNavigation?: boolean
   surveyInfo: Record<string, any>
   surveyCycleKey: string

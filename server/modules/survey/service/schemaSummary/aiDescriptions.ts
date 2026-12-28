@@ -2,6 +2,8 @@
  * Validation of the AI descriptions sent with a schema summary export: they are generated in the browser, so the
  * server checks them like any other user input before writing them in the aiDescription column.
  */
+import type { ArenaUuid } from '@openforis/arena-core'
+
 import { AiLimits } from '@common/ai/limits'
 import SystemError, { StatusCodes } from '@core/systemError'
 
@@ -28,7 +30,7 @@ const isPlainObject = (value: unknown): value is Record<string, unknown> =>
  * @returns {Record<string, string>} The descriptions.
  * @throws {SystemError} aiDescriptionsInvalid (400) for anything else than a map of known uuids to short strings.
  */
-export const parseAiDescriptions = ({ raw, knownUuids = null }: { raw: unknown; knownUuids?: string[] | null }) => {
+export const parseAiDescriptions = ({ raw, knownUuids = null }: { raw: unknown; knownUuids?: ArenaUuid[] | null }) => {
   if (!isPlainObject(raw)) throw invalid('notAnObject')
   const entries = Object.entries(raw)
   if (entries.length > AiLimits.dataDictionaryMaxDescriptions) throw invalid('tooMany')

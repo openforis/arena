@@ -4,6 +4,7 @@ import {
   type ArenaRecordNode,
   type ArenaSurvey,
   type ArenaUser,
+  ArenaUuid,
   Objects,
   RecordNodesUpdater,
 } from '@openforis/arena-core'
@@ -19,7 +20,7 @@ import * as ActivityLogRepository from '@server/modules/activityLog/repository/a
 import { createRecordEvaluationContext } from '@server/modules/record/manager/recordEvaluationContextDefault'
 import * as NodeRepository from '../../repository/nodeRepository'
 
-type NodesByUuid = { [nodeUuid: string]: ArenaRecordNode }
+type NodesByUuid = { [nodeUuid: ArenaUuid]: ArenaRecordNode }
 
 const _createUpdateResult = ({
   record,
@@ -50,34 +51,6 @@ const _createUpdateResult = ({
   }
 }
 
-export const insertNodesInBulk = async (
-  {
-    user,
-    surveyId,
-    nodesArray,
-    systemActivity = false,
-  }: { user: ArenaUser; surveyId: number; nodesArray: ArenaRecordNode[]; systemActivity?: boolean },
-  tx: DbClient = db
-) => {
-  const nodeValues = nodesArray.map((node) => [
-    Node.getUuid(node),
-    Node.getDateCreated(node),
-    Node.getDateModified(node),
-    Node.getRecordUuid(node),
-    Node.getParentUuid(node),
-    Node.getNodeDefUuid(node),
-    JSON.stringify(Node.getValue(node, null)),
-    Node.toStoredMeta(Node.getMeta(node)),
-  ])
-
-  await NodeRepository.insertNodesFromValues(surveyId, nodeValues, tx)
-
-  const activities = nodesArray.map((node) =>
-    ActivityLog.newActivity(ActivityLog.type.nodeCreate, node, systemActivity)
-  )
-  await ActivityLogRepository.insertMany(user, surveyId, activities, tx)
-}
-
 export const insertNodesInBatch = async (
   {
     user,
@@ -85,7 +58,7 @@ export const insertNodesInBatch = async (
     nodes,
     systemActivity = false,
   }: { user: ArenaUser; surveyId: number; nodes: ArenaRecordNode[]; systemActivity?: boolean },
-  tx: DbClient
+  tx: DbClient = db
 ) => {
   const nodesInserted = await NodeRepository.insertNodesInBatch({ surveyId, nodes }, tx)
   const activities = nodes.map((node) => ActivityLog.newActivity(ActivityLog.type.nodeCreate, node, systemActivity))

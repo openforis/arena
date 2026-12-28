@@ -4,7 +4,7 @@
  */
 import type { z } from 'zod'
 
-import type { ArenaSurvey, ArenaUser } from '@openforis/arena-core'
+import type { ArenaSurvey, ArenaUser, ArenaUuid } from '@openforis/arena-core'
 
 import type { AiDataClass } from '@common/ai/features'
 import type { ChangeSet } from '@webapp/ai/changeSets/types'
@@ -15,7 +15,7 @@ import type { CategoryItemRefs } from './design/categoryItemRefs'
 
 export type AiToolArea = 'design' | 'help' | 'analysis' | 'cleaning'
 
-export type AiCurrentView = { module: string | null; subModule: string | null; selectedNodeDefUuid: string | null }
+export type AiCurrentView = { module: string | null; subModule: string | null; selectedNodeDefUuid: ArenaUuid | null }
 
 export type AiTranslate = (key: string, params?: Record<string, unknown>) => string
 

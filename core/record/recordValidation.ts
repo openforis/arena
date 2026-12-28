@@ -1,4 +1,4 @@
-import type { ArenaRecordNode, ArenaValidation, ArenaValidationResult } from '@openforis/arena-core'
+import type { ArenaRecordNode, ArenaUuid, ArenaValidation, ArenaValidationResult } from '@openforis/arena-core'
 import { RecordValidations } from '@openforis/arena-core'
 
 import * as Validation from '@core/validation/validation'
@@ -12,13 +12,12 @@ export const keys = {
 export const prefixValidationFieldChildrenCount = 'childrenCount_'
 
 // ===== UTILS
-export const getValidationChildrenCountKey = (nodeParentUuid: string, nodeDefChildUuid: string): string =>
+export const getValidationChildrenCountKey = (nodeParentUuid: ArenaUuid, nodeDefChildUuid: ArenaUuid): string =>
   RecordValidations.getValidationChildrenCountKey({ nodeParentUuid, nodeDefChildUuid })
 export const isValidationFieldKeyChildrenCount = (field: string): boolean =>
   field.startsWith(prefixValidationFieldChildrenCount)
 export const isValidationResultErrorCount = (validationResult: ArenaValidationResult): boolean =>
   ValidationResultUtils.getKey(validationResult).startsWith('record.nodes.count.')
-export const getValidationCountNodeDefUuid = (field: string): string => field.split('_').at(-1)
 
 // ===== CREATE
 export const newValidationRecordDuplicate = ({
@@ -35,15 +34,8 @@ export const newValidationRecordDuplicate = ({
 
 // ===== READ
 
-export const getValidationChildrenCount = (nodeParentUuid: string, nodeDefChildUuid: string) =>
+export const getValidationChildrenCount = (nodeParentUuid: ArenaUuid, nodeDefChildUuid: ArenaUuid) =>
   RecordValidations.getValidationChildrenCount({ nodeParentUuid, nodeDefChildUuid })
 
 export const getNodeValidation = (node: ArenaRecordNode | null | undefined) =>
   RecordValidations.getValidationNode({ nodeUuid: node?.uuid })
-
-// ===== UPDATE
-export const setValidationCount = (
-  nodeParentUuid: string,
-  nodeDefChildUuid: string,
-  validationCount: ArenaValidation
-) => Validation.setField(getValidationChildrenCountKey(nodeParentUuid, nodeDefChildUuid), validationCount)

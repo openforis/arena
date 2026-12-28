@@ -3,7 +3,7 @@ import './MapView.scss'
 import React, { useCallback, useMemo, useState } from 'react'
 import { useLocation } from 'react-router'
 
-import type { ArenaAnyNodeDef, ArenaCategoryLevel, ArenaSurvey } from '@openforis/arena-core'
+import type { ArenaAnyNodeDef, ArenaCategoryLevel, ArenaSurvey, ArenaUuid } from '@openforis/arena-core'
 
 import { isHexColor } from '@core/colorUtils'
 import * as Category from '@core/survey/category'
@@ -112,8 +112,8 @@ const getSamplingPointDataLevels = (survey: ArenaSurvey): ArenaCategoryLevel[] =
 }
 
 type MapWrapperState = {
-  editingRecordUuid: string | null
-  editingParentNodeUuid: string | null
+  editingRecordUuid: ArenaUuid | null
+  editingParentNodeUuid: ArenaUuid | null
   lastRecordEditModalState: unknown
 }
 
@@ -124,14 +124,14 @@ const MapWrapper = () => {
 
   // the assistant asks for a layer through the router state; the key changes on every navigation, so each ask counts
   const { state: locationState, key: locationKey } = useLocation()
-  const requestedUuid: string | null = locationState?.aiMapLayer?.uuid ?? null
+  const requestedUuid: ArenaUuid | null = locationState?.aiMapLayer?.uuid ?? null
   const requestedSearch: string | null = locationState?.aiMapLayer?.search ?? null
   const aiSearch = useMemo<AiSearch | null>(
     () => (requestedSearch ? { text: requestedSearch, key: locationKey, layerKey: requestedUuid } : null),
     [locationKey, requestedSearch, requestedUuid]
   )
   // requested layers stay checked for the life of the view, so a later request does not remove them
-  const [requestedUuids, setRequestedUuids] = useState<ReadonlySet<string>>(new Set())
+  const [requestedUuids, setRequestedUuids] = useState<ReadonlySet<ArenaUuid>>(new Set())
   if (requestedUuid && !requestedUuids.has(requestedUuid)) setRequestedUuids(new Set(requestedUuids).add(requestedUuid))
 
   const surveyInfo = useSurveyInfo()
@@ -177,7 +177,7 @@ const MapWrapper = () => {
     samplingPointDataLevels.length + geoAttributeDefs.length + preloadedLayerRefs.length
   )
 
-  const onRecordEditClick = useCallback((params?: { recordUuid?: string; parentUuid?: string }) => {
+  const onRecordEditClick = useCallback((params?: { recordUuid?: ArenaUuid; parentUuid?: ArenaUuid }) => {
     const { recordUuid, parentUuid } = params ?? {}
     exitFullScreen()
     setState((statePrev) => ({
@@ -196,7 +196,7 @@ const MapWrapper = () => {
   }, [])
 
   const createRecordFromSamplingPointDataItem = useCallback(
-    async ({ itemUuid, callback }: { itemUuid: string; callback?: (params: { recordUuid: string }) => void }) => {
+    async ({ itemUuid, callback }: { itemUuid: ArenaUuid; callback?: (params: { recordUuid: ArenaUuid }) => void }) => {
       const recordUuid = await API.createRecordFromSamplingPointDataItem({ surveyId, itemUuid })
       exitFullScreen()
       setState((statePrev) => ({ ...statePrev, editingRecordUuid: recordUuid }))

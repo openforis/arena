@@ -58,7 +58,7 @@ const serverConfig: Configuration = {
       {
         test: /\.(js|jsx|ts|tsx)$/,
         exclude: /(node_modules|bower_components)/,
-        use: ['cache-loader', 'babel-loader'],
+        use: [{ loader: 'babel-loader', options: { cacheDirectory: true } }],
       },
     ],
   },

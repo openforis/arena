@@ -1,5 +1,6 @@
 import type { Browser, BrowserContext } from '@playwright/test'
 
+import type { ArenaUuid } from '@openforis/arena-core'
 import { DB } from '@openforis/arena-server'
 
 import * as Record from '@core/record/record'
@@ -73,7 +74,7 @@ const postRecordPreview = ({
   context: BrowserContext
   authToken: string
   surveyId: number
-  userUuid: string
+  userUuid: ArenaUuid
 }) =>
   context.request.post(`/api/survey/${surveyId}/record`, {
     data: Record.newRecord({ uuid: userUuid } as any, '0', true),
@@ -88,7 +89,7 @@ const openRecordsList = async (context: BrowserContext) => {
 
 test.describe('Form preview for data entry users', () => {
   let email: string
-  let userUuid: string
+  let userUuid: ArenaUuid
   let context: BrowserContext
   let authToken: string
   let surveyId: number

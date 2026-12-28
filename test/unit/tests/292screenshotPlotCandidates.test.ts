@@ -1,3 +1,5 @@
+import type { ArenaUuid } from '@openforis/arena-core'
+
 import * as NodeDef from '@core/survey/nodeDef'
 import * as Survey from '@core/survey/survey'
 import {
@@ -15,8 +17,8 @@ const point = ({
   lng,
   keys,
 }: {
-  recordUuid: string
-  parentUuid: string
+  recordUuid: ArenaUuid
+  parentUuid: ArenaUuid
   lat: number
   lng: number
   keys: unknown[]

@@ -1,6 +1,8 @@
 /**
  * Data imported suggestion: records were imported into the active survey (Analysis area), from a succeeded import job.
  */
+import type { ArenaUuid } from '@openforis/arena-core'
+
 import * as JobSerialized from '@common/job/jobSerialized'
 import type { SuggestionGeneration } from '../generation'
 import type { SuggestionStore } from '../suggestionStore'
@@ -55,7 +57,7 @@ const isJobOfGeneration = (job: any, generation: SuggestionGeneration): boolean 
  * @param {SuggestionStore} store - Suggestion store.
  * @returns {boolean} True when it does.
  */
-const isPendingJob = (store: SuggestionStore, generation: SuggestionGeneration, jobUuid: string): boolean =>
+const isPendingJob = (store: SuggestionStore, generation: SuggestionGeneration, jobUuid: ArenaUuid): boolean =>
   store
     .getPending({ userUuid: generation.userUuid, surveyId: generation.surveyId })
     .some(
@@ -76,7 +78,7 @@ const forgetOlderImports = ({
 }: {
   store: SuggestionStore
   generation: SuggestionGeneration
-  jobUuid: string
+  jobUuid: ArenaUuid
 }): void => {
   const { userUuid, surveyId } = generation
   const targetKeys = store
@@ -101,7 +103,7 @@ export const buildDataImportedSuggestion = ({
   createdAt,
 }: {
   surveyId: number
-  jobUuid: string
+  jobUuid: ArenaUuid
   count: number
   createdAt: Date
 }): AssistantSuggestion => ({

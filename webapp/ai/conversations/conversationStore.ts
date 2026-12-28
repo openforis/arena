@@ -2,6 +2,8 @@
  * Conversation storage in the browser: IndexedDB (arena-ai), or memory when IndexedDB is unavailable (private
  * windows, blocked storage). Nothing is sent to the server.
  */
+import type { ArenaUuid } from '@openforis/arena-core'
+
 import { AiLimits } from '@common/ai/limits'
 import { type AiLog, logAiWarning } from '@webapp/ai/log/aiLog'
 
@@ -11,13 +13,13 @@ import type { Conversation } from './types'
 export type ConversationStore = {
   // false: the memory store (the panel says conversations are lost on reload)
   persistent: boolean
-  list: (params: { userUuid: string; surveyId: number | null }) => Promise<Conversation[]>
+  list: (params: { userUuid: ArenaUuid; surveyId: number | null }) => Promise<Conversation[]>
   // null for an unknown id and for a conversation of another user (a shared browser)
-  get: (id: string, userUuid: string) => Promise<Conversation | null>
+  get: (id: string, userUuid: ArenaUuid) => Promise<Conversation | null>
   save: (conversation: Conversation) => Promise<void>
   // a conversation of another user is left alone (like get)
-  remove: (id: string, userUuid: string) => Promise<void>
-  clearUser: (userUuid: string) => Promise<void>
+  remove: (id: string, userUuid: ArenaUuid) => Promise<void>
+  clearUser: (userUuid: ArenaUuid) => Promise<void>
   // the conversations of a deleted survey, of every user of this browser
   removeSurvey: (surveyId: number) => Promise<void>
 }

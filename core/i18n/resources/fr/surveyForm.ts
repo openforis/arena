@@ -135,9 +135,11 @@ $t(surveyForm:formEntryActions.confirmPromote)`,
     selectedEntity: '{{name}} sélectionné(e) :',
   },
   nodeDefFile: {
+    enlargeImage: 'Cliquer pour agrandir',
     errorLoadingPreview: "Erreur lors du chargement de l'aperçu",
     fileUuid: 'UUID du fichier',
     fileName: 'Nom du fichier',
+    imagePreview: "Aperçu de l'image",
     locationInformationNotFound: 'Informations de localisation introuvables dans le fichier',
   },
   nodeDefGeo: {

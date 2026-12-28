@@ -1,3 +1,5 @@
+import type { ArenaUuid } from '@openforis/arena-core'
+
 import * as Node from '../../../../../core/record/node'
 import * as NodeDef from '../../../../../core/survey/nodeDef'
 import * as Survey from '../../../../../core/survey/survey'
@@ -11,10 +13,10 @@ import TableTaxonVernacularName from '../taxonVernacularName'
 import type TableNode from './table'
 
 export type GetSelectParams = {
-  uuid?: string | null
-  recordUuid?: string | null
-  parentUuid?: string | null
-  nodeDefUuid?: string | null
+  uuid?: ArenaUuid | null
+  recordUuid?: ArenaUuid | null
+  parentUuid?: ArenaUuid | null
+  nodeDefUuid?: ArenaUuid | null
   // include draft props (otherwise only published ones)
   draft?: boolean
 }
@@ -25,7 +27,7 @@ const _getLevelsFromAncestorMultipleEntity = ({
   nodeDefUuid,
 }: {
   survey: TableNode['survey']
-  nodeDefUuid: string
+  nodeDefUuid: ArenaUuid
 }): number => {
   const nodeDef = Survey.getNodeDefByUuid(nodeDefUuid)(survey)
   const nodeDefAncestor = Survey.getNodeDefAncestorMultipleEntity(nodeDef)(survey)

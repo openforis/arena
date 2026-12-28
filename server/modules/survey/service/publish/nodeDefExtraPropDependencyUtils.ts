@@ -1,4 +1,4 @@
-import type { ArenaAnyNodeDef, ArenaSurvey } from '@openforis/arena-core'
+import type { ArenaAnyNodeDef, ArenaSurvey, ArenaUuid } from '@openforis/arena-core'
 
 import * as ObjectUtils from '@core/objectUtils'
 import * as Category from '@core/survey/category'
@@ -40,8 +40,8 @@ const _diffExtraPropDefNames = (extraDefA: ExtraPropDefsMap, extraDefB: ExtraPro
 const _groupChangedExtraValuePropNamesByEntityUuid = (
   rows: ExtraValueRow[],
   entityUuidField: string
-): Map<string, Set<string>> => {
-  const changedPropNamesByEntityUuid = new Map<string, Set<string>>()
+): Map<ArenaUuid, Set<string>> => {
+  const changedPropNamesByEntityUuid = new Map<ArenaUuid, Set<string>>()
   for (const row of rows) {
     const entityUuid = row[entityUuidField]
     const extraPublished = row.extraPublished ?? {}
@@ -71,8 +71,8 @@ const _findChangedCategories = ({
   categoryValueChangedPropNamesByUuid,
 }: {
   survey: ArenaSurvey
-  categoriesPublishedByUuid: Record<string, any>
-  categoryValueChangedPropNamesByUuid: Map<string, Set<string>>
+  categoriesPublishedByUuid: Record<ArenaUuid, any>
+  categoryValueChangedPropNamesByUuid: Map<ArenaUuid, Set<string>>
 }): ChangedEntity[] => {
   const changedCategories: ChangedEntity[] = []
   for (const categoryDraft of Survey.getCategoriesArray(survey)) {
@@ -99,8 +99,8 @@ const _findChangedTaxonomies = ({
   taxonomyValueChangedPropNamesByUuid,
 }: {
   survey: ArenaSurvey
-  taxonomiesPublishedByUuid: Record<string, any>
-  taxonomyValueChangedPropNamesByUuid: Map<string, Set<string>>
+  taxonomiesPublishedByUuid: Record<ArenaUuid, any>
+  taxonomyValueChangedPropNamesByUuid: Map<ArenaUuid, Set<string>>
 }): ChangedEntity[] => {
   const changedTaxonomies: ChangedEntity[] = []
   for (const taxonomyDraft of Survey.getTaxonomiesArray(survey)) {
@@ -167,9 +167,9 @@ const _findAffectedNodeDefUuids = ({
   survey: ArenaSurvey
   changedCategories: ChangedEntity[]
   changedTaxonomies: ChangedEntity[]
-}): { valueAffectedNodeDefUuids: Set<string>; validationAffectedNodeDefUuids: Set<string> } => {
-  const valueAffectedNodeDefUuids = new Set<string>()
-  const validationAffectedNodeDefUuids = new Set<string>()
+}): { valueAffectedNodeDefUuids: Set<ArenaUuid>; validationAffectedNodeDefUuids: Set<ArenaUuid> } => {
+  const valueAffectedNodeDefUuids = new Set<ArenaUuid>()
+  const validationAffectedNodeDefUuids = new Set<ArenaUuid>()
 
   if (changedCategories.length === 0 && changedTaxonomies.length === 0) {
     return { valueAffectedNodeDefUuids, validationAffectedNodeDefUuids }
@@ -204,7 +204,7 @@ const _findAffectedNodeDefUuids = ({
 export const findNodeDefUuidsAffectedByCategoryOrTaxonomyExtraPropChanges = async (
   { surveyId, survey }: { surveyId: number; survey: ArenaSurvey },
   client: DbClient = db
-): Promise<{ valueAffectedNodeDefUuids: Set<string>; validationAffectedNodeDefUuids: Set<string> }> => {
+): Promise<{ valueAffectedNodeDefUuids: Set<ArenaUuid>; validationAffectedNodeDefUuids: Set<ArenaUuid> }> => {
   const [categoriesPublishedByUuid, taxonomiesPublishedArray, categoryItemsChangedRows, taxaChangedRows] =
     await DbUtils.runQueries(client, [
       () => CategoryRepository.fetchCategoriesAndLevelsBySurveyId({ surveyId, draft: false }, client),

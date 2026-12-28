@@ -1,4 +1,4 @@
-import type { ArenaUser } from '@openforis/arena-core'
+import type { ArenaUser, ArenaUuid } from '@openforis/arena-core'
 
 import * as User from '@core/user/user'
 
@@ -13,7 +13,7 @@ const keys = {
   uuid: 'uuid',
 } as const
 
-const getUuid = (device: Record<string, unknown>): string | undefined => device[keys.uuid] as string | undefined
+const getUuid = (device: Record<string, unknown>): ArenaUuid | undefined => device[keys.uuid] as string | undefined
 const getDeviceName = (device: Record<string, unknown>): string => (device[keys.deviceName] as string | undefined) ?? ''
 const isEnabled = (device: Record<string, unknown>): boolean => Boolean(device[keys.enabled] ?? false)
 const getStringOrNull = (device: Record<string, unknown>, key: string): string | null =>

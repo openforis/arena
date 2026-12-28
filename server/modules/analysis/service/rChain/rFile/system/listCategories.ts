@@ -7,16 +7,13 @@ import type RChain from '../../rChain'
 import { arenaGetCSV, dfVar, setVar } from '../../rFunctions'
 
 export default class ListCategories {
-  _categories: ArenaCategory[]
-  _name: string
+  _categories: ArenaCategory[] = []
+  _name: string = 'categories'
   _rChain: RChain
-  _scripts: string[]
+  _scripts: string[] = []
 
   constructor(rChain: RChain) {
     this._rChain = rChain
-    this._scripts = []
-    this._name = 'categories'
-    this._categories = []
 
     this.initList()
   }

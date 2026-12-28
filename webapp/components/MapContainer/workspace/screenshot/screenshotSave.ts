@@ -1,4 +1,4 @@
-import type { ArenaRecord, ArenaRecordNode } from '@openforis/arena-core'
+import type { ArenaRecord, ArenaRecordNode, ArenaUuid } from '@openforis/arena-core'
 
 import { checkScreenshotSize } from '@webapp/components/MapContainer/workspace/screenshot/screenshotChecks'
 import type { ScreenshotNodeChange } from '@webapp/components/MapContainer/workspace/screenshot/screenshotNode'
@@ -10,7 +10,7 @@ const ERRORS_PREFIX = 'map:mapWorkspace.screenshot.errors'
 const SERVER_QUOTA_ERROR = 'cannotInsertFileExceedingQuota'
 
 export type NodeSaveEvent =
-  { recordUuid?: string; key?: string; updatedNodes?: Record<string, unknown> } | null | undefined
+  { recordUuid?: ArenaUuid; key?: string; updatedNodes?: Record<string, unknown> } | null | undefined
 
 export type NodeSaveHandlers = {
   onNodesUpdate: (event: NodeSaveEvent) => void
@@ -30,7 +30,7 @@ export type NodeSaveResult = {
 }
 
 export type ScreenshotSaveDeps = {
-  fetchRecord: (recordUuid: string) => Promise<ArenaRecord | null>
+  fetchRecord: (recordUuid: ArenaUuid) => Promise<ArenaRecord | null>
   canEditRecord: (record: ArenaRecord) => boolean
   buildChange: (record: ArenaRecord) => ScreenshotNodeChange
   buildRowAttribute: (rowNode: unknown, updatedNodes: Record<string, unknown>) => unknown
@@ -42,13 +42,13 @@ export type ScreenshotSaveDeps = {
     blob?: Blob | null
     fileName?: string
   }) => Promise<void>
-  deleteNode: (params: { record: ArenaRecord; nodeUuid: string }) => Promise<void>
-  checkOut: (recordUuid: string) => Promise<void>
+  deleteNode: (params: { record: ArenaRecord; nodeUuid: ArenaUuid }) => Promise<void>
+  checkOut: (recordUuid: ArenaUuid) => Promise<void>
   timeoutMs?: number
 }
 
 export type ScreenshotSaveInput = {
-  recordUuid: string
+  recordUuid: ArenaUuid
   blob: Blob
   fileName: string
   maxFileSizeMb: number
@@ -81,8 +81,8 @@ export const startNodeSaveWaiter = ({
   subscribe,
   timeoutMs,
 }: {
-  recordUuid: string
-  nodeUuid: string
+  recordUuid: ArenaUuid
+  nodeUuid: ArenaUuid
   subscribe: NodeSaveSubscribe
   timeoutMs: number
 }): { result: Promise<NodeSaveResult>; startTimer: () => void; cancel: () => void } => {
@@ -202,12 +202,12 @@ const toOutcome = (result: NodeSaveResult): ScreenshotSaveOutcome => {
  */
 const sendAndWait = async (
   deps: ScreenshotSaveDeps,
-  params: { recordUuid: string; record: ArenaRecord; node: ArenaRecordNode; blob?: Blob | null; fileName?: string }
+  params: { recordUuid: ArenaUuid; record: ArenaRecord; node: ArenaRecordNode; blob?: Blob | null; fileName?: string }
 ): Promise<{ outcome: ScreenshotSaveOutcome; nodes: Record<string, unknown> }> => {
   const { recordUuid, record, node, blob, fileName } = params
   const waiter = startNodeSaveWaiter({
     recordUuid,
-    nodeUuid: (node as { uuid?: string } | undefined)?.uuid ?? '',
+    nodeUuid: (node as { uuid?: ArenaUuid } | undefined)?.uuid ?? '',
     subscribe: deps.subscribe,
     timeoutMs: deps.timeoutMs ?? DEFAULT_SAVE_TIMEOUT_MS,
   })
@@ -244,7 +244,7 @@ const sendChange = async (
   const row = await sendAndWait(deps, { recordUuid, record, node })
   if (row.outcome.status === 'pending') return errorOutcome('rowNotConfirmed')
   if (row.outcome.status !== 'saved') return row.outcome
-  const rowUuid = (node as { uuid: string }).uuid
+  const rowUuid = (node as { uuid: ArenaUuid }).uuid
   node = deps.buildRowAttribute(node, row.nodes)
   const { outcome } = await sendAndWait(deps, { recordUuid, record, node, blob, fileName })
   // best effort: do not leave the empty row behind (not when pending: the image may still land in it)

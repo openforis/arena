@@ -179,6 +179,11 @@ Every call from R carries two credentials:
   `/auth/token/refresh` (refresh token cookie) and, if that fails, asks to log in again. Running
   `arena.R` again in the same R session skips the login (`arenaLogin`).
 
+Every request goes through `arena.sendRequest` (`init-api.R`), which stops the script with the error sent
+by the server when the HTTP status is 400 or more: an error response must never be read as data (as CSV it
+would become a data frame with 0 rows). Errors sent with only a key, like the invalid chain token, get
+their text from `arena.errorMessagesByKey`.
+
 ## Where the results go
 
 `PUT .../entities/:entityDefUuid/data` starts a `PersistResultsJob`

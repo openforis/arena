@@ -1,4 +1,4 @@
-import type { ArenaRecord, ArenaUser } from '@openforis/arena-core'
+import type { ArenaRecord, ArenaUser, ArenaUuid } from '@openforis/arena-core'
 
 import { AppInfo } from '@core/app/appInfo'
 import * as A from '@core/arena'
@@ -11,7 +11,6 @@ import { infoKeys, keys } from './_record/recordKeys'
 import { RecordNodesUpdater } from './_record/recordNodesUpdater'
 import * as RecordReader from './_record/recordReader'
 import * as RecordUpdater from './_record/recordUpdater'
-import { RecordUserDependentStateUpdater } from './_record/recordUserDependentStateUpdater'
 import * as RecordStep from './recordStep'
 import type { RecordKeyValue } from './recordSummary'
 
@@ -128,9 +127,8 @@ export const {
   deleteNodesInEntityByNodeDefUuid,
 } = RecordNodesUpdater
 export { replaceUpdatedNodes, mergeRecords } from './_record/recordsCombiner'
-export const { recomputeUserDependentNodeState } = RecordUserDependentStateUpdater
 export const assocOwnerUuid =
-  (ownerUuid: string): RecordUpdater =>
+  (ownerUuid: ArenaUuid): RecordUpdater =>
   (record) =>
     A.assoc(keys.ownerUuid, ownerUuid, record)
 export const assocReadOnly =
@@ -158,7 +156,6 @@ const getKeyValuesObjProp =
 
 export const getFilesCount = getNumberProp(keys.filesCount)
 export const getFilesSize = getNumberProp(keys.filesSize)
-export const getFilesMissing = getNumberProp(keys.filesMissing)
 
 export const getKeysObj = getKeyValuesObjProp(keys.keysObj)
 export const getSummaryAttributesObj = getKeyValuesObjProp(keys.summaryAttributesObj)

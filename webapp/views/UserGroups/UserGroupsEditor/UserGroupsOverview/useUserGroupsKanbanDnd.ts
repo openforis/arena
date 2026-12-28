@@ -2,7 +2,9 @@ import { useCallback, useLayoutEffect, useRef } from 'react'
 import type { SortableStopEvent } from '@shopify/draggable'
 import { Sortable } from '@shopify/draggable'
 
-type OnChangeUserGroup = (userUuid: string, groupUuidNew: string | null) => Promise<void>
+import type { ArenaUuid } from '@openforis/arena-core'
+
+type OnChangeUserGroup = (userUuid: ArenaUuid, groupUuidNew: ArenaUuid | null) => Promise<void>
 
 interface UseUserGroupsKanbanDndParams {
   enabled: boolean
@@ -83,7 +85,7 @@ export const useUserGroupsKanbanDnd = (params: UseUserGroupsKanbanDndParams): Us
   const reconcileCrossColumnDrop = (params: {
     oldContainer: HTMLElement
     cardElement: HTMLElement
-    userUuid: string
+    userUuid: ArenaUuid
     groupKeyNew: string
   }): void => {
     const { oldContainer, cardElement, userUuid, groupKeyNew } = params

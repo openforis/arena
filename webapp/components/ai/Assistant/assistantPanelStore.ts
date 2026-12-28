@@ -2,6 +2,8 @@
  * Panel state shared by the header button, the keyboard shortcut and the panel (no Redux: it is UI-only and the
  * panel code is lazy loaded). The open conversation of each area is remembered per user and survey (scope).
  */
+import type { ArenaUuid } from '@openforis/arena-core'
+
 import { browserOpenConversations, type OpenConversations } from '@webapp/ai/conversations/openConversations'
 import type { SuggestionRequest } from '@webapp/ai/suggestions/types'
 
@@ -11,7 +13,7 @@ import type { AssistantArea } from './assistantAreas'
 export type AssistantPanelView = 'home' | 'chat' | 'history' | 'suggestions'
 
 // whose open conversations the panel restores: set by the panel host from the logged-in user and the survey
-export type AssistantPanelScope = { userUuid: string; surveyId: number | null }
+export type AssistantPanelScope = { userUuid: ArenaUuid; surveyId: number | null }
 
 export type AssistantPanelState = {
   open: boolean

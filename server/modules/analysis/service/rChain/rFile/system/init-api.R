@@ -23,6 +23,49 @@ arena.createHeadersConfig <- function() {
   ))
 }
 
+# messages of the errors sent by the server with only a key (no text)
+arena.errorMessagesByKey <- list(
+  'analysis:chain.error.invalidToken' = paste(
+    'Invalid or expired RStudio token (it is valid for 48 hours, or until the Arena server restarts).',
+    'Save a copy of the scripts you changed, then click the RStudio button of the chain in Arena again',
+    'and run the new command.'
+  ),
+  'appErrors:userNotAuthorized' = 'User not authorized',
+  appErrors.userNotAuthorized = 'User not authorized' # sent by arena-server
+)
+
+arena.isNotBlankText = function(value) {
+  return(is.character(value) && length(value) == 1 && !is.na(value) && nchar(value) > 0)
+}
+
+# always returns a text ([[ ]] instead of $, which matches names partially, e.g. error -> errors)
+arena.getErrorMessage = function(respJson, defaultMessage = 'Unknown server error') {
+  if (!is.list(respJson)) return(defaultMessage)
+
+  key <- respJson[['key']]
+  messageByKey <- if (arena.isNotBlankText(key)) arena.errorMessagesByKey[[key]] else NULL
+  params <- respJson[['params']]
+  paramsText <- if (is.list(params)) params[['text']] else NULL
+  for (message in list(respJson[['error']], paramsText, messageByKey, respJson$message, key)) {
+    if (arena.isNotBlankText(message)) return(message)
+  }
+  return(defaultMessage)
+}
+
+# stops with the error sent by the server: an error response must never be read as data
+arena.checkResponse = function(resp) {
+  status <- httr::status_code(resp)
+  if (status < 400) return(invisible(resp))
+
+  # the body can be not JSON (e.g. error page of a proxy)
+  respJson <- tryCatch(
+    jsonlite::fromJSON(httr::content(resp, as = "text", encoding = "UTF-8")),
+    error = function(e) list(message = 'Unexpected response from the server (not JSON)')
+  )
+  message <- arena.getErrorMessage(respJson, defaultMessage = 'Request failed')
+  stop(paste0(message, ' (HTTP status ', status, ')'), call. = FALSE)
+}
+
 arena.parseResponse = function(resp) {
   resp <- httr::content(resp, as = "text")
   respJson = jsonlite::fromJSON(resp)
@@ -31,17 +74,8 @@ arena.parseResponse = function(resp) {
   if (is.data.frame(respJson)) {
     return(respJson)
   }
-  # Check whether response contains error
-  respNames <- names(respJson)
-  error <- NA
-  if("error" %in% respNames){
-    error <- respJson$error
-  }
-  if("status" %in% respNames && identical(respJson$status, 'error')){
-    error <- respJson$params$text
-  }
-  if (!is.na(error)) {
-    stop(error)
+  if (is.list(respJson) && (!is.null(respJson[['error']]) || identical(respJson[['status']], 'error'))) {
+    stop(arena.getErrorMessage(respJson), call. = FALSE)
   }
 
   return(respJson)
@@ -86,13 +120,20 @@ arena.handleUnauthorizedAndRetry = function(requestFn) {
   return(requestFn())
 }
 
+# sends an API request (login again if needed) and stops if it fails
+arena.sendRequest = function(requestFn) {
+  resp <- arena.handleUnauthorizedAndRetry(requestFn)
+  arena.checkResponse(resp)
+  return(resp)
+}
+
 arena._getInternal = function(url, query = NULL) {
   resp <- httr::GET(arena.getApiUrl(url), query = arena.prepareQueryParams(query), arena.createHeadersConfig())
   return(resp)
 }
 
 arena.get = function(url, query = NULL) {
-  resp <- arena.handleUnauthorizedAndRetry(function() arena._getInternal(url, query))
+  resp <- arena.sendRequest(function() arena._getInternal(url, query))
   return(arena.parseResponse(resp))
 }
 
@@ -107,7 +148,7 @@ arena._getToFileInternal = function (url, file, query = NULL) {
  }
 
 arena.getToFile = function (url, file, query = NULL) {
-  resp <- arena.handleUnauthorizedAndRetry(function() arena._getToFileInternal(url, file, query))
+  resp <- arena.sendRequest(function() arena._getToFileInternal(url, file, query))
   return(resp)
 }
 
@@ -129,7 +170,7 @@ arena._postInternal = function(url, body) {
 }
 
 arena.post = function(url, body) {
-  resp <- arena.handleUnauthorizedAndRetry(function() arena._postInternal(url, body))
+  resp <- arena.sendRequest(function() arena._postInternal(url, body))
   return(arena.parseResponse(resp))
 }
 
@@ -139,7 +180,7 @@ arena._putInternal = function(url, body) {
 }
 
 arena.put = function(url, body) {
-  resp <- arena.handleUnauthorizedAndRetry(function() arena._putInternal(url, body))
+  resp <- arena.sendRequest(function() arena._putInternal(url, body))
   return(arena.parseResponse(resp))
 }
 
@@ -155,7 +196,7 @@ arena._deleteInternal = function(url, body) {
 }
 
 arena.delete = function(url, body) {
-  resp <- arena.handleUnauthorizedAndRetry(function() arena._deleteInternal(url, body))
+  resp <- arena.sendRequest(function() arena._deleteInternal(url, body))
   return(arena.parseResponse(resp))
 }
 

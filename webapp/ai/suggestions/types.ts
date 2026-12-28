@@ -1,6 +1,8 @@
 /**
  * Proactive suggestions of the assistant: what a detector found and the user may accept with Do it.
  */
+import type { ArenaUuid } from '@openforis/arena-core'
+
 import type { AssistantArea } from '@webapp/components/ai/Assistant/assistantAreas'
 
 // the list of kinds, each with the step its counted targets must grow by to show again after a dismissal (null: the
@@ -45,7 +47,7 @@ export type SuggestionScope = { kind: SuggestionKind; key?: string; targetKeys: 
 
 export type SuggestionRequest = {
   requestId: string
-  userUuid: string
+  userUuid: ArenaUuid
   surveyId: number | null
   cycle: string | null
   area: AssistantArea

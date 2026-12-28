@@ -1,4 +1,4 @@
-import type { ArenaNodeDefEntity } from '@openforis/arena-core'
+import type { ArenaNodeDefEntity, ArenaUuid } from '@openforis/arena-core'
 
 import * as NodeDef from '@core/survey/nodeDef'
 import * as Survey from '@core/survey/survey'
@@ -63,7 +63,7 @@ export const getImageAttributeOptions = ({
   lang,
 }: {
   survey: any
-  entityDefUuid: string
+  entityDefUuid: ArenaUuid
   cycle: string
   lang: string
 }): ScreenshotImageAttributeOption[] => {

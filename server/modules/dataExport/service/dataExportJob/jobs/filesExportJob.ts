@@ -1,4 +1,4 @@
-import { Objects } from '@openforis/arena-core'
+import { ArenaUuid, Objects } from '@openforis/arena-core'
 
 import * as Survey from '@core/survey/survey'
 import Job, { type JobParams } from '@server/job/job'
@@ -26,7 +26,7 @@ export default class FilesExportJob extends Job {
     this.total = total
 
     // write the files in subfolders by cycle
-    for (const [cycle, fileUuids] of Object.entries(fileUuidsByCycle as Record<string, string[]>)) {
+    for (const [cycle, fileUuids] of Object.entries(fileUuidsByCycle as Record<string, ArenaUuid[]>)) {
       for (const fileUuid of fileUuids) {
         const exportedFileName = fileNamesByFileUuid[fileUuid]
         if (Objects.isNotEmpty(exportedFileName)) {

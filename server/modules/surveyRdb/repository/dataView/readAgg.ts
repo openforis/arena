@@ -1,4 +1,4 @@
-import type { ArenaSurvey } from '@openforis/arena-core'
+import type { ArenaSurvey, ArenaUuid } from '@openforis/arena-core'
 
 import * as A from '@core/arena'
 import type { DbClient } from '@server/db/db'
@@ -18,7 +18,7 @@ export type ViewDataAggQueryParams = {
   survey: ArenaSurvey
   cycle: string
   query: Query.QueryItem
-  recordOwnerUuid?: string | null
+  recordOwnerUuid?: ArenaUuid | null
   userGroupAccessFilters?: UserGroupAccessFilters | null
 }
 

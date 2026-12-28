@@ -3,6 +3,8 @@
  * and 1 s after the last survey change, and hands events to the event detectors. A failing detector never stops the
  * others. No detector calls an AI engine.
  */
+import type { ArenaUuid } from '@openforis/arena-core'
+
 import { type AiLog, logAiWarning } from '@webapp/ai/log/aiLog'
 import type { AssistantArea } from '@webapp/components/ai/Assistant/assistantAreas'
 
@@ -19,7 +21,7 @@ const MAX_QUEUED_EVENTS = 20
 export type SuggestionHostInput = {
   // the Proactive suggestions setting
   enabled: boolean
-  userUuid: string | null
+  userUuid: ArenaUuid | null
   // the open survey, known before its defs are loaded (queued events belong to it)
   surveyId: number | null
   generation: SuggestionGeneration | null
@@ -34,7 +36,7 @@ export type SuggestionHostController = {
 }
 
 // an event waiting for the generation, with the user and survey open when it arrived (null: no input yet)
-type QueuedEvent = { event: SuggestionEvent; userUuid: string | null; surveyId: number | null }
+type QueuedEvent = { event: SuggestionEvent; userUuid: ArenaUuid | null; surveyId: number | null }
 
 /**
  * Returns the detector context of an input, or null when nothing may run (setting off, nobody logged in).

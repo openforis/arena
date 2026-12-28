@@ -1,5 +1,7 @@
 import { useMemo, useState } from 'react'
 
+import type { ArenaUuid } from '@openforis/arena-core'
+
 import * as StepVariable from '@common/analysis/stepVariable'
 import { Query, QueryNodeDefs } from '@common/model/query'
 import * as Expression from '@core/expressionParser/expression'
@@ -36,7 +38,7 @@ type NodeDefsSelectorAggregateProps = {
   dimensions: string[]
   measures: Record<string, any>
   nodeDefLabelType?: NodeDef.NodeDefLabelType
-  nodeDefUuidEntity?: string
+  nodeDefUuidEntity?: ArenaUuid
   onChangeEntity: (...args: any[]) => any
   onChangeMeasures: (...args: any[]) => any
   onChangeDimensions: (...args: any[]) => any

@@ -6,6 +6,7 @@ import {
   type ArenaNodeDefEntity,
   type ArenaSurvey,
   type ArenaUser,
+  ArenaUuid,
   Dates,
   Objects,
   SystemError,
@@ -74,7 +75,7 @@ type FetchViewDataParams = {
   columnNodeDefs?: boolean
   includeFileAttributeDefs?: boolean
   recordSteps?: string[] | null
-  recordOwnerUuid?: string | null
+  recordOwnerUuid?: ArenaUuid | null
   userGroupAccessFilters?: UserGroupAccessFilters
   offset?: number
   limit?: number | null
@@ -255,7 +256,7 @@ const _determineRecordUuidsFilter = async ({
   cycle: string
   recordsModifiedAfter?: string | null
   recordsModifiedBefore?: string | null
-  recordUuids?: string[] | null
+  recordUuids?: ArenaUuid[] | null
   search?: string | null
   user?: ArenaUser | null
 }) => {
@@ -332,9 +333,9 @@ const createEntityFetchParams = ({
 }: {
   survey: ArenaSurvey
   outputDir: string
-  filterRecordUuids: string[] | null
+  filterRecordUuids: ArenaUuid[] | null
   cycle: string
-  recordOwnerUuid: string | null
+  recordOwnerUuid: ArenaUuid | null
   uniqueFileNamesGenerator: UniqueFileNamesGenerator
   options: DataExportOptions
   nodeDefContext: ArenaAnyNodeDef
@@ -438,7 +439,7 @@ const checkCanExportEntitiesData = async ({
 }: {
   fileFormat: string
   nodeDefs: ArenaAnyNodeDef[]
-  fetchParamsByNodeDefUuid: Record<string, any>
+  fetchParamsByNodeDefUuid: Record<ArenaUuid, any>
   client: DbClient
 }) => {
   if (fileFormat === FileFormats.xlsx) {
@@ -472,8 +473,8 @@ export const fetchEntitiesDataToCsvFiles = async (
     survey: ArenaSurvey
     cycle: string
     search?: string | null
-    recordOwnerUuid?: string | null
-    recordUuids?: string[] | null
+    recordOwnerUuid?: ArenaUuid | null
+    recordUuids?: ArenaUuid[] | null
     options: DataExportOptions
     outputDir: string
     callback?: (progress: Record<string, any>) => void
@@ -548,7 +549,7 @@ const getDataMatrixRecordKeyDefs = ({
   recordKeyAttributeDefUuids,
 }: {
   survey: ArenaSurvey
-  recordKeyAttributeDefUuids?: string[] | null
+  recordKeyAttributeDefUuids?: ArenaUuid[] | null
 }) => {
   const rootKeyDefs = Survey.getNodeDefRootKeys(survey)
   if (A.isNil(recordKeyAttributeDefUuids)) return rootKeyDefs
@@ -623,7 +624,7 @@ export const fetchEntityDataMatrix = async (
     user?: ArenaUser | null
     survey: ArenaSurvey
     cycle: string
-    recordOwnerUuid?: string | null
+    recordOwnerUuid?: ArenaUuid | null
     options: DataMatrixExportOptions
   },
   client: DbClient = db
@@ -670,7 +671,7 @@ export const fetchEntitiesFileUuidsByCycle = async (
     cycle,
     recordOwnerUuid = null,
     filterRecordUuids = null,
-  }: { survey: ArenaSurvey; cycle: string; recordOwnerUuid?: string | null; filterRecordUuids?: string[] | null },
+  }: { survey: ArenaSurvey; cycle: string; recordOwnerUuid?: ArenaUuid | null; filterRecordUuids?: ArenaUuid[] | null },
   client: DbClient = db
 ) => {
   const nodeDefs = Survey.getNodeDefsArray(survey).filter(
@@ -737,7 +738,7 @@ export const countTable = (
   }: {
     survey: ArenaSurvey
     cycle: string
-    recordOwnerUuid?: string | null
+    recordOwnerUuid?: ArenaUuid | null
     userGroupAccessFilters?: UserGroupAccessFilters
     query: Query.QueryItem
   },
@@ -772,8 +773,8 @@ export const fetchTableRowsCountByEntityDefUuid = async (
   }: {
     survey: ArenaSurvey
     cycle: string
-    entityDefUuids?: string[]
-    recordOwnerUuid?: string | null
+    entityDefUuids?: ArenaUuid[]
+    recordOwnerUuid?: ArenaUuid | null
     userGroupAccessFilters?: UserGroupAccessFilters
   },
   client: DbClient = db

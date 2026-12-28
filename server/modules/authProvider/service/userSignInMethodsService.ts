@@ -1,3 +1,5 @@
+import type { ArenaUuid } from '@openforis/arena-core'
+
 import * as User from '@core/user/user'
 import * as Log from '@server/log/log'
 import * as UserManager from '@server/modules/user/manager/userManager'
@@ -10,7 +12,7 @@ const logger = Log.getLogger('UserSignInMethodsService')
 /**
  * Sign-in methods of a user: whether a password is set and the linked external providers.
  */
-export const fetchSignInMethods = async ({ userUuid }: { userUuid: string }) => {
+export const fetchSignInMethods = async ({ userUuid }: { userUuid: ArenaUuid }) => {
   const service = getAuthProviderService()
   const [userWithPassword, identities, providers] = await Promise.all([
     UserManager.fetchUserByUuidWithPassword(userUuid),
@@ -44,7 +46,7 @@ export const unlinkIdentity = async ({
   identityId,
   allowLastMethod,
 }: {
-  userUuid: string
+  userUuid: ArenaUuid
   identityId: string
   allowLastMethod: boolean
 }) => {

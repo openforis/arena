@@ -1,6 +1,8 @@
 /**
  * In-progress targets left by a reload or a closed tab during a Do it turn: settled from the stored conversation.
  */
+import type { ArenaUuid } from '@openforis/arena-core'
+
 import type { Conversation } from '@webapp/ai/conversations/types'
 import { type AiLog, logAiWarning } from '@webapp/ai/log/aiLog'
 
@@ -44,7 +46,7 @@ export const reconcileInProgress = async ({
   log = logAiWarning,
 }: {
   store: SuggestionStore
-  userUuid: string
+  userUuid: ArenaUuid
   load: (id: string) => Promise<Conversation | null>
   getHeldLockNames?: () => Promise<string[]>
   log?: AiLog

@@ -1,3 +1,5 @@
+import type { ArenaUuid } from '@openforis/arena-core'
+
 import type { DetectorContext } from '@webapp/ai/suggestions/detectors'
 import { dataImportedDetector } from '@webapp/ai/suggestions/detectors/dataImported'
 import { createValidationErrorsDetector } from '@webapp/ai/suggestions/detectors/validationErrors'
@@ -130,7 +132,7 @@ describe('suggestions that occur again (428)', () => {
   test('data imported: a newer import forgets the dismissed targets of the older ones', async () => {
     const store = newStore()
     const ctx = contextOf(store, ['analysis'])
-    const importJob = (uuid: string) => ({
+    const importJob = (uuid: ArenaUuid) => ({
       type: 'jobSucceeded' as const,
       job: {
         uuid,

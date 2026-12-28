@@ -1,3 +1,5 @@
+import type { ArenaUuid } from '@openforis/arena-core'
+
 import { Query } from '@common/model/query'
 import * as NodeDef from '@core/survey/nodeDef'
 import * as Survey from '@core/survey/survey'
@@ -28,7 +30,7 @@ describe('Data Explorer custom aggregate functions', () => {
 
   const getDefUuid = (name: string) => NodeDef.getUuid(Survey.getNodeDefByName(name)(survey))
 
-  const fetchAggregateData = (aggregateFunctionUuids: string[]) => {
+  const fetchAggregateData = (aggregateFunctionUuids: ArenaUuid[]) => {
     const query = Query.assocMeasures({ [getDefUuid('dbh')]: aggregateFunctionUuids })(
       Query.assocMode(Query.modes.aggregate)(Query.create({ entityDefUuid: getDefUuid('tree') }))
     )

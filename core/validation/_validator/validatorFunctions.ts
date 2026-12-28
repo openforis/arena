@@ -42,10 +42,10 @@ const isEmailFormatValid = (email: string): boolean => {
   )
 }
 
-export const getProp =
-  (propName: string, defaultValue: unknown = null) =>
-  (obj: unknown): unknown =>
-    A.pathOr(defaultValue, propName.split('.'))(obj as Record<string, unknown>)
+export const getProp = (propName: string, defaultValue: unknown = null): ((obj: unknown) => unknown) => {
+  const path = propName.split('.')
+  return (obj) => A.pathOr(defaultValue, path, obj)
+}
 
 export const validateRequired =
   (errorKey: string): ValidatorFn =>
@@ -58,9 +58,9 @@ export const validateItemPropUniqueness =
   (errorKey: string) =>
   (items: object[]): ValidatorFn =>
   (propName, item: object) => {
-    const hasDuplicates =
-      items &&
-      A.any((i: object) => !ObjectUtils.isEqual(i)(item) && getProp(propName)(i) === getProp(propName)(item), items)
+    const getValue = getProp(propName)
+    const value = getValue(item)
+    const hasDuplicates = items && A.any((i: object) => getValue(i) === value && !ObjectUtils.isEqual(i)(item), items)
     return hasDuplicates ? { key: errorKey } : null
   }
 

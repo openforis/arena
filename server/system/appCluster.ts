@@ -24,6 +24,7 @@ import { mobilePreviewMiddleware } from './mobilePreviewMiddleware'
 import * as ExpiredUserInvitationsCleanup from './schedulers/expiredUserInvitationsCleanup'
 import * as RecordPreviewCleanup from './schedulers/recordPreviewCleanup'
 import * as StaleJobsCleanup from './schedulers/staleJobsCleanup'
+import * as StaleSurveySchemasCleanup from './schedulers/staleSurveySchemasCleanup'
 import * as TempFilesCleanup from './schedulers/tempFilesCleanup'
 import * as TemporarySurveysCleanup from './schedulers/temporarySurveysCleanup'
 import * as UserResetPasswordCleanup from './schedulers/userResetPasswordCleanup'
@@ -147,6 +148,7 @@ export const run = async () => {
   // invitation) that the surveys data migration job would otherwise migrate needlessly (or while they are being deleted)
   await TemporarySurveysCleanup.init()
   await ExpiredUserInvitationsCleanup.init()
+  await StaleSurveySchemasCleanup.init()
 
   // Migrate surveys data in the background, without blocking server startup;
   // enqueued after checkFilesStorage (above) completes, so the two do not concurrently move the same survey files

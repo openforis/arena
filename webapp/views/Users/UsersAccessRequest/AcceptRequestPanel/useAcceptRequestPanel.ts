@@ -1,5 +1,7 @@
 import { useEffect, useState } from 'react'
 
+import type { ArenaUuid } from '@openforis/arena-core'
+
 import * as AuthGroup from '@core/auth/authGroup'
 import * as Survey from '@core/survey/survey'
 import type { UserAccessRequest } from '@core/user/userAccessRequest'
@@ -12,12 +14,12 @@ import { DialogConfirmActions, LoaderActions, NotificationActions } from '@webap
 import * as ValidationUtils from '@webapp/utils/validationUtils'
 
 export type AccessRequestAccept = {
-  accessRequestUuid: string
+  accessRequestUuid: ArenaUuid
   email: string
   surveyName: string
   surveyLabel: string
   role: string
-  templateUuid?: string | null
+  templateUuid?: ArenaUuid | null
 }
 
 type UseAcceptRequestPanelParams = {

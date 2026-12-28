@@ -1,7 +1,7 @@
 import { useCallback, useEffect, useState } from 'react'
 import { useNavigate } from 'react-router'
 
-import { ArenaUserGroup } from '@openforis/arena-core'
+import { ArenaUserGroup, ArenaUuid } from '@openforis/arena-core'
 
 import * as UserGroup from '@core/user/userGroup/userGroup'
 import { validateUserGroup } from '@core/user/userGroup/userGroupValidator'
@@ -21,7 +21,7 @@ import { useAuthCanManageUserGroups } from '@webapp/store/user'
 type AppModule = Parameters<typeof appModuleUri>[0]
 
 interface UseEditUserGroupParams {
-  groupUuid?: string
+  groupUuid?: ArenaUuid
 }
 
 interface UseEditUserGroupResult {
@@ -35,7 +35,7 @@ interface UseEditUserGroupResult {
   onNameChange: (name: string) => void
   onLabelsChange: (labels: Record<string, string>) => void
   onQualifiersChange: (qualifiers: Array<{ name: string; value: string }>) => void
-  onReadableGroupUuidsChange: (readableGroupUuids: string[]) => void
+  onReadableGroupUuidsChange: (readableGroupUuids: ArenaUuid[]) => void
   onSave: () => Promise<void>
   onDelete: () => void
 }
@@ -141,7 +141,7 @@ export const useEditUserGroup = ({ groupUuid }: UseEditUserGroupParams): UseEdit
   )
 
   const onReadableGroupUuidsChange = useCallback(
-    (readableGroupUuids: string[]) =>
+    (readableGroupUuids: ArenaUuid[]) =>
       updateAndValidate(UserGroup.assocReadableGroupUuids(readableGroupUuids)(userGroup)),
     [updateAndValidate, userGroup]
   )
@@ -179,7 +179,7 @@ export const useEditUserGroup = ({ groupUuid }: UseEditUserGroupParams): UseEdit
       onOk: async () => {
         try {
           dispatch(LoaderActions.showLoader())
-          await API.deleteUserGroup({ surveyId, groupUuid: UserGroup.getUuid(userGroup) as string })
+          await API.deleteUserGroup({ surveyId, groupUuid: UserGroup.getUuid(userGroup) as ArenaUuid })
           dispatch(
             NotificationActions.notifyInfo({
               key: 'usersView:userGroup.deleteConfirmed',

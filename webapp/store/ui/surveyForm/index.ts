@@ -4,10 +4,8 @@ export * as SurveyFormState from './state'
 
 export {
   useActiveNodeDefUuid,
-  useDependentEnumeratedEntityDefs,
   useIsEditingNodeDefInFullScreen,
   useNodeDefLabelType,
-  useNodeKeyLabelValues,
   useNodeKeysLabelValues,
   useNodeDefPage,
   useShowPageNavigation,

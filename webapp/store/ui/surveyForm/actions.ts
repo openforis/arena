@@ -72,11 +72,6 @@ export const toggleFormPageNavigation = () => (dispatch, getState) => {
 // Toggle form page navigation expanded
 export const formExpandedPageNavigationUpdate = 'survey/form/expandedPageNavigation/update'
 
-export const toggleExpandedFormPageNavigation = () => (dispatch, getState) => {
-  const expandedPageNavigation = !SurveyFormState.expandedPageNavigation(getState())
-  dispatch({ type: formExpandedPageNavigationUpdate, expandedPageNavigation })
-}
-
 // toggle form nodeDef label function
 export const formUpdateNodeDefLabelType = 'survey/form/updateNodeDefLabelType/update'
 export const updateNodeDefLabelType = () => (dispatch, getState) => {

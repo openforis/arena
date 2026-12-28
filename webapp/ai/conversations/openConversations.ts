@@ -3,6 +3,8 @@
  * switches, reloads and logout. When the storage is blocked or full, the values live in memory for the session.
  * Stored as `{ "<surveyId|help>": { "<area>": "<conversationId>" } }` under `arena.ai.openConversations.<userUuid>`.
  */
+import type { ArenaUuid } from '@openforis/arena-core'
+
 import { isWireObject } from '@common/ai/wire'
 import {
   createResilientStorage,
@@ -12,13 +14,13 @@ import {
 
 export type OpenConversationsStorage = ResilientStorageBackend
 
-export type OpenConversationKey = { userUuid: string; surveyId: number | null; area: string }
+export type OpenConversationKey = { userUuid: ArenaUuid; surveyId: number | null; area: string }
 
 export type OpenConversations = {
   get: (key: OpenConversationKey) => string | null
   // null removes the area's entry
   set: (params: OpenConversationKey & { conversationId: string | null }) => void
-  clear: (userUuid: string) => void
+  clear: (userUuid: ArenaUuid) => void
   // forgets the survey's entries of every user of this browser (the survey was deleted)
   clearSurvey: (surveyId: number) => void
 }
@@ -32,7 +34,7 @@ const NO_SURVEY_ENTRY = 'help'
 /**
  * Returns the localStorage key of a user's open conversations.
  */
-export const getOpenConversationsKey = (userUuid: string): string => `${KEY_PREFIX}${userUuid}`
+export const getOpenConversationsKey = (userUuid: ArenaUuid): string => `${KEY_PREFIX}${userUuid}`
 
 /**
  * Returns the entry of a survey in the stored map.

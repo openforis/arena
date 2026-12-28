@@ -1,4 +1,4 @@
-import type { ArenaCategory, ArenaSurvey } from '@openforis/arena-core'
+import type { ArenaCategory, ArenaSurvey, ArenaUuid } from '@openforis/arena-core'
 import { ArenaAnyNodeDef, Objects, Surveys } from '@openforis/arena-core'
 
 import * as A from '@core/arena'
@@ -8,7 +8,7 @@ import * as NodeDef from '../nodeDef'
 
 import * as SurveyNodeDefs from './surveyNodeDefs'
 
-type CategoriesByUuid = Record<string, ArenaCategory>
+type CategoriesByUuid = Record<ArenaUuid, ArenaCategory>
 const categoriesKey = 'categories'
 
 const compareByName = (category1: ArenaCategory, category2: ArenaCategory): number => {
@@ -27,7 +27,7 @@ export const getCategoriesArray = (survey: ArenaSurvey): ArenaCategory[] =>
   Object.values(getCategories(survey)).sort(compareByName)
 
 export const getCategoryByUuid =
-  (uuid: string) =>
+  (uuid: ArenaUuid) =>
   (survey: ArenaSurvey): ArenaCategory | undefined =>
     Surveys.getCategoryByUuid({ survey, categoryUuid: uuid })
 

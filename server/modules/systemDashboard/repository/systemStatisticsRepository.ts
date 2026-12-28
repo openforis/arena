@@ -1,4 +1,4 @@
-import { AppInfos, Objects } from '@openforis/arena-core'
+import { AppInfos, ArenaUuid, Objects } from '@openforis/arena-core'
 
 import * as ActivityLog from '@common/activityLog/activityLog'
 import { Schemata } from '@common/model/db'
@@ -165,7 +165,7 @@ export const countRegisteredUsersByMonth = async (
 }
 
 export type UserLatestAppVersion = {
-  userUuid: string
+  userUuid: ArenaUuid
   userName: string | null
   userEmail: string
   appId: string

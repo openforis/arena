@@ -1,4 +1,4 @@
-import type { ArenaAnyNodeDef } from '@openforis/arena-core'
+import type { ArenaAnyNodeDef, ArenaUuid } from '@openforis/arena-core'
 
 import * as NodeDefTable from '@common/surveyRdb/nodeDefTable'
 import * as NodeDefUtils from '@core/survey/nodeDef'
@@ -8,7 +8,7 @@ export type QualifierFilter = { nodeDef: ArenaAnyNodeDef; value: unknown }
 
 // restrictions on the records a user can read
 export type RecordAccessFilters = {
-  ownerUuid?: string | null
+  ownerUuid?: ArenaUuid | null
   qualifierNodeDefFilters?: QualifierFilter[]
   readableQualifierNodeDefFilterSets?: QualifierFilter[][]
 }

@@ -1,4 +1,4 @@
-import { type ArenaUser, SystemError as ArenaSystemError } from '@openforis/arena-core'
+import { type ArenaUser, ArenaUuid, SystemError as ArenaSystemError } from '@openforis/arena-core'
 
 import * as Node from '@core/record/node'
 import * as Record from '@core/record/record'
@@ -21,10 +21,10 @@ const nobody = { uuid: 'nobody-uuid', authGroups: [] } as unknown as ArenaUser
 describe('processNodesBatch', () => {
   let survey: any
   let record: any
-  let recordUuid: string
-  let aUuid: string
-  let bUuid: string
-  let cUuid: string
+  let recordUuid: ArenaUuid
+  let aUuid: ArenaUuid
+  let bUuid: ArenaUuid
+  let cUuid: ArenaUuid
 
   beforeAll(async () => {
     survey = await SB.survey(
@@ -75,17 +75,17 @@ describe('processNodesBatch', () => {
     stepAndOwnerInDb = undefined,
     nodeDefUuidsToClear = [],
   }: {
-    failOnNodeUuid?: string | null
+    failOnNodeUuid?: ArenaUuid | null
     validationFor?: (node: any) => any
     lockError?: Error | null
     recordInDb?: any
-    nodeRecordUuids?: Record<string, string>
+    nodeRecordUuids?: Record<ArenaUuid, ArenaUuid>
     now?: number | (() => number)
     persistNow?: () => void
     matchesQualifiers?: (params: { pendingNode: any }) => boolean
     // step and owner as they are in the database, when they differ from the (cached) record
-    stepAndOwnerInDb?: { step: string; ownerUuid: string } | null
-    nodeDefUuidsToClear?: string[]
+    stepAndOwnerInDb?: { step: string; ownerUuid: ArenaUuid } | null
+    nodeDefUuidsToClear?: ArenaUuid[]
   } = {}) => {
     const posted: any[] = []
     const errors: string[] = []

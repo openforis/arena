@@ -1,4 +1,4 @@
-import type { ArenaAnyNodeDef, ArenaNodeDefMap, ArenaSurvey } from '@openforis/arena-core'
+import type { ArenaAnyNodeDef, ArenaNodeDefMap, ArenaSurvey, ArenaUuid } from '@openforis/arena-core'
 
 import * as A from '@core/arena'
 import * as Srs from '@core/geo/srs'
@@ -24,7 +24,7 @@ import * as Taxonomy from './taxonomy'
 type SurveyUpdater = (survey: ArenaSurvey) => ArenaSurvey
 
 type NewSurveyParams = {
-  ownerUuid: string
+  ownerUuid: ArenaUuid
   name: string
   languages?: string[]
   label?: string | null
@@ -130,7 +130,6 @@ export const {
   getSRS,
   getSRSCodes,
   getSRSIndex,
-  getDefaultSRS,
   getStatus,
   getCycles,
   getCycleKeys,
@@ -214,7 +213,6 @@ export const {
   getNodeDefKeysSorted,
   getSummaryDefs,
   getRootSummaryDefs,
-  isNodeDefRootKey,
   canNodeDefBeQualifier,
   findNodeDef,
   findNodeDefByName,
@@ -243,7 +241,6 @@ export const {
   getNodeDefDescendantAttributesInSingleEntities,
   getNodeDefAncestorMultipleEntity,
   getNodeDefAncestorsKeyAttributes,
-  getNodeDefAncestorsKeyAttributesByAncestorUuid,
 } = SurveyNodeDefs
 
 // ====== READ dependencies
@@ -361,13 +358,7 @@ export const {
 } = SurveyRefDataIndex
 
 // Analysis
-export const {
-  getAnalysisNodeDefs,
-  getAnalysisEntities,
-  getBaseUnitNodeDef,
-  getSamplingNodeDefChild,
-  getAvailableReportingDataNodeDefs,
-} = SurveyAnalysis
+export const { getAnalysisNodeDefs, getAnalysisEntities, getBaseUnitNodeDef } = SurveyAnalysis
 
 // ====== Clone node defs from another survey: category/taxonomy references resolution
 
@@ -378,12 +369,12 @@ type ResolveClonedNodeDefsRefsParams<T> = {
   sourceSurvey: ArenaSurvey
   targetSurvey: ArenaSurvey
   isRefNodeDef: (nodeDef: ArenaAnyNodeDef) => boolean
-  getRefUuid: (nodeDef: ArenaAnyNodeDef) => string | null
+  getRefUuid: (nodeDef: ArenaAnyNodeDef) => ArenaUuid | null
   propKey: string
   getItemByUuidInSurvey: SurveyItemGetter<T>
   getItemByNameInSurvey: SurveyItemGetter<T>
   getItemName: (item: T) => string
-  getItemUuid: (item: T) => string
+  getItemUuid: (item: T) => ArenaUuid
 }
 
 const _resolveClonedNodeDefsRefs = <T>({
@@ -397,10 +388,10 @@ const _resolveClonedNodeDefsRefs = <T>({
   getItemByNameInSurvey,
   getItemName,
   getItemUuid,
-}: ResolveClonedNodeDefsRefsParams<T>): { clonedNodeDefs: ArenaAnyNodeDef[]; uuidsToClone: string[] } => {
-  const uuidsToClone: string[] = []
-  const rewriteByOldUuid: Record<string, string> = {}
-  const processedUuids = new Set<string>()
+}: ResolveClonedNodeDefsRefsParams<T>): { clonedNodeDefs: ArenaAnyNodeDef[]; uuidsToClone: ArenaUuid[] } => {
+  const uuidsToClone: ArenaUuid[] = []
+  const rewriteByOldUuid: Record<ArenaUuid, string> = {}
+  const processedUuids = new Set<ArenaUuid>()
 
   for (const nodeDef of clonedNodeDefs.filter(isRefNodeDef)) {
     const refUuid = getRefUuid(nodeDef)
@@ -455,7 +446,7 @@ export const resolveClonedNodeDefsCategoriesAndTaxonomies = ({
   sourceSurvey: ArenaSurvey
   targetSurvey: ArenaSurvey
   clonedNodeDefs: ArenaAnyNodeDef[]
-}): { clonedNodeDefs: ArenaAnyNodeDef[]; categoryUuidsToClone: string[]; taxonomyUuidsToClone: string[] } => {
+}): { clonedNodeDefs: ArenaAnyNodeDef[]; categoryUuidsToClone: ArenaUuid[]; taxonomyUuidsToClone: ArenaUuid[] } => {
   const { clonedNodeDefs: clonedNodeDefsAfterCategories, uuidsToClone: categoryUuidsToClone } =
     _resolveClonedNodeDefsRefs({
       clonedNodeDefs,

@@ -1,3 +1,5 @@
+import type { ArenaUuid } from '@openforis/arena-core'
+
 import * as NodeDef from '@core/survey/nodeDef'
 import * as Survey from '@core/survey/survey'
 import { toKeyText } from '@webapp/components/MapContainer/workspace/screenshot/screenshotFileName'
@@ -10,7 +12,7 @@ import type { ActiveLayer, MapLayerPoint } from '@webapp/views/Data/MapView/MapL
 
 // the points of an active layer of Data › Map (the Records tab) that is a location attribute of a plot entity
 export type PlotLayer = {
-  entityDefUuid: string
+  entityDefUuid: ArenaUuid
   entityName: string
   entityLabel: string
   points: MapLayerPoint[]

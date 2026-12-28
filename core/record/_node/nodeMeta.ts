@@ -1,4 +1,4 @@
-import type { ArenaRecordNode, ArenaRecordNodeMeta } from '@openforis/arena-core'
+import type { ArenaRecordNode, ArenaRecordNodeMeta, ArenaUuid } from '@openforis/arena-core'
 import { RecordNodes } from '@openforis/arena-core'
 
 import * as A from '@core/arena'
@@ -41,7 +41,7 @@ const metaKeysOmittedWhenFalsy = new Set<string>([metaKeys.defaultValue, metaKey
 const getMeta = (node: ArenaRecordNode): ArenaRecordNodeMeta => A.propOr({}, keys.meta)(node) as ArenaRecordNodeMeta
 
 const isChildApplicable =
-  (childDefUuid: string) =>
+  (childDefUuid: ArenaUuid) =>
   (node: ArenaRecordNode): boolean =>
     A.pathOr(true, [keys.meta, metaKeys.childApplicability, childDefUuid])(node)
 const isDefaultValueApplied = (node: ArenaRecordNode): boolean => RecordNodes.isDefaultValueApplied(node)
@@ -50,17 +50,17 @@ const isQualifierValueApplied = (node: ArenaRecordNode): boolean => RecordNodes.
 const getHierarchy = (node: ArenaRecordNode): string[] => A.pathOr([], [keys.meta, metaKeys.hierarchy])(node)
 
 const isChildEditable =
-  (childDefUuid: string) =>
+  (childDefUuid: ArenaUuid) =>
   (node: ArenaRecordNode): boolean =>
     RecordNodes.isChildEditable(node, childDefUuid)
 
 const isChildVisible =
-  (childDefUuid: string) =>
+  (childDefUuid: ArenaUuid) =>
   (node: ArenaRecordNode): boolean =>
     RecordNodes.isChildVisible(node, childDefUuid)
 
 const isChildRequired =
-  (childDefUuid: string) =>
+  (childDefUuid: ArenaUuid) =>
   (node: ArenaRecordNode): boolean =>
     RecordNodes.isChildRequired(node, childDefUuid)
 
@@ -88,29 +88,6 @@ const getMetaKeysWithDefaultValue = (meta?: ArenaRecordNodeMeta | null): string[
  */
 const compactMeta = (meta?: ArenaRecordNodeMeta | null): ArenaRecordNodeMeta =>
   Object.fromEntries(Object.entries(meta ?? {}).filter((entry) => !_isMetaValueDefault(entry)))
-
-// meta keys not stored in the db: the hierarchy is rebuilt from the parent uuids when reading the nodes
-const metaKeysNotStored = new Set<string>([metaKeys.hierarchy])
-
-/**
- * Returns the node meta to store in the db: compacted (see compactMeta) and without the items rebuilt when reading the nodes.
- * @param meta - The node meta.
- * @returns The node meta to store.
- */
-const toStoredMeta = (meta?: ArenaRecordNodeMeta | null): ArenaRecordNodeMeta =>
-  Object.fromEntries(
-    Object.entries(meta ?? {}).filter((entry) => !metaKeysNotStored.has(entry[0]) && !_isMetaValueDefault(entry))
-  )
-
-/**
- * Returns the keys to delete from the stored node meta when merging the given meta into it (see toStoredMeta).
- * @param meta - The node meta being merged.
- * @returns The keys to delete from the stored meta.
- */
-const getStoredMetaKeysToDelete = (meta?: ArenaRecordNodeMeta | null): string[] => [
-  ...getMetaKeysWithDefaultValue(meta),
-  ...metaKeysNotStored,
-]
 
 // UPDATE
 
@@ -143,7 +120,7 @@ const assocChildApplicability = ({
   nodeDefUuid,
   applicable,
 }: {
-  nodeDefUuid: string
+  nodeDefUuid: ArenaUuid
   applicable: boolean
 }): NodeUpdater =>
   _updateMeta((metaOld) => {
@@ -173,8 +150,6 @@ export const NodeMeta = {
   isChildRequired,
   getMetaKeysWithDefaultValue,
   compactMeta,
-  toStoredMeta,
-  getStoredMetaKeysToDelete,
 
   assocMeta,
   mergeMeta,

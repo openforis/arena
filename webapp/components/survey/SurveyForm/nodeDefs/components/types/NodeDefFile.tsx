@@ -2,22 +2,27 @@ import './NodeDefFile.scss'
 
 import { useCallback, useState } from 'react'
 
-import { type ArenaRecordNode, PointFactory, Points } from '@openforis/arena-core'
+import { type ArenaRecordNode, type ArenaUuid, PointFactory, Points } from '@openforis/arena-core'
 
 import * as Node from '@core/record/node'
 import * as NodeDef from '@core/survey/nodeDef'
 import { uuidv4 } from '@core/uuid'
+import { AppIcon } from '@webapp/components/AppIcon'
 import { ButtonDownload } from '@webapp/components/buttons'
 import UploadButton from '@webapp/components/buttons/UploadButton'
 import { TooltipNew } from '@webapp/components/TooltipNew'
 import * as API from '@webapp/service/api'
 import { useAppDispatch } from '@webapp/store'
+import { useI18nT } from '@webapp/store/system'
 import { NotificationActions } from '@webapp/store/ui'
+import { TestId } from '@webapp/utils/testId'
 import { MapTriggerButton } from '../MapTriggerButton'
 import type { NodeDefComponentProps } from '../nodeDefComponentProps'
 import NodeDeleteButton from '../NodeDeleteButton'
 
 import { ImagePreview } from './ImagePreview'
+import { ImageViewerDialog } from './ImageViewerDialog'
+import { InlineImagePreview } from './InlineImagePreview'
 
 type FileInputProps = NodeDefComponentProps & {
   surveyInfo: Record<string, any>
@@ -34,8 +39,10 @@ const FileInput = (props: FileInputProps) => {
   const nodeDefLabel = NodeDef.getLabel(nodeDef, lang)
 
   const dispatch = useAppDispatch()
+  const t = useI18nT()
 
-  const [fileUploaded, setFileUploaded] = useState(null)
+  const [fileUploaded, setFileUploaded] = useState<{ fileUuid: ArenaUuid; file: File } | null>(null)
+  const [imageViewerOpen, setImageViewerOpen] = useState(false)
   const [showMap, setShowMap] = useState(false)
   const [imageFileMarkerPoint, setImageFileMarkerPoint] = useState(null)
 
@@ -46,18 +53,24 @@ const FileInput = (props: FileInputProps) => {
   const fileNameDisplayed = fileName || fileUuid
   const buttonLabel = isImage ? undefined : fileNameDisplayed
   const fileReady = !edit && fileUuid
+  // the image just uploaded by this client: no need to download it
+  const localFile = fileUploaded?.fileUuid === fileUuid ? fileUploaded.file : null
+  // table cells are too small: the preview is always in the tooltip there
+  const imagePreviewInline = isImage && !insideTable && NodeDef.isImagePreviewShown(nodeDef)
   const fileUrl = API.getRecordNodeFileUrl({ surveyId, node })
+  const thumbnailUrl = API.getRecordNodeFileThumbnailUrl({ surveyId, node })
 
   const updateDisabled = edit || !canEditRecord || readOnly
 
   const handleFileChange = (file) => {
+    const newFileUuid = uuidv4()
     const value = {
-      [Node.valuePropsFile.fileUuid]: uuidv4(),
+      [Node.valuePropsFile.fileUuid]: newFileUuid,
       [Node.valuePropsFile.fileName]: file.name,
       [Node.valuePropsFile.fileSize]: file.size,
     }
     updateNode(nodeDef, node, value, file)
-    setFileUploaded(file)
+    setFileUploaded({ fileUuid: newFileUuid, file })
   }
 
   const handleNodeDelete = () => {
@@ -115,16 +128,17 @@ const FileInput = (props: FileInputProps) => {
       {fileReady && (
         <>
           {isImage &&
+            !imagePreviewInline &&
             // when file is an image, show the image preview in a tooltip
             downloadButtonWrapper(
               <TooltipNew
                 className="image-preview-tooltip"
-                renderTitle={() => <ImagePreview path={fileUrl} file={fileUploaded} />}
+                renderTitle={() => <ImagePreview path={thumbnailUrl} file={localFile} />}
               >
                 {downloadButton}
               </TooltipNew>
             )}
-          {!isImage && downloadButtonWrapper(downloadButton)}
+          {(!isImage || imagePreviewInline) && downloadButtonWrapper(downloadButton)}
 
           {isImage && NodeDef.isGeotagInformationShown(nodeDef) && (
             <MapTriggerButton
@@ -143,7 +157,37 @@ const FileInput = (props: FileInputProps) => {
           {!updateDisabled && (
             <NodeDeleteButton disabled={updateDisabled} nodeDef={nodeDef} node={node} removeNode={handleNodeDelete} />
           )}
+
+          {imagePreviewInline && (
+            <InlineImagePreview
+              key={fileUuid}
+              alt={fileNameDisplayed}
+              file={localFile}
+              multiple={NodeDef.isMultiple(nodeDef)}
+              onClick={() => setImageViewerOpen(true)}
+              testId={TestId.surveyForm.fileInlinePreview(NodeDef.getName(nodeDef))}
+              url={thumbnailUrl}
+            />
+          )}
+          {imageViewerOpen && (
+            <ImageViewerDialog
+              file={localFile}
+              fileName={fileNameDisplayed}
+              onClose={() => setImageViewerOpen(false)}
+              url={fileUrl}
+            />
+          )}
         </>
+      )}
+
+      {edit && imagePreviewInline && (
+        <div
+          className="survey-form__node-def-file__preview-placeholder"
+          data-testid={TestId.surveyForm.fileInlinePreviewPlaceholder(NodeDef.getName(nodeDef))}
+        >
+          <AppIcon name="fileImage" size={32} />
+          <span>{t('surveyForm:nodeDefFile.imagePreview')}</span>
+        </div>
       )}
     </div>
   )

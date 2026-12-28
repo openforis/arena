@@ -1,3 +1,5 @@
+import type { ArenaUuid } from '@openforis/arena-core'
+
 import * as A from '@core/arena'
 import * as ObjectUtils from '@core/objectUtils'
 
@@ -37,7 +39,7 @@ export const newReportItem = ({
   message = null,
   resolved = false,
 }: {
-  nodeDefUuid: string
+  nodeDefUuid: ArenaUuid
   itemType: string
   expression?: string | null
   message?: string | null

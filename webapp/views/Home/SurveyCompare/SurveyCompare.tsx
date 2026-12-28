@@ -2,6 +2,8 @@ import './SurveyCompare.scss'
 
 import { useCallback, useState } from 'react'
 
+import type { ArenaUuid } from '@openforis/arena-core'
+
 import * as JobSerialized from '@common/job/jobSerialized'
 import * as Survey from '@core/survey/survey'
 import { SurveyCompareMaxFileSizeMB, SurveyCompareResult } from '@core/survey/surveyCompare/surveyCompareTypes'
@@ -202,13 +204,13 @@ export const SurveyCompare = () => {
 
   // a confirmed (or undone) rename changes the matching: the comparison is computed again
   const onMatch = useCallback(
-    ({ sourceUuid, targetUuid }: { sourceUuid: string; targetUuid: string }) =>
+    ({ sourceUuid, targetUuid }: { sourceUuid: ArenaUuid; targetUuid: ArenaUuid }) =>
       startCompare({ sourceRef, manualMatches: { ...manualMatches, [sourceUuid]: targetUuid } }),
     [manualMatches, sourceRef, startCompare]
   )
 
   const onUnmatch = useCallback(
-    ({ sourceUuid }: { sourceUuid: string }) => {
+    ({ sourceUuid }: { sourceUuid: ArenaUuid }) => {
       const matches = { ...manualMatches }
       delete matches[sourceUuid]
       startCompare({ sourceRef, manualMatches: matches })

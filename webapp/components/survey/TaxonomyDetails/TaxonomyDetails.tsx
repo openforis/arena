@@ -3,6 +3,8 @@ import './TaxonomyDetails.scss'
 import classNames from 'classnames'
 import { useNavigate, useSearchParams } from 'react-router'
 
+import type { ArenaUuid } from '@openforis/arena-core'
+
 import * as A from '@core/arena'
 import * as Taxon from '@core/survey/taxon'
 import * as Taxonomy from '@core/survey/taxonomy'
@@ -25,7 +27,7 @@ type TaxonomyDetailsProps = {
   onNameDuplicateChange?: (nameDuplicate: string | null) => void
   showClose?: boolean
   // read by useLocalState: the taxonomy to edit (otherwise taken from the URL)
-  taxonomyUuid?: string
+  taxonomyUuid?: ArenaUuid
 }
 
 const TaxonomyDetails = (props: TaxonomyDetailsProps) => {

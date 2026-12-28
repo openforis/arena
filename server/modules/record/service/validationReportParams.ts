@@ -1,4 +1,4 @@
-import { ArenaSurvey, ArenaUser, Authorizer } from '@openforis/arena-core'
+import { ArenaSurvey, ArenaUser, ArenaUuid, Authorizer } from '@openforis/arena-core'
 
 import { TableDataNodeDef, ViewDataNodeDef } from '@common/model/db'
 import { Query } from '@common/model/query'
@@ -10,7 +10,7 @@ const { columnSet } = TableDataNodeDef
 
 type ValidationReportFilterParams = {
   query?: Query.QueryItem | null
-  attributeDefUuids?: string[] | null
+  attributeDefUuids?: ArenaUuid[] | null
   messageTypeKeys?: string[] | null
 }
 

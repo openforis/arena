@@ -2,6 +2,8 @@
  * First-use consent for the local AI server, per user, survey, server URL and data class (localStorage).
  * A consent for record data covers the survey design too, never the other way round.
  */
+import type { ArenaUuid } from '@openforis/arena-core'
+
 import { type AiDataClass, getAiDataClassLevel, isAiDataClass } from '@common/ai/features'
 import { isWireObject } from '@common/ai/wire'
 
@@ -17,7 +19,7 @@ const DEFAULT_DATA_CLASS: AiDataClass = 'schema'
 /**
  * Returns the localStorage key of the user's consent decisions.
  */
-export const getLocalServerConsentKey = (userUuid: string): string => `arena.ai.localServerConsent.${userUuid}`
+export const getLocalServerConsentKey = (userUuid: ArenaUuid): string => `arena.ai.localServerConsent.${userUuid}`
 
 /**
  * Returns the key of the survey inside the consent map ('none' when there is no survey).
@@ -27,7 +29,7 @@ const surveyKey = (surveyId?: number | null): string => (surveyId ? String(surve
 /**
  * Reads the consent map of the user; unavailable storage or corrupt JSON give an empty map.
  */
-const readMap = (storage: StorageLike, userUuid: string): ConsentMap => {
+const readMap = (storage: StorageLike, userUuid: ArenaUuid): ConsentMap => {
   try {
     const parsed = JSON.parse(storage.getItem(getLocalServerConsentKey(userUuid)) ?? '{}')
     return isWireObject(parsed) ? (parsed as ConsentMap) : {}
@@ -61,7 +63,7 @@ export const loadLocalServerConsent = ({
   dataClass = DEFAULT_DATA_CLASS,
 }: {
   storage: StorageLike | null
-  userUuid: string | null
+  userUuid: ArenaUuid | null
   surveyId?: number | null
   baseUrl: string
   dataClass?: AiDataClass
@@ -105,7 +107,7 @@ export const saveLocalServerConsent = ({
   dataClass = DEFAULT_DATA_CLASS,
 }: {
   storage: StorageLike | null
-  userUuid: string | null
+  userUuid: ArenaUuid | null
   surveyId?: number | null
   baseUrl: string
   decision: AiConsentDecision
@@ -139,7 +141,7 @@ export const hasLocalServerConsent = ({
   baseUrl,
 }: {
   storage: StorageLike | null
-  userUuid: string | null
+  userUuid: ArenaUuid | null
   baseUrl: string
 }): boolean => {
   if (!storage || !userUuid) return false
@@ -158,7 +160,7 @@ export const revokeLocalServerConsent = ({
   baseUrl,
 }: {
   storage: StorageLike | null
-  userUuid: string | null
+  userUuid: ArenaUuid | null
   baseUrl: string
 }): boolean => {
   if (!storage || !userUuid) return false

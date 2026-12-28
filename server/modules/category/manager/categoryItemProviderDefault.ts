@@ -1,4 +1,4 @@
-import type { ArenaAnyNodeDef, ArenaSurvey } from '@openforis/arena-core'
+import type { ArenaAnyNodeDef, ArenaSurvey, ArenaUuid } from '@openforis/arena-core'
 
 import * as Category from '@core/survey/category'
 import * as NodeDef from '@core/survey/nodeDef'
@@ -14,7 +14,7 @@ const getItemByCodePaths = ({
   client = db,
 }: {
   survey: ArenaSurvey
-  categoryUuid: string
+  categoryUuid: ArenaUuid
   codePaths: string[]
   draft?: boolean
   client?: DbClient
@@ -32,8 +32,8 @@ const getItemByCode = ({
   client = db,
 }: {
   survey: ArenaSurvey
-  categoryUuid: string
-  parentItemUuid?: string
+  categoryUuid: ArenaUuid
+  parentItemUuid?: ArenaUuid
   code: string
   draft?: boolean
   client?: DbClient
@@ -50,8 +50,8 @@ const getItemByUuid = ({
   client = db,
 }: {
   survey: ArenaSurvey
-  categoryUuid: string
-  itemUuid: string
+  categoryUuid: ArenaUuid
+  itemUuid: ArenaUuid
   draft?: boolean
   client?: DbClient
 }) => {
@@ -73,7 +73,7 @@ const getOrFetchItem = ({
 }: {
   survey: ArenaSurvey
   nodeDef: ArenaAnyNodeDef
-  itemUuid: string
+  itemUuid: ArenaUuid
 }) => {
   const itemInSurvey = Survey.getCategoryItemByUuid(itemUuid)(survey)
   if (itemInSurvey) {
@@ -95,8 +95,8 @@ const getItems = ({
   client = db,
 }: {
   survey: ArenaSurvey
-  categoryUuid: string
-  parentItemUuid?: string
+  categoryUuid: ArenaUuid
+  parentItemUuid?: ArenaUuid
   draft?: boolean
   client?: DbClient
 }) => {

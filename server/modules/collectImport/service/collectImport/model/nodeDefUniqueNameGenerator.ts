@@ -19,11 +19,7 @@ export const ensureStartsWithLetter = (name: string): string =>
   /^[a-z]/.test(name) ? name : `${namePrefixIfNotStartingWithLetter}${name}`
 
 export default class NodeDefUniqueNameGenerator {
-  names: string[]
-
-  constructor() {
-    this.names = []
-  }
+  names: string[] = []
 
   /**
    * Generates a valid node def name not used yet: when the name is already used or is a keyword, the parent name is

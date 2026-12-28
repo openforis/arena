@@ -1,11 +1,13 @@
 import './ProfilePicture.scss'
 
+import type { ArenaUuid } from '@openforis/arena-core'
+
 import ImageProgressive from './ImageProgressive'
 
 const defaultPictureSrc = '/img/user-profile-picture-default-32x32.png'
 
 type ProfilePictureProps = {
-  userUuid?: string
+  userUuid?: ArenaUuid
   forceUpdateKey?: number
   hasProfilePicture?: boolean
   thumbnail?: boolean

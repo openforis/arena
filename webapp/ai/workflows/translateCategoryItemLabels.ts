@@ -3,6 +3,8 @@
  * the server and translated with the calls of "AI: Translate labels": the chat batch of its Do it proposes them as one
  * change set.
  */
+import type { ArenaUuid } from '@openforis/arena-core'
+
 import {
   CATEGORY_ITEM_LABEL_TEXT_MAX,
   MISSING_LABELS_SERVER_PAGE_MAX,
@@ -27,13 +29,13 @@ import { translateRowsToLang, TRANSLATION_BATCH_SIZE } from './translateAllLabel
 // suggestion shows again with the rest. Raise it when the review dialog is virtualised.
 export const CATEGORY_LABELS_RUN_MAX_ITEMS = 1000
 
-export type CategoryLabelsCategory = { uuid: string; name: string }
+export type CategoryLabelsCategory = { uuid: ArenaUuid; name: string }
 
 // an item whose label is missing in the target language, with the label the translation is made from
 export type CategoryLabelRow = {
-  categoryUuid: string
+  categoryUuid: ArenaUuid
   categoryName: string
-  itemUuid: string
+  itemUuid: ArenaUuid
   // code path of the item ("2.14")
   ref: string
   levelName: string

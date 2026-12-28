@@ -1,10 +1,12 @@
+import type { ArenaUuid } from '@openforis/arena-core'
+
 import * as AuthGroup from '@core/auth/authGroup'
 import { canExportSurveyData } from '@core/auth/surveyExportAuthorizer'
 
 const surveyUuid = 'survey-1'
 const surveyInfo = { uuid: surveyUuid } as any
 
-const userWithGroup = (groupName: string, groupSurveyUuid: string = surveyUuid): any => ({
+const userWithGroup = (groupName: string, groupSurveyUuid: ArenaUuid = surveyUuid): any => ({
   authGroups: [{ name: groupName, surveyUuid: groupSurveyUuid }],
 })
 

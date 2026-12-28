@@ -1,3 +1,5 @@
+import type { ArenaUuid } from '@openforis/arena-core'
+
 import { buildKeyAad } from '@server/modules/ai/service/aiProviderPrefs'
 import * as AiProviderService from '@server/modules/ai/service/aiProviderService'
 import * as ProviderResolver from '@server/modules/ai/service/providerResolver'
@@ -18,8 +20,11 @@ const adminConfig = null
  * @param {string} plain - The key.
  * @returns {string} The stored ciphertext.
  */
-const sealedFor = (userUuid: string, provider: { id: string; type: string; baseUrl: string | null }, plain: string) =>
-  SecretBox.encrypt(plain, buildKeyAad({ userUuid, provider }))
+const sealedFor = (
+  userUuid: ArenaUuid,
+  provider: { id: string; type: string; baseUrl: string | null },
+  plain: string
+) => SecretBox.encrypt(plain, buildKeyAad({ userUuid, provider }))
 
 /**
  * Builds a stored account provider.
@@ -42,7 +47,7 @@ const storedProvider = (fields: Record<string, unknown>): any => ({
  * @param {string} uuid - User uuid.
  * @param {object[]} providers - Stored providers.
  */
-const userWith = (uuid: string, providers: any[]): any => ({
+const userWith = (uuid: ArenaUuid, providers: any[]): any => ({
   uuid,
   prefs: { ai: { accessLevel: 1, defaultProviderId: 'arena-default', providers } },
 })

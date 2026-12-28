@@ -1,4 +1,11 @@
-import type { ArenaAnyNodeDef, ArenaRecord, ArenaRecordNode, ArenaSurvey, ArenaValidation } from '@openforis/arena-core'
+import type {
+  ArenaAnyNodeDef,
+  ArenaRecord,
+  ArenaRecordNode,
+  ArenaSurvey,
+  ArenaUuid,
+  ArenaValidation,
+} from '@openforis/arena-core'
 
 import * as Node from '@core/record/node'
 import { findNodeEditRefusal } from '@core/record/nodeEditRefusal'
@@ -48,7 +55,7 @@ export const checkBatchEdit = ({
 }: {
   survey: ArenaSurvey
   record: ArenaRecord
-  recordUuid: string
+  recordUuid: ArenaUuid
   edit: NodesBatchRecordEdit
 }): BatchEditCheck => {
   const { index, nodeUuid, from } = edit
@@ -110,7 +117,7 @@ export const findUniquenessErrorKey = ({
   nodeUuid,
 }: {
   validation: ArenaValidation
-  nodeUuid: string
+  nodeUuid: ArenaUuid
 }): string | null => {
   if (!validation) return null
   const nodeValidation = Validation.getFieldValidations(validation)?.[nodeUuid]

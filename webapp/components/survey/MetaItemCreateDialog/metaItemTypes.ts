@@ -1,4 +1,4 @@
-import type { ArenaSurvey } from '@openforis/arena-core'
+import type { ArenaSurvey, ArenaUuid } from '@openforis/arena-core'
 
 import * as Chain from '@common/analysis/chain'
 import * as Category from '@core/survey/category'
@@ -15,7 +15,7 @@ export const metaItemTypes = {
 
 export type MetaItemType = (typeof metaItemTypes)[keyof typeof metaItemTypes]
 
-type MetaItem = { uuid?: string }
+type MetaItem = { uuid?: ArenaUuid }
 
 type MetaItemConfig = {
   createDialogTitle: string

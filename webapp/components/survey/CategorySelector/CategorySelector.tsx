@@ -2,7 +2,7 @@ import './CategorySelector.scss'
 
 import { useCallback, useEffect, useMemo, useState } from 'react'
 
-import type { ArenaValidation } from '@openforis/arena-core'
+import type { ArenaUuid, ArenaValidation } from '@openforis/arena-core'
 
 import * as A from '@core/arena'
 import * as StringUtils from '@core/stringUtils'
@@ -21,7 +21,7 @@ import { useI18n } from '@webapp/store/system'
 import { TestId } from '@webapp/utils/testId'
 
 type CategorySelectorProps = {
-  categoryUuid?: string
+  categoryUuid?: ArenaUuid
   validation?: ArenaValidation
   disabled?: boolean
   onChange?: (...args: any[]) => any

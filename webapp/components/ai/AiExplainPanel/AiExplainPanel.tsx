@@ -2,6 +2,8 @@ import './AiExplainPanel.scss'
 
 import { useCallback, useEffect, useRef } from 'react'
 
+import type { ArenaUuid } from '@openforis/arena-core'
+
 import { AiWorkflows, getAiErrorKey, getAiErrorMessage } from '@webapp/ai/workflows'
 import { AiFeatureDataLocationBadge } from '@webapp/components/ai/AiDataLocationBadge'
 import { AiEngineErrorActions } from '@webapp/components/ai/AiNotAvailable'
@@ -13,7 +15,7 @@ import { useI18n, useI18nT } from '@webapp/store/system'
 
 type AiExplainPanelProps = {
   expression: string
-  nodeDefUuid?: string
+  nodeDefUuid?: ArenaUuid
   onClose: (...args: any[]) => any
 }
 

@@ -1,3 +1,5 @@
+import type { ArenaUuid } from '@openforis/arena-core'
+
 import { AiLimits } from '@common/ai/limits'
 import { createToolContext } from '@test/unit/utils/assistantTestUtils'
 import {
@@ -19,7 +21,7 @@ import { runTool } from '@webapp/ai/tools/registry'
 import type { AiToolContext } from '@webapp/ai/tools/types'
 
 let survey: any
-let speciesUuid: string
+let speciesUuid: ArenaUuid
 
 beforeAll(async () => {
   survey = await buildCategoryLabelsSurvey()

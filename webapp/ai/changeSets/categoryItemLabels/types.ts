@@ -2,6 +2,8 @@
  * Category item label operations: one label of one item in one language. They take their own path
  * through preview, card, conflicts and Apply (one atomic server request), apart from node definition operations.
  */
+import type { ArenaUuid } from '@openforis/arena-core'
+
 import type { TranslationSource } from '../translationSource'
 
 export const CATEGORY_ITEM_LABEL_SET = 'categoryItemLabel.set'
@@ -9,8 +11,8 @@ export const CATEGORY_ITEM_LABEL_SET = 'categoryItemLabel.set'
 export type CategoryItemLabelSetOperation = {
   id: string
   type: typeof CATEGORY_ITEM_LABEL_SET
-  categoryUuid: string
-  itemUuid: string
+  categoryUuid: ArenaUuid
+  itemUuid: ArenaUuid
   // code path of the item ("2.14"), as listed to the model and shown on the card
   ref: string
   levelName: string
@@ -34,5 +36,5 @@ export const isCategoryItemLabelOperation = <T extends { type: string }>(
 /**
  * Returns the key of a label (two operations with the same key write the same label).
  */
-export const getCategoryItemLabelKey = ({ itemUuid, lang }: { itemUuid: string; lang: string }): string =>
+export const getCategoryItemLabelKey = ({ itemUuid, lang }: { itemUuid: ArenaUuid; lang: string }): string =>
   `${itemUuid.toLowerCase()}|${lang}`

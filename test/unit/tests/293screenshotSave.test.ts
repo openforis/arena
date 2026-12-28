@@ -1,4 +1,4 @@
-import type { ArenaRecord } from '@openforis/arena-core'
+import type { ArenaRecord, ArenaUuid } from '@openforis/arena-core'
 
 import {
   type NodeSaveEvent,
@@ -266,7 +266,7 @@ describe('Screenshot save (293)', () => {
     const rowNodes = { 'row-new': { uuid: 'row-new' }, 'row-photo': { uuid: 'row-photo' } }
     deps.buildChange = jest.fn(() => rowChange)
     deps.postNode = jest.fn(async ({ node }: { node: unknown }) => {
-      if ((node as { uuid: string }).uuid === 'row-new') {
+      if ((node as { uuid: ArenaUuid }).uuid === 'row-new') {
         socket.updated({ recordUuid, updatedNodes: rowNodes })
         socket.completed({ recordUuid })
       } else socket.saved('row-photo')

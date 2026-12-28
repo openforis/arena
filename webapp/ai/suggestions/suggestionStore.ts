@@ -3,6 +3,8 @@
  * key, applies the change and writes it back in one synchronous step; the `storage` event of the other tabs notifies
  * the subscribers. When the storage is blocked or full, the values live in memory for the session.
  */
+import type { ArenaUuid } from '@openforis/arena-core'
+
 import { logAiWarning } from '@webapp/ai/log/aiLog'
 import {
   createResilientStorage,
@@ -44,43 +46,43 @@ export type SuggestionStorageAccess = {
 
 export type SuggestionStore = {
   setKind: (p: {
-    userUuid: string
+    userUuid: ArenaUuid
     surveyId: number | null
     kind: SuggestionKind
     suggestions: AssistantSuggestion[]
   }) => void
-  add: (p: { userUuid: string; suggestion: AssistantSuggestion }) => void
-  removeTargets: (p: { userUuid: string; surveyId: number | null; id: string; targetKeys: string[] }) => void
-  remove: (p: { userUuid: string; surveyId: number | null; id: string }) => void
-  dismiss: (p: { userUuid: string; surveyId: number | null; id: string }) => void
+  add: (p: { userUuid: ArenaUuid; suggestion: AssistantSuggestion }) => void
+  removeTargets: (p: { userUuid: ArenaUuid; surveyId: number | null; id: string; targetKeys: string[] }) => void
+  remove: (p: { userUuid: ArenaUuid; surveyId: number | null; id: string }) => void
+  dismiss: (p: { userUuid: ArenaUuid; surveyId: number | null; id: string }) => void
   startProgress: (p: {
-    userUuid: string
+    userUuid: ArenaUuid
     surveyId: number | null
     id: string
     conversationId: string
     // the targets sent to the model; the visible ones outside it (merged meanwhile) stay pending
     targetKeys?: string[]
   }) => void
-  onConversationSettled: (p: { userUuid: string; conversationId: string; outcome: SettleOutcome }) => void
-  getPending: (p: { userUuid: string; surveyId: number | null }) => AssistantSuggestion[] // raw, for resolvers
+  onConversationSettled: (p: { userUuid: ArenaUuid; conversationId: string; outcome: SettleOutcome }) => void
+  getPending: (p: { userUuid: ArenaUuid; surveyId: number | null }) => AssistantSuggestion[] // raw, for resolvers
   // every suggestion the state holds something of (pending, dismissed or in progress), so resolvers also reach the
   // dismissed targets of a suggestion that is no longer pending
-  getTracked: (p: { userUuid: string; surveyId: number | null }) => TrackedSuggestion[]
+  getTracked: (p: { userUuid: ArenaUuid; surveyId: number | null }) => TrackedSuggestion[]
   getVisible: (p: {
-    userUuid: string
+    userUuid: ArenaUuid
     surveyId: number | null
     cycle: string | null
     availableAreas: AssistantArea[]
     enabled: boolean
   }) => AssistantSuggestion[] // only visible targets; includes Help
-  isModuleSeen: (p: { userUuid: string; module: string }) => boolean
-  markModuleSeen: (p: { userUuid: string; module: string }) => void
+  isModuleSeen: (p: { userUuid: ArenaUuid; module: string }) => boolean
+  markModuleSeen: (p: { userUuid: ArenaUuid; module: string }) => void
   subscribe: (listener: () => void) => () => void
-  clearUser: (userUuid: string) => void
+  clearUser: (userUuid: ArenaUuid) => void
   // forgets the survey's suggestions of every user of this browser (the survey was deleted)
   removeSurvey: (surveyId: number) => void
   // conversations accepting a suggestion (reconciled at mount: a reload during a turn)
-  getInProgressConversationIds: (userUuid: string) => string[]
+  getInProgressConversationIds: (userUuid: ArenaUuid) => string[]
 }
 
 const KEY_PREFIX = 'arena.ai.suggestions.'
@@ -88,7 +90,7 @@ const KEY_PREFIX = 'arena.ai.suggestions.'
 /**
  * Returns the localStorage key of a user's suggestions.
  */
-export const getSuggestionsKey = (userUuid: string): string => `${KEY_PREFIX}${userUuid}`
+export const getSuggestionsKey = (userUuid: ArenaUuid): string => `${KEY_PREFIX}${userUuid}`
 
 /**
  * Returns true when a storage event may concern suggestions (null: the whole storage was cleared).
@@ -158,7 +160,7 @@ export const createSuggestionStore = ({
   /**
    * Reads the state of a user.
    */
-  const read = (userUuid: string): SuggestionUserState => parse(storage.read(getSuggestionsKey(userUuid)))
+  const read = (userUuid: ArenaUuid): SuggestionUserState => parse(storage.read(getSuggestionsKey(userUuid)))
 
   /**
    * Re-reads, changes and writes the state of a user; notifies only when it changed. The state is kept within its
@@ -167,7 +169,7 @@ export const createSuggestionStore = ({
    * @param {string|null} [keepBucket] - The bucket being changed: it is never dropped to stay within the bounds.
    */
   const update = (
-    userUuid: string,
+    userUuid: ArenaUuid,
     change: (state: SuggestionUserState) => SuggestionUserState,
     keepBucket: string | null = null
   ): void => {

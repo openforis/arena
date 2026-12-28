@@ -1,11 +1,11 @@
 import axios from 'axios'
 
-import { ArenaUserGroup } from '@openforis/arena-core'
+import { ArenaUserGroup, ArenaUuid } from '@openforis/arena-core'
 
 type UserGroupMember = Record<string, unknown>
 
 const getUserGroupsApiPath = (surveyId: string): string => `/api/survey/${surveyId}/user-groups`
-const getUserGroupApiPath = ({ surveyId, groupUuid }: { surveyId: string; groupUuid: string }): string =>
+const getUserGroupApiPath = ({ surveyId, groupUuid }: { surveyId: string; groupUuid: ArenaUuid }): string =>
   `${getUserGroupsApiPath(surveyId)}/${groupUuid}`
 
 // READ
@@ -21,7 +21,7 @@ export const fetchUserGroup = async ({
   groupUuid,
 }: {
   surveyId: string
-  groupUuid: string
+  groupUuid: ArenaUuid
 }): Promise<ArenaUserGroup> => {
   const { data: userGroup } = await axios.get(getUserGroupApiPath({ surveyId, groupUuid }))
   return userGroup
@@ -32,7 +32,7 @@ export const fetchUserGroupMembers = async ({
   groupUuid,
 }: {
   surveyId: string
-  groupUuid: string
+  groupUuid: ArenaUuid
 }): Promise<UserGroupMember[]> => {
   const {
     data: { list },
@@ -59,7 +59,7 @@ export const updateUserGroup = async ({
   props,
 }: {
   surveyId: string
-  groupUuid: string
+  groupUuid: ArenaUuid
   props: Record<string, unknown>
 }): Promise<ArenaUserGroup> => {
   const { data: userGroup } = await axios.put(getUserGroupApiPath({ surveyId, groupUuid }), { props })
@@ -72,7 +72,7 @@ export const deleteUserGroup = async ({
   groupUuid,
 }: {
   surveyId: string
-  groupUuid: string
+  groupUuid: ArenaUuid
 }): Promise<ArenaUserGroup> => {
   const { data: userGroup } = await axios.delete(getUserGroupApiPath({ surveyId, groupUuid }))
   return userGroup
@@ -85,8 +85,8 @@ export const addUserGroupMember = async ({
   userUuid,
 }: {
   surveyId: string
-  groupUuid: string
-  userUuid: string
+  groupUuid: ArenaUuid
+  userUuid: ArenaUuid
 }): Promise<void> => {
   await axios.post(`${getUserGroupApiPath({ surveyId, groupUuid })}/members`, { userUuid })
 }
@@ -97,8 +97,8 @@ export const removeUserGroupMember = async ({
   userUuid,
 }: {
   surveyId: string
-  groupUuid: string
-  userUuid: string
+  groupUuid: ArenaUuid
+  userUuid: ArenaUuid
 }): Promise<void> => {
   await axios.delete(`${getUserGroupApiPath({ surveyId, groupUuid })}/members/${userUuid}`)
 }

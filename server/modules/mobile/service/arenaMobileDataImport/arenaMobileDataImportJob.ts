@@ -1,4 +1,4 @@
-import { Surveys, SystemError } from '@openforis/arena-core'
+import { ArenaUuid, Surveys, SystemError } from '@openforis/arena-core'
 
 import * as Survey from '@core/survey/survey'
 import Job, { type JobParams } from '@server/job/job'
@@ -71,7 +71,7 @@ export default class ArenaMobileDataImportJob extends Job<ArenaMobileDataImportJ
     const recordsImportJob = this.innerJobs.find(
       (job) => job instanceof RecordsImportJob
     ) as unknown as RecordsImportJob
-    const updatedRecordsUuids: Set<string> = recordsImportJob?.updatedRecordsUuids ?? new Set()
+    const updatedRecordsUuids: Set<ArenaUuid> = recordsImportJob?.updatedRecordsUuids ?? new Set()
 
     // reload the updated records in the records update thread (one for all surveys and cycles)
     const thread = RecordsUpdateThreadService.getThread()

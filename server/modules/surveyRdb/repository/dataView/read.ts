@@ -5,6 +5,7 @@ import {
   type ArenaRecord,
   type ArenaRecordNode,
   type ArenaSurvey,
+  ArenaUuid,
   Objects,
 } from '@openforis/arena-core'
 
@@ -12,6 +13,7 @@ import { TableDataNodeDefColUtils } from '@common/model/db/tables/dataNodeDef/co
 import * as A from '@core/arena'
 import { quote } from '@core/stringUtils'
 import type { DbClient } from '@server/db/db'
+import * as NodeRepository from '@server/modules/record/repository/nodeRepository'
 import type { UserGroupAccessFilters } from '@server/modules/surveyRdb/repository/dataView/userGroupAccessCondition'
 import {
   ColumnNodeDef,
@@ -275,7 +277,7 @@ const _prepareRecordsWhereConditions = ({
   cycle: string
   query: Query.QueryItem
   recordSteps: string[]
-  recordOwnerUuid: string
+  recordOwnerUuid: ArenaUuid
   userGroupAccessFilters: UserGroupAccessFilters
 }) => {
   if (!A.isNil(cycle)) {
@@ -411,7 +413,7 @@ export type ViewDataQueryParams = {
   includeFileAttributeDefs?: boolean
   includeDateCreated?: boolean
   recordSteps?: string[] | null
-  recordOwnerUuid?: string | null
+  recordOwnerUuid?: ArenaUuid | null
   userGroupAccessFilters?: UserGroupAccessFilters | null
   offset?: number | null
   limit?: number | null
@@ -565,7 +567,7 @@ export const countDataTableRows = async (
     cycle: string
     tableName: string
     filter?: Query.QueryItem['filter'] | null
-    recordOwnerUuid?: string
+    recordOwnerUuid?: ArenaUuid
     survey?: ArenaSurvey
     userGroupAccessFilters?: UserGroupAccessFilters
   },
@@ -686,7 +688,7 @@ export const fetchRecordsCountByRootNodesValue = (
     cycle: string
     nodeDefs: ArenaAnyNodeDef[]
     nodes: ArenaRecordNode[]
-    recordUuidsExcluded?: string[]
+    recordUuidsExcluded?: ArenaUuid[]
   },
   client: DbClient = db
 ) => {
@@ -748,7 +750,7 @@ export const fetchRecordsCountByRootNodesValue = (
       ON ${filterColumns.map((keyCol) => `cr."${keyCol}" = ${rootTableAlias}."${keyCol}"`).join(' AND ')}
     JOIN ${schema}.node n
       ON n.record_uuid = r.record_uuid
-      AND n.node_def_uuid IN (${nodeDefs.map((nodeDefKey) => quote(NodeDef.getUuid(nodeDefKey))).join(', ')})
+      AND ${NodeRepository.getNodeDefIdInUuidsCondition({ schema, uuidsParam: nodeDefs.map((nodeDefKey) => quote(NodeDef.getUuid(nodeDefKey))).join(', ') })}
     WHERE
       ${rootTableAlias}.${TableDataNodeDef.columnSet.recordCycle} = $/cycle/
       AND ${filterCondition}

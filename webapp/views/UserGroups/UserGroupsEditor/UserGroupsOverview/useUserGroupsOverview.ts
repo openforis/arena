@@ -1,7 +1,7 @@
 import { useCallback, useEffect, useState } from 'react'
 import axios from 'axios'
 
-import { ArenaUserGroup } from '@openforis/arena-core'
+import { ArenaUserGroup, ArenaUuid } from '@openforis/arena-core'
 
 import * as UserGroup from '@core/user/userGroup/userGroup'
 import * as API from '@webapp/service/api'
@@ -18,15 +18,15 @@ interface SurveyUsersResponse {
 interface FetchedData {
   groups: ArenaUserGroup[]
   users: SurveyUserType[]
-  groupUuidByUserUuid: Record<string, string>
+  groupUuidByUserUuid: Record<ArenaUuid, ArenaUuid>
 }
 
 interface UseUserGroupsOverviewResult {
   groups: ArenaUserGroup[]
   users: SurveyUserType[]
-  groupUuidByUserUuid: Record<string, string>
-  onChangeUserGroup: (userUuid: string, groupUuidNew: string | null) => Promise<void>
-  pendingUserUuids: ReadonlySet<string>
+  groupUuidByUserUuid: Record<ArenaUuid, ArenaUuid>
+  onChangeUserGroup: (userUuid: ArenaUuid, groupUuidNew: ArenaUuid | null) => Promise<void>
+  pendingUserUuids: ReadonlySet<ArenaUuid>
 }
 
 /**
@@ -47,10 +47,10 @@ export const useUserGroupsOverview = (): UseUserGroupsOverviewResult => {
 
   const [groups, setGroups] = useState<ArenaUserGroup[]>([])
   const [users, setUsers] = useState<SurveyUserType[]>([])
-  const [groupUuidByUserUuid, setGroupUuidByUserUuid] = useState<Record<string, string>>({})
+  const [groupUuidByUserUuid, setGroupUuidByUserUuid] = useState<Record<ArenaUuid, ArenaUuid>>({})
   // Users with a group change currently in flight; used to keep their cards from being dragged
   // again until the pending request settles, so overlapping requests for the same user can't race.
-  const [pendingUserUuids, setPendingUserUuids] = useState<Set<string>>(new Set())
+  const [pendingUserUuids, setPendingUserUuids] = useState<Set<ArenaUuid>>(new Set())
 
   // Pure data fetcher: never sets state itself, so it's safe to call from the reactive effect below
   // via a staleness-guarded `.then()`, following the useUserGroupMembersEditor.ts precedent.
@@ -60,12 +60,14 @@ export const useUserGroupsOverview = (): UseUserGroupsOverviewResult => {
       axios.get<SurveyUsersResponse>(`/api/survey/${surveyId}/users`),
     ])
     const membersByGroup = await Promise.all(
-      groupsList.map((group) => API.fetchUserGroupMembers({ surveyId, groupUuid: UserGroup.getUuid(group) as string }))
+      groupsList.map((group) =>
+        API.fetchUserGroupMembers({ surveyId, groupUuid: UserGroup.getUuid(group) as ArenaUuid })
+      )
     )
     const map: Record<string, string> = {}
     groupsList.forEach((group, index) => {
       membersByGroup[index].forEach((member: Record<string, unknown>) => {
-        map[member.uuid as string] = UserGroup.getUuid(group) as string
+        map[member.uuid as ArenaUuid] = UserGroup.getUuid(group) as ArenaUuid
       })
     })
     return { groups: groupsList, users: usersRes.list, groupUuidByUserUuid: map }
@@ -94,7 +96,7 @@ export const useUserGroupsOverview = (): UseUserGroupsOverviewResult => {
 
   // Applies (or reverts) a userUuid -> groupUuid mapping change without touching any other entry;
   // shared by the optimistic update below and its error rollback.
-  const applyGroupUuidChange = useCallback((userUuid: string, groupUuid: string | null) => {
+  const applyGroupUuidChange = useCallback((userUuid: ArenaUuid, groupUuid: ArenaUuid | null) => {
     setGroupUuidByUserUuid((prev) => {
       const next = { ...prev }
       if (groupUuid) {
@@ -106,7 +108,7 @@ export const useUserGroupsOverview = (): UseUserGroupsOverviewResult => {
     })
   }, [])
 
-  const setUserPending = useCallback((userUuid: string, pending: boolean) => {
+  const setUserPending = useCallback((userUuid: ArenaUuid, pending: boolean) => {
     setPendingUserUuids((prev) => {
       const next = new Set(prev)
       if (pending) {
@@ -130,7 +132,7 @@ export const useUserGroupsOverview = (): UseUserGroupsOverviewResult => {
   // would race its remove/add requests against this one and could leave the two calls' optimistic
   // updates/rollbacks stomping on each other.
   const onChangeUserGroup = useCallback(
-    async (userUuid: string, groupUuidNew: string | null): Promise<void> => {
+    async (userUuid: ArenaUuid, groupUuidNew: ArenaUuid | null): Promise<void> => {
       const groupUuidOld = groupUuidByUserUuid[userUuid] ?? null
       if (groupUuidOld === groupUuidNew) return
 

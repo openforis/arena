@@ -11,6 +11,7 @@ import { ExtraPropDef, ExtraPropDefItem, ExtraPropDefItems } from './extraPropDe
 export const keys = {
   // not stored in db
   taxaCount: 'taxaCount',
+  hasItemImages: 'hasItemImages', // populated only in the taxonomies list
 }
 
 export const keysProps = {
@@ -61,6 +62,8 @@ export const getExtraPropsDefsArray = (taxonomy: ArenaTaxonomy): ExtraPropDefIte
   ExtraPropDef.extraDefsToArray(getExtraPropsDefs(taxonomy))
 
 export const getTaxaCount = (taxonomy: ArenaTaxonomy): number | undefined => A.prop(keys.taxaCount)(taxonomy)
+
+export const hasItemImages = (taxonomy: ArenaTaxonomy): boolean => A.propOr(false, keys.hasItemImages)(taxonomy)
 
 export const isBigTaxonomy = (taxonomy: ArenaTaxonomy): boolean => getTaxaCount(taxonomy) > maxTaxaInIndex
 

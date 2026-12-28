@@ -1,4 +1,4 @@
-import { parse } from '@fast-csv/parse'
+import { parse } from 'fast-csv'
 import type { Readable } from 'node:stream'
 
 import { SystemError } from '@openforis/arena-core'
@@ -30,7 +30,12 @@ const _extractValidHeaders = (row: unknown[]): string[] => {
     }
   }
   if (!nonEmptyHeaderFound) {
-    throw new SystemError('appErrors:csv.emptyHeadersFound')
+    throw new SystemError('appErrors:csv.emptyHeaders')
+  }
+  // a repeated header would silently overwrite the values of the previous column with the same name
+  const duplicateHeaders = headers.filter((header, index) => headers.indexOf(header) !== index)
+  if (duplicateHeaders.length > 0) {
+    throw new SystemError('appErrors:csv.duplicateHeaders', { headers: [...new Set(duplicateHeaders)].join(', ') })
   }
   return headers
 }
@@ -150,28 +155,6 @@ export const createReaderFromFile = ({
   onTotalChange = null,
 }: ReaderParams & { filePath: string }): FlatDataReader =>
   createReaderFromStream({ stream: FileUtils.createReadStream(filePath), fileFormat, onHeaders, onRow, onTotalChange })
-
-export const readHeadersFromStream = async ({
-  stream,
-  fileFormat = FileFormats.csv,
-}: {
-  stream: Readable
-  fileFormat?: string
-}): Promise<string[]> => {
-  let result: string[] = []
-
-  const reader = createReaderFromStream({
-    stream,
-    fileFormat,
-    onHeaders: (headers) => {
-      reader.cancel()
-      result = headers
-    },
-  })
-  await reader.start()
-
-  return result
-}
 
 export const calculateTotalRowsFromFile = async ({
   filePath,

@@ -1,3 +1,5 @@
+import type { ArenaUuid } from '@openforis/arena-core'
+
 import * as Category from '@core/survey/category'
 import * as NodeDef from '@core/survey/nodeDef'
 import * as Survey from '@core/survey/survey'
@@ -42,7 +44,7 @@ export const categoryUuidOf = (survey: any, name: string): string =>
   Category.getUuid(Survey.getCategoryByName(name)(survey))
 
 type CategoryLabelParams = {
-  categoryUuid: string
+  categoryUuid: ArenaUuid
   ref: string
   lang?: string
   text?: string
@@ -138,7 +140,7 @@ export const createRecordingApplierDeps = (start: any) => {
 }
 
 export type FakeCategoryItem = {
-  uuid: string
+  uuid: ArenaUuid
   levelIndex: number
   levelName: string
   codePath: string[]
@@ -200,7 +202,7 @@ export const createFakeMissingLabelsServer = ({
     }
   }
 
-  const fill = (itemUuid: string, lang: string, text: string): void => {
+  const fill = (itemUuid: ArenaUuid, lang: string, text: string): void => {
     for (const items of Object.values(itemsByCategory)) {
       for (const item of items) {
         if (item.uuid === itemUuid) item.labels = { ...item.labels, [lang]: text }

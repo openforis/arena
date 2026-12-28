@@ -1,3 +1,5 @@
+import type { ArenaUuid } from '@openforis/arena-core'
+
 import type { ChangeSet } from '@webapp/ai/changeSets/types'
 
 export const RECORD_ATTRIBUTE_UPDATE = 'record.attributeUpdate'
@@ -21,18 +23,18 @@ export type RecordEditPreview = {
 export type RecordAttributeUpdateOperation = {
   id: string
   type: typeof RECORD_ATTRIBUTE_UPDATE
-  recordUuid: string
+  recordUuid: ArenaUuid
   // the survey cycle of the proposal: Apply sends this one, not whichever cycle is current by then
   cycle?: string
-  nodeUuid: string
-  nodeDefUuid: string
+  nodeUuid: ArenaUuid
+  nodeDefUuid: ArenaUuid
   recordKeys: string
   path: string
   from: any
   to: any
   preview: RecordEditPreview
   // the record editor page (parent entity) of the node, for the link of the card
-  page: { nodeUuid: string; nodeDefUuid: string }
+  page: { nodeUuid: ArenaUuid; nodeDefUuid: ArenaUuid }
   // formatted values, computed with the record at proposal time
   display: { from: string | null; to: string | null }
 }

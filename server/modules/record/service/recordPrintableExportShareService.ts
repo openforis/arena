@@ -1,5 +1,7 @@
 import { randomBytes } from 'node:crypto'
 
+import type { ArenaUuid } from '@openforis/arena-core'
+
 import * as SurveyFile from '@core/survey/surveyFile'
 import SystemError from '@core/systemError'
 import { db } from '@server/db/db'
@@ -25,24 +27,28 @@ type SurveyFileServiceLike = {
   deleteFilesAndContentByUuids: (
     params: {
       surveyId: number
-      fileUuids: string[]
+      fileUuids: ArenaUuid[]
       fallbackFileSummaries?: SurveyFileSummary[]
     },
     client?: DbClient
   ) => Promise<unknown>
   fetchFileContentAsBuffer: (params: { surveyId: number; fileSummary: SurveyFileSummary }) => Promise<Buffer | null>
-  fetchFileSummaryByUuid: (surveyId: number, fileUuid: string, client?: DbClient) => Promise<SurveyFileSummary | null>
+  fetchFileSummaryByUuid: (
+    surveyId: number,
+    fileUuid: ArenaUuid,
+    client?: DbClient
+  ) => Promise<SurveyFileSummary | null>
   fetchFilesStatistics?: (params: { surveyId: number }) => Promise<{ availableSpace: number }>
   insertFile: (surveyId: number, file: SurveyFileSummary, client?: DbClient) => Promise<SurveyFileSummary>
 }
 
 type ShareRepositoryLike = {
   deleteByRecordUuid: (
-    params: { surveyId: number; recordUuid: string },
+    params: { surveyId: number; recordUuid: ArenaUuid },
     client?: DbClient
   ) => Promise<DeletedShareFileRow[]>
   deleteByRecordUuids: (
-    params: { surveyId: number; recordUuids: string[] },
+    params: { surveyId: number; recordUuids: ArenaUuid[] },
     client?: DbClient
   ) => Promise<DeletedShareFileRow[]>
   fetchByAccessToken: (
@@ -50,29 +56,29 @@ type ShareRepositoryLike = {
     client?: DbClient
   ) => Promise<RecordPrintableExportShareRow | null>
   fetchBySurveyRecordEntityNode: (
-    params: { surveyId: number; recordUuid: string; entityNodeUuid: string },
+    params: { surveyId: number; recordUuid: ArenaUuid; entityNodeUuid: ArenaUuid },
     client?: DbClient
   ) => Promise<RecordPrintableExportShareRow | null>
   fetchBySurveyRecordEntityNodeForUpdate: (
-    params: { surveyId: number; recordUuid: string; entityNodeUuid: string },
+    params: { surveyId: number; recordUuid: ArenaUuid; entityNodeUuid: ArenaUuid },
     client?: DbClient
   ) => Promise<RecordPrintableExportShareRow | null>
-  incrementDownloadCount: (params: { uuid: string }, client?: DbClient) => Promise<unknown>
+  incrementDownloadCount: (params: { uuid: ArenaUuid }, client?: DbClient) => Promise<unknown>
   insert: (
     row: {
       surveyId: number
-      recordUuid: string
-      entityDefUuid: string
-      entityNodeUuid: string
+      recordUuid: ArenaUuid
+      entityDefUuid: ArenaUuid
+      entityNodeUuid: ArenaUuid
       accessToken: string
-      fileUuid: string
+      fileUuid: ArenaUuid
       contentType: string
       expiresAt: Date
     },
     client?: DbClient
   ) => Promise<RecordPrintableExportShareRow>
   updateOnReexport: (
-    params: { uuid: string; fileUuid: string; expiresAt: Date; dateModified: Date },
+    params: { uuid: ArenaUuid; fileUuid: ArenaUuid; expiresAt: Date; dateModified: Date },
     client?: DbClient
   ) => Promise<RecordPrintableExportShareRow>
 }
@@ -89,9 +95,9 @@ type ShareServiceDependencies = {
 
 type PersistShareParams = {
   surveyId: number
-  recordUuid: string
-  entityDefUuid: string
-  entityNodeUuid: string
+  recordUuid: ArenaUuid
+  entityDefUuid: ArenaUuid
+  entityNodeUuid: ArenaUuid
   pdfBuffer: Buffer
   requestedAccessToken?: string | null
 }
@@ -101,8 +107,8 @@ const createPdfFile = ({
   entityNodeUuid,
   pdfBuffer,
 }: {
-  recordUuid: string
-  entityNodeUuid: string
+  recordUuid: ArenaUuid
+  entityNodeUuid: ArenaUuid
   pdfBuffer: Buffer
 }): SurveyFileSummary =>
   SurveyFile.createFile({
@@ -263,9 +269,9 @@ export const createRecordPrintableExportShareService = ({
     accessToken: requestedAccessToken,
   }: {
     surveyId: number
-    recordUuid: string
-    entityDefUuid: string
-    entityNodeUuid: string
+    recordUuid: ArenaUuid
+    entityDefUuid: ArenaUuid
+    entityNodeUuid: ArenaUuid
     pdfBuffer: Buffer
     accessToken?: string | null
   }) => {
@@ -321,7 +327,7 @@ export const createRecordPrintableExportShareService = ({
   }
 
   const deleteByRecordUuid = async (
-    { surveyId, recordUuid }: { surveyId: number; recordUuid: string },
+    { surveyId, recordUuid }: { surveyId: number; recordUuid: ArenaUuid },
     client?: DbClient
   ): Promise<void> => {
     const deleted = await shareRepository.deleteByRecordUuid({ surveyId, recordUuid }, client)
@@ -332,7 +338,7 @@ export const createRecordPrintableExportShareService = ({
   }
 
   const deleteByRecordUuids = async (
-    { surveyId, recordUuids }: { surveyId: number; recordUuids: string[] },
+    { surveyId, recordUuids }: { surveyId: number; recordUuids: ArenaUuid[] },
     client?: DbClient
   ): Promise<void> => {
     if (!recordUuids?.length) {
@@ -345,7 +351,7 @@ export const createRecordPrintableExportShareService = ({
     }
   }
 
-  const incrementDownloadCount = async ({ uuid }: { uuid: string }, client?: DbClient) =>
+  const incrementDownloadCount = async ({ uuid }: { uuid: ArenaUuid }, client?: DbClient) =>
     shareRepository.incrementDownloadCount({ uuid }, client)
 
   return {

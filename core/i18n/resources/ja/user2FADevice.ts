@@ -20,8 +20,11 @@ export default {
 $t(user2FADevice:backupCodesRegenerated.message)`,
   },
   deletion: {
+    code: '認証コードまたはバックアップコード',
+    codeInfo: '2要素認証が有効な間、デバイスを削除するために必要です',
     confirm: 'デバイス「{{deviceName}}」を削除しますか？',
     error: 'デバイスの削除中にエラーが発生しました：{{message}}',
+    invalidCode: '無効なコードです',
     successful: 'デバイスを削除しました',
   },
   deviceName: 'デバイス名',

@@ -1,5 +1,7 @@
 import { useState } from 'react'
 
+import type { ArenaUuid } from '@openforis/arena-core'
+
 import * as User from '@core/user/user'
 import { SUGGESTION_DEFINITIONS } from '@webapp/ai/suggestions/registry'
 import { buildSuggestionRequest, dismissSuggestion } from '@webapp/ai/suggestions/suggestionActions'
@@ -105,7 +107,7 @@ export const AssistantSuggestions = ({
   const survey = useSurvey()
   const user = useUser()
   const [openId, setOpenId] = useState<string | null>(null)
-  const userUuid: string | null = user ? User.getUuid(user) : null
+  const userUuid: ArenaUuid | null = user ? User.getUuid(user) : null
   const surveyId: number | null = useSurveyId() ?? null
   const cycle: string | null = useSurveyCycleKey() ?? null
   if (!userUuid) return null

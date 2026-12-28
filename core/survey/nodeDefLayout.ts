@@ -2,6 +2,7 @@ import type {
   ArenaNodeDefEntity,
   ArenaNodeDefEntityChildPosition,
   ArenaNodeDefEntityLayoutChildItem,
+  ArenaUuid,
 } from '@openforis/arena-core'
 import { ArenaAnyNodeDef, NodeDefs } from '@openforis/arena-core'
 
@@ -75,7 +76,7 @@ export const columnWidthMaxPx = 500
 
 // ====== CREATE
 
-export const newLayout = (cycle: string, renderAs: string, pageUuid: string | null = null): Layout =>
+export const newLayout = (cycle: string, renderAs: string, pageUuid: ArenaUuid | null = null): Layout =>
   A.pipe(
     A.assocPath([cycle, keys.renderType], renderAs),
     A.when(A.always(pageUuid), A.assocPath([cycle, keys.pageUuid], pageUuid))
@@ -142,7 +143,7 @@ export const getLayoutChildrenSorted = (cycle: string) => (nodeDef: ArenaAnyNode
 }
 
 export const getLayoutChildrenCompressed =
-  ({ cycle, hiddenDefsByUuid = {} }: { cycle: string; hiddenDefsByUuid?: Record<string, unknown> }) =>
+  ({ cycle, hiddenDefsByUuid = {} }: { cycle: string; hiddenDefsByUuid?: Record<ArenaUuid, unknown> }) =>
   (nodeDef: ArenaAnyNodeDef): ArenaNodeDefEntityChildPosition[] => {
     const layoutChildren = getLayoutChildrenSorted(cycle)(nodeDef)
     let itemPrev = { x: 0, y: 0, w: 0, h: 0, xOriginal: 0, yOriginal: 0 }
@@ -181,7 +182,7 @@ export const getLayoutChildrenCompressed =
   }
 
 export const getLayoutChild =
-  ({ cycle, childDefUuid }: { cycle: string; childDefUuid: string }) =>
+  ({ cycle, childDefUuid }: { cycle: string; childDefUuid: ArenaUuid }) =>
   (nodeDef: ArenaAnyNodeDef): ArenaNodeDefEntityChildPosition | undefined =>
     getLayoutChildrenItems(cycle)(nodeDef).find((l) => l.i === childDefUuid)
 
@@ -207,7 +208,7 @@ export const isIncludedInPreviousCycleLink: CyclePredicate = (cycle) => NodeDefs
  */
 export const getLayoutChildrenUuids =
   (cycle: string) =>
-  (nodeDef: ArenaAnyNodeDef): string[] => {
+  (nodeDef: ArenaAnyNodeDef): ArenaUuid[] => {
     const nodeDefRenderType = getRenderType(cycle)(nodeDef)
     if (nodeDefRenderType === renderType.table) return getLayoutChildren(cycle)(nodeDef) as string[]
 
@@ -224,7 +225,7 @@ export const getColumnsNo =
 
 export const getPageUuid =
   (cycle: string) =>
-  (nodeDef: ArenaAnyNodeDef): string | undefined =>
+  (nodeDef: ArenaAnyNodeDef): ArenaUuid | undefined =>
     NodeDefs.getPageUuid(cycle)(asEntity(nodeDef))
 
 export const hasPage =
@@ -245,7 +246,6 @@ export const isRenderTable: CyclePredicate = (cycle) => (nodeDef) =>
   NodeDefs.isLayoutRenderTypeTable(cycle)(asEntity(nodeDef))
 export const isRenderForm: CyclePredicate = (cycle) => (nodeDef) =>
   NodeDefs.isLayoutRenderTypeForm(cycle)(asEntity(nodeDef))
-export const isRenderDropdown = (cycle: string) => isRenderType(cycle, renderType.dropdown)
 export const isRenderCheckbox = (cycle: string) => isRenderType(cycle, renderType.checkbox)
 
 const isDisplayIn =
@@ -254,10 +254,6 @@ const isDisplayIn =
     getDisplayIn(cycle)(nodeDef) === value
 export const isDisplayInParentPage = (cycle: string) => isDisplayIn(cycle, displayIn.parentPage)
 export const isDisplayInOwnPage = (cycle: string) => isDisplayIn(cycle, displayIn.ownPage)
-export const isRenderFromInOwnPage =
-  (cycle: string) =>
-  (nodeDef: ArenaAnyNodeDef): boolean =>
-    isRenderForm(cycle)(nodeDef) && isDisplayInOwnPage(cycle)(nodeDef)
 
 export const getColumnWidth =
   (cycle: string) =>
@@ -325,7 +321,8 @@ export const assocLayoutChildren = (cycle: string, layoutChildren: ArenaNodeDefE
 
 export const dissocLayoutChildren = (cycle: string) => dissocLayoutProp(cycle, keys.layoutChildren)
 
-export const assocPageUuid = (cycle: string, pageUuid: string | null) => assocLayoutProp(cycle, keys.pageUuid, pageUuid)
+export const assocPageUuid = (cycle: string, pageUuid: ArenaUuid | null) =>
+  assocLayoutProp(cycle, keys.pageUuid, pageUuid)
 
 export const assocColumnWidth = (cycle: string, columnWidth: string) =>
   assocLayoutProp(cycle, keys.columnWidth, columnWidth)

@@ -1,6 +1,6 @@
 import { z } from 'zod'
 
-import { Authorizer } from '@openforis/arena-core'
+import { ArenaUuid, Authorizer } from '@openforis/arena-core'
 
 import { parseMapSearchQuery } from '@core/geo/coordinateQuery'
 import * as NodeDef from '@core/survey/nodeDef'
@@ -29,7 +29,7 @@ export const proposeMapLayerInputSchema = z.object({
 export type ProposeMapLayerInput = z.infer<typeof proposeMapLayerInputSchema>
 
 export type ProposedMapLayer = {
-  attributeUuid: string | null
+  attributeUuid: ArenaUuid | null
   attribute: string | null
   search: string | null
   explanation: string

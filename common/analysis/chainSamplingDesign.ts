@@ -1,21 +1,21 @@
-import { Objects } from '@openforis/arena-core'
+import { ArenaUuid, Objects } from '@openforis/arena-core'
 
 import * as A from '@core/arena'
 
 export interface SamplingDesign {
   areaWeightingMethod?: boolean
-  baseUnitNodeDefUuid?: string
-  clusteringNodeDefUuid?: string
-  phase1CategoryUuid?: string
+  baseUnitNodeDefUuid?: ArenaUuid
+  clusteringNodeDefUuid?: ArenaUuid
+  phase1CategoryUuid?: ArenaUuid
   phase1JoinAttribute?: string
   phase2AsSamplingPointData?: boolean
   phase2JoinAttribute?: string
-  phase2JoinEntityUuid?: string
-  postStratificationAttributeDefUuid?: string
-  reportingDataCategoryUuid?: string
-  reportingDataAttributeDefsByLevelUuid?: Record<string, string>
+  phase2JoinEntityUuid?: ArenaUuid
+  postStratificationAttributeDefUuid?: ArenaUuid
+  reportingDataCategoryUuid?: ArenaUuid
+  reportingDataAttributeDefsByLevelUuid?: Record<ArenaUuid, string>
   samplingStrategy?: string
-  stratumNodeDefUuid?: string
+  stratumNodeDefUuid?: ArenaUuid
 }
 
 type SamplingDesignUpdater = (samplingDesign: SamplingDesign) => SamplingDesign
@@ -70,8 +70,8 @@ const getPhase2JoinEntityUuid = getStringProp(keysProps.phase2JoinEntityUuid)
 const getPostStratificationAttributeDefUuid = getStringProp(keysProps.postStratificationAttributeDefUuid)
 const getReportingDataCategoryUuid = getStringProp(keysProps.reportingDataCategoryUuid)
 const getReportingDataAttributeDefUuid =
-  ({ categoryLevelUuid }: { categoryLevelUuid: string }) =>
-  (samplingDesign: SamplingDesign): string | undefined =>
+  ({ categoryLevelUuid }: { categoryLevelUuid: ArenaUuid }) =>
+  (samplingDesign: SamplingDesign): ArenaUuid | undefined =>
     Objects.path([keysProps.reportingDataAttributeDefsByLevelUuid, categoryLevelUuid])(samplingDesign)
 const getSamplingStrategy = getStringProp(keysProps.samplingStrategy)
 const getStratumNodeDefUuid = getStringProp(keysProps.stratumNodeDefUuid)
@@ -156,17 +156,17 @@ const cleanupSamplingDesign = (samplingDesign: SamplingDesign): SamplingDesign =
   return samplingDesignUpdated
 }
 
-const assocBaseUnitNodeDefUuid = (baseUnitNodeDefUuid: string | null) =>
+const assocBaseUnitNodeDefUuid = (baseUnitNodeDefUuid: ArenaUuid | null) =>
   assocProp(keysProps.baseUnitNodeDefUuid, baseUnitNodeDefUuid)
 
 const assocAreaWeightingMethod = (areaWeightingMethod: boolean) =>
   assocProp(keysProps.areaWeightingMethod, areaWeightingMethod)
 
-const assocClusteringNodeDefUuid = (clusteringNodeDefUuid: string | null) =>
+const assocClusteringNodeDefUuid = (clusteringNodeDefUuid: ArenaUuid | null) =>
   assocProp(keysProps.clusteringNodeDefUuid, clusteringNodeDefUuid)
 
 const assocPhase1CategoryUuid =
-  (phase1CategoryUuid: string | null): SamplingDesignUpdater =>
+  (phase1CategoryUuid: ArenaUuid | null): SamplingDesignUpdater =>
   (samplingDesign) =>
     assocProp(keysProps.phase1CategoryUuid, phase1CategoryUuid)(dissocPhase1JoinAttribute(samplingDesign))
 
@@ -174,7 +174,7 @@ const assocPhase1JoinAttribute = (phase1JoinAttribute: string | null) =>
   assocProp(keysProps.phase1JoinAttribute, phase1JoinAttribute)
 
 const assocPhase2JoinEntityUuid =
-  (phase2JoinEntityUuid: string | null): SamplingDesignUpdater =>
+  (phase2JoinEntityUuid: ArenaUuid | null): SamplingDesignUpdater =>
   (samplingDesign) =>
     assocProp(keysProps.phase2JoinEntityUuid, phase2JoinEntityUuid)(dissocPhase2JoinAttribute(samplingDesign))
 
@@ -186,11 +186,11 @@ const assocPhase2AsSamplingPointData =
 const assocPhase2JoinAttribute = (phase2JoinAttribute: string | null) =>
   assocProp(keysProps.phase2JoinAttribute, phase2JoinAttribute)
 
-const assocPostStratificationAttributeDefUuid = (postStratificationAttributeDefUuid: string | null) =>
+const assocPostStratificationAttributeDefUuid = (postStratificationAttributeDefUuid: ArenaUuid | null) =>
   assocProp(keysProps.postStratificationAttributeDefUuid, postStratificationAttributeDefUuid)
 
 const assocStratumNodeDefUuid =
-  (stratumNodeDefUuid: string | null): SamplingDesignUpdater =>
+  (stratumNodeDefUuid: ArenaUuid | null): SamplingDesignUpdater =>
   (samplingDesign) =>
     cleanupSamplingDesign(assocProp(keysProps.stratumNodeDefUuid, stratumNodeDefUuid)(samplingDesign))
 
@@ -200,7 +200,7 @@ const assocSamplingStrategy =
     cleanupSamplingDesign(assocProp(keysProps.samplingStrategy, samplingStrategy)(samplingDesign))
 
 const assocReportingDataCategoryUuid =
-  (reportingDataCategoryUuid: string | null): SamplingDesignUpdater =>
+  (reportingDataCategoryUuid: ArenaUuid | null): SamplingDesignUpdater =>
   (samplingDesign) =>
     assocProp(
       keysProps.reportingDataCategoryUuid,
@@ -212,8 +212,8 @@ const assocReportingDataAttributeDefUuid =
     categoryLevelUuid,
     nodeDefUuid,
   }: {
-    categoryLevelUuid: string
-    nodeDefUuid: string | null
+    categoryLevelUuid: ArenaUuid
+    nodeDefUuid: ArenaUuid | null
   }): SamplingDesignUpdater =>
   (samplingDesign) =>
     Objects.assocPath({

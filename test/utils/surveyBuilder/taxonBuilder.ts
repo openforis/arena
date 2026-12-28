@@ -12,7 +12,7 @@ export class TaxonBuilder {
   scientificName: string
   vernacularNames: Record<string, ArenaVernacularName[]>
   _extra: Record<string, unknown>
-  _images: ItemImage[]
+  _images: ItemImage[] = []
 
   constructor(code: string, family: string, genus: string, scientificName: string) {
     this.code = code
@@ -21,7 +21,6 @@ export class TaxonBuilder {
     this.scientificName = scientificName
     this.vernacularNames = {}
     this._extra = {}
-    this._images = []
   }
 
   vernacularName(lang: string, name: string) {

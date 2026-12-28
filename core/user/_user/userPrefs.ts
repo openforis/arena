@@ -1,4 +1,4 @@
-import { Objects } from '@openforis/arena-core'
+import { ArenaUuid, Objects } from '@openforis/arena-core'
 
 import * as A from '@core/arena'
 import * as ObjectUtils from '@core/objectUtils'
@@ -90,7 +90,7 @@ export const getPrefWhatsNewSeenIds = (user: Record<string, unknown>): string[] 
   A.pathOr([], pathWhatsNewSeenIds, user) as string[]
 
 // uuids of the message notifications the user chose not to see again in the dialog
-export const getPrefMessageNotificationsSeenUuids = (user: object): string[] =>
+export const getPrefMessageNotificationsSeenUuids = (user: object): ArenaUuid[] =>
   A.pathOr([], pathMessageNotificationsSeenUuids, user) as string[]
 
 // ====== UPDATE
@@ -117,7 +117,7 @@ export const assocPrefNotifyOnUserSelfRegistration = (value: boolean) =>
 
 export const assocPrefWhatsNewSeenIds = (ids: string[]) => A.assocPath(pathWhatsNewSeenIds, ids)
 
-export const assocPrefMessageNotificationsSeenUuids = (uuids: string[]) =>
+export const assocPrefMessageNotificationsSeenUuids = (uuids: ArenaUuid[]) =>
   A.assocPath(pathMessageNotificationsSeenUuids, uuids)
 
 // ====== DELETE

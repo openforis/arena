@@ -6,6 +6,7 @@ import {
   type ArenaNodeDefPropsWithLayout,
   type ArenaSurvey,
   type ArenaUser,
+  ArenaUuid,
   NodeDefsFixer,
   type NodeDefType,
   Objects,
@@ -206,19 +207,25 @@ export const fetchNodeDefsBySurveyId = async (
 
 // ======= UPDATE
 
+const coordinateHeightProps = new Set<string>([
+  NodeDef.propKeys.includeAccuracy,
+  NodeDef.propKeys.includeAltitude,
+  NodeDef.propKeys.includeAltitudeAccuracy,
+])
+
+// props the minimum height in the form depends on (see NodeDefLayoutSizes)
+const _isFormHeightProp = ({ nodeDef, prop }: { nodeDef: ArenaAnyNodeDef; prop: string }): boolean => {
+  if (NodeDef.isCoordinate(nodeDef)) return coordinateHeightProps.has(prop)
+  return NodeDef.isFile(nodeDef) && prop === NodeDef.propKeys.imagePreviewShown
+}
+
 const _propsUpdateRequiresParentLayoutUpdate = ({
   nodeDef,
   props,
 }: {
   nodeDef: ArenaAnyNodeDef
   props: Record<string, any>
-}) =>
-  NodeDef.isCoordinate(nodeDef) &&
-  A.intersection(Object.keys(props))([
-    NodeDef.propKeys.includeAccuracy,
-    NodeDef.propKeys.includeAltitude,
-    NodeDef.propKeys.includeAltitudeAccuracy,
-  ]).length > 0
+}) => Object.keys(props).some((prop) => _isFormHeightProp({ nodeDef, prop }))
 
 const _isNameOrLabelOrActiveChanged = ({
   nodeDefPrev,
@@ -273,7 +280,7 @@ const _assertRefPropsCanChange = ({
   props,
 }: {
   survey: ArenaSurvey
-  nodeDefUuid: string
+  nodeDefUuid: ArenaUuid
   props: Record<string, any>
 }): void => {
   const nodeDef = Survey.getNodeDefByUuid(nodeDefUuid)(survey)
@@ -304,7 +311,7 @@ export const assertNodeDefsRefPropsCanChange = ({
   nodeDefs,
 }: {
   survey: ArenaSurvey
-  nodeDefs: { nodeDefUuid: string; props?: Record<string, any> }[]
+  nodeDefs: { nodeDefUuid: ArenaUuid; props?: Record<string, any> }[]
 }): void => {
   for (const { nodeDefUuid, props = {} } of nodeDefs) {
     _assertRefPropsCanChange({ survey, nodeDefUuid, props })
@@ -324,8 +331,8 @@ export const updateNodeDefProps = (
   }: {
     user: ArenaUser
     survey: ArenaSurvey
-    nodeDefUuid: string
-    parentUuid: string
+    nodeDefUuid: ArenaUuid
+    parentUuid: ArenaUuid
     props?: Record<string, any>
     propsAdvanced?: ArenaNodeDefPropsAdvanced
     system?: boolean
@@ -566,7 +573,7 @@ export const moveNodeDef = (
     survey,
     nodeDefUuid,
     targetParentNodeDefUuid,
-  }: { user: ArenaUser; survey: ArenaSurvey; nodeDefUuid: string; targetParentNodeDefUuid: string },
+  }: { user: ArenaUser; survey: ArenaSurvey; nodeDefUuid: ArenaUuid; targetParentNodeDefUuid: ArenaUuid },
   client: DbClient = db
 ) =>
   client.tx(async (t) => {
@@ -623,7 +630,7 @@ export const convertNodeDef = (
     survey,
     nodeDefUuid,
     toType,
-  }: { user: ArenaUser; survey: ArenaSurvey; nodeDefUuid: string; toType: NodeDefType },
+  }: { user: ArenaUser; survey: ArenaSurvey; nodeDefUuid: ArenaUuid; toType: NodeDefType },
   client: DbClient = db
 ) =>
   client.tx(async (t) => {
@@ -695,7 +702,7 @@ export const markNodeDefDeleted = (
     survey,
     nodeDefUuid,
     cycle = null,
-  }: { user: ArenaUser; survey: ArenaSurvey; nodeDefUuid: string; cycle?: string },
+  }: { user: ArenaUser; survey: ArenaSurvey; nodeDefUuid: ArenaUuid; cycle?: string },
   client: DbClient = db
 ) =>
   client.tx(async (t) => {

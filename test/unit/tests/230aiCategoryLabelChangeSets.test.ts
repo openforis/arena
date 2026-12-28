@@ -1,3 +1,5 @@
+import type { ArenaUuid } from '@openforis/arena-core'
+
 import * as NodeDef from '@core/survey/nodeDef'
 import * as Survey from '@core/survey/survey'
 import { createToolContext, fakeT, getDefByName } from '@test/unit/utils/assistantTestUtils'
@@ -18,7 +20,7 @@ import { proposeChangeSet } from '@webapp/ai/tools/design/proposeChangeSet'
 import { buildCardRows, getPendingOperationIds } from '@webapp/components/ai/Assistant/changeSetCardModel'
 
 let survey: any
-let speciesUuid: string
+let speciesUuid: ArenaUuid
 
 beforeAll(async () => {
   survey = await buildCategoryLabelsSurvey()

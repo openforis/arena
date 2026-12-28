@@ -4,6 +4,7 @@ import {
   type ArenaRecord,
   type ArenaRecordNode,
   type ArenaSurvey,
+  ArenaUuid,
   Records,
 } from '@openforis/arena-core'
 
@@ -102,9 +103,9 @@ const _findAncestor = ({
   node,
   nodes,
 }: {
-  ancestorDefUuid: string
+  ancestorDefUuid: ArenaUuid
   node: ArenaRecordNode
-  nodes: { [nodeUuid: string]: ArenaRecordNode }
+  nodes: { [nodeUuid: ArenaUuid]: ArenaRecordNode }
 }) => {
   let currentParent = nodes[Node.getParentUuid(node)]
   while (currentParent && !Node.isRoot(currentParent) && Node.getNodeDefUuid(currentParent) !== ancestorDefUuid) {
@@ -218,7 +219,7 @@ export const updateTables = async (
     survey,
     record,
     nodes,
-  }: { survey: ArenaSurvey; record: ArenaRecord; nodes: { [nodeUuid: string]: ArenaRecordNode } },
+  }: { survey: ArenaSurvey; record: ArenaRecord; nodes: { [nodeUuid: ArenaUuid]: ArenaRecordNode } },
   client: DbClient
 ) => {
   const rdbUpdates = generateRdbUpdates({ survey, record, nodes })
@@ -231,7 +232,7 @@ export const updateRecordStep = (
     recordUuid,
     stepId,
     tableDef,
-  }: { surveyId: number; recordUuid: string; stepId: string; tableDef: ArenaNodeDefEntity },
+  }: { surveyId: number; recordUuid: ArenaUuid; stepId: string; tableDef: ArenaNodeDefEntity },
   client: DbClient
 ) => {
   const tableName = NodeDefTable.getTableName(tableDef)

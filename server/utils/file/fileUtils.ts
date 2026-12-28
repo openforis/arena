@@ -1,10 +1,9 @@
-import { ncp } from 'ncp'
 import fs, { promises as fsp } from 'node:fs'
 import { join } from 'node:path'
 import type { Readable } from 'node:stream'
 
 import * as ProcessUtils from '@core/processUtils'
-import { isUuid, uuidv4 } from '@core/uuid'
+import { uuidv4 } from '@core/uuid'
 
 const dirSeparator = '/'
 
@@ -34,8 +33,6 @@ export const canReadWritePath = (path: string): boolean => {
     return false
   }
 }
-
-export const copyDir = ({ source, destination }: { source: string; destination: string }) => ncp(source, destination)
 
 export { join, sep } from 'node:path'
 
@@ -122,12 +119,6 @@ export const tempFilePath = (fileName: string, subfolderName: string | null = nu
     : join(ProcessUtils.ENV.tempFolder, fileName)
 export const newTempFilePath = (): string => tempFilePath(newTempFileName())
 export const newTempFolderPath = (): string => tempFilePath(newTempFolderName())
-export const checkIsValidTempFileName = (tempFileName: string | null | undefined): boolean => {
-  if (!tempFileName || !isUuid(getBaseName(tempFileName)) || !exists(tempFilePath(tempFileName))) {
-    throw new Error(`Invalid temp file name: ${tempFileName}`)
-  }
-  return true
-}
 export const writeStreamToTempFile = (inputStream: Readable): Promise<{ tempFilePath: string }> =>
   new Promise((resolve, reject) => {
     const tempFilePath = newTempFilePath()

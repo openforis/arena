@@ -1,6 +1,8 @@
 import { useEffect, useMemo, useState } from 'react'
 import classNames from 'classnames'
 
+import type { ArenaUuid } from '@openforis/arena-core'
+
 import * as User from '@core/user/user'
 import { Button, Modal, ModalBody, ModalFooter } from '@webapp/components'
 import ProfilePicture from '@webapp/components/ProfilePicture'
@@ -20,7 +22,7 @@ const useUnsavedPictureUrl = (profilePicture: unknown): string | null => {
   return url
 }
 
-const UserEditAvatar = (props: { userUuid?: string; userToUpdate: any }) => {
+const UserEditAvatar = (props: { userUuid?: ArenaUuid; userToUpdate: any }) => {
   const { userUuid, userToUpdate } = props
   const pictureChanged = User.isProfilePictureSet(userToUpdate)
   const unsavedPictureUrl = useUnsavedPictureUrl(pictureChanged ? User.getProfilePicture(userToUpdate) : null)
@@ -42,7 +44,7 @@ type Props = {
   chips: Chip[]
   onPictureUpdate: (profilePicture: Blob | null) => void
   showEmail: boolean
-  userUuid?: string
+  userUuid?: ArenaUuid
   userToUpdate: any
 }
 

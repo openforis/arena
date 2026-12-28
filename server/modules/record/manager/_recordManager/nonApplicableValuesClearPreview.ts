@@ -1,4 +1,4 @@
-import type { ArenaRecord, ArenaRecordNode, ArenaSurvey, ArenaUser } from '@openforis/arena-core'
+import type { ArenaRecord, ArenaRecordNode, ArenaSurvey, ArenaUser, ArenaUuid } from '@openforis/arena-core'
 
 import * as A from '@core/arena'
 import * as Node from '@core/record/node'
@@ -22,7 +22,7 @@ const _findNodeDefUuidsToClear = async ({
   nodes,
   timezoneOffset,
   lang,
-}: PreviewParams & { nodes: Record<string, any> }): Promise<string[]> => {
+}: PreviewParams & { nodes: Record<string, any> }): Promise<ArenaUuid[]> => {
   const { clearedDefUuids } = await Record.updateNodesDependents({
     ...createRecordEvaluationContext({ user, survey, timezoneOffset, lang: lang ?? Survey.getDefaultLanguage(survey) }),
     record,
@@ -59,7 +59,7 @@ const _prepareNodeToPersist = ({ record, node }: { record: ArenaRecord; node: Ar
  */
 export const findNodeDefUuidsToClearOnNodePersist = async (
   params: PreviewParams & { node: ArenaRecordNode }
-): Promise<string[]> => {
+): Promise<ArenaUuid[]> => {
   const { record, node } = params
   const nodeToPersist = _prepareNodeToPersist({ record, node })
   const recordUpdated = Record.assocNode(nodeToPersist)(record)
@@ -81,8 +81,8 @@ export const findNodeDefUuidsToClearOnNodePersist = async (
  * @returns {Promise<string[]>} - The uuids of the node definitions whose values would be cleared.
  */
 export const findNodeDefUuidsToClearOnNodeDelete = async (
-  params: PreviewParams & { nodeUuid: string }
-): Promise<string[]> => {
+  params: PreviewParams & { nodeUuid: ArenaUuid }
+): Promise<ArenaUuid[]> => {
   const { record, nodeUuid } = params
   const node = Record.getNodeByUuid(nodeUuid)(record)
   if (!node) return []

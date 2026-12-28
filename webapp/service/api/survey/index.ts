@@ -1,6 +1,6 @@
 import axios from 'axios'
 
-import type { ArenaSurvey } from '@openforis/arena-core'
+import type { ArenaSurvey, ArenaUuid } from '@openforis/arena-core'
 
 import * as Survey from '@core/survey/survey'
 import { FileUtils } from '@webapp/utils/fileUtils'
@@ -98,7 +98,7 @@ export const fetchSurveyTemplatesPublished = async () => {
 }
 
 // survey id can be a route param (string)
-export const getSurveyFileDownloadUrl = ({ surveyId, fileUuid }: { surveyId: number | string; fileUuid: string }) =>
+export const getSurveyFileDownloadUrl = ({ surveyId, fileUuid }: { surveyId: number | string; fileUuid: ArenaUuid }) =>
   `/api/survey/${surveyId}/file/${fileUuid}`
 
 export const fetchSurveyFile = async ({
@@ -107,7 +107,7 @@ export const fetchSurveyFile = async ({
   errorHandledLocally = false,
 }: {
   surveyId: number | string
-  fileUuid: string
+  fileUuid: ArenaUuid
   errorHandledLocally?: boolean
 }) => {
   const response = await axios.get(getSurveyFileDownloadUrl({ surveyId, fileUuid }), {
@@ -148,7 +148,7 @@ export const updateSurveyConfigurationProp = async ({
   return data
 }
 
-export const updateSurveyOwner = async ({ surveyId, ownerUuid }: { surveyId: number; ownerUuid: string }) => {
+export const updateSurveyOwner = async ({ surveyId, ownerUuid }: { surveyId: number; ownerUuid: ArenaUuid }) => {
   const { data } = await axios.put(`/api/survey/${surveyId}/owner`, { ownerUuid })
   return data
 }

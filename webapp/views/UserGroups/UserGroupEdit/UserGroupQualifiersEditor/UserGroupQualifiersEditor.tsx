@@ -1,6 +1,6 @@
 import React, { useCallback, useEffect, useState } from 'react'
 
-import { ArenaUserGroupQualifier, type ArenaValidation } from '@openforis/arena-core'
+import { ArenaUserGroupQualifier, ArenaUuid, type ArenaValidation } from '@openforis/arena-core'
 
 import { ArrayUtils } from '@core/arrayUtils'
 import * as StringUtils from '@core/stringUtils'
@@ -18,7 +18,7 @@ type Props = {
 }
 
 // A qualifier annotated with a client-only uuid, used as a stable list key (qualifiers themselves have no id).
-type QualifierUi = ArenaUserGroupQualifier & { uuid: string }
+type QualifierUi = ArenaUserGroupQualifier & { uuid: ArenaUuid }
 
 const toQualifier = (qualifierUi: QualifierUi): ArenaUserGroupQualifier => ({
   name: qualifierUi.name,

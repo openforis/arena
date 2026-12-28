@@ -1,6 +1,6 @@
 import React, { useCallback, useMemo } from 'react'
 
-import { ArenaUserGroup } from '@openforis/arena-core'
+import { ArenaUserGroup, ArenaUuid } from '@openforis/arena-core'
 
 import * as UserGroup from '@core/user/userGroup/userGroup'
 import { Dropdown } from '@webapp/components/form'
@@ -8,15 +8,15 @@ import { FormItem } from '@webapp/components/form/Input'
 
 type Props = {
   otherGroups: ArenaUserGroup[]
-  readableGroupUuids: string[]
-  onChange: (readableGroupUuids: string[]) => void
+  readableGroupUuids: ArenaUuid[]
+  onChange: (readableGroupUuids: ArenaUuid[]) => void
   readOnly?: boolean
 }
 
 type GroupItem = { value: string; label: string }
 
 const toItem = (group: ArenaUserGroup): GroupItem => ({
-  value: UserGroup.getUuid(group) as string,
+  value: UserGroup.getUuid(group) as ArenaUuid,
   label: UserGroup.getName(group),
 })
 

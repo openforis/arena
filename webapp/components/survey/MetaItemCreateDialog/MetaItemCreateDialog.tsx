@@ -2,6 +2,8 @@ import './MetaItemCreateDialog.scss'
 
 import React, { useCallback, useMemo, useState } from 'react'
 
+import type { ArenaUuid } from '@openforis/arena-core'
+
 import * as StringUtils from '@core/stringUtils'
 import { validateMetaItemName } from '@core/survey/metaItemNameValidator'
 import { Button, ButtonCancel } from '@webapp/components/buttons'
@@ -16,7 +18,7 @@ import { useIsMetaItemNameDuplicate } from './useIsMetaItemNameDuplicate'
 type MetaItemCreateDialogProps = {
   metaItemType: MetaItemType
   // existing items, when not in the survey (e.g. chains)
-  items?: { uuid?: string }[] | null
+  items?: { uuid?: ArenaUuid }[] | null
   // optional i18n key of a message shown above the name field
   messageKey?: string
   onClose: () => void

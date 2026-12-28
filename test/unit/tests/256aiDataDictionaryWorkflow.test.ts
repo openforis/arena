@@ -1,3 +1,5 @@
+import type { ArenaUuid } from '@openforis/arena-core'
+
 import { isGatewayFeature } from '@common/ai/features'
 import { AiLimits } from '@common/ai/limits'
 import { buildDataDictionaryPrompt } from '@common/ai/prompts/dataDictionary'
@@ -9,7 +11,7 @@ import {
   runDataDictionaryDescriptions,
 } from '@webapp/ai/workflows/dataDictionary'
 
-const nodeDef = (uuid: string) => ({ uuid, name: `name_${uuid}`, type: 'decimal', parentPath: 'plot' })
+const nodeDef = (uuid: ArenaUuid) => ({ uuid, name: `name_${uuid}`, type: 'decimal', parentPath: 'plot' })
 const nodeDefs = (count: number) => Array.from({ length: count }, (_v, i) => nodeDef(`u${i}`))
 const generateText = async () => ''
 const noGuard = async () => {}

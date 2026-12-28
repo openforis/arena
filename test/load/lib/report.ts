@@ -1,3 +1,5 @@
+import type { ArenaUuid } from '@openforis/arena-core'
+
 import { computeStats } from './stats.ts'
 
 export type Outcome = 'succeeded' | 'failed' | 'timed-out' | 'canceled' | 'rejected-at-http'
@@ -7,7 +9,7 @@ export interface ResultEntry {
   name: string
   outcome: Outcome
   surveyId: number | null
-  userUuid?: string | null
+  userUuid?: ArenaUuid | null
   acceptMs: number | null
   jobMs: number | null
   error: string | null

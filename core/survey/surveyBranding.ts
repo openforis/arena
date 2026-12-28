@@ -1,3 +1,5 @@
+import type { ArenaUuid } from '@openforis/arena-core'
+
 import { isHexColor } from '@core/colorUtils'
 import * as ObjectUtils from '@core/objectUtils'
 import * as SurveyFile from '@core/survey/surveyFile'
@@ -59,7 +61,7 @@ const brandingImageFileTypeByKey: Record<(typeof imageDescriptorKeys)[number], s
 }
 
 export type BrandingFileSummary = {
-  uuid: string
+  uuid: ArenaUuid
   props: { type: string; size?: number; name?: string }
 }
 
@@ -178,7 +180,7 @@ export const newBrandingImageDescriptor = ({
   size,
   name,
 }: {
-  fileUuid: string
+  fileUuid: ArenaUuid
   size: number
   name: string
 }): BrandingImageDescriptor => ({
@@ -199,8 +201,8 @@ export const hasLogoDescriptor = (logo: BrandingImageDescriptor | null | undefin
 /**
  * Returns file UUIDs referenced by branding image descriptors.
  */
-export const getBrandingFileUuids = (branding: SurveyBranding = {}): string[] => {
-  const uuids: string[] = []
+export const getBrandingFileUuids = (branding: SurveyBranding = {}): ArenaUuid[] => {
+  const uuids: ArenaUuid[] = []
   for (const imageKey of imageDescriptorKeys) {
     const fileUuid = branding?.[imageKey]?.[keys.fileUuid]
     if (typeof fileUuid === 'string' && fileUuid.length > 0) uuids.push(fileUuid)

@@ -6,6 +6,7 @@ import * as Request from '@server/utils/request'
 import * as Response from '@server/utils/response'
 
 import * as JobManager from './jobManager'
+import { canUserReadJobSummary } from './jobUtils'
 
 export const init = (app: Router): void => {
   app.get('/jobs', ApiAuthMiddleware.requireAdminPermission, async (req, res) => {
@@ -21,7 +22,9 @@ export const init = (app: Router): void => {
   app.get('/jobs/:jobUuid', async (req, res) => {
     const { jobUuid } = Request.getParams(req)
     const jobSummary = await JobManager.getJobSummary(jobUuid)
-    res.json(jobSummary)
+    const user = Request.getUser(req)
+    // another user's job is answered as not found
+    res.json(jobSummary && canUserReadJobSummary({ user, jobSummary }) ? jobSummary : null)
   })
 
   app.delete('/jobs/active', async (req, res) => {

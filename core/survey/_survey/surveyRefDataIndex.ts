@@ -5,6 +5,7 @@ import type {
   ArenaRecordNode,
   ArenaSurvey,
   ArenaTaxon,
+  ArenaUuid,
 } from '@openforis/arena-core'
 import { ArenaAnyNodeDef, Objects, SurveyRefDataFactory, Surveys } from '@openforis/arena-core'
 
@@ -30,13 +31,13 @@ const categoryItemNullParentUuid = 'null'
 // ==== category index
 
 export const getCategoryItemByUuid =
-  (itemUuid: string) =>
+  (itemUuid: ArenaUuid) =>
   (survey: ArenaSurvey): ArenaCategoryItem | undefined =>
     Surveys.getCategoryItemByUuid({ survey, itemUuid })
 
 const getCategoryItemUuid =
-  ({ categoryUuid, parentItemUuid, code }: { categoryUuid: string; parentItemUuid: string; code: string }) =>
-  (survey: ArenaSurvey): string | undefined =>
+  ({ categoryUuid, parentItemUuid, code }: { categoryUuid: ArenaUuid; parentItemUuid: ArenaUuid; code: string }) =>
+  (survey: ArenaSurvey): ArenaUuid | undefined =>
     Surveys.getCategoryItemUuidByCode({ survey, categoryUuid, parentItemUuid, code })
 
 /**
@@ -67,30 +68,30 @@ export const getCategoryItemUuidByCode =
   }
 
 export const getCategoryItemByHierarchicalCodes =
-  ({ categoryUuid, codesPath }: { categoryUuid: string; codesPath: string[] }) =>
+  ({ categoryUuid, codesPath }: { categoryUuid: ArenaUuid; codesPath: string[] }) =>
   (survey: ArenaSurvey): ArenaCategoryItem | undefined =>
     Surveys.getCategoryItemByCodePaths({ survey, categoryUuid, codePaths: codesPath })
 
 export const getCategoryItemsInLevel =
-  ({ categoryUuid, levelIndex = 0 }: { categoryUuid: string; levelIndex?: number }) =>
+  ({ categoryUuid, levelIndex = 0 }: { categoryUuid: ArenaUuid; levelIndex?: number }) =>
   (survey: ArenaSurvey): ArenaCategoryItem[] =>
     Surveys.getCategoryItemsInLevel({ survey, categoryUuid, levelIndex })
 
 // ==== taxonomy index
 
 export const getTaxonByUuid =
-  (taxonUuid: string) =>
+  (taxonUuid: ArenaUuid) =>
   (survey: ArenaSurvey): ArenaTaxon | undefined =>
     Surveys.getTaxonByUuid({ survey, taxonUuid })
 
 export const getTaxonByCode =
-  ({ taxonomyUuid, taxonCode }: { taxonomyUuid: string; taxonCode: string }) =>
+  ({ taxonomyUuid, taxonCode }: { taxonomyUuid: ArenaUuid; taxonCode: string }) =>
   (survey: ArenaSurvey): ArenaTaxon | undefined =>
     Surveys.getTaxonByCode({ survey, taxonomyUuid, taxonCode })
 
 export const getTaxonUuid =
   (nodeDef: ArenaAnyNodeDef, taxonCode: string) =>
-  (survey: ArenaSurvey): string => {
+  (survey: ArenaSurvey): ArenaUuid => {
     const taxonomyUuid = NodeDef.getTaxonomyUuid(nodeDef)
     const taxon = getTaxonByCode({ taxonomyUuid, taxonCode })(survey)
     return Taxon.getUuid(taxon)
@@ -98,14 +99,14 @@ export const getTaxonUuid =
 
 export const getTaxonVernacularNameUuid =
   ({ nodeDef, taxonCode, vernacularName }: { nodeDef: ArenaAnyNodeDef; taxonCode: string; vernacularName: string }) =>
-  (survey: ArenaSurvey): string | undefined => {
+  (survey: ArenaSurvey): ArenaUuid | undefined => {
     const taxonomyUuid = NodeDef.getTaxonomyUuid(nodeDef)
     const taxon = getTaxonByCode({ taxonomyUuid, taxonCode })(survey)
     return taxon ? Taxon.getVernacularNameUuidByName(vernacularName)(taxon) : undefined
   }
 
 export const includesTaxonVernacularName =
-  (nodeDef: ArenaAnyNodeDef, taxonCode: string, vernacularNameUuid: string) =>
+  (nodeDef: ArenaAnyNodeDef, taxonCode: string, vernacularNameUuid: ArenaUuid) =>
   (survey: ArenaSurvey): boolean =>
     Surveys.includesTaxonVernacularName({
       survey,
@@ -116,8 +117,10 @@ export const includesTaxonVernacularName =
 
 // ====== UPDATE
 
-const groupItemsByCategoryUuid = (categoryItemsRefData: ArenaCategoryItem[]): Record<string, ArenaCategoryItem[]> => {
-  const itemsByCategoryUuid: Record<string, ArenaCategoryItem[]> = {}
+const groupItemsByCategoryUuid = (
+  categoryItemsRefData: ArenaCategoryItem[]
+): Record<ArenaUuid, ArenaCategoryItem[]> => {
+  const itemsByCategoryUuid: Record<ArenaUuid, ArenaCategoryItem[]> = {}
   for (const categoryItemRefData of categoryItemsRefData) {
     const categoryUuid = CategoryLevel.getCategoryUuid(categoryItemRefData)
     const itemsInCategory = itemsByCategoryUuid[categoryUuid] || []

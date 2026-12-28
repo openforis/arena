@@ -6,7 +6,7 @@
  */
 import { generateText } from 'ai'
 
-import type { ArenaUser } from '@openforis/arena-core'
+import type { ArenaUser, ArenaUuid } from '@openforis/arena-core'
 
 import { AiProvider } from '@common/ai/aiProvider'
 import { providerTypeUsesBaseUrl } from '@common/ai/allowlist'
@@ -79,7 +79,7 @@ export type AiProviderInput = {
 }
 
 export type AiProviderServiceDeps = {
-  updateAiPrefs: (userUuid: string, update: AiPrefsUpdate) => Promise<StoredAiPrefs | null>
+  updateAiPrefs: (userUuid: ArenaUuid, update: AiPrefsUpdate) => Promise<StoredAiPrefs | null>
   runTest: (args: { user: ArenaUser; cfg: AiProviderCallConfig }) => Promise<AiProviderTestResult>
   listModels: (cfg: AiProviderCallConfig) => Promise<AiProviderModel[]>
   encrypt: KeyCipher['encrypt']
@@ -496,7 +496,7 @@ const assertTestPasses = async ({
  * @param {string} userUuid - The user that owns the provider.
  * @returns {boolean} Whether the key is readable (false when there is none).
  */
-const isKeyReadable = (provider: StoredAiProvider, userUuid: string, deps: AiProviderServiceDeps): boolean => {
+const isKeyReadable = (provider: StoredAiProvider, userUuid: ArenaUuid, deps: AiProviderServiceDeps): boolean => {
   if (!provider.apiKeyEncrypted) return false
   try {
     decryptStoredKey(provider, userUuid, deps.decrypt, deps.allowlist)
@@ -512,7 +512,7 @@ const isKeyReadable = (provider: StoredAiProvider, userUuid: string, deps: AiPro
  * @param {string} userUuid - The user that owns the provider.
  * @returns {PublicAiProvider} The entry.
  */
-const toPublic = (provider: StoredAiProvider, userUuid: string, deps: AiProviderServiceDeps): PublicAiProvider =>
+const toPublic = (provider: StoredAiProvider, userUuid: ArenaUuid, deps: AiProviderServiceDeps): PublicAiProvider =>
   toPublicProvider({
     provider,
     hostingClass: getProviderHostingClass({

@@ -3,6 +3,8 @@
  * pick, history and Apply / Discard of the cards, all saved in the conversation store. The hook only subscribes to its
  * state and passes the scope (user, survey, area) of each render to the actions, so nothing is mirrored in refs.
  */
+import type { ArenaUuid } from '@openforis/arena-core'
+
 import type { RunAssistantTurnParams } from '@webapp/ai/agent/runAssistantTurn'
 import type { ChangeSet, OperationResult } from '@webapp/ai/changeSets/types'
 import { createConversation, withConversationProvider } from '@webapp/ai/conversations/conversationModel'
@@ -51,7 +53,7 @@ export type AssistantConversationState = {
 }
 
 // what the actions need to know about the panel: the conversations belong to a user, a survey and an area
-export type AssistantConversationScope = { userUuid: string; surveyId: number | null; area: AssistantArea }
+export type AssistantConversationScope = { userUuid: ArenaUuid; surveyId: number | null; area: AssistantArea }
 
 // the scope plus what a turn and a record edit read from the app when they start
 export type AssistantConversationEnv = AssistantConversationScope & {
@@ -86,7 +88,7 @@ export type AssistantSuggestionHooks = {
   reportSettle: (params: { conversation: Conversation; running?: boolean }) => void
   // other tabs see the turn of a Do it conversation as running while the lock is held
   holdTurnLock: (params: { conversationId: string; done: Promise<unknown> }) => void
-  onConversationSettled: (params: { userUuid: string; conversationId: string; outcome: SettleOutcome }) => void
+  onConversationSettled: (params: { userUuid: ArenaUuid; conversationId: string; outcome: SettleOutcome }) => void
 }
 
 export type AssistantConversationDeps = {
@@ -95,7 +97,7 @@ export type AssistantConversationDeps = {
   registry: AssistantTurnRegistry
   runTurn: (params: RunAssistantTurnParams) => Promise<Conversation>
   // deletes every conversation of the user and what points to them
-  clearUserData: (params: { conversationStore: ConversationStore; userUuid: string }) => Promise<void>
+  clearUserData: (params: { conversationStore: ConversationStore; userUuid: ArenaUuid }) => Promise<void>
   suggestions: AssistantSuggestionHooks
   cards: AssistantCardAppliers
 }
@@ -143,7 +145,7 @@ export const initialAssistantConversationState: AssistantConversationState = {
   history: [],
 }
 
-type RunningTurn = { controller: AbortController; conversationId: string; userUuid: string; surveyId: number | null }
+type RunningTurn = { controller: AbortController; conversationId: string; userUuid: ArenaUuid; surveyId: number | null }
 
 type Selection = { scope: AssistantConversationScope; conversationId: string | null }
 

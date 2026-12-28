@@ -1,3 +1,5 @@
+import type { ArenaUuid } from '@openforis/arena-core'
+
 import * as Survey from '@core/survey/survey'
 import * as Taxon from '@core/survey/taxon'
 import * as Taxonomy from '@core/survey/taxonomy'
@@ -14,12 +16,12 @@ import { SurveyCompareParams, SurveyCompareStatus, SurveyCompareTaxonomyDiff } f
 
 export interface TaxonomiesApplyPlan {
   taxonomiesToInsert: { taxonomy: any; taxa: any[] }[]
-  taxonomyPropsToUpdate: { taxonomyUuid: string; key: string; value: any }[]
-  taxaToInsert: { taxonomyUuid: string; taxa: any[] }[]
-  taxaToUpdate: { taxonomyUuid: string; taxa: any[] }[]
-  taxonUuidsToDelete: string[]
-  vernacularNameUuidsToDelete: string[]
-  taxonomyUuidsToDelete: string[]
+  taxonomyPropsToUpdate: { taxonomyUuid: ArenaUuid; key: string; value: any }[]
+  taxaToInsert: { taxonomyUuid: ArenaUuid; taxa: any[] }[]
+  taxaToUpdate: { taxonomyUuid: ArenaUuid; taxa: any[] }[]
+  taxonUuidsToDelete: ArenaUuid[]
+  vernacularNameUuidsToDelete: ArenaUuid[]
+  taxonomyUuidsToDelete: ArenaUuid[]
 }
 
 export const newTaxonomiesApplyPlan = (): TaxonomiesApplyPlan => ({
@@ -37,7 +39,7 @@ interface UsedUuids {
   vernacularNames: Set<string>
 }
 
-const getUsedUuids = (targetTaxaByTaxonomyUuid: Record<string, any[]>): UsedUuids => {
+const getUsedUuids = (targetTaxaByTaxonomyUuid: Record<ArenaUuid, any[]>): UsedUuids => {
   const taxa = Object.values(targetTaxaByTaxonomyUuid).flat()
   return {
     taxa: new Set(taxa.map(Taxon.getUuid)),
@@ -46,7 +48,7 @@ const getUsedUuids = (targetTaxaByTaxonomyUuid: Record<string, any[]>): UsedUuid
 }
 
 // uuids are kept unless already used in the target survey
-const keepOrNewUuid = (uuid: string, used: Set<string>): string => (used.has(uuid) ? uuidv4() : uuid)
+const keepOrNewUuid = (uuid: ArenaUuid, used: Set<ArenaUuid>): ArenaUuid => (used.has(uuid) ? uuidv4() : uuid)
 
 // the position (order) is not taken from the source: an existing target taxonomy keeps its order, added taxa go last
 const propsToApply = ({ sourceTaxon, position }: { sourceTaxon: any; position: number | null }) => {

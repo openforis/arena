@@ -1,4 +1,4 @@
-import { Objects, RecordCloner, SystemError } from '@openforis/arena-core'
+import { ArenaUuid, Objects, RecordCloner, SystemError } from '@openforis/arena-core'
 
 import * as Node from '@core/record/node'
 import * as Record from '@core/record/record'
@@ -49,11 +49,13 @@ export default class RecordsCloneJob extends Job {
   }
 
   async findRecordsToClone() {
-    const { context } = this
+    const { context, user } = this
     const { surveyId, cycleFrom, cycleTo, recordsUuids } = context
 
-    const { nodeDefKeys: nodeDefKeysCycleFrom, list: recordsCycleFrom } =
-      await RecordManager.fetchRecordsSummaryBySurveyId({ surveyId, cycle: cycleFrom })
+    // with the user, records of other user groups are excluded or flagged as read-only
+    const { nodeDefKeys: nodeDefKeysCycleFrom, list: recordsCycleFromAll } =
+      await RecordManager.fetchRecordsSummaryBySurveyId({ surveyId, cycle: cycleFrom, user })
+    const recordsCycleFrom = recordsCycleFromAll.filter((record) => !Record.isReadOnly(record))
     const { nodeDefKeys: nodeDefKeysCycleTo, list: recordsCycleTo } = await RecordManager.fetchRecordsSummaryBySurveyId(
       { surveyId, cycle: cycleTo }
     )
@@ -65,14 +67,15 @@ export default class RecordsCloneJob extends Job {
     const getKeyValues = (recordSummary) =>
       nodeDefKeysCycleFrom.map((nodeDefKey) => RecordSummary.getKeyValueFromKeysObj(nodeDefKey)(recordSummary))
 
+    const recordsUuidsToClone = Objects.isEmpty(recordsUuids) ? null : new Set<ArenaUuid>(recordsUuids)
+    const keyValuesRecordsCycleTo = recordsCycleTo.map(getKeyValues)
+
     const recordsToClone = recordsCycleFrom.filter((recordCycleFrom) => {
-      if (!Objects.isEmpty(recordsUuids) && !recordsUuids.includes(Record.getUuid(recordCycleFrom))) {
+      if (recordsUuidsToClone && !recordsUuidsToClone.has(Record.getUuid(recordCycleFrom))) {
         return false
       }
       const keyValuesRecordCycleFrom = getKeyValues(recordCycleFrom)
-      return !recordsCycleTo.some((recordCycleTo) =>
-        Objects.isEqual(keyValuesRecordCycleFrom, getKeyValues(recordCycleTo))
-      )
+      return !keyValuesRecordsCycleTo.some((keyValues) => Objects.isEqual(keyValuesRecordCycleFrom, keyValues))
     })
     return recordsToClone
   }
@@ -120,9 +123,9 @@ export default class RecordsCloneJob extends Job {
     newNodeUuidsByOldUuid,
     newRecordUuid,
   }: {
-    newFileUuidsByOldUuid: { [oldUuid: string]: string }
-    newNodeUuidsByOldUuid: { [oldUuid: string]: string }
-    newRecordUuid: string
+    newFileUuidsByOldUuid: { [oldUuid: ArenaUuid]: ArenaUuid }
+    newNodeUuidsByOldUuid: { [oldUuid: ArenaUuid]: ArenaUuid }
+    newRecordUuid: ArenaUuid
   }) {
     const { context, tx } = this
     const { surveyId } = context

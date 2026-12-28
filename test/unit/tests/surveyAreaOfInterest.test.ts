@@ -1,4 +1,4 @@
-import type { ArenaAreaOfInterest } from '@openforis/arena-core'
+import type { ArenaAreaOfInterest, ArenaUuid } from '@openforis/arena-core'
 
 import * as SurveyAreaOfInterest from '@core/survey/surveyAreaOfInterest'
 import { SurveyAreaOfInterestValidator } from '@core/survey/surveyAreaOfInterestValidator'
@@ -17,7 +17,7 @@ const square: ArenaAreaOfInterest = {
   ],
 }
 
-const newDescriptor = (name: string, fileUuid: string) =>
+const newDescriptor = (name: string, fileUuid: ArenaUuid) =>
   SurveyAreaOfInterest.newAreaOfInterestDescriptor({
     name,
     labels: { en: name },

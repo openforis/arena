@@ -1,3 +1,5 @@
+import type { ArenaUuid } from '@openforis/arena-core'
+
 import { analysisModules, appModuleUri } from '@webapp/app/appModules'
 import * as API from '@webapp/service/api'
 import { SurveyActions, SurveyState } from '@webapp/store/survey'
@@ -23,7 +25,7 @@ export const deleteChain =
     navigate,
     silent = false,
   }: {
-    chain: { uuid: string }
+    chain: { uuid: ArenaUuid }
     navigate?: (to: string) => void
     silent?: boolean
   }) =>

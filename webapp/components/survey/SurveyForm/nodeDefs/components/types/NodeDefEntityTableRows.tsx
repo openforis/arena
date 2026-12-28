@@ -2,15 +2,16 @@ import { type CSSProperties, useCallback, useEffect, useMemo, useRef, useState }
 import classNames from 'classnames'
 import { useSelector } from 'react-redux'
 
+import type { ArenaUuid } from '@openforis/arena-core'
+
 import * as A from '@core/arena'
-import { debounce } from '@core/functionsDefer'
 import * as Node from '@core/record/node'
 import * as NodeDef from '@core/survey/nodeDef'
 import * as NodeDefLayout from '@core/survey/nodeDefLayout'
 import * as Survey from '@core/survey/survey'
+import { isChildHiddenWhenNotRelevant } from '@webapp/components/survey/SurveyForm/nodeDefs/nodeDefChildVisibility'
 import { SurveyState, useSurveyPreferredLang } from '@webapp/store/survey'
 import { RecordState } from '@webapp/store/ui/record'
-import { elementOffset } from '@webapp/utils/domUtils'
 import { TestId } from '@webapp/utils/testId'
 
 import NodeDefEntityTableRow from './NodeDefEntityTableRow'
@@ -28,9 +29,20 @@ type NodeDefEntityTableRowsProps = {
   parentNode?: any
   preview?: boolean
   readOnly?: boolean
-  recordUuid?: string
+  recordUuid?: ArenaUuid
   surveyCycleKey: string
   surveyInfo: any
+}
+
+const isColumnHidden = ({ cycle, record, nodes, nodeDefColumn }): boolean => {
+  if (NodeDef.isReadOnly(nodeDefColumn) && NodeDef.isHidden(nodeDefColumn)) {
+    return true
+  }
+  // column hidden only when the field is not relevant and empty in every row
+  return (
+    NodeDefLayout.isHiddenWhenNotRelevant(cycle)(nodeDefColumn) &&
+    nodes.every((node) => isChildHiddenWhenNotRelevant({ cycle, record, parentNode: node, childDef: nodeDefColumn }))
+  )
 }
 
 const NodeDefEntityTableRows = (props: NodeDefEntityTableRowsProps) => {
@@ -54,19 +66,26 @@ const NodeDefEntityTableRows = (props: NodeDefEntityTableRowsProps) => {
   const nodeDefColumnUuids = NodeDefLayout.getLayoutChildren(surveyCycleKey)(nodeDef)
   const nodeDefUuid = nodeDef?.uuid
 
-  const nodeDefColumns = A.reduce(
-    (nodeDefColumnsAgg, nodeDefColumnUuid) => {
-      const nodeDefChild = Survey.getNodeDefByUuid(nodeDefColumnUuid)(survey)
-      if (nodeDefChild && !NodeDef.isAnalysis(nodeDefChild)) {
-        nodeDefColumnsAgg.push(nodeDefChild)
-      }
-      return nodeDefColumnsAgg
-    },
-    [],
-    nodeDefColumnUuids
+  const nodeDefColumns = useMemo(
+    () =>
+      nodeDefColumnUuids
+        .map((nodeDefColumnUuid) => Survey.getNodeDefByUuid(nodeDefColumnUuid as ArenaUuid)(survey))
+        .filter((nodeDefChild) => nodeDefChild && !NodeDef.isAnalysis(nodeDefChild)),
+    [nodeDefColumnUuids, survey]
   )
 
   const record = useSelector(RecordState.getRecord)
+
+  // same columns for all the rows
+  const nodeDefColumnsVisible = useMemo(
+    () =>
+      entry
+        ? nodeDefColumns.filter(
+            (nodeDefColumn) => !isColumnHidden({ cycle: surveyCycleKey, record, nodes, nodeDefColumn })
+          )
+        : nodeDefColumns,
+    [entry, nodeDefColumns, nodes, record, surveyCycleKey]
+  )
   const lang = useSurveyPreferredLang()
 
   const [sortCriteria, setSortCriteria] = useState([])
@@ -86,13 +105,6 @@ const NodeDefEntityTableRows = (props: NodeDefEntityTableRowsProps) => {
   const tableRowsHeaderRef = useRef(null)
   const tableDataRowsRef = useRef(null)
 
-  const [gridSize, setGridSize] = useState({
-    width: 0,
-    height: 0,
-    top: 0,
-    left: 0,
-  })
-
   const headerRowRendered = edit || !A.isEmpty(nodes)
   const { columnHeaderHeight, resizableCellHeight } = useColumnHeaderHeight({
     headerRef: tableRowsHeaderRef,
@@ -102,56 +114,18 @@ const NodeDefEntityTableRows = (props: NodeDefEntityTableRowsProps) => {
   const onScrollTableDataRows = () => {
     const headerEl = tableRowsHeaderRef.current
     const rowsEl = tableDataRowsRef.current
-
-    const onScroll = () => {
-      const { scrollLeft, scrollTop } = rowsEl
-      if (scrollLeft !== gridSize.left || scrollTop !== gridSize.top) {
-        setGridSize((gridSizePrev) => ({
-          ...gridSizePrev,
-          left: scrollLeft,
-          top: scrollTop,
-        }))
-      }
-    }
-
-    debounce(onScroll, 'scroll-table-data-rows', 100)()
-
     if (!headerEl || !rowsEl) return
 
     // adjust header row position
     headerEl.style.left = `${-rowsEl.scrollLeft}px`
   }
 
-  // NodeDef update effect entry mode
+  // Reset scrolls when the entity changes (entry mode)
   useEffect(() => {
     if (edit) return
-    // Reset scrolls and set grid size
-    const tableDataRowsRefEl = tableDataRowsRef.current
-    tableDataRowsRefEl.scrollLeft = 0
-    tableDataRowsRefEl.scrollTop = 0
-
-    const updateGridSize = () => {
-      const { height, width } = elementOffset(tableDataRowsRef.current)
-
-      setGridSize((gridSizePrev) => ({
-        ...gridSizePrev,
-        width,
-        height,
-      }))
-    }
-
-    updateGridSize()
-
-    // Add resize event listener
-    const onWindowResize = () => {
-      debounce(updateGridSize, 'upgrade-grid-size', 200)()
-    }
-
-    window.addEventListener('resize', onWindowResize)
-
-    return () => {
-      window.removeEventListener('resize', onWindowResize)
-    }
+    const tableDataRowsEl = tableDataRowsRef.current
+    tableDataRowsEl.scrollLeft = 0
+    tableDataRowsEl.scrollTop = 0
   }, [edit, nodeDefUuid])
 
   const createRow = ({ renderType, node = null, key = undefined, canDelete = true, index = undefined, ref = null }) => {
@@ -171,11 +145,10 @@ const NodeDefEntityTableRows = (props: NodeDefEntityTableRowsProps) => {
         columnHeaderHeight={resizableCellHeight}
         edit={edit}
         entry={entry}
-        gridSize={gridSize}
         i={index}
         node={node}
         nodeDef={nodeDef}
-        nodeDefColumns={nodeDefColumns}
+        nodeDefColumns={nodeDefColumnsVisible}
         nodes={null}
         onSortBy={entry ? handleSortBy : undefined}
         parentNode={parentNode}
@@ -183,7 +156,6 @@ const NodeDefEntityTableRows = (props: NodeDefEntityTableRowsProps) => {
         readOnly={readOnly}
         recordUuid={recordUuid}
         renderType={renderType}
-        siblingEntities={nodes}
         sortCriteria={sortCriteria}
         surveyCycleKey={surveyCycleKey}
         surveyInfo={surveyInfo}
@@ -213,17 +185,15 @@ const NodeDefEntityTableRows = (props: NodeDefEntityTableRowsProps) => {
           onScroll={onScrollTableDataRows}
         >
           <div className="survey-form__node-def-entity-table-data-rows">
-            {gridSize.height > 0 &&
-              gridSize.width > 0 &&
-              sortedNodes.map((node, index) =>
-                createRow({
-                  renderType: NodeDefLayout.renderType.tableBody,
-                  node,
-                  key: `entity-table-row-${Node.getUuid(node)}`,
-                  canDelete: canDeleteNode,
-                  index,
-                })
-              )}
+            {sortedNodes.map((node, index) =>
+              createRow({
+                renderType: NodeDefLayout.renderType.tableBody,
+                node,
+                key: `entity-table-row-${Node.getUuid(node)}`,
+                canDelete: canDeleteNode,
+                index,
+              })
+            )}
           </div>
         </div>
       )}

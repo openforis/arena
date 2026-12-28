@@ -117,6 +117,7 @@ export default {
     'Kategori ini terlalu besar untuk memeriksa label yang hilang; coba lagi nanti atau gunakan kategori yang lebih kecil.',
   chainCannotBeSaved: 'Rantai analisis tidak valid dan tidak dapat disimpan',
   csv: {
+    duplicateHeaders: 'Ditemukan header duplikat: {{headers}}',
     emptyHeaderFound: 'Ditemukan header kosong pada kolom {{columnPosition}}',
     emptyHeaders: 'Ditemukan header kosong',
   },

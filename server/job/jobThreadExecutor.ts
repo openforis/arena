@@ -1,3 +1,4 @@
+import type { ArenaUuid } from '@openforis/arena-core'
 import { JobRepository, WebSocketEvent, WebSocketServer } from '@openforis/arena-server'
 
 import { throttle } from '@core/functionsDefer'
@@ -94,12 +95,12 @@ const _notifyJobUpdate = (jobSerialized: JobSerialized): void => {
 
 // ====== READ
 
-export const getActiveJobSummary = (userUuid: string) => activeJobSummariesByUserUuid.get(userUuid)
+export const getActiveJobSummary = (userUuid: ArenaUuid) => activeJobSummariesByUserUuid.get(userUuid)
 
 // ====== UPDATE
 
 export const cancelActiveJobByUserUuid = (
-  userUuid: string,
+  userUuid: ArenaUuid,
   { canceledByAdmin = false }: { canceledByAdmin?: boolean } = {}
 ): void => {
   const jobThread = userJobThreads.getThread(userUuid)
@@ -120,9 +121,9 @@ const _createFailedJobSummary = ({
   processed,
   total,
 }: {
-  jobUuid: string
+  jobUuid: ArenaUuid
   jobType: string
-  userUuid: string
+  userUuid: ArenaUuid
   surveyId?: number | null
   dateCreated: Date
   processed: number
@@ -155,9 +156,9 @@ export const createJobThreadListeners = ({
   surveyId,
   onUpdate,
 }: {
-  jobUuid: string
+  jobUuid: ArenaUuid
   jobType: string
-  userUuid: string
+  userUuid: ArenaUuid
   surveyId?: number | null
   onUpdate?: JobUpdateListener
 }): { onJobUpdate: JobUpdateListener; onThreadExit: () => void } => {
@@ -189,7 +190,7 @@ export const createJobThreadListeners = ({
 }
 
 // a job or the job info kept in the job queue
-type JobToExecute = { type: string; params: Record<string, any>; uuid: string }
+type JobToExecute = { type: string; params: Record<string, any>; uuid: ArenaUuid }
 
 export const executeJobThread = (job: JobToExecute, onUpdate?: JobUpdateListener): void => {
   const { type: jobType, params: jobParams, uuid: jobUuid } = job

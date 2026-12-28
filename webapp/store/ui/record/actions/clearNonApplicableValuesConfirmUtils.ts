@@ -1,3 +1,5 @@
+import type { ArenaUuid } from '@openforis/arena-core'
+
 import * as Node from '@core/record/node'
 import * as NodeDef from '@core/survey/nodeDef'
 import * as Survey from '@core/survey/survey'
@@ -30,7 +32,7 @@ export const getNodeDefLabelsToShow = ({
 }: {
   survey: any
   lang: string
-  nodeDefUuidsToClear: string[]
+  nodeDefUuidsToClear: ArenaUuid[]
 }): string[] => {
   const nodeDefs = nodeDefUuidsToClear.map((uuid) => Survey.getNodeDefByUuid(uuid)(survey)).filter(Boolean)
   const multipleEntityDefs = nodeDefs.filter(NodeDef.isMultipleEntity)

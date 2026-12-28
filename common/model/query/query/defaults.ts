@@ -1,3 +1,5 @@
+import type { ArenaUuid } from '@openforis/arena-core'
+
 import { Sort } from '../sort'
 import type { SortItem } from '../sort/sort'
 
@@ -8,13 +10,13 @@ export interface QueryItem {
   displayType: string
   filter: Record<string, any> | null
   sort: SortItem
-  entityDefUuid: string | null
-  attributeDefUuids: string[]
+  entityDefUuid: ArenaUuid | null
+  attributeDefUuids: ArenaUuid[]
   dimensions: string[]
   // aggregate function names (or custom aggregate function uuids) by measure node def uuid
   measures: Record<string, string[]>
-  filterRecordUuid?: string | null
-  filterRecordUuids?: string[]
+  filterRecordUuid?: ArenaUuid | null
+  filterRecordUuids?: ArenaUuid[]
 }
 
 export const defaults: QueryItem = {

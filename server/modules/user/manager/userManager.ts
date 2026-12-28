@@ -1,6 +1,13 @@
 import type { Writable } from 'node:stream'
 
-import { type ArenaAuthGroup, type ArenaSurvey, type ArenaUser, Objects, type UserTitle } from '@openforis/arena-core'
+import {
+  type ArenaAuthGroup,
+  type ArenaSurvey,
+  type ArenaUser,
+  ArenaUuid,
+  Objects,
+  type UserTitle,
+} from '@openforis/arena-core'
 
 import * as ActivityLog from '@common/activityLog/activityLog'
 import * as A from '@core/arena'
@@ -43,7 +50,6 @@ export const {
   resetUsersPrefsSurveyCycle,
   importNewUser,
   deleteUser,
-  deleteUsersWithExpiredInvitation,
 } = UserRepository
 
 export const {
@@ -219,7 +225,7 @@ const _attachAuthGroupsAndInvitationToUser = async ({
   t,
 }: {
   user: ArenaUser
-  invitationsByUserUuid?: Record<string, any>
+  invitationsByUserUuid?: Record<ArenaUuid, any>
   userGroups?: ArenaAuthGroup[]
   t?: DbClient
 }) => {
@@ -247,7 +253,7 @@ const _attachAuthGroupsAndInvitationToUsers = async ({
   t,
 }: {
   users: ArenaUser[]
-  invitationsByUserUuid?: Record<string, any>
+  invitationsByUserUuid?: Record<ArenaUuid, any>
   t: DbClient
 }) => {
   if (users.length === 0) return users
@@ -366,19 +372,6 @@ export const fetchUsersBySurveyId = (
     return _attachAuthGroupsAndInvitationToUsers({ users: usersFiltered, invitationsByUserUuid, t })
   })
 
-export const findUserByEmailAndPassword = async (
-  email: string,
-  password: string,
-  passwordCompareFn: (password: string, hash: string) => Promise<boolean> | boolean
-) => {
-  const user = await UserRepository.fetchUserAndPasswordByEmail(email)
-
-  if (user && (await passwordCompareFn(password, user.password)))
-    return _attachAuthGroupsAndInvitationToUser({ user: A.dissoc('password', user) })
-
-  return null
-}
-
 export {
   countUserAccessRequests,
   fetchUserAccessRequests,
@@ -456,7 +449,7 @@ const _insertOrDeleteUserGroup = async (
     authGroupsNew,
     userToUpdateOld,
     groupName,
-  }: { userUuid: string; authGroupsNew: ArenaAuthGroup[]; userToUpdateOld: ArenaUser; groupName: string },
+  }: { userUuid: ArenaUuid; authGroupsNew: ArenaAuthGroup[]; userToUpdateOld: ArenaUser; groupName: string },
   client: DbClient = db
 ) => {
   const group = User.getAuthGroupByName(groupName)(userToUpdateOld)
@@ -555,7 +548,7 @@ export const updateUserAuthGroupExtraProps = ({
   extraProps,
 }: {
   surveyId: number
-  userUuid: string
+  userUuid: ArenaUuid
   extraProps: { [key: string]: unknown }
 }) => AuthGroupRepository.updateUserGroupExtraProps({ surveyId, userUuid, extraProps })
 
@@ -569,7 +562,7 @@ export const updateUserPrefsAndFetchGroups = async (user: ArenaUser) => ({
 // ==== DELETE
 
 export const deleteUserFromSurvey = (
-  { user, userUuidToRemove, survey }: { user: ArenaUser; userUuidToRemove: string; survey: ArenaSurvey },
+  { user, userUuidToRemove, survey }: { user: ArenaUser; userUuidToRemove: ArenaUuid; survey: ArenaSurvey },
   client: DbClient = db
 ) =>
   client.tx((t) => {

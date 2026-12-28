@@ -1,4 +1,4 @@
-import type { ArenaTaxon, ArenaVernacularName } from '@openforis/arena-core'
+import type { ArenaTaxon, ArenaUuid, ArenaVernacularName } from '@openforis/arena-core'
 
 import type { ItemImage } from '@core/survey/itemImage'
 import * as Taxon from '@core/survey/taxon'
@@ -8,7 +8,7 @@ import { uuidv4 } from '@core/uuid'
 // a vernacular name in the form: uuid of the stored name (undefined for a new one)
 export type VernacularNameFormItem = {
   key: string
-  uuid?: string
+  uuid?: ArenaUuid
   name: string
   published?: boolean
 }

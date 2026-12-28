@@ -1,5 +1,8 @@
+import type { ArenaUser } from '@openforis/arena-core'
+
 import * as JobSerialized from '@common/job/jobSerialized'
 import * as A from '@core/arena'
+import * as User from '@core/user/user'
 
 export const jobStatus = {
   pending: 'pending',
@@ -7,12 +10,6 @@ export const jobStatus = {
   succeeded: 'succeeded',
   canceled: 'canceled',
   failed: 'failed',
-}
-
-export const jobEvents = {
-  created: 'created',
-  statusChange: 'statusChange', // Job has changed its status
-  progress: 'progress', // Job is running and the processed items changed
 }
 
 export const jobThreadMessageTypes = {
@@ -112,6 +109,17 @@ export const jobRowToSummary = (jobRow: Record<string, any>): Record<string, any
     [JobSerialized.keys.result]: props?.result ?? null,
   }
 }
+
+/**
+ * Returns true when the user can read the job summary: its result can hold a download token.
+ */
+export const canUserReadJobSummary = ({
+  user,
+  jobSummary,
+}: {
+  user: ArenaUser
+  jobSummary: Record<string, any>
+}): boolean => User.isSystemAdmin(user) || jobSummary[JobSerialized.keys.userUuid] === User.getUuid(user)
 
 export const jobRowToMonitorSummary = (jobRow: Record<string, any>): Record<string, any> => {
   const { dateCreated, userName, userEmail, surveyName } = jobRow

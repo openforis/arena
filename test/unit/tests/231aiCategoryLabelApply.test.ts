@@ -1,3 +1,5 @@
+import type { ArenaUuid } from '@openforis/arena-core'
+
 import type { CategoryItemLabelsUpdateAnswer } from '@common/ai/categoryItemLabels'
 import * as Category from '@core/survey/category'
 import * as NodeDef from '@core/survey/nodeDef'
@@ -20,7 +22,7 @@ import { resetSurveyDefs } from '@webapp/store/survey/actions/defs'
 import { metaUpdated } from '@webapp/store/survey/actions/metadata'
 
 let survey: any
-let speciesUuid: string
+let speciesUuid: ArenaUuid
 
 beforeAll(async () => {
   survey = await buildCategoryLabelsSurvey()

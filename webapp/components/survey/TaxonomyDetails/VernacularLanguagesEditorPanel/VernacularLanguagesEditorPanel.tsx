@@ -1,5 +1,7 @@
 import './VernacularLanguagesEditorPanel.scss'
 
+import type { ArenaUuid } from '@openforis/arena-core'
+
 import { standards } from '@core/app/languages'
 import { PanelRight } from '@webapp/components'
 import { ButtonIconDelete } from '@webapp/components/buttons'
@@ -14,7 +16,7 @@ type VernacularLanguagesEditorPanelProps = {
   langCodes: string[]
   onChange: (langCodes: string[], options?: { deleteUnpublishedVernacularNames?: boolean }) => void
   onClose: () => void
-  taxonomyUuid: string
+  taxonomyUuid: ArenaUuid
 }
 
 /**

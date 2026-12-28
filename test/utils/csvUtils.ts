@@ -1,5 +1,5 @@
-import { parse } from '@fast-csv/parse'
 import { load as csvLoadSync } from 'csv-load-sync'
+import { parse } from 'fast-csv'
 import fs from 'node:fs'
 
 export const parseCsv = (filePath) => csvLoadSync(filePath)

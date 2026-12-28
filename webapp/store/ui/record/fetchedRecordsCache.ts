@@ -1,4 +1,4 @@
-import type { ArenaRecordNodesMap } from '@openforis/arena-core'
+import type { ArenaRecordNodesMap, ArenaUuid } from '@openforis/arena-core'
 
 import * as Node from '@core/record/node'
 import * as Record from '@core/record/record'
@@ -51,7 +51,7 @@ export const fetchRecordAndNodesOnce = ({ surveyId, recordUuid }) => {
  * @param {object} nodes - The updated/created nodes, indexed by uuid.
  */
 export const mergeNodesIntoFetchedRecordsCache = (nodes: ArenaRecordNodesMap) => {
-  const nodesByRecordUuid: { [recordUuid: string]: ArenaRecordNodesMap } = {}
+  const nodesByRecordUuid: { [recordUuid: ArenaUuid]: ArenaRecordNodesMap } = {}
   for (const node of Object.values(nodes)) {
     const recordUuid = Node.getRecordUuid(node)
     if (!resolvedRecordsByUuid[recordUuid]) continue

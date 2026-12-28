@@ -1,6 +1,8 @@
 import React, { Suspense, useEffect, useState } from 'react'
 import { useLocation } from 'react-router'
 
+import type { ArenaUuid } from '@openforis/arena-core'
+
 import * as User from '@core/user/user'
 import { useSurveyId } from '@webapp/store/survey'
 import { useSystemConfigAiFeaturesEnabled } from '@webapp/store/system'
@@ -33,7 +35,7 @@ export const AssistantPanelHost = () => {
   const { pathname } = useLocation()
   const explorerEditMode = useExplorerEditMode()
   const user = useUser()
-  const userUuid: string | null = user ? User.getUuid(user) : null
+  const userUuid: ArenaUuid | null = user ? User.getUuid(user) : null
   const surveyId: number | null = useSurveyId() ?? null
 
   // mounted on the first open, then kept

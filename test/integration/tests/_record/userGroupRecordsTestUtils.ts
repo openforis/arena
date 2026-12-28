@@ -1,4 +1,4 @@
-import { ServiceRegistry } from '@openforis/arena-core'
+import { ArenaUuid, ServiceRegistry } from '@openforis/arena-core'
 import { ServerServiceType } from '@openforis/arena-server'
 
 import * as Record from '@core/record/record'
@@ -36,7 +36,7 @@ const userGroupServiceTest = {
     ),
 }
 
-const insertGroup = ({ surveyUuid, props }: { surveyUuid: string; props: object }): Promise<string> =>
+const insertGroup = ({ surveyUuid, props }: { surveyUuid: ArenaUuid; props: object }): Promise<string> =>
   db.one(
     `INSERT INTO user_group (survey_uuid, props) VALUES ($1, $2::jsonb) RETURNING uuid`,
     [surveyUuid, props],
@@ -75,7 +75,7 @@ export const restoreUserGroupService = (userGroupServicePrev: any): void => {
  */
 export const createSurveyWithUserGroupRecords = async (
   user: any
-): Promise<{ survey: any; recordUuidsByClusterNo: { [clusterNo: number]: string } }> => {
+): Promise<{ survey: any; recordUuidsByClusterNo: { [clusterNo: number]: ArenaUuid } }> => {
   const survey = await SB.survey(
     user,
     SB.entity(
@@ -85,7 +85,7 @@ export const createSurveyWithUserGroupRecords = async (
     )
   ).buildAndStore()
 
-  const recordUuidsByClusterNo: { [clusterNo: number]: string } = {}
+  const recordUuidsByClusterNo: { [clusterNo: number]: ArenaUuid } = {}
   for (const [clusterNo, team] of clusters) {
     // records stored one at a time (same survey RDB tables)
     const record = await /* NOSONAR */ RB.record(

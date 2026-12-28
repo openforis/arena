@@ -1,6 +1,6 @@
 import type { NextFunction, Request as ExpressRequest, Response } from 'express'
 
-import { Authorizer } from '@openforis/arena-core'
+import { ArenaUuid, Authorizer } from '@openforis/arena-core'
 import { Requests } from '@openforis/arena-server'
 
 import * as Record from '@core/record/record'
@@ -12,7 +12,7 @@ import * as Request from '@server/utils/request'
 import UnauthorizedError from '@server/utils/unauthorizedError'
 
 const _requireNotOwnedRecordsViewAllowed =
-  (getRecordUuids: (req: ExpressRequest) => string[]) =>
+  (getRecordUuids: (req: ExpressRequest) => ArenaUuid[]) =>
   async (req: ExpressRequest, res: Response, next: NextFunction): Promise<void> => {
     const { surveyId } = Request.getParams(req)
     const user = Request.getUser(req)

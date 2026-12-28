@@ -1,3 +1,5 @@
+import type { ArenaUuid } from '@openforis/arena-core'
+
 import * as NodeDef from '@core/survey/nodeDef'
 import * as Survey from '@core/survey/survey'
 import { buildAssistantSurvey, getDefByName } from '@test/unit/utils/assistantTestUtils'
@@ -35,7 +37,7 @@ const generationOf = (overrides: Partial<SuggestionGeneration> = {}): Suggestion
 })
 
 // a copy of cluster_notes with another uuid and name; temporary: created but not saved yet
-const withNewDef = (survey: any, uuid: string, temporary = false): any => {
+const withNewDef = (survey: any, uuid: ArenaUuid, temporary = false): any => {
   const source = getDefByName(survey, 'cluster_notes')
   const nodeDef = { ...source, uuid, id: undefined, temporary, props: { ...source.props, name: `def_${uuid}` } }
   return Survey.assocNodeDef({ nodeDef })(survey)

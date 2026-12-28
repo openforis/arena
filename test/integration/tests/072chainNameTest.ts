@@ -1,4 +1,4 @@
-import type { ArenaChain } from '@openforis/arena-core'
+import type { ArenaChain, ArenaUuid } from '@openforis/arena-core'
 
 import * as Chain from '@common/analysis/chain'
 import * as NodeDef from '@core/survey/nodeDef'
@@ -23,7 +23,7 @@ const insertChainWithoutName = async ({ surveyId, label }: { surveyId: number; l
   return uuid
 }
 
-const fetchChainName = async ({ surveyId, chainUuid }: { surveyId: number; chainUuid: string }) =>
+const fetchChainName = async ({ surveyId, chainUuid }: { surveyId: number; chainUuid: ArenaUuid }) =>
   Chain.getName(await ChainRepository.fetchChain({ surveyId, chainUuid }))
 
 const buildSurvey = (rootName: string) =>

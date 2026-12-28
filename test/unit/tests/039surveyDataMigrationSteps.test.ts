@@ -9,8 +9,8 @@ import {
 } from '@server/modules/survey/service/dataMigration/surveyDataMigrationSteps'
 
 describe('surveyDataMigrationSteps', () => {
-  it('has exactly ten entries', () => {
-    expect(surveyDataMigrationSteps).toHaveLength(10)
+  it('has exactly eleven entries', () => {
+    expect(surveyDataMigrationSteps).toHaveLength(11)
   })
 
   it('exposes the latest version as 3.1.3, computed via version comparison', () => {

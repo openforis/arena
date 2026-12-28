@@ -1,3 +1,4 @@
+import type { ArenaUuid } from '@openforis/arena-core'
 import { ClusterBus, JobRepository } from '@openforis/arena-server'
 
 import * as ProcessUtils from '@core/processUtils'
@@ -56,7 +57,7 @@ const publishCancelEvent = ({
 
 // ====== READ
 
-export const getActiveJobSummary = async (userUuid: string) => {
+export const getActiveJobSummary = async (userUuid: ArenaUuid) => {
   // Check local state first: this dyno's own in-memory state is always more current than the DB
   // for a job it actually knows about - no post-enqueue race window (the DB insert might not have
   // landed yet), and no loss of composite-job detail (jobRowToSummary can't reconstruct
@@ -75,7 +76,7 @@ export const getActiveJobSummary = async (userUuid: string) => {
   }
 }
 
-export const getJobSummary = async (jobUuid: string) => {
+export const getJobSummary = async (jobUuid: ArenaUuid) => {
   const localSummary = queue.getJobSummary(jobUuid)
   if (localSummary) return localSummary
 
@@ -95,7 +96,7 @@ export const getAllJobsSummary = async () => {
 
 // ====== UPDATE
 
-export const cancelActiveJobByUserUuid = async (userUuid: string): Promise<void> => {
+export const cancelActiveJobByUserUuid = async (userUuid: ArenaUuid): Promise<void> => {
   await queue.cancelJobByUserUuid(userUuid)
   await publishCancelEvent({
     eventType: clusterEventTypes.cancelByUserUuid,
@@ -104,7 +105,7 @@ export const cancelActiveJobByUserUuid = async (userUuid: string): Promise<void>
   })
 }
 
-export const cancelJobByUuid = async (jobUuid: string): Promise<void> => {
+export const cancelJobByUuid = async (jobUuid: ArenaUuid): Promise<void> => {
   const canceledByAdmin = true
   await queue.cancelJobByUuid(jobUuid, { canceledByAdmin })
   await publishCancelEvent({

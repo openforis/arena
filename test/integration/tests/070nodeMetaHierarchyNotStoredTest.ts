@@ -1,3 +1,5 @@
+import type { ArenaUuid } from '@openforis/arena-core'
+
 import { Schemata, TableNode } from '@common/model/db'
 import { Query } from '@common/model/query'
 import * as SchemaRdb from '@common/surveyRdb/schemaRdb'
@@ -115,7 +117,7 @@ describe('Node meta hierarchy not stored', () => {
       [Node.getUuid(treeNo)],
       (row) => row[columns.nodeAncestorUuid]
     )
-    const sortUuids = (uuids: string[]) => [...uuids].sort((uuidA, uuidB) => uuidA.localeCompare(uuidB))
+    const sortUuids = (uuids: ArenaUuid[]) => [...uuids].sort((uuidA, uuidB) => uuidA.localeCompare(uuidB))
     expect(sortUuids(ancestorUuids)).toEqual(sortUuids(getExpectedHierarchy(treeNo)))
   })
 

@@ -1,6 +1,8 @@
 /**
  * Helpers shared by the Design detectors, resolvers and definitions.
  */
+import type { ArenaUuid } from '@openforis/arena-core'
+
 import * as NodeDef from '@core/survey/nodeDef'
 import * as Survey from '@core/survey/survey'
 import { isCurrentNodeDef } from '@webapp/ai/tools/common/nodeDefLookup'
@@ -54,7 +56,7 @@ export const newDesignSuggestion = ({
  * @param {string} uuid - Node definition uuid.
  * @returns {object|null} The node definition; null when missing, deleted or not a design one.
  */
-export const findDesignNodeDef = (survey: any, uuid: string): any => {
+export const findDesignNodeDef = (survey: any, uuid: ArenaUuid): any => {
   const nodeDef = Survey.getNodeDefByUuid(uuid)(survey)
   return nodeDef && isCurrentNodeDef(nodeDef) ? nodeDef : null
 }
@@ -64,7 +66,7 @@ export const findDesignNodeDef = (survey: any, uuid: string): any => {
  * @param {string[]} uuids - Uuids created during the visit.
  * @returns {object[]} The node definitions, in the given order.
  */
-export const getNewSavedDesignNodeDefs = (survey: any, uuids: string[]): any[] =>
+export const getNewSavedDesignNodeDefs = (survey: any, uuids: ArenaUuid[]): any[] =>
   uuids
     .map((uuid) => findDesignNodeDef(survey, uuid))
     .filter((nodeDef) => nodeDef !== null && !NodeDef.isTemporary(nodeDef))
@@ -72,7 +74,7 @@ export const getNewSavedDesignNodeDefs = (survey: any, uuids: string[]): any[] =
 /**
  * Returns the node definition uuid of a target key (`<uuid>` or `<uuid>:<kind>`).
  */
-export const getTargetNodeDefUuid = (targetKey: string): string => targetKey.split(':')[0]
+export const getTargetNodeDefUuid = (targetKey: string): ArenaUuid => targetKey.split(':')[0]
 
 /**
  * Returns the part of a suggestion id after the kind ('missingTranslations:fr' → 'fr').

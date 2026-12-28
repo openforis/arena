@@ -1,3 +1,5 @@
+import type { ArenaUuid } from '@openforis/arena-core'
+
 import * as A from '@core/arena'
 import * as ObjectUtils from '@core/objectUtils'
 
@@ -137,7 +139,7 @@ export interface ActivityLog {
   content?: Record<string, any>
   system?: boolean
   dateCreated?: string
-  userUuid?: string
+  userUuid?: ArenaUuid
   // props associated from fetch
   [key: string]: unknown
 }
@@ -154,7 +156,7 @@ export const newActivity = (activityType: string, content: Record<string, any>, 
 // ====== READ
 
 export const { getId } = ObjectUtils
-export const getUserUuid: ActivityGetter<any> = A.prop(keys.userUuid)
+export const getUserUuid: ActivityGetter<ArenaUuid> = A.prop(keys.userUuid)
 export const getType: ActivityGetter<any> = A.prop(keys.type)
 export const getContent: ActivityGetter<any> = A.prop(keys.content)
 export const isSystem: ActivityGetter<any> = A.propEq(keys.system, true)
@@ -166,13 +168,13 @@ export const getCategory: ActivityGetter<any> = A.prop(keysContent.category)
 
 // Props associated from fetch
 export const getUserName: ActivityGetter<any> = A.prop(keys.userName)
-export const getRecordUuid: ActivityGetter<any> = A.prop(keys.recordUuid)
+export const getRecordUuid: ActivityGetter<ArenaUuid> = A.prop(keys.recordUuid)
 export const getKeysHierarchy: ActivityGetter<any> = A.propOr([], keys.keysHierarchy)
-export const getNodeDefUuid: ActivityGetter<any> = A.prop(keys.nodeDefUuid)
+export const getNodeDefUuid: ActivityGetter<ArenaUuid> = A.prop(keys.nodeDefUuid)
 export const getTargetUserName: ActivityGetter<any> = A.prop(keys.targetUserName)
-export const getTargetUserUuid: ActivityGetter<any> = A.prop(keys.targetUserUuid)
+export const getTargetUserUuid: ActivityGetter<ArenaUuid> = A.prop(keys.targetUserUuid)
 export const getTargetUserEmail: ActivityGetter<any> = A.prop(keys.targetUserEmail)
-export const getChainUuid: ActivityGetter<any> = A.prop(keys.chainUuid)
+export const getChainUuid: ActivityGetter<ArenaUuid> = A.prop(keys.chainUuid)
 export const getChainLabels: ActivityGetter<any> = A.prop(keys.chainLabels)
 
 // Content props

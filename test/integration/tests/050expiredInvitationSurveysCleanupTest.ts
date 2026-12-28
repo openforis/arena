@@ -1,4 +1,4 @@
-import { Promises } from '@openforis/arena-core'
+import { ArenaUuid, Promises } from '@openforis/arena-core'
 
 import * as AuthGroup from '@core/auth/authGroup'
 import * as Survey from '@core/survey/survey'
@@ -11,7 +11,7 @@ import { getContextUser } from '../config/context'
 // Surveys created accepting an access request can be deleted only when the invited user never logged in
 // (expired invitation) and the survey has not been modified since the invitation (activity log could be disabled).
 
-type TestItem = { surveyId: number; userUuid: string }
+type TestItem = { surveyId: number; userUuid: ArenaUuid }
 
 const invitationAgeDays = 8 // invitations expire after 1 week
 const createdItems: TestItem[] = []
@@ -31,14 +31,14 @@ const createSurveyWithInvitedUser = async (params: {
     updateUserPrefs: false,
   })
   const surveyId: number = Survey.getId(survey)
-  const surveyUuid: string = Survey.getUuid(Survey.getSurveyInfo(survey))
+  const surveyUuid: ArenaUuid = Survey.getUuid(Survey.getSurveyInfo(survey))
 
-  const userUuid: string = await db.one(
+  const userUuid: ArenaUuid = await db.one(
     `INSERT INTO "user" (name, email, status)
     VALUES ($1, $2, '${User.userStatus.INVITED}')
     RETURNING uuid`,
     [name, `${name}@openforis-arena.org`],
-    (row: { uuid: string }) => row.uuid
+    (row: { uuid: ArenaUuid }) => row.uuid
   )
   const item = { surveyId, userUuid }
   createdItems.push(item)

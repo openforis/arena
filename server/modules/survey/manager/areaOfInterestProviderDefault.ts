@@ -1,4 +1,4 @@
-import type { ArenaAreaOfInterest, ArenaAreaOfInterestProvider } from '@openforis/arena-core'
+import type { ArenaAreaOfInterest, ArenaAreaOfInterestProvider, ArenaUuid } from '@openforis/arena-core'
 import { Surveys } from '@openforis/arena-core'
 
 import { parseAreaOfInterestJson } from '@core/geo/areaOfInterestParser'
@@ -35,7 +35,7 @@ const fetchAreaOfInterest = async ({
   fileUuid,
 }: {
   surveyId: number
-  fileUuid: string
+  fileUuid: ArenaUuid
 }): Promise<ArenaAreaOfInterest | undefined> => {
   const fileSummary = await SurveyFileManager.fetchFileSummaryByUuid(surveyId, fileUuid)
   const content = fileSummary ? await SurveyFileManager.fetchFileContentAsBuffer({ surveyId, fileSummary }) : null

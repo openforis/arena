@@ -1,3 +1,5 @@
+import type { ArenaUuid } from '@openforis/arena-core'
+
 import * as A from '@core/arena'
 import * as AuthGroup from '@core/auth/authGroup'
 import * as ObjectUtils from '@core/objectUtils'
@@ -64,7 +66,7 @@ export const isInvitationExpired = A.propEq(keys.invitationExpired, true)
 
 // ====== AUTH GROUP
 export const getAuthGroupBySurveyUuid =
-  ({ surveyUuid, defaultToMainGroup = false }: { surveyUuid: string; defaultToMainGroup?: boolean }) =>
+  ({ surveyUuid, defaultToMainGroup = false }: { surveyUuid: ArenaUuid; defaultToMainGroup?: boolean }) =>
   (user: any) => {
     const authGroups = getAuthGroups(user)
     const authGroup = authGroups.find((group: unknown) => AuthGroup.getSurveyUuid(group as never) === surveyUuid)
@@ -96,7 +98,7 @@ export const getSurveyManagerGroup = (user: any) => user && getAuthGroups(user).
  * @returns The predicate.
  */
 const _isGroupOfOtherSurvey =
-  (surveyUuid: string | null) =>
+  (surveyUuid: ArenaUuid | null) =>
   (group: any): boolean =>
     AuthGroup.isSurveyGroup(group) && AuthGroup.getSurveyUuid(group) !== surveyUuid
 
@@ -107,7 +109,7 @@ const _isGroupOfOtherSurvey =
  * @returns A function returning true if the user has roles in other surveys.
  */
 export const hasAuthGroupsInOtherSurveys =
-  ({ surveyUuid }: { surveyUuid: string }) =>
+  ({ surveyUuid }: { surveyUuid: ArenaUuid }) =>
   (user: any): boolean =>
     getAuthGroups(user).some(_isGroupOfOtherSurvey(surveyUuid))
 
@@ -129,7 +131,7 @@ const _updateAuthGroups = (updateFn: (a: unknown[]) => unknown[]) => (user: any)
  * @param [params.surveyUuid] - UUID of the survey whose roles are kept (if null, only the global roles are kept).
  * @returns A function returning the updated user.
  */
-export const dissocAuthGroupsOfOtherSurveys = ({ surveyUuid = null }: { surveyUuid?: string | null }) =>
+export const dissocAuthGroupsOfOtherSurveys = ({ surveyUuid = null }: { surveyUuid?: ArenaUuid | null }) =>
   _updateAuthGroups((authGroups) => authGroups.filter((group) => !_isGroupOfOtherSurvey(surveyUuid)(group)))
 
 export const assocAuthGroup = (authGroup: any) => _updateAuthGroups(A.append(authGroup))

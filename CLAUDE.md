@@ -218,6 +218,9 @@ TypeScript 7 (native) is used for `tsc`, installed as the `@typescript/native` a
 **Types from `@openforis/arena-core`:**
 Most domain types are (or should be) defined in `@openforis/arena-core` (e.g. `ArenaSurvey`, `ArenaNodeDef`, `ArenaRecord`, `ArenaRecordNode`, `ArenaCategory`, `ArenaTaxonomy`, `ArenaUser`). Import them from there instead of redefining them locally. If a needed domain type is missing, point it out rather than creating a local duplicate. All arena-core types are `Arena`-prefixed (`ArenaSurvey`, `ArenaNodeDef`, `ArenaNodeDefEntity`, `ArenaRecord`, `ArenaRecordNode`, `ArenaValidation`, ...), so they don't clash with the `core/` module namespaces: import them without `as` renames. Use `ArenaAnyNodeDef` for a node def of any type.
 
+**UUIDs:**
+Use `ArenaUuid` (from `@openforis/arena-core`, an alias of `string`) for every field, parameter, return value, map key or collection item holding a UUID (`uuid`, `nodeDefUuid`, `Record<ArenaUuid, ...>`, `Set<ArenaUuid>`, ...). ESLint (`no-restricted-syntax`) reports the variables, parameters and properties named `...Uuid` / `...Uuids` typed as `string`.
+
 **Single `@openforis/arena-core` version:**
 `@openforis/arena-core` is a direct dependency and a dependency of `@openforis/arena-server`: both must resolve to the same version (one copy), otherwise the services registered by arena-server in the `ServiceRegistry` singleton are not visible to arena. When updating either package, align the arena-core version range with the one required by arena-server and run `yarn dedupe @openforis/arena-core`; the CI `build` job fails if `yarn.lock` resolves more than one arena-core version.
 

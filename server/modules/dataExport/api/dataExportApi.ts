@@ -1,5 +1,7 @@
 import type { Router } from 'express'
 
+import type { ArenaUuid } from '@openforis/arena-core'
+
 import { ExportFileNameGenerator } from '@common/dataExport/exportFileNameGenerator'
 import { FileFormats } from '@core/fileFormats'
 import { isUuid } from '@core/uuid'
@@ -11,7 +13,7 @@ import * as SurveyService from '@server/modules/survey/service/surveyService'
 import * as Request from '@server/utils/request'
 import * as DataExportService from '../service/dataExportService'
 
-const checkExportUuid = (exportUuid: string) => {
+const checkExportUuid = (exportUuid: ArenaUuid) => {
   if (!isUuid(exportUuid)) {
     throw new Error('Invalid exportUuid specified')
   }

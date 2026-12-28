@@ -1,6 +1,6 @@
 import { marked } from 'marked'
 
-import type { ArenaAuthGroup, ArenaI18n, ArenaSurvey, ArenaUser } from '@openforis/arena-core'
+import type { ArenaAuthGroup, ArenaI18n, ArenaSurvey, ArenaUser, ArenaUuid } from '@openforis/arena-core'
 
 import * as AuthGroup from '@core/auth/authGroup'
 import * as i18nFactory from '@core/i18n/i18nFactory'
@@ -19,7 +19,7 @@ import * as UserManager from '../manager/userManager'
 
 import { UserInviteEmail, type UserInviteEmailParams } from './userInviteEmail'
 
-export const getResetPasswordUrl = ({ serverUrl, uuid }: { serverUrl: string; uuid: string }) =>
+export const getResetPasswordUrl = ({ serverUrl, uuid }: { serverUrl: string; uuid: ArenaUuid }) =>
   `${serverUrl}/guest/resetPassword/${uuid}`
 
 const _getPrettyFormatUserName = ({ user, i18n }: { user: ArenaUser; i18n: ArenaI18n }) => {
@@ -57,7 +57,7 @@ const _generateResetPasswordAndSendEmail = async (
   }
 }
 
-const _checkUserCanBeInvited = (userToInvite: ArenaUser, surveyUuid: string) => {
+const _checkUserCanBeInvited = (userToInvite: ArenaUser, surveyUuid: ArenaUuid) => {
   if (!User.hasAccepted(userToInvite)) {
     throw new SystemError(
       'appErrors:userHasPendingInvitation',
@@ -158,7 +158,7 @@ const _checkCanInviteToGroup = ({
  * @returns {Promise<boolean>} - True if the user is involved only in the specified survey.
  */
 export const isUserInvolvedOnlyInSurvey = async (
-  { userToInvite, surveyUuid }: { userToInvite: ArenaUser; surveyUuid: string },
+  { userToInvite, surveyUuid }: { userToInvite: ArenaUser; surveyUuid: ArenaUuid },
   client: DbClient = db
 ) => {
   if (User.isSystemAdmin(userToInvite) || User.hasAuthGroupsInOtherSurveys({ surveyUuid })(userToInvite)) {

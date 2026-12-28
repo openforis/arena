@@ -1,11 +1,13 @@
 import { APIRequestContext, expect, request } from '@playwright/test'
 
+import type { ArenaUuid } from '@openforis/arena-core'
+
 import { AiFeatureCategory } from '@common/ai/features'
 
 import type { TestUser } from './testUsers'
 
 type JobSummary = {
-  uuid: string
+  uuid: ArenaUuid
   status: string
   ended: boolean
   succeeded: boolean
@@ -186,12 +188,12 @@ export class ArenaApi {
   /**
    * Returns the uuid of the logged-in test user (the key of the localStorage settings).
    */
-  async getCurrentUserUuid(): Promise<string> {
+  async getCurrentUserUuid(): Promise<ArenaUuid> {
     const { user } = await this.get('/auth/user')
     return user.uuid
   }
 
-  async waitForJob(jobUuid: string): Promise<JobSummary> {
+  async waitForJob(jobUuid: ArenaUuid): Promise<JobSummary> {
     const start = Date.now()
     for (;;) {
       const job: JobSummary = await this.get(`/api/jobs/${jobUuid}`) // NOSONAR
@@ -216,7 +218,7 @@ export class ArenaApi {
   /**
    * Returns the uuid of the root entity of the published survey.
    */
-  async getRootNodeDefUuid(surveyId: number): Promise<string> {
+  async getRootNodeDefUuid(surveyId: number): Promise<ArenaUuid> {
     const { nodeDefs } = await this.get(
       `/api/survey/${surveyId}/nodeDefs?cycle=0&draft=false&validate=false&includeAnalysis=false`
     )
@@ -239,10 +241,10 @@ export class ArenaApi {
     cycle = '0',
   }: {
     surveyId: number
-    nodeDefUuid: string
+    nodeDefUuid: ArenaUuid
     csv: string
     cycle?: string
-  }): Promise<{ uuid: string }> {
+  }): Promise<{ uuid: ArenaUuid }> {
     const url = `/api/survey/${surveyId}/data-import/flat-data`
     const response = await this.requestContext.post(url, {
       headers: this.headers,
@@ -355,7 +357,7 @@ export class ArenaApi {
    * Deletes the message with the specified UUID; it does nothing if the message does not exist anymore.
    * @param {string} messageUuid - UUID of the message to delete.
    */
-  async deleteMessageIfExists(messageUuid: string): Promise<void> {
+  async deleteMessageIfExists(messageUuid: ArenaUuid): Promise<void> {
     await this.requestContext.delete(`/api/message/${messageUuid}`, { headers: this.headers })
   }
 

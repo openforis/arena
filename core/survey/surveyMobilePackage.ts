@@ -1,3 +1,5 @@
+import type { ArenaUuid } from '@openforis/arena-core'
+
 import * as Survey from '@core/survey/survey'
 import * as SurveyAreaOfInterest from '@core/survey/surveyAreaOfInterest'
 import * as SurveyBranding from '@core/survey/surveyBranding'
@@ -5,7 +7,7 @@ import * as SurveyFile from '@core/survey/surveyFile'
 
 import * as ItemImageUtils from './itemImage'
 
-export type MobilePackageFileSummary = { uuid: string; type: string; name?: string; size?: number }
+export type MobilePackageFileSummary = { uuid: ArenaUuid; type: string; name?: string; size?: number }
 
 const getPreloadedMapLayerFileSummaries = (surveyInfo: any): MobilePackageFileSummary[] => {
   if (!Survey.isPreloadedMapLayersEnabled(surveyInfo)) return []
@@ -75,7 +77,7 @@ const getFileSummaries = (surveyInfo: any): MobilePackageFileSummary[] => [
  */
 const getAllFileSummaries = (
   survey: any,
-  { excludedFileUuids = [] }: { excludedFileUuids?: string[] } = {}
+  { excludedFileUuids = [] }: { excludedFileUuids?: ArenaUuid[] } = {}
 ): MobilePackageFileSummary[] => {
   const excluded = new Set(excludedFileUuids)
   const surveyInfo = Survey.getSurveyInfo(survey)

@@ -1,10 +1,12 @@
+import type { ArenaUuid } from '@openforis/arena-core'
+
 import { Query } from '@common/model/query'
 import { getEntityViewDataCountRequest } from '@webapp/service/api/surveyRdb'
 import { DataExplorerState } from '@webapp/store/dataExplorer/state'
 
 const { chartTypes, displayTypes } = DataExplorerState
 
-const newAggregateQuery = (dimensionUuid: string) =>
+const newAggregateQuery = (dimensionUuid: ArenaUuid) =>
   Query.assocMeasures({ m1: ['avg'] })(
     Query.assocDimensions([dimensionUuid])(
       Query.assocMode(Query.modes.aggregate)(Query.create({ entityDefUuid: 'e1' }))

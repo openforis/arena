@@ -1,4 +1,11 @@
-import { type ArenaSurvey, type ArenaSurveyProps, type ArenaUser, Numbers, Objects } from '@openforis/arena-core'
+import {
+  type ArenaSurvey,
+  type ArenaSurveyProps,
+  type ArenaUser,
+  ArenaUuid,
+  Numbers,
+  Objects,
+} from '@openforis/arena-core'
 import { DBMigrator, Schemata } from '@openforis/arena-server'
 
 import * as ActivityLog from '@common/activityLog/activityLog'
@@ -29,6 +36,7 @@ import { nameMaxLength } from '@server/modules/collectImport/service/collectImpo
 import * as SrsRepository from '@server/modules/geo/repository/srsRepository'
 import * as NodeDefManager from '@server/modules/nodeDef/manager/nodeDefManager'
 import * as NodeDefRepository from '@server/modules/nodeDef/repository/nodeDefRepository'
+import * as NodeDefIdsCache from '@server/modules/record/repository/nodeDefIdsCache'
 import * as NodeRepository from '@server/modules/record/repository/nodeRepository'
 import * as RecordRepository from '@server/modules/record/repository/recordRepository'
 import * as SurveyFileManager from '@server/modules/survey/manager/surveyFileManager'
@@ -184,7 +192,7 @@ export const insertSurvey = async (
   } = params
 
   // Insert survey row on its own (not wrapped in a held-open transaction): DBMigrator.migrateSurveySchema
-  // below opens its own separate db connections (CREATE SCHEMA + db-migrate), so if it ran inside an open
+  // below opens its own separate db connections (CREATE SCHEMA + migrations), so if it ran inside an open
   // transaction here, that transaction's connection would sit idle while a second connection is acquired
   // from the same pool. Under concurrent survey creation this starves the pool (no connectionTimeoutMillis
   // is configured) and can hang the whole server, since every other request also needs a pool connection.
@@ -789,7 +797,7 @@ export const updateSurveyProps = (
   })
 
 const deleteUnusedSurveyFilesByType = async (
-  { surveyId, type, usedFileUuids }: { surveyId: number; type: string; usedFileUuids: Set<string> },
+  { surveyId, type, usedFileUuids }: { surveyId: number; type: string; usedFileUuids: Set<ArenaUuid> },
   client: DbClient
 ) => {
   const fileSummaries = await SurveyFileManager.fetchFileSummariesByType({ surveyId, type }, client)
@@ -888,7 +896,7 @@ export const updateSurveyOwner = (
     surveyId,
     ownerUuid,
     system = false,
-  }: { user: ArenaUser; surveyId: number; ownerUuid: string; system?: boolean },
+  }: { user: ArenaUser; surveyId: number; ownerUuid: ArenaUuid; system?: boolean },
   client: DbClient = db
 ) =>
   client.tx(async (t) => {
@@ -920,6 +928,7 @@ export const deleteSurvey = async (
       await UserRepository.deleteUsersPrefsSurvey(surveyId, t)
     }
   })
+  NodeDefIdsCache.clearNodeDefIds({ surveyId })
   if (filesToDelete.length > 0) {
     await SurveyFileManager.deleteFilesContentByUuids({ surveyId, fileSummaries: filesToDelete })
   }
@@ -933,6 +942,32 @@ export const deleteTemporarySurveys = ({ olderThan24Hours }: { olderThan24Hours?
     }
     return surveyIds.length
   })
+
+/**
+ * Deletes the DB schemas of surveys that no longer exist (e.g. left behind by a failed survey creation or import),
+ * together with their files in the file storage.
+ * @returns The ids of the surveys whose schemas have been deleted.
+ */
+export const deleteStaleSurveySchemas = async (client: DbClient = db): Promise<number[]> => {
+  const surveyIds = await SurveyRepository.fetchStaleSchemaSurveyIds(client)
+  const deletedSurveyIds: number[] = []
+  for (const surveyId of surveyIds) {
+    try {
+      // files first: if their deletion fails, the schema is kept and the cleanup retried on the next run
+      await SurveyFileManager.deleteAllSurveyFilesContent({ surveyId }) // NOSONAR
+      // NOSONAR: one survey at a time, to limit the load on the DB and the file storage
+      await client.tx(async (t) => {
+        await SurveyRepository.dropSurveySchema(surveyId, t)
+        await SchemaRdbRepository.dropSchema(surveyId, t)
+      })
+      NodeDefIdsCache.clearNodeDefIds({ surveyId })
+      deletedSurveyIds.push(surveyId)
+    } catch (error) {
+      Logger.error(`error deleting stale schema of survey ${surveyId}: ${error.stack || error}`)
+    }
+  }
+  return deletedSurveyIds
+}
 
 export const deleteAllActivityLog = ({ surveyId }: { surveyId: number }, client: DbClient = db) =>
   ActivityLogRepository.deleteAll({ surveyId }, client)

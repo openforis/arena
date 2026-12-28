@@ -1,5 +1,7 @@
 import type { Request as ExpressRequest, RequestHandler, Response as ExpressResponse, Router } from 'express'
 
+import type { ArenaUuid } from '@openforis/arena-core'
+
 import type { MapCustomLayerScope } from '@core/map/customLayers/mapCustomLayer'
 import * as AuthMiddleware from '@server/modules/auth/authApiMiddleware'
 import { MapCapabilitiesService } from '@server/modules/geo/service/mapCapabilitiesService'
@@ -30,7 +32,7 @@ const handle =
  * Reads the survey id and the user uuid of a request.
  * @returns {{surveyId: number, userUuid: string}} The ids.
  */
-const getSurveyAndUser = (req: ExpressRequest): { surveyId: number; userUuid: string } => {
+const getSurveyAndUser = (req: ExpressRequest): { surveyId: number; userUuid: ArenaUuid } => {
   const { surveyId } = Request.getParams(req)
   return { surveyId: Number(surveyId), userUuid: Request.getUserUuid(req) }
 }

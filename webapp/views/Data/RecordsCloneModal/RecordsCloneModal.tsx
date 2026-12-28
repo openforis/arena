@@ -2,7 +2,7 @@ import './RecordsCloneModal.scss'
 
 import { useCallback, useState } from 'react'
 
-import { Objects } from '@openforis/arena-core'
+import { ArenaUuid, Objects } from '@openforis/arena-core'
 
 import { RecordCycle } from '@core/record/recordCycle'
 import { Button, RadioButtonGroup } from '@webapp/components'
@@ -22,7 +22,7 @@ const sources = {
 
 type RecordsCloneModalProps = {
   onClose: () => void
-  selectedRecordsUuids: string[]
+  selectedRecordsUuids: ArenaUuid[]
 }
 
 export const RecordsCloneModal = (props: RecordsCloneModalProps) => {

@@ -3,7 +3,7 @@ import './NodeDefCloneFromSurveyDialog.scss'
 
 import React, { useCallback, useState } from 'react'
 
-import type { ArenaAnyNodeDef } from '@openforis/arena-core'
+import type { ArenaAnyNodeDef, ArenaUuid } from '@openforis/arena-core'
 
 import * as NodeDef from '@core/survey/nodeDef'
 import * as NodeDefLayout from '@core/survey/nodeDefLayout'
@@ -18,8 +18,8 @@ import { SourceNodeDefSelection, SurveyNodeDefsTreeView } from './SurveyNodeDefs
 
 type ConfirmParams = {
   sourceSurveyId: number | string
-  sourceNodeDefUuid: string
-  targetParentNodeDefUuid: string
+  sourceNodeDefUuid: ArenaUuid
+  targetParentNodeDefUuid: ArenaUuid
 }
 
 type NodeDefCloneFromSurveyDialogProps = {
@@ -40,7 +40,7 @@ export const NodeDefCloneFromSurveyDialog = (props: NodeDefCloneFromSurveyDialog
   const surveyCurrentHierarchy = Survey.getHierarchy()(surveyCurrent)
 
   const [sourceNodeDefSelection, setSourceNodeDefSelection] = useState<SourceNodeDefSelection | null>(null)
-  const [targetEntityDefUuid, setTargetEntityDefUuid] = useState<string>(NodeDef.getUuid(currentNodeDef))
+  const [targetEntityDefUuid, setTargetEntityDefUuid] = useState<ArenaUuid>(NodeDef.getUuid(currentNodeDef))
 
   const onConfirmClick = useCallback(() => {
     onConfirm({

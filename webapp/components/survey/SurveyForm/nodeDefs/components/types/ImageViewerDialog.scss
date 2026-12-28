@@ -1,0 +1,31 @@
+.image-viewer-dialog {
+  .modal-content {
+    max-width: min(90vw, 1400px);
+  }
+
+  &__file-name {
+    margin-top: 0.5rem;
+    text-align: center;
+    overflow-wrap: anywhere;
+  }
+
+  .survey-form__node-def-file__preview-image {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-width: min(300px, 80vw);
+    min-height: 100px;
+
+    .loading-bar {
+      position: relative;
+      width: 200px;
+    }
+
+    img {
+      max-width: 100%;
+      // room left for the dialog margin (10vh), title, file name and footer: the download button must stay visible
+      max-height: max(100px, calc(90vh - 15rem));
+      object-fit: contain;
+    }
+  }
+}

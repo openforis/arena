@@ -4,7 +4,7 @@
  * never refreshed after a save, and a provider test or a model list can take many seconds, so a copy is always stale
  * by the time it is written. Old provider keys (no AAD) are encrypted again with their AAD on every write.
  */
-import type { ArenaUser } from '@openforis/arena-core'
+import type { ArenaUser, ArenaUuid } from '@openforis/arena-core'
 
 import { ENV } from '@core/processUtils'
 import * as UserUtils from '@core/user/user'
@@ -28,13 +28,13 @@ import {
 } from './aiProviderPrefs'
 
 export type AiPrefsWriterDeps = {
-  updateAiPrefs: (userUuid: string, update: AiPrefsUpdate) => Promise<StoredAiPrefs | null>
+  updateAiPrefs: (userUuid: ArenaUuid, update: AiPrefsUpdate) => Promise<StoredAiPrefs | null>
   cipher: KeyCipher
   isEncryptionConfigured: () => boolean
   // org-hosted base URLs: an old key (no AAD) is accepted for these endpoints only (see isLegacyKeyAllowed)
   allowlist: string[]
   // the envelopes among those given that are stored in the record of another user (copied)
-  findCopiedEnvelopes: (args: { userUuid: string; envelopes: string[] }, client: Queryable) => Promise<string[]>
+  findCopiedEnvelopes: (args: { userUuid: ArenaUuid; envelopes: string[] }, client: Queryable) => Promise<string[]>
 }
 
 // returns the AI prefs to store, or null when there is nothing to change
@@ -111,7 +111,7 @@ export const changeAiPrefs = async ({
 }
 
 export type CopiedLegacyKeysDeps = {
-  readAllAiPrefs: () => Promise<{ userUuid: string; aiPrefs: StoredAiPrefs | null }[]>
+  readAllAiPrefs: () => Promise<{ userUuid: ArenaUuid; aiPrefs: StoredAiPrefs | null }[]>
   updateAiPrefs: AiPrefsWriterDeps['updateAiPrefs']
   getKeyId: (envelope: string) => string | null
 }

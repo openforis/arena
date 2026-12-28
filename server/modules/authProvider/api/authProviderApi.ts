@@ -1,6 +1,6 @@
 import type { NextFunction, Response as ExpressResponse, Router } from 'express'
 
-import type { ArenaUser } from '@openforis/arena-core'
+import type { ArenaUser, ArenaUuid } from '@openforis/arena-core'
 
 import * as User from '@core/user/user'
 import * as FileUtils from '@server/utils/file/fileUtils'
@@ -27,7 +27,7 @@ const handleError = (error: ApiError, res: ExpressResponse, next: NextFunction) 
 }
 
 // only the user themself or a system admin can see and change their sign-in methods
-const checkCanManageSignInMethods = (req): { user: ArenaUser; userUuid: string } => {
+const checkCanManageSignInMethods = (req): { user: ArenaUser; userUuid: ArenaUuid } => {
   const user = Request.getUser(req)
   const { userUuid } = Request.getParams(req)
   if (User.getUuid(user) !== userUuid && !User.isSystemAdmin(user)) {

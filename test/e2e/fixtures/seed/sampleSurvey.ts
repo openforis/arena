@@ -64,6 +64,10 @@ export type SampleSurveyOptions = {
   records?: SampleRecord[]
   /** Whether to add the image attribute "cluster_photo" to the cluster; default false. */
   withClusterImage?: boolean
+  /** Whether "cluster_photo" shows the image preview in the form; default false. */
+  clusterImagePreviewShown?: boolean
+  /** Whether "cluster_photo" is multiple; default false. */
+  clusterImageMultiple?: boolean
   /** Whether to add the sampling point data category (items with a location); default false. */
   withSamplingPointData?: boolean
 }
@@ -137,6 +141,8 @@ export const insertSampleSurvey = async (options: SampleSurveyOptions): Promise<
     records = [],
     languages,
     withClusterImage = false,
+    clusterImagePreviewShown = false,
+    clusterImageMultiple = false,
     withSamplingPointData = false,
   } = options
 
@@ -158,7 +164,10 @@ export const insertSampleSurvey = async (options: SampleSurveyOptions): Promise<
     ? [
         createAttributeBuilder(clusterImage, false)
           .prop(NodeDef.propKeys.fileType, NodeDef.fileTypeValues.image)
-          .prop(NodeDef.propKeys.screenCaptureInMapAllowed, true),
+          .prop(NodeDef.propKeys.screenCaptureInMapAllowed, true)
+          .prop(NodeDef.propKeys.imagePreviewShown, clusterImagePreviewShown)
+          .prop(NodeDef.propKeys.multiple, clusterImageMultiple)
+          .layoutSize({ w: 1, h: clusterImagePreviewShown ? 4 : 1 }),
       ]
     : []
 

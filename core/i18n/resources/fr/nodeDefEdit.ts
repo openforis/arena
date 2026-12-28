@@ -160,6 +160,7 @@ Ex. this.region = nom_attribut_region
     maxFileSize: 'Taille maximale du fichier (Mo)',
     numberOfFiles: 'Allez dans Validations pour modifier le nombre Min. et Max. de fichiers.',
     showGeotagInformation: 'Afficher les informations de géolocalisation',
+    showImagePreview: "Afficher l'aperçu de l'image dans le formulaire",
     allowScreenCaptureInMap: "Autoriser l'enregistrement de captures d'écran dans la vue carte",
   },
   filterVariable: 'Variable pour filtrer les éléments',

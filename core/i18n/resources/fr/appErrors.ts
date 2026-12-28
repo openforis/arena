@@ -123,6 +123,7 @@ export default {
     'Cette catégorie est trop grande pour vérifier les libellés manquants ; réessayez plus tard ou utilisez une catégorie plus petite.',
   chainCannotBeSaved: 'La chaîne est invalide et ne peut pas être sauvegardée',
   csv: {
+    duplicateHeaders: 'En-têtes en double trouvés : {{headers}}',
     emptyHeaderFound: 'En-tête vide trouvé à la colonne {{columnPosition}}',
     emptyHeaders: 'En-têtes vides trouvés',
   },

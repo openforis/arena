@@ -6,6 +6,7 @@ import {
   ArenaRecordNode,
   ArenaSurvey,
   ArenaUser,
+  ArenaUuid,
   Authorizer,
 } from '@openforis/arena-core'
 import { Requests } from '@openforis/arena-server'
@@ -72,7 +73,7 @@ const _determineRecordAccessByUserGroup = async ({
 }: {
   user: ArenaUser
   surveyId: number
-  recordUuid: string
+  recordUuid: ArenaUuid
   pendingNode?: ArenaRecordNode | null
   fetchSurveyAndAccessFiltersByCycle: FetchSurveyAndAccessFiltersByCycle
 }): Promise<RecordAccess> => {
@@ -144,15 +145,16 @@ const _requireRecordAccess =
     sendForbiddenError(req, res)
   }
 
-const _getRecordUuidsParam = (req: ExpressRequest): string[] => Requests.getArrayParam('recordUuids')(req) as string[]
+const _getRecordUuidsParam = (req: ExpressRequest): ArenaUuid[] =>
+  Requests.getArrayParam('recordUuids')(req) as string[]
 
-const _getMergeRecordUuidsParams = (req: ExpressRequest): string[] => {
+const _getMergeRecordUuidsParams = (req: ExpressRequest): ArenaUuid[] => {
   const { sourceRecordUuid, targetRecordUuid } = Request.getParams(req)
   return [sourceRecordUuid, targetRecordUuid]
 }
 
 const _requireRecordsAccess =
-  (accessType: RecordAccessType, getRecordUuids: (req: ExpressRequest) => string[] = _getRecordUuidsParam) =>
+  (accessType: RecordAccessType, getRecordUuids: (req: ExpressRequest) => ArenaUuid[] = _getRecordUuidsParam) =>
   async (req: ExpressRequest, res: Response, next: NextFunction): Promise<void> => {
     const { surveyId } = Request.getParams(req)
     const recordUuids = getRecordUuids(req)

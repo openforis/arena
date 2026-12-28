@@ -1,3 +1,5 @@
+import type { ArenaUuid } from '@openforis/arena-core'
+
 import { db } from '@server/db/db'
 import Job from '@server/job/job'
 import { jobToJSON } from '@server/job/jobUtils'
@@ -72,7 +74,7 @@ describe('Job initLogger', () => {
     const originalLogger = job.testLogger
 
     // the uuid is read-only, but jobCreator reassigns it
-    ;(job as { uuid: string }).uuid = 'reassigned-uuid'
+    ;(job as { uuid: ArenaUuid }).uuid = 'reassigned-uuid'
 
     expect(() => job.initLogger()).not.toThrow()
     expect(job.testLogger).toBeDefined()

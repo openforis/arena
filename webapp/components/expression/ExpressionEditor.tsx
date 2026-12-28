@@ -2,6 +2,8 @@ import './ExpressionEditor.scss'
 
 import { useCallback, useEffect, useState } from 'react'
 
+import type { ArenaUuid } from '@openforis/arena-core'
+
 import * as A from '@core/arena'
 import * as Expression from '@core/expressionParser/expression'
 import * as NodeDef from '@core/survey/nodeDef'
@@ -24,8 +26,8 @@ type ExpressionEditorProps = {
   qualifier: string // used to generate test ids
   placeholder?: boolean // true if the element is a placeholder
   query?: string // String representing the expression
-  nodeDefUuidContext?: string // Entity
-  nodeDefUuidCurrent?: string // Attribute
+  nodeDefUuidContext?: ArenaUuid // Entity
+  nodeDefUuidCurrent?: ArenaUuid // Attribute
   excludeCurrentNodeDef?: boolean
   mode?: any
   types?: any[] // allowed expression types

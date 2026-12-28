@@ -1,7 +1,7 @@
 import type { Response as ExpressResponse } from 'express'
 import type { Writable } from 'node:stream'
 
-import type { ArenaUser } from '@openforis/arena-core'
+import type { ArenaUser, ArenaUuid } from '@openforis/arena-core'
 import { Authorizer } from '@openforis/arena-core'
 
 import { ExportFileNameGenerator } from '@common/dataExport/exportFileNameGenerator'
@@ -97,7 +97,7 @@ export const cloneTaxonomyFromSurvey = async ({
 }: {
   user: ArenaUser
   sourceSurveyId: number
-  sourceTaxonomyUuid: string
+  sourceTaxonomyUuid: ArenaUuid
   targetSurveyId: number
 }) => {
   const sourceSurveyIdValidated = _validateSurveyId({ surveyId: sourceSurveyId, paramName: 'sourceSurveyId' })
@@ -125,7 +125,7 @@ export const exportTaxa = async ({
   draft = false,
 }: {
   surveyId: number
-  taxonomyUuid: string
+  taxonomyUuid: ArenaUuid
   outputStream: Writable
   fileFormat: string
   draft?: boolean
@@ -157,7 +157,7 @@ export const exportTaxaImportTemplate = async ({
   withImages = false,
 }: {
   surveyId: number
-  taxonomyUuid: string
+  taxonomyUuid: ArenaUuid
   draft: boolean
   res: ExpressResponse
   fileFormat: string
@@ -205,7 +205,7 @@ export const importTaxonomy = ({
 }: {
   user: ArenaUser
   surveyId: number
-  taxonomyUuid: string
+  taxonomyUuid: ArenaUuid
   inputFileId: string
   fileFormat: string
 }) => {

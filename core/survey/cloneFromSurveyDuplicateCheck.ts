@@ -1,3 +1,5 @@
+import type { ArenaUuid } from '@openforis/arena-core'
+
 export type CloneFromSurveyDuplicateCheckResult = {
   key: string
   params: { name: string }
@@ -30,7 +32,7 @@ export const checkCloneFromSurveyDuplicate = <T>({
 }: {
   targetSurveyItems: T[]
   sourceItem: T
-  getUuid: (item: T) => string
+  getUuid: (item: T) => ArenaUuid
   getName: (item: T) => string
   uuidDuplicateErrorKey: string
   nameDuplicateErrorKey: string

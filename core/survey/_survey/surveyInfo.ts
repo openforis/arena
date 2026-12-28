@@ -173,8 +173,6 @@ export const getSRSIndex = (survey) => {
   return srssIndex
 }
 
-export const getDefaultSRS = A.pipe(getSRS, A.head)
-
 export const getStatus = (surveyInfo) => {
   const published = isPublished(surveyInfo)
   const draft = isDraft(surveyInfo)

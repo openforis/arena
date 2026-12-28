@@ -1,5 +1,7 @@
 import { useCallback } from 'react'
 
+import type { ArenaUuid } from '@openforis/arena-core'
+
 import { NodeValueFormatter } from '@core/record/nodeValueFormatter'
 import { appModuleUri, noHeaderModules } from '@webapp/app/appModules'
 import { ResizableModal } from '@webapp/components'
@@ -55,8 +57,8 @@ type RecordEditModalProps = {
   initialState?: Record<string, any>
   onClose?: (...args: any[]) => any
   onRequestClose?: (...args: any[]) => any
-  parentNodeUuid?: string
-  recordUuid: string
+  parentNodeUuid?: ArenaUuid
+  recordUuid: ArenaUuid
 }
 
 export const RecordEditModal = (props: RecordEditModalProps) => {

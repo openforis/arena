@@ -448,9 +448,9 @@ const AuthProviderEdit = (): React.ReactElement => {
 
   const onTestSignIn = useCallback(async () => {
     const providerId = draft!.id!
-    const ticket = await fetchExternalLoginTicket({ providerId, mode: 'test' })
+    const mode = await fetchExternalLoginTicket({ providerId, mode: 'test' })
     globalThis.location.assign(
-      getExternalLoginStartUrl({ providerId, query: { ticket, returnTo: globalThis.location.pathname } })
+      getExternalLoginStartUrl({ providerId, query: { mode, returnTo: globalThis.location.pathname } })
     )
   }, [draft])
 

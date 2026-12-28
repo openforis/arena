@@ -10,14 +10,15 @@ import * as RecordService from '@server/modules/record/service/recordService'
 
 const lockName = 'scheduler-record-preview-cleanup'
 
-const deleteRecordsPreview = async (olderThan24Hours = false) => {
+// only records older than 24 hours, also at startup: newer ones may be open in a form preview on another instance
+const deleteRecordsPreview = async () => {
   try {
     await runWithClusterLock({
       lockName,
       fn: async () => {
         Logger.debug('Deleting stale preview records')
 
-        const count = await RecordService.deleteRecordsPreview(olderThan24Hours)
+        const count = await RecordService.deleteRecordsPreview(true)
 
         Logger.debug(`${count} stale preview records deleted`)
       },
@@ -31,5 +32,5 @@ export const init = async () => {
   await deleteRecordsPreview()
 
   Logger.debug('Schedule job to be executed every day at 00:00')
-  schedule.scheduleJob('0 0 * * *', async () => await deleteRecordsPreview(true))
+  schedule.scheduleJob('0 0 * * *', deleteRecordsPreview)
 }

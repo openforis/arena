@@ -1,5 +1,7 @@
 import type { Page } from '@playwright/test'
 
+import type { ArenaUuid } from '@openforis/arena-core'
+
 import { TestId } from '@webapp/utils/testId'
 import { expect, test } from '../fixtures'
 import type { ArenaApi } from '../fixtures/arenaApi'
@@ -69,7 +71,7 @@ const navigateInApp = async (page: Page, uri: string): Promise<void> => {
  * @param {string} id - Suggestion id.
  * @returns {Promise<boolean>} True when the state exists and holds nothing of the suggestion.
  */
-const isSuggestionGone = async (page: Page, userUuid: string, id: string): Promise<boolean> => {
+const isSuggestionGone = async (page: Page, userUuid: ArenaUuid, id: string): Promise<boolean> => {
   const state = await readSuggestionState(page, userUuid)
   // no stored state yet: not gone, keep waiting
   if (!state) return false

@@ -1,6 +1,8 @@
 import camelize from 'camelize'
 import type { Readable } from 'node:stream'
 
+import type { ArenaUuid } from '@openforis/arena-core'
+
 import * as UserAccessRequest from '@core/user/userAccessRequest'
 import { db, type DbClient } from '@server/db/db'
 import * as DbUtils from '@server/db/dbUtils'
@@ -78,7 +80,7 @@ export const fetchUserAccessRequestByEmail = (
   )
 
 export const fetchUserAccessRequestByUuid = (
-  { uuid }: { uuid: string },
+  { uuid }: { uuid: ArenaUuid },
   client: DbClient = db
 ): Promise<UserAccessRequest.UserAccessRequest | null> =>
   client.oneOrNone(
@@ -109,7 +111,7 @@ export const updateUserAccessRequestStatus = (
     userUuid,
     email,
     status,
-  }: { userUuid: string | null; email: string; status: UserAccessRequest.UserAccessRequestStatus },
+  }: { userUuid: ArenaUuid | null; email: string; status: UserAccessRequest.UserAccessRequestStatus },
   client: DbClient = db
 ) =>
   client.oneOrNone(

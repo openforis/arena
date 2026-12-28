@@ -2,6 +2,12 @@ export default {
   dontShowAgain: `Ne prikazuj ponovo`,
   experimental: 'Eksperimentalno',
   items: {
+    imagePreview: {
+      title: 'Pregled slike u formularu za unos podataka',
+      description: `Atributi tipa datoteka sa vrstom **Slika** sada mogu prikazati fotografiju direktno u formularu za unos podataka: u dizajneru obrasca izmenite atribut i označite **Prikaži pregled slike u formularu**.
+
+Pregled prati visinu koju atribut ima u dizajneru obrasca, gde rezervisano mesto pokazuje njegov položaj. Pri unosu podataka kliknite na pregled da vidite veću sliku i preuzmete originalnu datoteku pomoću **Preuzmi**. Pregledi se učitavaju tek kada postanu vidljivi, pa formulari sa mnogo fotografija ostaju brzi.`,
+    },
     itemImages: {
       title: 'Slike stavki kategorija i taksona',
       description: `Stavke kategorija i taksoni sada mogu imati **slike** (do 5 po stavci), npr. referentne fotografije klase korišćenja zemljišta ili vrste drveća: otvorite stavku u uređivaču kategorija, ili takson u uređivaču taksonomije, i kliknite na **Dodaj sliku** (ili prevucite ili nalepite sliku). Podesite tip slike, natpis i autora; kliknite na sliku da je uvećate ili preuzmete.

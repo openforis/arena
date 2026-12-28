@@ -1,3 +1,5 @@
+import type { ArenaUuid } from '@openforis/arena-core'
+
 import { Query } from '@common/model/query'
 import { FileFormats } from '@core/fileFormats'
 import * as NodeDef from '@core/survey/nodeDef'
@@ -23,7 +25,7 @@ const cycle = Survey.cycleOneKey
 describe('Data Explorer user group access', () => {
   let survey: any = null
   let userGroupServicePrev: any = null
-  let recordUuidsByClusterNo: { [clusterNo: number]: string } = {}
+  let recordUuidsByClusterNo: { [clusterNo: number]: ArenaUuid } = {}
 
   const getDefUuid = (name: string) => NodeDef.getUuid(Survey.getNodeDefByName(name)(survey))
 

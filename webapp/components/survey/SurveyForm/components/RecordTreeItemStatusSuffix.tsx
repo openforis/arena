@@ -1,5 +1,7 @@
 import { useMemo } from 'react'
 
+import type { ArenaUuid } from '@openforis/arena-core'
+
 import { useRecordTreeItemStatus } from '@webapp/store/ui/record'
 
 import { RecordPageStatusIcon } from './RecordPageStatusIcon'
@@ -20,8 +22,8 @@ type Props = {
  * @param item - Tree item
  * @returns Descendant page node def UUIDs
  */
-const collectDescendantPageUuids = (item: TreeItemLike): string[] => {
-  const uuids: string[] = []
+const collectDescendantPageUuids = (item: TreeItemLike): ArenaUuid[] => {
+  const uuids: ArenaUuid[] = []
   const visit = (child: TreeItemLike) => {
     uuids.push(child.key)
     child.items?.forEach(visit)
@@ -36,7 +38,7 @@ const collectDescendantPageUuids = (item: TreeItemLike): string[] => {
  * @param item - Root tree item of the subtree
  * @returns Map of page UUID to descendant UUIDs
  */
-const buildDescendantPageUuidsByPage = (item: TreeItemLike): Record<string, string[]> => {
+const buildDescendantPageUuidsByPage = (item: TreeItemLike): Record<string, ArenaUuid[]> => {
   const map: Record<string, string[]> = {}
   const visit = (node: TreeItemLike) => {
     map[node.key] = collectDescendantPageUuids(node)

@@ -1,6 +1,6 @@
 import { useSelector } from 'react-redux'
 
-import type { ArenaRecord } from '@openforis/arena-core'
+import type { ArenaRecord, ArenaUuid } from '@openforis/arena-core'
 import { ArenaAnyNodeDef, Objects, Records } from '@openforis/arena-core'
 
 import * as RecordCore from '@core/record/record'
@@ -23,15 +23,15 @@ export type TreeItemStatus = {
 }
 
 type Params = {
-  pageNodeDefUuid: string
+  pageNodeDefUuid: ArenaUuid
   /** Direct tree-subtree descendants of this page (page node def UUIDs). */
-  descendantPageUuids: string[]
+  descendantPageUuids: ArenaUuid[]
   /**
    * For each page UUID in this item's subtree (including self), the list of
    * descendant page UUIDs under that page. Used for correct own-page scoping
    * during collapsed rollup.
    */
-  descendantPageUuidsByPage: Record<string, string[]>
+  descendantPageUuidsByPage: Record<string, ArenaUuid[]>
   isTreeItemExpanded: boolean
 }
 
@@ -57,7 +57,7 @@ const EMPTY_PAGE_EVAL: PageEvalResult = {
  * @param pageNodeDefUuid - Page entity node def UUID
  * @returns Page entity node, or null when unresolved
  */
-const getPageEntity = (pageNodeDefUuid: string, state: unknown) => {
+const getPageEntity = (pageNodeDefUuid: ArenaUuid, state: unknown) => {
   const record = RecordState.getRecord(state)
   if (!record) return null
   return resolvePageEntity({
@@ -75,7 +75,7 @@ const getPageEntity = (pageNodeDefUuid: string, state: unknown) => {
  * @param pageNodeDefUuid - Page entity node def UUID
  * @returns True when the page has own key/required (or conditionally required) attributes
  */
-const pageHasOwnCompletableAttributes = (pageNodeDefUuid: string, state: unknown): boolean => {
+const pageHasOwnCompletableAttributes = (pageNodeDefUuid: ArenaUuid, state: unknown): boolean => {
   const survey = SurveyState.getSurvey(state)
   const pageNodeDef = Survey.getNodeDefByUuid(pageNodeDefUuid)(survey)
   if (!pageNodeDef) return false
@@ -101,7 +101,7 @@ const getPageCompletionPercent = ({
   ownOnly,
   state,
 }: {
-  pageNodeDefUuid: string
+  pageNodeDefUuid: ArenaUuid
   ownOnly: boolean
   state: unknown
 }): number | null => {
@@ -134,13 +134,13 @@ const getPageCompletionPercent = ({
  * @returns Page evaluation flags
  */
 const evaluatePage = (
-  uuid: string,
-  descendantPageUuidsByPage: Record<string, string[]>,
+  uuid: ArenaUuid,
+  descendantPageUuidsByPage: Record<string, ArenaUuid[]>,
   record: ArenaRecord,
   state: unknown,
   { instanceScoped = false }: { instanceScoped?: boolean } = {}
 ): PageEvalResult => {
-  let scopeEntityUuid: string | undefined
+  let scopeEntityUuid: ArenaUuid | undefined
 
   if (instanceScoped) {
     const survey = SurveyState.getSurvey(state)
@@ -185,8 +185,8 @@ const evaluatePage = (
  * @returns Aggregated tree item status
  */
 const rollupCollapsedStatus = (
-  scopedUuids: string[],
-  descendantPageUuidsByPage: Record<string, string[]>,
+  scopedUuids: ArenaUuid[],
+  descendantPageUuidsByPage: Record<string, ArenaUuid[]>,
   record: ArenaRecord,
   state: unknown,
   instanceScoped = false
@@ -259,7 +259,7 @@ const getNonMultipleTreeItemStatus = (
  * @param pageNodeDef - Multiple page node def
  * @returns Parent entity UUID, or null when the parent cannot be resolved
  */
-const getMultiplePageScopeEntityUuid = (pageNodeDef: ArenaAnyNodeDef, state: unknown): string | null => {
+const getMultiplePageScopeEntityUuid = (pageNodeDef: ArenaAnyNodeDef, state: unknown): ArenaUuid | null => {
   const record = RecordState.getRecord(state)
   if (!record) return null
   return resolveMultiplePageScopeEntityUuid({

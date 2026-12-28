@@ -1,9 +1,9 @@
 import axios from 'axios'
 
-import type { ArenaAnyNodeDef, ArenaNodeDefPropsAdvanced } from '@openforis/arena-core'
+import type { ArenaAnyNodeDef, ArenaNodeDefPropsAdvanced, ArenaUuid } from '@openforis/arena-core'
 
 // ==== READ
-export const fetchNodeDef = async ({ surveyId, nodeDefUuid }: { surveyId: number; nodeDefUuid: string }) => {
+export const fetchNodeDef = async ({ surveyId, nodeDefUuid }: { surveyId: number; nodeDefUuid: ArenaUuid }) => {
   const {
     data: { nodeDef },
   } = await axios.get(`/api/survey/${surveyId}/nodeDef/${nodeDefUuid}`, {})
@@ -27,8 +27,8 @@ export const putNodeDefProps = async ({
   propsAdvanced,
 }: {
   surveyId: number
-  nodeDefUuid: string
-  parentUuid?: string | null
+  nodeDefUuid: ArenaUuid
+  parentUuid?: ArenaUuid | null
   cycle: string
   props?: object
   propsAdvanced?: ArenaNodeDefPropsAdvanced
@@ -80,7 +80,7 @@ export const deleteNodeDef = ({
   surveyCycleKey,
 }: {
   surveyId: number
-  nodeDefUuid: string
+  nodeDefUuid: ArenaUuid
   surveyCycleKey: string
 }) => axios.delete(`/api/survey/${surveyId}/nodeDef/${nodeDefUuid}`, { params: { surveyCycleKey } })
 
@@ -90,7 +90,7 @@ export const deleteNodeDefs = ({
   surveyCycleKey,
 }: {
   surveyId: number
-  nodeDefUuids: string[]
+  nodeDefUuids: ArenaUuid[]
   surveyCycleKey: string
 }) => axios.delete(`/api/survey/${surveyId}/nodeDefs`, { params: { surveyCycleKey, nodeDefUuids } })
 
@@ -119,8 +119,8 @@ export const moveNodeDef = async ({
   targetParentNodeDefUuid,
 }: {
   surveyId: number
-  nodeDefUuid: string
-  targetParentNodeDefUuid: string
+  nodeDefUuid: ArenaUuid
+  targetParentNodeDefUuid: ArenaUuid
 }) => {
   const {
     data: { nodeDefsValidation, nodeDefsUpdated },
@@ -136,7 +136,7 @@ export const convertNodeDef = async ({
   toType,
 }: {
   surveyId: number
-  nodeDefUuid: string
+  nodeDefUuid: ArenaUuid
   toType: string
 }) => {
   const {
@@ -155,8 +155,8 @@ export const cloneNodeDefFromSurvey = async ({
 }: {
   surveyId: number
   sourceSurveyId: number
-  sourceNodeDefUuid: string
-  targetParentNodeDefUuid: string
+  sourceNodeDefUuid: ArenaUuid
+  targetParentNodeDefUuid: ArenaUuid
 }) => {
   const {
     data: { nodeDefsValidation, nodeDefsUpdated, categoriesCloned, taxonomiesCloned },
@@ -174,8 +174,8 @@ export const cloneNodeDef = async ({
   targetParentNodeDefUuid,
 }: {
   surveyId: number
-  nodeDefUuid: string
-  targetParentNodeDefUuid: string
+  nodeDefUuid: ArenaUuid
+  targetParentNodeDefUuid: ArenaUuid
 }) => {
   const {
     data: { nodeDefsValidation, nodeDefsUpdated },

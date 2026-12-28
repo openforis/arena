@@ -1,4 +1,4 @@
-import { type ArenaRecordNode, Dates } from '@openforis/arena-core'
+import { type ArenaRecordNode, ArenaUuid, Dates } from '@openforis/arena-core'
 
 import { Schemata } from '@common/model/db'
 import * as A from '@core/arena'
@@ -13,11 +13,14 @@ import { isUuid, uuidPattern } from '@core/uuid'
 import { db, DbClient } from '@server/db/db'
 import * as DbUtils from '@server/db/dbUtils'
 
+import * as NodeDefIdsCache from './nodeDefIdsCache'
+
 const { keys: refDataKeys } = NodeRefData
 const { keys: categoryItemKeys } = CategoryItem
 const { keys: taxonKeys } = Taxon
 
-export const tableColumnsInsert = [
+const tableColumnsSelect = [
+  'id',
   'uuid',
   'date_created',
   'date_modified',
@@ -26,9 +29,12 @@ export const tableColumnsInsert = [
   'node_def_uuid',
   'value',
   'meta',
-] // Used for node values batch insert
+]
 
-const tableColumnsSelect = ['id', ...tableColumnsInsert]
+// node_def_id is written next to node_def_uuid (which it will replace), but not read: the nodes keep their nodeDefUuid
+const nodeDefIdColumnName = 'node_def_id'
+
+const tableColumnsInsert = [...tableColumnsSelect.slice(1), nodeDefIdColumnName]
 
 // computed column with the node hierarchy (not stored in the db), moved into meta by dbTransformCallback
 const hierarchyColumnName = 'hierarchy'
@@ -46,7 +52,7 @@ const dbTransformCallback = (row: Record<string, unknown>): ArenaRecordNode => {
   // build a new object instead of deleting the row keys: "delete" would switch it to the (much bigger) V8 dictionary mode
   const node: Record<string, any> = {}
   for (const [columnName, value] of Object.entries(row)) {
-    if (columnName === hierarchyColumnName) continue
+    if (columnName === hierarchyColumnName || columnName === nodeDefIdColumnName) continue
     let nodeKey = nodeKeyByColumnName[columnName]
     if (!nodeKey) {
       nodeKey = A.camelize(columnName)
@@ -75,6 +81,88 @@ const createDbTransformCallbackCompacting = () => {
 }
 
 const _toValueQueryParam = (value: unknown) => (value === null || A.isEmpty(value) ? null : JSON.stringify(value))
+
+const emptyNodeDefIdByUuid: ReadonlyMap<ArenaUuid, string> = new Map()
+
+// node def ids by uuid, used to store the node meta dictionaries indexed by child def id (see Node.toStoredMeta)
+// and the node_def_id column
+const _fetchNodeDefIdByUuid = async (
+  {
+    surveyId,
+    metas,
+    nodeDefUuids: nodeDefUuidsParam = [],
+  }: { surveyId: number; metas: Iterable<ArenaRecordNode['meta']>; nodeDefUuids?: Iterable<ArenaUuid> },
+  client: DbClient
+): Promise<ReadonlyMap<ArenaUuid, string>> => {
+  const nodeDefUuids = new Set<ArenaUuid>(nodeDefUuidsParam)
+  for (const meta of metas) {
+    for (const uuid of Node.getMetaNodeDefUuidsToStore(meta)) nodeDefUuids.add(uuid)
+  }
+  if (nodeDefUuids.size === 0) return emptyNodeDefIdByUuid
+  const { idByUuid } = await NodeDefIdsCache.getNodeDefIds({ surveyId, nodeDefUuids }, client)
+  return idByUuid
+}
+
+// stored meta and node def id (null if not found: the db trigger fills it from node_def_uuid) of the nodes to write
+const _toStoredNodes = async (
+  { surveyId, nodes }: { surveyId: number; nodes: ArenaRecordNode[] },
+  client: DbClient
+): Promise<{ meta: Record<string, unknown>; nodeDefId: string | null }[]> => {
+  const metas = nodes.map(Node.getMeta)
+  const nodeDefIdByUuid = await _fetchNodeDefIdByUuid(
+    { surveyId, metas, nodeDefUuids: nodes.map((node) => Node.getNodeDefUuid(node)) },
+    client
+  )
+  return nodes.map((node, index) => ({
+    meta: Node.toStoredMeta(metas[index], nodeDefIdByUuid),
+    nodeDefId: nodeDefIdByUuid.get(Node.getNodeDefUuid(node)) ?? null,
+  }))
+}
+
+/**
+ * SQL condition on the node def of the nodes with the given alias: node_def_id among the ids of the node defs with the given uuids.
+ * @param uuidsParam - SQL expression (query parameter or quoted values) with the node def uuids.
+ */
+export const getNodeDefIdInUuidsCondition = ({
+  schema,
+  alias = 'n',
+  uuidsParam,
+  not = false,
+}: {
+  schema: string
+  alias?: string
+  uuidsParam: string
+  not?: boolean
+}): string =>
+  `${alias}.${nodeDefIdColumnName} ${not ? 'NOT IN' : 'IN'} (SELECT nd_ids.id FROM ${schema}.node_def nd_ids WHERE nd_ids.uuid IN (${uuidsParam}))`
+
+const _nodeDefIdInUuids = getNodeDefIdInUuidsCondition
+
+// converts in place the meta of the nodes just read from the db (short keys, dictionaries indexed by child def id)
+// into the in-memory one
+const _fromStoredNodesMeta = async <T extends ArenaRecordNode | null>(
+  { surveyId, nodes }: { surveyId: number; nodes: T[] },
+  client: DbClient
+): Promise<T[]> => {
+  const nodeDefIds = new Set<string>()
+  for (const node of nodes) {
+    for (const id of Node.getStoredMetaNodeDefIds(node?.meta as Record<string, unknown>)) nodeDefIds.add(id)
+  }
+  // node def ids fetched only when needed: nodes with only stored flags (e.g. dV) are converted too
+  const uuidById =
+    nodeDefIds.size === 0
+      ? emptyNodeDefIdByUuid
+      : (await NodeDefIdsCache.getNodeDefIds({ surveyId, nodeDefIds }, client)).uuidById
+  for (const node of nodes) {
+    if (node) node.meta = Node.fromStoredMeta(node.meta as Record<string, unknown>, uuidById) as ArenaRecordNode['meta']
+  }
+  return nodes
+}
+
+const _fromStoredNodeMeta = async <T extends ArenaRecordNode | null>(
+  { surveyId, node }: { surveyId: number; node: T },
+  client: DbClient
+): Promise<T> => (await _fromStoredNodesMeta({ surveyId, nodes: [node] }, client))[0]
 
 /**
  * Returns the SQL expression of the hierarchy (ancestor uuids, root first, as a jsonb array) of the node with the given alias,
@@ -116,9 +204,9 @@ const _getAncestorUuidSelect = ({
   ancestorLevelsByNodeDefUuid,
 }: {
   schema: string
-  ancestorLevelsByNodeDefUuid: Record<string, number>
+  ancestorLevelsByNodeDefUuid: Record<ArenaUuid, number>
 }): { field: string; joins: string[] } => {
-  const nodeDefUuidsByLevels = new Map<number, string[]>()
+  const nodeDefUuidsByLevels = new Map<number, ArenaUuid[]>()
   for (const [nodeDefUuid, levels] of Object.entries(ancestorLevelsByNodeDefUuid)) {
     if (!isUuid(nodeDefUuid)) throw new Error(`Invalid node def uuid: ${nodeDefUuid}`)
     if (levels < 1) continue
@@ -172,7 +260,7 @@ export const getNodeSelectQuery = ({
   includeRecordUuid?: boolean
   includeRecordInfo?: boolean
   includeSurveyUuid?: boolean
-  ancestorLevelsByNodeDefUuid?: Record<string, number>
+  ancestorLevelsByNodeDefUuid?: Record<ArenaUuid, number>
   includeHierarchy?: boolean
   draft?: boolean
 }) => {
@@ -252,12 +340,12 @@ export const countNodesWithMissingFile = (
     surveyId,
     nodeDefFileUuids,
     recordUuid = null,
-  }: { surveyId: number; nodeDefFileUuids: string[]; recordUuid?: string },
+  }: { surveyId: number; nodeDefFileUuids: ArenaUuid[]; recordUuid?: ArenaUuid },
   client: DbClient = db
 ) => {
   const schema = Schemata.getSchemaSurvey(surveyId)
   const whereConditions = [
-    `n.node_def_uuid IN ($/nodeDefFileUuids:csv/)`,
+    _nodeDefIdInUuids({ schema, uuidsParam: '$/nodeDefFileUuids:csv/' }),
     `n.value IS NOT NULL`,
     `n.value->>'${Node.valuePropsFile.fileUuid}' IS NOT NULL`,
     `NOT EXISTS (SELECT 1 FROM ${schema}.file f WHERE f.uuid = (n.value->>'${Node.valuePropsFile.fileUuid}')::uuid)`,
@@ -283,7 +371,11 @@ export const countNodesWithMissingFile = (
  * @returns {Promise<object>} - Counts indexed by record uuid (only records with missing files).
  */
 export const countNodesWithMissingFileByRecordUuids = async (
-  { surveyId, nodeDefFileUuids, recordUuids }: { surveyId: number; nodeDefFileUuids: string[]; recordUuids: string[] },
+  {
+    surveyId,
+    nodeDefFileUuids,
+    recordUuids,
+  }: { surveyId: number; nodeDefFileUuids: ArenaUuid[]; recordUuids: ArenaUuid[] },
   client: DbClient = db
 ) => {
   if (nodeDefFileUuids.length === 0 || recordUuids.length === 0) return {}
@@ -291,7 +383,7 @@ export const countNodesWithMissingFileByRecordUuids = async (
   const rows = await client.any(
     `SELECT n.record_uuid, COUNT(n.*)
     FROM ${schema}.node n
-    WHERE n.node_def_uuid IN ($/nodeDefFileUuids:csv/)
+    WHERE ${_nodeDefIdInUuids({ schema, uuidsParam: '$/nodeDefFileUuids:csv/' })}
       AND n.record_uuid IN ($/recordUuids:csv/)
       AND n.value->>'${Node.valuePropsFile.fileUuid}' IS NOT NULL
       AND NOT EXISTS (SELECT 1 FROM ${schema}.file f WHERE f.uuid = (n.value->>'${Node.valuePropsFile.fileUuid}')::uuid)
@@ -315,7 +407,7 @@ export const countNodesWithMissingFileByRecordUuids = async (
  * @returns {Promise<Array<{fileUuid: string, recordUuid: string}>>} - The matching file-attribute nodes.
  */
 export const fetchFileValueNodesByNodeDefUuids = (
-  { surveyId, nodeDefUuids }: { surveyId: number; nodeDefUuids: string[] },
+  { surveyId, nodeDefUuids }: { surveyId: number; nodeDefUuids: ArenaUuid[] },
   client: DbClient = db
 ) => {
   if (A.isEmpty(nodeDefUuids)) return []
@@ -326,18 +418,18 @@ export const fetchFileValueNodesByNodeDefUuids = (
   return client.manyOrNone(
     `
     WITH RECURSIVE subtree AS (
-      SELECT n.uuid, n.record_uuid, n.node_def_uuid, n.value
+      SELECT n.uuid, n.record_uuid, n.node_def_id, n.value
       FROM ${schema}.node n
       JOIN ${schema}.record r ON r.uuid = n.record_uuid AND r.preview = true
-      WHERE n.node_def_uuid IN ($/nodeDefUuids:csv/)
+      WHERE ${_nodeDefIdInUuids({ schema, uuidsParam: '$/nodeDefUuids:csv/' })}
       UNION
-      SELECT c.uuid, c.record_uuid, c.node_def_uuid, c.value
+      SELECT c.uuid, c.record_uuid, c.node_def_id, c.value
       FROM ${schema}.node c
       JOIN subtree ON c.parent_uuid = subtree.uuid
     )
     SELECT n.record_uuid AS "recordUuid", n.value ->> '${Node.valuePropsFile.fileUuid}' AS "fileUuid"
     FROM subtree n
-    JOIN ${schema}.node_def nd ON nd.uuid = n.node_def_uuid AND nd.type = '${NodeDef.nodeDefType.file}'
+    JOIN ${schema}.node_def nd ON nd.id = n.node_def_id AND nd.type = '${NodeDef.nodeDefType.file}'
     WHERE n.value ->> '${Node.valuePropsFile.fileUuid}' IS NOT NULL`,
     { nodeDefUuids }
   )
@@ -347,13 +439,13 @@ export const fetchFileValueNodesByNodeDefUuids = (
 
 export const insertNode = async (surveyId: number, node: ArenaRecordNode, draft: boolean, client: DbClient = db) => {
   // items with default values (e.g. empty child applicability) and the hierarchy are not stored to save space
-  const meta = Node.toStoredMeta(Node.getMeta(node))
+  const [{ meta, nodeDefId }] = await _toStoredNodes({ surveyId, nodes: [node] }, client)
 
   await client.query(
     `
     INSERT INTO ${Schemata.getSchemaSurvey(surveyId)}.node
-        (uuid, record_uuid, parent_uuid, node_def_uuid, value, meta)
-    VALUES ($1, $2, $3, $4, $5::jsonb, $6::jsonb)
+        (uuid, record_uuid, parent_uuid, node_def_uuid, value, meta, node_def_id)
+    VALUES ($1, $2, $3, $4, $5::jsonb, $6::jsonb, $7)
     `,
     [
       Node.getUuid(node),
@@ -362,6 +454,7 @@ export const insertNode = async (surveyId: number, node: ArenaRecordNode, draft:
       Node.getNodeDefUuid(node),
       _toValueQueryParam(Node.getValue(node, null)),
       meta,
+      nodeDefId,
     ]
   )
 
@@ -371,20 +464,18 @@ export const insertNode = async (surveyId: number, node: ArenaRecordNode, draft:
   return { ...nodeAdded, [Node.keys.created]: true }
 }
 
-export const insertNodesFromValues = (surveyId: number, nodeValues: unknown[][], client: DbClient = db) =>
-  client.none(DbUtils.insertAllQuery(Schemata.getSchemaSurvey(surveyId), 'node', tableColumnsInsert, nodeValues))
-
 export const insertNodesInBatch = async (
   { surveyId, nodes = [] }: { surveyId: number; nodes?: ArenaRecordNode[] },
   client: DbClient = db
 ) => {
   if (nodes.length === 0) return []
 
+  const nodesStored = await _toStoredNodes({ surveyId, nodes }, client)
   const query = DbUtils.insertAllQueryBatch(
     Schemata.getSchemaSurvey(surveyId),
     'node',
     tableColumnsInsert,
-    nodes.map((node) => ({
+    nodes.map((node, index) => ({
       ...node,
       date_created: Dates.formatForStorage(Node.getDateCreated(node)),
       date_modified: Dates.formatForStorage(Node.getDateModified(node)),
@@ -392,9 +483,11 @@ export const insertNodesInBatch = async (
       parent_uuid: Node.getParentUuid(node),
       node_def_uuid: Node.getNodeDefUuid(node),
       value: _toValueQueryParam(Node.getValue(node)),
-      meta: Node.toStoredMeta(Node.getMeta(node)),
+      meta: nodesStored[index].meta,
+      [nodeDefIdColumnName]: nodesStored[index].nodeDefId,
     }))
   )
+  // RETURNING id sets the ids of the inserted nodes; empty values are stored as SQL NULL (not JSON null).
   // Passing no parameters (rather than []) tells pg-promise to send the query as-is: `query` was
   // already built with every value embedded as a literal (see DbUtils.insertAllQueryBatch above),
   // so re-running it through pg-promise's own $N parameter substitution - which scans the raw SQL
@@ -416,7 +509,7 @@ export const fetchNodesByRecordUuid = async (
     draft = true,
   }: {
     surveyId: number
-    recordUuid: string
+    recordUuid: ArenaUuid
     includeRefData?: boolean
     includeSurveyUuid?: boolean
     includeRecordUuid?: boolean
@@ -425,27 +518,43 @@ export const fetchNodesByRecordUuid = async (
   client: DbClient = db
 ) =>
   RecordNodesHierarchy.assocHierarchies(
-    await client.map(
-      `${getNodeSelectQuery({ surveyId, includeRefData, includeSurveyUuid, includeRecordUuid, draft })}
-      WHERE n.record_uuid = $/recordUuid/
-      ORDER BY n.date_created`,
-      { surveyId, recordUuid },
-      createDbTransformCallbackCompacting()
+    await _fromStoredNodesMeta(
+      {
+        surveyId,
+        nodes: await client.map(
+          `${getNodeSelectQuery({ surveyId, includeRefData, includeSurveyUuid, includeRecordUuid, draft })}
+          WHERE n.record_uuid = $/recordUuid/
+          ORDER BY n.date_created`,
+          { surveyId, recordUuid },
+          createDbTransformCallbackCompacting()
+        ),
+      },
+      client
     )
   )
 
-export const fetchNodeByUuid = (surveyId: number, uuid: string, client: DbClient = db) =>
-  client.one(
-    `
-    SELECT n.*, ${_getHierarchySelectField({ schema: Schemata.getSchemaSurvey(surveyId) })}
-    FROM ${Schemata.getSchemaSurvey(surveyId)}.node n
-    WHERE n.uuid = $1`,
-    [uuid],
-    dbTransformCallback
+export const fetchNodeByUuid = async (surveyId: number, uuid: ArenaUuid, client: DbClient = db) =>
+  _fromStoredNodeMeta(
+    {
+      surveyId,
+      node: await client.one(
+        `
+        SELECT n.*, ${_getHierarchySelectField({ schema: Schemata.getSchemaSurvey(surveyId) })}
+        FROM ${Schemata.getSchemaSurvey(surveyId)}.node n
+        WHERE n.uuid = $1`,
+        [uuid],
+        dbTransformCallback
+      ),
+    },
+    client
   )
 
 // Returns the uuid of the record owning the node, or null when the node does not exist.
-export const fetchNodeRecordUuid = (surveyId: number, uuid: string, client: DbClient = db): Promise<string | null> =>
+export const fetchNodeRecordUuid = (
+  surveyId: number,
+  uuid: ArenaUuid,
+  client: DbClient = db
+): Promise<ArenaUuid | null> =>
   client.oneOrNone(
     `
     SELECT record_uuid FROM ${Schemata.getSchemaSurvey(surveyId)}.node
@@ -454,39 +563,51 @@ export const fetchNodeRecordUuid = (surveyId: number, uuid: string, client: DbCl
     (row) => row?.record_uuid ?? null
   )
 
-export const fetchNodesWithRefDataByUuids = (
-  { surveyId, nodeUuids, draft }: { surveyId: number; nodeUuids: string[]; draft: boolean },
+export const fetchNodesWithRefDataByUuids = async (
+  { surveyId, nodeUuids, draft }: { surveyId: number; nodeUuids: ArenaUuid[]; draft: boolean },
   client: DbClient = db
 ) =>
-  client.map(
-    `
-    ${getNodeSelectQuery({ surveyId, draft, includeHierarchy: true })}
-    WHERE n.uuid IN ($/nodeUuids:list/)
-  `,
-    { surveyId, nodeUuids },
-    createDbTransformCallbackCompacting()
+  _fromStoredNodesMeta(
+    {
+      surveyId,
+      nodes: await client.map(
+        `
+        ${getNodeSelectQuery({ surveyId, draft, includeHierarchy: true })}
+        WHERE n.uuid IN ($/nodeUuids:list/)
+      `,
+        { surveyId, nodeUuids },
+        createDbTransformCallbackCompacting()
+      ),
+    },
+    client
   )
 
 export const fetchNodeWithRefDataByUuid = async (
-  { surveyId, nodeUuid, draft }: { surveyId: number; nodeUuid: string; draft: boolean },
+  { surveyId, nodeUuid, draft }: { surveyId: number; nodeUuid: ArenaUuid; draft: boolean },
   client: DbClient = db
 ) => (await fetchNodesWithRefDataByUuids({ surveyId, nodeUuids: [nodeUuid], draft }, client))[0]
 
-export const fetchChildNodesByNodeDefUuids = (
+export const fetchChildNodesByNodeDefUuids = async (
   surveyId: number,
-  recordUuid: string,
-  nodeUuid: string,
-  childDefUuids: string[],
+  recordUuid: ArenaUuid,
+  nodeUuid: ArenaUuid,
+  childDefUuids: ArenaUuid[],
   client: DbClient = db
 ) =>
-  client.map(
-    `
-    ${getNodeSelectQuery({ surveyId, draft: false, includeHierarchy: true })}
-    WHERE n.record_uuid = $/recordUuid/
-      AND n.parent_uuid ${nodeUuid ? '= $/nodeUuid/' : 'is null'}
-      AND n.node_def_uuid IN ($/childDefUuids:csv/)`,
-    { surveyId, recordUuid, nodeUuid, childDefUuids },
-    createDbTransformCallbackCompacting()
+  _fromStoredNodesMeta(
+    {
+      surveyId,
+      nodes: await client.map(
+        `
+        ${getNodeSelectQuery({ surveyId, draft: false, includeHierarchy: true })}
+        WHERE n.record_uuid = $/recordUuid/
+          AND n.parent_uuid ${nodeUuid ? '= $/nodeUuid/' : 'is null'}
+          AND ${_nodeDefIdInUuids({ schema: Schemata.getSchemaSurvey(surveyId), uuidsParam: '$/childDefUuids:csv/' })}`,
+        { surveyId, recordUuid, nodeUuid, childDefUuids },
+        createDbTransformCallbackCompacting()
+      ),
+    },
+    client
   )
 
 // ============== UPDATE
@@ -500,7 +621,7 @@ export const updateNode = async (
     reloadNode = true,
   }: {
     surveyId: number
-    nodeUuid: string
+    nodeUuid: ArenaUuid
     value?: unknown
     meta?: Record<string, any>
     draft: boolean
@@ -509,6 +630,8 @@ export const updateNode = async (
   client: DbClient = db
 ) => {
   // meta is merged into the stored one: items with default values and the hierarchy are deleted instead of stored, to save space
+  const nodeDefIdByUuid = await _fetchNodeDefIdByUuid({ surveyId, metas: [meta] }, client)
+  const { meta: metaStored, keysToDelete } = Node.toStoredMetaUpdate(meta, nodeDefIdByUuid)
   await client.query(
     `
     UPDATE ${Schemata.getSchemaSurvey(surveyId)}.node
@@ -517,7 +640,7 @@ export const updateNode = async (
     date_modified = ${DbUtils.now}
     WHERE uuid = $3
     `,
-    [_toValueQueryParam(value), Node.toStoredMeta(meta), nodeUuid, Node.getStoredMetaKeysToDelete(meta)]
+    [_toValueQueryParam(value), metaStored, nodeUuid, keysToDelete]
   )
   if (!reloadNode) return null
 
@@ -531,11 +654,12 @@ export const updateNodes = async (
   { surveyId, nodes }: { surveyId: number; nodes: ArenaRecordNode[] },
   client: DbClient = db
 ) => {
-  const values = nodes.map((node) => [
+  // meta is replaced as a whole: items with default values and the hierarchy are not stored to save space
+  const nodesStored = await _toStoredNodes({ surveyId, nodes }, client)
+  const values = nodes.map((node, index) => [
     Node.getId(node),
     _toValueQueryParam(Node.getValue(node)),
-    // meta is replaced as a whole: items with default values and the hierarchy are not stored to save space
-    Node.toStoredMeta(Node.getMeta(node)),
+    nodesStored[index].meta,
     Dates.formatForStorage(Node.getDateModified(node)),
   ])
   await client.none(
@@ -554,15 +678,21 @@ export const updateNodes = async (
 }
 
 // ============== DELETE
-export const deleteNode = (surveyId: number, nodeUuid: string, client: DbClient = db) =>
-  client.one(
-    `
-    DELETE FROM ${Schemata.getSchemaSurvey(surveyId)}.node n
-    WHERE n.uuid = $1
-    RETURNING n.*, ${_getHierarchySelectField({ schema: Schemata.getSchemaSurvey(surveyId) })}, true as ${Node.keys.deleted}
-    `,
-    [nodeUuid],
-    dbTransformCallback
+export const deleteNode = async (surveyId: number, nodeUuid: ArenaUuid, client: DbClient = db) =>
+  _fromStoredNodeMeta(
+    {
+      surveyId,
+      node: await client.one(
+        `
+        DELETE FROM ${Schemata.getSchemaSurvey(surveyId)}.node n
+        WHERE n.uuid = $1
+        RETURNING n.*, ${_getHierarchySelectField({ schema: Schemata.getSchemaSurvey(surveyId) })}, true as ${Node.keys.deleted}
+        `,
+        [nodeUuid],
+        dbTransformCallback
+      ),
+    },
+    client
   )
 
 /**
@@ -574,27 +704,69 @@ export const deleteNode = (surveyId: number, nodeUuid: string, client: DbClient 
  * @param {Array<string>} nodeDefUuids - Node def UUIDs being purged wholesale.
  * @returns {Promise<number>} - The number of nodes deleted.
  */
-export const deleteNodesByNodeDefUuids = (surveyId: number, nodeDefUuids: string[], client: DbClient = db) =>
+export const deleteNodesByNodeDefUuids = (surveyId: number, nodeDefUuids: ArenaUuid[], client: DbClient = db) =>
   client.result(
     `
-    DELETE FROM ${Schemata.getSchemaSurvey(surveyId)}.node
-    WHERE node_def_uuid IN ($1:csv)
+    DELETE FROM ${Schemata.getSchemaSurvey(surveyId)}.node n
+    WHERE ${_nodeDefIdInUuids({ schema: Schemata.getSchemaSurvey(surveyId), uuidsParam: '$1:csv' })}
     `,
     [nodeDefUuids],
     A.prop('rowCount')
   )
 
-export const deleteNodesByUuids = (surveyId: number, nodeUuids: string[], client: DbClient = db) =>
-  client.map(
-    // the hierarchy subquery still sees the ancestors deleted by the same statement (statement snapshot)
-    `DELETE FROM ${Schemata.getSchemaSurvey(surveyId)}.node n
-    WHERE n.uuid IN ($1:csv)
-    RETURNING n.*, ${_getHierarchySelectField({ schema: Schemata.getSchemaSurvey(surveyId) })}, true as ${Node.keys.deleted}`,
-    [nodeUuids],
-    dbTransformCallback
-  )
+export const deleteNodesByUuids = (surveyId: number, nodeUuids: ArenaUuid[], client: DbClient = db): Promise<unknown> =>
+  client.none(`DELETE FROM ${Schemata.getSchemaSurvey(surveyId)}.node WHERE uuid IN ($1:csv)`, [nodeUuids])
 
 // ============== MAINTENANCE
+
+// SQL condition on the dictionary entry value (e.value) for each value stored (see NodeMetaStorage)
+const storedDictionaryValueConditionByMetaKey: Record<string, string> = {
+  [Node.metaKeys.childApplicability]: `e.value = 'false'::jsonb`,
+  [Node.metaKeys.childEditability]: `e.value = 'false'::jsonb`,
+  [Node.metaKeys.childVisibility]: `e.value = 'false'::jsonb`,
+  [Node.metaKeys.childRequired]: `e.value = 'true'::jsonb`,
+  [Node.metaKeys.childrenMinCount]: `e.value <> 'null'::jsonb`,
+  [Node.metaKeys.childrenMaxCount]: `e.value <> 'null'::jsonb`,
+}
+
+/**
+ * Moves the node meta items under their stored keys: the dictionaries indexed by child def uuid (legacy keys) under their
+ * short keys, indexed by child def id, and the flags (e.g. defaultValueApplied) under their short keys.
+ * Entries with the default value or of node defs no longer in the survey are dropped; a legacy item replaces the stored one.
+ * @returns {Promise<number>} - The number of updated nodes.
+ */
+export const migrateNodeMetaToStoredKeys = ({ surveyId }: { surveyId: number }, client: DbClient = db) => {
+  const schema = Schemata.getSchemaSurvey(surveyId)
+  const dictionaries = Node.storedMetaDictionaries
+  const flags = Node.storedMetaFlags
+  const items = [...dictionaries, ...flags]
+  const legacyKeys = items.map(({ metaKey }) => metaKey)
+  const storedKeysToReplace = items.map(
+    ({ metaKey, storedKey }) => `CASE WHEN n.meta ? '${metaKey}' THEN '${storedKey}' END`
+  )
+  const storedDictionaries = dictionaries.map(
+    ({ metaKey, storedKey }) => `'${storedKey}', (
+      SELECT jsonb_object_agg(nd.id::text, e.value)
+      FROM jsonb_each(n.meta -> '${metaKey}') e
+      -- the key is cast only when it is a uuid, so that the join uses the node_def uuid index
+      JOIN ${schema}.node_def nd ON nd.uuid = (CASE WHEN e.key ~* '${uuidPattern}' THEN e.key::uuid END)
+      WHERE ${storedDictionaryValueConditionByMetaKey[metaKey]}
+    )`
+  )
+  // flags are stored only when true
+  const storedFlags = flags.map(
+    ({ metaKey, storedKey }) =>
+      `'${storedKey}', CASE WHEN n.meta -> '${metaKey}' = 'true'::jsonb THEN 'true'::jsonb END`
+  )
+  return client.result(
+    `UPDATE ${schema}.node n
+    SET meta = (n.meta - $/legacyKeys/::text[] - array_remove(ARRAY[${storedKeysToReplace.join(', ')}], NULL))
+      || jsonb_strip_nulls(jsonb_build_object(${[...storedDictionaries, ...storedFlags].join(', ')}))
+    WHERE n.meta ?| $/legacyKeys/::text[]`,
+    { legacyKeys },
+    A.prop('rowCount')
+  )
+}
 
 /**
  * Rewrites the node table of the specified survey reclaiming the space of dead rows (it locks the table while running).
@@ -625,7 +797,7 @@ export const updateCodeAttributesHierarchyCode = (
     nodeDefUuid,
     parentCodeDefUuid,
     parentCodeDefHasParent,
-  }: { surveyId: number; nodeDefUuid: string; parentCodeDefUuid: string; parentCodeDefHasParent: boolean },
+  }: { surveyId: number; nodeDefUuid: ArenaUuid; parentCodeDefUuid: ArenaUuid; parentCodeDefHasParent: boolean },
   client: DbClient = db
 ): Promise<number> => {
   const schema = Schemata.getSchemaSurvey(surveyId)
@@ -641,7 +813,7 @@ export const updateCodeAttributesHierarchyCode = (
       SELECT n.uuid
       FROM ${schema}.node n
       JOIN ${schema}.record r ON r.uuid = n.record_uuid AND NOT r.preview
-      WHERE n.node_def_uuid = $/nodeDefUuid/
+      WHERE ${_nodeDefIdInUuids({ schema, uuidsParam: '$/nodeDefUuid/' })}
         AND n.meta ? '${hierarchyCodeKey}'
         AND (
           jsonb_typeof(n.meta -> '${hierarchyCodeKey}') <> 'array'
@@ -673,7 +845,7 @@ export const updateCodeAttributesHierarchyCode = (
     parent_code_candidate AS (
       SELECT ancestor.uuid, ancestor.level, (array_agg(p.uuid))[1] AS parent_code_uuid
       FROM ancestor
-      JOIN ${schema}.node p ON p.parent_uuid = ancestor.ancestor_uuid AND p.node_def_uuid = $/parentCodeDefUuid/
+      JOIN ${schema}.node p ON p.parent_uuid = ancestor.ancestor_uuid AND ${_nodeDefIdInUuids({ schema, alias: 'p', uuidsParam: '$/parentCodeDefUuid/' })}
       GROUP BY ancestor.uuid, ancestor.level
       HAVING count(*) = 1
     ),

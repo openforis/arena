@@ -6,6 +6,7 @@ import {
   type ArenaMessage,
   type ArenaSurvey,
   type ArenaUser,
+  ArenaUuid,
   type ArenaValidation,
   Authorizer,
   ServiceRegistry,
@@ -320,7 +321,7 @@ const _getRegistrationInfo = (accessRequest: UserAccessRequest.UserAccessRequest
 const _getFullName = ({ firstName, lastName }: RegistrationInfo): string =>
   [firstName, lastName].filter(Boolean).join(' ').trim()
 
-const _fetchSurveyTemplateId = async ({ user, templateUuid }: { user: ArenaUser; templateUuid: string }) => {
+const _fetchSurveyTemplateId = async ({ user, templateUuid }: { user: ArenaUser; templateUuid: ArenaUuid }) => {
   const templates = await SurveyManager.fetchUserSurveysInfo({ user, draft: false, template: true })
   const template = templates.find((t) => Survey.getUuid(t) === templateUuid)
   return template ? Survey.getId(template) : null
@@ -333,7 +334,7 @@ const _insertOrCloneSurvey = async ({
 }: {
   user: ArenaUser
   surveyInfoTarget: ArenaSurvey
-  templateUuid: string
+  templateUuid: ArenaUuid
 }) => {
   const templateId = templateUuid ? await _fetchSurveyTemplateId({ user, templateUuid }) : null
   if (templateId) {
@@ -503,7 +504,7 @@ export const {
 
 export { fetchUserSurveysCount } from '../repository/userRepository'
 
-export const findResetPasswordUserByUuid = async (resetPasswordUuid: string) => {
+export const findResetPasswordUserByUuid = async (resetPasswordUuid: ArenaUuid) => {
   const userUuid = await UserManager.findResetPasswordUserUuidByUuid(resetPasswordUuid)
   return userUuid ? UserManager.fetchUserByUuid(userUuid) : null
 }
@@ -548,7 +549,7 @@ const _checkCanGetSurveyUserResetPasswordUrl = async ({
   surveyId,
 }: {
   user: ArenaUser
-  userUuid: string
+  userUuid: ArenaUuid
   surveyId: number
 }) => {
   const surveyInfo = Survey.getSurveyInfo(await SurveyManager.fetchSurveyById({ surveyId }))
@@ -584,7 +585,7 @@ export const fetchResetPasswordUrl = async ({
 }: {
   user: ArenaUser
   serverUrl: string
-  userUuid: string
+  userUuid: ArenaUuid
   surveyId?: number
 }) => {
   if (surveyId) {
@@ -795,7 +796,7 @@ const _fetchRegistrationInfo = async (user: ArenaUser): Promise<RegistrationInfo
 /**
  * Fetches the user of a password reset (invitation) and the info given in the access request, if any.
  */
-export const fetchResetPasswordUserAndRegistrationInfo = async (resetPasswordUuid: string) => {
+export const fetchResetPasswordUserAndRegistrationInfo = async (resetPasswordUuid: ArenaUuid) => {
   const user = await findResetPasswordUserByUuid(resetPasswordUuid)
   const registrationInfo = await _fetchRegistrationInfo(user)
   return { user, registrationInfo }
@@ -813,7 +814,7 @@ export const updateResetPasswordUserInfo = async ({
   institution,
   country,
 }: {
-  uuid: string
+  uuid: ArenaUuid
   title?: string
   firstName?: string
   lastName?: string
@@ -851,7 +852,7 @@ export const resetPassword = async ({
   institution,
   country,
 }: {
-  uuid: string
+  uuid: ArenaUuid
   name: string
   password: string
   title: UserTitle
@@ -896,7 +897,7 @@ export const updateUserAuthGroupExtraProps = ({
   extraProps,
 }: {
   surveyId: number
-  userUuid: string
+  userUuid: ArenaUuid
   extraProps: { [key: string]: unknown }
 }) => UserManager.updateUserAuthGroupExtraProps({ surveyId, userUuid, extraProps })
 
@@ -952,7 +953,7 @@ export const deleteUserFromSurvey = async ({
   surveyId,
 }: {
   user: ArenaUser
-  userUuidToRemove: string
+  userUuidToRemove: ArenaUuid
   surveyId: number
 }) => {
   const userToDelete = await db.tx(async (t) => {
@@ -994,7 +995,7 @@ export const deleteUserFromSurvey = async ({
   return userToDelete
 }
 
-export const deleteUser = ({ user, userUuidToDelete }: { user: ArenaUser; userUuidToDelete: string }) =>
+export const deleteUser = ({ user, userUuidToDelete }: { user: ArenaUser; userUuidToDelete: ArenaUuid }) =>
   db.tx(async (t) => {
     if (User.getUuid(user) === userUuidToDelete) {
       throw new SystemError('appErrors:userCannotDeleteSelf', {}, StatusCodes.BAD_REQUEST)

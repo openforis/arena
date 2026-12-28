@@ -1,3 +1,5 @@
+import type { ArenaUuid } from '@openforis/arena-core'
+
 import * as ObjectUtils from '@core/objectUtils'
 import { uuidv4 } from '@core/uuid'
 
@@ -10,7 +12,7 @@ const keys = {
 } as const
 
 export interface AggregateFunctionItem {
-  uuid: string
+  uuid: ArenaUuid
   dateCreated?: number
   name: string
   expression: string

@@ -13,6 +13,9 @@ const GRID_LAYOUT_MIN_HEIGHT_BY_NODE_DEF_TYPE: Partial<Record<string, GridItemHe
     // 2 or 3 additional fields => height += 2
     return minHeight + (additionalFieldsNum === 1 ? 1 : 2)
   },
+  // room for the image preview
+  [NodeDef.nodeDefType.file]: ({ nodeDef }) =>
+    NodeDef.canShowImagePreview(nodeDef) && NodeDef.isImagePreviewShown(nodeDef) ? 3 : 1,
   [NodeDef.nodeDefType.taxon]: () => 2,
   [NodeDef.nodeDefType.text]: ({ nodeDef }) =>
     NodeDef.getTextInputType(nodeDef) === NodeDef.textInputTypes.multiLine ? 2 : 1,

@@ -1,6 +1,6 @@
 import axios from 'axios'
 
-import type { ArenaRecord, ArenaRecordNode } from '@openforis/arena-core'
+import type { ArenaRecord, ArenaRecordNode, ArenaUuid } from '@openforis/arena-core'
 import { Dates } from '@openforis/arena-core'
 
 import { WebSocketEvents } from '@common/webSocket/webSocketEvents'
@@ -43,7 +43,7 @@ export const subscribeToNodeSaveEvents: NodeSaveSubscribe = ({
  */
 export const createRecordFetcher =
   ({ surveyId }: { surveyId: number }) =>
-  async (recordUuid: string): Promise<ArenaRecord | null> =>
+  async (recordUuid: ArenaUuid): Promise<ArenaRecord | null> =>
     API.fetchRecordAndNodes({ surveyId, recordUuid, errorHandledLocally: true })
 
 /**
@@ -53,7 +53,7 @@ export const createRecordFetcher =
  */
 export const createRecordCheckOut =
   ({ surveyId }: { surveyId: number }) =>
-  async (recordUuid: string): Promise<void> => {
+  async (recordUuid: ArenaUuid): Promise<void> => {
     await axios.post(`/api/survey/${surveyId}/record/${recordUuid}/checkout`, undefined, {
       errorHandledLocally: true,
     } as object)
@@ -68,7 +68,7 @@ export const createRecordCheckOut =
  */
 export const createNodeDeleter =
   ({ surveyId, lang, fallbackCycle }: { surveyId: number; lang: string; fallbackCycle: string }) =>
-  async ({ record, nodeUuid }: { record: ArenaRecord; nodeUuid: string }): Promise<void> => {
+  async ({ record, nodeUuid }: { record: ArenaRecord; nodeUuid: ArenaUuid }): Promise<void> => {
     await axios.delete(`/api/survey/${surveyId}/record/${Record.getUuid(record)}/node/${nodeUuid}`, {
       data: {
         cycle: Record.getCycle(record) ?? fallbackCycle,

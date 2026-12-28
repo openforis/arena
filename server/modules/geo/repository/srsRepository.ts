@@ -1,6 +1,7 @@
 import { SRSFactory } from '@openforis/arena-core'
 
 import { db, DbClient } from '@server/db/db'
+import * as DbUtils from '@server/db/dbUtils'
 
 const DATUM_NAME_REGEX = /DATUM\["([\w\s]+)"/
 
@@ -37,7 +38,7 @@ export const fetchSRSsByCodes = ({ srsCodes }: { srsCodes: string[] }, client: D
     : client.map(`SELECT * FROM spatial_ref_sys WHERE srid IN ($1:csv)`, [srsCodes], rowToSrs)
 
 export const findSRSByCodeOrName = (codeOrName: string, client: DbClient = db) => {
-  const codeOrNameTrimmed = codeOrName.trim().toLowerCase()
+  const codeOrNameTrimmed = DbUtils.escapeLikeWildcards(codeOrName.trim().toLowerCase())
   const codeSearch = `${codeOrNameTrimmed}%`
   const nameSearch = `%DATUM[%${codeOrNameTrimmed}%`
 

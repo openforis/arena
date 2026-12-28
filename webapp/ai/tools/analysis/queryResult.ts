@@ -1,3 +1,5 @@
+import type { ArenaUuid } from '@openforis/arena-core'
+
 import { ColumnNodeDef } from '@common/model/db/tables/dataNodeDef'
 import { Query } from '@common/model/query'
 import * as NodeDef from '@core/survey/nodeDef'
@@ -19,7 +21,7 @@ const getAttributeColumns = (nodeDef: any): QueryResultColumn[] =>
  * @param {Function} params.getDef - Returns a node def by uuid.
  * @returns {QueryResultColumn[]} One column per measure function.
  */
-const getMeasureColumns = ({ query, getDef }: { query: any; getDef: (uuid: string) => any }): QueryResultColumn[] =>
+const getMeasureColumns = ({ query, getDef }: { query: any; getDef: (uuid: ArenaUuid) => any }): QueryResultColumn[] =>
   Object.entries(Query.getMeasures(query) ?? {}).flatMap(([uuid, fns]: [string, any]) => {
     const nodeDef = getDef(uuid)
     if (!nodeDef) return []
@@ -34,7 +36,7 @@ const getMeasureColumns = ({ query, getDef }: { query: any; getDef: (uuid: strin
  * Returns the columns of the result of a query, as the Explorer shows them.
  */
 export const getQueryResultColumns = ({ survey, query }: { survey: any; query: any }): QueryResultColumn[] => {
-  const getDef = (uuid: string) => Survey.getNodeDefByUuid(uuid)(survey)
+  const getDef = (uuid: ArenaUuid) => Survey.getNodeDefByUuid(uuid)(survey)
   if (Query.isModeAggregate(query)) {
     const dimensionColumns = Query.getDimensions(query).map(getDef).filter(Boolean).flatMap(getAttributeColumns)
     return [...dimensionColumns, ...getMeasureColumns({ query, getDef })]

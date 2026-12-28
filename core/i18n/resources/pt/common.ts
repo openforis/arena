@@ -470,6 +470,7 @@ Para publicar sem atualizar os dados existentes, marque "Pular atualização de 
       originalTooBig: 'O arquivo é muito grande ({{size}}): o máximo é {{maxSize}}',
       readError: 'Não foi possível ler a imagem',
     },
+    listColumn: 'Imagens dos itens',
     maxCount: 'Máx. imagens por item',
     pictureType: 'Tipo de imagem',
     pictureTypes: {

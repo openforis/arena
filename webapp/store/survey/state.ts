@@ -16,8 +16,6 @@ export const getSurvey = (state) => A.prop(survey)(state)
 
 export const getSurveyInfo = A.pipe(getSurvey, Survey.getSurveyInfo)
 
-export const getSurveyDefaultLang = A.pipe(getSurveyInfo, Survey.getDefaultLanguage)
-
 export const getSurveyId = A.pipe(getSurvey, Survey.getId)
 
 export const getSurveyName = A.pipe(getSurveyInfo, Survey.getName)

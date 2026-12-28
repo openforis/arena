@@ -1,4 +1,4 @@
-import type { ArenaAnyNodeDef, ArenaChain, ArenaNodeDefEntity, ArenaSurvey } from '@openforis/arena-core'
+import type { ArenaAnyNodeDef, ArenaChain, ArenaNodeDefEntity, ArenaSurvey, ArenaUuid } from '@openforis/arena-core'
 
 import * as Chain from '@common/analysis/chain'
 import * as NodeDef from '@core/survey/nodeDef'
@@ -77,7 +77,7 @@ const newEntityAreaNodeDef = ({
 }: {
   nodeDefParent: ArenaNodeDefEntity
   baseUnitNodeDef: ArenaAnyNodeDef | null
-  chainUuid: string
+  chainUuid: ArenaUuid
   cycleKeys: string[]
   isWeight?: boolean
 }): ArenaAnyNodeDef => {

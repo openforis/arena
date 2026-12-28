@@ -1,3 +1,5 @@
+import type { ArenaUuid } from '@openforis/arena-core'
+
 import * as A from '@core/arena'
 import * as Validation from '@core/validation/validation'
 
@@ -11,12 +13,12 @@ export const keys = {
 // invitation of users (by email) to join a survey auth group
 export type UserGroupInvitation = {
   emails: string[]
-  groupUuid: string
+  groupUuid: ArenaUuid
   message?: string
 }
 
 // ===== CREATE
-export const newUserGroupInvitation = (email: string, groupUuid: string) => ({
+export const newUserGroupInvitation = (email: string, groupUuid: ArenaUuid) => ({
   [keys.emails]: [email],
   [keys.groupUuid]: groupUuid,
 })

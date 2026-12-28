@@ -1,4 +1,4 @@
-import { type ArenaRecord, type ArenaRecordNode, Dates } from '@openforis/arena-core'
+import { type ArenaRecord, type ArenaRecordNode, ArenaUuid, Dates } from '@openforis/arena-core'
 
 import * as Node from '@core/record/node'
 import * as Record from '@core/record/record'
@@ -15,15 +15,15 @@ import { RecordsValidationBatchPersister } from '@server/modules/record/manager/
 
 export default class DataImportBaseJob extends Job {
   currentRecord: ArenaRecord | null
-  insertedRecordsUuids: Set<string>
+  insertedRecordsUuids: Set<ArenaUuid>
   nodesDeleteBatchPersister: NodesDeleteBatchPersister | null
   nodesInsertBatchPersister: NodesInsertBatchPersister | null
   nodesUpdateBatchPersister: NodesUpdateBatchPersister | null
   rdbUpdatesBatchPersister: RdbUpdatesBatchPersister | null
   recordsDateModifiedBatchPersister: RecordsDateModifiedBatchPersister | null
   recordsValidationBatchPersister: RecordsValidationBatchPersister | null
-  skippedRecordsUuids: Set<string>
-  updatedRecordsUuids: Set<string>
+  skippedRecordsUuids: Set<ArenaUuid>
+  updatedRecordsUuids: Set<ArenaUuid>
   updatedValues: number
 
   constructor(type: string, params?: Partial<JobParams>) {

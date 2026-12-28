@@ -158,6 +158,7 @@ Ini sangat cocok untuk menyembunyikan seluruh bagian survei berdasarkan siapa ya
     maxFileSize: 'Ukuran file maks. (Mb)',
     numberOfFiles: 'Buka Validasi untuk mengubah jumlah file Min. dan Maks.',
     showGeotagInformation: 'Tampilkan informasi geotag',
+    showImagePreview: 'Tampilkan pratinjau gambar di formulir',
     allowScreenCaptureInMap: 'Izinkan menyimpan tangkapan layar di tampilan peta',
   },
   filterVariable: 'Variabel untuk menyaring item',

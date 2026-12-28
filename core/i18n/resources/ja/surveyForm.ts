@@ -134,9 +134,11 @@ $t(surveyForm:formEntryActions.confirmPromote)`,
     selectedEntity: '選択中の{{name}}：',
   },
   nodeDefFile: {
+    enlargeImage: 'クリックして拡大',
     errorLoadingPreview: 'プレビューの読み込み中にエラーが発生しました',
     fileUuid: 'ファイルUUID',
     fileName: 'ファイル名',
+    imagePreview: '画像プレビュー',
     locationInformationNotFound: 'ファイル内に位置情報が見つかりません',
   },
   nodeDefGeo: {

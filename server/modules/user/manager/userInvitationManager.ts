@@ -7,5 +7,4 @@ export const {
   fetchUserInvitationsBySurveyUuid,
   existsUserInvitationInOtherSurveys,
   deleteUserInvitation,
-  deleteExpiredInvitations,
 } = UserInvitationRepository

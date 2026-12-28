@@ -3,6 +3,8 @@ import './AiExpressionPopup.scss'
 
 import { useEffect, useRef, useState } from 'react'
 
+import type { ArenaUuid } from '@openforis/arena-core'
+
 import * as NodeDefExpressionValidator from '@core/survey/nodeDefExpressionValidator'
 import * as Survey from '@core/survey/survey'
 import { AiWorkflows, getAiErrorMessage } from '@webapp/ai/workflows'
@@ -65,7 +67,7 @@ const ExpressionResult = ({ result, validationError = null, isValid, i18n }: Exp
 type AiExpressionPopupProps = {
   excludeCurrentNodeDef?: boolean
   qualifier?: string
-  nodeDefUuid?: string
+  nodeDefUuid?: ArenaUuid
   onCancel: (...args: any[]) => any
   onApply: (...args: any[]) => any
 }

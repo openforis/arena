@@ -1,4 +1,4 @@
-import type { ArenaAnyNodeDef, ArenaSurvey } from '@openforis/arena-core'
+import type { ArenaAnyNodeDef, ArenaSurvey, ArenaUuid } from '@openforis/arena-core'
 
 import * as NodeDef from '@core/survey/nodeDef'
 import * as Survey from '@core/survey/survey'
@@ -30,10 +30,10 @@ const _findTransitiveValueUpdateDependentUuids = ({
   nodeDefUuids,
 }: {
   survey: ArenaSurvey
-  nodeDefUuids: string[]
-}): Set<string> => {
+  nodeDefUuids: ArenaUuid[]
+}): Set<ArenaUuid> => {
   const visitedUuids = new Set(nodeDefUuids)
-  const transitiveDependentUuids = new Set<string>()
+  const transitiveDependentUuids = new Set<ArenaUuid>()
   const stack = [...nodeDefUuids]
 
   while (stack.length > 0) {
@@ -62,8 +62,8 @@ const _toAtRiskNodeDefNames = ({
   transitiveDependentUuids,
 }: {
   survey: ArenaSurvey
-  nodeDefUuids: string[]
-  transitiveDependentUuids: Set<string>
+  nodeDefUuids: ArenaUuid[]
+  transitiveDependentUuids: Set<ArenaUuid>
 }): string[] =>
   [...new Set([...nodeDefUuids, ...transitiveDependentUuids])]
     .map((nodeDefUuid) => Survey.getNodeDefByUuid(nodeDefUuid)(survey))

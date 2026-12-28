@@ -1,4 +1,4 @@
-import type { ArenaSurvey } from '@openforis/arena-core'
+import type { ArenaSurvey, ArenaUuid } from '@openforis/arena-core'
 
 import * as A from '@core/arena'
 import * as NodeDef from '@core/survey/nodeDef'
@@ -13,7 +13,7 @@ export const keys = {
 } as const
 
 // item of a node keys hierarchy: the node def and the key values of a node
-export type NodeKeysItem = { nodeDefUuid: string; nodeUuid?: string; keys?: Record<string, unknown> | unknown[] }
+export type NodeKeysItem = { nodeDefUuid: ArenaUuid; nodeUuid?: ArenaUuid; keys?: Record<string, unknown> | unknown[] }
 
 export const getKeysHierarchyPath =
   ({

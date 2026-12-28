@@ -1,3 +1,5 @@
+import type { ArenaUuid } from '@openforis/arena-core'
+
 import { db } from '@server/db/db'
 
 const TABLE_NAME = 'record_printable_export_share'
@@ -5,13 +7,13 @@ const TABLE_NAME = 'record_printable_export_share'
 type DbClient = typeof db
 
 export type RecordPrintableExportShareRow = {
-  uuid: string
+  uuid: ArenaUuid
   survey_id: number
-  record_uuid: string
-  entity_def_uuid: string
-  entity_node_uuid: string
+  record_uuid: ArenaUuid
+  entity_def_uuid: ArenaUuid
+  entity_node_uuid: ArenaUuid
   access_token: string
-  file_uuid: string
+  file_uuid: ArenaUuid
   content_type: string
   download_count: number
   date_created: Date | string
@@ -20,7 +22,7 @@ export type RecordPrintableExportShareRow = {
 }
 
 export type DeletedShareFileRow = {
-  file_uuid: string | null
+  file_uuid: ArenaUuid | null
 }
 
 /**
@@ -33,8 +35,8 @@ export const fetchBySurveyRecordEntityNode = (
     entityNodeUuid,
   }: {
     surveyId: number
-    recordUuid: string
-    entityNodeUuid: string
+    recordUuid: ArenaUuid
+    entityNodeUuid: ArenaUuid
   },
   client: DbClient = db
 ): Promise<RecordPrintableExportShareRow | null> =>
@@ -58,8 +60,8 @@ export const fetchBySurveyRecordEntityNodeForUpdate = (
     entityNodeUuid,
   }: {
     surveyId: number
-    recordUuid: string
-    entityNodeUuid: string
+    recordUuid: ArenaUuid
+    entityNodeUuid: ArenaUuid
   },
   client: DbClient = db
 ): Promise<RecordPrintableExportShareRow | null> =>
@@ -104,11 +106,11 @@ export const insert = (
     expiresAt,
   }: {
     surveyId: number
-    recordUuid: string
-    entityDefUuid: string
-    entityNodeUuid: string
+    recordUuid: ArenaUuid
+    entityDefUuid: ArenaUuid
+    entityNodeUuid: ArenaUuid
     accessToken: string
-    fileUuid: string
+    fileUuid: ArenaUuid
     contentType: string
     expiresAt: Date
   },
@@ -134,8 +136,8 @@ export const updateOnReexport = (
     expiresAt,
     dateModified,
   }: {
-    uuid: string
-    fileUuid: string
+    uuid: ArenaUuid
+    fileUuid: ArenaUuid
     expiresAt: Date
     dateModified: Date
   },
@@ -155,7 +157,7 @@ export const updateOnReexport = (
 /**
  * Increments the download count of a printable export share.
  */
-export const incrementDownloadCount = ({ uuid }: { uuid: string }, client: DbClient = db): Promise<null> =>
+export const incrementDownloadCount = ({ uuid }: { uuid: ArenaUuid }, client: DbClient = db): Promise<null> =>
   client.none(
     `
     UPDATE ${TABLE_NAME}
@@ -168,7 +170,7 @@ export const incrementDownloadCount = ({ uuid }: { uuid: string }, client: DbCli
  * Deletes all printable export shares for a record.
  */
 export const deleteByRecordUuid = async (
-  { surveyId, recordUuid }: { surveyId: number; recordUuid: string },
+  { surveyId, recordUuid }: { surveyId: number; recordUuid: ArenaUuid },
   client: DbClient = db
 ): Promise<DeletedShareFileRow[]> => deleteByRecordUuids({ surveyId, recordUuids: [recordUuid] }, client)
 
@@ -176,7 +178,7 @@ export const deleteByRecordUuid = async (
  * Deletes all printable export shares for multiple records.
  */
 export const deleteByRecordUuids = (
-  { surveyId, recordUuids }: { surveyId: number; recordUuids: string[] },
+  { surveyId, recordUuids }: { surveyId: number; recordUuids: ArenaUuid[] },
   client: DbClient = db
 ): Promise<DeletedShareFileRow[]> => {
   if (!recordUuids?.length) {

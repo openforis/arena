@@ -1,3 +1,5 @@
+import type { ArenaUuid } from '@openforis/arena-core'
+
 import { Button } from '@webapp/components'
 import { AppIcon } from '@webapp/components/AppIcon'
 import { UserPasswordSetForm } from '../../UserPasswordChange/UserPasswordSetForm'
@@ -19,7 +21,7 @@ type Props = {
   onChangePasswordClick: () => void
   onManage2FADevicesClick: () => void
   onPasswordFormFieldChange: (fieldKey: string) => (value: string) => void
-  userUuid?: string
+  userUuid?: ArenaUuid
   userToUpdate: any
   validation: any
   visibility: SignInSecuritySectionVisibility

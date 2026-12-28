@@ -1,7 +1,10 @@
 import type { Readable } from 'node:stream'
 
+import type { ArenaUuid } from '@openforis/arena-core'
+
 import { NumberConversionUtils } from '@core/numberConversionUtils'
 import * as SurveyFile from '@core/survey/surveyFile'
+import { isUuid } from '@core/uuid'
 import { db, DbClient } from '@server/db/db'
 import * as Log from '@server/log/log'
 import { fileContentStorageTypes, getFileContentStorageType } from '@server/modules/file/manager/fileManagerCommon'
@@ -26,7 +29,7 @@ const checkCanAccessStoreFunctionByStorageType = {
   [fileContentStorageTypes.s3Bucket]: FileRepositoryS3Bucket.checkCanAccessS3Bucket,
 }
 
-type FileContentFetchParams = { surveyId: number; fileUuid: string; recordUuid?: string | null }
+type FileContentFetchParams = { surveyId: number; fileUuid: ArenaUuid; recordUuid?: ArenaUuid | null }
 
 const contentAsStreamFetchFunctionByStorageType: Record<
   string,
@@ -45,6 +48,11 @@ const contentStoreFunctionByStorageType = {
 const contentDeleteFunctionByStorageType = {
   [fileContentStorageTypes.fileSystem]: FileRepositoryFileSystem.deleteFiles,
   [fileContentStorageTypes.s3Bucket]: FileRepositoryS3Bucket.deleteFiles,
+}
+
+const allSurveyFilesDeleteFunctionByStorageType = {
+  [fileContentStorageTypes.fileSystem]: FileRepositoryFileSystem.deleteAllSurveyFiles,
+  [fileContentStorageTypes.s3Bucket]: FileRepositoryS3Bucket.deleteAllSurveyFiles,
 }
 
 export const fetchFileContentAsStream = (
@@ -74,18 +82,30 @@ export const fetchSurveyFilesTotalSpace = async ({ surveyId }: { surveyId: numbe
   return NumberConversionUtils.dataStorageValueToBytes(NumberConversionUtils.dataStorageUnits.MB)(totalSpaceMB)
 }
 
+/**
+ * Inserts a file, storing its content in the configured storage (DB, file system or S3).
+ */
 export const insertFile = async (surveyId: number, file: SurveyFile.SurveyFile, client: DbClient = db) => {
+  const fileUuid = SurveyFile.getUuid(file)
+  // the uuid can come from a request and becomes a file path or an S3 key
+  if (!isUuid(String(fileUuid))) {
+    throw new Error('Invalid file uuid')
+  }
   const storageType = getFileContentStorageType()
   const contentStoreFunction = contentStoreFunctionByStorageType[storageType]
-  if (contentStoreFunction) {
-    const fileUuid = SurveyFile.getUuid(file)
-    const content = SurveyFile.getContent(file)
-    const recordUuid = SurveyFile.getRecordUuid(file)
-    await contentStoreFunction({ surveyId, fileUuid, content, recordUuid })
-    // clear content in file object so it won't be stored into DB
-    file.content = null
+  if (!contentStoreFunction) {
+    return await FileRepository.insertFile(surveyId, file, client)
   }
-  return FileRepository.insertFile(surveyId, file, client)
+  const content = SurveyFile.getContent(file)
+  const recordUuid = SurveyFile.getRecordUuid(file)
+  // clear content in file object so it won't be stored into DB
+  file.content = null
+  // row first: a duplicate uuid fails before the content of an existing file is overwritten
+  return await client.tx(async (tx) => {
+    const fileSummary = await FileRepository.insertFile(surveyId, file, tx)
+    await contentStoreFunction({ surveyId, fileUuid, content, recordUuid })
+    return fileSummary
+  })
 }
 
 export const checkCanAccessFilesStorage = async () => {
@@ -128,7 +148,7 @@ export const moveFilesToNewStorageIfNecessary = async ({ surveyId }: { surveyId:
 }
 
 export const deleteFileByUuid = async (
-  { surveyId, fileUuid }: { surveyId: number; fileUuid: string },
+  { surveyId, fileUuid }: { surveyId: number; fileUuid: ArenaUuid },
   client: DbClient = db
 ) => {
   await FileRepository.deleteFileByUuid(surveyId, fileUuid, client)
@@ -153,6 +173,15 @@ export const deleteFilesContentByUuids = async ({
   }
 }
 
+/**
+ * Deletes the content of all the files of a survey from the file storage (file system or S3 bucket), registered in
+ * the survey "file" table or not. When the content is stored in the DB, it is deleted with the survey schema.
+ */
+export const deleteAllSurveyFilesContent = async ({ surveyId }: { surveyId: number }): Promise<void> => {
+  const deleteFn = allSurveyFilesDeleteFunctionByStorageType[getFileContentStorageType()]
+  await deleteFn?.({ surveyId })
+}
+
 export const deleteFilesAndContent = async (
   { surveyId, fileSummaries }: { surveyId: number; fileSummaries: SurveyFile.SurveyFile[] },
   client: DbClient = db
@@ -174,7 +203,7 @@ export const deleteFilesAndContentByUuids = async (
     surveyId,
     fileUuids,
     fallbackFileSummaries = [],
-  }: { surveyId: number; fileUuids: string[]; fallbackFileSummaries?: SurveyFile.SurveyFile[] },
+  }: { surveyId: number; fileUuids: ArenaUuid[]; fallbackFileSummaries?: SurveyFile.SurveyFile[] },
   client: DbClient = db
 ) => {
   if (fileUuids.length === 0) return
@@ -238,7 +267,6 @@ export const {
   fetchFileSummariesBySurveyId,
   fetchFileSummariesByType,
   fetchFileSummaryByUuid,
-  fetchFileUuidsBySurveyId,
   fetchExistingNonDeletedFileUuids,
   fetchCountAndTotalFilesSize,
   // UPDATE

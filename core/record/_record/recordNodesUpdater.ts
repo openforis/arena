@@ -6,6 +6,7 @@ import {
   type ArenaRecordNode,
   type ArenaRecordNodeRefData,
   type ArenaSurvey,
+  ArenaUuid,
   Objects,
   RecordNodesUpdater as CoreRecordNodesUpdater,
   RecordNodeValues,
@@ -31,7 +32,7 @@ const { updateNodesDependents } = CoreRecordNodesUpdater
 import type { EntityKeysIndexCache } from './entityKeysIndexCache'
 import { afterNodesUpdate } from './recordNodesUpdaterCommon'
 
-type ValuesByDefUuid = Record<string, any>
+type ValuesByDefUuid = Record<ArenaUuid, any>
 // RecordEvaluationContext params, forwarded to arena-core
 type ContextParams = { [contextParam: string]: unknown }
 type EntityAndUpdateResult = { entity: ArenaRecordNode; updateResult: RecordUpdateResult | null }
@@ -284,7 +285,7 @@ const _addEntityAndKeyValues =
   }
 
 type GetOrCreateEntityParams = {
-  entityDefUuid: string
+  entityDefUuid: ArenaUuid
   valuesByDefUuid: ValuesByDefUuid
   insertMissingNodes?: boolean
   sideEffect?: boolean
@@ -448,7 +449,7 @@ const updateAttributesInEntityWithValues =
   }: {
     entity: ArenaRecordNode
     valuesByDefUuid: ValuesByDefUuid
-    refDataByDefUuid?: Record<string, ArenaRecordNodeRefData> | null
+    refDataByDefUuid?: Record<ArenaUuid, ArenaRecordNodeRefData> | null
     sideEffect?: boolean
     updateDependents?: boolean
   } & ContextParams) =>
@@ -564,12 +565,12 @@ const deleteNodesInEntityByNodeDefUuid =
     nodeDefUuids,
     sideEffect = false,
     ...otherParams
-  }: { entity: ArenaRecordNode; nodeDefUuids: string[]; sideEffect?: boolean } & ContextParams) =>
+  }: { entity: ArenaRecordNode; nodeDefUuids: ArenaUuid[]; sideEffect?: boolean } & ContextParams) =>
   async (record: ArenaRecord): Promise<RecordUpdateResult> => {
     const context = RecordEvaluationContext.extract(otherParams)
     const updateResult = new RecordUpdateResult({ record })
 
-    const nodeUuidsToDelete: string[] = []
+    const nodeUuidsToDelete: ArenaUuid[] = []
     for (const nodeDefUuid of nodeDefUuids) {
       const children = RecordReader.getNodeChildrenByDefUuid(entity, nodeDefUuid)(record)
       nodeUuidsToDelete.push(...children.map(Node.getUuid))

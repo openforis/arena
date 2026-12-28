@@ -1,6 +1,6 @@
 import type { Response as ExpressResponse } from 'express'
 
-import type { ArenaAnyNodeDef, ArenaSurvey } from '@openforis/arena-core'
+import type { ArenaAnyNodeDef, ArenaSurvey, ArenaUuid } from '@openforis/arena-core'
 import { FlatDataExportModel, PointFactory } from '@openforis/arena-core'
 
 import * as DateUtils from '@core/dateUtils'
@@ -61,7 +61,7 @@ const extractDataImportTemplate = ({
 }: {
   survey: ArenaSurvey
   cycle: string
-  nodeDefUuid: string
+  nodeDefUuid: ArenaUuid
   includeFiles: boolean
 }) => {
   const nodeDef = Survey.getNodeDefByUuid(nodeDefUuid)(survey)
@@ -95,7 +95,7 @@ const exportDataImportTemplate = async ({
 }: {
   surveyId: number
   cycle: string
-  nodeDefUuid: string
+  nodeDefUuid: ArenaUuid
   includeFiles: boolean
   fileFormat: string
   res: ExpressResponse

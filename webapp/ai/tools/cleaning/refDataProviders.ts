@@ -1,3 +1,5 @@
+import type { ArenaUuid } from '@openforis/arena-core'
+
 import * as CategoryItem from '@core/survey/categoryItem'
 import * as Survey from '@core/survey/survey'
 import * as Taxon from '@core/survey/taxon'
@@ -34,8 +36,8 @@ export const createRefDataProviders = ({
   surveyId: number
   signal?: AbortSignal
 }) => {
-  const itemsByUuid = new Map<string, any>()
-  const taxaByUuid = new Map<string, any>()
+  const itemsByUuid = new Map<ArenaUuid, any>()
+  const taxaByUuid = new Map<ArenaUuid, any>()
   const lookups = new Map<string, Promise<any>>()
 
   // one request per distinct lookup (many edits share a code); a failed one is dropped so a retry asks again
@@ -51,7 +53,7 @@ export const createRefDataProviders = ({
   }
 
   const findTaxon = (
-    taxonomyUuid: string,
+    taxonomyUuid: ArenaUuid,
     filterProp: 'code' | 'scientificName',
     filterValue: string,
     getText: (taxon: any) => string
@@ -70,7 +72,7 @@ export const createRefDataProviders = ({
      * @param {string[]} params.codePaths - Codes, top-down.
      * @returns {Promise<object|null>} The item.
      */
-    getItemByCodePaths: async ({ categoryUuid, codePaths }: { categoryUuid: string; codePaths: string[] }) => {
+    getItemByCodePaths: async ({ categoryUuid, codePaths }: { categoryUuid: ArenaUuid; codePaths: string[] }) => {
       let item: any = null
       for (const code of codePaths) {
         const parentUuid = item?.uuid ?? null
@@ -90,14 +92,19 @@ export const createRefDataProviders = ({
      * Finds an item by uuid: the survey index, then the items found before.
      * @returns {Promise<object|null>} The item.
      */
-    getItemByUuid: ({ survey, itemUuid }: { survey: any; itemUuid: string }) =>
+    getItemByUuid: ({ survey, itemUuid }: { survey: any; itemUuid: ArenaUuid }) =>
       Promise.resolve(Survey.getCategoryItemByUuid(itemUuid)(survey) ?? itemsByUuid.get(itemUuid) ?? null),
     /**
      * Lists the items under a parent (entity enumeration only; not used by attribute edits).
      * @returns {Promise<object[]>} The items.
      */
-    getItems: async ({ categoryUuid, parentItemUuid }: { categoryUuid: string; parentItemUuid?: string | null }) =>
-      api.fetchCategoryItems({ surveyId, categoryUuid, parentUuid: parentItemUuid ?? null, search: '', signal }),
+    getItems: async ({
+      categoryUuid,
+      parentItemUuid,
+    }: {
+      categoryUuid: ArenaUuid
+      parentItemUuid?: ArenaUuid | null
+    }) => api.fetchCategoryItems({ surveyId, categoryUuid, parentUuid: parentItemUuid ?? null, search: '', signal }),
   }
 
   const taxonProvider = {
@@ -107,7 +114,7 @@ export const createRefDataProviders = ({
      * @param {string} params.taxonCode - Code.
      * @returns {Promise<object|null>} The taxon.
      */
-    getTaxonByCode: async ({ taxonomyUuid, taxonCode }: { taxonomyUuid: string; taxonCode: string }) =>
+    getTaxonByCode: async ({ taxonomyUuid, taxonCode }: { taxonomyUuid: ArenaUuid; taxonCode: string }) =>
       findTaxon(taxonomyUuid, 'code', taxonCode, Taxon.getCode),
     /**
      * Finds a taxon by its scientific name (exact, case-insensitive).
@@ -117,14 +124,14 @@ export const createRefDataProviders = ({
       taxonomyUuid,
       scientificName,
     }: {
-      taxonomyUuid: string
+      taxonomyUuid: ArenaUuid
       scientificName: string
     }) => findTaxon(taxonomyUuid, 'scientificName', scientificName, Taxon.getScientificName),
     /**
      * Finds a taxon by uuid: the survey index, then the taxa found before.
      * @returns {Promise<object|null>} The taxon.
      */
-    getTaxonByUuid: ({ survey, taxonUuid }: { survey: any; taxonUuid: string }) =>
+    getTaxonByUuid: ({ survey, taxonUuid }: { survey: any; taxonUuid: ArenaUuid }) =>
       Promise.resolve(Survey.getTaxonByUuid(taxonUuid)(survey) ?? taxaByUuid.get(taxonUuid) ?? null),
   }
 

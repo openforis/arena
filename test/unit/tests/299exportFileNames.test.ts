@@ -1,4 +1,4 @@
-import { UniqueFileNamesGenerator } from '@openforis/arena-core'
+import { ArenaUuid, UniqueFileNamesGenerator } from '@openforis/arena-core'
 
 import { ColumnNodeDef } from '@common/model/db'
 import { Query } from '@common/model/query'
@@ -52,7 +52,7 @@ describe('Data export: names of the record files', () => {
     })
     const fileUuidCol = ColumnNodeDef.getFileUuidColumnName(photoDef)
     const fileNameCol = ColumnNodeDef.getFileNameColumnName(photoDef)
-    const transform = (fileUuid: string, fileName: string) =>
+    const transform = (fileUuid: ArenaUuid, fileName: string) =>
       transformers.reduce((obj, transformer) => transformer(obj), { [fileUuidCol]: fileUuid, [fileNameCol]: fileName })
 
     expect(transform('uuid-1', '../../evil.sh')[fileNameCol]).toBe('_.._evil.sh')

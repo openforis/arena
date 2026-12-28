@@ -1,4 +1,4 @@
-import type { ArenaAnyNodeDef, ArenaSurvey, ArenaTaxon } from '@openforis/arena-core'
+import type { ArenaAnyNodeDef, ArenaSurvey, ArenaTaxon, ArenaUuid } from '@openforis/arena-core'
 
 import * as NodeDef from '@core/survey/nodeDef'
 import * as Survey from '@core/survey/survey'
@@ -12,7 +12,7 @@ const getTaxonByCode = ({
   draft = false,
 }: {
   survey: ArenaSurvey
-  taxonomyUuid: string
+  taxonomyUuid: ArenaUuid
   taxonCode: string
   draft?: boolean
 }) => {
@@ -32,8 +32,8 @@ const getTaxonByUuid = ({
   draft = false,
 }: {
   survey: ArenaSurvey
-  taxonomyUuid: string
-  taxonUuid: string
+  taxonomyUuid: ArenaUuid
+  taxonUuid: ArenaUuid
   draft?: boolean
 }) => {
   const surveyId = Survey.getId(survey)
@@ -53,7 +53,7 @@ const getOrFetchTaxon = ({
 }: {
   survey: ArenaSurvey
   nodeDef: ArenaAnyNodeDef
-  taxonUuid: string
+  taxonUuid: ArenaUuid
 }): Promise<ArenaTaxon | null> => {
   const taxonInSurvey = Survey.getTaxonByUuid(taxonUuid)(survey)
   if (taxonInSurvey) {

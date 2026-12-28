@@ -1,10 +1,10 @@
-import type { ArenaRecordNode } from '@openforis/arena-core'
+import type { ArenaRecordNode, ArenaUuid } from '@openforis/arena-core'
 
 import { createRequireNodeUuidBelongsToRecord } from '@server/modules/record/api/recordNodeOwnership'
 import { getPendingNodeFromBody } from '@server/modules/record/api/recordQualifierMiddleware'
 import { callHandler, createFakeResponse } from '@test/unit/utils/fakeExpress'
 
-const nodeOf = (recordUuid: string | undefined) =>
+const nodeOf = (recordUuid: ArenaUuid | undefined) =>
   ({ uuid: 'node-1', recordUuid, value: 5 }) as unknown as ArenaRecordNode
 
 // the POST node handler reads the node with it too (integration test 051 runs the handler)

@@ -1,4 +1,11 @@
-import type { ArenaTaxon, ArenaTaxonomy, ArenaUser, ArenaValidation, ArenaVernacularName } from '@openforis/arena-core'
+import type {
+  ArenaTaxon,
+  ArenaTaxonomy,
+  ArenaUser,
+  ArenaUuid,
+  ArenaValidation,
+  ArenaVernacularName,
+} from '@openforis/arena-core'
 
 import * as ActivityLog from '@common/activityLog/activityLog'
 import * as A from '@core/arena'
@@ -137,7 +144,7 @@ const cleanVernacularNames = ({
 }: {
   vernacularNames: Record<string, ArenaVernacularName[]>
   vernacularLangCodes: string[]
-  existingVernacularNameUuids: Set<string>
+  existingVernacularNameUuids: Set<ArenaUuid>
 }): Record<string, ArenaVernacularName[]> => {
   const result: Record<string, ArenaVernacularName[]> = {}
   for (const lang of vernacularLangCodes) {
@@ -181,7 +188,7 @@ const buildTaxonProps = ({
 })
 
 const fetchTaxonomyAndCheckTaxon = async (
-  { surveyId, taxonomyUuid, taxonUuid }: { surveyId: number; taxonomyUuid: string; taxonUuid: string },
+  { surveyId, taxonomyUuid, taxonUuid }: { surveyId: number; taxonomyUuid: ArenaUuid; taxonUuid: ArenaUuid },
   client: DbClient
 ) => {
   const taxonomy = await TaxonomyRepository.fetchTaxonomyByUuid(surveyId, taxonomyUuid, true, client)
@@ -278,7 +285,7 @@ export const insertTaxon = (
 // ====== UPDATE
 
 const checkPublishedVernacularNamesNotDeleted = async (
-  { surveyId, deletedUuids }: { surveyId: number; deletedUuids: string[] },
+  { surveyId, deletedUuids }: { surveyId: number; deletedUuids: ArenaUuid[] },
   client: DbClient
 ): Promise<boolean> => {
   if (deletedUuids.length === 0) return true
@@ -372,7 +379,7 @@ export const moveTaxon = (
     taxonomyUuid,
     taxonUuid,
     index,
-  }: { user: ArenaUser; surveyId: number; taxonomyUuid: string; taxonUuid: string; index: number },
+  }: { user: ArenaUser; surveyId: number; taxonomyUuid: ArenaUuid; taxonUuid: ArenaUuid; index: number },
   client: DbClient = db
 ) =>
   client.tx(async (t) => {
@@ -404,7 +411,7 @@ export const sortTaxa = (
     surveyId,
     taxonomyUuid,
     sortBy,
-  }: { user: ArenaUser; surveyId: number; taxonomyUuid: string; sortBy: TaxaSortBy },
+  }: { user: ArenaUser; surveyId: number; taxonomyUuid: ArenaUuid; sortBy: TaxaSortBy },
   client: DbClient = db
 ) =>
   client.tx(async (t) => {
@@ -433,7 +440,7 @@ export const deleteTaxon = (
     surveyId,
     taxonomyUuid,
     taxonUuid,
-  }: { user: ArenaUser; surveyId: number; taxonomyUuid: string; taxonUuid: string },
+  }: { user: ArenaUser; surveyId: number; taxonomyUuid: ArenaUuid; taxonUuid: ArenaUuid },
   client: DbClient = db
 ) =>
   client.tx(async (t) => {
@@ -459,7 +466,7 @@ export const deleteTaxon = (
  * Counts the vernacular names in the specified language: all of them and the published ones.
  */
 export const countVernacularNamesByLang = async (
-  { surveyId, taxonomyUuid, lang }: { surveyId: number; taxonomyUuid: string; lang: string },
+  { surveyId, taxonomyUuid, lang }: { surveyId: number; taxonomyUuid: ArenaUuid; lang: string },
   client: DbClient = db
 ): Promise<VernacularNamesCount> => {
   const countsByLang = await TaxonomyRepository.countVernacularNamesByLang(
@@ -476,7 +483,7 @@ const checkRemovedLanguages = async (
     taxonomyUuid,
     langs,
     deleteUnpublishedVernacularNames,
-  }: { surveyId: number; taxonomyUuid: string; langs: string[]; deleteUnpublishedVernacularNames: boolean },
+  }: { surveyId: number; taxonomyUuid: ArenaUuid; langs: string[]; deleteUnpublishedVernacularNames: boolean },
   client: DbClient
 ) => {
   const countsByLang = await TaxonomyRepository.countVernacularNamesByLang({ surveyId, taxonomyUuid, langs }, client)
@@ -505,7 +512,7 @@ export const updateVernacularLanguageCodes = (
   }: {
     user: ArenaUser
     surveyId: number
-    taxonomyUuid: string
+    taxonomyUuid: ArenaUuid
     langCodes: string[]
     deleteUnpublishedVernacularNames?: boolean
   },

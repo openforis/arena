@@ -2,6 +2,8 @@
  * The account providers stored in `user.prefs.ai` (pure: no database, no secret read), and the read-time conversion
  * of the single provider slot saved before the list existed.
  */
+import type { ArenaUuid } from '@openforis/arena-core'
+
 import { AiProvider } from '@common/ai/aiProvider'
 import { isAllowlisted, providerTypeUsesBaseUrl, stripTrailingSlashes } from '@common/ai/allowlist'
 import {
@@ -255,7 +257,7 @@ export const buildKeyAad = ({
   userUuid,
   provider,
 }: {
-  userUuid: string
+  userUuid: ArenaUuid
   provider: Pick<StoredAiProvider, 'id' | 'type' | 'baseUrl'>
 }): string => {
   if (typeof userUuid !== 'string' || userUuid.length === 0) throw new TypeError('buildKeyAad: userUuid is required')
@@ -279,7 +281,7 @@ export const encryptProviderKey = ({
   cipher,
 }: {
   apiKey: string
-  userUuid: string
+  userUuid: ArenaUuid
   provider: Pick<StoredAiProvider, 'id' | 'type' | 'baseUrl'>
   cipher: Pick<KeyCipher, 'encrypt'>
 }): string => cipher.encrypt(apiKey, buildKeyAad({ userUuid, provider }))
@@ -317,7 +319,7 @@ export const isLegacyKeyAllowed = (
  */
 export const decryptStoredKey = (
   stored: StoredAiProvider,
-  userUuid: string,
+  userUuid: ArenaUuid,
   decrypt: KeyCipher['decrypt'],
   allowlist: string[]
 ): string | null => {
@@ -342,7 +344,7 @@ export const decryptStoredKey = (
  */
 const hasUpgradableKey = (
   provider: StoredAiProvider,
-  userUuid: string,
+  userUuid: ArenaUuid,
   cipher: Pick<KeyCipher, 'isLegacy' | 'decrypt'>,
   allowlist: string[]
 ): boolean => {
@@ -376,7 +378,7 @@ const upgradeLegacyKey = ({
   copied,
 }: {
   provider: StoredAiProvider
-  userUuid: string
+  userUuid: ArenaUuid
   cipher: KeyCipher
   allowlist: string[]
   copied: ReadonlySet<string>
@@ -406,7 +408,7 @@ const upgradeLegacyKey = ({
  */
 export const listUpgradableKeys = (
   prefs: AiProviderPrefs,
-  userUuid: string,
+  userUuid: ArenaUuid,
   cipher: Pick<KeyCipher, 'isLegacy' | 'decrypt'>,
   allowlist: string[]
 ): string[] => [
@@ -427,7 +429,7 @@ export const listUpgradableKeys = (
  */
 export const hasLegacyKeys = (
   prefs: AiProviderPrefs,
-  userUuid: string,
+  userUuid: ArenaUuid,
   cipher: Pick<KeyCipher, 'isLegacy' | 'decrypt'>,
   allowlist: string[]
 ): boolean => prefs.providers.some((provider) => hasUpgradableKey(provider, userUuid, cipher, allowlist))
@@ -450,7 +452,7 @@ export const upgradeLegacyKeys = ({
   copied = new Set(),
 }: {
   prefs: AiProviderPrefs
-  userUuid: string
+  userUuid: ArenaUuid
   cipher: KeyCipher
   allowlist: string[]
   copied?: ReadonlySet<string>
@@ -480,7 +482,7 @@ export const upgradeLegacyKeysInAiPrefs = ({
   copied,
 }: {
   aiPrefs: Record<string, any> | null
-  userUuid: string
+  userUuid: ArenaUuid
   cipher: KeyCipher
   allowlist: string[]
   copied?: ReadonlySet<string>
@@ -498,7 +500,7 @@ export const upgradeLegacyKeysInAiPrefs = ({
  * @returns {Set<string>} The ids of the copied old keys.
  */
 export const findCopiedLegacyKeyIds = (
-  records: { userUuid: string; aiPrefs: Record<string, any> | null }[],
+  records: { userUuid: ArenaUuid; aiPrefs: Record<string, any> | null }[],
   getKeyId: (envelope: string) => string | null
 ): Set<string> => {
   const holdersById = new Map<string, Set<string>>()

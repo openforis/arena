@@ -2,6 +2,8 @@
  * Review of a long change set (pure): above COMPACT_CARD_MAX_INLINE changes the chat shows a compact card and the
  * changes are reviewed in a dialog, grouped by entity (category labels by category) or by kind of change.
  */
+import type { ArenaUuid } from '@openforis/arena-core'
+
 import * as NodeDef from '@core/survey/nodeDef'
 import * as Survey from '@core/survey/survey'
 import type { TranslationSource } from '@webapp/ai/changeSets/translationSource'
@@ -23,7 +25,7 @@ export type ReviewItem = {
   // level of a category item
   detail: string | null
   // shown in the form designer on click; null for category items
-  nodeDefUuid: string | null
+  nodeDefUuid: ArenaUuid | null
   field: { key: string; params: Record<string, string> }
   from: CardValue | null
   to: CardValue
@@ -60,10 +62,10 @@ export const isCompactCard = (count: number): boolean => count > COMPACT_CARD_MA
  */
 const getEntityUuid = (
   op: ChangeOperation | undefined,
-  nodeDefUuid: string,
+  nodeDefUuid: ArenaUuid,
   operations: ChangeOperation[],
   survey: any
-): string => {
+): ArenaUuid => {
   if (op?.type === 'nodeDef.create') return op.parentUuid
   const nodeDef = Survey.getNodeDefByUuid(nodeDefUuid)(survey)
   if (nodeDef) return NodeDef.isEntity(nodeDef) ? nodeDefUuid : NodeDef.getParentUuid(nodeDef)

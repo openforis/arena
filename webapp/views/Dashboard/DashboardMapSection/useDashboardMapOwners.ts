@@ -1,26 +1,28 @@
 import { useCallback, useEffect, useMemo, useState } from 'react'
 
+import type { ArenaUuid } from '@openforis/arena-core'
+
 import * as User from '@core/user/user'
 import * as API from '@webapp/service/api'
 import { useSurveyId } from '@webapp/store/survey'
 
 export type DashboardMapPoint = {
   properties?: {
-    recordOwnerUuid?: string
+    recordOwnerUuid?: ArenaUuid
   }
 }
 
 export type DashboardMapOwner = {
-  uuid: string
+  uuid: ArenaUuid
   label: string
 }
 
-type OwnerUuidsByLayer = Record<string, string[]>
+type OwnerUuidsByLayer = Record<string, ArenaUuid[]>
 
-const getPointOwnerUuid = (point: DashboardMapPoint): string | undefined => point.properties?.recordOwnerUuid
+const getPointOwnerUuid = (point: DashboardMapPoint): ArenaUuid | undefined => point.properties?.recordOwnerUuid
 
-const extractOwnerUuids = (points: DashboardMapPoint[]): string[] => {
-  const ownerUuids = new Set<string>()
+const extractOwnerUuids = (points: DashboardMapPoint[]): ArenaUuid[] => {
+  const ownerUuids = new Set<ArenaUuid>()
   for (const point of points) {
     const ownerUuid = getPointOwnerUuid(point)
     if (ownerUuid) {
@@ -30,8 +32,8 @@ const extractOwnerUuids = (points: DashboardMapPoint[]): string[] => {
   return [...ownerUuids]
 }
 
-const indexUserNamesByUuid = (users: unknown[]): Record<string, string> => {
-  const namesByUuid: Record<string, string> = {}
+const indexUserNamesByUuid = (users: unknown[]): Record<ArenaUuid, string> => {
+  const namesByUuid: Record<ArenaUuid, string> = {}
   for (const user of users) {
     const uuid = User.getUuid(user)
     const name = User.getName(user)
@@ -47,9 +49,9 @@ const buildOwners = ({
   userNamesByUuid,
 }: {
   ownerUuidsByLayer: OwnerUuidsByLayer
-  userNamesByUuid: Record<string, string>
+  userNamesByUuid: Record<ArenaUuid, string>
 }): DashboardMapOwner[] => {
-  const ownerUuids = new Set<string>()
+  const ownerUuids = new Set<ArenaUuid>()
   for (const layerOwnerUuids of Object.values(ownerUuidsByLayer)) {
     for (const ownerUuid of layerOwnerUuids) {
       ownerUuids.add(ownerUuid)
@@ -66,7 +68,7 @@ const buildOwners = ({
   return owners.sort((ownerA, ownerB) => ownerA.label.localeCompare(ownerB.label))
 }
 
-const areSameUuids = (uuidsA: string[] = [], uuidsB: string[] = []): boolean =>
+const areSameUuids = (uuidsA: ArenaUuid[] = [], uuidsB: ArenaUuid[] = []): boolean =>
   uuidsA.length === uuidsB.length && uuidsA.every((uuid, index) => uuid === uuidsB[index])
 
 type UseDashboardMapOwnersOptions = {
@@ -83,8 +85,8 @@ type UseDashboardMapOwnersOptions = {
 export const useDashboardMapOwners = ({ fetchUserNamesEnabled }: UseDashboardMapOwnersOptions) => {
   const surveyId = useSurveyId()
   const [ownerUuidsByLayer, setOwnerUuidsByLayer] = useState<OwnerUuidsByLayer>({})
-  const [userNamesByUuid, setUserNamesByUuid] = useState<Record<string, string>>({})
-  const [selectedOwnerUuid, setSelectedOwnerUuid] = useState<string | null>(null)
+  const [userNamesByUuid, setUserNamesByUuid] = useState<Record<ArenaUuid, string>>({})
+  const [selectedOwnerUuid, setSelectedOwnerUuid] = useState<ArenaUuid | null>(null)
 
   useEffect(() => {
     if (!fetchUserNamesEnabled) {

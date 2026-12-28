@@ -83,6 +83,14 @@ const FileProps = (props: FilePropsProps) => {
             onChange={selectFileType}
             items={fileTypes}
           />
+          {NodeDef.canShowImagePreview(nodeDef) && (
+            <Checkbox
+              checked={NodeDef.isImagePreviewShown(nodeDef)}
+              disabled={readOnly}
+              label="nodeDefEdit:fileProps.showImagePreview"
+              onChange={(value) => Actions.setProp({ state, key: NodeDef.propKeys.imagePreviewShown, value })}
+            />
+          )}
           {NodeDef.canShowGeotagInformation(nodeDef) && (
             <Checkbox
               checked={NodeDef.isGeotagInformationShown(nodeDef)}

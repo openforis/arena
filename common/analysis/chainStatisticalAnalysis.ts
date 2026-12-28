@@ -1,10 +1,12 @@
+import type { ArenaUuid } from '@openforis/arena-core'
+
 import * as A from '@core/arena'
 import * as StringUtils from '@core/stringUtils'
 
 export interface StatisticalAnalysis {
   clusteringOnlyVariances?: boolean
-  dimensionUuids?: string[]
-  entityUuid?: string
+  dimensionUuids?: ArenaUuid[]
+  entityUuid?: ArenaUuid
   filter?: string
   nonResponseBiasCorrection?: boolean
   pValue?: number | null
@@ -42,9 +44,9 @@ const isPropTrue =
 
 const isClusteringOnlyVariances = isPropTrue(keys.clusteringOnlyVariances)
 
-const getDimensionUuids: Getter<string[]> = A.propOr([], keys.dimensionUuids)
+const getDimensionUuids: Getter<ArenaUuid[]> = A.propOr([], keys.dimensionUuids)
 
-const getEntityDefUuid: Getter<string | undefined> = A.prop(keys.entityDefUuid)
+const getEntityDefUuid: Getter<ArenaUuid | undefined> = A.prop(keys.entityDefUuid)
 
 const getFilter: Getter<string | undefined> = A.prop(keys.filter)
 
@@ -70,11 +72,11 @@ const assocProp =
 const assocClusteringOnlyVariances = (clusteringOnlyVariances: boolean) =>
   assocProp(keys.clusteringOnlyVariances, clusteringOnlyVariances)
 
-const assocDimensionUuids = (dimensionUuids: string[]) => assocProp(keys.dimensionUuids, dimensionUuids)
+const assocDimensionUuids = (dimensionUuids: ArenaUuid[]) => assocProp(keys.dimensionUuids, dimensionUuids)
 
 // resets the dimensions too
 const assocEntityDefUuid =
-  (entityDefUuid: string | null): StatisticalAnalysisUpdater =>
+  (entityDefUuid: ArenaUuid | null): StatisticalAnalysisUpdater =>
   (statisticalAnalysis) =>
     assocDimensionUuids([])(assocProp(keys.entityDefUuid, entityDefUuid)(statisticalAnalysis))
 

@@ -1,6 +1,6 @@
 import type { Writable } from 'node:stream'
 
-import { type ArenaSurvey, type ArenaUser, Authorizer } from '@openforis/arena-core'
+import { type ArenaSurvey, type ArenaUser, ArenaUuid, Authorizer } from '@openforis/arena-core'
 
 import * as A from '@core/arena'
 import { FileFormats, getExtensionByFileFormat } from '@core/fileFormats'
@@ -252,7 +252,7 @@ export const fetchTableRowsCountByEntityDefUuid = async ({
   user: ArenaUser
   surveyId: number
   cycle: string
-  entityDefUuids?: string[]
+  entityDefUuids?: ArenaUuid[]
 }) => {
   const survey = await _fetchSurvey({ surveyId, cycle })
   const recordOwnerUuid = _getRecordOwnerUuidForQuery({ user, survey })
@@ -342,7 +342,7 @@ export const fetchEntitiesDataToCsvFiles = async ({
   user: ArenaUser
   survey: ArenaSurvey
   cycle: string
-  recordUuids?: string[] | null
+  recordUuids?: ArenaUuid[] | null
   search?: string | null
   options: DataExportOptions
   outputDir: string
@@ -389,7 +389,7 @@ export const fetchEntitiesFileUuidsByCycle = ({
   survey: ArenaSurvey
   cycle: string
   includeDataFromAllCycles?: boolean
-  filterRecordUuids?: string[] | null
+  filterRecordUuids?: ArenaUuid[] | null
 }) => {
   const recordOwnerUuid = _getRecordOwnerUuidForQuery({ user, survey })
 
@@ -410,7 +410,7 @@ export const fetchEntitiesDataSummaryToFlatData = async ({
   lang,
   options,
 }: {
-  exportUuid: string
+  exportUuid: ArenaUuid
   survey: ArenaSurvey
   cycle: string
   lang: string

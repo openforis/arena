@@ -1,10 +1,12 @@
+import type { ArenaUuid } from '@openforis/arena-core'
+
 import { TestId } from '@webapp/utils/testId'
 import { expect, test } from '../fixtures'
 import { waitForJobEnd } from '../helpers/publish'
 import { Urls } from '../helpers/urls'
 
 test.describe('Messages', () => {
-  let messageUuid: string | null = null
+  let messageUuid: ArenaUuid | null = null
 
   test.afterEach(async ({ api }) => {
     if (messageUuid) await api.deleteMessageIfExists(messageUuid)

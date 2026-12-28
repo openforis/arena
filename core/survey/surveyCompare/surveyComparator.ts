@@ -1,3 +1,5 @@
+import type { ArenaUuid } from '@openforis/arena-core'
+
 import * as Survey from '@core/survey/survey'
 
 import { evaluateApplicability } from './surveyCompareApplicability'
@@ -14,7 +16,7 @@ const countByStatus = (diffs: { status: string }[]) => ({
   removed: diffs.filter((diff) => diff.status === SurveyCompareStatus.removed).length,
 })
 
-const indexBySourceUuid = <T extends { sourceUuid?: string }>(diffs: T[]): Record<string, T> =>
+const indexBySourceUuid = <T extends { sourceUuid?: ArenaUuid }>(diffs: T[]): Record<ArenaUuid, T> =>
   Object.fromEntries(diffs.filter((diff) => diff.sourceUuid).map((diff) => [diff.sourceUuid, diff]))
 
 /**

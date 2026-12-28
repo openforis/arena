@@ -1,4 +1,4 @@
-import type { ArenaAnyNodeDef, ArenaRecord, ArenaRecordNode, ArenaSurvey } from '@openforis/arena-core'
+import type { ArenaAnyNodeDef, ArenaRecord, ArenaRecordNode, ArenaSurvey, ArenaUuid } from '@openforis/arena-core'
 
 import { ConflictResolutionStrategy } from '@common/dataImport'
 import * as Node from '@core/record/node'
@@ -28,7 +28,7 @@ const categoryItemProvider = CategoryItemProviderDefault
  * Extracts ODK's <meta><instanceID> value (conventionally "uuid:<uuid>", sometimes the bare uuid) as a
  * validated, lowercased uuid, or null if absent/not actually uuid-shaped.
  */
-const extractInstanceUuid = (submissionRoot: XmlElement): string | null => {
+const extractInstanceUuid = (submissionRoot: XmlElement): ArenaUuid | null => {
   const metaEl = XForm.getChildElements(submissionRoot).find((el) => XForm.xmlLocalName(el.name) === 'meta')
   const instanceIdEl =
     metaEl && XForm.getChildElements(metaEl).find((el) => XForm.xmlLocalName(el.name) === 'instanceID')
@@ -244,7 +244,7 @@ export default class RecordsImportJob extends Job<OdkImportJobContext> {
     survey: ArenaSurvey
     nodeDefsInfoByPath: { [path: string]: string }
     nodeDef: ArenaAnyNodeDef
-    nodeDefUuid: string
+    nodeDefUuid: ArenaUuid
     parentNode: ArenaRecordNode
     childPath: string
     childElement: XmlElement
@@ -294,7 +294,7 @@ export default class RecordsImportJob extends Job<OdkImportJobContext> {
   }: {
     survey: ArenaSurvey
     nodeDef: ArenaAnyNodeDef
-    nodeDefUuid: string
+    nodeDefUuid: ArenaUuid
     parentNode: ArenaRecordNode
     rawText: string | null
     record: ArenaRecord
@@ -332,7 +332,7 @@ export default class RecordsImportJob extends Job<OdkImportJobContext> {
     submissionFileZip,
     submissionDir,
   }: {
-    nodeDefUuid: string
+    nodeDefUuid: ArenaUuid
     parentNode: ArenaRecordNode
     fileName: string | null
     record: ArenaRecord
@@ -375,8 +375,8 @@ export default class RecordsImportJob extends Job<OdkImportJobContext> {
   }
 
   async nodesBatchInsertHandler(nodesArray: ArenaRecordNode[], tx: DbClient) {
-    await RecordManager.insertNodesInBulk(
-      { user: this.user, surveyId: this.surveyId, nodesArray, systemActivity: true },
+    await RecordManager.insertNodesInBatch(
+      { user: this.user, surveyId: this.surveyId, nodes: nodesArray, systemActivity: true },
       tx
     )
   }

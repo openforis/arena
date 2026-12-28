@@ -1,4 +1,4 @@
-import type { ArenaSurvey, ArenaUser } from '@openforis/arena-core'
+import type { ArenaSurvey, ArenaUser, ArenaUuid } from '@openforis/arena-core'
 
 import * as AuthGroup from '@core/auth/authGroup'
 import * as Survey from '@core/survey/survey'
@@ -14,7 +14,7 @@ import type FileZip from '@server/utils/file/fileZip'
 import * as ArenaSurveyFileZip from '../model/arenaSurveyFileZip'
 
 const _associateToGroup = async (
-  { userUuid, groupName }: { userUuid: string; groupName: string },
+  { userUuid, groupName }: { userUuid: ArenaUuid; groupName: string },
   client: DbClient
 ) => {
   const group = await AuthGroupRepository.fetchGroupByName({ name: groupName }, client)
@@ -27,7 +27,7 @@ const _associateToSurveyGroup = async (
     arenaSurvey,
     user,
     userUuid,
-  }: { survey: ArenaSurvey; arenaSurvey: ArenaSurvey; user: ArenaUser; userUuid: string },
+  }: { survey: ArenaSurvey; arenaSurvey: ArenaSurvey; user: ArenaUser; userUuid: ArenaUuid },
   client: DbClient
 ) => {
   const surveyInfo = Survey.getSurveyInfo(survey)
@@ -126,7 +126,12 @@ const insertInvitations = async (
     arenaSurveyFileZip,
     user,
     newUserUuidByOldUuid,
-  }: { survey: ArenaSurvey; arenaSurveyFileZip: FileZip; user: ArenaUser; newUserUuidByOldUuid: Record<string, any> },
+  }: {
+    survey: ArenaSurvey
+    arenaSurveyFileZip: FileZip
+    user: ArenaUser
+    newUserUuidByOldUuid: Record<ArenaUuid, any>
+  },
   client: DbClient
 ) => {
   const userInvitations = await ArenaSurveyFileZip.getUserInvitations(arenaSurveyFileZip)

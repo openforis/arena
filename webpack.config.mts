@@ -8,13 +8,16 @@ import fs from 'node:fs'
 import path from 'node:path'
 import OptimizeCSSAssetsPlugin from 'optimize-css-assets-webpack-plugin'
 import TerserPlugin from 'terser-webpack-plugin'
-import { v4 as uuidv4 } from 'uuid'
 import type { Compiler, Configuration, Stats, WebpackPluginInstance } from 'webpack'
 import webpack from 'webpack'
 import { BundleAnalyzerPlugin } from 'webpack-bundle-analyzer'
 import type { Configuration as DevServerConfiguration } from 'webpack-dev-server'
 
 const isDevelopment = process.env.NODE_ENV !== 'production'
+
+// in production, files not changed keep their name (and stay in the browser cache) across releases;
+// contenthash is not compatible with the hot module replacement
+const fileNameHash = isDevelopment ? '[fullhash]' : '[contenthash]'
 
 const appVersionFile = path.resolve(import.meta.dirname, '.app-version')
 
@@ -50,14 +53,13 @@ const environment = (process.env.NODE_ENV ?? 'development') as Configuration['mo
 
 const plugins: WebpackPluginInstance[] = [
   new MiniCssExtractPlugin({
-    filename: 'styles-[fullhash].css',
+    filename: `styles-${fileNameHash}.css`,
     ignoreOrder: true,
   }),
   new HtmlWebpackPlugin({
     template: './web-resources/index.html',
   }),
   new webpack.DefinePlugin({
-    __BUST__: JSON.stringify(uuidv4()),
     process: {
       env: {
         NODE_ENV: JSON.stringify(environment),
@@ -158,7 +160,7 @@ const webPackConfig: Configuration = {
     },
   },
   output: {
-    filename: 'bundle-[fullhash].js',
+    filename: `bundle-${fileNameHash}.js`,
     path: path.resolve(import.meta.dirname, 'dist'),
     publicPath: '/',
   },

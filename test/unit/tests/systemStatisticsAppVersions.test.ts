@@ -1,8 +1,10 @@
+import type { ArenaUuid } from '@openforis/arena-core'
+
 import type { UserLatestAppVersion } from '@server/modules/systemDashboard/repository/systemStatisticsRepository'
 import { buildAppVersionsStats, buildVersionAdoption } from '@server/modules/systemDashboard/service/appVersionsStats'
 
 const usage = (
-  userUuid: string,
+  userUuid: ArenaUuid,
   appId: string,
   platform: string,
   appVersion: string,

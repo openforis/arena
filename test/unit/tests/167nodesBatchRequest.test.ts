@@ -1,3 +1,5 @@
+import type { ArenaUuid } from '@openforis/arena-core'
+
 import { NodesBatchLimits } from '@common/record/nodesBatchLimits'
 import {
   groupEditsByRecord,
@@ -9,7 +11,7 @@ const uuidOf = (prefix: string, n: number) => `${prefix}-0000-4000-8000-${String
 const rec = (n: number) => uuidOf('00000001', n)
 const node = (n: number) => uuidOf('00000002', n)
 
-const edit = (recordUuid: string, nodeUuid: string, from: unknown = 1, to: unknown = 2) => ({
+const edit = (recordUuid: ArenaUuid, nodeUuid: ArenaUuid, from: unknown = 1, to: unknown = 2) => ({
   recordUuid,
   nodeUuid,
   from,
@@ -55,7 +57,7 @@ describe('nodes batch request', () => {
   test('uuids are lower-cased like the database ones, so a node in two cases is a duplicate', () => {
     const recordUuid = 'abcdef01-0000-4000-8000-0000000000ab'
     const nodeUuid = 'abcdef02-0000-4000-8000-0000000000cd'
-    const upper = (uuid: string) => uuid.toUpperCase()
+    const upper = (uuid: ArenaUuid) => uuid.toUpperCase()
     const request = parseNodesBatchRequest({ cycle: '0', edits: [edit(upper(recordUuid), upper(nodeUuid))] })
     expect(request.edits).toEqual([{ recordUuid, nodeUuid, from: 1, to: 2 }])
     expect.assertions(3)

@@ -1,3 +1,5 @@
+import type { ArenaUuid } from '@openforis/arena-core'
+
 import { RecordNodesCompactor } from '@core/record/_record/recordNodesCompactor'
 
 // new string instance with the same content (as parsed from a db row or a JSON response)
@@ -7,7 +9,7 @@ const rootUuid = 'a7d7a0f4-6f50-4e4e-9d4b-1b0f2bba3b61'
 const recordUuid = '5f0b7c1e-28a6-4d7c-9b0e-3a4c2f2b9e7d'
 const itemUuid = 'c3b8c1f0-1f7e-4d1a-8e5b-9a6d1e3b2c4f'
 
-const newCodeNode = (uuid: string): any => ({
+const newCodeNode = (uuid: ArenaUuid): any => ({
   uuid,
   parentUuid: copyString(rootUuid),
   recordUuid: copyString(recordUuid),
@@ -33,7 +35,7 @@ describe('RecordNodesCompactor', () => {
   })
 
   it('does not share ref data of different taxa or vernacular names', () => {
-    const newTaxonNode = (uuid: string, vernacularNameUuid: string | null): any => ({
+    const newTaxonNode = (uuid: ArenaUuid, vernacularNameUuid: ArenaUuid | null): any => ({
       uuid,
       recordUuid,
       nodeDefUuid: 'taxon-def',

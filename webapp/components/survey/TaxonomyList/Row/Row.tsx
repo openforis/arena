@@ -30,6 +30,7 @@ const Row = (props) => {
       <div>{Taxonomy.getName(taxonomy)}</div>
       <div>{Taxonomy.getDescription(lang)(taxonomy)}</div>
       <div>{Taxonomy.getExtraPropsDefsArray(taxonomy).length > 0 && <AppIcon name="check" />}</div>
+      <div>{Taxonomy.hasItemImages(taxonomy) && <AppIcon name="check" />}</div>
       <div>{Taxonomy.getTaxaCount(taxonomy)}</div>
       <div className="taxonomy-row__badge-container">
         <ErrorBadge validation={taxonomy.validation} />

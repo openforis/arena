@@ -1,4 +1,4 @@
-import type { ArenaTaxon } from '@openforis/arena-core'
+import type { ArenaTaxon, ArenaUuid } from '@openforis/arena-core'
 
 import { ExtraPropDef } from '@core/survey/extraPropDef'
 import * as NodeDef from '@core/survey/nodeDef'
@@ -19,7 +19,7 @@ const taxonomyName = 'species_list'
 
 let survey = null
 let surveyId: number = null
-let taxonomyUuid: string = null
+let taxonomyUuid: ArenaUuid = null
 
 const fetchTaxa = (): Promise<ArenaTaxon[]> =>
   TaxonomyManager.fetchTaxaWithVernacularNames({ surveyId, taxonomyUuid, draft: true })

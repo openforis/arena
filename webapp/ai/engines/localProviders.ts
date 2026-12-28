@@ -2,6 +2,8 @@
  * Local AI providers: OpenAI-compatible servers called from this browser (on this computer or the network), stored per
  * user in localStorage and never sent to the Arena server.
  */
+import type { ArenaUuid } from '@openforis/arena-core'
+
 import { stripTrailingSlashes } from '@common/ai/allowlist'
 import { isPlainHttpBaseUrl } from '@common/ai/localServerAddress'
 import { isLocalProviderId, LOCAL_PROVIDER_TYPE, normalizeProviderName } from '@common/ai/providerIds'
@@ -22,7 +24,7 @@ export type LocalProvider = {
 /**
  * Returns the localStorage key of the user's local providers.
  */
-export const getLocalProvidersKey = (userUuid: string): string => `arena.ai.localProviders.${userUuid}`
+export const getLocalProvidersKey = (userUuid: ArenaUuid): string => `arena.ai.localProviders.${userUuid}`
 
 /**
  * Returns the base URL to store: trimmed, without trailing slashes, http(s) only, without credentials, query or
@@ -82,7 +84,7 @@ export const loadLocalProviders = ({
   userUuid,
 }: {
   storage: StorageLike | null
-  userUuid: string | null
+  userUuid: ArenaUuid | null
 }): LocalProvider[] => {
   if (!storage || !userUuid) return []
   try {
@@ -103,7 +105,7 @@ export const saveLocalProviders = ({
   providers,
 }: {
   storage: StorageLike | null
-  userUuid: string | null
+  userUuid: ArenaUuid | null
   providers: LocalProvider[]
 }): boolean => {
   if (!storage || !userUuid) return false

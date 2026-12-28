@@ -1,7 +1,7 @@
 import { useCallback, useEffect, useState } from 'react'
 import axios from 'axios'
 
-import { ArenaUserGroup } from '@openforis/arena-core'
+import { ArenaUserGroup, ArenaUuid } from '@openforis/arena-core'
 
 import * as User from '@core/user/user'
 import * as UserGroup from '@core/user/userGroup/userGroup'
@@ -29,19 +29,19 @@ interface FetchedData {
  * from it on reassignment) and the name (shown in the reassignment confirmation dialog).
  */
 interface OtherGroupMembership {
-  groupUuid: string
+  groupUuid: ArenaUuid
   groupName: string
 }
 
 interface UseUserGroupMembersEditorParams {
-  groupUuid: string
+  groupUuid: ArenaUuid
 }
 
 interface UseUserGroupMembersEditorResult {
   members: UserGroupMemberType[]
   availableUsers: SurveyUserType[]
-  onAddMember: (userUuid: string) => void
-  onRemoveMember: (userUuid: string) => Promise<void>
+  onAddMember: (userUuid: ArenaUuid) => void
+  onRemoveMember: (userUuid: ArenaUuid) => Promise<void>
 }
 
 /**
@@ -63,10 +63,10 @@ const buildOtherGroupsMembersByUserMap = ({
 }): Record<string, OtherGroupMembership> => {
   const map: Record<string, OtherGroupMembership> = {}
   otherGroups.forEach((group, index) => {
-    const groupUuid = UserGroup.getUuid(group) as string
+    const groupUuid = UserGroup.getUuid(group) as ArenaUuid
     const groupName = UserGroup.getName(group)
     membersByGroup[index].forEach((member) => {
-      map[User.getUuid(member) as string] = { groupUuid, groupName }
+      map[User.getUuid(member) as ArenaUuid] = { groupUuid, groupName }
     })
   })
   return map
@@ -155,7 +155,9 @@ export const useUserGroupMembersEditor = ({
       return {}
     }
     const membersByGroup = await Promise.all(
-      otherGroups.map((group) => API.fetchUserGroupMembers({ surveyId, groupUuid: UserGroup.getUuid(group) as string }))
+      otherGroups.map((group) =>
+        API.fetchUserGroupMembers({ surveyId, groupUuid: UserGroup.getUuid(group) as ArenaUuid })
+      )
     )
     return buildOtherGroupsMembersByUserMap({ otherGroups, membersByGroup })
   }, [otherGroups, surveyId])
@@ -174,7 +176,7 @@ export const useUserGroupMembersEditor = ({
     }
   }, [loadOtherGroupsMembers])
 
-  const memberUuids: Set<string> = new Set(members.map((member) => User.getUuid(member)))
+  const memberUuids: Set<ArenaUuid> = new Set(members.map((member) => User.getUuid(member)))
   const availableUsers = surveyUsers.filter((user) => !memberUuids.has(User.getUuid(user)))
 
   // Adds the user to this group. When `oldGroupUuid` is given (reassignment case), removes them
@@ -182,7 +184,7 @@ export const useUserGroupMembersEditor = ({
   // momentarily as far as the persisted end-state is concerned) in both groups at once, matching
   // the remove-then-add sequencing in useUserGroupsOverview.ts's onChangeUserGroup.
   const addMember = useCallback(
-    async (userUuid: string, oldGroupUuid?: string) => {
+    async (userUuid: ArenaUuid, oldGroupUuid?: ArenaUuid) => {
       try {
         dispatch(LoaderActions.showLoader())
         if (oldGroupUuid) {
@@ -198,7 +200,7 @@ export const useUserGroupMembersEditor = ({
   )
 
   const onAddMember = useCallback(
-    (userUuid: string) => {
+    (userUuid: ArenaUuid) => {
       const otherGroupMembership = otherGroupsMembersByUser[userUuid]
       const user = surveyUsers.find((_user) => User.getUuid(_user) === userUuid)
       if (otherGroupMembership) {
@@ -216,7 +218,7 @@ export const useUserGroupMembersEditor = ({
   )
 
   const onRemoveMember = useCallback(
-    async (userUuid: string) => {
+    async (userUuid: ArenaUuid) => {
       try {
         dispatch(LoaderActions.showLoader())
         await API.removeUserGroupMember({ surveyId, groupUuid, userUuid })

@@ -1,3 +1,5 @@
+import type { ArenaUuid } from '@openforis/arena-core'
+
 import type { DbClient } from '@server/db/db'
 import { Schemata } from '../../../../common/model/db'
 import * as DB from '../../../db'
@@ -8,11 +10,6 @@ import * as DbUtils from '../../../db/dbUtils'
  * @deprecated - Use DB.transformCallback instead.
  */
 export const dbTransformCallback = DB.transformCallback
-
-/**
- * @deprecated - This might not be needed anymore.
- */
-export const getSurveyDBSchema = Schemata.getSchemaSurvey
 
 // ====== UPDATE
 
@@ -51,7 +48,7 @@ export const unpublishSurveySchemaTableProps = (surveyId: number, tableName: str
 export const updateSurveySchemaTableProp = (
   surveyId: number,
   tableName: string,
-  recordUuid: string,
+  recordUuid: ArenaUuid,
   key: string,
   value: unknown,
   client: DbClient = db
@@ -74,7 +71,7 @@ export const bulkUpdateSurveySchemaTableProp = (
   }: {
     surveyId: number
     tableName: string
-    updates: { recordUuid: string; key: string; value: unknown }[]
+    updates: { recordUuid: ArenaUuid; key: string; value: unknown }[]
     draftProps?: boolean
   },
   client: DbClient = db
@@ -124,7 +121,7 @@ export const bulkUpdateSurveySchemaTableProp = (
 export const deleteSurveySchemaTableRecords = (
   surveyId: number,
   tableName: string,
-  recordUuids: string[],
+  recordUuids: ArenaUuid[],
   client: DbClient = db
 ) =>
   client.map(
@@ -139,7 +136,7 @@ export const deleteSurveySchemaTableRecords = (
 export const deleteSurveySchemaTableRecord = async (
   surveyId: number,
   tableName: string,
-  recordUuid: string,
+  recordUuid: ArenaUuid,
   client: DbClient = db
 ) => {
   const recordsDeleted = await deleteSurveySchemaTableRecords(surveyId, tableName, [recordUuid], client)

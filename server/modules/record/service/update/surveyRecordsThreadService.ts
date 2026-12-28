@@ -1,3 +1,4 @@
+import type { ArenaUuid } from '@openforis/arena-core'
 import { ClusterBus, type ClusterEvent, WebSocketEvent, WebSocketServer } from '@openforis/arena-server'
 
 import { WebSocketEvents } from '@common/webSocket/webSocketEvents'
@@ -124,7 +125,7 @@ const clearRecordDataFromThread = ({
   surveyId: number
   cycle: string
   draft: boolean
-  recordUuid: string
+  recordUuid: ArenaUuid
 }) => {
   ClusterBus.publish({
     targetType: clusterEventTargetType,
@@ -174,7 +175,7 @@ const notifyRecordUpdateToSockets = async ({
   content,
 }: {
   eventType: string
-  content: { recordUuid: string }
+  content: { recordUuid: ArenaUuid }
 }) => {
   const { recordUuid } = content
   const socketIds = await RecordSocketsMap.getSocketIdsByRecordUuid(recordUuid)
@@ -208,7 +209,7 @@ const notifyThreadMessageToSockets = async ({
   content,
 }: {
   eventType: string
-  content: { recordUuid: string; socketId?: string }
+  content: { recordUuid: ArenaUuid; socketId?: string }
 }) => {
   if (eventType === WebSocketEvents.nodesUpdateClearNonApplicableValuesConfirm) {
     // only the user who requested the update has to confirm it
@@ -237,7 +238,7 @@ const notifyRecordDeleteToSockets = async ({
   notifySameUser = true,
 }: {
   socketIdUser: string
-  recordUuid: string
+  recordUuid: ArenaUuid
   notifySameUser?: boolean
 }) => {
   // Notify other users viewing or editing the record it has been deleted

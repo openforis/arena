@@ -136,9 +136,11 @@ $t(surveyForm:formEntryActions.confirmPromote)`,
     selectedEntity: 'Сонгосон {{name}}:',
   },
   nodeDefFile: {
+    enlargeImage: 'Томруулахын тулд дарна уу',
     errorLoadingPreview: 'Урьдчилан харахыг ачаалахад алдаа гарлаа',
     fileUuid: 'Файлын uuid',
     fileName: 'Файлын нэр',
+    imagePreview: 'Зургийн урьдчилсан харагдац',
     locationInformationNotFound: 'Байршлын мэдээлэл файл дотор олдсонгүй',
   },
   nodeDefGeo: {

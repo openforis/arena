@@ -5,17 +5,14 @@ import type { ItemImage } from '@core/survey/itemImage'
 
 export class ItemBuilder {
   code: string
-  _label: string
+  _label: string = ''
   extraProps: Record<string, any>
-  childItemBuilders: ItemBuilder[]
-  _images: ItemImage[]
+  childItemBuilders: ItemBuilder[] = []
+  _images: ItemImage[] = []
 
   constructor(code) {
     this.code = code
-    this._label = ''
     this.extraProps = {}
-    this.childItemBuilders = []
-    this._images = []
   }
 
   label(label) {

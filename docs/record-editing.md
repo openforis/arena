@@ -79,7 +79,9 @@ sequenceDiagram
 (`checkIn.js`). `RecordService.checkIn`:
 
 1. loads the record with `RecordManager.fetchRecordAndNodesByUuid`, passing the user so that
-   user-dependent applicability is recomputed in memory for the current viewer (not persisted);
+   the applicability, visibility, editability and default values depending on the user (`userProp`, `userEmail`...)
+   are recomputed in memory for the current viewer (arena-core `RecordUpdater.updateUserDependents`, not persisted;
+   Arena Mobile does the same when it opens a record);
 2. associates the request's socket with the record (`record_socket_association` table, see below);
 3. marks the record read-only if it doesn't match the qualifiers of the user's group (records of other
    groups the user may only read);
@@ -184,7 +186,12 @@ HTTP response only means "queued": results and errors come back over the WebSock
      attributes and replaces old files) or `NodeCreationManager.insertNode` (new node; for an entity,
      arena-core `RecordNodesUpdater.addDescendants` creates its descendants in memory). Written to the
      `node` table with an activity log entry. Then a first `nodesUpdate`. The node `meta` is stored
-     without default value items and without the ancestors hierarchy (`meta.h`), which is rebuilt from the
+     without default value items, with the dictionaries indexed by child def (`childApplicability`, `cEdit`,
+     `cVis`, `cReq`, `childrenMinCount`, `childrenMaxCount`) under short keys (`cA`, `cE`, `cV`, `cR`, `cMin`,
+     `cMax`) indexed by child def **id** instead of uuid, the `defaultValueApplied` and `qualifierValueApplied`
+     flags under short keys (`dV`, `qV`) only when true (`NodeMetaStorage`, converted both ways by
+     `NodeRepository` with the per-survey `nodeDefIdsCache`; rows still having the legacy keys are read as they
+     are), and without the ancestors hierarchy (`meta.h`), which is rebuilt from the
      parent uuids when reading the nodes (`RecordNodesHierarchy` for a whole record, a recursive subquery
      in `NodeRepository` for single nodes) only for the clients still reading it (older Arena Mobile
      versions, exported records): Arena itself finds the ancestors going up the parent uuids
@@ -213,7 +220,8 @@ HTTP response only means "queued": results and errors come back over the WebSock
    `nodesUpdateCompleted` is posted.
 
 A `SystemError` (e.g. an expression that cannot be evaluated) becomes an `applicationError` event for
-the record; any other error is reported to the user as `threadError`.
+the record; any other error is reported to the user as `threadError`. In both cases the thread goes on
+with the next queued message.
 
 This path doesn't use arena-core's higher level `RecordUpdater` (used by Arena Mobile, which updates
 dependents and validates in one call): it calls `updateNodesDependents` and `RecordValidator` separately,
@@ -243,7 +251,7 @@ records update thread. Edits to the same record are kept consistent by:
   equals the one in the DB, so a change committed by another instance forces a reload;
 - **cache clear events**: `clearSurveyDataFromThread` / `clearRecordDataFromThread` publish
   `surveyClear` / `recordClear` on the `ClusterBus` (Postgres `LISTEN/NOTIFY`), handled by the thread of
-  every instance, e.g. when a survey is published or a record is deleted;
+  every instance, e.g. when a survey is published (after the publish job has committed) or a record is deleted;
 - the socket associations being stored in the DB rather than in memory.
 
 ## Records edited offline in Arena Mobile

@@ -1,3 +1,5 @@
+import type { ArenaUuid } from '@openforis/arena-core'
+
 import * as A from '@core/arena'
 import * as ObjectUtils from '@core/objectUtils'
 
@@ -33,7 +35,7 @@ export interface CollectImportReportItemProps {
 
 export interface CollectImportReportItem {
   id?: number
-  nodeDefUuid: string
+  nodeDefUuid: ArenaUuid
   props: CollectImportReportItemProps
   resolved: boolean
 }
@@ -46,7 +48,7 @@ export const newReportItem = ({
   messages = {},
   resolved = false,
 }: {
-  nodeDefUuid: string
+  nodeDefUuid: ArenaUuid
   expressionType: string
   expression?: string | null
   applyIf?: string | null
@@ -67,7 +69,7 @@ type ItemGetter<T> = (item: CollectImportReportItem) => T
 
 export const { getId } = ObjectUtils
 export const isResolved: ItemGetter<boolean> = A.propOr(false, keys.resolved)
-export const getNodeDefUuid: ItemGetter<string> = A.prop(keys.nodeDefUuid)
+export const getNodeDefUuid: ItemGetter<ArenaUuid> = A.prop(keys.nodeDefUuid)
 export const getProps: ItemGetter<CollectImportReportItemProps> = A.prop(keys.props)
 
 export const getExpressionType: ItemGetter<string> = ObjectUtils.getProp(propKeys.expressionType)

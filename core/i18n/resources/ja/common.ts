@@ -464,6 +464,7 @@ export default {
       originalTooBig: 'ファイルが大きすぎます（{{size}}）：最大は {{maxSize}} です',
       readError: '画像を読み込めませんでした',
     },
+    listColumn: '項目の画像',
     maxCount: '項目あたりの最大画像数',
     pictureType: '画像の種類',
     pictureTypes: {

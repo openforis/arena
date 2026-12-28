@@ -1,3 +1,4 @@
+import type { ArenaUuid } from '@openforis/arena-core'
 import { DB } from '@openforis/arena-server'
 
 import { TestId } from '@webapp/utils/testId'
@@ -80,7 +81,7 @@ describeWhatsNewScreenshots("What's new screenshots", () => {
   }
 
   const insertContributors = async (suffix: string): Promise<string[]> => {
-    const uuids: string[] = []
+    const uuids: ArenaUuid[] = []
     for (const [idx, { name }] of CONTRIBUTORS.entries()) {
       const row = await DB.one(
         `INSERT INTO "user" (name, email, password, status) VALUES ($1, $2, $3, 'ACCEPTED') RETURNING uuid`,
@@ -98,7 +99,7 @@ describeWhatsNewScreenshots("What's new screenshots", () => {
     weights,
   }: {
     schema: string
-    ownerUuids: string[]
+    ownerUuids: ArenaUuid[]
     weights: number[]
   }) => {
     const rnd = random(42)

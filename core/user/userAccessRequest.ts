@@ -1,3 +1,5 @@
+import type { ArenaUuid } from '@openforis/arena-core'
+
 import * as A from '@core/arena'
 import * as ObjectUtils from '@core/objectUtils'
 import { normalizeName } from '@core/stringUtils'
@@ -55,7 +57,7 @@ export type UserAccessRequestProps = {
 
 // not defined in @openforis/arena-core yet
 export type UserAccessRequest = {
-  uuid: string
+  uuid: ArenaUuid
   email: string
   props: UserAccessRequestProps
   status: UserAccessRequestStatus

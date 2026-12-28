@@ -1,4 +1,4 @@
-import type { ArenaUser } from '@openforis/arena-core'
+import type { ArenaUser, ArenaUuid } from '@openforis/arena-core'
 
 import * as JobManager from '@server/job/jobManager'
 
@@ -14,7 +14,7 @@ const startGeoJsonCoordinateFeaturesGenerationJob = ({
   user: ArenaUser
   surveyId: number
   cycle: string
-  attributeDefUuid: string
+  attributeDefUuid: ArenaUuid
 }) => {
   const job = new GeoJsonDataExportJob({ user, surveyId, cycle, attributeDefUuid })
   return JobManager.enqueueJob(job)

@@ -1,6 +1,6 @@
 import { useCallback, useMemo } from 'react'
 
-import { type ArenaAnyNodeDef, Objects } from '@openforis/arena-core'
+import { type ArenaAnyNodeDef, ArenaUuid, Objects } from '@openforis/arena-core'
 
 import * as A from '@core/arena'
 import * as NodeDef from '@core/survey/nodeDef'
@@ -39,7 +39,7 @@ type CountPropProps = {
   Actions: Record<string, any>
   countType: string
   nodeDef: ArenaAnyNodeDef
-  nodeDefUuidContext: string
+  nodeDefUuidContext: ArenaUuid
   readOnly?: boolean
   state: Record<string, any>
 }
@@ -95,7 +95,7 @@ const CountProp = (props: CountPropProps) => {
 
 type RequiredPropProps = {
   Actions: Record<string, any>
-  nodeDefUuidContext: string
+  nodeDefUuidContext: ArenaUuid
   nodeDefValidations?: Record<string, any>
   onValidationsUpdate: (...args: any[]) => any
   readOnly?: boolean

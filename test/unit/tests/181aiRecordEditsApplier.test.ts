@@ -1,6 +1,8 @@
+import type { ArenaUuid } from '@openforis/arena-core'
+
 import { applyRecordEdits } from '@webapp/ai/changeSets/recordEdits/recordEditsApplier'
 
-const operation = (recordUuid: string, nodeUuid: string, id = `${recordUuid}/${nodeUuid}`) => ({
+const operation = (recordUuid: ArenaUuid, nodeUuid: ArenaUuid, id = `${recordUuid}/${nodeUuid}`) => ({
   id,
   type: 'record.attributeUpdate' as const,
   recordUuid,

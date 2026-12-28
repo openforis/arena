@@ -2,6 +2,8 @@
  * Compares a change set with the current draft survey: an operation whose `from` no longer matches is a conflict and
  * is never applied (the card shows it as stale).
  */
+import type { ArenaUuid } from '@openforis/arena-core'
+
 import * as NodeDef from '@core/survey/nodeDef'
 import * as Survey from '@core/survey/survey'
 
@@ -13,13 +15,13 @@ import { isRecordEditOperation, type RecordAttributeUpdateOperation } from './re
 import type { ChangeOperation, ChangeSet, ConflictReason, NodeDefCreateOperation, OperationConflict } from './types'
 import { isNodeDefRefProp } from './types'
 
-const isNameTaken = (survey: any, name: unknown, ownUuid: string): boolean =>
+const isNameTaken = (survey: any, name: unknown, ownUuid: ArenaUuid): boolean =>
   Survey.getNodeDefsArray(survey).some(
     (nodeDef: any) =>
       NodeDef.getName(nodeDef) === name && NodeDef.getUuid(nodeDef) !== ownUuid && !NodeDef.isDeleted(nodeDef)
   )
 
-const checkCreate = (op: NodeDefCreateOperation, survey: any, createdUuids: Set<string>): ConflictReason | null => {
+const checkCreate = (op: NodeDefCreateOperation, survey: any, createdUuids: Set<ArenaUuid>): ConflictReason | null => {
   const uuid = NodeDef.getUuid(op.nodeDef)
   if (Survey.getNodeDefByUuid(uuid)(survey)) return 'alreadyExists'
   if (!Survey.getNodeDefByUuid(op.parentUuid)(survey) && !createdUuids.has(op.parentUuid)) return 'parentMissing'
@@ -34,7 +36,7 @@ const isRefMissing = (op: ChangeOperation, survey: any): boolean =>
 const checkChange = (
   op: Exclude<ChangeOperation, NodeDefCreateOperation | RecordAttributeUpdateOperation | CategoryItemLabelSetOperation>,
   survey: any,
-  createdUuids: Set<string>
+  createdUuids: Set<ArenaUuid>
 ): ConflictReason | null => {
   const nodeDef = Survey.getNodeDefByUuid(op.nodeDefUuid)(survey)
   // a node definition this change set creates: nothing to compare yet
@@ -57,7 +59,7 @@ export const findConflicts = (
   survey: any,
   { operationIds }: { operationIds?: string[] } = {}
 ): OperationConflict[] => {
-  const createdUuids = new Set<string>()
+  const createdUuids = new Set<ArenaUuid>()
   const conflicts: OperationConflict[] = []
   const ruleReasons = new Map(
     findStructuralConflicts({ changeSet, survey, operationIds }).map((conflict) => [conflict.id, conflict])

@@ -3,6 +3,8 @@
  */
 import axios from 'axios'
 
+import type { ArenaUuid } from '@openforis/arena-core'
+
 import type {
   CategoryItemLabelsUpdateAnswer,
   CategoryItemLabelUpdate,
@@ -17,7 +19,7 @@ export type FetchMissingLabelsCounts = (params: {
 
 export type FetchMissingLabelsPage = (params: {
   surveyId: number
-  categoryUuid: string
+  categoryUuid: ArenaUuid
   lang: string
   cursor: string | null
   limit: number

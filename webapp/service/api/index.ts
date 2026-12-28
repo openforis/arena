@@ -69,6 +69,7 @@ export {
 } from './userGroups'
 export { fetchActivityLogs } from './activityLog'
 export {
+  getRecordNodeFileThumbnailUrl,
   getRecordNodeFileUrl,
   fetchRecordsNodeFileExifInfo,
   createRecordFromSamplingPointDataItem,
@@ -88,8 +89,6 @@ export {
   fetchRecordSummary,
   fetchRecordsSummary,
   fetchRecordAndNodes,
-  getRecordDocxExportUrl,
-  getRecordPdfExportUrl,
   startExportDataJob,
   startExportDataMatrixJob,
   startExportDataSummaryJob,

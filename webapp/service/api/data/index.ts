@@ -1,6 +1,6 @@
 import axios, { type AxiosProgressEvent } from 'axios'
 
-import { FileProcessor } from '@openforis/arena-core'
+import { ArenaUuid, FileProcessor } from '@openforis/arena-core'
 
 import { Query } from '@common/model/query'
 import * as Node from '@core/record/node'
@@ -39,8 +39,6 @@ export const fetchRecordAndNodes = async ({ surveyId, recordUuid, errorHandledLo
 }
 export {
   getRecordPrintableExportUrl,
-  getRecordDocxExportUrl,
-  getRecordPdfExportUrl,
   PrintableExportFormats,
   PrintableExportScopes,
   PrintOrientations,
@@ -49,6 +47,10 @@ export {
 // ==== RECORD FILE
 export const getRecordNodeFileUrl = ({ surveyId, node }) =>
   `/api/survey/${surveyId}/record/${Node.getRecordUuid(node)}/nodes/${Node.getUuid(node)}/file`
+
+// the file uuid makes the URL unique for each file of the node: the browser can cache it
+export const getRecordNodeFileThumbnailUrl = ({ surveyId, node }) =>
+  `${getRecordNodeFileUrl({ surveyId, node })}-thumbnail?fileUuid=${Node.getFileUuid(node)}`
 
 export const fetchRecordsNodeFileExifInfo = async ({ surveyId, node }) => {
   const { data: info } = await axios.get(`${getRecordNodeFileUrl({ surveyId, node })}-exif`)
@@ -175,7 +177,7 @@ export const startDataImportFromArenaJob = ({
   skipMissingFiles?: boolean
   startFromChunk?: number
   reuseUploadedFile?: boolean
-  selectedRecordsUuids?: string[]
+  selectedRecordsUuids?: ArenaUuid[]
 }) => {
   const commonParameters = {
     fileId,
@@ -392,10 +394,10 @@ export const startValidationReportGeneration = async ({
 }: {
   surveyId: number
   cycle?: string
-  recordUuid?: string
+  recordUuid?: ArenaUuid
   lang?: string
   query?: unknown
-  attributeDefUuids?: string[]
+  attributeDefUuids?: ArenaUuid[]
   messageTypeKeys?: string[]
 }) => {
   const { data } = await axios.post(`/api/survey/${surveyId}/validationReport/start-export`, {

@@ -1,4 +1,4 @@
-import { ArenaCategoryItem, CategoryItems, LanguageCode } from '@openforis/arena-core'
+import { ArenaCategoryItem, ArenaUuid, CategoryItems, LanguageCode } from '@openforis/arena-core'
 
 import * as A from '@core/arena'
 import * as ObjectUtils from '@core/objectUtils'
@@ -37,8 +37,8 @@ const codeNotAllowedCharactersRegExp = new RegExp(`[^${codeAllowedCharacters.joi
 
 // ====== CREATE
 export const newItem = (
-  levelUuid: string,
-  parentItemUuid: string | null = null,
+  levelUuid: ArenaUuid,
+  parentItemUuid: ArenaUuid | null = null,
   props: Record<string, unknown> = {}
 ): ArenaCategoryItem => ({
   [keys.uuid]: uuidv4(),
@@ -63,8 +63,8 @@ export const {
   isPublished,
   isDraft,
 } = ObjectUtils
-export const getLevelUuid = (item: ArenaCategoryItem): string => A.prop(keys.levelUuid)(item)
-export const getParentUuid = (item: ArenaCategoryItem): string | null => A.prop(keys.parentUuid)(item)
+export const getLevelUuid = (item: ArenaCategoryItem): ArenaUuid => A.prop(keys.levelUuid)(item)
+export const getParentUuid = (item: ArenaCategoryItem): ArenaUuid | null => A.prop(keys.parentUuid)(item)
 export const getCode: (item: ArenaCategoryItem) => string = ObjectUtils.getProp(keysProps.code, '')
 export const getLabel =
   (language: string, defaultToCode = true) =>

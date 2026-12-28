@@ -11,6 +11,8 @@
 import fs from 'node:fs'
 import path from 'node:path'
 
+import type { ArenaUuid } from '@openforis/arena-core'
+
 import * as Node from '@core/record/node'
 import * as Record from '@core/record/record'
 import * as NodeDef from '@core/survey/nodeDef'
@@ -165,7 +167,7 @@ const updateEntity = async ({
   record: any
   plotId: number
   treeId?: number | null
-  values?: { [defUuid: string]: unknown }
+  values?: { [defUuid: ArenaUuid]: unknown }
   insertMissingNodes?: boolean
 }) =>
   Record.updateAttributesWithValues({
@@ -223,7 +225,7 @@ const measureUpdates = async ({
   context: Context
   record: any
   size: Size
-  valuesGenerator: (iteration: number) => { treeId: number; values: { [defUuid: string]: unknown } }
+  valuesGenerator: (iteration: number) => { treeId: number; values: { [defUuid: ArenaUuid]: unknown } }
 }) => {
   let record = recordParam
   const times: number[] = []
@@ -242,7 +244,7 @@ const measureUpdates = async ({
 // checks that the plot aggregates (count/sum of trees) have been kept up to date by the record updates
 const areAggregatesConsistent = ({ context, record }: { context: Context; record: any }): boolean => {
   if (!context.plotTreesCountDefUuid) return true
-  const childValue = (parentNode: any, defUuid: string) =>
+  const childValue = (parentNode: any, defUuid: ArenaUuid) =>
     Node.getValue(Record.getNodeChildByDefUuid(parentNode, defUuid)(record))
   const plots = Record.getNodeChildrenByDefUuid(Record.getRootNode(record), context.plotDefUuid)(record)
   return plots.every((plot: any) => {

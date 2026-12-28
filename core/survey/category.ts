@@ -1,4 +1,4 @@
-import type { ArenaCategory, ArenaCategoryItem, ArenaCategoryLevel } from '@openforis/arena-core'
+import type { ArenaCategory, ArenaCategoryItem, ArenaCategoryLevel, ArenaUuid } from '@openforis/arena-core'
 
 import * as A from '@core/arena'
 import * as ObjectUtils from '@core/objectUtils'
@@ -19,6 +19,7 @@ export const keys = {
   itemsCount: 'itemsCount', // available only in data entry
   published: ObjectUtils.keys.published,
   levelsCount: 'levelsCount', // populated only on fetch
+  hasItemImages: 'hasItemImages', // populated only in the categories list
   validation: Validation.keys.validation,
 }
 
@@ -58,7 +59,7 @@ const getLevelsValues = (category: ArenaCategory): ArenaCategoryLevel[] => Objec
 export const getLevelsArray = (category: ArenaCategory): ArenaCategoryLevel[] =>
   A.sortBy(A.prop('index'))(getLevelsValues(category))
 export const getLevelByUuid =
-  (uuid: string) =>
+  (uuid: ArenaUuid) =>
   (category: ArenaCategory): ArenaCategoryLevel | undefined =>
     getLevelsValues(category).find((level) => CategoryLevel.getUuid(level) === uuid)
 export const getLevelsSize = (category: ArenaCategory): number => getLevelsValues(category).length
@@ -74,6 +75,8 @@ export const isHierarchical = (category: ArenaCategory): boolean => !isFlat(cate
 
 export const getLevelValidation = (levelIndex: number) =>
   A.pipe(getValidation, Validation.getFieldValidation(keys.levels), Validation.getFieldValidation(levelIndex))
+
+export const hasItemImages = (category: ArenaCategory): boolean => A.propOr(false, keys.hasItemImages)(category)
 
 export const getItemsCount = (category: ArenaCategory): number => A.propOr(-1, keys.itemsCount)(category)
 export const getItemsCountOrLevelsItemsCount = (category: ArenaCategory): number =>

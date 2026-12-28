@@ -1,3 +1,5 @@
+import type { ArenaUuid } from '@openforis/arena-core'
+
 import { CATEGORY_ITEM_LABEL_TEXT_MAX } from '@common/ai/categoryItemLabels'
 import { buildAssistantDesignPrompt } from '@common/ai/prompts/assistantDesign'
 import { createToolContext } from '@test/unit/utils/assistantTestUtils'
@@ -8,7 +10,7 @@ import { getTools, runTool } from '@webapp/ai/tools/registry'
 import type { AiToolContext } from '@webapp/ai/tools/types'
 
 let survey: any
-let speciesUuid: string
+let speciesUuid: ArenaUuid
 let refs: CategoryItemRefs
 
 beforeAll(async () => {

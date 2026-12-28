@@ -1,3 +1,5 @@
+import type { ArenaUuid } from '@openforis/arena-core'
+
 import {
   checkFileExistsInS3,
   copyObjectInS3,
@@ -7,7 +9,11 @@ import {
 
 export { checkCanAccessS3Bucket } from '@server/modules/file/repository/fileRepositoryS3BucketCommon'
 
-const getSubfolder = ({ recordUuid }: { recordUuid: string }) => (recordUuid ? 'record_files' : 'survey_files')
+const surveysFolder = 'surveys'
+
+const getSurveyFolderKey = ({ surveyId }: { surveyId: number }) => `${surveysFolder}/${surveyId}/`
+
+const getSubfolder = ({ recordUuid }: { recordUuid: ArenaUuid }) => (recordUuid ? 'record_files' : 'survey_files')
 
 const getFileKey = ({
   surveyId,
@@ -15,16 +21,23 @@ const getFileKey = ({
   recordUuid = null,
 }: {
   surveyId: number
-  fileUuid: string
-  recordUuid?: string
-}) => `surveys/${surveyId}/${getSubfolder({ recordUuid })}/${fileUuid}`
+  fileUuid: ArenaUuid
+  recordUuid?: ArenaUuid
+}) => `${getSurveyFolderKey({ surveyId })}${getSubfolder({ recordUuid })}/${fileUuid}`
 
-const getLegacyFileKey = ({ surveyId, fileUuid }: { surveyId: number; fileUuid: string }) => `${surveyId}_${fileUuid}`
+// legacy keys (before the survey folders): <surveyId>_<fileUuid>
+const legacyFileKeySeparator = '_'
+
+const getLegacySurveyKeyPrefix = ({ surveyId }: { surveyId: number }) => `${surveyId}${legacyFileKeySeparator}`
+
+const getLegacyFileKey = ({ surveyId, fileUuid }: { surveyId: number; fileUuid: ArenaUuid }) =>
+  `${getLegacySurveyKeyPrefix({ surveyId })}${fileUuid}`
 
 const {
   uploadFileContent,
   getFileContentAsStream: getFileContentAsStreamRaw,
   deleteFile,
+  listFiles,
 } = createS3BucketRepository({
   getFileKey,
 })
@@ -34,10 +47,21 @@ const deleteFiles = async ({
   files,
 }: {
   surveyId: number
-  files: { fileUuid: string; recordUuid?: string | null }[]
+  files: { fileUuid: ArenaUuid; recordUuid?: ArenaUuid | null }[]
 }) => {
   for (const { fileUuid, recordUuid } of files) {
     await deleteFile({ surveyId, fileUuid, recordUuid }) // NOSONAR
+  }
+}
+
+// deletes every object of the survey (survey and record files, legacy keys included)
+const deleteAllSurveyFiles = async ({ surveyId }: { surveyId: number }) => {
+  const prefixes = [getSurveyFolderKey({ surveyId }), getLegacySurveyKeyPrefix({ surveyId })]
+  for (const prefix of prefixes) {
+    const objects = await listFiles({ prefix }) // NOSONAR
+    for (const { Key } of objects) {
+      await deleteObjectFromS3({ key: Key }) // NOSONAR
+    }
   }
 }
 
@@ -61,8 +85,8 @@ export const migrateFileToNewKey = async ({
   recordUuid,
 }: {
   surveyId: number
-  fileUuid: string
-  recordUuid: string
+  fileUuid: ArenaUuid
+  recordUuid: ArenaUuid
 }) => {
   const legacyKey = getLegacyFileKey({ surveyId, fileUuid })
   const exists = await checkFileExistsInS3({ key: legacyKey })
@@ -75,4 +99,4 @@ export const migrateFileToNewKey = async ({
   return true
 }
 
-export { uploadFileContent, getFileContentAsStream, deleteFiles }
+export { uploadFileContent, getFileContentAsStream, deleteFiles, deleteAllSurveyFiles }

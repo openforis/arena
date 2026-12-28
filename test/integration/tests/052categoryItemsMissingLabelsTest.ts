@@ -1,3 +1,5 @@
+import type { ArenaUuid } from '@openforis/arena-core'
+
 import * as CategoryItem from '@core/survey/categoryItem'
 import * as Survey from '@core/survey/survey'
 import { uuidv4 } from '@core/uuid'
@@ -17,9 +19,9 @@ import * as SB from '@test/utils/surveyBuilder'
  * @param {object} builder - Category builder (build() is memoized).
  * @returns {Map<string, string>} Uuid by code path.
  */
-const uuidsByPath = (builder: any): Map<string, string> => {
+const uuidsByPath = (builder: any): Map<string, ArenaUuid> => {
   const { items } = builder.build()
-  const byUuid = new Map<string, any>(items.map((item: any) => [CategoryItem.getUuid(item), item]))
+  const byUuid = new Map<ArenaUuid, any>(items.map((item: any) => [CategoryItem.getUuid(item), item]))
   const pathOf = (item: any): string[] => {
     const parent = byUuid.get(CategoryItem.getParentUuid(item))
     return [...(parent ? pathOf(parent) : []), CategoryItem.getCode(item)]
@@ -56,12 +58,12 @@ describe('Category items missing labels (052)', () => {
     .levels('class')
     .items(SB.categoryItem('A'), SB.categoryItem('B'), SB.categoryItem('C'))
   let surveyId: number
-  let speciesUuid: string
-  let landUseUuid: string
+  let speciesUuid: ArenaUuid
+  let landUseUuid: ArenaUuid
   let speciesItems: Map<string, string>
   let singleLanguageSurveyId: number
 
-  const setLabels = async (categoryUuid: string, uuids: Map<string, string>, labels: Record<string, any>) => {
+  const setLabels = async (categoryUuid: ArenaUuid, uuids: Map<string, ArenaUuid>, labels: Record<string, any>) => {
     for (const [path, value] of Object.entries(labels)) {
       /* NOSONAR: labels are written in the given order */ await CategoryManager.updateItemProp(
         user,

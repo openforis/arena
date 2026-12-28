@@ -1,3 +1,5 @@
+import type { ArenaUuid } from '@openforis/arena-core'
+
 import * as Survey from '@core/survey/survey'
 import {
   buildCategoryLabelsSurvey,
@@ -14,8 +16,8 @@ import {
 } from '@webapp/components/ai/Assistant/changeSetCardModel'
 
 let survey: any
-let speciesUuid: string
-let landUseUuid: string
+let speciesUuid: ArenaUuid
+let landUseUuid: ArenaUuid
 
 beforeAll(async () => {
   survey = await buildCategoryLabelsSurvey()

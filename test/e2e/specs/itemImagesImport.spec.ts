@@ -1,5 +1,6 @@
 import fs from 'node:fs'
 
+import type { ArenaUuid } from '@openforis/arena-core'
 import { DB } from '@openforis/arena-server'
 
 import { TestId } from '@webapp/utils/testId'
@@ -9,7 +10,7 @@ import { category, taxonomy } from '../fixtures/seed/sampleSurveyModel'
 import { waitForJobEnd } from '../helpers/publish'
 
 type ImageRow = {
-  images: { fileUuid: string; name: string; pictureType?: string; captions?: object; credit?: string }[]
+  images: { fileUuid: ArenaUuid; name: string; pictureType?: string; captions?: object; credit?: string }[]
 }
 
 const fetchUuidByName = (survey: TestSurvey, table: string, name: string): Promise<string> =>
@@ -17,7 +18,7 @@ const fetchUuidByName = (survey: TestSurvey, table: string, name: string): Promi
     `SELECT uuid FROM survey_${survey.id}.${table}
     WHERE COALESCE(props_draft ->> 'name', props ->> 'name') = $1`,
     [name],
-    (row: { uuid: string }) => row.uuid
+    (row: { uuid: ArenaUuid }) => row.uuid
   )
 
 const fetchImages = (survey: TestSurvey, table: string): Promise<ImageRow[]> =>

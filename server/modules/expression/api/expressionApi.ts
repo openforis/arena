@@ -9,6 +9,7 @@ import * as NodeDef from '@core/survey/nodeDef'
 import * as Taxon from '@core/survey/taxon'
 import SystemError from '@core/systemError'
 import * as Request from '@server/utils/request'
+import * as AuthMiddleware from '../../auth/authApiMiddleware'
 import * as CategoryManager from '../../category/manager/categoryManager'
 import * as TaxonomyManager from '../../taxonomy/manager/taxonomyManager'
 
@@ -28,7 +29,7 @@ const toItem =
 
 export const init = (app: Router): void => {
   // ==== READ
-  app.get('/expression/literal/item', async (req, res) => {
+  app.get('/expression/literal/item', AuthMiddleware.requireSurveyViewPermission, async (req, res) => {
     const { surveyId, type, value } = Request.getParams(req)
 
     if (NodeDef.nodeDefType.code === type) {
@@ -58,7 +59,7 @@ export const init = (app: Router): void => {
     }
   })
 
-  app.get('/expression/literal/items', async (req, res) => {
+  app.get('/expression/literal/items', AuthMiddleware.requireSurveyViewPermission, async (req, res) => {
     const { surveyId, type, value } = Request.getParams(req)
 
     if (NodeDef.nodeDefType.code === type) {

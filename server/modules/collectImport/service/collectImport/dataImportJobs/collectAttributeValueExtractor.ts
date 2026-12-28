@@ -1,4 +1,4 @@
-import type { ArenaAnyNodeDef, ArenaRecord, ArenaRecordNode, ArenaSurvey } from '@openforis/arena-core'
+import type { ArenaAnyNodeDef, ArenaRecord, ArenaRecordNode, ArenaSurvey, ArenaUuid } from '@openforis/arena-core'
 import { Objects } from '@openforis/arena-core'
 
 import * as A from '@core/arena'
@@ -42,7 +42,7 @@ const findCategoryItemUuid = async ({
   record: ArenaRecord
   parentNode: ArenaRecordNode
   client?: DbClient
-}): Promise<string | null> => {
+}): Promise<ArenaUuid | null> => {
   const itemUuid = Survey.getCategoryItemUuidByCode({ nodeDef, code, record, parentNode })(survey)
   if (itemUuid) {
     return itemUuid

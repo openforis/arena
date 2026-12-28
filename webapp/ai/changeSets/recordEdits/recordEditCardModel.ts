@@ -1,10 +1,12 @@
+import type { ArenaUuid } from '@openforis/arena-core'
+
 import type { ChangeSet, OperationResult } from '@webapp/ai/changeSets/types'
 import { appModuleUri, dataModules } from '@webapp/app/appModules'
 
 import { isRecordEditOperation, type RecordAttributeUpdateOperation } from './types'
 
 export type RecordEditGroup = {
-  recordUuid: string
+  recordUuid: ArenaUuid
   recordKeys: string
   recordNewErrors: number
   link: string

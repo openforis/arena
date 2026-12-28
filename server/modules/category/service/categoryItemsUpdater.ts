@@ -1,4 +1,4 @@
-import type { ArenaCategory, ArenaCategoryItem, ArenaUser } from '@openforis/arena-core'
+import type { ArenaCategory, ArenaCategoryItem, ArenaUser, ArenaUuid } from '@openforis/arena-core'
 import { Objects } from '@openforis/arena-core'
 
 import * as A from '@core/arena'
@@ -25,11 +25,11 @@ export const fetchItemImagesByCodes = async ({
   tx,
 }: {
   surveyId: number
-  categoryUuid: string
+  categoryUuid: ArenaUuid
   tx: DbClient
 }): Promise<Record<string, ItemImage[]>> => {
   const items = await CategoryManager.fetchItemsByCategoryUuid({ surveyId, categoryUuid, draft: true }, tx)
-  const itemsByUuid: Record<string, ArenaCategoryItem> = Object.fromEntries(
+  const itemsByUuid: Record<ArenaUuid, ArenaCategoryItem> = Object.fromEntries(
     items.map((item) => [CategoryItem.getUuid(item), item])
   )
   const getCodes = (item: ArenaCategoryItem): string[] => {
@@ -53,16 +53,18 @@ export default class CategoryItemsUpdater {
   category: ArenaCategory
   errorHandler: (key: string, params?: { [key: string]: unknown }) => void
   existingItems: ArenaCategoryItem[]
-  existingItemsProcessedByUuid: Record<string, boolean>
+  existingItemsProcessedByUuid: Record<ArenaUuid, boolean>
   // images of the items before the import (by codes hierarchy): kept on the imported items with the same codes
   imagesByCodes: Record<string, ItemImage[]>
   itemExtraPropsExtrator: (extra: { [key: string]: unknown }) => { [key: string]: unknown }
   itemsBatchInserter: BatchPersister<ArenaCategoryItem>
   itemsBatchUpdater: BatchPersister<ArenaCategoryItem>
+  // existing items of a published category (null parent uuid: first level items)
+  existingItemsByParentUuidAndCode: Map<ArenaUuid | null, Map<string, ArenaCategoryItem>>
   // processed items (without props) by ancestor codes + code (as a string)
   itemsCacheByCodes: { [codes: string]: CategoryItemCached }
   // latest index assigned to the children of every parent item
-  latestIndexByParent: { [parentItemUuid: string]: number }
+  latestIndexByParent: { [parentItemUuid: ArenaUuid]: number }
   surveyId: number
   tx: DbClient
   user: ArenaUser
@@ -98,6 +100,7 @@ export default class CategoryItemsUpdater {
 
     // only when updating a published category
     this.existingItems = []
+    this.existingItemsByParentUuidAndCode = new Map()
     this.existingItemsProcessedByUuid = {}
   }
 
@@ -108,6 +111,16 @@ export default class CategoryItemsUpdater {
         { surveyId: this.surveyId, categoryUuid: Category.getUuid(this.category), draft: true },
         this.tx
       )
+      for (const item of this.existingItems) {
+        const parentUuid = CategoryItem.getParentUuid(item)
+        let itemsByCode = this.existingItemsByParentUuidAndCode.get(parentUuid)
+        if (!itemsByCode) {
+          itemsByCode = new Map()
+          this.existingItemsByParentUuidAndCode.set(parentUuid, itemsByCode)
+        }
+        const code = CategoryItem.getCode(item)
+        if (!itemsByCode.has(code)) itemsByCode.set(code, item)
+      }
     }
   }
 
@@ -195,10 +208,7 @@ export default class CategoryItemsUpdater {
 
   async _insertOrUpdateItemOfPublishedCategory({ level, parentItemUuid, code, itemProps }) {
     let item = null
-    const existingItem = this.existingItems.find(
-      (existingItem) =>
-        CategoryItem.getParentUuid(existingItem) === parentItemUuid && CategoryItem.getCode(existingItem) === code
-    )
+    const existingItem = this.existingItemsByParentUuidAndCode.get(parentItemUuid)?.get(code)
     if (existingItem) {
       const itemUuid = CategoryItem.getUuid(existingItem)
       if (Objects.isEqual(itemProps, CategoryItem.getProps(existingItem))) {

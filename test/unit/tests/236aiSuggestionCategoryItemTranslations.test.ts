@@ -1,3 +1,5 @@
+import type { ArenaUuid } from '@openforis/arena-core'
+
 import * as Survey from '@core/survey/survey'
 import { buildCategoryLabelsSurvey, categoryUuidOf } from '@test/unit/utils/categoryLabelsTestUtils'
 import { describeContext, TEST_NOW } from '@test/unit/utils/designSuggestionTestUtils'
@@ -12,8 +14,8 @@ import { TARGET_RESOLVERS } from '@webapp/ai/suggestions/registry'
 import { buildSuggestionRequest } from '@webapp/ai/suggestions/suggestionActions'
 
 let survey: any
-let speciesUuid: string
-let landUseUuid: string
+let speciesUuid: ArenaUuid
+let landUseUuid: ArenaUuid
 
 beforeAll(async () => {
   survey = await buildCategoryLabelsSurvey()
@@ -26,7 +28,7 @@ beforeAll(async () => {
  * @param {string} categoryUuid - Category to drop.
  * @returns {object} The survey.
  */
-const withoutCategory = (categoryUuid: string): any =>
+const withoutCategory = (categoryUuid: ArenaUuid): any =>
   Survey.assocCategories(
     Object.fromEntries(
       Survey.getCategoriesArray(survey)

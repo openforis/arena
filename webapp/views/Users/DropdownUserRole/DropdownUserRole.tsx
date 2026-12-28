@@ -1,4 +1,4 @@
-import { Authorizer } from '@openforis/arena-core'
+import { ArenaUuid, Authorizer } from '@openforis/arena-core'
 
 import * as AuthGroup from '@core/auth/authGroup'
 import Dropdown from '@webapp/components/form/Dropdown'
@@ -8,7 +8,7 @@ import { useUser } from '@webapp/store/user'
 import { TestId } from '@webapp/utils/testId'
 
 type DropdownUserRoleProps = {
-  groupUuid?: any
+  groupUuid?: ArenaUuid
   disabled?: boolean
   validation?: any
   onChange?: (...args: any[]) => any

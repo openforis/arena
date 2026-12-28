@@ -2,6 +2,8 @@
  * Entry point of the AI features for the UI. Each workflow module (and the AI SDK) is loaded on first use,
  * keeping it out of the main bundle.
  */
+import type { ArenaUuid } from '@openforis/arena-core'
+
 import type { AiExpressionResult } from '@common/ai/tasks/expression'
 
 export type { AiDataQueryGenerateResult, AiDataQuerySummarizeResult } from '@common/ai/tasks/dataQuery'
@@ -41,7 +43,7 @@ const explainExpression = ({
 }: StreamCallbacks & {
   survey: any
   surveyId: number
-  nodeDefUuid: string
+  nodeDefUuid: ArenaUuid
   expression: string
 }): (() => void) =>
   runStreamWithCallbacks({

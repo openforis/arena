@@ -1,4 +1,4 @@
-import type { ArenaTaxon, ArenaVernacularName } from '@openforis/arena-core'
+import type { ArenaTaxon, ArenaUuid, ArenaVernacularName } from '@openforis/arena-core'
 
 import * as A from '@core/arena'
 import * as ObjectUtils from '@core/objectUtils'
@@ -43,7 +43,7 @@ export const newTaxon = ({
   vernacularNames = {},
   extra = {},
 }: {
-  taxonomyUuid: string
+  taxonomyUuid: ArenaUuid
   code: string
   family?: string
   genus?: string
@@ -66,7 +66,7 @@ export const newTaxon = ({
 // ====== READ
 export const { getExtra, getExtraProp, getProps, getPropsDraft, getPropsAndPropsDraft, getUuid, isEqual, setProp } =
   ObjectUtils
-export const getTaxonomyUuid = (taxon: ArenaTaxon): string | undefined => A.prop(keys.taxonomyUuid)(taxon)
+export const getTaxonomyUuid = (taxon: ArenaTaxon): ArenaUuid | undefined => A.prop(keys.taxonomyUuid)(taxon)
 export const getCode: (taxon: ArenaTaxon) => string = ObjectUtils.getProp(propKeys.code, '')
 export const getFamily: (taxon: ArenaTaxon) => string = ObjectUtils.getProp(propKeys.family, '')
 export const getGenus: (taxon: ArenaTaxon) => string = ObjectUtils.getProp(propKeys.genus, '')
@@ -87,10 +87,11 @@ export const getVernacularNamesByLang =
     A.propOr([], lang)(getVernacularNames(taxon))
 
 export const getVernacularLanguage = (taxon: ArenaTaxon): string => A.propOr('', keys.vernacularLanguage)(taxon)
-export const getVernacularNameUuid = (taxon: ArenaTaxon): string | undefined => A.prop(keys.vernacularNameUuid)(taxon)
+export const getVernacularNameUuid = (taxon: ArenaTaxon): ArenaUuid | undefined =>
+  A.prop(keys.vernacularNameUuid)(taxon)
 export const getVernacularName = (taxon: ArenaTaxon): string => A.propOr('', keys.vernacularName)(taxon)
 export const getVernacularNameObjByUuid =
-  (uuid: string) =>
+  (uuid: ArenaUuid) =>
   (taxon: ArenaTaxon): ArenaVernacularName | undefined =>
     getVernacularNamesArray(taxon).find((vn) => TaxonVernacularName.getUuid(vn) === uuid)
 // UUID of the vernacular name with the specified name (in any language)
@@ -175,5 +176,5 @@ export const assocVernacularName = (vernacularName: string) => A.assoc(keys.vern
 export const assocVernacularLanguage = (vernacularLanguage: string) =>
   A.assoc(keys.vernacularLanguage, vernacularLanguage)
 
-export const assocVernacularNameUuid = (vernacularNameUuid: string) =>
+export const assocVernacularNameUuid = (vernacularNameUuid: ArenaUuid) =>
   A.assoc(keys.vernacularNameUuid, vernacularNameUuid)

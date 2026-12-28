@@ -1,7 +1,7 @@
 import { useCallback, useEffect, useState } from 'react'
 import { useNavigate } from 'react-router'
 
-import type { ArenaTaxon } from '@openforis/arena-core'
+import type { ArenaTaxon, ArenaUuid } from '@openforis/arena-core'
 
 import * as Taxon from '@core/survey/taxon'
 import { useConfirmAsync, useConfirmDelete } from '@webapp/components/hooks'
@@ -24,9 +24,9 @@ export const useTaxaEdit = ({
   refreshTaxonomy,
   searching = false,
 }: {
-  taxonomyUuid: string
+  taxonomyUuid: ArenaUuid
   taxaVersion: number
-  refreshTaxonomy: (params: { taxonomyUuid: string }) => Promise<void>
+  refreshTaxonomy: (params: { taxonomyUuid: ArenaUuid }) => Promise<void>
   // the taxa are filtered: the table pages don't follow the positions in the taxonomy
   searching?: boolean
 }) => {

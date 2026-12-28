@@ -1,3 +1,5 @@
+import type { ArenaUuid } from '@openforis/arena-core'
+
 import * as A from '@core/arena'
 import * as StringUtils from '@core/stringUtils'
 import type { ExtraPropDefItem } from '@core/survey/extraPropDef'
@@ -10,9 +12,9 @@ import * as TaxonomyValidator from '../taxonomyValidator'
 export default class TaxonCSVParser {
   // extra prop defs, with the CSV column header of each one
   extraPropsDefs: Record<string, ExtraPropDefItem & { key: string; originalHeader: string }>
-  processedRow: number
+  processedRow: number = 0
   rowsByField: Record<string, Record<string, number>>
-  taxonomyUuid: string
+  taxonomyUuid: ArenaUuid
   vernacularLanguageCodes: string[]
 
   constructor({ taxonomyUuid, vernacularLanguageCodes, extraPropsDefs }) {
@@ -20,7 +22,6 @@ export default class TaxonCSVParser {
     this.vernacularLanguageCodes = vernacularLanguageCodes
     this.extraPropsDefs = extraPropsDefs
 
-    this.processedRow = 0
     this.rowsByField = {
       [Taxon.propKeys.code]: {}, // Maps codes to csv file rows
       [Taxon.propKeys.scientificName]: {}, // Maps scientific names to csv file rows

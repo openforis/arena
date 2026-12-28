@@ -1,6 +1,6 @@
 import type { Response as ExpressResponse } from 'express'
 
-import type { ArenaCategory, ArenaSurvey, ArenaUser } from '@openforis/arena-core'
+import type { ArenaCategory, ArenaSurvey, ArenaUser, ArenaUuid } from '@openforis/arena-core'
 import { Authorizer, Points } from '@openforis/arena-core'
 
 import { ExportFileNameGenerator } from '@common/dataExport/exportFileNameGenerator'
@@ -38,7 +38,7 @@ export const importCategory = ({
 }: {
   user: ArenaUser
   surveyId: number
-  categoryUuid: string
+  categoryUuid: ArenaUuid
   summary: CategoryImportSummary
 }) => {
   const job = new CategoryImportJob({
@@ -81,7 +81,7 @@ export const exportCategory = async ({
   fileFormat = FileFormats.csv,
 }: {
   surveyId: number
-  categoryUuid: string
+  categoryUuid: ArenaUuid
   draft: boolean
   language?: string
   includeUuid?: boolean
@@ -192,7 +192,7 @@ export const exportCategoryImportTemplate = async ({
   withImages = false,
 }: {
   surveyId: number
-  categoryUuid: string
+  categoryUuid: ArenaUuid
   draft: boolean
   res: ExpressResponse
   fileFormat: string
@@ -265,7 +265,7 @@ export const exportCategoryToGeoPackage = ({
 }: {
   user: ArenaUser
   surveyId: number
-  categoryUuid: string
+  categoryUuid: ArenaUuid
   draft: boolean
 }) => {
   const job = new CategoryGeoPackageExportJob({ user, surveyId, categoryUuid, draft })
@@ -381,7 +381,7 @@ export const cloneCategoryFromSurvey = async ({
 }: {
   user: ArenaUser
   sourceSurveyId: number
-  sourceCategoryUuid: string
+  sourceCategoryUuid: ArenaUuid
   targetSurveyId: number
 }) => {
   const sourceSurveyIdValidated = _validateSurveyId({ surveyId: sourceSurveyId, paramName: 'sourceSurveyId' })

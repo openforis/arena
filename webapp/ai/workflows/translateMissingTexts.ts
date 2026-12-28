@@ -2,6 +2,8 @@
  * The texts missing in a language (the rule of the "texts missing in <language>" suggestion), translated with the
  * calls of "AI: Translate labels": the chat batch of a Do it with many texts proposes them as one change set.
  */
+import type { ArenaUuid } from '@openforis/arena-core'
+
 import { AiLimits } from '@common/ai/limits'
 import type { AiGenerateText } from '@common/ai/llm'
 import { translateItems } from '@common/ai/tasks/translation'
@@ -24,7 +26,7 @@ import { type TranslatedRows, translateRowsToLang, TRANSLATION_BATCH_SIZE } from
 export const MISSING_TEXTS_RUN_MAX_ITEMS = 1000
 
 // a label or description missing in the target language, with the text the translation is made from
-export type MissingTextRow = { nodeDefUuid: string; kind: LabelKind; source: TranslationSource }
+export type MissingTextRow = { nodeDefUuid: ArenaUuid; kind: LabelKind; source: TranslationSource }
 
 const getTexts = (nodeDef: any, kind: LabelKind): Record<string, string> =>
   kind === 'labels' ? NodeDef.getLabels(nodeDef) : NodeDef.getDescriptions(nodeDef)

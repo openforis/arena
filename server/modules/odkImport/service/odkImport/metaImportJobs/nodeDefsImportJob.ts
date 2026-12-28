@@ -1,4 +1,4 @@
-import type { ArenaAnyNodeDef, ArenaCategory, ArenaNodeDefEntity } from '@openforis/arena-core'
+import type { ArenaAnyNodeDef, ArenaCategory, ArenaNodeDefEntity, ArenaUuid } from '@openforis/arena-core'
 
 import * as StringUtils from '@core/stringUtils'
 import * as Category from '@core/survey/category'
@@ -57,9 +57,9 @@ export default class NodeDefsImportJob extends Job<OdkImportJobContext> {
   nodeDefs: Record<string, any>
   nodeDefsByXFormPath: Map<string, ArenaAnyNodeDef>
   nodeDefUniqueNameGenerator: NodeDefUniqueNameGenerator
-  originalNamesByNodeDefUuid: Record<string, OdkNodeDefOriginalNameInfo>
+  originalNamesByNodeDefUuid: Record<ArenaUuid, OdkNodeDefOriginalNameInfo>
   reportItems: OdkImportReportItem.OdkImportReportItem[]
-  entityUuidsWithKeyAssigned: Set<string>
+  entityUuidsWithKeyAssigned: Set<ArenaUuid>
 
   constructor(params?: Partial<JobParams>) {
     super(NodeDefsImportJob.type, params)
@@ -114,7 +114,7 @@ export default class NodeDefsImportJob extends Job<OdkImportJobContext> {
     // Persisted so a later data-import run (a separate job, possibly a separate session entirely) can
     // resolve an ODK submission's element paths to Arena NodeDefs without re-deriving names, which the
     // NodeDefUniqueNameGenerator may have changed from the raw XForm element name (dedup/keyword clash).
-    const pathToNodeDefUuid: Record<string, string> = {}
+    const pathToNodeDefUuid: Record<string, ArenaUuid> = {}
     this.nodeDefsByXFormPath.forEach((nodeDef, path) => {
       pathToNodeDefUuid[path] = NodeDef.getUuid(nodeDef)
     })
@@ -557,7 +557,7 @@ export default class NodeDefsImportJob extends Job<OdkImportJobContext> {
     message = null,
     resolved = false,
   }: {
-    nodeDefUuid: string
+    nodeDefUuid: ArenaUuid
     itemType: string
     expression?: string | null
     message?: string | null

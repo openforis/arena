@@ -4,6 +4,8 @@ import 'dotenv/config'
 import fs from 'node:fs'
 import path from 'node:path'
 
+import type { ArenaUuid } from '@openforis/arena-core'
+
 import { HELP_TEXT, parseConfig, type ParseConfigResult, type StressTestConfig } from './lib/config.ts'
 import {
   createUser,
@@ -56,7 +58,7 @@ export const pollJobUntilTerminal = async ({
 }: {
   baseUrl: string
   authToken: string
-  jobUuid: string
+  jobUuid: ArenaUuid
   timeoutMs: number
   fetchImpl?: FetchImpl
   pollIntervalMs?: number
@@ -227,7 +229,7 @@ export const runSingleUserImport = async ({
 }): Promise<ResultEntry> => {
   // Captured as soon as creation succeeds (not just on overall success) so a later failure (e.g. login)
   // still reports the uuid -- the account already exists on the server and needs cleanup either way.
-  let userUuid: string | null = null
+  let userUuid: ArenaUuid | null = null
   let userAuthToken: string
   try {
     userUuid = await createUser({ baseUrl, authToken: adminAuthToken, ...credentials, fetchImpl })
@@ -315,7 +317,7 @@ export const cleanupUsers = async ({
 }: {
   baseUrl: string
   authToken: string
-  userUuids: string[]
+  userUuids: ArenaUuid[]
   fetchImpl?: FetchImpl
 }): Promise<{ deletedCount: number; totalCount: number }> => {
   let deletedCount = 0

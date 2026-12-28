@@ -20,8 +20,11 @@ export default {
 $t(user2FADevice:backupCodesRegenerated.message)`,
   },
   deletion: {
+    code: 'Код аутентификатора или резервный код',
+    codeInfo: 'Требуется для удаления устройства, пока включена двухфакторная аутентификация',
     confirm: 'Вы уверены, что хотите удалить устройство "{{deviceName}}"?',
     error: 'Ошибка удаления устройства: {{message}}',
+    invalidCode: 'Неверный код',
     successful: 'Устройство успешно удалено',
   },
   deviceName: 'Имя устройства',

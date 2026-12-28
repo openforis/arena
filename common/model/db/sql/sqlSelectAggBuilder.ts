@@ -1,3 +1,5 @@
+import type { ArenaUuid } from '@openforis/arena-core'
+
 import * as StringUtils from '../../../../core/stringUtils'
 import { AggregateFunctionExpression } from '../../../../core/survey/aggregateFunctionExpression'
 import * as NodeDef from '../../../../core/survey/nodeDef'
@@ -32,7 +34,7 @@ class SqlSelectAggBuilder extends SqlSelectBuilder {
     index,
   }: {
     aggFunctions: string[]
-    nodeDefUuid: string
+    nodeDefUuid: ArenaUuid
     index: number
   }): this {
     const { survey } = this._viewDataNodeDef

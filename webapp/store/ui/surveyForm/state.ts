@@ -51,9 +51,6 @@ export const getFormActivePageNodeDef = (state) => {
   return nodeDefUuidPage ? Survey.getNodeDefByUuid(nodeDefUuidPage)(survey) : Survey.getNodeDefRoot(survey)
 }
 
-export const isNodeDefFormActivePage = (nodeDef) =>
-  A.pipe(getFormActivePageNodeDef, A.propEq(NodeDef.keys.uuid, NodeDef.getUuid(nodeDef)))
-
 // ====== nodeDefUuidAddChildTo
 
 export const assocNodeDefAddChildTo = (nodeDef) => A.assoc(keys.nodeDefUuidAddChildTo, NodeDef.getUuid(nodeDef))

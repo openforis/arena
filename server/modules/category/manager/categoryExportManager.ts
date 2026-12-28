@@ -1,6 +1,6 @@
 import type { Writable } from 'node:stream'
 
-import type { ArenaCategory, ArenaSurvey } from '@openforis/arena-core'
+import type { ArenaCategory, ArenaSurvey, ArenaUuid } from '@openforis/arena-core'
 
 import { FileFormats } from '@core/fileFormats'
 import * as Category from '@core/survey/category'
@@ -119,7 +119,7 @@ export const exportCategoryToStream = async (
     fileFormat = FileFormats.csv,
   }: {
     survey: ArenaSurvey
-    categoryUuid: string
+    categoryUuid: ArenaUuid
     draft?: boolean
     language?: string
     includeUuid?: boolean
