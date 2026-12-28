@@ -8,7 +8,6 @@ import Job, { type JobParams } from '@server/job/job'
 import { writeImportedSurveyAiPolicy } from '@server/modules/ai/service/surveyAiPolicyService'
 import * as ArenaSurveyFileZip from '@server/modules/arenaImport/service/arenaImport/model/arenaSurveyFileZip'
 import * as SurveyManager from '@server/modules/survey/manager/surveyManager'
-import * as SurveyUniqueNameGenerator from '@server/modules/survey/service/surveyUniqueNameGenerator'
 
 const isTemplate = ({
   backup = true,
@@ -46,12 +45,11 @@ export default class SurveyCreatorJob extends Job {
     const surveySourceName = Survey.getName(surveyInfoArenaSurvey)
     const surveyTargetName = Survey.getName(surveyInfoTarget)
 
-    // names from the request or the backup file normalized like the names entered in the survey editor
-    const startingName = StringUtils.normalizeName(
+    // names from the request or the backup file normalized like the names entered in the survey editor;
+    // made unique (suffix added if already used) when the survey is inserted
+    const name = StringUtils.normalizeName(
       surveyTargetName || (cloning ? `clone_${surveySourceName}` : surveySourceName)
     )
-
-    const name = await SurveyUniqueNameGenerator.findUniqueSurveyName({ startingName })
 
     const defaultLanguage = Survey.getDefaultLanguage(surveyInfoArenaSurvey)
 
@@ -80,6 +78,7 @@ export default class SurveyCreatorJob extends Job {
       user: this.user,
       surveyInfo: newSurveyInfo,
       backup,
+      uniqueName: true,
     })
 
     const surveyId = Survey.getId(survey)

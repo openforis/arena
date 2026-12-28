@@ -67,6 +67,36 @@ export const importSurveysConcurrentlyTest = async () => {
   expect(Survey.getId(surveyA)).not.toEqual(Survey.getId(surveyB))
 }
 
+// Concurrent creations asking for a unique name (survey imports) must not get the same name,
+// also when the name is free when they start.
+export const createSurveysWithSameUniqueNameConcurrentlyTest = async () => {
+  const user = getContextUser()
+
+  const name = `do_not_use__test_unique_${uuidv4().slice(0, 8)}`
+  const newSurveyInfo = () =>
+    Survey.newSurvey({
+      ownerUuid: User.getUuid(user),
+      name,
+      label: 'DO NOT USE! Test Survey (unique name)',
+      languages: ['en'],
+    })
+
+  const surveys = await Promise.all([
+    SurveyManager.insertSurvey({ user, surveyInfo: newSurveyInfo(), uniqueName: true }),
+    SurveyManager.insertSurvey({ user, surveyInfo: newSurveyInfo(), uniqueName: true }),
+    SurveyManager.importSurvey({ user, surveyInfo: newSurveyInfo(), uniqueName: true }),
+    SurveyManager.importSurvey({ user, surveyInfo: newSurveyInfo(), backup: true, uniqueName: true }),
+  ])
+  try {
+    const names = surveys.map((survey) => Survey.getName(Survey.getSurveyInfo(survey)))
+    expect([...names].sort((a, b) => a.localeCompare(b))).toEqual([name, `${name}_1`, `${name}_2`, `${name}_3`])
+  } finally {
+    for (const survey of surveys) {
+      await SurveyManager.deleteSurvey(Survey.getId(survey))
+    }
+  }
+}
+
 export const fetchUserSurveysInfoDbSizeTest = async () => {
   const user = getContextUser()
 

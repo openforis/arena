@@ -11,6 +11,8 @@ describe('Survey Test', () => {
   test('Create Surveys Concurrently', () => SurveyIntegrationTest.createSurveysConcurrentlyTest())
 
   test('Import Surveys Concurrently', () => SurveyIntegrationTest.importSurveysConcurrentlyTest())
+  test('Create Surveys With Same Unique Name Concurrently', () =>
+    SurveyIntegrationTest.createSurveysWithSameUniqueNameConcurrentlyTest())
 
   test('Fetch User Surveys Info - DB Size', () => SurveyIntegrationTest.fetchUserSurveysInfoDbSizeTest())
 

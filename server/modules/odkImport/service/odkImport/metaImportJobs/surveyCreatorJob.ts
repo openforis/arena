@@ -6,7 +6,6 @@ import Job, { type JobParams } from '@server/job/job'
 import * as ActivityLogManager from '@server/modules/activityLog/manager/activityLogManager'
 import { ensureStartsWithLetter } from '@server/modules/collectImport/service/collectImport/model/nodeDefUniqueNameGenerator'
 import * as SurveyManager from '@server/modules/survey/manager/surveyManager'
-import * as SurveyUniqueNameGenerator from '@server/modules/survey/service/surveyUniqueNameGenerator'
 import * as XForm from '../model/xform'
 import type { OdkImportJobContext } from '../odkImportJobContext'
 
@@ -29,11 +28,9 @@ export default class SurveyCreatorJob extends Job<OdkImportJobContext> {
     // Arena survey names must be identifier-shaped (StringUtils.normalizeName is the same sanitizer
     // the survey-create webapp form applies to user-typed names) - the XForm title is free text
     // ("Verify Odk Import"), not already a valid name the way Collect's URI-derived name is.
-    // a name must also start with a letter (e.g. form titles like "2024 Forest inventory")
-    const startingName = ensureStartsWithLetter(
-      StringUtils.normalizeName(newSurveyParam?.name || formTitle || 'odk_form')
-    )
-    const name = await SurveyUniqueNameGenerator.findUniqueSurveyName({ startingName })
+    // a name must also start with a letter (e.g. form titles like "2024 Forest inventory");
+    // made unique (suffix added if already used) when the survey is inserted
+    const name = ensureStartsWithLetter(StringUtils.normalizeName(newSurveyParam?.name || formTitle || 'odk_form'))
 
     const label = formTitle ?? name
 
@@ -56,6 +53,7 @@ export default class SurveyCreatorJob extends Job<OdkImportJobContext> {
       system: true,
       updateUserPrefs: false,
       temporary: true,
+      uniqueName: true,
     })
 
     const surveyId = Survey.getId(survey)
