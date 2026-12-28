@@ -22,7 +22,7 @@ export type CodeViewSettings = {
 }
 
 // codes are short: when shown alone they need less space than the other values
-const codeOnlyColumnWidthRatio = 0.6
+const codeOnlyColumnWidthRatio = 0.75
 
 export const hasCodeAndLabel = (nodeDef: ArenaAnyNodeDef): boolean =>
   NodeDef.isCode(nodeDef) || NodeDef.isTaxon(nodeDef)
