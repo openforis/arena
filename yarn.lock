@@ -4172,9 +4172,9 @@ __metadata:
   languageName: node
   linkType: hard
 
-"@openforis/arena-core@npm:^3.4.5":
-  version: 3.4.5
-  resolution: "@openforis/arena-core@npm:3.4.5"
+"@openforis/arena-core@npm:^3.4.5, @openforis/arena-core@npm:^3.4.6":
+  version: 3.4.6
+  resolution: "@openforis/arena-core@npm:3.4.6"
   dependencies:
     "@jsep-plugin/regex": "npm:^1.1.0"
     "@turf/bearing": "npm:^7.5.1"
@@ -4190,7 +4190,7 @@ __metadata:
     n2words: "npm:^6.4.0"
     proj4: "npm:^2.23.0"
     uuid: "npm:^14.0.3"
-  checksum: 10c0/fec72737e3dcca6446013456b21284346c80148d912c8c68f6911c71b35dfdc352591440abb7d808eaaa72db85fa6a3e1967d2435a985a8c65a7e1928305dafb
+  checksum: 10c0/1a89e468015ccfb66857db62de8016e674287f202413c2d4962c9f5521e11c1a11275997db4ac456eff416c182feac1d82cbe7772f88c1ead2fdb0efdf0ef9ac
   languageName: node
   linkType: hard
 
@@ -14205,7 +14205,7 @@ __metadata:
     "@mui/x-date-pickers": "npm:^9.20.0"
     "@mui/x-tree-view": "npm:^9.20.0"
     "@ngageoint/geopackage": "npm:^4.2.10"
-    "@openforis/arena-core": "npm:^3.4.5"
+    "@openforis/arena-core": "npm:^3.4.6"
     "@openforis/arena-server": "npm:^3.3.3"
     "@playwright/test": "npm:1.66.1"
     "@pmmmwh/react-refresh-webpack-plugin": "npm:^0.6.3"
