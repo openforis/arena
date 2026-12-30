@@ -19,6 +19,7 @@ const NodeDefTaxonInputField = (props) => {
     onChangeTaxon = null, // Function to call when the taxon value changed
     onChangeSelectionField = null, // Function to call when local selection changes
     parentNode,
+    placeholder,
     readOnly = false,
     selection = {
       [Node.valuePropsTaxon.code]: '',
@@ -57,6 +58,7 @@ const NodeDefTaxonInputField = (props) => {
         ref={inputRef}
         disabled={entryDisabled}
         readOnly={edit}
+        placeholder={placeholder}
         value={selection[field]}
         onChange={onChangeInput}
       />
