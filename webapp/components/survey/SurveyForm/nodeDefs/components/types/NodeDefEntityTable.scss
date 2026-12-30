@@ -60,6 +60,105 @@
     gap: 0.25rem;
     margin-left: auto;
   }
+
+  &.with-selection {
+    container-type: inline-size;
+
+    .label-wrapper {
+      min-width: 0;
+      max-height: $formTableRowHeaderHeight;
+      margin-right: 0.5rem;
+      overflow: hidden;
+    }
+
+    // the header has a fixed height
+    .survey-form__node-def-entity-table-header-actions {
+      flex-shrink: 0;
+      white-space: nowrap;
+    }
+
+    // narrow tables: icon-only actions take the place of the import menu
+    @container (max-width: 560px) {
+      .survey-form__table-import-menu,
+      .survey-form__table-selection-actions-label {
+        display: none;
+      }
+
+      .survey-form__table-selection-actions {
+        margin-right: 0;
+        padding-right: 0;
+        border-right: none;
+
+        .survey-form__table-selection-actions-clear .MuiButton-startIcon {
+          display: inherit;
+        }
+      }
+    }
+
+    @container (max-width: 320px) {
+      .label-wrapper {
+        display: none;
+      }
+    }
+  }
+}
+
+.survey-form__table-selection-actions {
+  display: flex;
+  align-items: center;
+  gap: 0.25rem;
+  margin-right: 0.5rem;
+  padding-right: 0.5rem;
+  border-right: $tableRowBorder;
+  color: $colorOnSurfaceVariant;
+
+  .btn-delete .survey-form__table-selection-actions-label {
+    margin-left: 0.4rem;
+  }
+
+  .survey-form__table-selection-actions-clear .MuiButton-startIcon {
+    display: none;
+  }
+
+  // .btn-danger keeps the error color on disabled buttons
+  .MuiButton-root.btn-danger:disabled {
+    color: $colorOnSurfaceVariant;
+    opacity: 0.5;
+  }
+}
+
+.survey-form__table-import-dialog {
+  &.with-errors {
+    // keep the footer buttons reachable on short screens
+    .modal-content {
+      width: min(50rem, 90vw);
+      max-height: 90vh;
+      margin-top: 5vh;
+    }
+
+    .modal-body {
+      overflow-y: auto;
+      padding-top: 0;
+    }
+
+    .modal-footer {
+      padding-top: 1rem;
+    }
+
+    .survey-form__table-import-dry-run-report {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.25rem 2.5rem;
+    }
+  }
+
+  .app-job-monitor__job-errors {
+    margin-bottom: 1rem;
+
+    .expansion-panel__content {
+      height: 13rem;
+    }
+  }
 }
 
 .survey-form__table-import-dry-run-report {
@@ -179,4 +278,12 @@
 
 .survey-form__node-def-entity-table-cell-content {
   height: 100%;
+}
+
+.survey-form__node-def-entity-table-rows .react-grid-item.survey-form__node-def-table-selection-cell {
+  display: flex;
+  flex-shrink: 0;
+  align-items: center;
+  justify-content: center;
+  width: 34px;
 }

@@ -19,6 +19,9 @@ describe.each(fileFormats)('Table import (%s)', (fileFormat) => {
   test('Duplicate table keys in the file are errors and write nothing', () =>
     TableImportTest.tableImportDuplicateKeyIsErrorTest({ user: getContextUser(), fileFormat }))
 
+  test('Scoped import adds and updates rows only in the open nested table', () =>
+    TableImportTest.tableImportIntoNestedTableTest({ user: getContextUser(), fileFormat }))
+
   test('Failed validation writes nothing', () =>
     TableImportTest.tableImportFailedValidationWritesNothingTest({ user: getContextUser(), fileFormat }))
 })

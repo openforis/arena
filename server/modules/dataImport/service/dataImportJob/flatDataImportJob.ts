@@ -25,10 +25,6 @@ import * as RecordManager from '@server/modules/record/manager/recordManager'
 import { RecordsUpdateThreadService } from '@server/modules/record/service/update/surveyRecordsThreadService'
 import * as SurveyManager from '@server/modules/survey/manager/surveyManager'
 import * as FlatDataReader from '@server/utils/file/flatDataReader'
-
-import DataImportBaseJob from './dataImportBaseJob'
-import { DataImportFileReader } from './dataImportFileReader'
-import { DataImportFlatDataFileReader } from './dataImportFlatDataFileReader'
 import {
   assertTableImportAllowed,
   resolveTableImportDestination,
@@ -40,96 +36,48 @@ import {
   buildIncomingTableImportRowValuesByName,
 } from '../tableImportRowValues'
 
+import DataImportBaseJob from './dataImportBaseJob'
+import { DataImportFileReader } from './dataImportFileReader'
+import { DataImportFlatDataFileReader } from './dataImportFlatDataFileReader'
 import { DataImportJobRecordProvider } from './recordProvider'
 
 const defaultErrorKey = 'error'
 // Maximum time (ms) spent processing rows without letting the event loop process timers and messages.
 const eventLoopYieldIntervalMillis = 200
 
-const appendParentEntityKeyValues = ({
-  survey,
-  record,
-  parentNode,
-  valuesByDefUuid,
-}: {
-  survey: ArenaSurvey
-  record: ArenaRecord
-  parentNode: ArenaRecordNode
-  valuesByDefUuid: Record<string, unknown>
-}): Record<string, unknown> => {
-  const values = { ...valuesByDefUuid }
-  const parentDef = Survey.getNodeDefByUuid(Node.getNodeDefUuid(parentNode))(survey)
-  const keyDefs = Survey.getNodeDefKeys(parentDef)(survey)
-  for (const keyDef of keyDefs) {
-    const keyDefUuid = NodeDef.getUuid(keyDef)
-    if (!Objects.isEmpty(values[keyDefUuid])) continue
-    const keyNode = Record.getNodeChildByDefUuid(parentNode, keyDefUuid)(record)
-    if (keyNode) {
-      values[keyDefUuid] = Node.getValue(keyNode)
-    }
-  }
-  return values
-}
-
 const getOrCreateTableImportEntity = async ({
   record,
   valuesByDefUuid,
-  refDataByDefUuid,
   tableImportDestination,
   insertMissingNodes,
   sideEffect,
   entityKeysIndexCache,
   evaluationContext,
-  ancestorMultipleEntityDefUuid,
 }: {
   record: ArenaRecord
   valuesByDefUuid: Record<string, unknown>
-  refDataByDefUuid: Record<string, unknown>
   tableImportDestination: TableImportDestination
   insertMissingNodes: boolean
   sideEffect: boolean
   entityKeysIndexCache: Record.EntityKeysIndexCache
   evaluationContext: ReturnType<typeof createRecordEvaluationContext>
-  ancestorMultipleEntityDefUuid: string
 }) => {
-  const { survey } = evaluationContext
   const { parentNodeUuid, nodeDefUuid } = tableImportDestination
   const parentNode = Record.getNodeByUuid(parentNodeUuid)(record)
   if (!parentNode) {
     throw new Error(`Table import parent node not found: ${parentNodeUuid}`)
   }
 
-  const entity = Record.findChildByKeyValues({
-    survey,
-    parentNode,
-    childDefUuid: nodeDefUuid,
-    keyValuesByDefUuid: valuesByDefUuid,
-    entityKeysIndexCache,
-  })(record)
-
-  if (entity) {
-    return { entity, updateResult: new RecordUpdateResult({ record }) }
-  }
-
-  const created = await Record.getOrCreateEntityByKeys({
+  return Record.getOrCreateEntityByKeys({
     ...evaluationContext,
-    entityDefUuid: ancestorMultipleEntityDefUuid,
-    valuesByDefUuid: appendParentEntityKeyValues({ survey, record, parentNode, valuesByDefUuid }),
-    refDataByDefUuid,
+    entityDefUuid: nodeDefUuid,
+    parentNode,
+    valuesByDefUuid,
     insertMissingNodes,
     sideEffect,
     updateDependents: false,
     entityKeysIndexCache,
   })(record)
-
-  if (Node.getParentUuid(created.entity) !== parentNodeUuid) {
-    const mismatch = new Error(Validation.messageKeys.dataImport.tableImportDestinationMismatch) as Error & {
-      key: string
-    }
-    mismatch.key = Validation.messageKeys.dataImport.tableImportDestinationMismatch
-    throw mismatch
-  }
-  return created
 }
 
 const buildTableImportKey = ({
@@ -138,7 +86,7 @@ const buildTableImportKey = ({
   valuesByDefUuid,
 }: {
   survey: ArenaSurvey
-  nodeDefUuid: string
+  nodeDefUuid: ArenaUuid
   valuesByDefUuid: Record<string, unknown>
 }) => {
   const tableDef = Survey.getNodeDefByUuid(nodeDefUuid)(survey)
@@ -155,7 +103,7 @@ const areTableImportValuesEqual = ({
   right,
 }: {
   survey: ArenaSurvey
-  tableDefUuid: string
+  tableDefUuid: ArenaUuid
   key: string
   left: unknown
   right: unknown
@@ -452,11 +400,7 @@ export default class FlatDataImportJob extends DataImportBaseJob {
     const { survey } = this.getRecordEvaluationContext()
     const { nodeDefUuid } = tableImportDestination
     const errors =
-      rowErrors.length > 0 || hasInvalidKeys
-        ? rowErrors.length > 0
-          ? rowErrors
-          : [{ key: 'invalidKeys' }]
-        : []
+      rowErrors.length > 0 || hasInvalidKeys ? (rowErrors.length > 0 ? rowErrors : [{ key: 'invalidKeys' }]) : []
     const incomingValues = buildIncomingTableImportRowValuesByName({
       survey,
       tableDefUuid: nodeDefUuid,
@@ -512,7 +456,6 @@ export default class FlatDataImportJob extends DataImportBaseJob {
   }
 
   async onRowItem({ valuesByDefUuid, refDataByDefUuid, errors, hasInvalidKeys }) {
-    const context = this.getImportContext()
     const { includeFiles, insertMissingNodes } = this.context
 
     await this.yieldToEventLoopIfNeeded()
@@ -600,13 +543,11 @@ export default class FlatDataImportJob extends DataImportBaseJob {
         ? await getOrCreateTableImportEntity({
             record: this.currentRecord,
             valuesByDefUuid,
-            refDataByDefUuid,
             tableImportDestination,
             insertMissingNodes,
             sideEffect,
             entityKeysIndexCache: this.entityKeysIndexCache,
             evaluationContext,
-            ancestorMultipleEntityDefUuid: this.ancestorMultipleEntityDefUuid,
           })
         : await Record.getOrCreateEntityByKeys({
             ...evaluationContext,

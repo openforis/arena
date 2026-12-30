@@ -1,26 +1,26 @@
 import { useCallback, useMemo, useState } from 'react'
+import classNames from 'classnames'
 
-import { UUIDs } from '@openforis/arena-core'
-
-import type { ArenaAnyNodeDef } from '@openforis/arena-core'
+import { type ArenaAnyNodeDef, type ArenaUuid, UUIDs } from '@openforis/arena-core'
 
 import * as JobSerialized from '@common/job/jobSerialized'
 import { NodeValueFormatter } from '@core/record/nodeValueFormatter'
-import * as NodeDef from '@core/survey/nodeDef'
 import * as Record from '@core/record/record'
-import { Button, Dropzone } from '@webapp/components'
+import * as NodeDef from '@core/survey/nodeDef'
+import { Dropzone } from '@webapp/components'
 import { ButtonCancel } from '@webapp/components/buttons'
 import { Modal, ModalBody, ModalFooter } from '@webapp/components/Modal'
 import { Typography } from '@webapp/components/ui'
+import JobErrors from '@webapp/layouts/AppLayout/JobMonitor/JobErrors'
 import * as API from '@webapp/service/api'
 import { useAppDispatch } from '@webapp/store'
 import { JobActions } from '@webapp/store/app'
 import { useSurvey, useSurveyCycleKey, useSurveyId, useSurveyPreferredLang } from '@webapp/store/survey'
-import { ImportStartButton } from '@webapp/views/Data/DataImport/ImportStartButton'
 import { useI18n } from '@webapp/store/system'
 import { RecordActions, useRecord } from '@webapp/store/ui/record'
 import { FileUtils } from '@webapp/utils/fileUtils'
 import { TestId } from '@webapp/utils/testId'
+import { ImportStartButton } from '@webapp/views/Data/DataImport/ImportStartButton'
 
 const fileMaxSizeMB = 20
 
@@ -47,8 +47,8 @@ const getTableImportDryRunResult = (job: Record<string, unknown> | null): TableI
 type TableImportDialogProps = {
   nodeDef: ArenaAnyNodeDef
   onClose: () => void
-  parentNodeUuid: string
-  recordUuid: string
+  parentNodeUuid: ArenaUuid
+  recordUuid: ArenaUuid
   tableLabel: string
 }
 
@@ -71,10 +71,7 @@ const TableImportDialog = (props: TableImportDialogProps) => {
   const [fileId, setFileId] = useState<string | null>(null)
   const [dryRunJob, setDryRunJob] = useState<Record<string, unknown> | null>(null)
 
-  const fileAccept = useMemo(
-    () => ({ ...FileUtils.acceptByExtension.csv, ...FileUtils.acceptByExtension.xlsx }),
-    []
-  )
+  const fileAccept = useMemo(() => ({ ...FileUtils.acceptByExtension.csv, ...FileUtils.acceptByExtension.xlsx }), [])
 
   const onFilesDrop = useCallback((files: File[]) => {
     const droppedFile = files[0]
@@ -155,17 +152,17 @@ const TableImportDialog = (props: TableImportDialogProps) => {
   const confirmEnabled = Boolean(file) && Boolean(dryRunJob) && errorCount === 0
 
   return (
-    <Modal className="modal--centered" onClose={onClose} showCloseButton title="surveyForm:tableImportDialogTitle">
+    <Modal
+      className={classNames('modal--centered', 'survey-form__table-import-dialog', { 'with-errors': errorCount > 0 })}
+      onClose={onClose}
+      showCloseButton
+      title="surveyForm:tableImportDialogTitle"
+    >
       <ModalBody>
         <Typography variant="body2">
           {i18n.t('surveyForm:tableImportDestination', { recordPath, tableLabel })}
         </Typography>
-        <Dropzone
-          accept={fileAccept}
-          droppedFiles={file ? [file] : []}
-          maxSize={fileMaxSizeMB}
-          onDrop={onFilesDrop}
-        />
+        <Dropzone accept={fileAccept} droppedFiles={file ? [file] : []} maxSize={fileMaxSizeMB} onDrop={onFilesDrop} />
         {dryRunJob && (
           <ul className="survey-form__table-import-dry-run-report">
             <li>{i18n.t('surveyForm:tableImportDryRunAdd', { count: addCount })}</li>
@@ -173,6 +170,13 @@ const TableImportDialog = (props: TableImportDialogProps) => {
             <li>{i18n.t('surveyForm:tableImportDryRunSkip', { count: skipCount })}</li>
             <li>{i18n.t('surveyForm:tableImportDryRunErrors', { count: errorCount })}</li>
           </ul>
+        )}
+        {dryRunJob && (
+          <JobErrors
+            errorKeyHeaderName="dataImportView:errors.rowNum"
+            exportFileName={`${NodeDef.getName(nodeDef)}_ImportError`}
+            job={dryRunJob}
+          />
         )}
         <ImportStartButton
           className="btn-secondary"

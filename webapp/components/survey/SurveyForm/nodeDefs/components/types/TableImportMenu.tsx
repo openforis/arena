@@ -1,26 +1,23 @@
 import { useMemo } from 'react'
 
-import type { ArenaAnyNodeDef } from '@openforis/arena-core'
+import type { ArenaAnyNodeDef, ArenaUuid } from '@openforis/arena-core'
 
 import { FileFormats } from '@core/fileFormats'
 import * as NodeDef from '@core/survey/nodeDef'
-import { ButtonDownload } from '@webapp/components/buttons'
-import { type ButtonMenuItem, ButtonMenu } from '@webapp/components/buttons/ButtonMenu'
+import { ButtonDownload, ButtonMenu, type ButtonMenuItem } from '@webapp/components/buttons'
 import * as API from '@webapp/service/api'
 import { useSurveyCycleKey, useSurveyId } from '@webapp/store/survey'
 import { TestId } from '@webapp/utils/testId'
 
-type TableImportExportMenuProps = {
+type TableImportMenuProps = {
   nodeDef: ArenaAnyNodeDef
-  onDeleteSelectedClick: () => void
   onImportDataClick: () => void
-  parentNodeUuid: string
-  recordUuid: string
-  selectedRowCount: number
+  parentNodeUuid: ArenaUuid
+  recordUuid: ArenaUuid
 }
 
-const TableImportExportMenu = (props: TableImportExportMenuProps) => {
-  const { nodeDef, onDeleteSelectedClick, onImportDataClick, parentNodeUuid, recordUuid, selectedRowCount } = props
+const TableImportMenu = (props: TableImportMenuProps) => {
+  const { nodeDef, onImportDataClick, parentNodeUuid, recordUuid } = props
 
   const surveyId = useSurveyId()
   const cycle = useSurveyCycleKey()
@@ -72,27 +69,18 @@ const TableImportExportMenu = (props: TableImportExportMenuProps) => {
         labelIsI18nKey: true,
         onClick: onImportDataClick,
       },
-      {
-        key: 'delete',
-        disabled: selectedRowCount === 0,
-        label: 'surveyForm:tableDeleteSelectedRows',
-        labelIsI18nKey: true,
-        onClick: onDeleteSelectedClick,
-      },
     ],
-    [onDeleteSelectedClick, onImportDataClick, selectedRowCount, templateDownloadParams]
+    [onImportDataClick, templateDownloadParams]
   )
 
   return (
     <ButtonMenu
-      className="survey-form__table-import-export-menu"
+      className="survey-form__table-import-menu"
       items={items}
-      label="surveyForm:tableImportExportMenu"
-      labelIsI18nKey
-      testId={TestId.surveyForm.tableImportExportBtn(nodeDefName)}
-      variant="text"
+      label="common.import"
+      testId={TestId.surveyForm.tableImportBtn(nodeDefName)}
     />
   )
 }
 
-export default TableImportExportMenu
+export default TableImportMenu

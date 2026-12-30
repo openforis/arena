@@ -76,6 +76,8 @@ export type SampleSurveyOptions = {
   plotTableWithoutTree?: boolean
   /** Whether the plot entity is an Enumerate table (only with plotRenderAsTable); default false. */
   enumeratePlot?: boolean
+  /** Minimum number of trees in the plot; default none. */
+  treeMinCount?: number
 }
 
 type ExpressionsByName = Record<string, string>
@@ -153,6 +155,7 @@ export const insertSampleSurvey = async (options: SampleSurveyOptions): Promise<
     plotRenderAsTable = false,
     plotTableWithoutTree = false,
     enumeratePlot = false,
+    treeMinCount,
   } = options
 
   const user = await UserManager.fetchUserByEmail(userEmail)
@@ -162,11 +165,14 @@ export const insertSampleSurvey = async (options: SampleSurveyOptions): Promise<
     .multiple()
     .renderAsTable()
     .layoutSize({ w: 3, h: 6 })
+  if (treeMinCount) treeBuilder = treeBuilder.minCount(treeMinCount)
   const plotChildBuilders = [
     ...createAttributeBuilders(plot.children, withExpressions),
     ...(plotRenderAsTable && plotTableWithoutTree ? [] : [treeBuilder]),
   ]
-  let plotBuilder = SB.entity(plot.name, ...plotChildBuilders).label(plot.label).multiple()
+  let plotBuilder = SB.entity(plot.name, ...plotChildBuilders)
+    .label(plot.label)
+    .multiple()
   if (plotRenderAsTable) {
     plotBuilder = plotBuilder.renderAsTable()
     if (enumeratePlot) plotBuilder = plotBuilder.prop(NodeDef.propKeys.enumerate, true)

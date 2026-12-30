@@ -231,6 +231,7 @@ Dans Arena Mobile :
   subPage: 'Sous-page',
   tableDeleteSelectedConfirm: 'Supprimer {{count}} lignes sélectionnées ?',
   tableDeleteSelectedDialogTitle: 'Supprimer les lignes sélectionnées',
+  tableDeleteSelectedMinCount: 'Nombre minimum de lignes dans ce tableau : {{minCount}}',
   tableDeleteSelectedRows: 'Supprimer les lignes sélectionnées',
   tableImportConfirm: 'Importer',
   tableImportData: 'Importer des données',
@@ -240,6 +241,8 @@ Dans Arena Mobile :
   tableImportDryRunErrors: '{{count}} erreurs',
   tableImportDryRunSkip: '{{count}} à ignorer',
   tableImportDryRunUpdate: '{{count}} à mettre à jour',
-  tableImportExportMenu: 'Import / Export',
   tableImportValidate: 'Valider le fichier',
+  tableSelectionClear: 'Effacer la sélection',
+  tableSelectionCount: '{{count}} sélectionnée',
+  tableSelectionCount_other: '{{count}} sélectionnées',
 }

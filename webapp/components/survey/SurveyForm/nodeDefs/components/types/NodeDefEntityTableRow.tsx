@@ -1,18 +1,16 @@
 import { forwardRef, useImperativeHandle, useRef, useState } from 'react'
 
-import type { ArenaAnyNodeDef, ArenaRecordNode } from '@openforis/arena-core'
+import type { ArenaAnyNodeDef, ArenaRecordNode, ArenaUuid } from '@openforis/arena-core'
 
-import * as Node from '@core/record/node'
 import * as NodeDef from '@core/survey/nodeDef'
 import * as NodeDefLayout from '@core/survey/nodeDefLayout'
-import { Checkbox } from '@webapp/components/form'
 import { useAppDispatch } from '@webapp/store'
 import { NodeDefsActions } from '@webapp/store/survey'
 import { elementOffset } from '@webapp/utils/domUtils'
-import { TestId } from '@webapp/utils/testId'
 import NodeDeleteButton from '../NodeDeleteButton'
 
 import NodeDefEntityTableCell from './NodeDefEntityTableCell'
+import TableRowSelectionCell from './TableRowSelectionCell'
 
 type NodeDefEntityTableRowProps = {
   edit: boolean
@@ -26,6 +24,12 @@ type NodeDefEntityTableRowProps = {
   canEditRecord: boolean
   renderType: string
   i?: any
+  onToggleRowSelection?: (nodeUuid: ArenaUuid) => void
+  onToggleSelectAll?: (selectAll: boolean) => void
+  rowSelectionAllSelected?: boolean
+  rowSelectionEnabled?: boolean
+  rowSelectionIndeterminate?: boolean
+  selectedNodeUuids?: ArenaUuid[]
   // other props are passed through to the cells
   [key: string]: any
 }
@@ -146,13 +150,22 @@ const NodeDefEntityTableRow = forwardRef((props: NodeDefEntityTableRowProps, ref
     (renderType === NodeDefLayout.renderType.tableHeader ? '-header' : '') +
     (dragInProgress ? ' drag-in-progress' : '')
 
-  const nodeDefName = NodeDef.getName(nodeDef)
-  const rowIndex = typeof i === 'number' ? i : null
-  const nodeUuid = node ? Node.getUuid(node) : null
-  const rowSelected = nodeUuid ? selectedNodeUuids.includes(nodeUuid) : false
-
   return (
     <div ref={rowRef} className={className} data-testid={id} id={`${NodeDef.getUuid(nodeDef)}_${i}`}>
+      {rowSelectionEnabled && (
+        <TableRowSelectionCell
+          allSelected={rowSelectionAllSelected}
+          indeterminate={rowSelectionIndeterminate}
+          isHeader={renderType === NodeDefLayout.renderType.tableHeader}
+          node={node}
+          nodeDefName={NodeDef.getName(nodeDef)}
+          onToggleRow={onToggleRowSelection}
+          onToggleSelectAll={onToggleSelectAll}
+          rowIndex={typeof i === 'number' ? i : null}
+          selectedNodeUuids={selectedNodeUuids}
+        />
+      )}
+
       {nodeDefColumns.map((nodeDefChild) => (
         <NodeDefEntityTableCell
           key={nodeDefChild.uuid}
@@ -174,40 +187,6 @@ const NodeDefEntityTableRow = forwardRef((props: NodeDefEntityTableRowProps, ref
         // placeholder used for drag&drop (during survey editing)
         edit && <div className="react-grid-item" style={{ width: '100px', display: 'none' }} ref={placeholderRef} />
       }
-
-      {rowSelectionEnabled && renderType === NodeDefLayout.renderType.tableHeader && (
-        <div
-          className="react-grid-item survey-form__node-def-table-cell-header survey-form__node-def-table-selection-cell"
-          style={{ width: '34px' }}
-        >
-          <Checkbox
-            alignWithLabelledControls
-            checked={rowSelectionAllSelected}
-            indeterminate={rowSelectionIndeterminate}
-            onChange={() => onToggleSelectAll?.(!rowSelectionAllSelected)}
-            size="small"
-            testId={TestId.surveyForm.tableSelectAll(nodeDefName)}
-          />
-        </div>
-      )}
-
-      {rowSelectionEnabled &&
-        renderType === NodeDefLayout.renderType.tableBody &&
-        node &&
-        !Node.isPlaceholder(node) && (
-          <div
-            className="react-grid-item survey-form__node-def-table-selection-cell"
-            style={{ width: '34px' }}
-          >
-            <Checkbox
-              alignWithLabelledControls
-              checked={rowSelected}
-              onChange={() => onToggleRowSelection?.(nodeUuid!)}
-              size="small"
-              testId={TestId.surveyForm.tableRowCheckbox(nodeDefName, rowIndex!)}
-            />
-          </div>
-        )}
 
       {
         // header for delete column (visible only in data entry)

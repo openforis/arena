@@ -231,6 +231,7 @@ No Arena Mobile:
   subPage: 'Subpágina',
   tableDeleteSelectedConfirm: 'Delete {{count}} selected rows?',
   tableDeleteSelectedDialogTitle: 'Delete selected rows',
+  tableDeleteSelectedMinCount: 'Minimum number of rows in this table: {{minCount}}',
   tableDeleteSelectedRows: 'Delete selected rows',
   tableImportConfirm: 'Import',
   tableImportData: 'Import data',
@@ -240,6 +241,7 @@ No Arena Mobile:
   tableImportDryRunErrors: '{{count}} errors',
   tableImportDryRunSkip: '{{count}} to skip',
   tableImportDryRunUpdate: '{{count}} to update',
-  tableImportExportMenu: 'Import / Export',
   tableImportValidate: 'Validate file',
+  tableSelectionClear: 'Clear selection',
+  tableSelectionCount: '{{count}} selected',
 }

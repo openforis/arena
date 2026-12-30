@@ -230,6 +230,7 @@ In Arena Mobile:
   subPage: 'Sub page',
   tableDeleteSelectedConfirm: 'Delete {{count}} selected rows?',
   tableDeleteSelectedDialogTitle: 'Delete selected rows',
+  tableDeleteSelectedMinCount: 'Minimum number of rows in this table: {{minCount}}',
   tableDeleteSelectedRows: 'Delete selected rows',
   tableImportConfirm: 'Import',
   tableImportData: 'Import data',
@@ -239,6 +240,7 @@ In Arena Mobile:
   tableImportDryRunErrors: '{{count}} errors',
   tableImportDryRunSkip: '{{count}} to skip',
   tableImportDryRunUpdate: '{{count}} to update',
-  tableImportExportMenu: 'Import / Export',
   tableImportValidate: 'Validate file',
+  tableSelectionClear: 'Clear selection',
+  tableSelectionCount: '{{count}} selected',
 }

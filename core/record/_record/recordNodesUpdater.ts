@@ -287,9 +287,59 @@ const _addEntityAndKeyValues =
 type GetOrCreateEntityParams = {
   entityDefUuid: ArenaUuid
   valuesByDefUuid: ValuesByDefUuid
+  parentNode?: ArenaRecordNode | null
   insertMissingNodes?: boolean
   sideEffect?: boolean
   entityKeysIndexCache?: EntityKeysIndexCache | null
+}
+
+type FindEntityByKeysParams = Pick<
+  GetOrCreateEntityParams,
+  'valuesByDefUuid' | 'parentNode' | 'entityKeysIndexCache'
+> & {
+  survey: ArenaSurvey
+  record: ArenaRecord
+}
+
+const _findEntityByKeys = ({
+  survey,
+  record,
+  entityDefUuid,
+  valuesByDefUuid,
+  parentNode,
+  entityKeysIndexCache,
+}: FindEntityByKeysParams & { entityDefUuid: ArenaUuid }): ArenaRecordNode | undefined =>
+  parentNode
+    ? RecordReader.findChildByKeyValues({
+        survey,
+        parentNode,
+        childDefUuid: entityDefUuid,
+        keyValuesByDefUuid: valuesByDefUuid,
+        entityKeysIndexCache,
+      })(record)
+    : RecordReader.findDescendantByKeyValues({
+        survey,
+        descendantDefUuid: entityDefUuid,
+        keyValuesByDefUuid: valuesByDefUuid,
+        entityKeysIndexCache,
+      })(record)
+
+const _findEntityParentByKeys = ({
+  survey,
+  record,
+  entityParentDef,
+  valuesByDefUuid,
+  parentNode,
+  entityKeysIndexCache,
+}: FindEntityByKeysParams & { entityParentDef: ArenaAnyNodeDef }): ArenaRecordNode | undefined => {
+  if (parentNode) return parentNode
+  if (NodeDef.isRoot(entityParentDef)) return RecordReader.getRootNode(record)
+  return RecordReader.findDescendantByKeyValues({
+    survey,
+    descendantDefUuid: NodeDef.getUuid(entityParentDef),
+    keyValuesByDefUuid: valuesByDefUuid,
+    entityKeysIndexCache,
+  })(record)
 }
 
 const _getOrCreateEntityByKeys =
@@ -297,6 +347,7 @@ const _getOrCreateEntityByKeys =
     context,
     entityDefUuid,
     valuesByDefUuid,
+    parentNode = null,
     insertMissingNodes,
     sideEffect = false,
     entityKeysIndexCache = null,
@@ -306,12 +357,8 @@ const _getOrCreateEntityByKeys =
     if (NodeDef.getUuid(Survey.getNodeDefRoot(survey)) === entityDefUuid) {
       return { entity: RecordReader.getRootNode(record), updateResult: null }
     }
-    const entity = RecordReader.findDescendantByKeyValues({
-      survey,
-      descendantDefUuid: entityDefUuid,
-      keyValuesByDefUuid: valuesByDefUuid,
-      entityKeysIndexCache,
-    })(record)
+    const findParams = { survey, record, valuesByDefUuid, parentNode, entityKeysIndexCache }
+    const entity = _findEntityByKeys({ ...findParams, entityDefUuid })
 
     if (entity) {
       return { entity, updateResult: null }
@@ -328,14 +375,7 @@ const _getOrCreateEntityByKeys =
     }
     // insert missing entity node (with keys)
     const entityParentDef = Survey.getNodeDefParent(entityDef)(survey)
-    const entityParent = NodeDef.isRoot(entityParentDef)
-      ? RecordReader.getRootNode(record)
-      : RecordReader.findDescendantByKeyValues({
-          survey,
-          descendantDefUuid: NodeDef.getUuid(entityParentDef),
-          keyValuesByDefUuid: valuesByDefUuid,
-          entityKeysIndexCache,
-        })(record)
+    const entityParent = _findEntityParentByKeys({ ...findParams, entityParentDef })
 
     if (!entityParent) {
       const keyValuePairs = getKeyValuePairs({ survey, entityDef: entityParentDef, valuesByDefUuid })
@@ -368,6 +408,7 @@ const _getOrCreateEntityByKeys =
  * @param params - The RecordEvaluationContext params, plus the following ones.
  * @param params.entityDefUuid - The UUID of the entity definition.
  * @param params.valuesByDefUuid - The values (including the key values) indexed by attribute definition UUID.
+ * @param params.parentNode - Known parent of the entity: when set, ancestor key values are not needed.
  * @param params.insertMissingNodes - Whether to insert the entity when not found.
  * @param params.sideEffect - Whether to update the record and the nodes in place.
  * @param params.updateDependents - Whether to update the dependent nodes of the inserted ones.
@@ -378,6 +419,7 @@ const getOrCreateEntityByKeys =
   ({
     entityDefUuid,
     valuesByDefUuid,
+    parentNode = null,
     insertMissingNodes = false,
     sideEffect = false,
     updateDependents = true,
@@ -392,6 +434,7 @@ const getOrCreateEntityByKeys =
       context,
       entityDefUuid,
       valuesByDefUuid,
+      parentNode,
       insertMissingNodes,
       sideEffect,
       entityKeysIndexCache,

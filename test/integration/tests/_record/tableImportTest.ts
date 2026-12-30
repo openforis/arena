@@ -1,6 +1,8 @@
 import { PassThrough } from 'node:stream'
 import { finished } from 'node:stream/promises'
 
+import type { ArenaUuid } from '@openforis/arena-core'
+
 import * as Node from '@core/record/node'
 import * as Record from '@core/record/record'
 import * as NodeDef from '@core/survey/nodeDef'
@@ -12,6 +14,9 @@ import * as RecordManager from '@server/modules/record/manager/recordManager'
 import * as RecordService from '@server/modules/record/service/recordService'
 import { assertTableRowNodeUuidsInRecord } from '@server/modules/record/service/recordTableRowNodes'
 import { readHeadersAndRows } from '../../../utils/flatDataImportTestUtils'
+import * as RB from '../../../utils/recordBuilder'
+import * as SB from '../../../utils/surveyBuilder'
+
 import {
   buildClusterPlotSurvey as _buildSurvey,
   clusterIdName,
@@ -195,8 +200,8 @@ export const tableImportBatchDeleteSelectedRowsTest = async ({ user, fileFormat 
   const recordSummaries = (
     await RecordManager.fetchRecordsSummaryBySurveyId({ surveyId, cycle: Survey.cycleOneKey, offset: 0, limit: null })
   ).list
-  let record1Uuid: string | undefined
-  let record2Uuid: string | undefined
+  let record1Uuid: ArenaUuid | undefined
+  let record2Uuid: ArenaUuid | undefined
   for (const summary of recordSummaries) {
     const recordUuid = Record.getUuid(summary)
     const record = await RecordManager.fetchRecordAndNodesByUuid({ surveyId, recordUuid })
@@ -352,4 +357,115 @@ export const tableImportFailedValidationWritesNothingTest = async ({ user, fileF
   })
   expect(job.isSucceeded()).toBe(false)
   expect((await _fetchRecordsSummaries({ survey }))[0].plots).toEqual({ 1: { size: 10, sizeDouble: 20 } })
+}
+
+const _buildNestedTablesSurvey = ({ user }) =>
+  SB.survey(
+    user,
+    SB.entity(
+      clusterName,
+      SB.attribute(clusterIdName, NodeDef.nodeDefType.integer).key(),
+      SB.entity(
+        plotName,
+        SB.attribute(plotIdName, NodeDef.nodeDefType.integer).key(),
+        SB.entity(
+          'section',
+          SB.entity(
+            'sample',
+            SB.attribute('sample_id', NodeDef.nodeDefType.integer).key(),
+            SB.attribute('sample_size', NodeDef.nodeDefType.integer)
+          ).multiple()
+        ),
+        SB.entity(
+          'subplot',
+          SB.attribute('subplot_id', NodeDef.nodeDefType.integer).key(),
+          SB.entity(
+            'tree',
+            SB.attribute('tree_id', NodeDef.nodeDefType.integer).key(),
+            SB.attribute('tree_size', NodeDef.nodeDefType.integer)
+          ).multiple()
+        ).multiple()
+      ).multiple()
+    )
+  ).buildAndStore()
+
+const _buildNestedPlot = (plotId: number) =>
+  RB.entity(
+    plotName,
+    RB.attribute(plotIdName, plotId),
+    RB.entity('section', RB.entity('sample', RB.attribute('sample_id', 1), RB.attribute('sample_size', 10))),
+    RB.entity(
+      'subplot',
+      RB.attribute('subplot_id', 1),
+      RB.entity('tree', RB.attribute('tree_id', 1), RB.attribute('tree_size', 10))
+    )
+  )
+
+const _getChild = ({ survey, record, parentNode, childName }) =>
+  Record.getNodeChildByDefUuid(parentNode, NodeDef.getUuid(Survey.getNodeDefByName(childName)(survey)))(record)
+
+const _getTableRows = ({ survey, record, parentNode, tableName }) =>
+  Object.fromEntries(
+    Record.getNodeChildrenByDefUuid(
+      parentNode,
+      NodeDef.getUuid(Survey.getNodeDefByName(tableName)(survey))
+    )(record).map((row) => [
+      _getChildValue({ survey, record, parentNode: row, childName: `${tableName}_id` }),
+      _getChildValue({ survey, record, parentNode: row, childName: `${tableName}_size` }),
+    ])
+  )
+
+export const tableImportIntoNestedTableTest = async ({ user, fileFormat }) => {
+  const survey = await _buildNestedTablesSurvey({ user })
+  const surveyId = Survey.getId(survey)
+  const record = await RB.record(
+    user,
+    survey,
+    RB.entity(clusterName, RB.attribute(clusterIdName, 1), _buildNestedPlot(1), _buildNestedPlot(2))
+  ).buildAndStore()
+  const recordUuid = Record.getUuid(record)
+
+  const plots = Record.getNodeChildrenByDefUuid(
+    Record.getRootNode(record),
+    NodeDef.getUuid(Survey.getNodeDefByName(plotName)(survey))
+  )(record)
+  const findPlot = (plotId: number) =>
+    plots.find((plot) => _getChildValue({ survey, record, parentNode: plot, childName: plotIdName }) === plotId)
+  const getParent = (plotId: number, childName: string) =>
+    _getChild({ survey, record, parentNode: findPlot(plotId), childName })
+
+  const nestedTables = [
+    { parentName: 'section', tableName: 'sample' },
+    { parentName: 'subplot', tableName: 'tree' },
+  ]
+  for (const { parentName, tableName } of nestedTables) {
+    const importParams = {
+      user,
+      survey,
+      fileFormat,
+      entityName: tableName,
+      recordUuid,
+      parentNodeUuid: Node.getUuid(getParent(2, parentName)),
+      insertMissingNodes: true,
+      rows: [
+        [`${tableName}_id`, `${tableName}_size`],
+        [1, 11],
+        [2, 20],
+        [3, 30],
+      ],
+    }
+
+    const jobDryRun = await _runImport({ ...importParams, dryRun: true, JobClass: DataImportValidationJob })
+    _expectJobSucceeded(jobDryRun)
+    expect(jobDryRun.result.addedRows).toBe(2)
+    expect(jobDryRun.result.updatedRows).toBe(1)
+
+    _expectJobSucceeded(await _runImport(importParams))
+
+    const recordUpdated = await RecordManager.fetchRecordAndNodesByUuid({ surveyId, recordUuid })
+    const getRows = (plotId: number) =>
+      _getTableRows({ survey, record: recordUpdated, parentNode: getParent(plotId, parentName), tableName })
+    expect(getRows(2)).toEqual({ 1: 11, 2: 20, 3: 30 })
+    expect(getRows(1)).toEqual({ 1: 10 })
+  }
 }

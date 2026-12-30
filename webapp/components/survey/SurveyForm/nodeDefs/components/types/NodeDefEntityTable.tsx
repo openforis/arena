@@ -1,8 +1,7 @@
 import './NodeDefEntityTable.scss'
 
-import { useCallback, useEffect, useMemo, useState } from 'react'
-
-import { Objects, RecordNodes } from '@openforis/arena-core'
+import { useCallback, useState } from 'react'
+import classNames from 'classnames'
 
 import * as Node from '@core/record/node'
 import * as NodeDef from '@core/survey/nodeDef'
@@ -14,7 +13,9 @@ import { NodeDefInfoIcon } from '../NodeDefInfoIcon'
 import NodeDefEntityTableRows from './NodeDefEntityTableRows'
 import TableDeleteSelectedDialog from './TableDeleteSelectedDialog'
 import TableImportDialog from './TableImportDialog'
-import TableImportExportMenu from './TableImportExportMenu'
+import TableImportMenu from './TableImportMenu'
+import TableSelectionActions from './TableSelectionActions'
+import { useTableRowSelection } from './useTableRowSelection'
 
 const NodeDefEntityTable = (props) => {
   const {
@@ -33,13 +34,12 @@ const NodeDefEntityTable = (props) => {
     updateNode,
   } = props
 
-  const [selectedNodeUuids, setSelectedNodeUuids] = useState<string[]>([])
   const [importDialogOpen, setImportDialogOpen] = useState(false)
   const [deleteDialogOpen, setDeleteDialogOpen] = useState(false)
 
   const parentNodeUuid = parentNode ? Node.getUuid(parentNode) : null
 
-  const showTableImportExport =
+  const showTableActions = Boolean(
     entry &&
     !edit &&
     canEditRecord &&
@@ -49,43 +49,25 @@ const NodeDefEntityTable = (props) => {
     !NodeDef.isEnumerate(nodeDef) &&
     recordUuid &&
     parentNodeUuid
-
-  const nodeUuids = useMemo(
-    () => (nodes ?? []).filter((node) => !Node.isPlaceholder(node)).map((node) => Node.getUuid(node)),
-    [nodes]
   )
+  const rowSelectionEnabled = showTableActions && Boolean(canDeleteNode)
 
-  const minCount = parentNode ? RecordNodes.getChildrenMinCount({ parentNode, nodeDef }) : Number.NaN
-  const remainingAfterDelete = nodeUuids.length - selectedNodeUuids.length
-  const canDeleteSelectedRows =
-    Boolean(canDeleteNode) &&
-    selectedNodeUuids.length > 0 &&
-    (Objects.isEmpty(minCount) || remainingAfterDelete >= Number(minCount))
+  const { canDeleteSelectedRows, clearSelection, minCount, selectedNodeUuids, toggleRowSelection, toggleSelectAll } =
+    useTableRowSelection({ nodeDef, nodes, parentNode })
+  const showSelectionActions = rowSelectionEnabled && selectedNodeUuids.length > 0
 
-  useEffect(() => {
-    setSelectedNodeUuids((prev) => prev.filter((uuid) => nodeUuids.includes(uuid)))
-  }, [nodeUuids])
-
-  const onToggleRowSelection = useCallback((nodeUuid: string) => {
-    setSelectedNodeUuids((prev) =>
-      prev.includes(nodeUuid) ? prev.filter((uuid) => uuid !== nodeUuid) : [...prev, nodeUuid]
-    )
-  }, [])
-
-  const onToggleSelectAll = useCallback(
-    (selectAll: boolean) => {
-      setSelectedNodeUuids(selectAll ? [...nodeUuids] : [])
-    },
-    [nodeUuids]
-  )
-
+  const onImportDialogOpen = useCallback(() => setImportDialogOpen(true), [])
   const onImportDialogClose = useCallback(() => setImportDialogOpen(false), [])
+  const onDeleteDialogOpen = useCallback(() => setDeleteDialogOpen(true), [])
   const onDeleteDialogClose = useCallback(() => setDeleteDialogOpen(false), [])
-  const onRowsDeleted = useCallback(() => setSelectedNodeUuids([]), [])
 
   return (
     <div className="survey-form__node-def-entity-table">
-      <div className="survey-form__node-def-entity-table-header">
+      <div
+        className={classNames('survey-form__node-def-entity-table-header', {
+          'with-selection': showSelectionActions,
+        })}
+      >
         <NodeDefErrorBadge nodeDef={nodeDef} edit={edit} parentNode={parentNode} nodes={nodes}>
           <div className="label-wrapper">
             {label}
@@ -93,14 +75,22 @@ const NodeDefEntityTable = (props) => {
           </div>
 
           <div className="survey-form__node-def-entity-table-header-actions">
-            {showTableImportExport && (
-              <TableImportExportMenu
+            {showSelectionActions && (
+              <TableSelectionActions
+                canDelete={canDeleteSelectedRows}
+                minCount={minCount}
+                nodeDefName={NodeDef.getName(nodeDef)}
+                onClear={clearSelection}
+                onDelete={onDeleteDialogOpen}
+                selectedCount={selectedNodeUuids.length}
+              />
+            )}
+            {showTableActions && (
+              <TableImportMenu
                 nodeDef={nodeDef}
-                onDeleteSelectedClick={() => setDeleteDialogOpen(true)}
-                onImportDataClick={() => setImportDialogOpen(true)}
+                onImportDataClick={onImportDialogOpen}
                 parentNodeUuid={parentNodeUuid}
                 recordUuid={recordUuid}
-                selectedRowCount={canDeleteSelectedRows ? selectedNodeUuids.length : 0}
               />
             )}
             {canAddNode && (
@@ -119,13 +109,13 @@ const NodeDefEntityTable = (props) => {
 
       <NodeDefEntityTableRows
         {...props}
-        rowSelectionEnabled={showTableImportExport}
+        rowSelectionEnabled={rowSelectionEnabled}
         selectedNodeUuids={selectedNodeUuids}
-        onToggleRowSelection={onToggleRowSelection}
-        onToggleSelectAll={onToggleSelectAll}
+        onToggleRowSelection={toggleRowSelection}
+        onToggleSelectAll={toggleSelectAll}
       />
 
-      {importDialogOpen && showTableImportExport && (
+      {importDialogOpen && showTableActions && (
         <TableImportDialog
           nodeDef={nodeDef}
           onClose={onImportDialogClose}
@@ -135,12 +125,12 @@ const NodeDefEntityTable = (props) => {
         />
       )}
 
-      {deleteDialogOpen && showTableImportExport && (
+      {deleteDialogOpen && rowSelectionEnabled && (
         <TableDeleteSelectedDialog
           nodeDef={nodeDef}
           nodeUuids={selectedNodeUuids}
           onClose={onDeleteDialogClose}
-          onDeleted={onRowsDeleted}
+          onDeleted={clearSelection}
           recordUuid={recordUuid}
         />
       )}
