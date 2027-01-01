@@ -140,6 +140,7 @@ export default {
     recordOwnedByAnotherUser:
       'Tidak dapat memperbarui catatan "{{recordKeyValues}}" karena pemiliknya adalah pengguna lain',
   },
+  emailServiceNotConfigured: 'Layanan email belum dikonfigurasi di server',
   entryDataNotFound: 'Data entri tidak ditemukan: {{entryName}}',
   expression: {
     identifierNotFound: '$t(expression.identifierNotFound)',

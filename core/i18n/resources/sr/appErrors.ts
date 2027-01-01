@@ -137,6 +137,7 @@ export default {
     recordOfAnotherUserGroup: 'Nije moguće ažurirati zapis "{{recordKeyValues}}" jer pripada drugoj grupi korisnika',
     recordOwnedByAnotherUser: 'Nije moguće ažurirati zapis "{{recordKeyValues}}" jer je njegov vlasnik drugi korisnik',
   },
+  emailServiceNotConfigured: 'Servis e-pošte nije konfigurisan na serveru',
   entryDataNotFound: 'Podaci za unos nisu pronađeni: {{entryName}}',
   expression: {
     identifierNotFound: '$t(expression.identifierNotFound)',

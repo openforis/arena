@@ -137,6 +137,7 @@ export default {
     recordOwnedByAnotherUser:
       'Невозможно обновить запись "{{recordKeyValues}}", так как она принадлежит другому пользователю',
   },
+  emailServiceNotConfigured: 'Служба электронной почты не настроена на сервере',
   entryDataNotFound: 'Данные записи не найдены: {{entryName}}',
   expression: {
     identifierNotFound: 'Идентификатор не найден',

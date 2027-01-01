@@ -326,6 +326,10 @@ export const systemAdminModules = {
     key: 'authProvider',
     path: 'authProvider',
   },
+  configuration: {
+    key: 'systemConfiguration',
+    path: 'configuration',
+  },
 } satisfies Record<string, AppModule>
 
 export const helpModules = {

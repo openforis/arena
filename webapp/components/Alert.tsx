@@ -8,7 +8,9 @@ type AlertProps = {
   autoDismiss?: boolean
   autoDismissInterval?: number
   severity?: 'error' | 'info' | 'success' | 'warning'
+  testId?: string
   text: string
+  textParams?: Record<string, unknown>
   title?: string
   onDismiss?: (...args: any[]) => any
 }
@@ -18,7 +20,9 @@ export const Alert = (props: AlertProps) => {
     autoDismiss = false,
     autoDismissInterval = 3000,
     severity = 'info',
+    testId,
     text: textKey,
+    textParams,
     title: titleKey,
     onDismiss,
   } = props
@@ -44,11 +48,11 @@ export const Alert = (props: AlertProps) => {
   if (!show) {
     return null
   }
-  const text = i18n.t(textKey)
+  const text = i18n.t(textKey, { ...textParams, interpolation: { escapeValue: false } })
   const title = titleKey ? i18n.t(titleKey) : null
 
   return (
-    <MuiAlert severity={severity}>
+    <MuiAlert data-testid={testId} severity={severity}>
       {title && <AlertTitle>{title}</AlertTitle>}
       {text}
     </MuiAlert>

@@ -133,6 +133,7 @@ export default {
     recordOfAnotherUserGroup: 'Cannot update record "{{recordKeyValues}}" as it belongs to another user group',
     recordOwnedByAnotherUser: 'Cannot update record "{{recordKeyValues}}" as it is owned by another user',
   },
+  emailServiceNotConfigured: 'The email service is not configured on the server',
   entryDataNotFound: 'Entry data not found: {{entryName}}',
   expression: {
     identifierNotFound: '$t(expression.identifierNotFound)',

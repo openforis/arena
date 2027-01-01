@@ -390,6 +390,7 @@ export default {
     jobMonitor: 'Монитор заданий',
     systemLogs: 'Системные журналы',
     authProviders: 'Провайдеры входа',
+    systemConfiguration: 'Конфигурация',
     authProvider: 'Провайдер входа',
 
     help: 'Помощь',

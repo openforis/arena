@@ -141,6 +141,7 @@ export default {
       'Não é possível atualizar o registro "{{recordKeyValues}}" pois pertence a outro grupo de usuários',
     recordOwnedByAnotherUser: 'Não é possível atualizar o registro "{{recordKeyValues}}" pois pertence a outro usuário',
   },
+  emailServiceNotConfigured: 'O serviço de e-mail não está configurado no servidor',
   entryDataNotFound: 'Dados de entrada não encontrados: {{entryName}}',
   expression: {
     identifierNotFound: '$t(expression.identifierNotFound)',

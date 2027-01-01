@@ -335,6 +335,7 @@ Erneut versuchen?`,
     jobMonitor: 'Auftragsüberwachung',
     systemLogs: 'Systemprotokolle',
     authProviders: 'Anmeldeanbieter',
+    systemConfiguration: 'Konfiguration',
     authProvider: 'Anmeldeanbieter',
 
     help: 'Hilfe',

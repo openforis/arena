@@ -16,5 +16,6 @@ export const Urls = {
   dataExplorer: '/app/data/explorer/',
   validationReport: '/app/data/validationReport/',
   messages: '/app/systemAdmin/messages/',
+  systemConfiguration: '/app/systemAdmin/configuration/',
   map: '/app/data/map/',
 }

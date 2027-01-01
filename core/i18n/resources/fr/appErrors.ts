@@ -146,6 +146,7 @@ export default {
     recordOwnedByAnotherUser:
       'Impossible de mettre à jour l’enregistrement "{{recordKeyValues}}" car il appartient à un autre utilisateur',
   },
+  emailServiceNotConfigured: "Le service d'e-mail n'est pas configuré sur le serveur",
   entryDataNotFound: "Données d'entrée non trouvées : {{entryName}}",
   expression: {
     identifierNotFound: '$t(expression.identifierNotFound)',

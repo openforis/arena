@@ -135,6 +135,7 @@ export default {
       '"{{recordKeyValues}}" бичлэг өөр хэрэглэгчийн бүлэгт харьяалагддаг тул шинэчлэх боломжгүй',
     recordOwnedByAnotherUser: '"{{recordKeyValues}}" бичлэг өөр хэрэглэгчид харьяалагддаг тул шинэчлэх боломжгүй',
   },
+  emailServiceNotConfigured: 'Сервер дээр имэйл үйлчилгээ тохируулагдаагүй байна',
   entryDataNotFound: 'Оролтын өгөгдөл олдсонгүй: {{entryName}}',
   expression: {
     identifierNotFound: 'Танигч олдсонгүй',

@@ -7,6 +7,7 @@ import {
   assertRequiredEnvVars,
   assertResolvedFromAddress,
   assertTransportOptionsEnv,
+  getTransportServer,
 } from './mailerProviderUtils'
 
 const emailService = 'amazonSES'
@@ -40,6 +41,8 @@ export const validateEnv = ({ from }) => {
 }
 
 export const logTransportOptionsType = () => (ProcessUtils.ENV.emailTransportOptions ? 'custom' : 'default')
+
+export const getServer = () => getTransportServer(getTransportOptions())
 
 export const sendEmail = async ({ to = null, bcc = null, from, subject, html, text = null }) => {
   // custom transport options are set by the server administrator

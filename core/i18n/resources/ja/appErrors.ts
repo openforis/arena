@@ -136,6 +136,7 @@ export default {
     recordOfAnotherUserGroup: '記録「{{recordKeyValues}}」は別のユーザーグループに属しているため更新できません',
     recordOwnedByAnotherUser: '記録「{{recordKeyValues}}」は別のユーザーが所有しているため更新できません',
   },
+  emailServiceNotConfigured: 'サーバーでメールサービスが設定されていません',
   entryDataNotFound: '入力データが見つかりません：{{entryName}}',
   expression: {
     identifierNotFound: '$t(expression.identifierNotFound)',

@@ -482,6 +482,13 @@ export const TestId = {
   surveyList: {
     surveyRow: (rowIdx) => `surveys_${rowIdx}`,
   },
+  systemConfiguration: {
+    emailNotConfigured: 'system-configuration-email-not-configured',
+    emailSettings: 'system-configuration-email-settings',
+    testEmailResult: 'system-configuration-test-email-result',
+    testEmailSend: 'system-configuration-test-email-send',
+    testEmailTo: 'system-configuration-test-email-to',
+  },
   table: {
     noItems: 'no-items',
     rows: (module) => `${module}-rows`,
