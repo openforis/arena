@@ -158,7 +158,7 @@ __metadata:
   languageName: node
   linkType: hard
 
-"@aws-sdk/client-s3@npm:^3.1197.0, @aws-sdk/client-s3@npm:^3.1200.0":
+"@aws-sdk/client-s3@npm:^3.1200.0":
   version: 3.1200.0
   resolution: "@aws-sdk/client-s3@npm:3.1200.0"
   dependencies:
@@ -4139,14 +4139,14 @@ __metadata:
   languageName: node
   linkType: hard
 
-"@noble/ciphers@npm:^2.4.0":
+"@noble/ciphers@npm:^2.5.0":
   version: 2.5.0
   resolution: "@noble/ciphers@npm:2.5.0"
   checksum: 10c0/8c35b67c70275ec2ce9fdf74c6c3272d85a1ccd99cb28f2e0298762666864f881aa60c183b1d4fa8a5e8cbf7d63a4daa25cbf6f5ba0d04a666ae42879242265f
   languageName: node
   linkType: hard
 
-"@noble/hashes@npm:^2.4.0":
+"@noble/hashes@npm:^2.4.0, @noble/hashes@npm:^2.5.1":
   version: 2.5.1
   resolution: "@noble/hashes@npm:2.5.1"
   checksum: 10c0/bfaff549b81b7e8f3c16fc8c4fd38d6c98f5e126d4f3c790c1f991a6f112a45185c5fcb625520a5fb318720941aa10ca596f7dead2f2ff13b8bc8e466fa91d5f
@@ -4180,9 +4180,9 @@ __metadata:
   languageName: node
   linkType: hard
 
-"@openforis/arena-core@npm:^3.4.5, @openforis/arena-core@npm:^3.4.6":
-  version: 3.4.6
-  resolution: "@openforis/arena-core@npm:3.4.6"
+"@openforis/arena-core@npm:^3.4.7":
+  version: 3.4.7
+  resolution: "@openforis/arena-core@npm:3.4.7"
   dependencies:
     "@jsep-plugin/regex": "npm:^1.1.0"
     "@turf/bearing": "npm:^7.5.1"
@@ -4190,29 +4190,29 @@ __metadata:
     "@turf/distance": "npm:^7.5.1"
     "@turf/point-to-polygon-distance": "npm:^7.5.1"
     "@types/geojson": "npm:^7946.0.16"
-    bignumber.js: "npm:^11.1.5"
+    bignumber.js: "npm:^11.2.0"
     change-case: "npm:^5.4.4"
     dayjs: "npm:^1.11.23"
     es-toolkit: "npm:^1.54.0"
     jsep: "npm:^1.6.0"
-    n2words: "npm:^6.4.0"
-    proj4: "npm:^2.23.0"
+    n2words: "npm:^6.5.0"
+    proj4: "npm:^2.23.1"
     uuid: "npm:^14.0.3"
-  checksum: 10c0/1a89e468015ccfb66857db62de8016e674287f202413c2d4962c9f5521e11c1a11275997db4ac456eff416c182feac1d82cbe7772f88c1ead2fdb0efdf0ef9ac
+  checksum: 10c0/8cc9d948b3453d3f4ab2493652db0cc34ae4d0b4e5158f1518739be0e490235b8016ecef31c331ee340065b037ef04051e52593612d31f662d177cb09e4efe1a
   languageName: node
   linkType: hard
 
-"@openforis/arena-server@npm:^3.3.3":
-  version: 3.3.3
-  resolution: "@openforis/arena-server@npm:3.3.3"
+"@openforis/arena-server@npm:^3.3.4":
+  version: 3.3.4
+  resolution: "@openforis/arena-server@npm:3.3.4"
   dependencies:
-    "@aws-sdk/client-s3": "npm:^3.1197.0"
+    "@aws-sdk/client-s3": "npm:^3.1200.0"
     "@godaddy/terminus": "npm:^4.12.1"
-    "@openforis/arena-core": "npm:^3.4.5"
+    "@openforis/arena-core": "npm:^3.4.7"
     bcryptjs: "npm:^3.0.3"
     compression: "npm:^1.8.2"
     cookie-parser: "npm:^1.4.7"
-    docx: "npm:^9.19.0"
+    docx: "npm:^9.24.0"
     express: "npm:^5.3.0"
     express-fileupload: "npm:^1.6.0"
     express-rate-limit: "npm:^8.7.6"
@@ -4224,12 +4224,12 @@ __metadata:
     openid-client: "npm:^6.9.1"
     otplib: "npm:^13.6.0"
     passport: "npm:^0.7.0"
-    passport-jwt: "npm:^4.0.1"
+    passport-jwt: "npm:^4.0.2"
     passport-local: "npm:^1.0.0"
-    pdfkit: "npm:^0.21.0"
+    pdfkit: "npm:^0.22.0"
     pg-promise: "npm:^12.9.0"
     socket.io: "npm:^4.8.4"
-  checksum: 10c0/83c1ed4aa1d09ddb843b0e8832c08a42ce647fcb6ef74cbcb5cbced0827bd4a9e723c4185e161a6dbb623937ad538a052001f440ad8500a326d3a79e62c546f1
+  checksum: 10c0/b16070b45b328bcff29089d313022be08d00798cc06e69550a1e1c2c3d0e52af26fb8b9d168b05a7380deac6bdf5720af4aad2c5ab625a176495cf06a5aa8985
   languageName: node
   linkType: hard
 
@@ -7370,7 +7370,7 @@ __metadata:
   languageName: node
   linkType: hard
 
-"bignumber.js@npm:^11.1.5":
+"bignumber.js@npm:^11.2.0":
   version: 11.2.0
   resolution: "bignumber.js@npm:11.2.0"
   checksum: 10c0/f96e60ddb62508182764302c3489824eb976bf3927e257dadff19bbe49aff23665a13953ed683363914555788671343b9f02b80dfc91a3e3bb1b7b601e43f5d3
@@ -9007,7 +9007,7 @@ __metadata:
   languageName: node
   linkType: hard
 
-"docx@npm:^9.19.0":
+"docx@npm:^9.24.0":
   version: 9.24.0
   resolution: "docx@npm:9.24.0"
   dependencies:
@@ -10349,7 +10349,7 @@ __metadata:
   languageName: node
   linkType: hard
 
-"fontkit@npm:^3.0.0":
+"fontkit@npm:^3.1.1":
   version: 3.1.1
   resolution: "fontkit@npm:3.1.1"
   dependencies:
@@ -12871,7 +12871,7 @@ __metadata:
   languageName: node
   linkType: hard
 
-"linebreak@npm:^2.0.0":
+"linebreak@npm:^2.2.0":
   version: 2.2.0
   resolution: "linebreak@npm:2.2.0"
   dependencies:
@@ -13610,7 +13610,7 @@ __metadata:
   languageName: node
   linkType: hard
 
-"n2words@npm:^6.4.0":
+"n2words@npm:^6.5.0":
   version: 6.5.0
   resolution: "n2words@npm:6.5.0"
   bin:
@@ -14078,8 +14078,8 @@ __metadata:
     "@mui/x-date-pickers": "npm:^9.20.0"
     "@mui/x-tree-view": "npm:^9.20.0"
     "@ngageoint/geopackage": "npm:^4.2.10"
-    "@openforis/arena-core": "npm:^3.4.6"
-    "@openforis/arena-server": "npm:^3.3.3"
+    "@openforis/arena-core": "npm:^3.4.7"
+    "@openforis/arena-server": "npm:^3.3.4"
     "@playwright/test": "npm:1.66.1"
     "@pmmmwh/react-refresh-webpack-plugin": "npm:^0.6.3"
     "@react-leaflet/core": "npm:3.0.0"
@@ -14467,7 +14467,7 @@ __metadata:
   languageName: node
   linkType: hard
 
-"passport-jwt@npm:^4.0.1":
+"passport-jwt@npm:^4.0.2":
   version: 4.0.2
   resolution: "passport-jwt@npm:4.0.2"
   dependencies:
@@ -14589,17 +14589,17 @@ __metadata:
   languageName: node
   linkType: hard
 
-"pdfkit@npm:^0.21.0":
-  version: 0.21.0
-  resolution: "pdfkit@npm:0.21.0"
+"pdfkit@npm:^0.22.0":
+  version: 0.22.0
+  resolution: "pdfkit@npm:0.22.0"
   dependencies:
-    "@noble/ciphers": "npm:^2.4.0"
-    "@noble/hashes": "npm:^2.4.0"
-    fflate: "npm:^0.8.3"
-    fontkit: "npm:^3.0.0"
-    linebreak: "npm:^2.0.0"
-    png-js: "npm:^3.0.0"
-  checksum: 10c0/ee1a253b55103eb6492033fd7166f863c2f719934b847bd15b016a0e2158b6ad6572f70d1174988dd890bb500fe47328bd7c5cc310b946714d37de6112986767
+    "@noble/ciphers": "npm:^2.5.0"
+    "@noble/hashes": "npm:^2.5.1"
+    fflate: "npm:^0.8.4"
+    fontkit: "npm:^3.1.1"
+    linebreak: "npm:^2.2.0"
+    png-js: "npm:^3.2.0"
+  checksum: 10c0/d92d482d07956c7577b19c480a049ef9a438239f8286263e708dfce3366c4e6b01d9f17c4061372c7182de42a56c5d50f3eda7c499ed7511812c6a4e9dcaec02
   languageName: node
   linkType: hard
 
@@ -14809,7 +14809,7 @@ __metadata:
   languageName: node
   linkType: hard
 
-"png-js@npm:^3.0.0":
+"png-js@npm:^3.2.0":
   version: 3.2.0
   resolution: "png-js@npm:3.2.0"
   dependencies:
@@ -15130,7 +15130,7 @@ __metadata:
   languageName: node
   linkType: hard
 
-"proj4@npm:^2.1.4, proj4@npm:^2.10.0, proj4@npm:^2.23.0, proj4@npm:^2.4.4, proj4@npm:^2.8.0, proj4@npm:^2.9.0, proj4@npm:^2.9.2":
+"proj4@npm:^2.1.4, proj4@npm:^2.10.0, proj4@npm:^2.23.1, proj4@npm:^2.4.4, proj4@npm:^2.8.0, proj4@npm:^2.9.0, proj4@npm:^2.9.2":
   version: 2.23.1
   resolution: "proj4@npm:2.23.1"
   dependencies:
