@@ -1,9 +1,9 @@
-import * as schedule from 'node-schedule'
-
 import { ServiceRegistry } from '@openforis/arena-core'
 import { runWithClusterLock, ServerServiceType, type UserAccessService } from '@openforis/arena-server'
 
 import * as Log from '@server/log/log'
+
+import { scheduleJob } from './cronScheduler'
 
 const Logger = Log.getLogger('UserSignInsCleanup')
 
@@ -34,5 +34,5 @@ export const init = async () => {
   await deleteOldUserSignIns()
 
   Logger.debug('Schedule job to be executed every day at 01:30')
-  schedule.scheduleJob('30 1 * * *', async () => deleteOldUserSignIns())
+  scheduleJob('30 1 * * *', async () => deleteOldUserSignIns())
 }
