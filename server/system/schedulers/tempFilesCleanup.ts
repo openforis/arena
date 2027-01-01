@@ -1,6 +1,5 @@
 import * as fs from 'node:fs'
 import * as path from 'node:path'
-import * as schedule from 'node-schedule'
 
 import { runWithClusterLock } from '@openforis/arena-server'
 
@@ -10,13 +9,15 @@ import * as Log from '@server/log/log'
 import { fileContentStorageTypes, getFileContentStorageType } from '@server/modules/file/manager/fileManagerCommon'
 import * as TempFileRepositoryS3Bucket from '@server/modules/file/repository/tempFileRepositoryS3Bucket'
 
+import { scheduleJob } from './cronScheduler'
+
 const Logger = Log.getLogger('TempFilesCleanup')
 
 const lockName = 'scheduler-temp-files-cleanup'
 
 const initSchedule = () =>
   // Execute the cron job every day at 2AM
-  schedule.scheduleJob('0 2 * * *', async () => {
+  scheduleJob('0 2 * * *', async () => {
     // Cleanup temp files older than 6 hours
     await cleanupTempFilesWithLock(6)
   })

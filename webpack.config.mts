@@ -2,11 +2,11 @@ import 'dotenv/config'
 
 import ReactRefreshWebpackPlugin from '@pmmmwh/react-refresh-webpack-plugin'
 import CopyPlugin from 'copy-webpack-plugin'
+import CssMinimizerPlugin from 'css-minimizer-webpack-plugin'
 import HtmlWebpackPlugin from 'html-webpack-plugin'
 import MiniCssExtractPlugin from 'mini-css-extract-plugin'
 import fs from 'node:fs'
 import path from 'node:path'
-import OptimizeCSSAssetsPlugin from 'optimize-css-assets-webpack-plugin'
 import TerserPlugin from 'terser-webpack-plugin'
 import type { Compiler, Configuration, Stats, WebpackPluginInstance } from 'webpack'
 import webpack from 'webpack'
@@ -223,7 +223,7 @@ const webPackConfig: Configuration = {
           format: { comments: false },
         },
       }),
-      new OptimizeCSSAssetsPlugin({}),
+      new CssMinimizerPlugin(),
     ],
   },
 }

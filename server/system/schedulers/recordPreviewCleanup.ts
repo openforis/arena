@@ -1,5 +1,3 @@
-import * as schedule from 'node-schedule'
-
 import { runWithClusterLock } from '@openforis/arena-server'
 
 import * as Log from '@server/log/log'
@@ -7,6 +5,8 @@ import * as Log from '@server/log/log'
 const Logger = Log.getLogger('RecordPreviewCleanup')
 
 import * as RecordService from '@server/modules/record/service/recordService'
+
+import { scheduleJob } from './cronScheduler'
 
 const lockName = 'scheduler-record-preview-cleanup'
 
@@ -32,5 +32,5 @@ export const init = async () => {
   await deleteRecordsPreview()
 
   Logger.debug('Schedule job to be executed every day at 00:00')
-  schedule.scheduleJob('0 0 * * *', deleteRecordsPreview)
+  scheduleJob('0 0 * * *', deleteRecordsPreview)
 }

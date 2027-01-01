@@ -1,9 +1,9 @@
-import * as schedule from 'node-schedule'
-
 import { ServiceRegistry } from '@openforis/arena-core'
 import { runWithClusterLock, ServerServiceType } from '@openforis/arena-server'
 
 import * as Log from '@server/log/log'
+
+import { scheduleJob } from './cronScheduler'
 
 const Logger = Log.getLogger('UserTempAuthTokensCleanup')
 
@@ -35,5 +35,5 @@ export const init = async () => {
   await deleteExpiredUserTempAuthTokens()
 
   Logger.debug('Schedule job to be executed every day at 01:00')
-  schedule.scheduleJob('0 1 * * *', async () => deleteExpiredUserTempAuthTokens())
+  scheduleJob('0 1 * * *', async () => deleteExpiredUserTempAuthTokens())
 }
