@@ -18,8 +18,12 @@ import {
   SurveyDocImages,
   SurveyDocPlace,
 } from '@openforis/arena-core'
-import { SurveyDocxGenerator, type SurveyDocxOptions, SurveyPdfGenerator, WebSocketServer } from '@openforis/arena-server'
-import { WebSocketEvents } from '@common/webSocket/webSocketEvents'
+import {
+  SurveyDocxGenerator,
+  type SurveyDocxOptions,
+  SurveyPdfGenerator,
+  WebSocketServer,
+} from '@openforis/arena-server'
 
 import * as ActivityLog from '@common/activityLog/activityLog'
 import { ExportFileNameGenerator } from '@common/dataExport/exportFileNameGenerator'
@@ -31,6 +35,7 @@ import {
   PrintOrientations,
 } from '@common/record/printableExport'
 import * as NodeDefTable from '@common/surveyRdb/nodeDefTable'
+import { WebSocketEvents } from '@common/webSocket/webSocketEvents'
 import { AppInfo } from '@core/app/appInfo'
 import * as DateUtils from '@core/dateUtils'
 import * as i18nFactory from '@core/i18n/i18nFactory'
@@ -735,6 +740,100 @@ export const deleteNode = ({
     },
   })
 
+const collectNodesClearedByDelete = async ({
+  user,
+  survey,
+  record,
+  nodeUuids,
+  timezoneOffset,
+  lang,
+}: {
+  user: ArenaUser
+  survey: ArenaSurvey
+  record: ArenaRecord
+  nodeUuids: ArenaUuid[]
+  timezoneOffset: number
+  lang: string
+}) => {
+  const nodeDefUuidsToClear = new Set<ArenaUuid>()
+  const nodesToRestore: ArenaRecordNode[] = []
+  for (const nodeUuid of nodeUuids) {
+    const defsToClear = await RecordManager.findNodeDefUuidsToClearOnNodeDelete({
+      user,
+      survey,
+      record,
+      nodeUuid,
+      timezoneOffset,
+      lang,
+    })
+    if (defsToClear.length === 0) continue
+    for (const defUuid of defsToClear) {
+      nodeDefUuidsToClear.add(defUuid)
+    }
+    const node = Record.getNodeByUuid(nodeUuid)(record)
+    if (!node) continue
+    for (const candidate of Record.getNodesArray(record)) {
+      if (Node.getUuid(candidate) === nodeUuid || Records.isNodeDescendantOf(candidate, node)(record)) {
+        nodesToRestore.push(candidate)
+      }
+    }
+  }
+  return { nodeDefUuidsToClear, nodesToRestore }
+}
+
+const requestTableDeleteClearConfirmation = async ({
+  socketId,
+  user,
+  surveyId,
+  draft,
+  recordUuid,
+  nodeDefUuid,
+  nodeUuids,
+  timezoneOffset,
+  lang,
+  clearNonApplicableValuesConfirmed,
+}: {
+  socketId: string
+  user: ArenaUser
+  surveyId: number
+  draft: boolean
+  recordUuid: ArenaUuid
+  nodeDefUuid: ArenaUuid
+  nodeUuids: ArenaUuid[]
+  timezoneOffset: number
+  lang: string
+  clearNonApplicableValuesConfirmed: boolean
+}): Promise<boolean> => {
+  if (clearNonApplicableValuesConfirmed || !socketId) return false
+
+  const survey = await SurveyManager.fetchSurveyAndNodeDefsBySurveyId({ surveyId, draft })
+  if (Survey.isKeepNonApplicableValues(Survey.getSurveyInfo(survey))) return false
+
+  const record = await RecordManager.fetchRecordAndNodesByUuid({ surveyId, recordUuid })
+  const { nodeDefUuidsToClear, nodesToRestore } = await collectNodesClearedByDelete({
+    user,
+    survey,
+    record,
+    nodeUuids,
+    timezoneOffset,
+    lang,
+  })
+  if (nodeDefUuidsToClear.size === 0) return false
+
+  WebSocketServer.notifySocket(socketId, WebSocketEvents.nodesUpdateClearNonApplicableValuesConfirm, {
+    recordUuid,
+    socketId,
+    nodeDelete: true,
+    nodeUuid: nodeUuids[0],
+    nodeUuids,
+    nodeDefUuid,
+    nodeDefUuidsToClear: [...nodeDefUuidsToClear],
+    nodesToRestore,
+    nodeUuidsToRemove: [],
+  })
+  return true
+}
+
 export const deleteNodes = async ({
   socketId,
   user,
@@ -753,9 +852,9 @@ export const deleteNodes = async ({
   surveyId: number
   cycle: string
   draft: boolean
-  recordUuid: string
-  nodeDefUuid: string
-  nodeUuids: string[]
+  recordUuid: ArenaUuid
+  nodeDefUuid: ArenaUuid
+  nodeUuids: ArenaUuid[]
   timezoneOffset: number
   lang: string
   clearNonApplicableValuesConfirmed?: boolean
@@ -764,44 +863,21 @@ export const deleteNodes = async ({
 
   await assertTableRowNodeUuidsInRecord({ surveyId, recordUuid, nodeDefUuid, nodeUuids })
 
-  if (!clearNonApplicableValuesConfirmed && socketId) {
-    const survey = await SurveyManager.fetchSurveyAndNodeDefsBySurveyId({ surveyId, draft })
-    if (!Survey.isKeepNonApplicableValues(Survey.getSurveyInfo(survey))) {
-      const record = await RecordManager.fetchRecordAndNodesByUuid({ surveyId, recordUuid })
-      const nodeDefUuidsToClear = new Set<string>()
-      const nodesToRestore: ArenaRecordNode[] = []
-      for (const nodeUuid of nodeUuids) {
-        const defsToClear = await RecordManager.findNodeDefUuidsToClearOnNodeDelete({
-          user,
-          survey,
-          record,
-          nodeUuid,
-          timezoneOffset,
-          lang,
-        })
-        if (defsToClear.length === 0) continue
-        defsToClear.forEach((defUuid) => nodeDefUuidsToClear.add(defUuid))
-        const node = Record.getNodeByUuid(nodeUuid)(record)
-        if (!node) continue
-        Record.getNodesArray(record)
-          .filter((candidate) => Node.getUuid(candidate) === nodeUuid || Records.isNodeDescendantOf(candidate, node)(record))
-          .forEach((candidate) => nodesToRestore.push(candidate))
-      }
-      if (nodeDefUuidsToClear.size > 0) {
-        WebSocketServer.notifySocket(socketId, WebSocketEvents.nodesUpdateClearNonApplicableValuesConfirm, {
-          recordUuid,
-          socketId,
-          nodeDelete: true,
-          nodeUuid: nodeUuids[0],
-          nodeUuids,
-          nodeDefUuid,
-          nodeDefUuidsToClear: [...nodeDefUuidsToClear],
-          nodesToRestore,
-          nodeUuidsToRemove: [],
-        })
-        return { confirmationRequired: true }
-      }
-    }
+  if (
+    await requestTableDeleteClearConfirmation({
+      socketId,
+      user,
+      surveyId,
+      draft,
+      recordUuid,
+      nodeDefUuid,
+      nodeUuids,
+      timezoneOffset,
+      lang,
+      clearNonApplicableValuesConfirmed,
+    })
+  ) {
+    return { confirmationRequired: true }
   }
 
   for (const nodeUuid of nodeUuids) {

@@ -57,7 +57,7 @@ export const fetchRecordsNodeFileExifInfo = async ({ surveyId, node }) => {
   return info
 }
 
-export const deleteRecordTableNodes = async ({
+export const deleteRecordTableNodes = ({
   surveyId,
   recordUuid,
   nodeDefUuid,
@@ -69,26 +69,28 @@ export const deleteRecordTableNodes = async ({
   clearNonApplicableValuesConfirmed = false,
 }: {
   surveyId: number
-  recordUuid: string
-  nodeDefUuid: string
-  nodeUuids: string[]
+  recordUuid: ArenaUuid
+  nodeDefUuid: ArenaUuid
+  nodeUuids: ArenaUuid[]
   cycle: string
   draft: boolean
   timezoneOffset: number
   lang: string
   clearNonApplicableValuesConfirmed?: boolean
 }) =>
-  axios.delete(`/api/survey/${surveyId}/record/${recordUuid}/nodes`, {
-    data: {
-      nodeDefUuid,
-      nodeUuids,
-      cycle,
-      draft,
-      timezoneOffset,
-      lang,
-      ...(clearNonApplicableValuesConfirmed ? { clearNonApplicableValuesConfirmed } : {}),
-    },
-  }).then((response) => response.data)
+  axios
+    .delete(`/api/survey/${surveyId}/record/${recordUuid}/nodes`, {
+      data: {
+        nodeDefUuid,
+        nodeUuids,
+        cycle,
+        draft,
+        timezoneOffset,
+        lang,
+        ...(clearNonApplicableValuesConfirmed ? { clearNonApplicableValuesConfirmed } : {}),
+      },
+    })
+    .then((response) => response.data)
 
 // ==== DATA IMPORT
 export const startCollectRecordsImportJob = async ({

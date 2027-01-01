@@ -230,7 +230,8 @@ Arena Mobileでは：
   tableImportData: 'Import data',
   tableImportDestination: 'Import into {{recordPath}} / {{tableLabel}}',
   tableImportDialogTitle: 'Import data',
-  tableImportTemplateHint: 'The downloaded template contains one example row. Replace it with your data before validating the file.',
+  tableImportTemplateHint:
+    'ダウンロードしたテンプレートには例の行が1行あります。ファイルを検証する前に、その行をデータに置き換えてください。',
   tableImportDryRunAdd: '{{count}} to add',
   tableImportDryRunErrors: '{{count}} errors',
   tableImportDryRunSkip: '{{count}} to skip',

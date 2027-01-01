@@ -613,7 +613,8 @@ const getAncestorCodes = ({ survey, nodeDef, record, parentNode }: InputParserPa
 const parseCodeInput: InputParser = async (params) => {
   const { survey, nodeDef, input, record, parentNode, categoryItemProvider } = params
   const code = scalarToText(typeof input === 'object' ? input?.code : input).trim()
-  const invalidCode = () => createInvalidImportCodeError({ survey, nodeDef, code })
+  const invalidCode = () =>
+    new SystemError('validationErrors:dataImport.invalidCode', { code, attributeName: NodeDef.getName(nodeDef) })
 
   const ancestorCodes = getAncestorCodes(params)
   if (!code || ancestorCodes === null) throw invalidCode()
@@ -646,7 +647,7 @@ const parseTaxonInput: InputParser = async ({ survey, nodeDef, input, taxonProvi
     (await taxonProvider.findTaxonByScientificName?.({ survey, taxonomyUuid, scientificName: text }))
   // an unlisted taxon needs the scientific name typed in the form: not supported here
   if (!taxon || Taxon.isUnlistedTaxon(taxon)) {
-    throw createInvalidImportTaxonError({ value: text, headers: headersOf(nodeDef) })
+    throw new SystemError('validationErrors:dataImport.invalidTaxonCode', { value: text, headers: headersOf(nodeDef) })
   }
   return {
     value: Node.newNodeValueTaxon({ taxonUuid: Taxon.getUuid(taxon) }),

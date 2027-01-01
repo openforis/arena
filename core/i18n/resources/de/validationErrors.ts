@@ -57,16 +57,16 @@ export default {
     invalidHeaders: 'Ungültige Spalten: {{invalidHeaders}}',
     invalidBoolean: 'Ungültiger boolescher Wert in Spalte {{headers}}: {{value}}',
     invalidCode: `Ungültiger Code für Attribut „{{attributeName}}“: {{code}}`,
-    invalidCodeValidCodes: `'{{code}}' is not a valid code for '{{attributeName}}'. Valid codes: {{validCodes}}.`,
-    invalidTemplateExampleCode: `'{{code}}' is the example value from the import template, not a code of '{{attributeName}}'. Replace the example row with your data.`,
-    invalidTemplateExampleCodeValidCodes: `'{{code}}' is the example value from the import template, not a code of '{{attributeName}}'. Replace the example row with your data. Valid codes: {{validCodes}}.`,
+    invalidCodeValidCodes: `'{{code}}' ist kein gültiger Code für '{{attributeName}}'. Gültige Codes: {{validCodes}}.`,
+    invalidTemplateExampleCode: `'{{code}}' ist der Beispielwert aus der Importvorlage, kein Code von '{{attributeName}}'. Ersetzen Sie die Beispielzeile durch Ihre Daten.`,
+    invalidTemplateExampleCodeValidCodes: `'{{code}}' ist der Beispielwert aus der Importvorlage, kein Code von '{{attributeName}}'. Ersetzen Sie die Beispielzeile durch Ihre Daten. Gültige Codes: {{validCodes}}.`,
     invalidCoordinate: 'Ungültige Koordinate in Spalte {{headers}}: {{value}}',
     invalidDate:
       'Ungültiges Datum in Spalte {{headers}}: {{value}}. Datumswerte müssen als JJJJ-MM-TT oder TT/MM/JJJJ formatiert sein, z. B. 2023-01-15 oder 15/01/2023',
     invalidNumber: 'Ungültige Zahl in Spalte {{headers}}: {{value}}',
     invalidTaxonCode: 'Ungültiger Code in Spalte {{headers}}: {{value}}',
     invalidTemplateExampleTaxonCode:
-      "'{{value}}' is the example value from the import template, not a taxon code in column {{headers}}. Replace the example row with your data.",
+      "'{{value}}' ist der Beispielwert aus der Importvorlage, kein Taxon-Code in Spalte {{headers}}. Ersetzen Sie die Beispielzeile durch Ihre Daten.",
     invalidTime:
       'Ungültige Uhrzeit in Spalte {{headers}}: {{value}}. Uhrzeiten müssen als HH:mm oder HH:mm:ss formatiert sein, z. B. 09:45, 16:30 oder 09:45:30',
     missingRequiredHeaders: 'Fehlende erforderliche Spalten: {{missingRequiredHeaders}}',
@@ -79,7 +79,8 @@ export default {
     recordNotEditable:
       'Datensatz mit den Schlüsseln „{{keyValues}}“ kann nicht aktualisiert werden: Sie dürfen ihn nicht bearbeiten',
     recordNotFound: 'Datensatz mit den Schlüsseln „{{keyValues}}“ nicht gefunden',
-    tableImportDuplicateKey: 'Duplicate key {{keyValues}}: this key is already used on row {{duplicateRow}}.',
+    tableImportDuplicateKey:
+      'Doppelter Schlüssel {{keyValues}}: dieser Schlüssel wird bereits in Zeile {{duplicateRow}} verwendet.',
     tableImportDestinationMismatch: 'The import destination does not match the open table',
   },
   expressions: {

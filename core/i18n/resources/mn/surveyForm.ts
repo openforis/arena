@@ -235,7 +235,8 @@ Arena Mobile дээр:
   tableImportData: 'Import data',
   tableImportDestination: 'Import into {{recordPath}} / {{tableLabel}}',
   tableImportDialogTitle: 'Import data',
-  tableImportTemplateHint: 'The downloaded template contains one example row. Replace it with your data before validating the file.',
+  tableImportTemplateHint:
+    'Татаж авсан загвар нэг жишээ мөртэй. Файлыг шалгахын өмнө тэр мөрийг өөрийн өгөгдлөөр солино уу.',
   tableImportDryRunAdd: '{{count}} to add',
   tableImportDryRunErrors: '{{count}} errors',
   tableImportDryRunSkip: '{{count}} to skip',

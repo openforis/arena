@@ -246,7 +246,8 @@ export default {
   tableImportData: 'Import data',
   tableImportDestination: 'Import into {{recordPath}} / {{tableLabel}}',
   tableImportDialogTitle: 'Import data',
-  tableImportTemplateHint: 'The downloaded template contains one example row. Replace it with your data before validating the file.',
+  tableImportTemplateHint:
+    'Скачанный шаблон содержит одну строку примера. Замените её своими данными перед проверкой файла.',
   tableImportDryRunAdd: '{{count}} to add',
   tableImportDryRunErrors: '{{count}} errors',
   tableImportDryRunSkip: '{{count}} to skip',

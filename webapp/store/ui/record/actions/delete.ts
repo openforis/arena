@@ -1,30 +1,29 @@
 import axios from 'axios'
 
+import type { ArenaAnyNodeDef, ArenaUuid } from '@openforis/arena-core'
 import { Dates, Records } from '@openforis/arena-core'
-
-import type { ArenaAnyNodeDef } from '@openforis/arena-core'
 
 import { WebSocketEvents } from '@common/webSocket/webSocketEvents'
 import * as Node from '@core/record/node'
 import * as Record from '@core/record/record'
 import * as NodeDef from '@core/survey/nodeDef'
 import * as AppWebSocket from '@webapp/app/appWebSocket'
+import * as API from '@webapp/service/api'
 import { AppSavingActions } from '@webapp/store/app'
 import { SurveyState } from '@webapp/store/survey'
 import { I18nState } from '@webapp/store/system'
-import * as API from '@webapp/service/api'
 import { DialogConfirmActions, LoaderActions, NotificationActions } from '@webapp/store/ui'
 import * as RecordState from '../state'
 
 import * as ActionTypes from './actionTypes'
+import { checkInRecord } from './checkIn'
 import { checkAndConfirmUpdateNode } from './common'
 import { enqueueNodeRequest } from './nodeRequestsQueue'
-import { checkInRecord } from './checkIn'
 import { flushNodeUpdate } from './update'
 
-const waitForRecordNodesUpdateCompleted = (recordUuid: string) =>
+const waitForRecordNodesUpdateCompleted = (recordUuid: ArenaUuid) =>
   new Promise<void>((resolve) => {
-    const onCompleted = (content?: { recordUuid?: string }) => {
+    const onCompleted = (content?: { recordUuid?: ArenaUuid }) => {
       if (content?.recordUuid === recordUuid) {
         AppWebSocket.off(WebSocketEvents.nodesUpdateCompleted, onCompleted)
         resolve()
@@ -63,7 +62,7 @@ const selectedNodesNeedEnumeratedConfirm = ({
 }: {
   getState: () => unknown
   nodeDef: ArenaAnyNodeDef
-  nodeUuids: string[]
+  nodeUuids: ArenaUuid[]
 }) => {
   const survey = SurveyState.getSurvey(getState())
   const record = RecordState.getRecord(getState())
@@ -82,7 +81,7 @@ const sendTableNodesDelete = async ({
 }: {
   getState: () => unknown
   nodeDef: ArenaAnyNodeDef
-  nodeUuids: string[]
+  nodeUuids: ArenaUuid[]
   clearNonApplicableValuesConfirmed?: boolean
 }) => {
   const state = getState()
@@ -112,12 +111,11 @@ const sendTableNodesDelete = async ({
 
 /** Deletes the selected table rows with one batch request. */
 export const removeTableNodes =
-  (nodeDef: ArenaAnyNodeDef, nodeUuids: string[], clearNonApplicableValuesConfirmed = false) =>
+  (nodeDef: ArenaAnyNodeDef, nodeUuids: ArenaUuid[], clearNonApplicableValuesConfirmed = false) =>
   async (dispatch, getState) => {
     if (nodeUuids.length === 0) return { confirmationRequired: false }
 
-    const runDelete = () =>
-      sendTableNodesDelete({ getState, nodeDef, nodeUuids, clearNonApplicableValuesConfirmed })
+    const runDelete = () => sendTableNodesDelete({ getState, nodeDef, nodeUuids, clearNonApplicableValuesConfirmed })
 
     if (!clearNonApplicableValuesConfirmed && selectedNodesNeedEnumeratedConfirm({ getState, nodeDef, nodeUuids })) {
       return new Promise<{ confirmationRequired: boolean }>((resolve, reject) => {
@@ -141,10 +139,9 @@ export const removeTableNodes =
   }
 
 export const deleteTableNodesClearNonApplicableValuesConfirmed =
-  ({ nodeDef, nodeUuids }: { nodeDef: ArenaAnyNodeDef; nodeUuids: string[] }) =>
+  ({ nodeDef, nodeUuids }: { nodeDef: ArenaAnyNodeDef; nodeUuids: ArenaUuid[] }) =>
   async (dispatch, getState) => {
     const result = await removeTableNodes(nodeDef, nodeUuids, true)(dispatch, getState)
-    if (result?.confirmationRequired) return result
     const record = RecordState.getRecord(getState())
     await dispatch(
       checkInRecord({

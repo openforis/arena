@@ -57,16 +57,16 @@ export default {
     invalidHeaders: 'Nevažeće kolone: {{invalidHeaders}}',
     invalidBoolean: 'Nevažeća logička vrijednost u koloni {{headers}}: {{value}}',
     invalidCode: `Nevažeća šifra za atribut '{{attributeName}}': {{code}}`,
-    invalidCodeValidCodes: `'{{code}}' is not a valid code for '{{attributeName}}'. Valid codes: {{validCodes}}.`,
-    invalidTemplateExampleCode: `'{{code}}' is the example value from the import template, not a code of '{{attributeName}}'. Replace the example row with your data.`,
-    invalidTemplateExampleCodeValidCodes: `'{{code}}' is the example value from the import template, not a code of '{{attributeName}}'. Replace the example row with your data. Valid codes: {{validCodes}}.`,
+    invalidCodeValidCodes: `'{{code}}' nije važeća šifra za '{{attributeName}}'. Važeće šifre: {{validCodes}}.`,
+    invalidTemplateExampleCode: `'{{code}}' je primjer vrijednosti iz predloška za uvoz, a ne šifra atributa '{{attributeName}}'. Zamijenite red primjera svojim podacima.`,
+    invalidTemplateExampleCodeValidCodes: `'{{code}}' je primjer vrijednosti iz predloška za uvoz, a ne šifra atributa '{{attributeName}}'. Zamijenite red primjera svojim podacima. Važeće šifre: {{validCodes}}.`,
     invalidCoordinate: 'Nevažeća koordinata u koloni {{headers}}: {{value}}',
     invalidDate:
       'Nevažeći datum u koloni {{headers}}: {{value}}. Datumi treba da budu u formatu YYYY-MM-DD ili DD/MM/YYYY. Npr. 2023-01-15 ili 15/01/2023',
     invalidNumber: 'Nevažeći broj u koloni {{headers}}: {{value}}',
     invalidTaxonCode: 'Nevažeća šifra u koloni {{headers}}: {{value}}',
     invalidTemplateExampleTaxonCode:
-      "'{{value}}' is the example value from the import template, not a taxon code in column {{headers}}. Replace the example row with your data.",
+      "'{{value}}' je primjer vrijednosti iz predloška za uvoz, a ne šifra taksona u koloni {{headers}}. Zamijenite red primjera svojim podacima.",
     invalidTime:
       'Nevažeće vrijeme u koloni {{headers}}: {{value}}. Vrijeme treba da bude u formatu HH:mm ili HH:mm:ss. Npr. 09:45, 16:30 ili 09:45:30',
     missingRequiredHeaders: 'Nedostaju obavezne kolone: {{missingRequiredHeaders}}',
@@ -78,7 +78,7 @@ export default {
     recordKeyMissingOrInvalid: 'Nedostaje ili nije važeća vrijednost ključnog atributa "{{keyName}}"',
     recordNotEditable: 'Zapis sa ključevima "{{keyValues}}" nije moguće ažurirati: nemate dozvolu da ga uređujete',
     recordNotFound: 'Zapis sa ključevima "{{keyValues}}" nije pronađen',
-    tableImportDuplicateKey: 'Duplicate key {{keyValues}}: this key is already used on row {{duplicateRow}}.',
+    tableImportDuplicateKey: 'Duplikat ključa {{keyValues}}: ovaj ključ se već koristi u redu {{duplicateRow}}.',
     tableImportDestinationMismatch: 'The import destination does not match the open table',
   },
   expressions: {

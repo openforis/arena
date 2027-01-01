@@ -180,6 +180,16 @@ describe('nodeValueParser: parseNodeValueInput (the assistant layer)', () => {
     await expect(parse('cluster_species', 'Quercus robur')).rejects.toMatchObject({
       key: 'validationErrors:dataImport.invalidTaxonCode',
     })
+    await expect(parse('cluster_species', 'TAXON_CODE')).rejects.toMatchObject({
+      key: 'validationErrors:dataImport.invalidTaxonCode',
+    })
+  })
+
+  test('an assistant code edit does not use the import-template message', async () => {
+    await expect(parse('region', 'CATEGORY_CODE')).rejects.toMatchObject({
+      key: 'validationErrors:dataImport.invalidCode',
+      params: { attributeName: 'region', code: 'CATEGORY_CODE' },
+    })
   })
 
   test('unlisted taxa are refused, whatever the way they are found (UNL, UNK, provider)', async () => {

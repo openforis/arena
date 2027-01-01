@@ -237,7 +237,8 @@ No Arena Mobile:
   tableImportData: 'Import data',
   tableImportDestination: 'Import into {{recordPath}} / {{tableLabel}}',
   tableImportDialogTitle: 'Import data',
-  tableImportTemplateHint: 'The downloaded template contains one example row. Replace it with your data before validating the file.',
+  tableImportTemplateHint:
+    'O modelo descarregado contém uma linha de exemplo. Substitua-a pelos seus dados antes de validar o ficheiro.',
   tableImportDryRunAdd: '{{count}} to add',
   tableImportDryRunErrors: '{{count}} errors',
   tableImportDryRunSkip: '{{count}} to skip',

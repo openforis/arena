@@ -110,6 +110,10 @@ describe('nodeValueParser: parseNodeValueProps (the import layer)', () => {
     await expect(parse('cluster_species', { code: 'NOPE' })).rejects.toMatchObject({
       key: 'validationErrors:dataImport.invalidTaxonCode',
     })
+    await expect(parse('cluster_species', { code: 'TAXON_CODE' })).rejects.toMatchObject({
+      key: 'validationErrors:dataImport.invalidTemplateExampleTaxonCode',
+      params: { headers: ['cluster_species'], value: 'TAXON_CODE' },
+    })
   })
 
   test('text is converted to a string', async () => {

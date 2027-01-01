@@ -1,7 +1,7 @@
 import log4js from 'log4js'
 import path from 'node:path'
 
-import type { NodeDefType as ArenaNodeDefType } from '@openforis/arena-core'
+import type { ArenaSurvey, ArenaUser, ArenaUuid, NodeDefType as ArenaNodeDefType } from '@openforis/arena-core'
 
 import * as Category from '@core/survey/category'
 import { ExtraPropDef } from '@core/survey/extraPropDef'
@@ -133,10 +133,65 @@ const createSamplingPointDataBuilder = () =>
       )
     )
 
+const createPlotBuilder = ({
+  withExpressions,
+  plotRenderAsTable,
+  plotTableWithoutTree,
+  enumeratePlot,
+  treeMinCount,
+}: {
+  withExpressions: boolean
+  plotRenderAsTable: boolean
+  plotTableWithoutTree: boolean
+  enumeratePlot: boolean
+  treeMinCount?: number
+}) => {
+  let treeBuilder = SB.entity(tree.name, ...createAttributeBuilders(tree.children, withExpressions))
+    .label(tree.label)
+    .multiple()
+    .renderAsTable()
+    .layoutSize({ w: 3, h: 6 })
+  if (treeMinCount) treeBuilder = treeBuilder.minCount(treeMinCount)
+  const plotChildBuilders = [
+    ...createAttributeBuilders(plot.children, withExpressions),
+    ...(plotRenderAsTable && plotTableWithoutTree ? [] : [treeBuilder]),
+  ]
+  let plotBuilder = SB.entity(plot.name, ...plotChildBuilders)
+    .label(plot.label)
+    .multiple()
+  if (plotRenderAsTable) {
+    plotBuilder = plotBuilder.renderAsTable()
+    if (enumeratePlot) plotBuilder = plotBuilder.prop(NodeDef.propKeys.enumerate, true)
+    return plotBuilder
+  }
+  plotBuilder = plotBuilder.displayInOwnPage()
+  if (withExpressions) plotBuilder.applyIf(nodeDefExpressions.relevantIf.plot)
+  return plotBuilder
+}
+
+const createClusterImageBuilders = ({
+  withClusterImage,
+  clusterImagePreviewShown,
+  clusterImageMultiple,
+}: {
+  withClusterImage: boolean
+  clusterImagePreviewShown: boolean
+  clusterImageMultiple: boolean
+}) => {
+  if (!withClusterImage) return []
+  return [
+    createAttributeBuilder(clusterImage, false)
+      .prop(NodeDef.propKeys.fileType, NodeDef.fileTypeValues.image)
+      .prop(NodeDef.propKeys.screenCaptureInMapAllowed, true)
+      .prop(NodeDef.propKeys.imagePreviewShown, clusterImagePreviewShown)
+      .prop(NodeDef.propKeys.multiple, clusterImageMultiple)
+      .layoutSize({ w: 1, h: clusterImagePreviewShown ? 4 : 1 }),
+  ]
+}
+
 /**
  * Inserts the sample survey (cluster -> plot -> tree, with a category and a taxonomy) directly in the DB,
  * owned by the specified user and set as its current survey, optionally with some records.
- * @returns {Promise<number>} - The id of the survey inserted.
  */
 export const insertSampleSurvey = async (options: SampleSurveyOptions): Promise<number> => {
   const {
@@ -159,43 +214,17 @@ export const insertSampleSurvey = async (options: SampleSurveyOptions): Promise<
   } = options
 
   const user = await UserManager.fetchUserByEmail(userEmail)
-
-  let treeBuilder = SB.entity(tree.name, ...createAttributeBuilders(tree.children, withExpressions))
-    .label(tree.label)
-    .multiple()
-    .renderAsTable()
-    .layoutSize({ w: 3, h: 6 })
-  if (treeMinCount) treeBuilder = treeBuilder.minCount(treeMinCount)
-  const plotChildBuilders = [
-    ...createAttributeBuilders(plot.children, withExpressions),
-    ...(plotRenderAsTable && plotTableWithoutTree ? [] : [treeBuilder]),
-  ]
-  let plotBuilder = SB.entity(plot.name, ...plotChildBuilders)
-    .label(plot.label)
-    .multiple()
-  if (plotRenderAsTable) {
-    plotBuilder = plotBuilder.renderAsTable()
-    if (enumeratePlot) plotBuilder = plotBuilder.prop(NodeDef.propKeys.enumerate, true)
-  } else {
-    plotBuilder = plotBuilder.displayInOwnPage()
-    if (withExpressions) plotBuilder.applyIf(nodeDefExpressions.relevantIf.plot)
-  }
-
-  const clusterImageBuilders = withClusterImage
-    ? [
-        createAttributeBuilder(clusterImage, false)
-          .prop(NodeDef.propKeys.fileType, NodeDef.fileTypeValues.image)
-          .prop(NodeDef.propKeys.screenCaptureInMapAllowed, true)
-          .prop(NodeDef.propKeys.imagePreviewShown, clusterImagePreviewShown)
-          .prop(NodeDef.propKeys.multiple, clusterImageMultiple)
-          .layoutSize({ w: 1, h: clusterImagePreviewShown ? 4 : 1 }),
-      ]
-    : []
-
+  const plotBuilder = createPlotBuilder({
+    withExpressions,
+    plotRenderAsTable,
+    plotTableWithoutTree,
+    enumeratePlot,
+    treeMinCount,
+  })
   const clusterBuilder = SB.entity(
     cluster.name,
     ...createAttributeBuilders(cluster.children, withExpressions),
-    ...clusterImageBuilders,
+    ...createClusterImageBuilders({ withClusterImage, clusterImagePreviewShown, clusterImageMultiple }),
     plotBuilder
   )
     .label(cluster.label)
@@ -225,52 +254,88 @@ export const insertSampleSurvey = async (options: SampleSurveyOptions): Promise<
   const survey = await withConsoleLogSilenced(() => surveyBuilder.buildAndStore(publish))
 
   if (records.length > 0) {
-    const { items } = categoryBuilder.build()
-    const { taxa } = taxonomyBuilder.build()
-    const itemUuidByCode = Object.fromEntries(
-      flattenCategoryItems().map(({ code }) => [code, items.find((item: any) => item.props.code === code).uuid])
-    )
-    const taxonUuidByCode = Object.fromEntries(taxa.map((taxon: any) => [taxon.props.code, taxon.uuid]))
-
-    // empty values are stored as null
-    const value = (v: string) => (v === '' ? null : v)
-    const codeValue = (code: string) => (code ? { itemUuid: itemUuidByCode[code] } : null)
-    const taxonValue = (code: string) => (code ? { taxonUuid: taxonUuidByCode[code] } : null)
-
-    for (const record of records) {
-      /* NOSONAR */ await RB.record(
-        user,
-        survey,
-        RB.entity(
-          cluster.name,
-          RB.attribute('cluster_id', value(record.cluster_id)),
-          RB.attribute('cluster_decimal', value(record.cluster_decimal)),
-          RB.attribute('cluster_date', value(record.cluster_date)),
-          RB.attribute('cluster_time', value(record.cluster_time)),
-          RB.attribute('cluster_boolean', value(record.cluster_boolean)),
-          RB.attribute('cluster_coordinate', record.cluster_coordinate),
-          RB.attribute('cluster_country', codeValue(record.cluster_country)),
-          RB.attribute('cluster_region', codeValue(record.cluster_region)),
-          RB.attribute('cluster_province', codeValue(record.cluster_province)),
-          RB.entity(
-            plot.name,
-            RB.attribute('plot_id', value(record.plot_id)),
-            RB.attribute('plot_text', value(record.plot_text)),
-            ...(plotRenderAsTable && plotTableWithoutTree
-              ? []
-              : record.trees.map((treeItem) =>
-                  RB.entity(
-                    tree.name,
-                    RB.attribute('tree_id', value(treeItem.tree_id)),
-                    RB.attribute('tree_dec_1', value(treeItem.tree_dec_1)),
-                    RB.attribute('tree_dec_2', value(treeItem.tree_dec_2)),
-                    RB.attribute('tree_species', taxonValue(treeItem.tree_species))
-                  )
-                ))
-          )
-        )
-      ).buildAndStore()
-    }
+    await insertSampleRecords({
+      user,
+      survey,
+      records,
+      categoryBuilder,
+      taxonomyBuilder,
+      plotRenderAsTable,
+      plotTableWithoutTree,
+    })
   }
   return Number(Survey.getId(survey))
+}
+
+const insertSampleRecords = async ({
+  user,
+  survey,
+  records,
+  categoryBuilder,
+  taxonomyBuilder,
+  plotRenderAsTable,
+  plotTableWithoutTree,
+}: {
+  user: ArenaUser | null
+  survey: ArenaSurvey
+  records: SampleRecord[]
+  categoryBuilder: ReturnType<typeof SB.category>
+  taxonomyBuilder: ReturnType<typeof SB.taxonomy>
+  plotRenderAsTable: boolean
+  plotTableWithoutTree: boolean
+}) => {
+  const { items } = categoryBuilder.build()
+  const { taxa } = taxonomyBuilder.build()
+  const itemUuidByCode = Object.fromEntries(
+    flattenCategoryItems().map(({ code }) => {
+      const item = items.find(
+        (candidate: { props: { code: string }; uuid: ArenaUuid }) => candidate.props.code === code
+      )
+      if (!item) throw new Error(`Sample category item ${code} was not built`)
+      return [code, item.uuid]
+    })
+  )
+  const taxonUuidByCode = Object.fromEntries(
+    taxa.map((taxon: { props: { code: string }; uuid: ArenaUuid }) => [taxon.props.code, taxon.uuid])
+  )
+
+  // empty values are stored as null
+  const value = (v: string) => (v === '' ? null : v)
+  const codeValue = (code: string) => (code ? { itemUuid: itemUuidByCode[code] } : null)
+  const taxonValue = (code: string) => (code ? { taxonUuid: taxonUuidByCode[code] } : null)
+
+  for (const record of records) {
+    /* NOSONAR */ await RB.record(
+      user,
+      survey,
+      RB.entity(
+        cluster.name,
+        RB.attribute('cluster_id', value(record.cluster_id)),
+        RB.attribute('cluster_decimal', value(record.cluster_decimal)),
+        RB.attribute('cluster_date', value(record.cluster_date)),
+        RB.attribute('cluster_time', value(record.cluster_time)),
+        RB.attribute('cluster_boolean', value(record.cluster_boolean)),
+        RB.attribute('cluster_coordinate', record.cluster_coordinate),
+        RB.attribute('cluster_country', codeValue(record.cluster_country)),
+        RB.attribute('cluster_region', codeValue(record.cluster_region)),
+        RB.attribute('cluster_province', codeValue(record.cluster_province)),
+        RB.entity(
+          plot.name,
+          RB.attribute('plot_id', value(record.plot_id)),
+          RB.attribute('plot_text', value(record.plot_text)),
+          ...(plotRenderAsTable && plotTableWithoutTree
+            ? []
+            : record.trees.map((treeItem) =>
+                RB.entity(
+                  tree.name,
+                  RB.attribute('tree_id', value(treeItem.tree_id)),
+                  RB.attribute('tree_dec_1', value(treeItem.tree_dec_1)),
+                  RB.attribute('tree_dec_2', value(treeItem.tree_dec_2)),
+                  RB.attribute('tree_species', taxonValue(treeItem.tree_species))
+                )
+              ))
+        )
+      )
+    ).buildAndStore()
+  }
 }

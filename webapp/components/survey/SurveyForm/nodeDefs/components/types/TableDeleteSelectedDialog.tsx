@@ -1,8 +1,7 @@
 import { useCallback, useState } from 'react'
 
-import type { ArenaAnyNodeDef } from '@openforis/arena-core'
+import type { ArenaAnyNodeDef, ArenaUuid } from '@openforis/arena-core'
 
-import * as NodeDef from '@core/survey/nodeDef'
 import * as Record from '@core/record/record'
 import { Button } from '@webapp/components'
 import { ButtonCancel } from '@webapp/components/buttons'
@@ -16,10 +15,10 @@ import { TestId } from '@webapp/utils/testId'
 
 type TableDeleteSelectedDialogProps = {
   nodeDef: ArenaAnyNodeDef
-  nodeUuids: string[]
+  nodeUuids: ArenaUuid[]
   onClose: () => void
   onDeleted: () => void
-  recordUuid: string
+  recordUuid: ArenaUuid
 }
 
 const TableDeleteSelectedDialog = (props: TableDeleteSelectedDialogProps) => {
