@@ -89,7 +89,7 @@ SENDGRID_API_KEY= # get it from https://sendgrid.com/
 # EMAIL_AMAZON_SES_PORT=465
 # Optional: custom email transport options could be specified.
 # EMAIL_TRANSPORT_OPTIONS=
-# e.g. (for MS office365 service) EMAIL_TRANSPORT_OPTIONS={"host":"smtp.office365.com","port":"587","auth":{"user":"testuser@mydomain.org","pass":"yoursecretpassword"},"secure":true,"tls":{"ciphers":"SSLv3"}}
+# e.g. (for MS office365 service) EMAIL_TRANSPORT_OPTIONS={"host":"smtp.office365.com","port":"587","auth":{"user":"testuser@mydomain.org","pass":"yoursecretpassword"},"secure":false,"requireTLS":true}
 
 # Analysis
 ANALYSIS_OUTPUT_DIR=/home/your_user/openforis/arena/analysis
