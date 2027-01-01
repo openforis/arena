@@ -68,6 +68,10 @@ describe('System configuration: test email', () => {
     expect(getEmailErrorText(error)).toBe('Forbidden - The from address does not match a verified Sender Identity')
   })
 
+  test.each([undefined, {}, new Error('')])('error without a message: %p', (error) => {
+    expect(getEmailErrorText(error)).toBe('unknown error')
+  })
+
   test('email texts have no unresolved placeholders', async () => {
     const i18n = await i18nFactory.createI18nAsync()
     const params = { serverUrl, userName: 'Jane Smith' }

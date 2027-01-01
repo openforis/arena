@@ -7,5 +7,5 @@ export const getEmailErrorText = (error: unknown): string => {
   const { message, response } = (error ?? {}) as Partial<EmailServiceError>
   const errors = response?.body?.errors
   const details = Array.isArray(errors) ? errors.map((item) => item.message).filter(Boolean) : []
-  return [message || String(error), ...details].join(' - ')
+  return [message || 'unknown error', ...details].join(' - ')
 }
