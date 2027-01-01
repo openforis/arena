@@ -35,6 +35,15 @@ export default {
     title: 'File storage',
     location: 'Location',
     s3Region: 'S3 region',
+    test: {
+      failed: {
+        delete: 'Test file written and read, but not deleted: {{error}}',
+        read: 'Test file written, but not read: {{error}}',
+        write: 'Test file not written: {{error}}',
+      },
+      passed: 'The test file was written, read and deleted.',
+      run: 'Test file storage',
+    },
     type: 'Files stored in',
     uploadLimit: 'Maximum upload size',
   },

@@ -35,6 +35,15 @@ export default {
     title: 'Stockage des fichiers',
     location: 'Emplacement',
     s3Region: 'Région S3',
+    test: {
+      failed: {
+        delete: 'Fichier de test écrit et lu, mais non supprimé : {{error}}',
+        read: 'Fichier de test écrit, mais non lu : {{error}}',
+        write: 'Fichier de test non écrit : {{error}}',
+      },
+      passed: 'Le fichier de test a été écrit, lu et supprimé.',
+      run: 'Tester le stockage des fichiers',
+    },
     type: 'Fichiers stockés dans',
     uploadLimit: "Taille maximale d'envoi",
   },

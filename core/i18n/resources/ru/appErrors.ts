@@ -143,6 +143,7 @@ export default {
     identifierNotFound: 'Идентификатор не найден',
     undefinedFunction: 'Неопределенная функция',
   },
+  fileStorageTestNotAvailable: 'Файлы хранятся в базе данных: другого хранилища файлов для проверки нет',
   forbidden: 'У вас нет прав на это действие.',
   functionHasTooFewArguments: 'Функция {{fnName}} требует как минимум {{minArity}} (получено {{numArgs}})',
   functionHasTooManyArguments: 'Функция {{fnName}} принимает не более {{maxArity}} (получено {{numArgs}})',

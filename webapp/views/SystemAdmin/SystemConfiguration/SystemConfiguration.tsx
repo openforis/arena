@@ -10,6 +10,7 @@ import { DashboardSection } from '@webapp/views/Dashboard/components/DashboardSe
 import { useReloadableData } from '../useReloadableData'
 
 import { EmailServiceSection } from './EmailServiceSection'
+import { FileStorageTest } from './FileStorageTest'
 import { SettingsList } from './SettingsList'
 import { getSectionSettings, settingsSectionKeys } from './systemSettings'
 
@@ -41,6 +42,7 @@ export const SystemConfiguration = () => {
               settings={getSectionSettings(sectionKey, configuration)}
               testId={TestId.systemConfiguration.settings(sectionKey)}
             />
+            {sectionKey === 'fileStorage' && configuration.fileStorage.type !== 'db' && <FileStorageTest />}
           </DashboardSection>
         ))}
       </div>

@@ -13,6 +13,7 @@ import * as SystemConfigurationRepository from '../repository/systemConfiguratio
 
 import { getServerSettings } from './serverSettings'
 import { getEmailErrorText } from './testEmailError'
+import { withTimeout } from './withTimeout'
 
 const logger = Log.getLogger('SystemConfigurationService')
 
@@ -31,21 +32,6 @@ export const fetchConfiguration = async (): Promise<SystemConfiguration> => ({
     databaseInfo: await SystemConfigurationRepository.fetchDatabaseInfo(),
   }),
 })
-
-const withTimeout = async <T>(promise: Promise<T>, timeoutMs: number): Promise<T> => {
-  let timeoutId: NodeJS.Timeout | undefined
-  const timeout = new Promise<never>((_resolve, reject) => {
-    timeoutId = setTimeout(
-      () => reject(new Error(`no answer from the email service in ${timeoutMs / 1000} seconds`)),
-      timeoutMs
-    )
-  })
-  try {
-    return await Promise.race([promise, timeout])
-  } finally {
-    clearTimeout(timeoutId)
-  }
-}
 
 type TestEmailDeps = {
   getServiceInfo: typeof Mailer.getServiceInfo
@@ -76,7 +62,8 @@ export const sendTestEmail = async (
   try {
     const { rejected } = await withTimeout(
       sendEmail({ to, msgKey: 'emails:test', msgParams: { serverUrl, userName: User.getName(user) } }),
-      timeoutMs
+      timeoutMs,
+      `no answer from the email service in ${timeoutMs / 1000} seconds`
     )
     return rejected?.length ? { ok: false, error: `recipient rejected: ${to}` } : { ok: true }
   } catch (error) {

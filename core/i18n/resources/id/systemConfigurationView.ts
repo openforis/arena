@@ -35,6 +35,15 @@ export default {
     title: 'Penyimpanan file',
     location: 'Lokasi',
     s3Region: 'Wilayah S3',
+    test: {
+      failed: {
+        delete: 'File uji ditulis dan dibaca, tetapi tidak dapat dihapus: {{error}}',
+        read: 'File uji ditulis, tetapi tidak dapat dibaca: {{error}}',
+        write: 'File uji tidak dapat ditulis: {{error}}',
+      },
+      passed: 'File uji berhasil ditulis, dibaca, dan dihapus.',
+      run: 'Uji penyimpanan file',
+    },
     type: 'File disimpan di',
     uploadLimit: 'Ukuran unggahan maksimum',
   },

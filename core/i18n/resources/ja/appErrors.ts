@@ -142,6 +142,8 @@ export default {
     identifierNotFound: '$t(expression.identifierNotFound)',
     undefinedFunction: '$t(expression.undefinedFunction)',
   },
+  fileStorageTestNotAvailable:
+    'ファイルはデータベースに保存されています。テストできるファイルストレージは他にありません',
   forbidden: 'この操作を行う権限がありません。',
   functionHasTooFewArguments:
     '関数{{fnName}}には少なくとも{{minArity}}個の引数が必要です（{{numArgs}}個指定されました）',

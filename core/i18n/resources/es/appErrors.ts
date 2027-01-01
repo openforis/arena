@@ -152,6 +152,8 @@ export default {
     identifierNotFound: 'Identificador no encontrado',
     undefinedFunction: 'Función indefinida',
   },
+  fileStorageTestNotAvailable:
+    'Los archivos se guardan en la base de datos: no hay otro almacenamiento de archivos que probar',
   forbidden: 'No tiene permiso para hacer esto.',
   functionHasTooFewArguments: 'La función {{fnName}} requiere al menos {{minArity}} (obtenido {{numArgs}})',
   functionHasTooManyArguments: 'La función {{fnName}} solo acepta un máximo de {{maxArity}} (obtenido {{numArgs}})',

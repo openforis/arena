@@ -147,6 +147,8 @@ export default {
     identifierNotFound: '$t(expression.identifierNotFound)',
     undefinedFunction: '$t(expression.undefinedFunction)',
   },
+  fileStorageTestNotAvailable:
+    'Os arquivos são armazenados no banco de dados: não há outro armazenamento de arquivos para testar',
   forbidden: 'Você não tem permissão para fazer isto.',
   functionHasTooFewArguments: 'A função {{fnName}} requer no mínimo {{minArity}} (recebido {{numArgs}})',
   functionHasTooManyArguments: 'A função {{fnName}} aceita no máximo {{maxArity}} (recebido {{numArgs}})',

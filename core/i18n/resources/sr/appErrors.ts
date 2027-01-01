@@ -143,6 +143,7 @@ export default {
     identifierNotFound: '$t(expression.identifierNotFound)',
     undefinedFunction: '$t(expression.undefinedFunction)',
   },
+  fileStorageTestNotAvailable: 'Fajlovi se čuvaju u bazi podataka: nema drugog skladišta fajlova za testiranje',
   forbidden: 'Nije vam dozvoljeno da ovo uradite.',
   functionHasTooFewArguments: 'Funkcija {{fnName}} zahtijeva najmanje {{minArity}} (dobijeno {{numArgs}})',
   functionHasTooManyArguments: 'Funkcija {{fnName}} prihvata najviše {{maxArity}} (dobijeno {{numArgs}})',

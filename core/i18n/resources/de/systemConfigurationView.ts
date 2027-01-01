@@ -35,6 +35,15 @@ export default {
     title: 'Dateispeicher',
     location: 'Speicherort',
     s3Region: 'S3-Region',
+    test: {
+      failed: {
+        delete: 'Testdatei geschrieben und gelesen, aber nicht gelöscht: {{error}}',
+        read: 'Testdatei geschrieben, aber nicht gelesen: {{error}}',
+        write: 'Testdatei nicht geschrieben: {{error}}',
+      },
+      passed: 'Die Testdatei wurde geschrieben, gelesen und gelöscht.',
+      run: 'Dateispeicher testen',
+    },
     type: 'Dateien gespeichert in',
     uploadLimit: 'Maximale Upload-Größe',
   },

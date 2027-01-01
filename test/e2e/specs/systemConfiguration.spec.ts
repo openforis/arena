@@ -1,6 +1,10 @@
 import type { Page } from '@playwright/test'
 
-import type { SystemConfiguration, SystemTestEmailResult } from '@common/systemConfiguration/systemConfigurationTypes'
+import type {
+  SystemConfiguration,
+  SystemFileStorageTestResult,
+  SystemTestEmailResult,
+} from '@common/systemConfiguration/systemConfigurationTypes'
 import { TestId } from '@webapp/utils/testId'
 import { expect, test } from '../fixtures'
 import { Urls } from '../helpers/urls'
@@ -118,5 +122,22 @@ test.describe('System configuration', () => {
 
     await page.goto(Urls.systemConfiguration)
     await expect(page.getByTestId(testIds.adminPasswordWarning)).toBeVisible()
+  })
+
+  test('tests the file storage and shows the step that failed', async ({ page }) => {
+    const mockResult = (result: SystemFileStorageTestResult) =>
+      page.route('**/api/admin/configuration/file-storage/test', (route) => route.fulfill({ json: result }))
+    const testButton = page.getByTestId(testIds.fileStorageTest)
+    const testResult = page.getByTestId(testIds.fileStorageTestResult)
+    await mockConfiguration(page, { service: 'sendgrid' })
+
+    await page.goto(Urls.systemConfiguration)
+    await mockResult({ ok: true })
+    await testButton.click()
+    await expect(testResult).toContainText('written, read and deleted')
+
+    await mockResult({ ok: false, step: 'read', error: 'AccessDenied: Access Denied' })
+    await testButton.click()
+    await expect(testResult).toContainText('not read: AccessDenied: Access Denied')
   })
 })

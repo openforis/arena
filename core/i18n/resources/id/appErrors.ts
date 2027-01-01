@@ -146,6 +146,7 @@ export default {
     identifierNotFound: '$t(expression.identifierNotFound)',
     undefinedFunction: '$t(expression.undefinedFunction)',
   },
+  fileStorageTestNotAvailable: 'File disimpan di basis data: tidak ada penyimpanan file lain untuk diuji',
   forbidden: 'Anda tidak diizinkan melakukan ini.',
   functionHasTooFewArguments: 'Fungsi {{fnName}} memerlukan setidaknya {{minArity}} (diberikan {{numArgs}})',
   functionHasTooManyArguments: 'Fungsi {{fnName}} hanya menerima paling banyak {{maxArity}} (diberikan {{numArgs}})',

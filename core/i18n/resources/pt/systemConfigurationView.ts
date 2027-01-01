@@ -35,6 +35,15 @@ export default {
     title: 'Armazenamento de arquivos',
     location: 'Localização',
     s3Region: 'Região do S3',
+    test: {
+      failed: {
+        delete: 'Arquivo de teste gravado e lido, mas não excluído: {{error}}',
+        read: 'Arquivo de teste gravado, mas não lido: {{error}}',
+        write: 'Arquivo de teste não gravado: {{error}}',
+      },
+      passed: 'O arquivo de teste foi gravado, lido e excluído.',
+      run: 'Testar o armazenamento de arquivos',
+    },
     type: 'Arquivos armazenados em',
     uploadLimit: 'Tamanho máximo de envio',
   },

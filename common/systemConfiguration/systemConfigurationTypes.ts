@@ -72,3 +72,7 @@ export type SystemConfiguration = {
 }
 
 export type SystemTestEmailResult = { ok: true } | { ok: false; error: string }
+
+export type FileStorageTestStep = 'write' | 'read' | 'delete'
+
+export type SystemFileStorageTestResult = { ok: true } | { ok: false; step: FileStorageTestStep; error: string }

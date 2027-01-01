@@ -486,6 +486,8 @@ export const TestId = {
     adminPasswordWarning: 'system-configuration-admin-password-warning',
     emailNotConfigured: 'system-configuration-email-not-configured',
     emailSettings: 'system-configuration-email-settings',
+    fileStorageTest: 'system-configuration-file-storage-test',
+    fileStorageTestResult: 'system-configuration-file-storage-test-result',
     settings: (section) => `system-configuration-${section}-settings`,
     testEmailResult: 'system-configuration-test-email-result',
     testEmailSend: 'system-configuration-test-email-send',

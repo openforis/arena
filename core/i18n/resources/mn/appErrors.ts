@@ -141,6 +141,7 @@ export default {
     identifierNotFound: 'Танигч олдсонгүй',
     undefinedFunction: 'Тодорхойлогдоогүй функц',
   },
+  fileStorageTestNotAvailable: 'Файлууд өгөгдлийн санд хадгалагддаг: шалгах өөр файлын хадгалалт байхгүй',
   forbidden: 'Танд үүнийг хийх эрх байхгүй.',
   functionHasTooFewArguments: 'Функц {{fnName}} нь дор хаяж {{minArity}} шаарддаг ({{numArgs}} авсан)',
   functionHasTooManyArguments: 'Функц {{fnName}} нь хамгийн ихдээ {{maxArity}} зөвшөөрдөг ({{numArgs}} авсан)',

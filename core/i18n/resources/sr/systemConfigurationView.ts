@@ -35,6 +35,15 @@ export default {
     title: 'Skladište fajlova',
     location: 'Lokacija',
     s3Region: 'S3 region',
+    test: {
+      failed: {
+        delete: 'Testni fajl je upisan i pročitan, ali nije obrisan: {{error}}',
+        read: 'Testni fajl je upisan, ali nije pročitan: {{error}}',
+        write: 'Testni fajl nije upisan: {{error}}',
+      },
+      passed: 'Testni fajl je upisan, pročitan i obrisan.',
+      run: 'Testiraj skladište fajlova',
+    },
     type: 'Fajlovi se čuvaju u',
     uploadLimit: 'Maksimalna veličina otpremanja',
   },
