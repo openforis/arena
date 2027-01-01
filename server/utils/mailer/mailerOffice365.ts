@@ -17,7 +17,9 @@ const defaultTransportOptions = {
   host: 'smtp.office365.com',
   port: '587',
   auth: { user: authUser, pass: authPass },
-  secure: true,
+  // port 587: plain connection upgraded with STARTTLS (required, so that the credentials are never sent in clear)
+  secure: false,
+  requireTLS: true,
 }
 
 const getTransportOptions = () => ProcessUtils.ENV.emailTransportOptions ?? defaultTransportOptions
