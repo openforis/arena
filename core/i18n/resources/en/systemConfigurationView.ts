@@ -1,7 +1,17 @@
 export default {
+  adminPasswordWarning:
+    'The ADMIN_PASSWORD environment variable is still set. It is only needed to create the first system administrator: remove it from the environment variables of the server.',
+  ai: {
+    title: 'Artificial intelligence',
+    dailyCallLimit: 'Daily calls per user (default provider)',
+    dailyCharLimit: 'Daily characters per user (default provider)',
+    defaultModel: 'Default model',
+    defaultProvider: 'Default provider',
+    enabled: 'AI features enabled',
+    userKeys: 'Users can add their own providers',
+  },
   email: {
     title: 'Email service',
-    info: 'Settings read from the environment variables of the server: to change them, edit the variables and restart Arena.',
     notConfigured:
       'The email service is not configured: no emails are sent (e.g. invitations and password resets). Set EMAIL_SERVICE (sendgrid, office365 or amazonSES) and its settings in the environment variables of the server, then restart Arena.',
     from: 'Sender address',
@@ -14,5 +24,51 @@ export default {
       sent: 'Test email accepted by the email service for delivery to {{to}}. If it does not arrive, check also the Spam/Junk folder.',
       to: 'Send a test email to',
     },
+  },
+  externalServices: {
+    title: 'External services',
+    planetMaps: 'Planet maps',
+    rStudio: 'RStudio',
+    whisp: 'Whisp',
+  },
+  fileStorage: {
+    title: 'File storage',
+    location: 'Location',
+    s3Region: 'S3 region',
+    type: 'Files stored in',
+    uploadLimit: 'Maximum upload size',
+  },
+  info: 'Settings read from the environment variables of the server: to change them, edit the variables and restart Arena.',
+  security: {
+    title: 'Access and security',
+    accessRequests: 'Access requests allowed',
+    guestRateLimit: 'Request limit for guests',
+    https: 'HTTPS only',
+    loginRateLimit: 'Limit of failed logins',
+    publicUrl: 'Public address',
+    reCaptcha: 'reCAPTCHA',
+    selfRegistration: 'Self-registration allowed',
+  },
+  system: {
+    title: 'System',
+    activityLog: 'Activity log',
+    activityLogCategories: 'Activity log categories',
+    arenaVersion: 'Arena version',
+    databaseSize: 'Database size',
+    jobQueueConcurrency: 'Jobs running at the same time',
+    nodeVersion: 'Node.js version',
+    postGisVersion: 'PostGIS version',
+    postgresVersion: 'PostgreSQL version',
+  },
+  values: {
+    all: 'All',
+    configured: 'Configured',
+    fileStorageType: {
+      db: 'Database',
+      fileSystem: 'Folder of the server',
+      s3Bucket: 'Amazon S3 bucket',
+    },
+    notSet: 'Not set',
+    unlimited: 'Unlimited',
   },
 }

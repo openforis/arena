@@ -1,17 +1,5 @@
-@use '~@webapp/style/vars' as *;
-
-.email-service__settings {
-  display: grid;
-  grid-template-columns: max-content 1fr;
-  gap: 0.5rem 1.5rem;
-  margin: 1rem 0;
-
-  dt {
-    color: $colorOnSurfaceVariant;
-  }
-
-  dd {
-    margin: 0;
-    overflow-wrap: anywhere;
-  }
+.email-service {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
 }

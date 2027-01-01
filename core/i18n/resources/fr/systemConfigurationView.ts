@@ -1,7 +1,17 @@
 export default {
+  adminPasswordWarning:
+    "La variable d'environnement ADMIN_PASSWORD est toujours définie. Elle sert uniquement à créer le premier administrateur système : supprimez-la des variables d'environnement du serveur.",
+  ai: {
+    title: 'Intelligence artificielle',
+    dailyCallLimit: 'Appels quotidiens par utilisateur (fournisseur par défaut)',
+    dailyCharLimit: 'Caractères quotidiens par utilisateur (fournisseur par défaut)',
+    defaultModel: 'Modèle par défaut',
+    defaultProvider: 'Fournisseur par défaut',
+    enabled: "Fonctions d'IA activées",
+    userKeys: 'Les utilisateurs peuvent ajouter leurs propres fournisseurs',
+  },
   email: {
     title: "Service d'e-mail",
-    info: "Paramètres lus dans les variables d'environnement du serveur : pour les modifier, changez les variables et redémarrez Arena.",
     notConfigured:
       "Le service d'e-mail n'est pas configuré : aucun e-mail n'est envoyé (par ex. invitations et réinitialisations de mot de passe). Définissez EMAIL_SERVICE (sendgrid, office365 ou amazonSES) et ses paramètres dans les variables d'environnement du serveur, puis redémarrez Arena.",
     from: "Adresse de l'expéditeur",
@@ -14,5 +24,51 @@ export default {
       sent: "E-mail de test accepté par le service d'e-mail pour être remis à {{to}}. S'il n'arrive pas, vérifiez aussi le dossier Spam/Courrier indésirable.",
       to: 'Envoyer un e-mail de test à',
     },
+  },
+  externalServices: {
+    title: 'Services externes',
+    planetMaps: 'Cartes Planet',
+    rStudio: 'RStudio',
+    whisp: 'Whisp',
+  },
+  fileStorage: {
+    title: 'Stockage des fichiers',
+    location: 'Emplacement',
+    s3Region: 'Région S3',
+    type: 'Fichiers stockés dans',
+    uploadLimit: "Taille maximale d'envoi",
+  },
+  info: "Paramètres lus dans les variables d'environnement du serveur : pour les modifier, changez les variables et redémarrez Arena.",
+  security: {
+    title: 'Accès et sécurité',
+    accessRequests: "Demandes d'accès autorisées",
+    guestRateLimit: 'Limite de requêtes pour les invités',
+    https: 'HTTPS uniquement',
+    loginRateLimit: 'Limite de connexions échouées',
+    publicUrl: 'Adresse publique',
+    reCaptcha: 'reCAPTCHA',
+    selfRegistration: 'Auto-inscription autorisée',
+  },
+  system: {
+    title: 'Système',
+    activityLog: "Journal d'activité",
+    activityLogCategories: "Catégories du journal d'activité",
+    arenaVersion: "Version d'Arena",
+    databaseSize: 'Taille de la base de données',
+    jobQueueConcurrency: 'Tâches exécutées en même temps',
+    nodeVersion: 'Version de Node.js',
+    postGisVersion: 'Version de PostGIS',
+    postgresVersion: 'Version de PostgreSQL',
+  },
+  values: {
+    all: 'Toutes',
+    configured: 'Configuré',
+    fileStorageType: {
+      db: 'Base de données',
+      fileSystem: 'Dossier du serveur',
+      s3Bucket: 'Bucket Amazon S3',
+    },
+    notSet: 'Non défini',
+    unlimited: 'Illimité',
   },
 }

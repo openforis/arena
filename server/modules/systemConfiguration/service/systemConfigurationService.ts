@@ -1,4 +1,5 @@
 import type { ArenaUser } from '@openforis/arena-core'
+import { ProcessEnv } from '@openforis/arena-server'
 
 import type { SystemConfiguration, SystemTestEmailResult } from '@common/systemConfiguration/systemConfigurationTypes'
 import * as ProcessUtils from '@core/processUtils'
@@ -6,8 +7,11 @@ import SystemError, { StatusCodes } from '@core/systemError'
 import * as User from '@core/user/user'
 import * as Validator from '@core/validation/validator'
 import * as Log from '@server/log/log'
+import { getFileContentStorageType } from '@server/modules/file/manager/fileManagerCommon'
 import * as Mailer from '@server/utils/mailer'
+import * as SystemConfigurationRepository from '../repository/systemConfigurationRepository'
 
+import { getServerSettings } from './serverSettings'
 import { getEmailErrorText } from './testEmailError'
 
 const logger = Log.getLogger('SystemConfigurationService')
@@ -18,8 +22,14 @@ const testEmailTimeoutMs = 30000
 /**
  * Settings of the server shown to the system admins (without any credentials).
  */
-export const getConfiguration = (): SystemConfiguration => ({
+export const fetchConfiguration = async (): Promise<SystemConfiguration> => ({
   email: { ...Mailer.getServiceInfo(), supportEmail: ProcessUtils.ENV.supportEmail || null },
+  ...getServerSettings({
+    env: ProcessUtils.ENV,
+    serverEnv: ProcessEnv,
+    fileStorageType: getFileContentStorageType(),
+    databaseInfo: await SystemConfigurationRepository.fetchDatabaseInfo(),
+  }),
 })
 
 const withTimeout = async <T>(promise: Promise<T>, timeoutMs: number): Promise<T> => {

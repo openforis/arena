@@ -8,8 +8,8 @@ import * as SystemConfigurationService from '../service/systemConfigurationServi
  * Registers the API of the server configuration (system admins only).
  */
 export const init = (app: Router) => {
-  app.get('/admin/configuration', AuthMiddleware.requireAdminPermission, (_req, res) => {
-    res.json(SystemConfigurationService.getConfiguration())
+  app.get('/admin/configuration', AuthMiddleware.requireAdminPermission, async (_req, res) => {
+    res.json(await SystemConfigurationService.fetchConfiguration())
   })
 
   app.post('/admin/configuration/email/test', AuthMiddleware.requireAdminPermission, async (req, res) => {
