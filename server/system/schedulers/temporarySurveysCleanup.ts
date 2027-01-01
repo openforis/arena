@@ -1,9 +1,9 @@
-import * as schedule from 'node-schedule'
-
 import { runWithClusterLock } from '@openforis/arena-server'
 
 import * as Log from '@server/log/log'
 import * as SurveyService from '@server/modules/survey/service/surveyService'
+
+import { scheduleJob } from './cronScheduler'
 
 const Logger = Log.getLogger('TemporarySurveysCleanup')
 
@@ -33,5 +33,5 @@ export const init = async (): Promise<void> => {
   await deleteTemporarySurveys()
 
   Logger.debug('Schedule job to be executed every day at 00:00')
-  schedule.scheduleJob('0 0 * * *', deleteTemporarySurveys)
+  scheduleJob('0 0 * * *', deleteTemporarySurveys)
 }

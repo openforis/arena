@@ -21,7 +21,7 @@ export const ColorInput = (props: ColorInputProps) => {
         key={value ? 'filled' : 'empty'}
         disabled={disabled}
         format="hex"
-        isAlphaHidden
+        hideAlpha
         slotProps={{
           input: { readOnly: true },
         }}
