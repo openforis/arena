@@ -57,11 +57,16 @@ export default {
     invalidHeaders: '無効な列：{{invalidHeaders}}',
     invalidBoolean: '列{{headers}}の真偽値が無効です：{{value}}',
     invalidCode: `属性「{{attributeName}}」のコードが無効です：{{code}}`,
+    invalidCodeValidCodes: `'{{code}}' is not a valid code for '{{attributeName}}'. Valid codes: {{validCodes}}.`,
+    invalidTemplateExampleCode: `'{{code}}' is the example value from the import template, not a code of '{{attributeName}}'. Replace the example row with your data.`,
+    invalidTemplateExampleCodeValidCodes: `'{{code}}' is the example value from the import template, not a code of '{{attributeName}}'. Replace the example row with your data. Valid codes: {{validCodes}}.`,
     invalidCoordinate: '列{{headers}}の座標が無効です：{{value}}',
     invalidDate:
       '列{{headers}}の日付が無効です：{{value}}。日付はYYYY-MM-DDまたはDD/MM/YYYY形式で入力してください（例：2023-01-15または15/01/2023）',
     invalidNumber: '列{{headers}}の数値が無効です：{{value}}',
     invalidTaxonCode: '列{{headers}}のコードが無効です：{{value}}',
+    invalidTemplateExampleTaxonCode:
+      "'{{value}}' is the example value from the import template, not a taxon code in column {{headers}}. Replace the example row with your data.",
     invalidTime: '列{{headers}}の時刻が無効です：{{value}}。時刻はHH:mm形式で入力してください（例：09:45または16:30）',
     missingRequiredHeaders: '必須列が見つかりません：{{missingRequiredHeaders}}',
     errorUpdatingValues: '値の更新中にエラーが発生しました：{{details}}',
@@ -71,7 +76,7 @@ export default {
     recordKeyMissingOrInvalid: 'キー属性「{{keyName}}」の値が未入力または無効です',
     recordNotEditable: 'キー「{{keyValues}}」の記録は更新できません：編集する権限がありません',
     recordNotFound: 'キー「{{keyValues}}」の記録が見つかりません',
-    tableImportDuplicateKey: 'Duplicate table key in the import file',
+    tableImportDuplicateKey: 'Duplicate key {{keyValues}}: this key is already used on row {{duplicateRow}}.',
     tableImportDestinationMismatch: 'The import destination does not match the open table',
   },
   expressions: {

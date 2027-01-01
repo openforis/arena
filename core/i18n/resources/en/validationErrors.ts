@@ -56,12 +56,17 @@ export default {
     emptyFileName: 'Empty file name in column {{headers}}',
     invalidHeaders: 'Invalid columns: {{invalidHeaders}}',
     invalidBoolean: 'Invalid boolean value in column {{headers}}: {{value}}',
-    invalidCode: `Invalid code for attribute '{{attributeName}}': {{code}}`,
+    invalidCode: `'{{code}}' is not a valid code for '{{attributeName}}'.`,
+    invalidCodeValidCodes: `'{{code}}' is not a valid code for '{{attributeName}}'. Valid codes: {{validCodes}}.`,
+    invalidTemplateExampleCode: `'{{code}}' is the example value from the import template, not a code of '{{attributeName}}'. Replace the example row with your data.`,
+    invalidTemplateExampleCodeValidCodes: `'{{code}}' is the example value from the import template, not a code of '{{attributeName}}'. Replace the example row with your data. Valid codes: {{validCodes}}.`,
     invalidCoordinate: 'Invalid coordinate in column {{headers}}: {{value}}',
     invalidDate:
       'Invalid date in column {{headers}}: {{value}}. Dates should be formatted as YYYY-MM-DD or DD/MM/YYYY. E.g. 2023-01-15 or 15/01/2023',
     invalidNumber: 'Invalid number in column {{headers}}: {{value}}',
     invalidTaxonCode: 'Invalid code in column {{headers}}: {{value}}',
+    invalidTemplateExampleTaxonCode:
+      "'{{value}}' is the example value from the import template, not a taxon code in column {{headers}}. Replace the example row with your data.",
     invalidTime:
       'Invalid time in column {{headers}}: {{value}}. Time should be formatted as HH:mm or HH:mm:ss. E.g. 09:45, 16:30 or 09:45:30',
     missingRequiredHeaders: 'Missing required columns: {{missingRequiredHeaders}}',
@@ -72,7 +77,7 @@ export default {
     recordKeyMissingOrInvalid: 'Missing or invalid value for key attribute "{{keyName}}"',
     recordNotEditable: 'Record with keys "{{keyValues}}" cannot be updated: you are not allowed to edit it',
     recordNotFound: 'Record with keys "{{keyValues}}" not found',
-    tableImportDuplicateKey: 'Duplicate table key in the import file',
+    tableImportDuplicateKey: 'Duplicate key {{keyValues}}: this key is already used on row {{duplicateRow}}.',
     tableImportDestinationMismatch: 'The import destination does not match the open table',
   },
   expressions: {

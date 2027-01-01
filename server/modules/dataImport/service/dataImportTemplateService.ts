@@ -3,6 +3,7 @@ import type { Response as ExpressResponse } from 'express'
 import type { ArenaAnyNodeDef, ArenaSurvey, ArenaUuid } from '@openforis/arena-core'
 import { FlatDataExportModel, PointFactory } from '@openforis/arena-core'
 
+import { templateExampleCode, templateExampleTaxonCode } from '@common/dataImport'
 import * as DateUtils from '@core/dateUtils'
 import * as Node from '@core/record/node'
 import * as StringUtils from '@core/stringUtils'
@@ -41,7 +42,7 @@ export const getTimeTemplateValue = ({ nodeDef }: { nodeDef: ArenaAnyNodeDef }) 
 
 const valuesByNodeDefType = {
   [NodeDef.nodeDefType.boolean]: () => true,
-  [NodeDef.nodeDefType.code]: () => 'CATEGORY_CODE',
+  [NodeDef.nodeDefType.code]: () => templateExampleCode,
   [NodeDef.nodeDefType.coordinate]: ({ valueProp }) => {
     const coordinate = PointFactory.createInstance({ x: 41.8830209, y: 12.4879562 })
     return coordinate[valueProp]
@@ -50,7 +51,7 @@ const valuesByNodeDefType = {
   [NodeDef.nodeDefType.decimal]: () => 123.45,
   [NodeDef.nodeDefType.file]: ({ valueProp }) => templateFileValue[valueProp],
   [NodeDef.nodeDefType.integer]: () => 123,
-  [NodeDef.nodeDefType.taxon]: () => 'TAXON_CODE',
+  [NodeDef.nodeDefType.taxon]: () => templateExampleTaxonCode,
   [NodeDef.nodeDefType.text]: () => 'Text',
   [NodeDef.nodeDefType.time]: getTimeTemplateValue,
 }

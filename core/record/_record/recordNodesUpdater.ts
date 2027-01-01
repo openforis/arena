@@ -19,6 +19,7 @@ import * as CategoryItem from '@core/survey/categoryItem'
 import * as NodeDef from '@core/survey/nodeDef'
 import * as Survey from '@core/survey/survey'
 import SystemError from '@core/systemError'
+import { createInvalidImportCodeError } from '../invalidImportCodeError'
 import * as NodeRefData from '../nodeRefData'
 import { NodeValueFormatter } from '../nodeValueFormatter'
 import { RecordEvaluationContext } from '../recordEvaluationContext'
@@ -161,10 +162,10 @@ const _valueAdapterByType: Record<string, ValueAdapter> = {
       value,
     })
     if (!itemUuid) {
-      const attributeName = NodeDef.getName(attributeDef)
-      throw new SystemError('validationErrors:dataImport.invalidCode', {
-        attributeName,
-        code: RecordNodeValues.getValueCode(value),
+      throw createInvalidImportCodeError({
+        survey,
+        nodeDef: attributeDef,
+        code: RecordNodeValues.getValueCode(value) ?? '',
       })
     }
     return Node.newNodeValueCode({ itemUuid })

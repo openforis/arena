@@ -337,7 +337,10 @@ export const tableImportDuplicateKeyIsErrorTest = async ({ user, fileFormat }) =
       [2, 30],
     ],
   })
-  expect(JSON.stringify(jobDryRun.errors)).toContain('validationErrors:dataImport.tableImportDuplicateKey')
+  const duplicateErrors = JSON.stringify(jobDryRun.errors)
+  expect(duplicateErrors).toContain('validationErrors:dataImport.tableImportDuplicateKey')
+  expect(duplicateErrors).toContain('plot_id=2')
+  expect(duplicateErrors).toContain('"duplicateRow":2')
   expect((await _fetchRecordsSummaries({ survey }))[0].plots).toEqual({ 1: { size: 10, sizeDouble: 20 } })
 }
 

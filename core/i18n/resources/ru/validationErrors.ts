@@ -57,11 +57,16 @@ export default {
     invalidHeaders: 'Неверные столбцы: {{invalidHeaders}}',
     invalidBoolean: 'Неверное логическое значение в столбце {{headers}}: {{value}}',
     invalidCode: `Неверный код для атрибута '{{attributeName}}': {{code}}`,
+    invalidCodeValidCodes: `'{{code}}' is not a valid code for '{{attributeName}}'. Valid codes: {{validCodes}}.`,
+    invalidTemplateExampleCode: `'{{code}}' is the example value from the import template, not a code of '{{attributeName}}'. Replace the example row with your data.`,
+    invalidTemplateExampleCodeValidCodes: `'{{code}}' is the example value from the import template, not a code of '{{attributeName}}'. Replace the example row with your data. Valid codes: {{validCodes}}.`,
     invalidCoordinate: 'Неверная координата в столбце {{headers}}: {{value}}',
     invalidDate:
       'Неверная дата в столбце {{headers}}: {{value}}. Даты должны быть отформатированы как YYYY-MM-DD или DD/MM/YYYY. Например, 2023-01-15 или 15/01/2023',
     invalidNumber: 'Неверное число в столбце {{headers}}: {{value}}',
     invalidTaxonCode: 'Неверный код в столбце {{headers}}: {{value}}',
+    invalidTemplateExampleTaxonCode:
+      "'{{value}}' is the example value from the import template, not a taxon code in column {{headers}}. Replace the example row with your data.",
     invalidTime:
       'Неверное время в столбце {{headers}}: {{value}}. Время должно быть отформатировано как HH:mm или HH:mm:ss. Например, 09:45, 16:30 или 09:45:30',
     missingRequiredHeaders: 'Отсутствуют обязательные столбцы: {{missingRequiredHeaders}}',
@@ -73,7 +78,7 @@ export default {
     recordKeyMissingOrInvalid: 'Отсутствует или неверное значение для ключевого атрибута "{{keyName}}"',
     recordNotEditable: 'Запись с ключами "{{keyValues}}" не может быть обновлена: у вас нет прав на ее редактирование',
     recordNotFound: 'Запись с ключами "{{keyValues}}" не найдена',
-    tableImportDuplicateKey: 'Duplicate table key in the import file',
+    tableImportDuplicateKey: 'Duplicate key {{keyValues}}: this key is already used on row {{duplicateRow}}.',
     tableImportDestinationMismatch: 'The import destination does not match the open table',
   },
   expressions: {

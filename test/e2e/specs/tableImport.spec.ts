@@ -90,7 +90,7 @@ test('shows the details of the validation errors', async ({ page, sampleSurvey: 
   await expect(page.getByText('1 errors')).toBeVisible({ timeout: jobTimeout })
 
   const errorsPanel = page.locator('.survey-form__table-import-dialog .app-job-monitor__job-errors')
-  await expect(errorsPanel.getByText('Duplicate table key in the import file')).toBeVisible()
+  await expect(errorsPanel.getByText('Duplicate key plot_id=99: this key is already used on row 2.')).toBeVisible()
   const confirmBtn = page.getByTestId(TestId.surveyForm.tableImportConfirmBtn)
   await expect(confirmBtn).toBeDisabled()
   await expect(confirmBtn).toBeInViewport()

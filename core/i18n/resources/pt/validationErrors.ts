@@ -57,11 +57,16 @@ export default {
     invalidHeaders: 'Colunas inválidas: {{invalidHeaders}}',
     invalidBoolean: 'Valor booleano inválido na coluna {{headers}}: {{value}}',
     invalidCode: `Código inválido para o atributo '{{attributeName}}': {{code}}`,
+    invalidCodeValidCodes: `'{{code}}' is not a valid code for '{{attributeName}}'. Valid codes: {{validCodes}}.`,
+    invalidTemplateExampleCode: `'{{code}}' is the example value from the import template, not a code of '{{attributeName}}'. Replace the example row with your data.`,
+    invalidTemplateExampleCodeValidCodes: `'{{code}}' is the example value from the import template, not a code of '{{attributeName}}'. Replace the example row with your data. Valid codes: {{validCodes}}.`,
     invalidCoordinate: 'Coordenada inválida na coluna {{headers}}: {{value}}',
     invalidDate:
       'Data inválida na coluna {{headers}}: {{value}}. As datas devem estar no formato YYYY-MM-DD ou DD/MM/YYYY. Ex.: 2023-01-15 ou 15/01/2023',
     invalidNumber: 'Número inválido na coluna {{headers}}: {{value}}',
     invalidTaxonCode: 'Código inválido na coluna {{headers}}: {{value}}',
+    invalidTemplateExampleTaxonCode:
+      "'{{value}}' is the example value from the import template, not a taxon code in column {{headers}}. Replace the example row with your data.",
     invalidTime:
       'Hora inválida na coluna {{headers}}: {{value}}. A hora deve estar no formato HH:mm ou HH:mm:ss. Ex.: 09:45, 16:30 ou 09:45:30',
     missingRequiredHeaders: 'Colunas obrigatórias ausentes: {{missingRequiredHeaders}}',
@@ -74,7 +79,7 @@ export default {
     recordNotEditable:
       'O registro com chaves "{{keyValues}}" não pode ser atualizado: você não tem permissão para editá-lo',
     recordNotFound: 'Registro com chaves "{{keyValues}}" não encontrado',
-    tableImportDuplicateKey: 'Duplicate table key in the import file',
+    tableImportDuplicateKey: 'Duplicate key {{keyValues}}: this key is already used on row {{duplicateRow}}.',
     tableImportDestinationMismatch: 'The import destination does not match the open table',
   },
   expressions: {

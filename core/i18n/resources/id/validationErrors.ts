@@ -57,11 +57,16 @@ export default {
     invalidHeaders: 'Kolom tidak valid: {{invalidHeaders}}',
     invalidBoolean: 'Nilai boolean tidak valid di kolom {{headers}}: {{value}}',
     invalidCode: `Kode tidak valid untuk atribut '{{attributeName}}': {{code}}`,
+    invalidCodeValidCodes: `'{{code}}' is not a valid code for '{{attributeName}}'. Valid codes: {{validCodes}}.`,
+    invalidTemplateExampleCode: `'{{code}}' is the example value from the import template, not a code of '{{attributeName}}'. Replace the example row with your data.`,
+    invalidTemplateExampleCodeValidCodes: `'{{code}}' is the example value from the import template, not a code of '{{attributeName}}'. Replace the example row with your data. Valid codes: {{validCodes}}.`,
     invalidCoordinate: 'Koordinat tidak valid di kolom {{headers}}: {{value}}',
     invalidDate:
       'Tanggal tidak valid di kolom {{headers}}: {{value}}. Tanggal harus berformat YYYY-MM-DD atau DD/MM/YYYY. Contoh: 2023-01-15 atau 15/01/2023',
     invalidNumber: 'Angka tidak valid di kolom {{headers}}: {{value}}',
     invalidTaxonCode: 'Kode tidak valid di kolom {{headers}}: {{value}}',
+    invalidTemplateExampleTaxonCode:
+      "'{{value}}' is the example value from the import template, not a taxon code in column {{headers}}. Replace the example row with your data.",
     invalidTime:
       'Waktu tidak valid di kolom {{headers}}: {{value}}. Waktu harus berformat HH:mm atau HH:mm:ss. Contoh: 09:45, 16:30 atau 09:45:30',
     missingRequiredHeaders: 'Kolom wajib tidak ada: {{missingRequiredHeaders}}',
@@ -74,7 +79,7 @@ export default {
     recordNotEditable:
       'Catatan dengan kunci "{{keyValues}}" tidak dapat diperbarui: Anda tidak diizinkan menyuntingnya',
     recordNotFound: 'Catatan dengan kunci "{{keyValues}}" tidak ditemukan',
-    tableImportDuplicateKey: 'Duplicate table key in the import file',
+    tableImportDuplicateKey: 'Duplicate key {{keyValues}}: this key is already used on row {{duplicateRow}}.',
     tableImportDestinationMismatch: 'The import destination does not match the open table',
   },
   expressions: {

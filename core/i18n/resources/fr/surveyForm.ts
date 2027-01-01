@@ -237,6 +237,8 @@ Dans Arena Mobile :
   tableImportData: 'Importer des données',
   tableImportDestination: 'Importer dans {{recordPath}} / {{tableLabel}}',
   tableImportDialogTitle: 'Importer des données',
+  tableImportTemplateHint:
+    "Le modèle téléchargé contient une ligne d'exemple. Remplacez-la par vos données avant de valider le fichier.",
   tableImportDryRunAdd: '{{count}} à ajouter',
   tableImportDryRunErrors: '{{count}} erreurs',
   tableImportDryRunSkip: '{{count}} à ignorer',

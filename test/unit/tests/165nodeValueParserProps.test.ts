@@ -83,7 +83,12 @@ describe('nodeValueParser: parseNodeValueProps (the import layer)', () => {
     )
     expect((refData[NodeRefData.keys.categoryItem] as any).uuid).toBe(expectedItemUuid)
     await expect(parse('cluster_status', { code: 'Z' })).rejects.toMatchObject({
-      key: 'validationErrors:dataImport.invalidCode',
+      key: 'validationErrors:dataImport.invalidCodeValidCodes',
+      params: { attributeName: 'cluster_status', code: 'Z', validCodes: 'A, B' },
+    })
+    await expect(parse('cluster_status', { code: 'CATEGORY_CODE' })).rejects.toMatchObject({
+      key: 'validationErrors:dataImport.invalidTemplateExampleCodeValidCodes',
+      params: { attributeName: 'cluster_status', code: 'CATEGORY_CODE', validCodes: 'A, B' },
     })
   })
 

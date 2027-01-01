@@ -56,12 +56,17 @@ export default {
     emptyFileName: 'Nom de fichier vide dans la colonne {{headers}}',
     invalidHeaders: 'Colonnes invalides : {{invalidHeaders}}',
     invalidBoolean: 'Valeur booléenne invalide dans la colonne {{headers}} : {{value}}',
-    invalidCode: `Code invalide pour l'attribut '{{attributeName}}' : {{code}}`,
+    invalidCode: `'{{code}}' n'est pas un code valide pour '{{attributeName}}'.`,
+    invalidCodeValidCodes: `'{{code}}' n'est pas un code valide pour '{{attributeName}}'. Codes valides : {{validCodes}}.`,
+    invalidTemplateExampleCode: `'{{code}}' est la valeur d'exemple du modèle d'import, et non un code de '{{attributeName}}'. Remplacez la ligne d'exemple par vos données.`,
+    invalidTemplateExampleCodeValidCodes: `'{{code}}' est la valeur d'exemple du modèle d'import, et non un code de '{{attributeName}}'. Remplacez la ligne d'exemple par vos données. Codes valides : {{validCodes}}.`,
     invalidCoordinate: 'Coordonnée invalide dans la colonne {{headers}} : {{value}}',
     invalidDate:
       'Date invalide dans la colonne {{headers}} : {{value}}. Les dates doivent être au format AAAA-MM-JJ ou JJ/MM/AAAA. Ex. 2023-01-15 ou 15/01/2023',
     invalidNumber: 'Nombre invalide dans la colonne {{headers}} : {{value}}',
     invalidTaxonCode: 'Code invalide dans la colonne {{headers}} : {{value}}',
+    invalidTemplateExampleTaxonCode:
+      "'{{value}}' est la valeur d'exemple du modèle d'import, et non un code de taxon dans la colonne {{headers}}. Remplacez la ligne d'exemple par vos données.",
     invalidTime:
       "Heure invalide dans la colonne {{headers}} : {{value}}. L'heure doit être au format HH:mm ou HH:mm:ss. Ex. 09:45, 16:30 ou 09:45:30",
     missingRequiredHeaders: 'Colonnes requises manquantes : {{missingRequiredHeaders}}',
@@ -74,8 +79,8 @@ export default {
     recordNotEditable:
       'L\'enregistrement avec les clés "{{keyValues}}" ne peut pas être mis à jour : vous n\'êtes pas autorisé à le modifier',
     recordNotFound: 'Enregistrement avec les clés "{{keyValues}}" introuvable',
-    tableImportDuplicateKey: 'Clé de tableau en double dans le fichier d\'import',
-    tableImportDestinationMismatch: 'La destination de l\'import ne correspond pas au tableau ouvert',
+    tableImportDuplicateKey: 'Clé en double {{keyValues}} : cette clé est déjà utilisée à la ligne {{duplicateRow}}.',
+    tableImportDestinationMismatch: "La destination de l'import ne correspond pas au tableau ouvert",
   },
   expressions: {
     cannotGetChildOfAttribute: "impossible d'obtenir le nœud enfant {{childName}} de l'attribut {{parentName}}",

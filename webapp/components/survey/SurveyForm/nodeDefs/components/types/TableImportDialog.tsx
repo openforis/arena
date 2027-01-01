@@ -162,6 +162,7 @@ const TableImportDialog = (props: TableImportDialogProps) => {
         <Typography variant="body2">
           {i18n.t('surveyForm:tableImportDestination', { recordPath, tableLabel })}
         </Typography>
+        <Typography variant="body2">{i18n.t('surveyForm:tableImportTemplateHint')}</Typography>
         <Dropzone accept={fileAccept} droppedFiles={file ? [file] : []} maxSize={fileMaxSizeMB} onDrop={onFilesDrop} />
         {dryRunJob && (
           <ul className="survey-form__table-import-dry-run-report">

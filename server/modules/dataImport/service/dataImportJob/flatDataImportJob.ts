@@ -95,6 +95,40 @@ const buildTableImportKey = ({
     .join('|')
 }
 
+const isCodeValue = (value: unknown): value is { code: unknown } =>
+  typeof value === 'object' && value !== null && 'code' in value
+
+/**
+ * Formats a parsed key value for an import error.
+ * @returns {string} The key text shown to the user.
+ */
+const formatTableImportKeyValue = (value: unknown): string => {
+  if (value === null || value === undefined) return ''
+  if (isCodeValue(value)) return String(value.code ?? '')
+  return String(value)
+}
+
+/**
+ * Formats the table key of an import row, for example `tree_id=12`.
+ * @returns {string} The key values, or an empty string when the table has no key.
+ */
+const formatTableImportKeyValues = ({
+  survey,
+  nodeDefUuid,
+  valuesByDefUuid,
+}: {
+  survey: ArenaSurvey
+  nodeDefUuid: ArenaUuid
+  valuesByDefUuid: Record<string, unknown>
+}): string => {
+  const tableDef = Survey.getNodeDefByUuid(nodeDefUuid)(survey)
+  return Survey.getNodeDefKeys(tableDef)(survey)
+    .map(
+      (keyDef) => `${NodeDef.getName(keyDef)}=${formatTableImportKeyValue(valuesByDefUuid[NodeDef.getUuid(keyDef)])}`
+    )
+    .join(', ')
+}
+
 const areTableImportValuesEqual = ({
   survey,
   tableDefUuid,
@@ -152,7 +186,7 @@ export default class FlatDataImportJob extends DataImportBaseJob {
   updatedFilesByName: { [fileName: string]: SurveyFile.SurveyFile }
   updatedFilesByUuid: { [fileUuid: ArenaUuid]: SurveyFile.SurveyFile }
   tableImportAddedRows: number
-  tableImportSeenKeys: Set<string>
+  tableImportSeenKeys: Map<string, number>
   tableImportSkippedRows: number
   tableImportUpdatedRows: number
 
@@ -179,7 +213,7 @@ export default class FlatDataImportJob extends DataImportBaseJob {
     this.tableImportAddedRows = 0
     this.tableImportUpdatedRows = 0
     this.tableImportSkippedRows = 0
-    this.tableImportSeenKeys = new Set<string>()
+    this.tableImportSeenKeys = new Map<string, number>()
   }
 
   getImportContext() {
@@ -483,9 +517,20 @@ export default class FlatDataImportJob extends DataImportBaseJob {
         nodeDefUuid: tableImportDestination.nodeDefUuid,
         valuesByDefUuid,
       })
-      if (this.tableImportSeenKeys.has(tableKey)) {
-        const duplicateError = { key: Validation.messageKeys.dataImport.tableImportDuplicateKey }
-        this._addError(duplicateError.key)
+      const duplicateRow = this.tableImportSeenKeys.get(tableKey)
+      if (duplicateRow !== undefined) {
+        const duplicateError = {
+          key: Validation.messageKeys.dataImport.tableImportDuplicateKey,
+          params: {
+            duplicateRow,
+            keyValues: formatTableImportKeyValues({
+              survey,
+              nodeDefUuid: tableImportDestination.nodeDefUuid,
+              valuesByDefUuid,
+            }),
+          },
+        }
+        this._addError(duplicateError.key, duplicateError.params)
         if (dryRun) {
           this.recordTableImportDryRunClassification({
             existingEntity: null,
@@ -498,7 +543,8 @@ export default class FlatDataImportJob extends DataImportBaseJob {
         }
         return
       }
-      this.tableImportSeenKeys.add(tableKey)
+      // Same row number as the errors list: the header is row 1.
+      this.tableImportSeenKeys.set(tableKey, this.processed + 1)
     }
 
     // the row cannot be matched with a record or entity: trying it would only add misleading "key not specified" errors

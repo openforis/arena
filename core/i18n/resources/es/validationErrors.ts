@@ -56,12 +56,17 @@ export default {
     emptyFileName: 'Nombre de archivo vacío en la columna {{headers}}',
     invalidHeaders: 'Columnas no válidas: {{invalidHeaders}}',
     invalidBoolean: 'Valor booleano no válido en la columna {{headers}}: {{value}}',
-    invalidCode: "Código no válido para el atributo '{{attributeName}}': {{code}}",
+    invalidCode: `'{{code}}' no es un código válido para '{{attributeName}}'.`,
+    invalidCodeValidCodes: `'{{code}}' no es un código válido para '{{attributeName}}'. Códigos válidos: {{validCodes}}.`,
+    invalidTemplateExampleCode: `'{{code}}' es el valor de ejemplo de la plantilla de importación, no un código de '{{attributeName}}'. Sustituya la fila de ejemplo por sus datos.`,
+    invalidTemplateExampleCodeValidCodes: `'{{code}}' es el valor de ejemplo de la plantilla de importación, no un código de '{{attributeName}}'. Sustituya la fila de ejemplo por sus datos. Códigos válidos: {{validCodes}}.`,
     invalidCoordinate: 'Coordenada no válida en la columna {{headers}}: {{value}}',
     invalidDate:
       'Fecha no válida en la columna {{headers}}: {{value}}. Las fechas deben tener el formato AAAA-MM-DD o DD/MM/AAAA. Ej.: 2023-01-15 o 15/01/2023',
     invalidNumber: 'Número no válido en la columna {{headers}}: {{value}}',
     invalidTaxonCode: 'Código no válido en la columna {{headers}}: {{value}}',
+    invalidTemplateExampleTaxonCode:
+      "'{{value}}' es el valor de ejemplo de la plantilla de importación, no un código de taxón en la columna {{headers}}. Sustituya la fila de ejemplo por sus datos.",
     invalidTime:
       'Hora no válida en la columna {{headers}}: {{value}}. La hora debe tener el formato HH:mm o HH:mm:ss. Ej.: 09:45, 16:30 o 09:45:30',
     missingRequiredHeaders: 'Faltan columnas obligatorias: {{missingRequiredHeaders}}',
@@ -73,7 +78,7 @@ export default {
     recordKeyMissingOrInvalid: 'Valor faltante o no válido para el atributo clave "{{keyName}}"',
     recordNotEditable: 'El registro con claves "{{keyValues}}" no se puede actualizar: no tiene permiso para editarlo',
     recordNotFound: 'Registro con claves "{{keyValues}}" no encontrado',
-    tableImportDuplicateKey: 'Clave de tabla duplicada en el archivo de importación',
+    tableImportDuplicateKey: 'Clave duplicada {{keyValues}}: esta clave ya se usa en la fila {{duplicateRow}}.',
     tableImportDestinationMismatch: 'El destino de la importación no coincide con la tabla abierta',
   },
   expressions: {
