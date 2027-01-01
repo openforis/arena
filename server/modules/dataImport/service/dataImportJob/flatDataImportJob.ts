@@ -46,6 +46,15 @@ const defaultErrorKey = 'error'
 // Maximum time (ms) spent processing rows without letting the event loop process timers and messages.
 const eventLoopYieldIntervalMillis = 200
 
+const formatImportErrorDetails = (error: unknown): string => {
+  if (error instanceof Error && error.message) return error.message
+  if (typeof error === 'string' || typeof error === 'number' || typeof error === 'boolean') return String(error)
+  return 'Unknown error'
+}
+
+const isKeyedImportError = (error: unknown): error is { key?: string; params?: unknown } =>
+  typeof error === 'object' && error !== null
+
 const getOrCreateTableImportEntity = async ({
   record,
   valuesByDefUuid,
@@ -572,13 +581,14 @@ export default class FlatDataImportJob extends DataImportBaseJob {
     valuesByDefUuid,
     hasInvalidKeys,
   }: {
-    error: { key?: string; params?: unknown }
+    error: unknown
     tableImportDestination: TableImportDestination | null
     valuesByDefUuid: Record<string, unknown>
     hasInvalidKeys: boolean
   }) {
-    const errorKey = error.key ?? Validation.messageKeys.dataImport.errorUpdatingValues
-    const errorParams = error.params ?? { details: String(error) }
+    const keyedError = isKeyedImportError(error) ? error : {}
+    const errorKey = keyedError.key ?? Validation.messageKeys.dataImport.errorUpdatingValues
+    const errorParams = keyedError.params ?? { details: formatImportErrorDetails(error) }
     this._addError(errorKey, errorParams)
     if (this.context.dryRun && tableImportDestination) {
       this.recordTableImportDryRunClassification({
@@ -821,7 +831,7 @@ export default class FlatDataImportJob extends DataImportBaseJob {
     } catch (e) {
       const { key, params } = e
       const errorKey = key ?? Validation.messageKeys.dataImport.errorUpdatingValues
-      const errorParams = params ?? { details: String(e) }
+      const errorParams = params ?? { details: formatImportErrorDetails(e) }
       this._addError(errorKey, errorParams)
     }
   }
