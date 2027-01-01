@@ -1,10 +1,10 @@
-import * as schedule from 'node-schedule'
-
 import { runWithClusterLock } from '@openforis/arena-server'
 
 import { db } from '@server/db/db'
 import { jobStatus } from '@server/job/jobUtils'
 import * as Log from '@server/log/log'
+
+import { scheduleJob } from './cronScheduler'
 
 const Logger = Log.getLogger('StaleJobsCleanup')
 
@@ -64,5 +64,5 @@ export const init = async () => {
   await cleanupStaleJobs()
 
   Logger.debug('Schedule job to be executed every 15 minutes')
-  schedule.scheduleJob('*/15 * * * *', cleanupStaleJobs)
+  scheduleJob('*/15 * * * *', cleanupStaleJobs)
 }
