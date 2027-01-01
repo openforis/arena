@@ -1,5 +1,3 @@
-import * as schedule from 'node-schedule'
-
 import { runWithClusterLock } from '@openforis/arena-server'
 
 import * as Log from '@server/log/log'
@@ -7,6 +5,8 @@ import * as Log from '@server/log/log'
 const Logger = Log.getLogger('ExpiredUserInvitationsCleanup')
 
 import * as UserService from '@server/modules/user/service/userService'
+
+import { scheduleJob } from './cronScheduler'
 
 const lockName = 'scheduler-expired-user-invitations-cleanup'
 const entriesType = 'users with expired invitations and surveys'
@@ -33,5 +33,5 @@ export const init = async () => {
 
   Logger.debug(`Job scheduled to be executed every 7 days at 02:00`)
 
-  schedule.scheduleJob('0 2 */7 * *', deleteExpiredItems)
+  scheduleJob('0 2 */7 * *', deleteExpiredItems)
 }
