@@ -5,6 +5,7 @@ import { ArrayUtils } from '@core/arrayUtils'
 import * as NodeDef from '@core/survey/nodeDef'
 import { DataExplorerHooks, DataExplorerSelectors } from '@webapp/store/dataExplorer'
 
+import { AttributeCodeViewButton } from './AttributeCodeViewButton'
 import { DataQuerySortableItems } from './DataQuerySortableItems'
 
 type DataQuerySelectedAttributesProps = {
@@ -41,6 +42,7 @@ export const DataQuerySelectedAttributes = (props: DataQuerySelectedAttributesPr
       nodeDefUuids={attributeDefUuids}
       onItemDelete={onAttributeDelete}
       onItemsSort={onAttributeDefsSort}
+      renderItemExtra={(nodeDef) => <AttributeCodeViewButton nodeDef={nodeDef} />}
     />
   )
 }

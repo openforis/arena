@@ -1,11 +1,13 @@
 import { ArenaUuid, Numbers, Objects, Points } from '@openforis/arena-core'
 
+import { ColumnNodeDef } from '@common/model/db'
 import * as DateUtils from '@core/dateUtils'
 import * as Record from '@core/record/record'
 import * as CategoryItem from '@core/survey/categoryItem'
 import * as NodeDef from '@core/survey/nodeDef'
 import * as NodeDefLayout from '@core/survey/nodeDefLayout'
 import * as Survey from '@core/survey/survey'
+import { type CodeViewOptions, hasCodeAndLabel } from '@webapp/components/survey/codeViewOptions'
 
 // Items at a hierarchical category level can reuse the same code under different parent items
 // (e.g. per-plot numbering restarting at each sampling point), so matching by code alone is not
@@ -65,15 +67,15 @@ const valueFormattersByType = {
     categoryItemsByCodeDefUuid = null,
     keysOrSummaryFields,
     lang = null,
+    codeView = null,
   }) => {
     if (!categoryItemsByCodeDefUuid) return code
 
     const item = _findCategoryItem({ survey, nodeDef, code, categoryItemsByCodeDefUuid, keysOrSummaryFields })
     if (!item) return code
 
-    const result = NodeDefLayout.isCodeShown(cycle)(nodeDef)
-      ? CategoryItem.getLabelWithCode(lang)(item)
-      : CategoryItem.getLabel(lang)(item)
+    const codeShown = codeView?.codesVisible ?? NodeDefLayout.isCodeShown(cycle)(nodeDef)
+    const result = codeShown ? CategoryItem.getLabelWithCode(lang)(item) : CategoryItem.getLabel(lang)(item)
     return result ?? CategoryItem.getCode(item)
   },
   [NodeDef.nodeDefType.coordinate]: ({ value, srsIndex }) => {
@@ -89,8 +91,18 @@ const valueFormattersByType = {
       formatFrom: DateUtils.formats.datetimeISO,
       formatTo: DateUtils.formats.dateDefault,
     }),
+  [NodeDef.nodeDefType.taxon]: ({ nodeDef, value: code, keysOrSummaryFields, codeView = null }) => {
+    if (!codeView) return code
+    const scientificName =
+      keysOrSummaryFields[`${NodeDef.getName(nodeDef)}${ColumnNodeDef.columnSuffixTaxonScientificName}`]
+    if (Objects.isEmpty(scientificName)) return code
+    return codeView.codesVisible ? `${scientificName} (${code})` : scientificName
+  },
   [NodeDef.nodeDefType.time]: formatTimeKeyValue,
 }
+
+const isOnlyCodeVisible = ({ nodeDef, codeView }: { nodeDef: any; codeView: CodeViewOptions | null }) =>
+  codeView !== null && !codeView.codeLabelsVisible && hasCodeAndLabel(nodeDef)
 
 const extractKeyOrSummaryValue = ({
   survey,
@@ -99,6 +111,16 @@ const extractKeyOrSummaryValue = ({
   srsIndex,
   categoryItemsByCodeDefUuid = null,
   lang = null,
+  codeView = null,
+}: {
+  survey: any
+  nodeDef: any
+  record: any
+  srsIndex?: any
+  categoryItemsByCodeDefUuid?: { [codeDefUuid: ArenaUuid]: any[] } | null
+  lang?: string | null
+  // null: codes shown according to the "Show code" setting of every attribute
+  codeView?: CodeViewOptions | null
 }) => {
   const name = NodeDef.getName(nodeDef)
   let field = name
@@ -110,6 +132,7 @@ const extractKeyOrSummaryValue = ({
   if (Objects.isEmpty(value)) {
     return ''
   }
+  if (isOnlyCodeVisible({ nodeDef, codeView })) return String(keysOrSummaryFields[name] ?? value)
   const cycle = Record.getCycle(record)
   const formatter = valueFormattersByType[NodeDef.getType(nodeDef)]
   if (!formatter) {
@@ -124,6 +147,7 @@ const extractKeyOrSummaryValue = ({
     categoryItemsByCodeDefUuid,
     keysOrSummaryFields,
     lang,
+    codeView,
   })
   if ((result === null || result === value) && NodeDef.isCode(nodeDef)) {
     const label = keysOrSummaryFields[`${name}_label`]
