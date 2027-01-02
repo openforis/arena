@@ -1,0 +1,83 @@
+export default {
+  adminPasswordWarning:
+    'Promjenljiva okruženja ADMIN_PASSWORD je još uvijek postavljena. Potrebna je samo za kreiranje prvog administratora sistema: uklonite je iz promjenljivih okruženja servera.',
+  ai: {
+    title: 'Vještačka inteligencija',
+    dailyCallLimit: 'Dnevni pozivi po korisniku (podrazumijevani provajder)',
+    dailyCharLimit: 'Dnevni znakovi po korisniku (podrazumijevani provajder)',
+    defaultModel: 'Podrazumijevani model',
+    defaultProvider: 'Podrazumijevani provajder',
+    enabled: 'AI funkcije omogućene',
+    userKeys: 'Korisnici mogu dodati svoje provajdere',
+  },
+  email: {
+    title: 'Servis e-pošte',
+    notConfigured:
+      'Servis e-pošte nije konfigurisan: e-poruke (npr. pozivnice i resetovanje lozinke) se ne šalju. Podesite EMAIL_SERVICE (sendgrid, office365 ili amazonSES) i njegove postavke u promjenljivim okruženja servera, a zatim ponovo pokrenite Arena.',
+    from: 'Adresa pošiljaoca',
+    server: 'Server e-pošte',
+    service: 'Servis',
+    supportEmail: 'Adresa podrške',
+    test: {
+      failed: 'Probna e-poruka nije poslata: {{error}}',
+      send: 'Pošalji probnu e-poruku',
+      sent: 'Servis e-pošte je prihvatio probnu e-poruku za isporuku na {{to}}. Ako ne stigne, provjerite i fasciklu za neželjenu poštu.',
+      to: 'Pošalji probnu e-poruku na',
+    },
+  },
+  externalServices: {
+    title: 'Spoljni servisi',
+    planetMaps: 'Planet mape',
+    rStudio: 'RStudio',
+    whisp: 'Whisp',
+  },
+  fileStorage: {
+    title: 'Skladište fajlova',
+    location: 'Lokacija',
+    s3Region: 'S3 region',
+    test: {
+      failed: {
+        delete: 'Testni fajl je upisan i pročitan, ali nije obrisan: {{error}}',
+        read: 'Testni fajl je upisan, ali nije pročitan: {{error}}',
+        write: 'Testni fajl nije upisan: {{error}}',
+      },
+      passed: 'Testni fajl je upisan, pročitan i obrisan.',
+      run: 'Testiraj skladište fajlova',
+    },
+    type: 'Fajlovi se čuvaju u',
+    uploadLimit: 'Maksimalna veličina otpremanja',
+  },
+  info: 'Podešavanja su pročitana iz promjenljivih okruženja servera: da biste ih promijenili, izmijenite promjenljive i ponovo pokrenite Arena.',
+  security: {
+    title: 'Pristup i bezbjednost',
+    accessRequests: 'Zahtjevi za pristup dozvoljeni',
+    guestRateLimit: 'Ograničenje zahtjeva za goste',
+    https: 'Samo HTTPS',
+    loginRateLimit: 'Ograničenje neuspjelih prijava',
+    publicUrl: 'Javna adresa',
+    reCaptcha: 'reCAPTCHA',
+    selfRegistration: 'Samostalna registracija dozvoljena',
+  },
+  system: {
+    title: 'Sistem',
+    activityLog: 'Dnevnik aktivnosti',
+    activityLogCategories: 'Kategorije dnevnika aktivnosti',
+    arenaVersion: 'Verzija Arene',
+    databaseSize: 'Veličina baze podataka',
+    jobQueueConcurrency: 'Poslovi koji se izvršavaju istovremeno',
+    nodeVersion: 'Verzija Node.js',
+    postGisVersion: 'Verzija PostGIS',
+    postgresVersion: 'Verzija PostgreSQL',
+  },
+  values: {
+    all: 'Sve',
+    configured: 'Podešeno',
+    fileStorageType: {
+      db: 'Baza podataka',
+      fileSystem: 'Folder servera',
+      s3Bucket: 'Amazon S3 bucket',
+    },
+    notSet: 'Nije postavljeno',
+    unlimited: 'Neograničeno',
+  },
+}

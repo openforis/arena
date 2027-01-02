@@ -330,6 +330,7 @@ export default {
     jobMonitor: 'ジョブモニター',
     systemLogs: 'システムログ',
     authProviders: 'ログインプロバイダー',
+    systemConfiguration: '設定',
     authProvider: 'ログインプロバイダー',
 
     help: 'ヘルプ',

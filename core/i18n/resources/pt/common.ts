@@ -335,6 +335,7 @@ Para publicar sem atualizar os dados existentes, marque "Pular atualização de 
     jobMonitor: 'Monitor de tarefas',
     systemLogs: 'Registos do sistema',
     authProviders: 'Fornecedores de início de sessão',
+    systemConfiguration: 'Configuração',
     authProvider: 'Fornecedor de início de sessão',
 
     help: 'Ajuda',

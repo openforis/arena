@@ -361,6 +361,7 @@ Pokušati ponovo?`,
     jobMonitor: 'Nadzor zadataka',
     systemLogs: 'Sistemski dnevnici',
     authProviders: 'Provajderi za prijavu',
+    systemConfiguration: 'Konfiguracija',
     authProvider: 'Provajder za prijavu',
 
     help: 'Pomoć',

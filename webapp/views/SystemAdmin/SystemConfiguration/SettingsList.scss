@@ -1,0 +1,17 @@
+@use '~@webapp/style/vars' as *;
+
+.settings-list {
+  display: grid;
+  grid-template-columns: fit-content(50%) 1fr;
+  gap: 0.5rem 1.5rem;
+  margin: 0;
+
+  dt {
+    color: $colorOnSurfaceVariant;
+  }
+
+  dd {
+    margin: 0;
+    overflow-wrap: anywhere;
+  }
+}
