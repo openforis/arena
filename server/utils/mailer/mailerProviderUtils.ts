@@ -35,6 +35,19 @@ export const assertResolvedFromAddress = ({ emailService, from }) => {
   }
 }
 
+/**
+ * Mail server (host:port) of the SMTP transport options; "service" is the nodemailer alias of a well-known server.
+ */
+export const getTransportServer = (transportOptions: unknown): string | null => {
+  const { host, port, service } = (transportOptions ?? {}) as {
+    host?: string
+    port?: string | number
+    service?: string
+  }
+  if (!host) return service ?? null
+  return port ? `${host}:${port}` : host
+}
+
 export const assertNumericEnvVar = ({ emailService, variableName }) => {
   const rawValue = process.env[variableName]
 

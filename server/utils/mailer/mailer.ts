@@ -24,6 +24,8 @@ type EmailProvider = {
   validateEnv: (params: { from: string }) => void
   init?: () => void
   logTransportOptionsType?: () => string
+  // host:port of the mail server
+  getServer?: () => string | null
   sendEmail: (params: {
     to?: string | string[] | null
     bcc?: string | string[] | null
@@ -56,6 +58,15 @@ if (!emailService) {
 } else {
   throw new Error(`Invalid email service specified: ${emailService}`)
 }
+
+/**
+ * Email service in use and its settings, without credentials.
+ */
+export const getServiceInfo = (): { service: string | null; from: string | null; server: string | null } => ({
+  service: emailService ?? null,
+  from: from ?? null,
+  server: emailProvider?.getServer?.() ?? null,
+})
 
 export const sendCustomEmail = async ({
   to = null,

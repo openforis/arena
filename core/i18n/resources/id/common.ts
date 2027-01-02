@@ -333,6 +333,7 @@ Coba lagi?`,
     jobMonitor: 'Pemantau Tugas',
     systemLogs: 'Log Sistem',
     authProviders: 'Penyedia Login',
+    systemConfiguration: 'Konfigurasi',
     authProvider: 'Penyedia Login',
 
     help: 'Bantuan',

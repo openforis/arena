@@ -86,6 +86,7 @@ SENDGRID_API_KEY= # get it from https://sendgrid.com/
 # EMAIL_AUTH_USER=
 # EMAIL_AUTH_PASSWORD=
 # EMAIL_AMAZON_SES_HOST=
+# 465 or 2465 for TLS; 25, 587 or 2587 for STARTTLS
 # EMAIL_AMAZON_SES_PORT=465
 # Optional: custom email transport options could be specified.
 # EMAIL_TRANSPORT_OPTIONS=
