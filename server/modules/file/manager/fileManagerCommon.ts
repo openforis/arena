@@ -2,7 +2,7 @@ import { Objects } from '@openforis/arena-core'
 
 import { ENV } from '@core/processUtils'
 
-export const fileContentStorageTypes = { db: 'db', fileSystem: 'fileSystem', s3Bucket: 's3Bucket' }
+export const fileContentStorageTypes = { db: 'db', fileSystem: 'fileSystem', s3Bucket: 's3Bucket' } as const
 
 export const getFileContentStorageType = () => {
   if (!Objects.isEmpty(ENV.fileStoragePath)) {

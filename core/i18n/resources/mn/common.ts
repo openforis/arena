@@ -333,6 +333,7 @@ export default {
     jobMonitor: 'Ажлын хяналт',
     systemLogs: 'Системийн бүртгэл',
     authProviders: 'Нэвтрэх үйлчилгээ үзүүлэгчид',
+    systemConfiguration: 'Тохиргоо',
     authProvider: 'Нэвтрэх үйлчилгээ үзүүлэгч',
 
     help: 'Тусламж',

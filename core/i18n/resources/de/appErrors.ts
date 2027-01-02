@@ -149,11 +149,14 @@ export default {
     recordOwnedByAnotherUser:
       'Datensatz „{{recordKeyValues}}“ kann nicht aktualisiert werden, da er einem anderen Benutzer gehört',
   },
+  emailServiceNotConfigured: 'Der E-Mail-Dienst ist auf dem Server nicht konfiguriert',
   entryDataNotFound: 'Eingabedaten nicht gefunden: {{entryName}}',
   expression: {
     identifierNotFound: '$t(expression.identifierNotFound)',
     undefinedFunction: '$t(expression.undefinedFunction)',
   },
+  fileStorageTestNotAvailable:
+    'Die Dateien werden in der Datenbank gespeichert: Es gibt keinen anderen Dateispeicher zum Testen',
   forbidden: 'Sie sind dazu nicht berechtigt.',
   functionHasTooFewArguments: 'Funktion {{fnName}} benötigt mindestens {{minArity}} Argumente (erhalten: {{numArgs}})',
   functionHasTooManyArguments:

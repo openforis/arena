@@ -1,0 +1,83 @@
+export default {
+  adminPasswordWarning:
+    'A variável de ambiente ADMIN_PASSWORD ainda está definida. Só é necessária para criar o primeiro administrador do sistema: remova-a das variáveis de ambiente do servidor.',
+  ai: {
+    title: 'Inteligência artificial',
+    dailyCallLimit: 'Chamadas diárias por usuário (provedor padrão)',
+    dailyCharLimit: 'Caracteres diários por usuário (provedor padrão)',
+    defaultModel: 'Modelo padrão',
+    defaultProvider: 'Provedor padrão',
+    enabled: 'Recursos de IA ativados',
+    userKeys: 'Os usuários podem adicionar seus próprios provedores',
+  },
+  email: {
+    title: 'Serviço de e-mail',
+    notConfigured:
+      'O serviço de e-mail não está configurado: não são enviados e-mails (p. ex. convites e redefinições de palavra-passe). Defina EMAIL_SERVICE (sendgrid, office365 ou amazonSES) e as respetivas definições nas variáveis de ambiente do servidor e reinicie o Arena.',
+    from: 'Endereço do remetente',
+    server: 'Servidor de e-mail',
+    service: 'Serviço',
+    supportEmail: 'Endereço de suporte',
+    test: {
+      failed: 'E-mail de teste não enviado: {{error}}',
+      send: 'Enviar e-mail de teste',
+      sent: 'E-mail de teste aceite pelo serviço de e-mail para entrega a {{to}}. Se não chegar, verifique também a pasta de spam/lixo eletrónico.',
+      to: 'Enviar um e-mail de teste para',
+    },
+  },
+  externalServices: {
+    title: 'Serviços externos',
+    planetMaps: 'Mapas do Planet',
+    rStudio: 'RStudio',
+    whisp: 'Whisp',
+  },
+  fileStorage: {
+    title: 'Armazenamento de arquivos',
+    location: 'Localização',
+    s3Region: 'Região do S3',
+    test: {
+      failed: {
+        delete: 'Arquivo de teste gravado e lido, mas não excluído: {{error}}',
+        read: 'Arquivo de teste gravado, mas não lido: {{error}}',
+        write: 'Arquivo de teste não gravado: {{error}}',
+      },
+      passed: 'O arquivo de teste foi gravado, lido e excluído.',
+      run: 'Testar o armazenamento de arquivos',
+    },
+    type: 'Arquivos armazenados em',
+    uploadLimit: 'Tamanho máximo de envio',
+  },
+  info: 'Definições lidas das variáveis de ambiente do servidor: para as alterar, edite as variáveis e reinicie o Arena.',
+  security: {
+    title: 'Acesso e segurança',
+    accessRequests: 'Solicitações de acesso permitidas',
+    guestRateLimit: 'Limite de solicitações para convidados',
+    https: 'Somente HTTPS',
+    loginRateLimit: 'Limite de logins com falha',
+    publicUrl: 'Endereço público',
+    reCaptcha: 'reCAPTCHA',
+    selfRegistration: 'Autorregistro permitido',
+  },
+  system: {
+    title: 'Sistema',
+    activityLog: 'Registro de atividades',
+    activityLogCategories: 'Categorias do registro de atividades',
+    arenaVersion: 'Versão do Arena',
+    databaseSize: 'Tamanho do banco de dados',
+    jobQueueConcurrency: 'Tarefas executadas ao mesmo tempo',
+    nodeVersion: 'Versão do Node.js',
+    postGisVersion: 'Versão do PostGIS',
+    postgresVersion: 'Versão do PostgreSQL',
+  },
+  values: {
+    all: 'Todas',
+    configured: 'Configurado',
+    fileStorageType: {
+      db: 'Banco de dados',
+      fileSystem: 'Pasta do servidor',
+      s3Bucket: 'Bucket do Amazon S3',
+    },
+    notSet: 'Não definido',
+    unlimited: 'Ilimitado',
+  },
+}

@@ -313,6 +313,7 @@ Para publicar sin actualizar los datos existentes, marque "Omitir actualización
     jobMonitor: 'Monitor de trabajos',
     systemLogs: 'Registros del sistema',
     authProviders: 'Proveedores de inicio de sesión',
+    systemConfiguration: 'Configuración',
     authProvider: 'Proveedor de inicio de sesión',
 
     help: 'Ayuda',

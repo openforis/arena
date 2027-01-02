@@ -82,7 +82,8 @@ docker logs -f arena
 ```
 
 Open `http://<server-ip>:9090` and log in with `ADMIN_EMAIL` and `ADMIN_PASSWORD`. Then remove `ADMIN_PASSWORD`
-from `arena.env` and change the password in Arena (**Change password**).
+from `arena.env` and change the password in Arena (**Change password**). Check that emails are sent with a test email in
+**System Administration > Configuration**.
 
 ## 5. HTTPS with nginx and Let's Encrypt
 

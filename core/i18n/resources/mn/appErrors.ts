@@ -135,11 +135,13 @@ export default {
       '"{{recordKeyValues}}" бичлэг өөр хэрэглэгчийн бүлэгт харьяалагддаг тул шинэчлэх боломжгүй',
     recordOwnedByAnotherUser: '"{{recordKeyValues}}" бичлэг өөр хэрэглэгчид харьяалагддаг тул шинэчлэх боломжгүй',
   },
+  emailServiceNotConfigured: 'Сервер дээр имэйл үйлчилгээ тохируулагдаагүй байна',
   entryDataNotFound: 'Оролтын өгөгдөл олдсонгүй: {{entryName}}',
   expression: {
     identifierNotFound: 'Танигч олдсонгүй',
     undefinedFunction: 'Тодорхойлогдоогүй функц',
   },
+  fileStorageTestNotAvailable: 'Файлууд өгөгдлийн санд хадгалагддаг: шалгах өөр файлын хадгалалт байхгүй',
   forbidden: 'Танд үүнийг хийх эрх байхгүй.',
   functionHasTooFewArguments: 'Функц {{fnName}} нь дор хаяж {{minArity}} шаарддаг ({{numArgs}} авсан)',
   functionHasTooManyArguments: 'Функц {{fnName}} нь хамгийн ихдээ {{maxArity}} зөвшөөрдөг ({{numArgs}} авсан)',

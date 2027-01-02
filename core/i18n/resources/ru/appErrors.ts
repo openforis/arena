@@ -137,11 +137,13 @@ export default {
     recordOwnedByAnotherUser:
       'Невозможно обновить запись "{{recordKeyValues}}", так как она принадлежит другому пользователю',
   },
+  emailServiceNotConfigured: 'Служба электронной почты не настроена на сервере',
   entryDataNotFound: 'Данные записи не найдены: {{entryName}}',
   expression: {
     identifierNotFound: 'Идентификатор не найден',
     undefinedFunction: 'Неопределенная функция',
   },
+  fileStorageTestNotAvailable: 'Файлы хранятся в базе данных: другого хранилища файлов для проверки нет',
   forbidden: 'У вас нет прав на это действие.',
   functionHasTooFewArguments: 'Функция {{fnName}} требует как минимум {{minArity}} (получено {{numArgs}})',
   functionHasTooManyArguments: 'Функция {{fnName}} принимает не более {{maxArity}} (получено {{numArgs}})',

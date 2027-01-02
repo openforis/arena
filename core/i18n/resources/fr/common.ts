@@ -335,6 +335,7 @@ Réessayer ?`,
     jobMonitor: 'Moniteur des tâches',
     systemLogs: 'Journaux système',
     authProviders: 'Fournisseurs de connexion',
+    systemConfiguration: 'Configuration',
     authProvider: 'Fournisseur de connexion',
 
     help: 'Aide',
