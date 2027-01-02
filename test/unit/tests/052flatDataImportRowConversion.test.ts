@@ -78,7 +78,7 @@ describe.each(fileFormats)('Data import: conversion of %s rows into node values'
     ])
     expect(items).toHaveLength(3)
     expect(items[0].errors.map((e: any) => e.key)).toEqual(['validationErrors:dataImport.invalidNumber'])
-    expect(items[1].errors.map((e: any) => e.key)).toEqual(['validationErrors:dataImport.invalidCode'])
+    expect(items[1].errors.map((e: any) => e.key)).toEqual(['validationErrors:dataImport.invalidCodeValidCodes'])
     expect(items[2].errors).toEqual([])
   })
 

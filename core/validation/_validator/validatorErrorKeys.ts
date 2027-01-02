@@ -63,6 +63,8 @@ export const ValidatorErrorKeys = {
     recordKeyMissingOrInvalid: 'validationErrors:dataImport.recordKeyMissingOrInvalid',
     recordNotEditable: 'validationErrors:dataImport.recordNotEditable',
     recordNotFound: 'validationErrors:dataImport.recordNotFound',
+    tableImportDuplicateKey: 'validationErrors:dataImport.tableImportDuplicateKey',
+    tableImportDestinationMismatch: 'validationErrors:dataImport.tableImportDestinationMismatch',
   },
 
   expressions: {

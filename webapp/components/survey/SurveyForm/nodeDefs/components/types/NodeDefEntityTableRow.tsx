@@ -1,6 +1,6 @@
 import { forwardRef, useImperativeHandle, useRef, useState } from 'react'
 
-import type { ArenaAnyNodeDef, ArenaRecordNode } from '@openforis/arena-core'
+import type { ArenaAnyNodeDef, ArenaRecordNode, ArenaUuid } from '@openforis/arena-core'
 
 import * as NodeDef from '@core/survey/nodeDef'
 import * as NodeDefLayout from '@core/survey/nodeDefLayout'
@@ -10,6 +10,7 @@ import { elementOffset } from '@webapp/utils/domUtils'
 import NodeDeleteButton from '../NodeDeleteButton'
 
 import NodeDefEntityTableCell from './NodeDefEntityTableCell'
+import TableRowSelectionCell from './TableRowSelectionCell'
 
 type NodeDefEntityTableRowProps = {
   edit: boolean
@@ -23,6 +24,12 @@ type NodeDefEntityTableRowProps = {
   canEditRecord: boolean
   renderType: string
   i?: any
+  onToggleRowSelection?: (nodeUuid: ArenaUuid) => void
+  onToggleSelectAll?: (selectAll: boolean) => void
+  rowSelectionAllSelected?: boolean
+  rowSelectionEnabled?: boolean
+  rowSelectionIndeterminate?: boolean
+  selectedNodeUuids?: ArenaUuid[]
   // other props are passed through to the cells
   [key: string]: any
 }
@@ -38,7 +45,13 @@ const NodeDefEntityTableRow = forwardRef((props: NodeDefEntityTableRowProps, ref
     node = null,
     nodeDef,
     nodeDefColumns = [],
+    onToggleRowSelection,
+    onToggleSelectAll,
     renderType,
+    rowSelectionAllSelected = false,
+    rowSelectionEnabled = false,
+    rowSelectionIndeterminate = false,
+    selectedNodeUuids = [],
   } = props
 
   const placeholderRef = useRef<HTMLDivElement>(null)
@@ -139,6 +152,20 @@ const NodeDefEntityTableRow = forwardRef((props: NodeDefEntityTableRowProps, ref
 
   return (
     <div ref={rowRef} className={className} data-testid={id} id={`${NodeDef.getUuid(nodeDef)}_${i}`}>
+      {rowSelectionEnabled && (
+        <TableRowSelectionCell
+          allSelected={rowSelectionAllSelected}
+          indeterminate={rowSelectionIndeterminate}
+          isHeader={renderType === NodeDefLayout.renderType.tableHeader}
+          node={node}
+          nodeDefName={NodeDef.getName(nodeDef)}
+          onToggleRow={onToggleRowSelection}
+          onToggleSelectAll={onToggleSelectAll}
+          rowIndex={typeof i === 'number' ? i : null}
+          selectedNodeUuids={selectedNodeUuids}
+        />
+      )}
+
       {nodeDefColumns.map((nodeDefChild) => (
         <NodeDefEntityTableCell
           key={nodeDefChild.uuid}

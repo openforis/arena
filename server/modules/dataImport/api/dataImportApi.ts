@@ -1,14 +1,21 @@
 import type { Router } from 'express'
 
+import * as Survey from '@core/survey/survey'
+import SystemError, { StatusCodes } from '@core/systemError'
 import * as JobUtils from '@server/job/jobUtils'
 import {
   processChunkedFileForBackgroundMerge,
   storeUploadedFileForJob,
 } from '@server/modules/file/service/requestChunkedFileProcessor'
 import * as Request from '@server/utils/request'
-import { requireRecordCreatePermission } from '../../auth/authApiMiddleware'
+import {
+  requireRecordCreatePermission,
+  requireRecordEditPermission,
+} from '../../auth/authApiMiddleware'
+import * as SurveyManager from '../../survey/manager/surveyManager'
 import * as DataImportService from '../service/dataImportService'
 import { DataImportTemplateService } from '../service/dataImportTemplateService'
+import { assertTableImportAllowed, parseTableImportDestination } from '../service/tableImportDestination'
 
 const uriPrefix = '/survey/:surveyId/data-import'
 
@@ -30,13 +37,23 @@ export const init = (app: Router) => {
     res.json({ job: jobSerialized })
   })
 
-  app.post(`${uriPrefix}/flat-data`, requireRecordCreatePermission, async (req, res) => {
+  const requireFlatDataImportPermission = (req, res, next) => {
+    const { recordUuid, parentNodeUuid } = Request.getParams(req)
+    if (recordUuid || parentNodeUuid) {
+      return requireRecordEditPermission(req, res, next)
+    }
+    return requireRecordCreatePermission(req, res, next)
+  }
+
+  app.post(`${uriPrefix}/flat-data`, requireFlatDataImportPermission, async (req, res) => {
     const user = Request.getUser(req)
     const {
       fileFormat,
       surveyId,
       cycle,
       nodeDefUuid,
+      recordUuid,
+      parentNodeUuid,
       dryRun,
       insertNewRecords,
       insertMissingNodes,
@@ -58,6 +75,8 @@ export const init = (app: Router) => {
         fileFormat,
         cycle,
         nodeDefUuid,
+        recordUuid,
+        parentNodeUuid,
         dryRun,
         insertNewRecords,
         insertMissingNodes,
@@ -82,6 +101,29 @@ export const init = (app: Router) => {
       nodeDefUuid,
       includeFiles,
       fileFormat,
+      res,
+    })
+  })
+
+  app.get(`${uriPrefix}/flat-data/table-template`, requireRecordEditPermission, async (req, res) => {
+    const { surveyId, nodeDefUuid, cycle, fileFormat, recordUuid, parentNodeUuid } = Request.getParams(req)
+    const destination = parseTableImportDestination({ recordUuid, parentNodeUuid, nodeDefUuid })
+    if (!destination) {
+      throw new SystemError(
+        'Table import requires both recordUuid and parentNodeUuid',
+        {},
+        StatusCodes.BAD_REQUEST
+      )
+    }
+    const survey = await SurveyManager.fetchSurveyAndNodeDefsBySurveyId({ surveyId, cycle })
+    assertTableImportAllowed({ nodeDef: Survey.getNodeDefByUuid(destination.nodeDefUuid)(survey) })
+    await DataImportTemplateService.exportDataImportTemplate({
+      surveyId,
+      cycle,
+      nodeDefUuid,
+      includeFiles: false,
+      fileFormat,
+      omitAncestorKeys: true,
       res,
     })
   })

@@ -3,6 +3,7 @@ import type { Response as ExpressResponse } from 'express'
 import type { ArenaAnyNodeDef, ArenaSurvey, ArenaUuid } from '@openforis/arena-core'
 import { FlatDataExportModel, PointFactory } from '@openforis/arena-core'
 
+import { templateExampleCode, templateExampleTaxonCode } from '@common/dataImport'
 import * as DateUtils from '@core/dateUtils'
 import * as Node from '@core/record/node'
 import * as StringUtils from '@core/stringUtils'
@@ -14,6 +15,8 @@ import * as FileUtils from '@server/utils/file/fileUtils'
 import * as FlatDataWriter from '@server/utils/file/flatDataWriter'
 import { ZipArchiver } from '@server/utils/file/zipArchiver'
 import { contentTypes, setContentTypeFile } from '@server/utils/response'
+
+import { omitAncestorKeyColumns } from './tableImportTemplateColumns'
 
 let templateFileValue = null
 {
@@ -39,7 +42,7 @@ export const getTimeTemplateValue = ({ nodeDef }: { nodeDef: ArenaAnyNodeDef }) 
 
 const valuesByNodeDefType = {
   [NodeDef.nodeDefType.boolean]: () => true,
-  [NodeDef.nodeDefType.code]: () => 'CATEGORY_CODE',
+  [NodeDef.nodeDefType.code]: () => templateExampleCode,
   [NodeDef.nodeDefType.coordinate]: ({ valueProp }) => {
     const coordinate = PointFactory.createInstance({ x: 41.8830209, y: 12.4879562 })
     return coordinate[valueProp]
@@ -48,7 +51,7 @@ const valuesByNodeDefType = {
   [NodeDef.nodeDefType.decimal]: () => 123.45,
   [NodeDef.nodeDefType.file]: ({ valueProp }) => templateFileValue[valueProp],
   [NodeDef.nodeDefType.integer]: () => 123,
-  [NodeDef.nodeDefType.taxon]: () => 'TAXON_CODE',
+  [NodeDef.nodeDefType.taxon]: () => templateExampleTaxonCode,
   [NodeDef.nodeDefType.text]: () => 'Text',
   [NodeDef.nodeDefType.time]: getTimeTemplateValue,
 }
@@ -58,11 +61,13 @@ const extractDataImportTemplate = ({
   cycle,
   nodeDefUuid,
   includeFiles,
+  omitAncestorKeys = false,
 }: {
   survey: ArenaSurvey
   cycle: string
   nodeDefUuid: ArenaUuid
   includeFiles: boolean
+  omitAncestorKeys?: boolean
 }) => {
   const nodeDef = Survey.getNodeDefByUuid(nodeDefUuid)(survey)
   const exportModel = new FlatDataExportModel({
@@ -76,7 +81,10 @@ const extractDataImportTemplate = ({
       includeReadOnlyAttributes: false,
     },
   })
-  const template = exportModel.columns.reduce((acc, column) => {
+  const columns = omitAncestorKeys
+    ? omitAncestorKeyColumns({ survey, nodeDefUuid, columns: exportModel.columns })
+    : exportModel.columns
+  const template = columns.reduce((acc, column) => {
     const { header, nodeDef, valueProp } = column
     const value = nodeDef ? valuesByNodeDefType[NodeDef.getType(nodeDef)]({ valueProp, nodeDef }) : ''
     return { ...acc, [header]: value }
@@ -90,6 +98,7 @@ const exportDataImportTemplate = async ({
   cycle,
   nodeDefUuid,
   includeFiles,
+  omitAncestorKeys,
   fileFormat,
   res,
 }: {
@@ -97,12 +106,19 @@ const exportDataImportTemplate = async ({
   cycle: string
   nodeDefUuid: ArenaUuid
   includeFiles: boolean
+  omitAncestorKeys?: boolean
   fileFormat: string
   res: ExpressResponse
 }) => {
   const survey = await SurveyManager.fetchSurveyAndNodeDefsBySurveyId({ surveyId, cycle })
 
-  const { template, nodeDef } = extractDataImportTemplate({ survey, cycle, nodeDefUuid, includeFiles })
+  const { template, nodeDef } = extractDataImportTemplate({
+    survey,
+    cycle,
+    nodeDefUuid,
+    includeFiles,
+    omitAncestorKeys,
+  })
 
   setContentTypeFile({ res, fileName: `data_import_template_${NodeDef.getName(nodeDef)}.${fileFormat}`, fileFormat })
 

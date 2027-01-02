@@ -57,11 +57,16 @@ export default {
     invalidHeaders: 'Хүчингүй баганууд: {{invalidHeaders}}',
     invalidBoolean: 'Багана {{headers}}-д хүчингүй боол утга: {{value}}',
     invalidCode: `'{{attributeName}}' шинж чанарт хүчингүй код: {{code}}`,
+    invalidCodeValidCodes: `'{{code}}' нь '{{attributeName}}'-д хүчинтэй код биш. Хүчинтэй кодууд: {{validCodes}}.`,
+    invalidTemplateExampleCode: `'{{code}}' нь импортын загварын жишээ утга бөгөөд '{{attributeName}}'-ийн код биш. Жишээ мөрийг өөрийн өгөгдлөөр солино уу.`,
+    invalidTemplateExampleCodeValidCodes: `'{{code}}' нь импортын загварын жишээ утга бөгөөд '{{attributeName}}'-ийн код биш. Жишээ мөрийг өөрийн өгөгдлөөр солино уу. Хүчинтэй кодууд: {{validCodes}}.`,
     invalidCoordinate: 'Багана {{headers}}-д хүчингүй координат: {{value}}',
     invalidDate:
       'Багана {{headers}}-д хүчингүй огноо: {{value}}. Огноог ҮҮ-СА-ӨД эсвэл ӨД/СА/ЖИЛ форматаар байх ёстой. Жишээ нь: 2023-01-15 эсвэл 15/01/2023',
     invalidNumber: 'Багана {{headers}}-д хүчингүй тоо: {{value}}',
     invalidTaxonCode: 'Багана {{headers}}-д хүчингүй таксоны код: {{value}}',
+    invalidTemplateExampleTaxonCode:
+      "'{{value}}' нь импортын загварын жишээ утга бөгөөд {{headers}} баганын таксоны код биш. Жишээ мөрийг өөрийн өгөгдлөөр солино уу.",
     invalidTime:
       'Багана {{headers}}-д хүчингүй цаг: {{value}}. Цагийг ЦАГ:МИНУТ эсвэл ЦАГ:МИНУТ:СЕКУНД форматаар байх ёстой. Жишээ нь: 09:45, 16:30 эсвэл 09:45:30',
     missingRequiredHeaders: 'Шаардлагатай баганууд дутуу: {{missingRequiredHeaders}}',
@@ -73,6 +78,9 @@ export default {
     recordKeyMissingOrInvalid: 'Түлхүүр шинж чанар "{{keyName}}"-д дутуу эсвэл хүчингүй утга',
     recordNotEditable: 'Түлхүүр "{{keyValues}}"-тэй бичлэгийг шинэчлэх боломжгүй: танд үүнийг засах эрх байхгүй',
     recordNotFound: 'Түлхүүр "{{keyValues}}"-тэй бичлэг олдсонгүй',
+    tableImportDuplicateKey:
+      'Давхардсан түлхүүр {{keyValues}}: энэ түлхүүрийг {{duplicateRow}} мөрөнд аль хэдийн ашигласан.',
+    tableImportDestinationMismatch: 'The import destination does not match the open table',
   },
   expressions: {
     cannotGetChildOfAttribute: 'шинж чанар {{parentName}}-ийн хүүхэд зангилаа {{childName}}-г авах боломжгүй',

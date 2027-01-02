@@ -57,11 +57,16 @@ export default {
     invalidHeaders: 'Неверные столбцы: {{invalidHeaders}}',
     invalidBoolean: 'Неверное логическое значение в столбце {{headers}}: {{value}}',
     invalidCode: `Неверный код для атрибута '{{attributeName}}': {{code}}`,
+    invalidCodeValidCodes: `'{{code}}' не является допустимым кодом для '{{attributeName}}'. Допустимые коды: {{validCodes}}.`,
+    invalidTemplateExampleCode: `'{{code}}' — пример значения из шаблона импорта, а не код '{{attributeName}}'. Замените строку примера своими данными.`,
+    invalidTemplateExampleCodeValidCodes: `'{{code}}' — пример значения из шаблона импорта, а не код '{{attributeName}}'. Замените строку примера своими данными. Допустимые коды: {{validCodes}}.`,
     invalidCoordinate: 'Неверная координата в столбце {{headers}}: {{value}}',
     invalidDate:
       'Неверная дата в столбце {{headers}}: {{value}}. Даты должны быть отформатированы как YYYY-MM-DD или DD/MM/YYYY. Например, 2023-01-15 или 15/01/2023',
     invalidNumber: 'Неверное число в столбце {{headers}}: {{value}}',
     invalidTaxonCode: 'Неверный код в столбце {{headers}}: {{value}}',
+    invalidTemplateExampleTaxonCode:
+      "'{{value}}' — пример значения из шаблона импорта, а не код таксона в столбце {{headers}}. Замените строку примера своими данными.",
     invalidTime:
       'Неверное время в столбце {{headers}}: {{value}}. Время должно быть отформатировано как HH:mm или HH:mm:ss. Например, 09:45, 16:30 или 09:45:30',
     missingRequiredHeaders: 'Отсутствуют обязательные столбцы: {{missingRequiredHeaders}}',
@@ -73,6 +78,8 @@ export default {
     recordKeyMissingOrInvalid: 'Отсутствует или неверное значение для ключевого атрибута "{{keyName}}"',
     recordNotEditable: 'Запись с ключами "{{keyValues}}" не может быть обновлена: у вас нет прав на ее редактирование',
     recordNotFound: 'Запись с ключами "{{keyValues}}" не найдена',
+    tableImportDuplicateKey: 'Повторяющийся ключ {{keyValues}}: этот ключ уже используется в строке {{duplicateRow}}.',
+    tableImportDestinationMismatch: 'The import destination does not match the open table',
   },
   expressions: {
     cannotGetChildOfAttribute: 'невозможно получить дочерний узел {{childName}} атрибута {{parentName}}',

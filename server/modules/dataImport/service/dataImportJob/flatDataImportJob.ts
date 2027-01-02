@@ -1,8 +1,16 @@
 import { setImmediate as waitForEventLoop } from 'node:timers/promises'
 
-import { type ArenaRecordNode, type ArenaSurvey, ArenaUuid, Objects, RecordUpdateResult } from '@openforis/arena-core'
+import {
+  type ArenaRecord,
+  type ArenaRecordNode,
+  type ArenaSurvey,
+  ArenaUuid,
+  Objects,
+  RecordUpdateResult,
+} from '@openforis/arena-core'
 
 import * as Node from '@core/record/node'
+import { NodeValues } from '@core/record/nodeValues'
 import * as Record from '@core/record/record'
 import * as NodeDef from '@core/survey/nodeDef'
 import * as Survey from '@core/survey/survey'
@@ -17,6 +25,17 @@ import * as RecordManager from '@server/modules/record/manager/recordManager'
 import { RecordsUpdateThreadService } from '@server/modules/record/service/update/surveyRecordsThreadService'
 import * as SurveyManager from '@server/modules/survey/manager/surveyManager'
 import * as FlatDataReader from '@server/utils/file/flatDataReader'
+import {
+  assertTableImportAllowed,
+  resolveTableImportDestination,
+  type TableImportDestination,
+} from '../tableImportDestination'
+import { formatTableImportKeyValues } from '../tableImportKeyFormat'
+import { classifyTableImportRow } from '../tableImportRowClassifier'
+import {
+  buildExistingTableImportRowValuesByName,
+  buildIncomingTableImportRowValuesByName,
+} from '../tableImportRowValues'
 
 import DataImportBaseJob from './dataImportBaseJob'
 import { DataImportFileReader } from './dataImportFileReader'
@@ -26,6 +45,83 @@ import { DataImportJobRecordProvider } from './recordProvider'
 const defaultErrorKey = 'error'
 // Maximum time (ms) spent processing rows without letting the event loop process timers and messages.
 const eventLoopYieldIntervalMillis = 200
+
+const formatImportErrorDetails = (error: unknown): string => {
+  if (error instanceof Error && error.message) return error.message
+  if (typeof error === 'string' || typeof error === 'number' || typeof error === 'boolean') return String(error)
+  return 'Unknown error'
+}
+
+const isKeyedImportError = (error: unknown): error is { key?: string; params?: unknown } =>
+  typeof error === 'object' && error !== null
+
+const getOrCreateTableImportEntity = async ({
+  record,
+  valuesByDefUuid,
+  tableImportDestination,
+  insertMissingNodes,
+  sideEffect,
+  entityKeysIndexCache,
+  evaluationContext,
+}: {
+  record: ArenaRecord
+  valuesByDefUuid: Record<string, unknown>
+  tableImportDestination: TableImportDestination
+  insertMissingNodes: boolean
+  sideEffect: boolean
+  entityKeysIndexCache: Record.EntityKeysIndexCache
+  evaluationContext: ReturnType<typeof createRecordEvaluationContext>
+}) => {
+  const { parentNodeUuid, nodeDefUuid } = tableImportDestination
+  const parentNode = Record.getNodeByUuid(parentNodeUuid)(record)
+  if (!parentNode) {
+    throw new Error(`Table import parent node not found: ${parentNodeUuid}`)
+  }
+
+  return Record.getOrCreateEntityByKeys({
+    ...evaluationContext,
+    entityDefUuid: nodeDefUuid,
+    parentNode,
+    valuesByDefUuid,
+    insertMissingNodes,
+    sideEffect,
+    updateDependents: false,
+    entityKeysIndexCache,
+  })(record)
+}
+
+const buildTableImportKey = ({
+  survey,
+  nodeDefUuid,
+  valuesByDefUuid,
+}: {
+  survey: ArenaSurvey
+  nodeDefUuid: ArenaUuid
+  valuesByDefUuid: Record<string, unknown>
+}) => {
+  const tableDef = Survey.getNodeDefByUuid(nodeDefUuid)(survey)
+  return Survey.getNodeDefKeys(tableDef)(survey)
+    .map((keyDef) => JSON.stringify(valuesByDefUuid[NodeDef.getUuid(keyDef)] ?? null))
+    .join('|')
+}
+
+const areTableImportValuesEqual = ({
+  survey,
+  tableDefUuid,
+  key,
+  left,
+  right,
+}: {
+  survey: ArenaSurvey
+  tableDefUuid: ArenaUuid
+  key: string
+  left: unknown
+  right: unknown
+}) => {
+  const nodeDef = Survey.getNodeDefByName(key)(survey)
+  if (!nodeDef || NodeDef.getParentUuid(nodeDef) !== tableDefUuid) return left === right
+  return NodeValues.isValueEqual({ survey, nodeDef, value: left, valueSearch: right })
+}
 
 const determineAncestorMultipleEntityDefUuid = ({
   survey,
@@ -65,6 +161,10 @@ export default class FlatDataImportJob extends DataImportBaseJob {
   nodesPendingDependentsUpdateByUuid: Map<ArenaUuid, ArenaRecordNode>
   updatedFilesByName: { [fileName: string]: SurveyFile.SurveyFile }
   updatedFilesByUuid: { [fileUuid: ArenaUuid]: SurveyFile.SurveyFile }
+  tableImportAddedRows: number
+  tableImportSeenKeys: Map<string, number>
+  tableImportSkippedRows: number
+  tableImportUpdatedRows: number
 
   constructor(params, type = FlatDataImportJob.type) {
     super(type, params)
@@ -86,18 +186,36 @@ export default class FlatDataImportJob extends DataImportBaseJob {
     // (valid only for the current record)
     this.entityKeysIndexCache = new Record.EntityKeysIndexCache()
     this.lastEventLoopYieldTime = Date.now()
+    this.tableImportAddedRows = 0
+    this.tableImportUpdatedRows = 0
+    this.tableImportSkippedRows = 0
+    this.tableImportSeenKeys = new Map<string, number>()
+  }
+
+  getImportContext() {
+    return { ...this.params, ...this.context }
   }
 
   async onStart() {
     await super.onStart()
     const survey = await this.fetchSurvey()
-    this.setContext({ survey })
+    const { includeFiles, filePath, insertNewRecords } = this.context
 
-    const { includeFiles, filePath, nodeDefUuid } = this.context
+    const tableImportDestination = resolveTableImportDestination(this.getImportContext())
+    if (tableImportDestination) {
+      assertTableImportAllowed({ nodeDef: Survey.getNodeDefByUuid(tableImportDestination.nodeDefUuid)(survey) })
+      if (insertNewRecords) {
+        throw new Error('Table import cannot insert new root records')
+      }
+      this.setContext({ survey, tableImportDestination })
+    } else {
+      this.setContext({ survey })
+    }
 
     this.dataImportFileReader = new DataImportFileReader({ filePath, includeFiles })
     await this.dataImportFileReader.init()
 
+    const { nodeDefUuid } = this.getImportContext()
     // determine ancestor multiple entity definition that will be considererd during data import
     this.ancestorMultipleEntityDefUuid = determineAncestorMultipleEntityDefUuid({ survey, nodeDefUuid })
   }
@@ -206,7 +324,9 @@ export default class FlatDataImportJob extends DataImportBaseJob {
   }
 
   async createFlatDataReader() {
-    const { cycle, nodeDefUuid, survey, fileFormat, includeFiles } = this.context
+    const { cycle, survey, fileFormat, includeFiles } = this.context
+    const tableImportDestination = resolveTableImportDestination(this.getImportContext())
+    const nodeDefUuid = tableImportDestination?.nodeDefUuid ?? this.context.nodeDefUuid
 
     const stream = await this.dataImportFileReader.getCsvFileStream()
 
@@ -219,6 +339,7 @@ export default class FlatDataImportJob extends DataImportBaseJob {
       cycle,
       nodeDefUuid,
       includeFiles,
+      omitAncestorKeys: Boolean(tableImportDestination),
       onRowItem: (item) => this.onRowItem(item),
     })
   }
@@ -248,8 +369,90 @@ export default class FlatDataImportJob extends DataImportBaseJob {
     return createRecordEvaluationContext({ user, survey })
   }
 
+  findTableImportEntity({
+    record,
+    valuesByDefUuid,
+    tableImportDestination,
+  }: {
+    record: ArenaRecord
+    valuesByDefUuid: Record<string, unknown>
+    tableImportDestination: TableImportDestination
+  }) {
+    const { survey } = this.getRecordEvaluationContext()
+    const { parentNodeUuid, nodeDefUuid } = tableImportDestination
+    const parentNode = Record.getNodeByUuid(parentNodeUuid)(record)
+    if (!parentNode) return null
+
+    return Record.findChildByKeyValues({
+      survey,
+      parentNode,
+      childDefUuid: nodeDefUuid,
+      keyValuesByDefUuid: valuesByDefUuid,
+      entityKeysIndexCache: this.entityKeysIndexCache,
+    })(record)
+  }
+
+  recordTableImportDryRunClassification({
+    existingEntity,
+    record,
+    tableImportDestination,
+    valuesByDefUuid,
+    rowErrors,
+    hasInvalidKeys,
+  }: {
+    existingEntity: ArenaRecordNode | null
+    record: ArenaRecord
+    tableImportDestination: TableImportDestination
+    valuesByDefUuid: Record<string, unknown>
+    rowErrors: unknown[]
+    hasInvalidKeys: boolean
+  }) {
+    const { survey } = this.getRecordEvaluationContext()
+    const { nodeDefUuid } = tableImportDestination
+    let errors = rowErrors
+    if (rowErrors.length === 0 && hasInvalidKeys) {
+      errors = [{ key: 'invalidKeys' }]
+    }
+    const incomingValues = buildIncomingTableImportRowValuesByName({
+      survey,
+      tableDefUuid: nodeDefUuid,
+      valuesByDefUuid,
+    })
+    const existingValues = existingEntity
+      ? buildExistingTableImportRowValuesByName({
+          survey,
+          tableDefUuid: nodeDefUuid,
+          record,
+          entity: existingEntity,
+          valuesByDefUuid,
+        })
+      : null
+
+    switch (
+      classifyTableImportRow({
+        existingValues,
+        incomingValues,
+        errors,
+        areValuesEqual: (key, left, right) =>
+          areTableImportValuesEqual({ survey, tableDefUuid: nodeDefUuid, key, left, right }),
+      })
+    ) {
+      case 'add':
+        this.tableImportAddedRows += 1
+        break
+      case 'update':
+        this.tableImportUpdatedRows += 1
+        break
+      case 'skip':
+        this.tableImportSkippedRows += 1
+        break
+      default:
+        break
+    }
+  }
+
   fetchOrCreateRecord({ valuesByDefUuid }) {
-    const { currentRecord, context, tx } = this
+    const { currentRecord, tx } = this
     const flushCallback = async () => {
       // dependents must be updated (and persisted) before another record is fetched
       await this.updatePendingDependents()
@@ -259,116 +462,297 @@ export default class FlatDataImportJob extends DataImportBaseJob {
       valuesByDefUuid,
       currentRecord,
       flushCallback,
-      context,
+      context: this.getImportContext(),
       tx,
     })
   }
 
   async onRowItem({ valuesByDefUuid, refDataByDefUuid, errors, hasInvalidKeys }) {
-    const { context } = this
-    const { includeFiles, insertMissingNodes } = context
-
     await this.yieldToEventLoopIfNeeded()
-
-    if (this.isCanceled()) {
-      return
-    }
+    if (this.isCanceled()) return
 
     this.incrementProcessedItems()
     if (this.processed % 1000 === 0) {
       this.logDebug(`${this.processed} items processed`)
     }
 
-    errors.forEach((error) => {
+    for (const error of errors) {
       this._addError(error.key || error.toString(), error.params)
-    })
+    }
 
-    // the row cannot be matched with a record or entity: trying it would only add misleading "key not specified" errors
-    if (hasInvalidKeys) return
+    const tableImportDestination = resolveTableImportDestination(this.getImportContext())
+    if (
+      this.rejectDuplicateTableImportKey({ tableImportDestination, valuesByDefUuid, refDataByDefUuid, hasInvalidKeys })
+    ) {
+      return
+    }
+    if (this.skipRowWithInvalidKeys({ tableImportDestination, valuesByDefUuid, errors, hasInvalidKeys })) {
+      return
+    }
 
     try {
-      const previousRecord = this.currentRecord
-      const { record, newRecord } = await this.fetchOrCreateRecord({ valuesByDefUuid })
-      if (previousRecord && Record.getUuid(previousRecord) !== Record.getUuid(record)) {
-        // moving to another record: update dependents of the previous one (this.currentRecord is still the previous one)
-        await this.updatePendingDependents()
-      }
-      if (Record.getUuid(previousRecord) !== Record.getUuid(record)) {
-        this.entityKeysIndexCache = new Record.EntityKeysIndexCache()
-      }
-      this.currentRecord = record
-      const recordUuid = Record.getUuid(this.currentRecord)
+      await this.importParsedRow({ valuesByDefUuid, refDataByDefUuid, errors, hasInvalidKeys, tableImportDestination })
+    } catch (e) {
+      this.recordRowImportFailure({ error: e, tableImportDestination, valuesByDefUuid, hasInvalidKeys })
+    }
+  }
 
-      // when importing files, do not do side effect on record: it's necessary to keep track of updated/deleted file uuids (see updateFilesSummary function)
-      const sideEffect = !includeFiles
+  rejectDuplicateTableImportKey({
+    tableImportDestination,
+    valuesByDefUuid,
+    refDataByDefUuid,
+    hasInvalidKeys,
+  }: {
+    tableImportDestination: TableImportDestination | null
+    valuesByDefUuid: Record<string, unknown>
+    refDataByDefUuid: Record<string, Record<string, unknown> | null>
+    hasInvalidKeys: boolean
+  }): boolean {
+    if (!tableImportDestination || hasInvalidKeys) return false
 
-      const updateResult = new RecordUpdateResult({ record: this.currentRecord })
-      if (newRecord) {
-        Record.getNodesArray(record).forEach((node) => updateResult.addNode(node, { sideEffect: true }))
-        this.currentRecord = updateResult.record
-      }
+    const survey = this.context.survey
+    const tableKey = buildTableImportKey({
+      survey,
+      nodeDefUuid: tableImportDestination.nodeDefUuid,
+      valuesByDefUuid,
+    })
+    const duplicateRow = this.tableImportSeenKeys.get(tableKey)
+    if (duplicateRow === undefined) {
+      // Same row number as the errors list: the header is row 1.
+      this.tableImportSeenKeys.set(tableKey, this.processed + 1)
+      return false
+    }
 
-      const { entity, updateResult: entityUpdateResult } = await Record.getOrCreateEntityByKeys({
-        ...this.getRecordEvaluationContext(),
-        entityDefUuid: this.ancestorMultipleEntityDefUuid,
+    const duplicateError = {
+      key: Validation.messageKeys.dataImport.tableImportDuplicateKey,
+      params: {
+        duplicateRow,
+        keyValues: formatTableImportKeyValues({
+          survey,
+          nodeDefUuid: tableImportDestination.nodeDefUuid,
+          valuesByDefUuid,
+          refDataByDefUuid,
+        }),
+      },
+    }
+    this._addError(duplicateError.key, duplicateError.params)
+    if (this.context.dryRun) {
+      this.recordTableImportDryRunClassification({
+        existingEntity: null,
+        record: this.currentRecord ?? ({} as ArenaRecord),
+        tableImportDestination,
         valuesByDefUuid,
-        refDataByDefUuid,
+        rowErrors: [duplicateError],
+        hasInvalidKeys,
+      })
+    }
+    return true
+  }
+
+  skipRowWithInvalidKeys({
+    tableImportDestination,
+    valuesByDefUuid,
+    errors,
+    hasInvalidKeys,
+  }: {
+    tableImportDestination: TableImportDestination | null
+    valuesByDefUuid: Record<string, unknown>
+    errors: { key?: string; params?: unknown; toString: () => string }[]
+    hasInvalidKeys: boolean
+  }): boolean {
+    if (!hasInvalidKeys) return false
+    // the row cannot be matched with a record or entity: trying it would only add misleading "key not specified" errors
+    if (this.context.dryRun && tableImportDestination) {
+      this.recordTableImportDryRunClassification({
+        existingEntity: null,
+        record: this.currentRecord ?? ({} as ArenaRecord),
+        tableImportDestination,
+        valuesByDefUuid,
+        rowErrors: errors,
+        hasInvalidKeys,
+      })
+    }
+    return true
+  }
+
+  recordRowImportFailure({
+    error,
+    tableImportDestination,
+    valuesByDefUuid,
+    hasInvalidKeys,
+  }: {
+    error: unknown
+    tableImportDestination: TableImportDestination | null
+    valuesByDefUuid: Record<string, unknown>
+    hasInvalidKeys: boolean
+  }) {
+    const keyedError = isKeyedImportError(error) ? error : {}
+    const errorKey = keyedError.key ?? Validation.messageKeys.dataImport.errorUpdatingValues
+    const errorParams = keyedError.params ?? { details: formatImportErrorDetails(error) }
+    this._addError(errorKey, errorParams)
+    if (this.context.dryRun && tableImportDestination) {
+      this.recordTableImportDryRunClassification({
+        existingEntity: null,
+        record: this.currentRecord ?? ({} as ArenaRecord),
+        tableImportDestination,
+        valuesByDefUuid,
+        rowErrors: [{ key: errorKey, params: errorParams }],
+        hasInvalidKeys,
+      })
+    }
+  }
+
+  async importParsedRow({
+    valuesByDefUuid,
+    refDataByDefUuid,
+    errors,
+    hasInvalidKeys,
+    tableImportDestination,
+  }: {
+    valuesByDefUuid: Record<string, unknown>
+    refDataByDefUuid: Record<string, Record<string, unknown> | null>
+    errors: unknown[]
+    hasInvalidKeys: boolean
+    tableImportDestination: TableImportDestination | null
+  }) {
+    const { includeFiles, insertMissingNodes, dryRun } = this.context
+    const previousRecord = this.currentRecord
+    const { record, newRecord } = await this.fetchOrCreateRecord({ valuesByDefUuid })
+    if (previousRecord && Record.getUuid(previousRecord) !== Record.getUuid(record)) {
+      // moving to another record: update dependents of the previous one (this.currentRecord is still the previous one)
+      await this.updatePendingDependents()
+    }
+    if (Record.getUuid(previousRecord) !== Record.getUuid(record)) {
+      this.entityKeysIndexCache = new Record.EntityKeysIndexCache()
+    }
+    this.currentRecord = record
+    const recordUuid = Record.getUuid(this.currentRecord)
+
+    // when importing files, do not do side effect on record: it's necessary to keep track of updated/deleted file uuids (see updateFilesSummary function)
+    const sideEffect = !includeFiles
+
+    const updateResult = new RecordUpdateResult({ record: this.currentRecord })
+    if (newRecord) {
+      for (const node of Record.getNodesArray(record)) {
+        updateResult.addNode(node, { sideEffect: true })
+      }
+      this.currentRecord = updateResult.record
+    }
+
+    const entityLookup = await this.lookupImportEntity({
+      valuesByDefUuid,
+      refDataByDefUuid,
+      tableImportDestination,
+      insertMissingNodes,
+      sideEffect,
+    })
+    const { entity, updateResult: entityUpdateResult } = entityLookup
+
+    if (Node.isCreated(entity)) {
+      this.entitiesCreated += 1
+    }
+
+    if (dryRun && tableImportDestination) {
+      this.recordTableImportDryRunClassification({
+        existingEntity: Node.isCreated(entity) ? null : entity,
+        record: this.currentRecord,
+        tableImportDestination,
+        valuesByDefUuid,
+        rowErrors: errors,
+        hasInvalidKeys,
+      })
+      return
+    }
+
+    const entityUuid = Node.getUuid(entity)
+    Objects.setInPath({ obj: this.entityUuidTouchedByRecordUuid, path: [recordUuid, entityUuid], value: true })
+
+    updateResult.merge(entityUpdateResult)
+    this.currentRecord = updateResult.record
+
+    await this.clearMultipleAttributeValues({ entity, valuesByDefUuid, sideEffect })
+
+    const updateResultUpdateAttributes = await Record.updateAttributesInEntityWithValues({
+      ...this.getRecordEvaluationContext(),
+      entity,
+      valuesByDefUuid,
+      refDataByDefUuid,
+      sideEffect,
+      updateDependents: false,
+    })(this.currentRecord)
+
+    updateResult.merge(updateResultUpdateAttributes)
+    this.currentRecord = updateResult.record
+
+    const { nodes: nodesUpdated } = updateResult
+    await this.persistUpdatedNodes({ nodesUpdated })
+
+    for (const node of Object.values(nodesUpdated)) {
+      if (!Node.isDeleted(node)) {
+        this.nodesPendingDependentsUpdateByUuid.set(Node.getUuid(node), node)
+      }
+    }
+
+    this.updateImportCounts({ newRecord, record, recordUuid, nodesUpdated })
+  }
+
+  async lookupImportEntity({
+    valuesByDefUuid,
+    refDataByDefUuid,
+    tableImportDestination,
+    insertMissingNodes,
+    sideEffect,
+  }: {
+    valuesByDefUuid: Record<string, unknown>
+    refDataByDefUuid: Record<string, Record<string, unknown> | null>
+    tableImportDestination: TableImportDestination | null
+    insertMissingNodes: boolean
+    sideEffect: boolean
+  }) {
+    const evaluationContext = this.getRecordEvaluationContext()
+    if (tableImportDestination) {
+      return getOrCreateTableImportEntity({
+        record: this.currentRecord,
+        valuesByDefUuid,
+        tableImportDestination,
         insertMissingNodes,
         sideEffect,
-        updateDependents: false,
         entityKeysIndexCache: this.entityKeysIndexCache,
-      })(this.currentRecord)
-
-      const entityUuid = Node.getUuid(entity)
-
-      Objects.setInPath({ obj: this.entityUuidTouchedByRecordUuid, path: [recordUuid, entityUuid], value: true })
-
-      if (Node.isCreated(entity)) {
-        this.entitiesCreated += 1
-      }
-
-      updateResult.merge(entityUpdateResult)
-      this.currentRecord = updateResult.record
-
-      await this.clearMultipleAttributeValues({ entity, valuesByDefUuid, sideEffect })
-
-      const updateResultUpdateAttributes = await Record.updateAttributesInEntityWithValues({
-        ...this.getRecordEvaluationContext(),
-        entity,
-        valuesByDefUuid,
-        refDataByDefUuid,
-        sideEffect,
-        updateDependents: false,
-      })(this.currentRecord)
-
-      updateResult.merge(updateResultUpdateAttributes)
-      this.currentRecord = updateResult.record
-
-      const { nodes: nodesUpdated } = updateResult
-      await this.persistUpdatedNodes({ nodesUpdated })
-
-      Object.values(nodesUpdated).forEach((node) => {
-        if (!Node.isDeleted(node)) {
-          this.nodesPendingDependentsUpdateByUuid.set(Node.getUuid(node), node)
-        }
+        evaluationContext,
       })
-
-      // update counts
-      const nodesUpdatedArray = Object.values(nodesUpdated)
-      if (newRecord) {
-        this.updatedValues += Record.getNodesArray(this.currentRecord).length
-        this.insertedRecordsUuids.add(recordUuid)
-      } else if (nodesUpdatedArray.length > 0) {
-        this.updatedValues += countUpdatedValues({ survey: this.context.survey, nodes: nodesUpdatedArray })
-        this.updatedRecordsUuids.add(recordUuid)
-      }
-      this.updateFilesSummary({ originalRecord: record, nodesUpdatedArray })
-    } catch (e) {
-      const { key, params } = e
-      const errorKey = key ?? Validation.messageKeys.dataImport.errorUpdatingValues
-      const errorParams = params ?? { details: String(e) }
-      this._addError(errorKey, errorParams)
     }
+    return Record.getOrCreateEntityByKeys({
+      ...evaluationContext,
+      entityDefUuid: this.ancestorMultipleEntityDefUuid,
+      valuesByDefUuid,
+      refDataByDefUuid,
+      insertMissingNodes,
+      sideEffect,
+      updateDependents: false,
+      entityKeysIndexCache: this.entityKeysIndexCache,
+    })(this.currentRecord)
+  }
+
+  updateImportCounts({
+    newRecord,
+    record,
+    recordUuid,
+    nodesUpdated,
+  }: {
+    newRecord: boolean
+    record: ArenaRecord
+    recordUuid: ArenaUuid
+    nodesUpdated: Record<string, ArenaRecordNode>
+  }) {
+    const nodesUpdatedArray = Object.values(nodesUpdated)
+    if (newRecord) {
+      this.updatedValues += Record.getNodesArray(this.currentRecord).length
+      this.insertedRecordsUuids.add(recordUuid)
+    } else if (nodesUpdatedArray.length > 0) {
+      this.updatedValues += countUpdatedValues({ survey: this.context.survey, nodes: nodesUpdatedArray })
+      this.updatedRecordsUuids.add(recordUuid)
+    }
+    this.updateFilesSummary({ originalRecord: record, nodesUpdatedArray })
   }
 
   /**
@@ -447,7 +831,7 @@ export default class FlatDataImportJob extends DataImportBaseJob {
     } catch (e) {
       const { key, params } = e
       const errorKey = key ?? Validation.messageKeys.dataImport.errorUpdatingValues
-      const errorParams = params ?? { details: String(e) }
+      const errorParams = params ?? { details: formatImportErrorDetails(e) }
       this._addError(errorKey, errorParams)
     }
   }
@@ -516,8 +900,19 @@ export default class FlatDataImportJob extends DataImportBaseJob {
 
   async generateResult() {
     const result = await super.generateResult()
-    const { context, entitiesCreated } = this
+    const { context, entitiesCreated, tableImportAddedRows, tableImportSkippedRows, tableImportUpdatedRows } = this
     const { dryRun } = context
+    const tableImportDestination = resolveTableImportDestination(this.getImportContext())
+    if (dryRun && tableImportDestination) {
+      return {
+        ...result,
+        dryRun,
+        entitiesCreated,
+        addedRows: tableImportAddedRows,
+        updatedRows: tableImportUpdatedRows,
+        skippedRows: tableImportSkippedRows,
+      }
+    }
     return { ...result, dryRun, entitiesCreated }
   }
 

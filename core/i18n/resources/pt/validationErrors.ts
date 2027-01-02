@@ -57,11 +57,16 @@ export default {
     invalidHeaders: 'Colunas inválidas: {{invalidHeaders}}',
     invalidBoolean: 'Valor booleano inválido na coluna {{headers}}: {{value}}',
     invalidCode: `Código inválido para o atributo '{{attributeName}}': {{code}}`,
+    invalidCodeValidCodes: `'{{code}}' não é um código válido para '{{attributeName}}'. Códigos válidos: {{validCodes}}.`,
+    invalidTemplateExampleCode: `'{{code}}' é o valor de exemplo do modelo de importação, não um código de '{{attributeName}}'. Substitua a linha de exemplo pelos seus dados.`,
+    invalidTemplateExampleCodeValidCodes: `'{{code}}' é o valor de exemplo do modelo de importação, não um código de '{{attributeName}}'. Substitua a linha de exemplo pelos seus dados. Códigos válidos: {{validCodes}}.`,
     invalidCoordinate: 'Coordenada inválida na coluna {{headers}}: {{value}}',
     invalidDate:
       'Data inválida na coluna {{headers}}: {{value}}. As datas devem estar no formato YYYY-MM-DD ou DD/MM/YYYY. Ex.: 2023-01-15 ou 15/01/2023',
     invalidNumber: 'Número inválido na coluna {{headers}}: {{value}}',
     invalidTaxonCode: 'Código inválido na coluna {{headers}}: {{value}}',
+    invalidTemplateExampleTaxonCode:
+      "'{{value}}' é o valor de exemplo do modelo de importação, não um código de táxon na coluna {{headers}}. Substitua a linha de exemplo pelos seus dados.",
     invalidTime:
       'Hora inválida na coluna {{headers}}: {{value}}. A hora deve estar no formato HH:mm ou HH:mm:ss. Ex.: 09:45, 16:30 ou 09:45:30',
     missingRequiredHeaders: 'Colunas obrigatórias ausentes: {{missingRequiredHeaders}}',
@@ -74,6 +79,8 @@ export default {
     recordNotEditable:
       'O registro com chaves "{{keyValues}}" não pode ser atualizado: você não tem permissão para editá-lo',
     recordNotFound: 'Registro com chaves "{{keyValues}}" não encontrado',
+    tableImportDuplicateKey: 'Chave duplicada {{keyValues}}: esta chave já é usada na linha {{duplicateRow}}.',
+    tableImportDestinationMismatch: 'The import destination does not match the open table',
   },
   expressions: {
     cannotGetChildOfAttribute: 'não foi possível obter o nó filho {{childName}} do atributo {{parentName}}',

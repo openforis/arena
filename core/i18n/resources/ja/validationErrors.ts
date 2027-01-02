@@ -57,11 +57,16 @@ export default {
     invalidHeaders: '無効な列：{{invalidHeaders}}',
     invalidBoolean: '列{{headers}}の真偽値が無効です：{{value}}',
     invalidCode: `属性「{{attributeName}}」のコードが無効です：{{code}}`,
+    invalidCodeValidCodes: `'{{code}}' は '{{attributeName}}' の有効なコードではありません。有効なコード: {{validCodes}}。`,
+    invalidTemplateExampleCode: `'{{code}}' はインポートテンプレートの例の値であり、'{{attributeName}}' のコードではありません。例の行をデータに置き換えてください。`,
+    invalidTemplateExampleCodeValidCodes: `'{{code}}' はインポートテンプレートの例の値であり、'{{attributeName}}' のコードではありません。例の行をデータに置き換えてください。有効なコード: {{validCodes}}。`,
     invalidCoordinate: '列{{headers}}の座標が無効です：{{value}}',
     invalidDate:
       '列{{headers}}の日付が無効です：{{value}}。日付はYYYY-MM-DDまたはDD/MM/YYYY形式で入力してください（例：2023-01-15または15/01/2023）',
     invalidNumber: '列{{headers}}の数値が無効です：{{value}}',
     invalidTaxonCode: '列{{headers}}のコードが無効です：{{value}}',
+    invalidTemplateExampleTaxonCode:
+      "'{{value}}' はインポートテンプレートの例の値であり、列 {{headers}} の分類群コードではありません。例の行をデータに置き換えてください。",
     invalidTime: '列{{headers}}の時刻が無効です：{{value}}。時刻はHH:mm形式で入力してください（例：09:45または16:30）',
     missingRequiredHeaders: '必須列が見つかりません：{{missingRequiredHeaders}}',
     errorUpdatingValues: '値の更新中にエラーが発生しました：{{details}}',
@@ -71,6 +76,9 @@ export default {
     recordKeyMissingOrInvalid: 'キー属性「{{keyName}}」の値が未入力または無効です',
     recordNotEditable: 'キー「{{keyValues}}」の記録は更新できません：編集する権限がありません',
     recordNotFound: 'キー「{{keyValues}}」の記録が見つかりません',
+    tableImportDuplicateKey:
+      'キー {{keyValues}} が重複しています。このキーは {{duplicateRow}} 行目で既に使われています。',
+    tableImportDestinationMismatch: 'The import destination does not match the open table',
   },
   expressions: {
     cannotGetChildOfAttribute: '属性{{parentName}}の子ノード{{childName}}を取得できません',

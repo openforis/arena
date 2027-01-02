@@ -17,6 +17,13 @@ export { confirmClearNonApplicableValues } from './clearNonApplicableValuesConfi
 export { createNodePlaceholder, createRecord } from './create'
 export { nodeValidationsUpdate, nodesUpdateCompleted, updateNode, updateRecordStep } from './update'
 export { checkInRecord, checkOutRecord } from './checkIn'
-export { deleteRecord, deleteRecords, deleteRecordUuidPreview, removeNode, recordDeleted } from './delete'
+export {
+  deleteRecord,
+  deleteRecords,
+  deleteRecordUuidPreview,
+  removeNode,
+  removeTableNodes,
+  recordDeleted,
+} from './delete'
 export { toggleEditLock } from './editLock'
 export { previewRecordsMerge, mergeRecords } from './merge'

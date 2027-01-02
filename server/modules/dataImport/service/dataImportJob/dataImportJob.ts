@@ -6,18 +6,19 @@ import DataFilesImportJob from './dataFilesImportJob'
 import EntitiesDeleteJob from './entitiesDeleteJob'
 import FlatDataImportJob from './flatDataImportJob'
 
-const createInternalJobs = ({
-  includeFiles,
-  deleteExistingEntities,
-}: {
-  includeFiles: boolean
-  deleteExistingEntities: boolean
-}) => [
-  new PrepareImportFileJob(),
-  new FlatDataImportJob({ keepReaderOpenOnEnd: true }),
-  ...(includeFiles ? [new DataFilesImportJob()] : []),
-  ...(deleteExistingEntities ? [new EntitiesDeleteJob()] : []),
-]
+const createInternalJobs = (params: {
+  includeFiles?: boolean
+  deleteExistingEntities?: boolean
+  [key: string]: unknown
+}) => {
+  const { includeFiles = false, deleteExistingEntities = false } = params
+  return [
+    new PrepareImportFileJob(),
+    new FlatDataImportJob({ ...params, keepReaderOpenOnEnd: true }),
+    ...(includeFiles ? [new DataFilesImportJob()] : []),
+    ...(deleteExistingEntities ? [new EntitiesDeleteJob()] : []),
+  ]
+}
 
 export default class DataImportJob extends Job {
   static readonly type: string = 'DataImportJob'

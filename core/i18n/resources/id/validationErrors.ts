@@ -57,11 +57,16 @@ export default {
     invalidHeaders: 'Kolom tidak valid: {{invalidHeaders}}',
     invalidBoolean: 'Nilai boolean tidak valid di kolom {{headers}}: {{value}}',
     invalidCode: `Kode tidak valid untuk atribut '{{attributeName}}': {{code}}`,
+    invalidCodeValidCodes: `'{{code}}' bukan kode yang valid untuk '{{attributeName}}'. Kode yang valid: {{validCodes}}.`,
+    invalidTemplateExampleCode: `'{{code}}' adalah nilai contoh dari templat impor, bukan kode '{{attributeName}}'. Ganti baris contoh dengan data Anda.`,
+    invalidTemplateExampleCodeValidCodes: `'{{code}}' adalah nilai contoh dari templat impor, bukan kode '{{attributeName}}'. Ganti baris contoh dengan data Anda. Kode yang valid: {{validCodes}}.`,
     invalidCoordinate: 'Koordinat tidak valid di kolom {{headers}}: {{value}}',
     invalidDate:
       'Tanggal tidak valid di kolom {{headers}}: {{value}}. Tanggal harus berformat YYYY-MM-DD atau DD/MM/YYYY. Contoh: 2023-01-15 atau 15/01/2023',
     invalidNumber: 'Angka tidak valid di kolom {{headers}}: {{value}}',
     invalidTaxonCode: 'Kode tidak valid di kolom {{headers}}: {{value}}',
+    invalidTemplateExampleTaxonCode:
+      "'{{value}}' adalah nilai contoh dari templat impor, bukan kode takson di kolom {{headers}}. Ganti baris contoh dengan data Anda.",
     invalidTime:
       'Waktu tidak valid di kolom {{headers}}: {{value}}. Waktu harus berformat HH:mm atau HH:mm:ss. Contoh: 09:45, 16:30 atau 09:45:30',
     missingRequiredHeaders: 'Kolom wajib tidak ada: {{missingRequiredHeaders}}',
@@ -74,6 +79,8 @@ export default {
     recordNotEditable:
       'Catatan dengan kunci "{{keyValues}}" tidak dapat diperbarui: Anda tidak diizinkan menyuntingnya',
     recordNotFound: 'Catatan dengan kunci "{{keyValues}}" tidak ditemukan',
+    tableImportDuplicateKey: 'Kunci duplikat {{keyValues}}: kunci ini sudah digunakan pada baris {{duplicateRow}}.',
+    tableImportDestinationMismatch: 'The import destination does not match the open table',
   },
   expressions: {
     cannotGetChildOfAttribute: 'tidak dapat mengambil node anak {{childName}} dari atribut {{parentName}}',

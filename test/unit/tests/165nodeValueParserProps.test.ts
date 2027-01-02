@@ -83,7 +83,12 @@ describe('nodeValueParser: parseNodeValueProps (the import layer)', () => {
     )
     expect((refData[NodeRefData.keys.categoryItem] as any).uuid).toBe(expectedItemUuid)
     await expect(parse('cluster_status', { code: 'Z' })).rejects.toMatchObject({
-      key: 'validationErrors:dataImport.invalidCode',
+      key: 'validationErrors:dataImport.invalidCodeValidCodes',
+      params: { attributeName: 'cluster_status', code: 'Z', validCodes: 'A, B' },
+    })
+    await expect(parse('cluster_status', { code: 'CATEGORY_CODE' })).rejects.toMatchObject({
+      key: 'validationErrors:dataImport.invalidTemplateExampleCodeValidCodes',
+      params: { attributeName: 'cluster_status', code: 'CATEGORY_CODE', validCodes: 'A, B' },
     })
   })
 
@@ -104,6 +109,10 @@ describe('nodeValueParser: parseNodeValueProps (the import layer)', () => {
     expect((refData[NodeRefData.keys.taxon] as any).uuid).toBe(expectedTaxon.uuid)
     await expect(parse('cluster_species', { code: 'NOPE' })).rejects.toMatchObject({
       key: 'validationErrors:dataImport.invalidTaxonCode',
+    })
+    await expect(parse('cluster_species', { code: 'TAXON_CODE' })).rejects.toMatchObject({
+      key: 'validationErrors:dataImport.invalidTemplateExampleTaxonCode',
+      params: { headers: ['cluster_species'], value: 'TAXON_CODE' },
     })
   })
 

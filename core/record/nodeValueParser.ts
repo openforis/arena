@@ -19,6 +19,8 @@ import * as TaxonVernacularName from '@core/survey/taxonVernacularName'
 import SystemError from '@core/systemError'
 import { uuidv4 } from '@core/uuid'
 
+import { createInvalidImportCodeError, createInvalidImportTaxonError } from './invalidImportCodeError'
+
 export type CategoryItemProvider = {
   getItemByCodePaths: (params: { survey: any; categoryUuid: ArenaUuid; codePaths: string[] }) => Promise<any>
 }
@@ -256,8 +258,7 @@ const extractCode: Extractor = async ({ survey, categoryItemProvider, nodeDef, v
   if (Category.isFlat(category) || !NodeDef.getParentCodeDefUuid(nodeDef)) {
     const item = await findCategoryItem({ survey, categoryItemProvider, nodeDef, code })
     if (!item) {
-      const attributeName = NodeDef.getName(nodeDef)
-      throw new SystemError('validationErrors:dataImport.invalidCode', { code, attributeName })
+      throw createInvalidImportCodeError({ survey, nodeDef, code })
     }
     return {
       value: Node.newNodeValueCode({ itemUuid: item.uuid, code }),
@@ -329,7 +330,7 @@ const extractTaxon: Extractor = async ({ survey, taxonProvider, nodeDef, value, 
   const taxonCode = value[Node.valuePropsTaxon.code]
   const taxon = await findTaxonByCode({ survey, taxonProvider, nodeDef, taxonCode })
   if (!taxon) {
-    throw new SystemError('validationErrors:dataImport.invalidTaxonCode', { value: taxonCode, headers })
+    throw createInvalidImportTaxonError({ value: taxonCode, headers })
   }
   const taxonUuid = Taxon.getUuid(taxon)
   const vernacularName = value[Node.valuePropsTaxon.vernacularName]

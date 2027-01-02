@@ -216,6 +216,27 @@ describe('RecordNodesUpdater Test', () => {
     expect(Node.isChildApplicable(treeHeightDef.uuid)(treeNodeAfter)).toBe(false)
   })
 
+  it('Test get or create entity under a known parent without ancestor key values', async () => {
+    const treeDef = getNodeDef('cluster/plot/tree')
+    const treeIdDef = getNodeDef('cluster/plot/tree/tree_id')
+    const plot = RecordUtils.findNodeByPath('cluster/plot[1]')(survey, record)
+    const getOrCreateTree = (treeId: number, recordParam: ArenaRecord) =>
+      Record.getOrCreateEntityByKeys({
+        survey,
+        entityDefUuid: treeDef.uuid,
+        parentNode: plot,
+        valuesByDefUuid: { [treeIdDef.uuid]: treeId },
+        insertMissingNodes: true,
+      })(recordParam)
+
+    const { entity: treeCreated, updateResult } = await getOrCreateTree(99, record)
+    expect(Node.getParentUuid(treeCreated)).toBe(Node.getUuid(plot))
+    expect(Node.isCreated(treeCreated)).toBe(true)
+
+    const { entity: treeFound } = await getOrCreateTree(99, updateResult.record)
+    expect(Node.getUuid(treeFound)).toBe(Node.getUuid(treeCreated))
+  })
+
   it('Test update node in nested single entities', async () => {
     const plotDef = getNodeDef('cluster/plot')
     const plotIdDef = getNodeDef('cluster/plot/plot_id')

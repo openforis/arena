@@ -1,12 +1,16 @@
-import type { ArenaUuid } from '@openforis/arena-core'
+import type { ArenaAnyNodeDef, ArenaUuid } from '@openforis/arena-core'
 
+import * as Survey from '@core/survey/survey'
 import { SurveyState } from '@webapp/store/survey'
 import { DialogConfirmActions } from '@webapp/store/ui/dialogConfirm'
 
 import * as ActionTypes from './actionTypes'
 import { getNodeDefLabelsToShow, prepareNodesToRestore } from './clearNonApplicableValuesConfirmUtils'
 import { recordNodesUpdate } from './common'
-import { deleteNodeClearNonApplicableValuesConfirmed } from './delete'
+import {
+  deleteNodeClearNonApplicableValuesConfirmed,
+  deleteTableNodesClearNonApplicableValuesConfirmed,
+} from './delete'
 import { persistNodeClearNonApplicableValuesConfirmed } from './update'
 
 export type ClearNonApplicableValuesConfirmContent = {
@@ -14,6 +18,8 @@ export type ClearNonApplicableValuesConfirmContent = {
   nodeDelete: boolean
   node?: any
   nodeUuid?: ArenaUuid
+  nodeUuids?: ArenaUuid[]
+  nodeDefUuid?: ArenaUuid
   nodeDefUuidsToClear: ArenaUuid[]
   nodesToRestore: any[]
   nodeUuidsToRemove: ArenaUuid[]
@@ -31,11 +37,31 @@ const revertLocalUpdate =
     }
   }
 
+const selectClearNonApplicableValuesConfirmAction = ({
+  nodeDelete,
+  node,
+  nodeUuid,
+  nodeUuids,
+  tableDef,
+}: {
+  nodeDelete: boolean
+  node?: unknown
+  nodeUuid?: ArenaUuid
+  nodeUuids?: ArenaUuid[]
+  tableDef: ArenaAnyNodeDef | null
+}) => {
+  if (nodeDelete && nodeUuids && tableDef) {
+    return deleteTableNodesClearNonApplicableValuesConfirmed({ nodeDef: tableDef, nodeUuids })
+  }
+  if (nodeDelete) {
+    return deleteNodeClearNonApplicableValuesConfirmed(nodeUuid)
+  }
+  return persistNodeClearNonApplicableValuesConfirmed(node)
+}
+
 /**
  * Asks the user to confirm a node update or deletion that would clear the values of attributes becoming non-applicable.
  * If confirmed, the request is sent again; otherwise, the local changes are reverted.
- * @param {!object} content - The content of the WebSocket event sent by the server.
- * @returns {Function} - The thunk action.
  */
 export const confirmClearNonApplicableValues =
   (content: ClearNonApplicableValuesConfirmContent) =>
@@ -43,13 +69,18 @@ export const confirmClearNonApplicableValues =
     const state = getState()
     const survey = SurveyState.getSurvey(state)
     const lang = SurveyState.getSurveyPreferredLang(state)
-    const { nodeDelete, node, nodeUuid, nodeDefUuidsToClear } = content
+    const { nodeDelete, node, nodeUuid, nodeUuids, nodeDefUuid, nodeDefUuidsToClear } = content
 
     const nodeDefLabels = getNodeDefLabelsToShow({ survey, lang, nodeDefUuidsToClear })
+    const tableDef = nodeDefUuid ? Survey.getNodeDefByUuid(nodeDefUuid)(survey) : null
 
-    const onOk = nodeDelete
-      ? deleteNodeClearNonApplicableValuesConfirmed(nodeUuid)
-      : persistNodeClearNonApplicableValuesConfirmed(node)
+    const onOk = selectClearNonApplicableValuesConfirmAction({
+      nodeDelete,
+      node,
+      nodeUuid,
+      nodeUuids,
+      tableDef,
+    })
 
     dispatch(
       DialogConfirmActions.showDialogConfirm({
