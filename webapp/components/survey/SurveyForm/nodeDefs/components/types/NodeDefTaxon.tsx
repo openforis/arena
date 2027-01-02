@@ -146,6 +146,9 @@ const NodeDefTaxon = (props: NodeDefTaxonProps) => {
     Node.getVernacularName(node),
   ])
 
+  // Keep the reference label separate from the scientific name recorded in the field.
+  const unlistedLabel =
+    taxonRefData && Taxon.isUnlistedTaxon(taxonRefData) ? Taxon.getScientificName(taxonRefData) : undefined
   const isTableBody = renderType === NodeDefLayout.renderType.tableBody
   const imagesVisible =
     !edit && NodeDefLayout.getItemImagesDisplay(surveyCycleKey)(nodeDef) !== NodeDefLayout.itemImagesDisplayTypes.none
@@ -170,6 +173,7 @@ const NodeDefTaxon = (props: NodeDefTaxonProps) => {
         readOnly={readOnly}
         field={field}
         selection={selection}
+        placeholder={field === scientificName ? unlistedLabel : undefined}
         onChangeTaxon={onChangeTaxon}
         onChangeSelectionField={onChangeSelectionField}
         autocompleteSourceElement={isTableBody ? elementRef.current : null}
