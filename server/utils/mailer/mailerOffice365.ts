@@ -2,7 +2,12 @@ import * as nodemailer from 'nodemailer'
 
 import * as ProcessUtils from '@core/processUtils'
 
-import { assertRequiredEnvVars, assertResolvedFromAddress, assertTransportOptionsEnv } from './mailerProviderUtils'
+import {
+  assertRequiredEnvVars,
+  assertResolvedFromAddress,
+  assertTransportOptionsEnv,
+  getTransportServer,
+} from './mailerProviderUtils'
 
 const emailService = 'office365'
 const authUser = ProcessUtils.ENV.emailAuthUser
@@ -35,6 +40,8 @@ export const validateEnv = ({ from }) => {
 }
 
 export const logTransportOptionsType = () => (ProcessUtils.ENV.emailTransportOptions ? 'custom' : 'default')
+
+export const getServer = () => getTransportServer(getTransportOptions())
 
 export const sendEmail = async ({ to = null, bcc = null, from, subject, html, text = null }) => {
   // custom transport options are set by the server administrator

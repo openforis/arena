@@ -45,6 +45,12 @@ export default {
       <p><i>Note: this is an automated message, please <b>DO NOT REPLY</b> to this email.</i></p>
       `,
   temporaryMsg: '<p><i>This link is only valid for the next 7 days. Please do not share it with anyone else.</i></p>',
+  test: {
+    subject: '$t(common.appNameFull): test email',
+    body: `<p>Hello,</p>
+      <p>This is a test email sent by {{userName}} from $t(common.appNameFull) ({{serverUrl}}): if you can read it, the email service of the server works.</p>
+      $t(emails:signature)`,
+  },
   userAccessRequest: {
     subject: '$t(common.appNameFull) - User Access Request',
     body: `<p>Hello,</p>

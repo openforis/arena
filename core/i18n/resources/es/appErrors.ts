@@ -146,11 +146,14 @@ export default {
     recordOwnedByAnotherUser:
       'No se puede actualizar el registro "{{recordKeyValues}}" porque pertenece a otro usuario',
   },
+  emailServiceNotConfigured: 'El servicio de correo electrónico no está configurado en el servidor',
   entryDataNotFound: 'Datos de entrada no encontrados: {{entryName}}',
   expression: {
     identifierNotFound: 'Identificador no encontrado',
     undefinedFunction: 'Función indefinida',
   },
+  fileStorageTestNotAvailable:
+    'Los archivos se guardan en la base de datos: no hay otro almacenamiento de archivos que probar',
   forbidden: 'No tiene permiso para hacer esto.',
   functionHasTooFewArguments: 'La función {{fnName}} requiere al menos {{minArity}} (obtenido {{numArgs}})',
   functionHasTooManyArguments: 'La función {{fnName}} solo acepta un máximo de {{maxArity}} (obtenido {{numArgs}})',

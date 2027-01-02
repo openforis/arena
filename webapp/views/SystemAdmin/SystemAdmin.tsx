@@ -8,6 +8,7 @@ import SystemLogs from '../SystemLogs'
 import AppUsage from './AppUsage'
 import AuthProviderEdit from './AuthProviders/AuthProviderEdit'
 import AuthProvidersList from './AuthProviders/AuthProvidersList'
+import SystemConfiguration from './SystemConfiguration'
 import SystemDashboard from './SystemDashboard'
 import SystemStatistics from './SystemStatistics'
 
@@ -51,6 +52,10 @@ const SystemAdmin = () => (
       {
         component: AuthProviderEdit,
         path: `${systemAdminModules.authProvider.path}/:providerId/`,
+      },
+      {
+        component: SystemConfiguration,
+        path: systemAdminModules.configuration.path,
       },
     ]}
   />

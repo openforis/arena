@@ -136,11 +136,14 @@ export default {
     recordOfAnotherUserGroup: '記録「{{recordKeyValues}}」は別のユーザーグループに属しているため更新できません',
     recordOwnedByAnotherUser: '記録「{{recordKeyValues}}」は別のユーザーが所有しているため更新できません',
   },
+  emailServiceNotConfigured: 'サーバーでメールサービスが設定されていません',
   entryDataNotFound: '入力データが見つかりません：{{entryName}}',
   expression: {
     identifierNotFound: '$t(expression.identifierNotFound)',
     undefinedFunction: '$t(expression.undefinedFunction)',
   },
+  fileStorageTestNotAvailable:
+    'ファイルはデータベースに保存されています。テストできるファイルストレージは他にありません',
   forbidden: 'この操作を行う権限がありません。',
   functionHasTooFewArguments:
     '関数{{fnName}}には少なくとも{{minArity}}個の引数が必要です（{{numArgs}}個指定されました）',

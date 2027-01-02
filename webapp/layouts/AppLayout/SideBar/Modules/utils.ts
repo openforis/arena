@@ -105,6 +105,7 @@ const getSystemAdminModules = (user) => {
         systemAdminModules.systemLogs,
         systemAdminModules.messages,
         systemAdminModules.authProviders,
+        systemAdminModules.configuration,
       ],
     }),
   ]

@@ -490,6 +490,17 @@ export const TestId = {
   surveyList: {
     surveyRow: (rowIdx) => `surveys_${rowIdx}`,
   },
+  systemConfiguration: {
+    adminPasswordWarning: 'system-configuration-admin-password-warning',
+    emailNotConfigured: 'system-configuration-email-not-configured',
+    emailSettings: 'system-configuration-email-settings',
+    fileStorageTest: 'system-configuration-file-storage-test',
+    fileStorageTestResult: 'system-configuration-file-storage-test-result',
+    settings: (section) => `system-configuration-${section}-settings`,
+    testEmailResult: 'system-configuration-test-email-result',
+    testEmailSend: 'system-configuration-test-email-send',
+    testEmailTo: 'system-configuration-test-email-to',
+  },
   table: {
     noItems: 'no-items',
     rows: (module) => `${module}-rows`,
