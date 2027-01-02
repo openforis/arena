@@ -14,7 +14,7 @@ const columnSet = {
   id: Table.columnSetCommon.id,
   recordUuid: 'record_uuid',
   parentUuid: 'parent_uuid',
-  nodeDefUuid: 'node_def_uuid',
+  nodeDefId: 'node_def_id',
   value: 'value',
   meta: 'meta',
   dateCreated: Table.columnSetCommon.dateCreated,
@@ -76,8 +76,18 @@ export default class TableNode extends TableSurvey {
     return super.getColumn(columnSet.parentUuid)
   }
 
-  get columnNodeDefUuid(): string {
-    return super.getColumn(columnSet.nodeDefUuid)
+  get columnNodeDefId(): string {
+    return super.getColumn(columnSet.nodeDefId)
+  }
+
+  // only the node def id is stored: the node def uuid comes from node_def
+  get columnNodeDefUuidSelect(): string {
+    return `(SELECT nd_u.uuid FROM ${this.schema}.node_def nd_u WHERE nd_u.id = ${this.columnNodeDefId}) AS node_def_uuid`
+  }
+
+  // condition on the node def of the nodes, given its uuid
+  getNodeDefUuidCondition(nodeDefUuidSql: string): string {
+    return `${this.columnNodeDefId} = (SELECT nd_c.id FROM ${this.schema}.node_def nd_c WHERE nd_c.uuid = ${nodeDefUuidSql})`
   }
 
   get columnValue(): string {
