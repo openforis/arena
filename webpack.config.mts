@@ -14,6 +14,8 @@ import { BundleAnalyzerPlugin } from 'webpack-bundle-analyzer'
 import type { Configuration as DevServerConfiguration } from 'webpack-dev-server'
 
 const isDevelopment = process.env.NODE_ENV !== 'production'
+// React Refresh needs the hot module replacement, enabled only by the dev server (devServer.hot)
+const isReactRefreshEnabled = isDevelopment && process.argv.includes('serve')
 
 // in production, files not changed keep their name (and stay in the browser cache) across releases;
 // contenthash is not compatible with the hot module replacement
@@ -91,8 +93,8 @@ const plugins: WebpackPluginInstance[] = [
   }),
 ]
 
-if (isDevelopment) {
-  plugins.push(new webpack.HotModuleReplacementPlugin(), new ReactRefreshWebpackPlugin())
+if (isReactRefreshEnabled) {
+  plugins.push(new ReactRefreshWebpackPlugin())
 }
 
 if (process.env.BUILD_REPORT === 'true') {
@@ -180,7 +182,7 @@ const webPackConfig: Configuration = {
           {
             loader: 'babel-loader',
             options: {
-              plugins: isDevelopment ? ['react-refresh/babel'] : [],
+              plugins: isReactRefreshEnabled ? ['react-refresh/babel'] : [],
             },
           },
         ],
