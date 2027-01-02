@@ -2,6 +2,15 @@ export default {
   dontShowAgain: `Don't show these again`,
   experimental: 'Experimental',
   items: {
+    codeViewOptions: {
+      title: 'Records and Data Explorer: show codes, labels or both',
+      description: `You can now choose how the values of code and taxon attributes are shown in **Data > Records** and in **Data > Explorer**: only the codes, only the labels (or the species names), or both. Showing only the codes makes the columns of the Data Explorer narrower.
+
+- For all the attributes: open the **View** menu and select **Show codes** and/or **Show code labels**. In Records, the new View menu also has **Show names**, to show the attribute names instead of their labels.
+- For a single attribute: choose **Codes**, **Labels** or **Codes and labels** from the eye icon in the column header (Records) or from the arrow in the attribute chip above the table (Data Explorer). **Default** follows the View menu.
+
+In Records your choices are remembered in the browser; in the Data Explorer they are reset when the page is reloaded.`,
+    },
     imagePreview: {
       title: 'Image preview in the data entry form',
       description: `File attributes of type **Image** can now show the photo directly in the data entry form: in the form designer, edit the attribute and check **Show image preview in the form**.

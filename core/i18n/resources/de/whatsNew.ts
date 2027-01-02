@@ -2,6 +2,15 @@ export default {
   dontShowAgain: 'Nicht erneut anzeigen',
   experimental: 'Experimentell',
   items: {
+    codeViewOptions: {
+      title: 'Datensätze und Daten-Explorer: Codes, Bezeichnungen oder beides anzeigen',
+      description: `Sie können jetzt wählen, wie die Werte von Code- und Taxon-Attributen in **Daten > Datensätze** und unter **Daten > Explorer** angezeigt werden: nur die Codes, nur die Bezeichnungen (oder die Artnamen) oder beides. Wenn nur die Codes angezeigt werden, sind die Spalten im Explorer schmaler.
+
+- Für alle Attribute: Öffnen Sie das Menü **Ansicht** und wählen Sie **Codes anzeigen** und/oder **Bezeichnungen der Codes anzeigen**. Unter Datensätze enthält das neue Menü auch **Namen anzeigen**, um die Attributnamen statt der Bezeichnungen anzuzeigen.
+- Für ein einzelnes Attribut: Wählen Sie **Codes**, **Bezeichnungen** oder **Codes und Bezeichnungen** über das Augensymbol in der Spaltenüberschrift (Datensätze) oder über den Pfeil im Attribut-Chip über der Tabelle (Explorer). **Standard** folgt dem Menü Ansicht.
+
+Unter Datensätze merkt sich der Browser Ihre Auswahl; im Explorer wird sie beim Neuladen der Seite zurückgesetzt.`,
+    },
     imagePreview: {
       title: 'Bildvorschau im Dateneingabeformular',
       description: `Dateiattribute vom Typ **Bild** können das Foto jetzt direkt im Dateneingabeformular anzeigen: Bearbeiten Sie das Attribut im Formular-Designer und aktivieren Sie **Bildvorschau im Formular anzeigen**.

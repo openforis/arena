@@ -2,6 +2,15 @@ export default {
   dontShowAgain: 'Ne plus afficher',
   experimental: 'Expérimental',
   items: {
+    codeViewOptions: {
+      title: 'Enregistrements et Explorateur de données : afficher les codes, les étiquettes ou les deux',
+      description: `Vous pouvez maintenant choisir comment afficher les valeurs des attributs code et taxon dans **Données > Enregistrements** et dans **Données > Explorateur** : seulement les codes, seulement les étiquettes (ou les noms des espèces), ou les deux. Avec les codes seuls, les colonnes de Explorateur sont plus étroites.
+
+- Pour tous les attributs : ouvrez le menu **Affichage** et sélectionnez **Afficher les codes** et/ou **Afficher les étiquettes des codes**. Dans Enregistrements, le nouveau menu contient aussi **Afficher les noms**, pour afficher les noms des attributs au lieu de leurs étiquettes.
+- Pour un seul attribut : choisissez **Codes**, **Étiquettes** ou **Codes et étiquettes** avec l'icône en forme d'œil dans l'en-tête de la colonne (Enregistrements) ou avec la flèche dans la pastille de l'attribut au-dessus du tableau (Explorateur). **Par défaut** suit le menu Affichage.
+
+Dans Enregistrements, vos choix sont mémorisés dans le navigateur ; dans Explorateur, ils sont réinitialisés au rechargement de la page.`,
+    },
     imagePreview: {
       title: `Aperçu de l'image dans le formulaire de saisie`,
       description: `Les attributs fichier de type **Image** peuvent maintenant afficher la photo directement dans le formulaire de saisie : dans le concepteur de formulaire, modifiez l'attribut et cochez **Afficher l'aperçu de l'image dans le formulaire**.
