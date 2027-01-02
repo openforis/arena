@@ -1,6 +1,7 @@
 import { Query } from '@common/model/query'
 import * as NodeDef from '@core/survey/nodeDef'
 import { ButtonMenu, type ButtonMenuItem } from '@webapp/components/buttons'
+import { createCodeViewMenuItems } from '@webapp/components/survey/codeViewOptions'
 import { useAppDispatch } from '@webapp/store'
 import { DataExplorerActions, DataExplorerSelectors, DataExplorerState } from '@webapp/store/dataExplorer'
 
@@ -20,6 +21,7 @@ export const ButtonViewOptions = (props: Props) => {
   const displayType = DataExplorerSelectors.useDisplayType()
   const query = DataExplorerSelectors.useQuery()
   const codesVisible = DataExplorerSelectors.useCodesVisible()
+  const codeLabelsVisible = DataExplorerSelectors.useCodeLabelsVisible()
   const totalsVisible = DataExplorerSelectors.useTotalsVisible()
 
   const displayTypeTable = displayType === DataExplorerState.displayTypes.table
@@ -34,12 +36,13 @@ export const ButtonViewOptions = (props: Props) => {
     },
   ]
   if (displayTypeTable) {
-    items.push({
-      key: 'codes',
-      checked: codesVisible,
-      label: 'dataView:dataQuery.showCodes',
-      onClick: () => dispatch(DataExplorerActions.setCodesVisible(!codesVisible)),
-    })
+    items.push(
+      ...createCodeViewMenuItems({
+        codesVisible,
+        codeLabelsVisible,
+        onChange: (options) => dispatch(DataExplorerActions.setCodeViewOptions(options)),
+      })
+    )
   }
   if (displayTypeTable && singleMeasure) {
     items.push({

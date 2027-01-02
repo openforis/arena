@@ -25,13 +25,24 @@ export const ContentHeader = (props: ContentHeaderProps) => {
   } = props
 
   const i18n = useI18n()
-  const { key, header, renderHeader, headerIsTranslationKey = true, sortable, sortField } = column
+  const { key, header, renderHeader, renderHeaderExtra, headerIsTranslationKey = true, sortable, sortField } = column
+
+  const headerText = getHeaderText({ header, headerIsTranslationKey, i18n })
 
   return (
-    <div key={key}>
+    <div key={key} className={renderHeaderExtra ? 'table__header-cell-with-extra' : undefined}>
       {sortable && <SortToggle sort={sort} handleSortBy={handleSortBy} field={sortField || key} />}
       {renderHeader?.({ deselectAllItems, selectAllItems, selectedItemsCount, totalCount, allVisibleItemsSelected })}
-      {getHeaderText({ header, headerIsTranslationKey, i18n })}
+      {renderHeaderExtra ? (
+        <>
+          <span className="ellipsis" title={headerText}>
+            {headerText}
+          </span>
+          {renderHeaderExtra()}
+        </>
+      ) : (
+        headerText
+      )}
     </div>
   )
 }
