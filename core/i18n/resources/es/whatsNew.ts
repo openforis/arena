@@ -2,6 +2,15 @@ export default {
   dontShowAgain: 'No volver a mostrar',
   experimental: 'Experimental',
   items: {
+    codeViewOptions: {
+      title: 'Registros y Explorador de datos: mostrar códigos, etiquetas o ambos',
+      description: `Ahora puede elegir cómo se muestran los valores de los atributos de código y taxón en **Datos > Registros** y en **Datos > Explorador**: solo los códigos, solo las etiquetas (o los nombres de las especies) o ambos. Al mostrar solo los códigos, las columnas de Explorador son más estrechas.
+
+- Para todos los atributos: abra el menú **Vista** y seleccione **Mostrar códigos** y/o **Mostrar etiquetas de los códigos**. En Registros, el nuevo menú incluye también **Mostrar nombres**, para mostrar los nombres de los atributos en lugar de sus etiquetas.
+- Para un solo atributo: elija **Códigos**, **Etiquetas** o **Códigos y etiquetas** con el icono del ojo en el encabezado de la columna (Registros) o con la flecha en la etiqueta del atributo encima de la tabla (Explorador). **Predeterminado** sigue el menú Vista.
+
+En Registros el navegador recuerda sus opciones; en Explorador se restablecen al recargar la página.`,
+    },
     imagePreview: {
       title: 'Vista previa de la imagen en el formulario de entrada de datos',
       description: `Los atributos de archivo de tipo **Imagen** ahora pueden mostrar la foto directamente en el formulario de entrada de datos: en el diseñador de formularios, edite el atributo y marque **Mostrar vista previa de la imagen en el formulario**.

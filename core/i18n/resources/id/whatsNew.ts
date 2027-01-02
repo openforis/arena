@@ -2,6 +2,15 @@ export default {
   dontShowAgain: `Jangan tampilkan lagi`,
   experimental: 'Eksperimental',
   items: {
+    codeViewOptions: {
+      title: 'Catatan dan Penjelajah Data: tampilkan kode, label, atau keduanya',
+      description: `Kini Anda dapat memilih cara menampilkan nilai atribut kode dan takson di **Data > Catatan** dan di **Data > Penjelajah**: hanya kode, hanya label (atau nama spesies), atau keduanya. Jika hanya kode yang ditampilkan, kolom di Penjelajah menjadi lebih sempit.
+
+- Untuk semua atribut: buka menu **Tampilan** dan pilih **Tampilkan kode** dan/atau **Tampilkan label kode**. Di Catatan, menu baru ini juga memiliki **Tampilkan nama**, untuk menampilkan nama atribut, bukan labelnya.
+- Untuk satu atribut: pilih **Kode**, **Label**, atau **Kode dan label** dari ikon mata di judul kolom (Catatan) atau dari panah di chip atribut di atas tabel (Penjelajah). **Bawaan** mengikuti menu Tampilan.
+
+Di Catatan, pilihan Anda diingat oleh browser; di Penjelajah, pilihan diatur ulang saat halaman dimuat ulang.`,
+    },
     imagePreview: {
       title: 'Pratinjau gambar di formulir entri data',
       description: `Atribut file bertipe **Gambar** kini dapat menampilkan foto langsung di formulir entri data: di perancang formulir, edit atribut dan centang **Tampilkan pratinjau gambar di formulir**.

@@ -2,6 +2,15 @@ export default {
   dontShowAgain: `Ne prikazuj ponovo`,
   experimental: 'Eksperimentalno',
   items: {
+    codeViewOptions: {
+      title: 'Zapisi i Istraživač podataka: prikaz šifara, oznaka ili oba',
+      description: `Sada možete izabrati kako se vrednosti atributa tipa šifra i takson prikazuju u **Podaci > Zapisi** i u **Podaci > Istraživač podataka**: samo šifre, samo oznake (ili nazivi vrsta) ili oba. Kada se prikazuju samo šifre, kolone u Istraživač podataka su uže.
+
+- Za sve atribute: otvorite meni **Prikaz** i izaberite **Prikaži šifre** i/ili **Prikaži oznake šifara**. U Zapisi, novi meni ima i **Prikaži nazive**, za prikaz naziva atributa umesto njihovih oznaka.
+- Za pojedinačni atribut: izaberite **Šifre**, **Oznake** ili **Šifre i oznake** pomoću ikone oka u zaglavlju kolone (Zapisi) ili strelice u oznaci atributa iznad tabele (Istraživač podataka). **Podrazumevano** prati meni Prikaz.
+
+U Zapisi pregledač pamti vaš izbor; u Istraživač podataka se on poništava kada se stranica ponovo učita.`,
+    },
     imagePreview: {
       title: 'Pregled slike u formularu za unos podataka',
       description: `Atributi tipa datoteka sa vrstom **Slika** sada mogu prikazati fotografiju direktno u formularu za unos podataka: u dizajneru obrasca izmenite atribut i označite **Prikaži pregled slike u formularu**.
