@@ -332,6 +332,7 @@ Try again?`,
     jobMonitor: 'Job Monitor',
     systemLogs: 'System Logs',
     authProviders: 'Login Providers',
+    systemConfiguration: 'Configuration',
     authProvider: 'Login Provider',
 
     help: 'Help',

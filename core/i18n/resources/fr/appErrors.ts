@@ -146,11 +146,14 @@ export default {
     recordOwnedByAnotherUser:
       'Impossible de mettre à jour l’enregistrement "{{recordKeyValues}}" car il appartient à un autre utilisateur',
   },
+  emailServiceNotConfigured: "Le service d'e-mail n'est pas configuré sur le serveur",
   entryDataNotFound: "Données d'entrée non trouvées : {{entryName}}",
   expression: {
     identifierNotFound: '$t(expression.identifierNotFound)',
     undefinedFunction: '$t(expression.undefinedFunction)',
   },
+  fileStorageTestNotAvailable:
+    "Les fichiers sont stockés dans la base de données : il n'y a pas d'autre stockage de fichiers à tester",
   forbidden: "Vous n'êtes pas autorisé à effectuer cette action.",
   functionHasTooFewArguments: 'La fonction {{fnName}} nécessite au moins {{minArity}} arguments (reçu {{numArgs}})',
   functionHasTooManyArguments: 'La fonction {{fnName}} accepte au maximum {{maxArity}} arguments (reçu {{numArgs}})',

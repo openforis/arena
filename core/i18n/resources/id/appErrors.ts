@@ -140,11 +140,13 @@ export default {
     recordOwnedByAnotherUser:
       'Tidak dapat memperbarui catatan "{{recordKeyValues}}" karena pemiliknya adalah pengguna lain',
   },
+  emailServiceNotConfigured: 'Layanan email belum dikonfigurasi di server',
   entryDataNotFound: 'Data entri tidak ditemukan: {{entryName}}',
   expression: {
     identifierNotFound: '$t(expression.identifierNotFound)',
     undefinedFunction: '$t(expression.undefinedFunction)',
   },
+  fileStorageTestNotAvailable: 'File disimpan di basis data: tidak ada penyimpanan file lain untuk diuji',
   forbidden: 'Anda tidak diizinkan melakukan ini.',
   functionHasTooFewArguments: 'Fungsi {{fnName}} memerlukan setidaknya {{minArity}} (diberikan {{numArgs}})',
   functionHasTooManyArguments: 'Fungsi {{fnName}} hanya menerima paling banyak {{maxArity}} (diberikan {{numArgs}})',

@@ -1,0 +1,83 @@
+export default {
+  adminPasswordWarning:
+    'Variabel lingkungan ADMIN_PASSWORD masih diatur. Variabel ini hanya diperlukan untuk membuat administrator sistem pertama: hapus dari variabel lingkungan server.',
+  ai: {
+    title: 'Kecerdasan buatan',
+    dailyCallLimit: 'Panggilan harian per pengguna (penyedia default)',
+    dailyCharLimit: 'Karakter harian per pengguna (penyedia default)',
+    defaultModel: 'Model default',
+    defaultProvider: 'Penyedia default',
+    enabled: 'Fitur AI diaktifkan',
+    userKeys: 'Pengguna dapat menambahkan penyedia sendiri',
+  },
+  email: {
+    title: 'Layanan email',
+    notConfigured:
+      'Layanan email belum dikonfigurasi: tidak ada email yang dikirim (misalnya undangan dan pengaturan ulang kata sandi). Atur EMAIL_SERVICE (sendgrid, office365, atau amazonSES) beserta pengaturannya di variabel lingkungan server, lalu mulai ulang Arena.',
+    from: 'Alamat pengirim',
+    server: 'Server email',
+    service: 'Layanan',
+    supportEmail: 'Alamat dukungan',
+    test: {
+      failed: 'Email uji tidak terkirim: {{error}}',
+      send: 'Kirim email uji',
+      sent: 'Email uji diterima oleh layanan email untuk dikirim ke {{to}}. Jika tidak sampai, periksa juga folder Spam/Junk.',
+      to: 'Kirim email uji ke',
+    },
+  },
+  externalServices: {
+    title: 'Layanan eksternal',
+    planetMaps: 'Peta Planet',
+    rStudio: 'RStudio',
+    whisp: 'Whisp',
+  },
+  fileStorage: {
+    title: 'Penyimpanan file',
+    location: 'Lokasi',
+    s3Region: 'Wilayah S3',
+    test: {
+      failed: {
+        delete: 'File uji ditulis dan dibaca, tetapi tidak dapat dihapus: {{error}}',
+        read: 'File uji ditulis, tetapi tidak dapat dibaca: {{error}}',
+        write: 'File uji tidak dapat ditulis: {{error}}',
+      },
+      passed: 'File uji berhasil ditulis, dibaca, dan dihapus.',
+      run: 'Uji penyimpanan file',
+    },
+    type: 'File disimpan di',
+    uploadLimit: 'Ukuran unggahan maksimum',
+  },
+  info: 'Pengaturan dibaca dari variabel lingkungan server: untuk mengubahnya, edit variabel tersebut lalu mulai ulang Arena.',
+  security: {
+    title: 'Akses dan keamanan',
+    accessRequests: 'Permintaan akses diizinkan',
+    guestRateLimit: 'Batas permintaan untuk tamu',
+    https: 'Hanya HTTPS',
+    loginRateLimit: 'Batas login gagal',
+    publicUrl: 'Alamat publik',
+    reCaptcha: 'reCAPTCHA',
+    selfRegistration: 'Pendaftaran mandiri diizinkan',
+  },
+  system: {
+    title: 'Sistem',
+    activityLog: 'Log aktivitas',
+    activityLogCategories: 'Kategori log aktivitas',
+    arenaVersion: 'Versi Arena',
+    databaseSize: 'Ukuran basis data',
+    jobQueueConcurrency: 'Tugas yang berjalan bersamaan',
+    nodeVersion: 'Versi Node.js',
+    postGisVersion: 'Versi PostGIS',
+    postgresVersion: 'Versi PostgreSQL',
+  },
+  values: {
+    all: 'Semua',
+    configured: 'Dikonfigurasi',
+    fileStorageType: {
+      db: 'Basis data',
+      fileSystem: 'Folder server',
+      s3Bucket: 'Bucket Amazon S3',
+    },
+    notSet: 'Belum diatur',
+    unlimited: 'Tidak terbatas',
+  },
+}

@@ -27,6 +27,7 @@ import surveyCreate from './surveyCreate'
 import surveyDependencyTreeView from './surveyDependencyTreeView'
 import surveyForm from './surveyForm'
 import surveysView from './surveysView'
+import systemConfigurationView from './systemConfigurationView'
 import systemDashboardView from './systemDashboardView'
 import systemLogsView from './systemLogsView'
 import systemStatisticsView from './systemStatisticsView'
@@ -67,6 +68,7 @@ export default {
   surveyDependencyTreeView,
   surveyForm,
   surveysView,
+  systemConfigurationView,
   systemDashboardView,
   systemLogsView,
   systemStatisticsView,

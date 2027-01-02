@@ -1,0 +1,83 @@
+export default {
+  adminPasswordWarning:
+    '環境変数 ADMIN_PASSWORD がまだ設定されています。この変数は最初のシステム管理者の作成にのみ必要です。サーバーの環境変数から削除してください。',
+  ai: {
+    title: '人工知能',
+    dailyCallLimit: 'ユーザーごとの1日の呼び出し数（既定のプロバイダー）',
+    dailyCharLimit: 'ユーザーごとの1日の文字数（既定のプロバイダー）',
+    defaultModel: '既定のモデル',
+    defaultProvider: '既定のプロバイダー',
+    enabled: 'AI 機能の有効化',
+    userKeys: 'ユーザーによる独自プロバイダーの追加',
+  },
+  email: {
+    title: 'メールサービス',
+    notConfigured:
+      'メールサービスが設定されていないため、メール（招待やパスワードのリセットなど）は送信されません。サーバーの環境変数でEMAIL_SERVICE（sendgrid、office365、amazonSES）とその設定を指定し、Arenaを再起動してください。',
+    from: '送信元アドレス',
+    server: 'メールサーバー',
+    service: 'サービス',
+    supportEmail: 'サポート用アドレス',
+    test: {
+      failed: 'テストメールを送信できませんでした：{{error}}',
+      send: 'テストメールを送信',
+      sent: '{{to}} 宛てのテストメールがメールサービスに受け付けられました。届かない場合は、迷惑メールフォルダーも確認してください。',
+      to: 'テストメールの送信先',
+    },
+  },
+  externalServices: {
+    title: '外部サービス',
+    planetMaps: 'Planet 地図',
+    rStudio: 'RStudio',
+    whisp: 'Whisp',
+  },
+  fileStorage: {
+    title: 'ファイルストレージ',
+    location: '場所',
+    s3Region: 'S3 リージョン',
+    test: {
+      failed: {
+        delete: 'テストファイルの書き込みと読み取りはできましたが、削除できませんでした：{{error}}',
+        read: 'テストファイルは書き込めましたが、読み取れませんでした：{{error}}',
+        write: 'テストファイルを書き込めませんでした：{{error}}',
+      },
+      passed: 'テストファイルの書き込み、読み取り、削除に成功しました。',
+      run: 'ファイルストレージをテスト',
+    },
+    type: 'ファイルの保存先',
+    uploadLimit: '最大アップロードサイズ',
+  },
+  info: 'サーバーの環境変数から読み込まれた設定です。変更するには、環境変数を編集してArenaを再起動してください。',
+  security: {
+    title: 'アクセスとセキュリティ',
+    accessRequests: 'アクセス申請の許可',
+    guestRateLimit: 'ゲストのリクエスト制限',
+    https: 'HTTPS のみ',
+    loginRateLimit: 'ログイン失敗回数の制限',
+    publicUrl: '公開アドレス',
+    reCaptcha: 'reCAPTCHA',
+    selfRegistration: '自己登録の許可',
+  },
+  system: {
+    title: 'システム',
+    activityLog: 'アクティビティログ',
+    activityLogCategories: 'アクティビティログのカテゴリ',
+    arenaVersion: 'Arena のバージョン',
+    databaseSize: 'データベースのサイズ',
+    jobQueueConcurrency: '同時に実行されるジョブ数',
+    nodeVersion: 'Node.js のバージョン',
+    postGisVersion: 'PostGIS のバージョン',
+    postgresVersion: 'PostgreSQL のバージョン',
+  },
+  values: {
+    all: 'すべて',
+    configured: '設定済み',
+    fileStorageType: {
+      db: 'データベース',
+      fileSystem: 'サーバーのフォルダー',
+      s3Bucket: 'Amazon S3 バケット',
+    },
+    notSet: '未設定',
+    unlimited: '無制限',
+  },
+}

@@ -1,0 +1,83 @@
+export default {
+  adminPasswordWarning:
+    'Die Umgebungsvariable ADMIN_PASSWORD ist noch gesetzt. Sie wird nur benötigt, um den ersten Systemadministrator anzulegen: Entfernen Sie sie aus den Umgebungsvariablen des Servers.',
+  ai: {
+    title: 'Künstliche Intelligenz',
+    dailyCallLimit: 'Tägliche Aufrufe pro Benutzer (Standardanbieter)',
+    dailyCharLimit: 'Tägliche Zeichen pro Benutzer (Standardanbieter)',
+    defaultModel: 'Standardmodell',
+    defaultProvider: 'Standardanbieter',
+    enabled: 'KI-Funktionen aktiviert',
+    userKeys: 'Benutzer können eigene Anbieter hinzufügen',
+  },
+  email: {
+    title: 'E-Mail-Dienst',
+    notConfigured:
+      'Der E-Mail-Dienst ist nicht konfiguriert: Es werden keine E-Mails gesendet (z. B. Einladungen und Passwortrücksetzungen). Setzen Sie EMAIL_SERVICE (sendgrid, office365 oder amazonSES) und die zugehörigen Einstellungen in den Umgebungsvariablen des Servers und starten Sie Arena neu.',
+    from: 'Absenderadresse',
+    server: 'Mailserver',
+    service: 'Dienst',
+    supportEmail: 'Support-Adresse',
+    test: {
+      failed: 'Test-E-Mail nicht gesendet: {{error}}',
+      send: 'Test-E-Mail senden',
+      sent: 'Test-E-Mail vom E-Mail-Dienst zur Zustellung an {{to}} angenommen. Falls sie nicht ankommt, prüfen Sie auch den Spam-/Junk-Ordner.',
+      to: 'Test-E-Mail senden an',
+    },
+  },
+  externalServices: {
+    title: 'Externe Dienste',
+    planetMaps: 'Planet-Karten',
+    rStudio: 'RStudio',
+    whisp: 'Whisp',
+  },
+  fileStorage: {
+    title: 'Dateispeicher',
+    location: 'Speicherort',
+    s3Region: 'S3-Region',
+    test: {
+      failed: {
+        delete: 'Testdatei geschrieben und gelesen, aber nicht gelöscht: {{error}}',
+        read: 'Testdatei geschrieben, aber nicht gelesen: {{error}}',
+        write: 'Testdatei nicht geschrieben: {{error}}',
+      },
+      passed: 'Die Testdatei wurde geschrieben, gelesen und gelöscht.',
+      run: 'Dateispeicher testen',
+    },
+    type: 'Dateien gespeichert in',
+    uploadLimit: 'Maximale Upload-Größe',
+  },
+  info: 'Einstellungen aus den Umgebungsvariablen des Servers: Um sie zu ändern, passen Sie die Variablen an und starten Sie Arena neu.',
+  security: {
+    title: 'Zugriff und Sicherheit',
+    accessRequests: 'Zugriffsanfragen erlaubt',
+    guestRateLimit: 'Anfragelimit für Gäste',
+    https: 'Nur HTTPS',
+    loginRateLimit: 'Limit für fehlgeschlagene Anmeldungen',
+    publicUrl: 'Öffentliche Adresse',
+    reCaptcha: 'reCAPTCHA',
+    selfRegistration: 'Selbstregistrierung erlaubt',
+  },
+  system: {
+    title: 'System',
+    activityLog: 'Aktivitätsprotokoll',
+    activityLogCategories: 'Kategorien des Aktivitätsprotokolls',
+    arenaVersion: 'Arena-Version',
+    databaseSize: 'Datenbankgröße',
+    jobQueueConcurrency: 'Gleichzeitig laufende Aufträge',
+    nodeVersion: 'Node.js-Version',
+    postGisVersion: 'PostGIS-Version',
+    postgresVersion: 'PostgreSQL-Version',
+  },
+  values: {
+    all: 'Alle',
+    configured: 'Konfiguriert',
+    fileStorageType: {
+      db: 'Datenbank',
+      fileSystem: 'Ordner des Servers',
+      s3Bucket: 'Amazon-S3-Bucket',
+    },
+    notSet: 'Nicht festgelegt',
+    unlimited: 'Unbegrenzt',
+  },
+}

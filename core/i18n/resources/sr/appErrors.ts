@@ -137,11 +137,13 @@ export default {
     recordOfAnotherUserGroup: 'Nije moguće ažurirati zapis "{{recordKeyValues}}" jer pripada drugoj grupi korisnika',
     recordOwnedByAnotherUser: 'Nije moguće ažurirati zapis "{{recordKeyValues}}" jer je njegov vlasnik drugi korisnik',
   },
+  emailServiceNotConfigured: 'Servis e-pošte nije konfigurisan na serveru',
   entryDataNotFound: 'Podaci za unos nisu pronađeni: {{entryName}}',
   expression: {
     identifierNotFound: '$t(expression.identifierNotFound)',
     undefinedFunction: '$t(expression.undefinedFunction)',
   },
+  fileStorageTestNotAvailable: 'Fajlovi se čuvaju u bazi podataka: nema drugog skladišta fajlova za testiranje',
   forbidden: 'Nije vam dozvoljeno da ovo uradite.',
   functionHasTooFewArguments: 'Funkcija {{fnName}} zahtijeva najmanje {{minArity}} (dobijeno {{numArgs}})',
   functionHasTooManyArguments: 'Funkcija {{fnName}} prihvata najviše {{maxArity}} (dobijeno {{numArgs}})',
