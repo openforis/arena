@@ -1,5 +1,6 @@
 import { Query } from '@common/model/query'
 import * as A from '@core/arena'
+import { assocNodeDefCodeView as assocCodeViewByNodeDefUuid } from '@webapp/components/survey/codeViewOptions'
 
 const stateKey = 'dataExplorer'
 
@@ -12,6 +13,8 @@ const keys = {
   recordEditModalProps: 'recordEditModalProps',
   selectedQuerySummaryUuid: 'selectedQuerySummaryUuid',
   codesVisible: 'codesVisible',
+  codeLabelsVisible: 'codeLabelsVisible',
+  codeViewByNodeDefUuid: 'codeViewByNodeDefUuid',
   totalsVisible: 'totalsVisible',
 }
 
@@ -45,6 +48,8 @@ const getQuery = getProp(keys.query)
 const getRecordEditModalProps = getProp(keys.recordEditModalProps)
 const getSelectedQuerySummaryUuid = getProp(keys.selectedQuerySummaryUuid)
 const codesVisible = (state) => getProp(keys.codesVisible)(state) === true
+const codeLabelsVisible = (state) => getProp(keys.codeLabelsVisible)(state) === true
+const getCodeViewByNodeDefUuid = getProp(keys.codeViewByNodeDefUuid)
 const totalsVisible = (state) => getProp(keys.totalsVisible)(state) === true
 
 // update (context data explorer state)
@@ -107,7 +112,17 @@ const assocRecordEditModalProps = A.assoc(keys.recordEditModalProps)
 
 const dissocRecordEditModalProps = A.dissoc(keys.recordEditModalProps)
 
-const assocCodesVisible = A.assoc(keys.codesVisible)
+const assocCodeViewOptions =
+  ({ codesVisible, codeLabelsVisible }) =>
+  (state) => ({ ...state, [keys.codesVisible]: codesVisible, [keys.codeLabelsVisible]: codeLabelsVisible })
+const assocNodeDefCodeView =
+  ({ nodeDefUuid, codeView }) =>
+  (state) => ({
+    ...state,
+    [keys.codeViewByNodeDefUuid]: assocCodeViewByNodeDefUuid({ nodeDefUuid, codeView })(
+      state[keys.codeViewByNodeDefUuid]
+    ),
+  })
 const assocTotalsVisible = A.assoc(keys.totalsVisible)
 
 // utils
@@ -130,6 +145,8 @@ export const DataExplorerState = {
   getSelectedQuerySummaryUuid,
   getRecordEditModalProps,
   codesVisible,
+  codeLabelsVisible,
+  getCodeViewByNodeDefUuid,
   totalsVisible,
   // update
   assocChartType,
@@ -140,7 +157,8 @@ export const DataExplorerState = {
   assocSelectedQuerySummaryUuid,
   assocRecordEditModalProps,
   dissocRecordEditModalProps,
-  assocCodesVisible,
+  assocCodeViewOptions,
+  assocNodeDefCodeView,
   assocTotalsVisible,
 
   // utils

@@ -48,6 +48,7 @@ const formatPercentage = ({ value, total }) => {
 
 type ColumnDataProps = {
   codesVisible: boolean
+  codeLabelsVisible: boolean
   colWidth: number
   nodeDef: ArenaAnyNodeDef
   query: Query.QueryItem
@@ -56,13 +57,14 @@ type ColumnDataProps = {
 }
 
 const ColumnData = (props: ColumnDataProps) => {
-  const { codesVisible, colWidth, nodeDef, query, row, totals = null } = props
+  const { codesVisible, codeLabelsVisible, colWidth, nodeDef, query, row, totals = null } = props
   const i18n = useI18n()
   const survey = useSurvey()
   const srsIndex = useSurveySrsIndex()
 
   const { columnNames, isMeasure, percentageColumnsVisible, widthInner, widthOuter } = useColumn({
     codesVisible,
+    codeLabelsVisible,
     nodeDef,
     query,
     colWidth,

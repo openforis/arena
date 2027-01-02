@@ -17,6 +17,8 @@ const initialState = {
   [DataExplorerState.keys.query]: Query.create(),
   [DataExplorerState.keys.selectedQuerySummaryUuid]: null,
   [DataExplorerState.keys.codesVisible]: false,
+  [DataExplorerState.keys.codeLabelsVisible]: true,
+  [DataExplorerState.keys.codeViewByNodeDefUuid]: {},
   [DataExplorerState.keys.totalsVisible]: false,
 }
 
@@ -61,7 +63,9 @@ export const slice = createSlice({
     setSelectedQuerySummaryUuid: (state, action) =>
       DataExplorerState.assocSelectedQuerySummaryUuid(action.payload)(state),
 
-    setCodesVisible: (state, action) => DataExplorerState.assocCodesVisible(action.payload)(state),
+    setCodeViewOptions: (state, action) => DataExplorerState.assocCodeViewOptions(action.payload)(state),
+
+    setNodeDefCodeView: (state, action) => DataExplorerState.assocNodeDefCodeView(action.payload)(state),
 
     setTotalsVisible: (state, action) => DataExplorerState.assocTotalsVisible(action.payload)(state),
 
@@ -81,7 +85,8 @@ const {
   setNodeDefsSelectorVisible,
   setQuery,
   setSelectedQuerySummaryUuid,
-  setCodesVisible,
+  setCodeViewOptions,
+  setNodeDefCodeView,
   setTotalsVisible,
   openRecordEditModal,
   closeRecordEditModal,
@@ -94,7 +99,8 @@ export const DataExplorerActions = {
   setNodeDefsSelectorVisible,
   setQuery,
   setSelectedQuerySummaryUuid,
-  setCodesVisible,
+  setCodeViewOptions,
+  setNodeDefCodeView,
   setTotalsVisible,
   openRecordEditModal,
   closeRecordEditModal,
