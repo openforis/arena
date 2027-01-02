@@ -20,9 +20,11 @@ import * as SurveyBranding from '@core/survey/surveyBranding'
 import * as SurveyFile from '@core/survey/surveyFile'
 import * as SurveyValidator from '@core/survey/surveyValidator'
 import SystemError, { StatusCodes } from '@core/systemError'
+import { UniqueNameGenerator } from '@core/uniqueNameGenerator'
 import * as User from '@core/user/user'
 import { uuidv4 } from '@core/uuid'
 import * as Validation from '@core/validation/validation'
+import { runWithAdvisoryLock } from '@server/db/advisoryLock'
 import { db, DbClient } from '@server/db/db'
 import * as DbUtils from '@server/db/dbUtils'
 import * as Log from '@server/log/log'
@@ -30,6 +32,7 @@ import * as ActivityLogRepository from '@server/modules/activityLog/repository/a
 import * as ChainRepository from '@server/modules/analysis/repository/chain'
 import * as AuthGroupRepository from '@server/modules/auth/repository/authGroupRepository'
 import * as CategoryRepository from '@server/modules/category/repository/categoryRepository'
+import { nameMaxLength } from '@server/modules/collectImport/service/collectImport/model/nodeDefUniqueNameGenerator'
 import * as SrsRepository from '@server/modules/geo/repository/srsRepository'
 import * as NodeDefManager from '@server/modules/nodeDef/manager/nodeDefManager'
 import * as NodeDefRepository from '@server/modules/nodeDef/repository/nodeDefRepository'
@@ -118,6 +121,43 @@ const _checkSurveyProps = (props: Partial<ArenaSurveyProps>) => {
   }
 }
 
+// ====== CREATE
+
+const surveyUniqueNameLockName = 'survey-unique-name'
+
+/**
+ * Inserts the survey row. With uniqueName, a suffix is added to its name when another survey uses it: the name is
+ * picked and the row inserted under a cluster-wide lock (on a connection of its own, not on client), so that
+ * concurrent creations, also on other server instances, can't get the same name.
+ */
+const _insertSurveyRow = async (
+  {
+    uniqueName = false,
+    ...insertParams
+  }: Parameters<typeof SurveyRepository.insertSurvey>[0] & { uniqueName?: boolean },
+  client: DbClient
+) => {
+  if (!uniqueName) return SurveyRepository.insertSurvey(insertParams, client)
+
+  return runWithAdvisoryLock({
+    lockName: surveyUniqueNameLockName,
+    fn: async (lockClient) => {
+      const { props = {}, propsDraft = {} } = insertParams
+      const nameKey = Survey.infoKeys.name
+      const startingName = propsDraft[nameKey] ?? props[nameKey]
+      const surveyIdsAndNames = await SurveyRepository.fetchSurveyIdsAndNames(lockClient)
+      const existingNames = new Set<string>(surveyIdsAndNames.map(({ name }) => name))
+      const name = UniqueNameGenerator.generateUniqueName({ startingName, existingNames, maxLength: nameMaxLength })
+      const assocName = (surveyProps: Record<string, any>) =>
+        surveyProps[nameKey] ? { ...surveyProps, [nameKey]: name } : surveyProps
+      return SurveyRepository.insertSurvey(
+        { ...insertParams, props: assocName(props), propsDraft: assocName(propsDraft) },
+        lockClient
+      )
+    },
+  })
+}
+
 /**
  * Creates a new survey given the specified parameters.
  * @param {!object} params - The survey creation parameters.
@@ -126,6 +166,7 @@ const _checkSurveyProps = (props: Partial<ArenaSurveyProps>) => {
  * @param {boolean} [params.createRootEntityDef] - Whether to create the root entity definition.
  * @param {boolean} [params.system] - Whether the creation comes from a real user or it's a system activity (survey import).
  * @param {boolean} [params.updateUserPrefs] - Whether to update the user preferred survey after the creation.
+ * @param {boolean} [params.uniqueName] - Whether to add a suffix to the survey name when another survey uses it.
  * @returns {Promise<Survey>} - The newly created survey object.
  */
 export const insertSurvey = async (
@@ -136,6 +177,7 @@ export const insertSurvey = async (
     system?: boolean
     updateUserPrefs?: boolean
     temporary?: boolean
+    uniqueName?: boolean
   },
   client: DbClient = db
 ) => {
@@ -146,6 +188,7 @@ export const insertSurvey = async (
     system = false,
     updateUserPrefs = true,
     temporary = false,
+    uniqueName = false,
   } = params
 
   // Insert survey row on its own (not wrapped in a held-open transaction): DBMigrator.migrateSurveySchema
@@ -160,8 +203,8 @@ export const insertSurvey = async (
   }
   // a brand-new survey has no legacy file paths to migrate, so it's trivially "fully migrated" already
   const appVersion = getCurrentAppVersionStamp()
-  const surveyInfo = await SurveyRepository.insertSurvey(
-    { survey: surveyInfoParam, propsDraft: surveyProps, appVersion },
+  const surveyInfo = await _insertSurveyRow(
+    { survey: surveyInfoParam, propsDraft: surveyProps, appVersion, uniqueName },
     client
   )
   const survey = assocSurveyInfo(surveyInfo)
@@ -218,10 +261,10 @@ export const insertSurvey = async (
 }
 
 export const importSurvey = async (
-  params: { user: ArenaUser; surveyInfo: ArenaSurvey; backup?: boolean },
+  params: { user: ArenaUser; surveyInfo: ArenaSurvey; backup?: boolean; uniqueName?: boolean },
   client: DbClient = db
 ) => {
-  const { user, surveyInfo: surveyInfoParam, backup } = params
+  const { user, surveyInfo: surveyInfoParam, backup, uniqueName = false } = params
   _checkSurveyProps(Survey.getProps(surveyInfoParam))
   _checkSurveyProps(Survey.getPropsDraft(surveyInfoParam))
 
@@ -230,12 +273,13 @@ export const importSurvey = async (
   // Insert survey into db
   // a brand-new (imported or cloned) survey has no legacy file paths to migrate, so it's trivially "fully migrated" already
   const appVersion = getCurrentAppVersionStamp()
-  const surveyInfo = await SurveyRepository.insertSurvey(
+  const surveyInfo = await _insertSurveyRow(
     {
       survey: surveyInfoParam,
       props: backup ? Survey.getProps(surveyInfoParam) : {},
       propsDraft: backup ? Survey.getPropsDraft(surveyInfoParam) : Survey.getProps(surveyInfoParam),
       appVersion,
+      uniqueName,
     },
     client
   )

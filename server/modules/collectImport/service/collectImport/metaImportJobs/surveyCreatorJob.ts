@@ -9,7 +9,6 @@ import Job from '../../../../../job/job'
 import * as ActivityLogManager from '../../../../activityLog/manager/activityLogManager'
 import * as SrsManager from '../../../../geo/manager/srsManager'
 import * as SurveyManager from '../../../../survey/manager/surveyManager'
-import * as SurveyUniqueNameGenerator from '../../../../survey/service/surveyUniqueNameGenerator'
 import * as CollectSurvey from '../model/collectSurvey'
 
 export default class SurveyCreatorJob extends Job {
@@ -22,9 +21,9 @@ export default class SurveyCreatorJob extends Job {
 
     const collectUri = CollectSurvey.getUri(collectSurvey)
 
-    // names from the request or the Collect survey URI normalized like the names entered in the survey editor
-    const startingName = StringUtils.normalizeName(newSurveyParam.name || A.pipe(A.split('/'), A.last)(collectUri))
-    const name = await SurveyUniqueNameGenerator.findUniqueSurveyName({ startingName })
+    // names from the request or the Collect survey URI normalized like the names entered in the survey editor;
+    // made unique (suffix added if already used) when the survey is inserted
+    const name = StringUtils.normalizeName(newSurveyParam.name || A.pipe(A.split('/'), A.last)(collectUri))
 
     const languages = A.pipe(CollectSurvey.getElementsByName('language'), A.map(CollectSurvey.getText))(collectSurvey)
 
@@ -56,6 +55,7 @@ export default class SurveyCreatorJob extends Job {
       system: true,
       updateUserPrefs: false,
       temporary: true,
+      uniqueName: true,
     })
 
     const surveyId = Survey.getId(survey)
